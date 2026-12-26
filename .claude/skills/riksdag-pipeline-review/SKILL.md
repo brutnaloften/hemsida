@@ -20,9 +20,17 @@ skill currently has TWO jobs, not one:**
 `riksdag-incremental.yml` runs weekly and calls the review workflow itself when it opens a PR. To start
 a run by hand: `gh workflow run riksdag-incremental.yml -f term=<term>` (default `2026-2030`), then
 `gh run list --workflow=riksdag-incremental.yml --limit 1` for its id. A successful run with no new PR
-is a clean no-op or a capped run with nothing to commit. A failed run is a pipeline bug, not a review
-case: fetch the job log (`gh api repos/<owner>/<repo>/actions/jobs/<job_id>/logs`; `gh run view --log`
-has been unreliable here), file a bead and fix it through the normal code loop.
+is a clean no-op or a capped run with nothing to commit.
+
+A failed run is not automatically a pipeline bug. Read the job's error annotation and job summary
+first, then the log if needed (`gh api repos/<owner>/<repo>/actions/jobs/<job_id>/logs`;
+`gh run view --log` has been unreliable here):
+
+- A step ended `incomplete` (skipped 429/529/5xx errors) with nothing to commit: re-run; it continues
+  from the cache (`docs/riksdag-linking.md`, "Recovery").
+- The called `review` job failed: it is a review case. Go to section B; the workflow opens an
+  escalation issue when the job got as far as reading the PR.
+- A step ended `failed`, or any other real error: file a bead and fix it through the normal code loop.
 
 **Waiting on a run:** long GitHub Actions waits are flaky in this project (`Monitor` and background
 `Bash` waits have both failed to notify). Pair any wait with a `ScheduleWakeup` fallback of about 900 s

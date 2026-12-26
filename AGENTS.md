@@ -79,7 +79,7 @@ pnpm (pinned via `packageManager` field in package.json).
 ## Development workflow
 
 - **Work comes from beads.** Pick from `bd ready` and claim with `bd update <id> --claim` before starting. One bead = one branch = one PR. File follow-up work you discover as new beads (`--deps discovered-from:<id>`).
-- **Branches:** never commit to `main`. Name branches `<type>/<bead-id>-<slug>`, e.g. `feat/hemsida-bzj.2-shared-schema`. One exception: a data refresh by the `/refresh-data` skill uses `chore/data-<dataset-id>-<yyyy-mm>`.
+- **Branches:** never commit to `main`. Name branches `<type>/<bead-id>-<slug>`, e.g. `feat/hemsida-bzj.2-shared-schema`. An exception: a data refresh by the `/refresh-data` skill uses `chore/data-<dataset-id>-<yyyy-mm>`.
 - **Commits:** Conventional Commits (`feat(scope): …`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`). The bead ID goes in the PR body, not in commit messages.
 - **PRs:** Claude owns PRs end to end — opens them, keeps CI green, and fixes review findings. The user does not review. PR body: bead ID, what changed, how it was verified. No Claude attribution line or session link in PR bodies.
 - **Merging:** do not merge to `main` unless the user has said to work independently on multiple tasks. In that mode, squash-merge once CI is green and review is clean, then move on to the next ready bead.
