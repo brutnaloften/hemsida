@@ -70,52 +70,82 @@
     }
   ],
   "analysis": {
-    "basis": "178d71eae1733e68",
+    "basis": "9b726cad919ec033",
     "date": "2026-12-26",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Kristdemokraterna lovar att införa en åldersgräns för sociala medier. Löftet hör ihop med att skydda barn från techjättarnas skadliga algoritmer och att ge föräldrar stöd att säga nej. Regeringen har låtit en utredning se över en åldersgräns. Genom tilläggsdirektivet i oktober 2026 flyttades redovisningen från den 14 november 2026 till senast den 31 december 2026.",
+      "text": "Löftet är att Sverige ska få en åldersgräns för sociala medier. Utredningen har föreslagit en ny lag där barn inte får ha inloggad tillgång till sociala medier före det år de fyller 15. Enligt förslaget ska vårdnadshavare inte heller kunna samtycka till tillgång före den åldern. Lagen föreslås få vissa undantag.",
       "affected": [
         {
-          "group": "Barn",
-          "text": "Barn ska skyddas från techjättarnas skadliga algoritmer genom en åldersgräns för sociala medier.",
-          "cites": ["valmanifest-2026-kd"]
+          "group": "Barn under 15 år",
+          "text": "Enligt utredningens förslag får barn inte ha inloggad tillgång till sociala medier före det år de fyller 15.",
+          "cites": ["HEB335"]
         },
         {
-          "group": "Föräldrar",
-          "text": "Föräldrar ska få stöd att säga nej när barn vill använda sociala medier.",
-          "cites": ["valmanifest-2026-kd"]
+          "group": "Vårdnadshavare",
+          "text": "Utredningen föreslår att vårdnadshavare inte ska kunna samtycka till att barn under åldersgränsen får tillgång till sociala medier.",
+          "cites": ["HEB335"]
         },
         {
-          "group": "Techjättar",
-          "text": "Företagen bakom algoritmerna nämns som källan till det som barn ska skyddas från.",
-          "cites": ["valmanifest-2026-kd"]
+          "group": "Influencers",
+          "text": "Enligt en konsultrapport som utredningen återger kan influencers med ung publik få lägre räckvidd och lägre värde i kommersiella samarbeten.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Organisationer, kommuner och regioner",
+          "text": "Aktörer som når barn via sociala medier, till exempel ungdomsmottagningar, kan behöva hitta andra sätt att nå dem, vilket kan kosta.",
+          "cites": ["HEB335"]
         }
       ],
-      "cites": ["valmanifest-2026-kd", "HEB1123"]
+      "cites": ["HEB335"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i direktivet att 91 procent av barn och unga mellan 13 och 18 år använder sociala medier dagligen, och att omkring 51 procent av barnen mellan 9 och 12 år gör det. Utredningen bedömer i sitt delbetänkande att övervägande skäl talar för en åldersgräns, för att skydda barns hälsa, säkerhet och trygghet.",
+          "quote": {
+            "text": "Forskning visar också ett tydligt samband mellan omfattande skärmanvändning och ökad psykisk ohälsa hos unga.",
+            "source": "HDB191",
+            "by": "Regeringen i direktivet 2025"
+          }
+        },
+        "negative": {
+          "text": "Utredningen återger i sitt delbetänkande farhågor från barn- och ungdomsrörelsen och myndigheter om att ett förbud inte följs i praktiken, eftersom barn kan kringgå det. Utredningen skriver också att en åldersgräns aldrig kan vara ett svar på alla risker med barns internetanvändning.",
+          "quote": {
+            "text": "Om det införs en åldersgräns på vissa sociala medier kommer barn enbart att flytta sin digitala närvaro till andra, troligen mindre reglerade plattformar. Det dåliga kommer således inte att försvinna.",
+            "source": "HEB335",
+            "by": "Utredningen i delbetänkandet, om synpunkter från barn i diskussionsgrupper och från barn- och ungdomsrörelsen"
+          }
+        }
+      }
     },
     "ideology": {
       "by": "ai",
-      "liberalism": "En liberal läsning lägger vikt vid individens frihet och vid att barn behöver skydd mot skadliga algoritmer. Spänningen ligger i att en gräns som staten sätter också begränsar valfriheten för både barn och föräldrar.",
-      "conservatism": "Den som utgår från konservativa idéer kan värdera att föräldrar får stöd att säga nej och att familjen ses som en bärande trygghet. Spänningen är att en gräns som staten sätter flyttar en del av ansvaret från familjen till lagen.",
-      "socialism": "En socialistisk läsning kan lägga vikt vid att skydda barn från techjättarnas skadliga algoritmer och att gemensamma regler gäller alla lika. Den kan samtidigt fråga om en åldersgräns räcker för att möta företagens makt.",
-      "ecologism": "Den som utgår från ekologism kan värdera att löftet sätter gränser för en teknik som drivs av företagens vinstintresse. Samtidigt kan den fråga om en åldersgräns når själva algoritmerna eller bara barnens användning av dem."
+      "liberalism": "En liberal läsning lägger vikt vid individens frihet och barns rätt till yttrande och information, och kan se en åldersgräns som ett ingrepp som måste vara väl motiverat. Samtidigt kan skyddet av barns hälsa och trygghet ses som ett godtagbart ändamål.",
+      "conservatism": "Den som utgår från konservatism kan värdera att en åldersgräns skyddar barndomen och stärker föräldrars och samhällets ansvar för de unga. Spänningen ligger i att en lag från staten kan ersätta det omdöme som familjen annars utövar.",
+      "socialism": "En socialistisk läsning kan lyfta fram att gemensamma regler skyddar barn mot plattformar som drivs av vinstintressen och algoritmer. Samtidigt kan barn i utsatta grupper, till exempel med funktionsnedsättning, förlora mötesplatser, vilket kräver samhällets stöd.",
+      "ecologism": "Den som utgår från ekologism kan värdera att gränsen ger barn mer tid till fysisk aktivitet, sömn och möten med andra människor. Spänningen är att barn kan flytta till andra, mindre reglerade plattformar, så att problemet flyttar i stället för att minska."
     }
   },
   "progress": {
-    "basis": "178d71eae1733e68",
+    "basis": "9b726cad919ec033",
     "date": "2026-12-26",
     "by": "ai",
     "model": "claude-sonnet-5-5",
     "done": [],
     "remaining": [
       {
-        "text": "Tilläggsdirektivet innehåller inget förslag om själva åldersgränsen för sociala medier. Det ändrar utredningens redovisningsdatum till den 31 december 2026.",
-        "cites": ["HEB1123"]
+        "text": "Utredningen föreslår en ny lag med en åldersgräns på 15 år. För att löftet ska uppfyllas behöver riksdagen besluta om en lag.",
+        "cites": ["HEB335"]
       },
       {
-        "text": "Tilläggsdirektivet är ingen lag och inför ingen åldersgräns. Det handlar om när utredningen om en åldersgräns på sociala medier ska redovisa sitt uppdrag.",
+        "text": "Utredningen ska i sitt slutbetänkande analysera frågor om digitalt utanförskap och effekter på den personliga integriteten, beroende på vilka metoder för ålderskontroll som finns.",
+        "cites": ["HEB335"]
+      },
+      {
+        "text": "Utredningens övriga delar ska redovisas senast den 31 december 2026 enligt regeringens tilläggsdirektiv. Förlängningen ändrar inte själva uppdraget.",
         "cites": ["HEB1123"]
       }
     ],
