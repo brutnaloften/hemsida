@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { buildIdf, PHRASE_BONUS, stemsOf, widenSearch } from './widen-candidates.ts';
+import {
+  buildIdf,
+  PHRASE_BONUS,
+  stemsOf,
+  WIDEN_BASE_SCORE,
+  widenCandidateScores,
+  widenSearch,
+} from './widen-candidates.ts';
 import type { StoredDocument } from './riksdag-ingest.ts';
 
 function doc(dok_id: string, titel: string, text = '', datum = '2024-01-01'): StoredDocument {
@@ -65,5 +72,13 @@ describe('widenSearch', () => {
     const hits = widenSearch(rich, all, buildIdf(all), new Set(), 5);
     expect(hits.map((h) => h.doc.dok_id)).toEqual(['PROP', 'NOISE']);
     expect(hits[0]!.score).toBeGreaterThanOrEqual(PHRASE_BONUS);
+  });
+});
+
+describe('widenCandidateScores', () => {
+  it('counts down to the base score in rank order, so a score sort keeps the widen ranking', () => {
+    expect(widenCandidateScores(3)).toEqual([12, 11, 10]);
+    expect(widenCandidateScores(1)).toEqual([WIDEN_BASE_SCORE]);
+    expect(widenCandidateScores(0)).toEqual([]);
   });
 });
