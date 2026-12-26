@@ -339,6 +339,7 @@ export function runPrLevelChecks(
   }
   const freshnessPath = 'src/data/freshness.json';
   const pendingPath = `src/data/${term}/reasoning-pending.json`;
+  const ledgerPath = `src/data/${term}/sfs-considered-laws.json`;
   const input: PrCheckInput = {
     changedPaths,
     term,
@@ -352,6 +353,12 @@ export function runPrLevelChecks(
       ? {
           content: safeJsonParse(showAt(root, headRef, pendingPath)),
           knownIds: listPromiseIdsAt(root, headRef, term),
+        }
+      : undefined,
+    consideredLaws: changedPaths.includes(ledgerPath)
+      ? {
+          base: safeJsonParse(showAt(root, baseRef, ledgerPath)) ?? [],
+          head: safeJsonParse(showAt(root, headRef, ledgerPath)),
         }
       : undefined,
   };

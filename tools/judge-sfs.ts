@@ -2,7 +2,7 @@
  * Coverage judge for (promise, law) pairs (hemsida-d8i.3): does the enacted law implement the whole
  * commitment, only part of it, a clearly weaker form, or none of it?
  *   node --experimental-strip-types tools/judge-sfs.ts [--term 2022-2026] [--id-prefix tido-]
- *     [--only <promise-id>] [--ids a,b,c] [--since YYYY-MM-DD] [--limit n] [--name <run>]
+ *     [--only <promise-id>] [--ids a,b,c] [--since YYYY-MM-DD] [--laws k1,k2] [--limit n] [--name <run>]
  *     [--model claude-sonnet-5-5] [--judge claude|api|fake] [--concurrency 4] [--max-cost 15]
  *     [--out-dir tools/out] [--dry-run] [--pairs-from <results.json> [--labels full,partial]]
  *     [--ci-api-billing] [--summary-out <file>] [--promises-root <dir>]
@@ -15,6 +15,10 @@
  * back to this tool's own default of 15.
  * --since restricts pairs to laws reached through a proposition dated on/after it (for CI, where only
  * this run's newly-ingested propositions should be judged); it composes with --ids and --id-prefix.
+ * --laws <sfs keys> (hemsida-8acj) also plans, for every legislative promise of the term regardless of
+ * --ids and --since, the pairs whose law is one of these store keys (`sfs-YYYY-N`): CI passes the laws
+ * newly issued since its last merged run, so a law for a proposition linked in an earlier run is
+ * still judged. `--ids ''` selects no promise, so `--laws` alone decides what is planned.
  * --judge api is billed per token (the Messages API, not the subscription login) and only runs when
  * tools/lib/api-billing.ts's assertCiApiBilling gate passes: --ci-api-billing, env
  * BRUTNA_CI_API_BILLING=1, env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at once — see
@@ -101,6 +105,7 @@ const { values } = parseArgs({
     only: { type: 'string' },
     ids: { type: 'string' },
     since: { type: 'string' },
+    laws: { type: 'string' },
     limit: { type: 'string' },
     name: { type: 'string' },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
@@ -177,10 +182,13 @@ async function run(): Promise<void> {
   };
 
   const promiseDir = resolve(values['promises-root'] ?? root, 'src/data', term, 'promises');
-  const ids = values.ids ? new Set(values.ids.split(',')) : undefined;
+  const ids = values.ids !== undefined ? new Set(values.ids.split(',').filter(Boolean)) : undefined;
+  const laws =
+    values.laws !== undefined ? new Set(values.laws.split(',').filter(Boolean)) : undefined;
+  // With --laws every promise is loaded: a new law may reach one outside --ids (planSfsPairs filters).
   const promises = readdirSync(promiseDir)
     .filter((f) => f.endsWith('.json'))
-    .filter((f) => !ids || ids.has(f.replace(/\.json$/, '')))
+    .filter((f) => !ids || laws || ids.has(f.replace(/\.json$/, '')))
     .sort()
     .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f))));
   const promiseById = new Map(promises.map((p) => [p.id, p]));
@@ -193,6 +201,9 @@ async function run(): Promise<void> {
   // --pairs-from is allowed: a cheap screening run, then the non-none pairs re-judged by a stronger model.
   if (outsideScope && values.recheck) {
     throw new Error('--outside-laws cannot be combined with --recheck');
+  }
+  if (laws && (outsideScope || values['related-laws'])) {
+    throw new Error('--laws cannot be combined with --outside-laws or --related-laws');
   }
   if (values['related-laws'] && (outsideScope || values.recheck)) {
     throw new Error('--related-laws cannot be combined with --outside-laws or --recheck');
@@ -252,6 +263,7 @@ async function run(): Promise<void> {
       idPrefix: values['id-prefix'],
       only: values.only,
       since: values.since,
+      ...(laws ? { ids, laws } : {}),
       limit,
     });
   }

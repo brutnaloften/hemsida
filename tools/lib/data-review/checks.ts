@@ -387,6 +387,9 @@ export interface PrCheckInput {
   freshness?: { base: unknown; head: unknown };
   /** Parsed head `reasoning-pending.json`, when it changed; `undefined` when it did not. */
   reasoningPending?: { content: unknown; knownIds: ReadonlySet<string> };
+  /** Parsed base vs head `sfs-considered-laws.json` (hemsida-8acj), when it changed. A missing base
+   * file is `[]`. */
+  consideredLaws?: { base: unknown; head: unknown };
 }
 
 /**
@@ -484,11 +487,42 @@ function checkReasoningPending(reasoningPending: PrCheckInput['reasoningPending'
   return [];
 }
 
+const isStringArray = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+/** `sfs-considered-laws.json` must stay a JSON array of store keys that only ever grows. */
+function checkConsideredLaws(consideredLaws: PrCheckInput['consideredLaws']): Finding[] {
+  if (!consideredLaws) return [];
+  const { base, head } = consideredLaws;
+  if (!isStringArray(head)) {
+    return [
+      {
+        category: 'other_rule_violation',
+        severity: 'hard',
+        detail: 'sfs-considered-laws.json does not parse as a JSON array of strings',
+      },
+    ];
+  }
+  const kept = new Set(head);
+  const dropped = isStringArray(base) ? base.filter((k) => !kept.has(k)) : [];
+  if (dropped.length > 0) {
+    return [
+      {
+        category: 'other_rule_violation',
+        severity: 'hard',
+        detail: `sfs-considered-laws.json dropped law(s) it had already considered: ${dropped.join(', ')}`,
+      },
+    ];
+  }
+  return [];
+}
+
 /** Runs every PR-level check and returns every finding (not tied to one promise file). */
 export function runPrChecks(input: PrCheckInput): Finding[] {
   return [
     ...checkStagingGuard(input.changedPaths),
     ...checkFreshness(input.term, input.freshness),
     ...checkReasoningPending(input.reasoningPending),
+    ...checkConsideredLaws(input.consideredLaws),
   ];
 }

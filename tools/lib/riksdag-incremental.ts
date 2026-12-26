@@ -3,6 +3,7 @@
  * Everything here is side-effect free and unit tested in `riksdag-incremental.test.ts`; the script itself
  * only wires these to real `execFileSync`/`fs` calls and the `tools/lib/pr.ts` git helpers.
  */
+import { z } from 'zod';
 import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
 
 // ---- staging guard (the single most important correctness property of this pipeline) -----------
@@ -32,6 +33,9 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   // file's own doc comment. Only this pipeline, and only after its own hold-back/revert check,
   // ever advances it.
   /^src\/data\/\d{4}-\d{4}\/reasoning-completeness\.json$/,
+  // hemsida-8acj: the ledger of SFS store keys already considered (`newlyIssuedLaws` below), kept in
+  // git so it only advances when this run's PR is merged.
+  /^src\/data\/\d{4}-\d{4}\/sfs-considered-laws\.json$/,
 ];
 
 /** The subset of `paths` that is NOT one of the two allowed shapes above. */
@@ -155,6 +159,40 @@ export function promiseIdsWithNewPropPairs(
     if (doktypOf(r.document_id) === 'prop') ids.add(r.promise_id);
   }
   return [...ids].sort();
+}
+
+/**
+ * Laws in the SFS store that no earlier run has planned judge-sfs pairs for (hemsida-8acj).
+ * `promiseIdsWithNewPropPairs` plus judge-sfs's `--since` only reach a law through a proposition this
+ * run linked, so a law issued AFTER its proposition was linked in an earlier run was never judged.
+ * The pipeline keeps the store keys it has already considered in a ledger committed next to the
+ * term's promises (`consideredLawsPath`), and judges the rest. The ledger travels inside the PR like
+ * `freshness.json`, so it only moves on `main` when that PR is merged: a PR closed unmerged, a failed
+ * run or a capped one leaves it where it was, and the next run plans the same laws again (from the
+ * judge cache). A term with no ledger yet counts every law in the store as new, which for a new term
+ * is the right answer and otherwise only costs one bounded, capped pass.
+ */
+export function newlyIssuedLaws(
+  current: readonly string[],
+  considered: readonly string[] | undefined,
+): string[] {
+  const seen = new Set(considered ?? []);
+  return [...new Set(current)].filter((k) => !seen.has(k)).sort();
+}
+
+/** The committed ledger of SFS store keys `newlyIssuedLaws` treats as already considered. */
+export function consideredLawsPath(term: string): string {
+  return `src/data/${term}/sfs-considered-laws.json`;
+}
+
+export const consideredLawsSchema = z.array(z.string().min(1));
+
+/** The ledger after a run that judged every pair it planned: the old one plus every law now in the store. */
+export function advanceConsideredLaws(
+  considered: readonly string[] | undefined,
+  current: readonly string[],
+): string[] {
+  return [...new Set([...(considered ?? []), ...current])].sort();
 }
 
 // ---- write-reasoning stragglers (hemsida-hmf2) -------------------------------------------------
