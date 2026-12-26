@@ -75,30 +75,30 @@
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet är att Sverige ska få en åldersgräns för sociala medier. Utredningen har föreslagit en ny lag där barn inte före det år de fyller 15 år får ha inloggad tillgång till onlineplattformar där användare kan hitta och kontakta varandra och dela innehåll med allmänheten. Lagen får vissa undantag, bland annat för dataspel. Utredningen har till den 31 december 2026 på sig att redovisa resten av uppdraget.",
+      "text": "Löftet är att Sverige ska få en åldersgräns för sociala medier. Utredningen har föreslagit en ny lag där barn inte får ha inloggad tillgång till sociala medier före det år de fyller 15. Enligt förslaget ska vårdnadshavare inte heller kunna samtycka till tillgång före den åldern. Lagen föreslås få vissa undantag.",
       "affected": [
         {
           "group": "Barn under 15 år",
-          "text": "Enligt utredningens förslag får barn före det år de fyller 15 inte ha inloggad tillgång till de plattformar som lagen omfattar.",
+          "text": "Enligt utredningens förslag får barn inte ha inloggad tillgång till sociala medier före det år de fyller 15.",
           "cites": ["HEB335"]
         },
         {
-          "group": "Föräldrar",
-          "text": "Utredningen har fått i uppdrag att analysera om vårdnadshavares möjlighet att samtycka till barnets användning av sociala medier ska begränsas.",
-          "cites": ["HDB191"]
+          "group": "Vårdnadshavare",
+          "text": "Utredningen föreslår att vårdnadshavare inte ska kunna samtycka till att barn under åldersgränsen får tillgång till sociala medier.",
+          "cites": ["HEB335"]
         },
         {
           "group": "Influencers",
-          "text": "Utredningen bedömer att influencers med ung publik kan få lägre räckvidd, färre visningar och lägre värde i kommersiella samarbeten.",
+          "text": "Enligt en konsultrapport som utredningen återger kan influencers med ung publik få lägre räckvidd och lägre värde i kommersiella samarbeten.",
           "cites": ["HEB335"]
         },
         {
-          "group": "Kommuner, regioner och organisationer",
-          "text": "Aktörer som i dag når barn via sociala medier, till exempel ungdomsmottagningar, måste enligt utredningen hitta andra sätt att nå dem, vilket kan kosta något.",
+          "group": "Organisationer, kommuner och regioner",
+          "text": "Aktörer som når barn via sociala medier, till exempel ungdomsmottagningar, kan behöva hitta andra sätt att nå dem, vilket kan kosta.",
           "cites": ["HEB335"]
         }
       ],
-      "cites": ["HEB335", "HEB1123", "valmanifest-2026-kd"]
+      "cites": ["HEB335"]
     },
     "perspectives": {
       "by": "ai",
@@ -116,7 +116,7 @@
           "quote": {
             "text": "Om det införs en åldersgräns på vissa sociala medier kommer barn enbart att flytta sin digitala närvaro till andra, troligen mindre reglerade plattformar. Det dåliga kommer således inte att försvinna.",
             "source": "HEB335",
-            "by": "Utredningen i delbetänkandet, om synpunkter från barn- och ungdomsrörelsen"
+            "by": "Utredningen i delbetänkandet, om synpunkter från barn i diskussionsgrupper och från barn- och ungdomsrörelsen"
           }
         }
       }
@@ -137,7 +137,7 @@
     "done": [],
     "remaining": [
       {
-        "text": "Ingen lag om åldersgräns för sociala medier är beslutad. Utredningen föreslår en ny lag med åldersgräns på 15 år, men förslaget är ett utredningsbetänkande och inte en lag.",
+        "text": "Utredningen föreslår en ny lag med en åldersgräns på 15 år. För att löftet ska uppfyllas behöver riksdagen besluta om en lag.",
         "cites": ["HEB335"]
       },
       {
