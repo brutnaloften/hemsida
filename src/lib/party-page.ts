@@ -202,6 +202,31 @@ export function serializePartyQuery(f: PartyFilter, sort: PartySort = 'titel'): 
   return s ? `?${s}` : '';
 }
 
+/** True when the party has both manifesto promises and mid-term pledges, so the kind filter shows. */
+export function hasBothKinds(rows: readonly Pick<PartyRow, 'other'>[]): boolean {
+  return rows.some((r) => r.other) && rows.some((r) => !r.other);
+}
+
+/**
+ * The filter limited to values the sidebar offers for these rows. A value it does not offer (a
+ * verdict, outcome or area without promises, an outcome when no agreement applies, a kind when the
+ * party has only one) would narrow the list behind an option the reader cannot untick.
+ */
+export function offeredFilter(
+  f: PartyFilter,
+  rows: readonly PartyRow[],
+  areas: readonly string[],
+  hasAgreement: boolean,
+): PartyFilter {
+  return {
+    ...f,
+    verdicts: f.verdicts.filter((v) => rows.some((r) => r.verdict === v)),
+    outcomes: hasAgreement ? f.outcomes.filter((o) => rows.some((r) => r.outcome === o)) : [],
+    area: areas.includes(f.area) ? f.area : '',
+    kinds: hasBothKinds(rows) ? f.kinds : [],
+  };
+}
+
 /** Id of the list section on the party page, the target of links into a filtered list. */
 export const PARTY_LIST_ANCHOR = 'loften';
 

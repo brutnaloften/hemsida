@@ -7,6 +7,8 @@ import {
   filterPartyRows,
   groupRows,
   hasActivePartyFilter,
+  hasBothKinds,
+  offeredFilter,
   limitGroups,
   parsePartyQuery,
   partyFacetCounts,
@@ -83,20 +85,12 @@ export default function PartyList({ rows, areas, agreement }: Props) {
   const [sort, setSort] = useState<PartySort>('titel');
   const [loaded, setLoaded] = useState(false);
   // The kind group only appears when the party has both kinds of rows.
-  const bothKinds = rows.some((r) => r.other) && rows.some((r) => !r.other);
+  const bothKinds = hasBothKinds(rows);
 
   // Read the URL once on mount (not in the initial state, to match the server render).
   useEffect(() => {
     const q = parsePartyQuery(window.location.search);
-    // A value the sidebar does not offer (a verdict or area without promises, a kind when the
-    // party has only one) would narrow the list behind an option the reader cannot untick.
-    setFilter({
-      ...q.filter,
-      verdicts: q.filter.verdicts.filter((v) => rows.some((r) => r.verdict === v)),
-      outcomes: agreement ? q.filter.outcomes.filter((o) => rows.some((r) => r.outcome === o)) : [],
-      area: areas.includes(q.filter.area) ? q.filter.area : '',
-      kinds: bothKinds ? q.filter.kinds : [],
-    });
+    setFilter(offeredFilter(q.filter, rows, areas, agreement !== undefined));
     setSort(q.sort);
     setLoaded(true);
     // Props are static build-time data, so the URL is read exactly once.

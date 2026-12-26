@@ -214,10 +214,10 @@ const stages = [
       <h3 class="text-lg font-medium pt-2">Bedömningsskalan</h3>
       <p>
         Siffran vid varje värde är antalet löften som har det just nu, för alla mandatperioder
-        tillsammans.
+        tillsammans.{" "}
         {
           unused.length > 0 &&
-            ` ${joinSwedish(unused.map((v) => `"${VERDICT_LABELS[v]}"`))} finns i skalan men används inte för något löfte just nu.`
+            `${joinSwedish(unused.map((v) => `"${VERDICT_LABELS[v]}"`))} finns i skalan men används inte för något löfte just nu.`
         }
       </p>
       <dl class="space-y-3">
@@ -276,7 +276,7 @@ const stages = [
       </p>
       {expiredRow?.subNote && <p>{expiredRow.subNote}</p>}
       <p>
-        Andelar i procent visar vi bara på ett enskilt partis sida, och bara när partiet har minst
+        Andelar i procent visar vi bara på ett enskilt partis sida, och bara när partiet har minst{" "}
         {number(MIN_SHARE_TOTAL)} vallöften. Vi rangordnar inte partierna efter resultat.
       </p>
     </section>

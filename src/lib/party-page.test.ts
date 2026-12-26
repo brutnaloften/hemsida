@@ -5,7 +5,9 @@ import {
   filterPartyRows,
   groupRows,
   hasActivePartyFilter,
+  hasBothKinds,
   limitGroups,
+  offeredFilter,
   parsePartyQuery,
   partyFacetCounts,
   partyListHref,
@@ -189,6 +191,35 @@ describe('party list query string', () => {
     };
     const qs = serializePartyQuery(f, 'bedomning');
     expect(parsePartyQuery(qs)).toEqual({ filter: { ...f, q: 'skatt' }, sort: 'bedomning' });
+  });
+
+  it('drops URL values the sidebar does not offer for these rows', () => {
+    const rows = [
+      { ...row('a', 'Energi', false, 'broken'), outcome: 'included' as const },
+      row('b', 'Energi'),
+    ];
+    const f = {
+      ...EMPTY_PARTY_FILTER,
+      q: 'kärnkraft',
+      verdicts: ['broken' as const, 'expired' as const],
+      outcomes: ['included' as const, 'not_addressed' as const],
+      area: 'Kriminalpolitik',
+      kinds: ['vallofte' as const],
+    };
+    expect(hasBothKinds(rows)).toBe(false);
+    expect(offeredFilter(f, rows, ['Energi'], true)).toEqual({
+      ...EMPTY_PARTY_FILTER,
+      q: 'kärnkraft',
+      verdicts: ['broken'],
+      outcomes: ['included'],
+    });
+    // Without an agreement no outcome is offered; with both kinds the kind stays.
+    const both = [...rows, row('z', 'Energi', true)];
+    expect(hasBothKinds(both)).toBe(true);
+    const kept = offeredFilter({ ...f, area: 'Energi' }, both, ['Energi'], false);
+    expect(kept.outcomes).toEqual([]);
+    expect(kept.kinds).toEqual(['vallofte']);
+    expect(kept.area).toBe('Energi');
   });
 
   it('links a report card count or area to the list section', () => {
