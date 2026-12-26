@@ -863,6 +863,16 @@ export function withDirOverrides(
 const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abandoned', 'broken']);
 
 /**
+ * `broken` set by a model run (the contrary-decision check, hemsida-fu6g) is not final: if the party
+ * later delivers within the term, the law-backed verdict replaces it and `broken` goes to history,
+ * where the reasoning step reads it to tell the whole story. Nothing else moves it: a rerun that
+ * would only land on `in_progress` or `unassessed` keeps the break.
+ */
+const isAiBroken = (p: PromiseRecord) =>
+  p.verdict.value === 'broken' && p.verdict.assessedBy === 'ai';
+const DELIVERED_AFTER_BREAK: ReadonlySet<string> = new Set(['partially_fulfilled', 'fulfilled']);
+
+/**
  * Returns null when the promise must not be touched or nothing would change.
  *
  * Eligible: `unassessed` promises (Riksdag evidence already there is kept and new documents are
@@ -874,7 +884,18 @@ const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abando
  * list for this promise (`rejected-candidates.json`): they never become evidence, existing entries
  * for them are dropped, and a promise left with no supporting planning evidence stays unassessed.
  */
-export function applyLinks(
+export function applyLinks(promise: PromiseRecord, ...rest: ApplyLinksRest): Applied | null {
+  const applied = applyLinksComputed(promise, ...rest);
+  if (isAiBroken(promise) && !(applied && DELIVERED_AFTER_BREAK.has(applied.verdict.value))) {
+    return null;
+  }
+  return applied;
+}
+
+type ApplyLinksRest =
+  Parameters<typeof applyLinksComputed> extends [unknown, ...infer R] ? R : never;
+
+function applyLinksComputed(
   promise: PromiseRecord,
   rawPairs: readonly JudgedPair[],
   docs: ReadonlyMap<string, StoreDocument>,
@@ -1110,10 +1131,18 @@ export function applyLinks(
     if (o.laws.length > 0) outcome = o;
   }
   const sfsEntries = outcome ? outcome.laws.map(sfsEvidence) : [];
+  // The law that broke the promise (a `contradicts` entry the contrary-decision check wrote) is not
+  // one of this tool's judgements: when a later law delivers the promise it stays, so the timeline
+  // still shows the break.
+  const keptContrarySfs = isAiBroken(promise)
+    ? existingSfs.filter(
+        (e) => e.relevance === 'contradicts' && !sfsEntries.some((x) => x.dok_id === e.dok_id),
+      )
+    : [];
   if (useSfs) {
     evidence = [
       ...otherEvidence,
-      ...[...riksdag, ...sfsEntries].sort(
+      ...[...riksdag, ...sfsEntries, ...keptContrarySfs].sort(
         (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
       ),
     ];
@@ -1615,7 +1644,8 @@ export function applyLinksIneligibility(
   if (promise.verdict.value === 'expired') return 'expired';
   // `unfulfilled`, `abandoned` and `broken` come only from an individual assessment that read the
   // documents (docs/data-model.md); this tool cannot reproduce them, so a rerun keeps them.
-  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return 'unreproducible_verdict';
+  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value) && !isAiBroken(promise))
+    return 'unreproducible_verdict';
   const rerunAi = promise.verdict.assessedBy === 'ai';
   if (!rerunAi && promise.verdict.value !== 'unassessed') return 'not_ai_assessed';
   // A fulfilled / partially_fulfilled verdict is only reproducible from what this tool reads: laws

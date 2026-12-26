@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   buildReasoningPrompt,
+  earlierBreak,
   createApiReasoningJudge,
   createReasoningJudge,
   estimateReasoningCostUsd,
@@ -46,6 +47,30 @@ describe('write-reasoning', () => {
     expect(prompt).toContain('proposition, 2026-03-17');
     expect(prompt).toContain('hela löftet');
     expect(prompt).not.toMatch(/Prop\. \d/);
+  });
+
+  it('tells the whole story of a promise broken earlier, without designations (hemsida-fu6g)', () => {
+    const history = [
+      { value: 'unassessed', reasoning: '', date: '2026-11-25' },
+      {
+        value: 'broken',
+        reasoning: 'Partiet röstade för Bet. 2026/27:KU9 och SFS 2026:1894.',
+        date: '2026-12-26',
+      },
+    ];
+    const brk = earlierBreak(history)!;
+    expect(brk.date).toBe('2026-12-26');
+    expect(brk.reasoning).toBe('Partiet röstade för ett dokument och ett dokument.');
+    const prompt = buildReasoningPrompt({ title: 'T', description: 'D', earlierBreak: brk }, [
+      item,
+    ]);
+    expect(prompt).toContain('bedömdes som brutet 2026-12-26');
+    expect(prompt).not.toMatch(/Bet\. \d|SFS \d/);
+    expect(earlierBreak(history.slice(0, 1))).toBeUndefined();
+    // Unchanged for a promise that was never broken, so no other prompt or cache key moves.
+    expect(
+      buildReasoningPrompt({ title: 'T', description: 'D', earlierBreak: undefined }, [item]),
+    ).toBe(buildReasoningPrompt({ title: 'T', description: 'D' }, [item]));
   });
 
   it('keys on model and prompt', () => {

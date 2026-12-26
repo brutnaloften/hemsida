@@ -20,7 +20,7 @@
  *     still auto-revert-to-empty;
  *   - there is any PR-level finding (the allow-list, `freshness.json`, `reasoning-pending.json`
  *     checks in `./checks.ts`'s `runPrChecks`);
- *   - any file has a `hard` `other_rule_violation` finding (a `broken`/`unfulfilled`/`abandoned`
+ *   - any file has a `hard` `other_rule_violation` finding (an `unfulfilled`/`abandoned`
  *     transition or a verdict downgrade — this pipeline never sets either automatically, so seeing
  *     one means something is off, regardless of what the revert plan would otherwise do with it);
  *   - round > 1 and this round flags a file that an earlier round of the SAME `--apply` loop already

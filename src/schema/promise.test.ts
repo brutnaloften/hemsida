@@ -730,6 +730,35 @@ describe('promiseSchema', () => {
       }
     });
 
+    it("broken is allowed on a contradicting bet with the promise party's own recorded vote", () => {
+      const point = { punkt: '1', rubrik: 'Vilande förslag', votering_id: 'V1' };
+      const bet = (votes: object | undefined, vote_point: object | undefined = point) =>
+        ev('bet', {
+          designation: 'Bet. 2026/27:KU9',
+          relevance: 'contradicts',
+          ...(votes ? { votes } : {}),
+          ...(votes && vote_point ? { vote_point } : {}),
+        });
+      const text = 'Partiet röstade för Bet. 2026/27:KU9.';
+      for (const roles of [{ S: 'opposition' }, { S: 'government' }]) {
+        const p = { parties: ['S'], roles };
+        expect(ok(make('broken', text, [bet({ S: 'yes', M: 'no' })], p))).toBe(true);
+        expect(ok(make('broken', text, [bet({ S: 'no' })], p))).toBe(true);
+        // no vote of the promise party, or only an absent/abstain, or no point: not its own act
+        expect(ok(make('broken', text, [bet({ M: 'yes' })], p))).toBe(false);
+        expect(ok(make('broken', text, [bet({ S: 'abstain' })], p))).toBe(false);
+        expect(ok(make('broken', text, [bet(undefined)], p))).toBe(false);
+        expect(ok(make('broken', 'Partiet röstade för.', [bet({ S: 'yes' })], p))).toBe(false);
+        // still qualifies nothing else
+        expect(ok(make('in_progress', text, [bet({ S: 'yes' })], p))).toBe(false);
+      }
+      const noPoint = { ...bet({ S: 'yes' }) } as Record<string, unknown>;
+      delete noPoint.vote_point;
+      expect(
+        ok(make('broken', text, [noPoint], { parties: ['S'], roles: { S: 'opposition' } })),
+      ).toBe(false);
+    });
+
     it('a government law never breaks an opposition-only promise', () => {
       const law = ev('sfs', { relevance: 'contradicts' });
       for (const type of ['legislative', 'budget']) {

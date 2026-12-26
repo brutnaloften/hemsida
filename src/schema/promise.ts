@@ -604,15 +604,32 @@ function checkVerdictEvidence(
   // very act the promise ruled out, which is naturally tagged `contradicts` whatever its kind: a
   // directive, a proposition or a law. For an opposition-only negative promise only the party's own
   // motion counts, since government acts never break an opposition promise.
-  const contraryActs = p.negative
-    ? hasGoverningParty
-      ? contradicting
-      : oppositionOnly
-        ? contradicting.filter((e) => e.kind === 'mot')
-        : []
-    : hasGoverningParty
-      ? contradicting.filter((e) => e.kind === 'sfs')
-      : [];
+  // A decision (`bet`) that goes against the promise, with the promise party's own recorded vote on
+  // it (yes or no, `vote_point` naming the point), is that party's own act whatever its role
+  // (hemsida-fu6g): the vote, not the government's act, is what breaks the promise. Which way the
+  // vote cuts is read from the document text by the judge and the review; the schema only checks
+  // that the party did vote.
+  const ownVote = contradicting.filter(
+    (e) =>
+      e.kind === 'bet' &&
+      e.vote_point !== undefined &&
+      p.parties.some((x) => {
+        const v = e.votes?.[x as keyof typeof e.votes];
+        return v === 'yes' || v === 'no';
+      }),
+  );
+  const contraryActs = [
+    ...(p.negative
+      ? hasGoverningParty
+        ? contradicting
+        : oppositionOnly
+          ? contradicting.filter((e) => e.kind === 'mot')
+          : []
+      : hasGoverningParty
+        ? contradicting.filter((e) => e.kind === 'sfs')
+        : []),
+    ...ownVote,
+  ];
 
   if (
     value === 'in_progress' &&
@@ -721,7 +738,7 @@ function checkVerdictEvidence(
     // The reasoning has to name the document, a vote's betänkande included.
     if (![...riksdag, ...contraryActs].some((e) => citesDesignation(reasoning, e.designation))) {
       fail(
-        "verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party, or if the promise is negative: any kind with a government or support party, the party's own mot if opposition-only)",
+        "verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party, a bet with the promise party's own recorded vote (votes and vote_point), or if the promise is negative: any kind with a government or support party, the party's own mot if opposition-only)",
       );
     }
   }

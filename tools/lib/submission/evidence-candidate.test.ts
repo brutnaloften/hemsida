@@ -235,13 +235,14 @@ describe('buildSubmissionEvidenceCandidate', () => {
   });
 
   it('an individually assessed verdict yields no_change with reason "unreproducible_verdict"', async () => {
-    // Not through promiseSchema: a valid `broken` needs contrary-vote evidence this test does not need.
+    // `unfulfilled` stays individual; a model-set `broken` is recomputed toward a delivered verdict
+    // (hemsida-fu6g), which apply-links' own tests cover.
     const existing = {
       ...basePromise(),
       verdict: {
-        value: 'broken',
+        value: 'unfulfilled',
         assessedBy: 'ai',
-        reasoning: 'Regeringen har gått emot löftet.',
+        reasoning: 'Regeringen har inte genomfört löftet.',
         date: TODAY,
         history: [],
       },

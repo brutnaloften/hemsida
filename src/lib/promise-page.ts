@@ -100,11 +100,13 @@ export function withoutShownDocuments<T extends { evidence: RiksdagEvidence[] }>
  * pipeline stage without a document. A `not_assessable` promise gets no missing steps: there is
  * nothing to wait for. A contradicting document does not fill its stage, except the law (`sfs`)
  * that does the opposite of a `broken` promise with a government or support party: that law is the
- * contrary act, so no law is waited for. Never invents steps from the verdict.
+ * contrary act, so no law is waited for; likewise a contradicting `bet` with the promise party's own
+ * recorded vote on a `broken` promise. Never invents steps from the verdict.
  */
 export function buildTimelineSteps(
   promise: Pick<PromiseRecord, 'source' | 'evidence'> & {
     roles?: PromiseRecord['roles'];
+    parties?: PromiseRecord['parties'];
     verdict?: Pick<PromiseRecord['verdict'], 'value'>;
     negative?: PromiseRecord['negative'];
   },
@@ -147,9 +149,20 @@ export function buildTimelineSteps(
   const brokenByLaw =
     promise.verdict?.value === 'broken' &&
     Object.values(promise.roles ?? {}).some((r) => r === 'government' || r === 'support');
+  // A contrary decision with the promise party's own recorded vote (hemsida-fu6g) is that party's
+  // act whatever its role, so on a broken promise it fills the decision stage.
+  const brokenByOwnVote = (d: RiksdagEvidence) =>
+    promise.verdict?.value === 'broken' &&
+    d.kind === 'bet' &&
+    d.vote_point !== undefined &&
+    (promise.parties ?? []).some((x) => {
+      const v = d.votes?.[x as keyof NonNullable<typeof d.votes>];
+      return v === 'yes' || v === 'no';
+    });
   const fillsStage = (d: RiksdagEvidence) =>
     d.relevance !== 'contradicts' ||
-    (brokenByLaw && (d.kind === 'sfs' || promise.negative === true));
+    (brokenByLaw && (d.kind === 'sfs' || promise.negative === true)) ||
+    brokenByOwnVote(d);
 
   const missing: TimelineStep[] =
     promise.verdict?.value === 'not_assessable'
@@ -204,6 +217,7 @@ export const REVERT_REASONS: Record<string, string> = {
     'Motiveringen påstod att riksdagen hade fattat ett beslut, men inget av beläggen visar det.',
   date_inconsistency:
     'Datumen på beläggen stämde inte med varandra, eller så saknades ett riktigt datum.',
+  unsupported_broken: 'Beslutet visade inte att partiet självt hade gått emot löftet.',
   other_rule_violation: 'Bedömningen följde inte reglerna för hur vi bedömer löften.',
 };
 

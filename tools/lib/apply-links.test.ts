@@ -145,7 +145,9 @@ describe('applyLinks', () => {
     expect(applyLinks(expired, [pair('P1')], docs, '2026-11-26')).toBeNull();
   });
 
-  it.each(['unfulfilled', 'abandoned', 'broken'] as const)(
+  // An AI `broken` (the contrary check, hemsida-fu6g) is recomputed only toward a delivered verdict:
+  // see "a broken verdict set by the contrary check" below. Here a prop alone keeps it.
+  it.each(['unfulfilled', 'abandoned'] as const)(
     'never recomputes an individually assessed %s verdict, even an AI one',
     (value) => {
       const assessed = {
@@ -963,6 +965,57 @@ describe('applyLinks with SFS', () => {
     expect(r.verdict.value).toBe('in_progress');
     expect(r.later?.map((e) => e.dok_id)).toEqual(['D9']);
     expect(run(sfs)!.later).toBeUndefined();
+  });
+
+  describe('a broken verdict set by the contrary check (hemsida-fu6g)', () => {
+    const against = {
+      kind: 'sfs',
+      dok_id: 'sfs-2026-101',
+      designation: 'SFS 2026:101',
+      title: 'Lag (2026:101) om Y',
+      date: '2026-07-01',
+      url: 'https://svenskforfattningssamling.se/doc/2026101.html',
+      relevance: 'contradicts',
+      note: null,
+    };
+    const brokenBy = (assessedBy?: 'ai') =>
+      promiseSchema.parse({
+        ...base,
+        verdict: {
+          value: 'broken',
+          ...(assessedBy ? { assessedBy } : {}),
+          reasoning: 'Partiet gick emot löftet genom SFS 2026:101.',
+          date: '2026-08-01',
+          history: [{ value: 'unassessed', reasoning: '', date: '2022-10-14' }],
+        },
+        evidence: [against],
+      });
+
+    it('moves on when a later law delivers the promise, keeping the break in history and evidence', () => {
+      const promise = brokenBy('ai');
+      expect(applyLinksIneligibility(promise, undefined, new Set())).toBeNull();
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+      const r = run(sfs, [pair('P1')], promise)!;
+      expect(r.verdict.value).toBe('fulfilled');
+      expect(r.verdict.history.at(-1)).toMatchObject({ value: 'broken', assessedBy: 'ai' });
+      expect(r.evidence.map((e) => (e as { dok_id: string }).dok_id)).toContain('sfs-2026-101');
+      valid(r, promise);
+    });
+
+    it('stays broken when a rerun would only reach in_progress or unassessed', () => {
+      const promise = brokenBy('ai');
+      const pending = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      expect(run(pending, [pair('P1')], promise)).toBeNull();
+      expect(run(pending, [], promise)).toBeNull();
+      expect(applyLinks(promise, [pair('P1')], sdocs, today)).toBeNull();
+    });
+
+    it('never touches a broken verdict that was not set by a model run', () => {
+      const promise = brokenBy();
+      expect(applyLinksIneligibility(promise, undefined, new Set())).toBe('unreproducible_verdict');
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+      expect(run(sfs, [pair('P1')], promise)).toBeNull();
+    });
   });
 
   it('sets fulfilled for a law judged full at high confidence that is in force', () => {
@@ -3264,7 +3317,7 @@ describe('applyLinksIneligibility (shared with explainApplyLinksNoChange, hemsid
     const cases: [typeof base, string | null][] = [
       [{ ...base, type: 'budget' } as typeof base, 'unmanaged_type'],
       [ai('expired'), 'expired'],
-      [ai('broken'), 'unreproducible_verdict'],
+      [ai('abandoned'), 'unreproducible_verdict'],
       [
         { ...base, verdict: { ...base.verdict, value: 'in_progress' } } as typeof base,
         'not_ai_assessed',
