@@ -230,8 +230,8 @@ export function retractionOf(
     const label = verdictLabel(rejection.from_verdict);
     return {
       text: label
-        ? `En AI-modell föreslog bedömningen ”${label}”. Förslaget godkändes inte i den andra granskningen, som också görs av en AI-modell.`
-        : 'En AI-modell föreslog ett belägg för löftet. Förslaget godkändes inte i den andra granskningen, som också görs av en AI-modell.',
+        ? `En AI-modell föreslog bedömningen ”${label}”. En separat AI-granskning underkände förslaget.`
+        : 'En AI-modell föreslog ett belägg för löftet. En separat AI-granskning underkände förslaget.',
       date: rejection.date,
       reasons: rejection.categories.flatMap((c) => REVERT_REASONS[c] ?? []),
     };
@@ -267,8 +267,8 @@ export function reviewRecords(id: string, entries: readonly ReviewHistoryEntry[]
       date: e.date,
       text:
         e.source === 'reviewer_retry'
-          ? 'En andra AI-granskning underkände det första förslaget. Ett omarbetat förslag godkändes.'
-          : 'En andra AI-granskning underkände ett förslag, och förslaget drogs tillbaka.',
+          ? 'En separat AI-granskning underkände det första förslaget till ändring. Ett omarbetat förslag godkändes.'
+          : 'En separat AI-granskning underkände ett förslag till ändring av bedömningen eller beläggen, och förslaget drogs tillbaka.',
       reasons: e.categories.flatMap((c) => REVERT_REASONS[c] ?? []),
       pr:
         e.pr_number === undefined
