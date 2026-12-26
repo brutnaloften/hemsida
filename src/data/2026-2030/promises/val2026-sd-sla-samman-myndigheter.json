@@ -50,5 +50,55 @@
       "relevance": "full",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "61890999e966dc0f",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att regeringen ska slå samman myndigheter. Regeringen föreslog att Bokföringsnämndens uppgifter förs över till Revisorsinspektionen, som byter namn till Myndigheten för redovisning och revision. Två myndigheter blir alltså en. Riksdagen antog lagändringarna, som föreslås gälla från den 1 januari 2027. Myndighetens befintliga uppgifter ska vara oförändrade.",
+      "affected": [
+        {
+          "group": "Revisorsinspektionen",
+          "text": "Revisorsinspektionen tar över Bokföringsnämndens uppgifter och byter namn till Myndigheten för redovisning och revision.",
+          "cites": ["HE0317", "HE01NU7"]
+        },
+        {
+          "group": "Bokföringsnämnden",
+          "text": "Bokföringsnämndens uppgifter förs över till och inordnas i Revisorsinspektionen.",
+          "cites": ["HE0317", "HE01NU7"]
+        },
+        {
+          "group": "Revisorer och revisionsbolag",
+          "text": "Auktoriserade och godkända revisorer samt registrerade revisionsbolag berörs av namnbytet, som enligt regeringen inte bör ge dem några kostnader.",
+          "cites": ["HE0317"]
+        },
+        {
+          "group": "Bokföringsskyldiga företag",
+          "text": "Bokföringsskyldiga företag och organisationer berörs av namnbytet, som enligt regeringen inte bör ge dem några kostnader.",
+          "cites": ["HE0317"]
+        }
+      ],
+      "cites": ["HE0317", "HE01NU7", "valmanifest-2026-sd"]
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HE0317",
+      "figures": [],
+      "notes": [
+        "Namnbytet bedöms ge Myndigheten för redovisning och revision engångskostnader, till exempel för omskyltning och ändring av informations- och kommunikationsmaterial.",
+        "Regeringen bedömer att kostnaderna är begränsade och ryms inom befintliga ekonomiska ramar.",
+        "Namnbytet bedöms inte medföra några kostnader för andra aktörer, som revisorer, revisionsbolag, bokföringsskyldiga företag och organisationer.",
+        "Remissinstanserna tillstyrker bedömningen eller har inget att invända mot den."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att en tydligare och mindre statsapparat kan ge förutsägbara regler för företag och enskilda. Samtidigt kan den fästa avseende vid att samla normering och tillsyn i en myndighet, eftersom makt då koncentreras.",
+      "conservatism": "Den som utgår från konservativa tankar kan värdera en ordnad och ändamålsenlig statsförvaltning där ansvaret är tydligt. Samtidigt kan hen vilja värna etablerade institutioner med lång erfarenhet, och en sammanslagning ändrar en sådan ordning.",
+      "socialism": "En socialistisk läsning kan värdera att en stark offentlig tillsyn över revision och redovisning stärks och blir tydligare. Den kan samtidigt fråga om en sammanslagning som motiveras med färre myndigheter och effektivitet påverkar offentlig kapacitet och insyn.",
+      "ecologism": "Den som utgår från ekologism kan se värde i att hållbarhetsrapportering och finansiell rapportering samlas hos en myndighet med gemensam kunskap. Samtidigt kan hen undra om sammanslagningen i sig ger något för miljön, eftersom förslaget handlar om organisation."
+    }
+  }
 }

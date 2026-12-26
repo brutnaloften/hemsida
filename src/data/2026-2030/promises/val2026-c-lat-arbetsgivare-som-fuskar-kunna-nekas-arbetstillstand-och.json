@@ -58,5 +58,101 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "5857061e93102275",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller arbetsgivare som fuskar. De ska kunna nekas arbetstillstånd och uteslutas från upphandlingar och stöd. Regeringen har föreslagit ett nytt brott, olaga nyttjande av tjänst. Det gäller den som använder en tjänst som utförs av en person utsatt för människohandel eller människoexploatering, och straffet är högst fyra års fängelse. Upphandlande myndigheter ska enligt förslaget utesluta en leverantör som är dömd för vissa brott genom en dom som fått laga kraft. Riksdagens justitieutskott har föreslagit att riksdagen antar ändringarna i upphandlingslagarna.",
+      "affected": [
+        {
+          "group": "Leverantörer",
+          "text": "Företag som deltar i upphandlingar kan uteslutas om de enligt en dom som fått laga kraft är dömda för de brott som lagen räknar upp.",
+          "cites": ["HD03313"]
+        },
+        {
+          "group": "Upphandlande myndigheter",
+          "text": "Myndigheterna ska utesluta en leverantör när de får kännedom om en sådan dom, genom kontroll eller på annat sätt.",
+          "cites": ["HD03313"]
+        },
+        {
+          "group": "Seriösa företag",
+          "text": "Regeringen bedömer att användning av exploaterad arbetskraft snedvrider konkurrensen och försämrar möjligheterna för seriösa företag.",
+          "cites": ["HD03313"]
+        },
+        {
+          "group": "Personer utsatta för människohandel",
+          "text": "Det nya brottet ska minska efterfrågan på tjänster som utförs av personer som utnyttjas, vilket regeringen bedömer kan minska antalet som utsätts.",
+          "cites": ["HD03313", "HE01JuU9"]
+        }
+      ],
+      "cites": ["HD03313", "HE01JuU9", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen föreslog i september 2026 ett nytt brott, olaga nyttjande av tjänst, med fängelse i högst fyra år. Samtidigt föreslog den ändringar i de tre upphandlingslagarna, så att en upphandlande myndighet ska utesluta en leverantör som enligt en dom som fått laga kraft är dömd för vissa brott. Riksdagens justitieutskott tillstyrkte ändringarna i november 2026. Det motsvarar löftet om att arbetsgivare som fuskar ska kunna uteslutas från upphandlingar."
+        },
+        "negative": {
+          "text": "Löftet gällde arbetsgivare som fuskar, i vid mening, och nämnde både arbetstillstånd, upphandlingar och stöd. De lagändringar som riksdagen behandlade rör uteslutning från upphandlingar. Uteslutningen gäller bara den som har en dom som fått laga kraft för vissa brott, och det nya brottet träffar den som nyttjar tjänster från personer som utsatts för människohandel eller människoexploatering. Det är en smalare krets än arbetsgivare som fuskar i allmänhet."
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD03313",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att straffbestämmelsen om olaga nyttjande av tjänst kan leda till ett sundare företagsklimat, eftersom incitamenten för att använda exploaterad arbetskraft minskar.",
+        "Kostnader och administrativ börda för företag och myndigheter att ta fram utbildning och rutiner bedöms vara begränsade.",
+        "Om fler fall av människohandel upptäcks kan kommunernas kostnader öka, men regeringen bedömer att kommunerna inte behöver tillföras medel enligt finansieringsprincipen.",
+        "Regeringen bedömer att brottet kan minska efterfrågan på exploaterad arbetskraft och ge positiva konsekvenser för brottsbekämpningen och arbetet med stöd till brottsoffer."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att seriösa företag får konkurrera på lika villkor och att uteslutning bygger på en dom som fått laga kraft. Samtidigt kan den väga in att nya rutiner och skyldigheter läggs på företag och myndigheter.",
+      "conservatism": "Den som utgår från ordning och ansvar kan värdera att följderna knyts till ett straffbart handlande och till en dom. En spänning är hur ett nytt brott förhåller sig till redan gällande straffbestämmelser som ocker och arbetsmiljöbrott.",
+      "socialism": "En socialistisk läsning lägger vikt vid att personer som utnyttjas som arbetskraft skyddas och att efterfrågan på exploaterad arbetskraft minskar. Den kan samtidigt fråga hur långt skyddet räcker när uteslutning förutsätter en dom.",
+      "ecologism": "Den som utgår från ekologism kan värdera att offentlig upphandling används för att styra mot ansvarsfull produktion och ett hållbart samhälle. Samtidigt gäller förslaget människohandel och arbetsvillkor, inte hur naturresurser används."
+    }
+  },
+  "progress": {
+    "basis": "5857061e93102275",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Regeringen föreslår ändringar i upphandlingslagarna. En upphandlande myndighet ska utesluta en leverantör som en dom som fått laga kraft visar är dömd för vissa brott.",
+        "cites": ["HD03313"]
+      },
+      {
+        "text": "Utskottet föreslår att riksdagen antar ändringarna i lagen om offentlig upphandling, lagen om upphandling inom försörjningssektorerna och lagen om upphandling av koncessioner.",
+        "cites": ["HE01JuU9"]
+      },
+      {
+        "text": "Förslaget innehåller ett nytt brott, olaga nyttjande av tjänst, med fängelse i högst fyra år. Brottet gäller den som nyttjar en tjänst utförd av en person som utsatts för människohandel eller människoexploatering.",
+        "cites": ["HE01JuU9"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Förslagen innehåller ingen regel om att arbetsgivare som fuskar ska kunna nekas arbetstillstånd. Den delen av löftet ändras inte jämfört med läget när löftet gavs.",
+        "cites": ["HD03313", "HE01JuU9"]
+      },
+      {
+        "text": "Förslagen innehåller ingen regel om att arbetsgivare som fuskar ska uteslutas från offentliga stöd. Den delen av löftet ändras inte jämfört med läget när löftet gavs.",
+        "cites": ["HD03313", "HE01JuU9"]
+      },
+      {
+        "text": "Uteslutning från upphandling gäller den som en dom som fått laga kraft visar är dömd för vissa brott. Förslagen gäller inte arbetsgivare som fuskar på andra sätt.",
+        "cites": ["HD03313"]
+      }
+    ],
+    "against": []
+  }
 }

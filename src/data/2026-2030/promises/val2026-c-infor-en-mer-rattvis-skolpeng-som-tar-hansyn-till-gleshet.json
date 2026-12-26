@@ -48,5 +48,113 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "4f4d288d7d440827",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en skolpeng som tar större hänsyn till gleshet och små elevunderlag, så att små skolor med goda resultat inte tvingas lägga ner. En statlig utredning om gymnasieskolan föreslår att kommuner ska kunna lämna villkorade belopp, alltså högre ersättning för viss verksamhet. Utredningen bedömer att en bindande skolpengsnorm inte bör införas nu och utreder i stället en vägledande norm.",
+      "affected": [
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna skulle få möjlighet att lämna en högre ersättning för viss verksamhet genom villkorade belopp, och en bindande norm skulle ha tvingat dem att öka resurserna till skolor under normen.",
+          "cites": ["HEB365"]
+        },
+        {
+          "group": "Enskilda huvudmän",
+          "text": "Enskilda huvudmän som driver resursskolor kan få tydligare villkor för när en utökad ersättning betalas ut.",
+          "cites": ["HEB365"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB365"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i sitt valmanifest att skolan är en förutsättning för levande lokalsamhällen och att en skolpeng som tar hänsyn till gleshet och små elevunderlag ska hindra att skolor med goda resultat tvingas lägga ner. Partiet pekar på att regelverket är byggt för stora skolor och att det gör det svårare att driva landsbygdsskolor. Enligt manifestet ska skolan finnas nära barnen och hålla hög kvalitet i hela landet.",
+          "quote": {
+            "text": "När skolan försvinner så börjar utflyttningen från bygden. På många håll i landsbygderna är det svårare att rekrytera behöriga lärare, resultaten är lägre och hotet om nedläggning ständigt närvarande.",
+            "source": "valmanifest-2026-c",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "En statlig utredning om resursfördelning till gymnasieskolan varnar för att ett statligt system som fördelar skolpeng efter mätbara strukturella förutsättningar kan bli för trubbigt. Utredningen återger här kritik från Expertgruppen för studier i offentlig ekonomi (ESO). Enligt utredningen visar de kommuner som hamnar under en nationell norm både höga och låga resultat, och det är därför svårt att motivera den med kvalitetsskäl.",
+          "quote": {
+            "text": "Enligt ESO riskerar därför ett statligt finansieringssystem att bli för ”trubbigt”, när det inte kan ta hänsyn till alla olika lokala förhållanden.",
+            "source": "HEB365",
+            "by": "Utredningen, som återger ESO"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Den statliga utredningen från oktober 2026 om resursfördelning till gymnasieskolan har prövat en justering för gleshet i riksprislistan, som ska fungera som en vägledande norm. Den föreslår också villkorade belopp. Därmed finns ett underlag som tar upp gleshet i hur skolpengen fördelas.",
+          "quote": {
+            "text": "Utifrån utredningens direktiv om att normen ska ta hänsyn till huvud- männens strukturella förutsättningar och behov har utredningen, utöver en justering för gleshet och löneläge, också övervägt två alter- nativa modeller för att justera riksprislistan efter elevernas socio- ekonomiska förutsättningar.",
+            "source": "HEB365",
+            "by": "Utredningen i SOU 2026:65"
+          }
+        },
+        "negative": {
+          "text": "Utredningen gäller bara gymnasieskolan, medan löftet gäller skolpengen i stort. Den avråder dessutom från en bindande skolpengsnorm och förordar en vägledande norm. En vägledande norm ger kommunerna ingen skyldighet att ta hänsyn till gleshet och små elevunderlag, vilket är mindre bindande än löftet om en skolpeng som gör det.",
+          "quote": {
+            "text": "Utredningens sammantagna bedömning är att en bindande norm inte bör införas inom gymnasieskolan. Nyttan av en bindande norm i förhållande till målet en ökad likvärdighet i gymnasieskolan är be- gränsad, eftersom det inte finns ett tydligt samband mellan mängden resurser och kvalitet.",
+            "source": "HEB365",
+            "by": "Utredningen i SOU 2026:65"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB365",
+      "figures": [
+        {
+          "value": "1,2",
+          "unit": "miljarder kronor",
+          "text": "Kostnadsökning om alla kommuner under normen skulle följa riksprislistans nivåer, ett scenario utredningen inte bedömer som troligt.",
+          "quote": "skulle det innebära en kostnadsökning om 1,2 miljarder kronor. Detta är dock ett scenario som utredningen inte bedömer är troligt"
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att villkorade belopp påverkar riksprislistans nivåer mycket marginellt, eftersom volymen strukturbidrag som kan flyttas över är begränsad.",
+        "Strukturbidrag för skolor i glesbygd lämnas enligt utredningen till en liten andel elever, trots att de ibland är mer än en dubblering av ersättningen.",
+        "Villkorade belopp kan initialt leda till fler överklaganden, men på sikt kan tydligare regler ge färre oklarheter och mindre belastning på rättsväsendet.",
+        "Eftersom normen med omfördelning är vägledande går det enligt utredningen inte att veta vilka kostnadskonsekvenser den får totalt sett."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att kommuner får större frihet att lämna högre ersättning där förutsättningarna kräver det, och att en bindande norm undviks. Spänningen är att ersättningen kan bli olika beroende på var eleven bor.",
+      "conservatism": "Den som utgår från konservativa tankar kan värdera att små skolor bär lokalsamhällen och att kommunernas självstyrelse bevaras. Samtidigt kan man se en spänning i att nya villkor och regler ändrar etablerade ordningar för hur skolor finansieras.",
+      "socialism": "En socialistisk läsning kan lägga vikt vid att resurser fördelas efter behov så att elever får likvärdig utbildning oavsett var de bor. Spänningen är att en vägledande norm och villkorade belopp binder kommunerna svagare än en bindande norm.",
+      "ecologism": "Den som utgår från ekologism kan värdera att skolor nära eleverna kan korta resor och stärka lokala samhällen. Spänningen är att små enheter kostar mer per elev, vilket kan vägas mot hur samhällets resurser används."
+    }
+  },
+  "progress": {
+    "basis": "4f4d288d7d440827",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [],
+    "remaining": [
+      {
+        "text": "Utredningen ändrar inte skolpengen jämfört med läget när löftet gavs. Den föreslår ingen bindande skolpeng som tar hänsyn till gleshet och små elevunderlag.",
+        "cites": ["HEB365"]
+      },
+      {
+        "text": "Utredningen bedömer att en bindande skolpengsnorm inte bör införas i gymnasieskolan. Den ser nyttan som begränsad och pekar på ett stort ingrepp i den kommunala självstyrelsen.",
+        "cites": ["HEB365"]
+      },
+      {
+        "text": "Utredningen har utrett en vägledande norm i stället för en bindande. Kommunerna behöver därmed inte följa en justering för gleshet.",
+        "cites": ["HEB365"]
+      }
+    ],
+    "against": []
+  }
 }

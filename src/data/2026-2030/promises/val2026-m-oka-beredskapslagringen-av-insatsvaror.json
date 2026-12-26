@@ -58,5 +58,82 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "139145c566e76231",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att staten ska ha större lager av viktiga varor som drivmedel, medicinsk utrustning och livsmedel, så att samhället klarar en kris eller ett krig. Enligt budgetpropositionen har staten gett regionerna 186 miljoner kronor till läkemedelslager och 557 miljoner kronor till medicintekniska produkter, skyddsutrustning och livsmedel för medicinska ändamål. Socialstyrelsen får köpa in utrustning för högst 800 miljoner kronor. Enligt utredningen har riksdagspartierna dessutom 2025 enats om upp till 50 miljarder kronor för civilt försvar under 2026–2034, främst till lagerhållning av livsmedel, läkemedel och drivmedel.",
+      "affected": [
+        {
+          "group": "Regioner",
+          "text": "Regionerna har fått statliga medel för att lagerhålla läkemedel och sjukvårdsprodukter och har enligt Socialstyrelsen tagit ytterligare steg i sin lagerhållning.",
+          "cites": ["HE031d11"]
+        },
+        {
+          "group": "Företag",
+          "text": "Företag kan komma att teckna beredskapsavtal med staten, och utredningen utgår från att företagens större medverkan över tid kräver viss statlig finansiering.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommuner har fått statsbidrag för beredskap och har bland annat köpt förbrukningsartiklar för lagerhållning inom hälso- och sjukvård och socialtjänst.",
+          "cites": ["HE031d11"]
+        }
+      ],
+      "cites": ["HE031d11", "HEB368", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen skriver i budgetpropositionen att staten och SKR i december 2025 ingick överenskommelser om försörjningsberedskap. Regionerna fick 557 miljoner kronor för att stärka lagerhållningen av medicintekniska produkter, personlig skyddsutrustning och livsmedel för medicinska ändamål. Socialstyrelsen har dessutom fått i uppdrag att köpa in varor till statliga lager. Utredningen om privat-offentlig samverkan beskriver att cirka sju miljarder kronor har fördelats i budgeten för 2026 till bland annat beredskapslagring av livsmedel och måltider.",
+          "quote": {
+            "text": "Inom ramen för överenskommelsen om försörjningsberedskap för läkemedel har staten tilldelat regionerna 186 miljoner kronor för att stärka lagerhållningen av läkemedel.",
+            "source": "HE031d11",
+            "by": "Regeringen i budgetpropositionen"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller drivmedel, medicinsk utrustning och livsmedel. De lagerinsatser som budgetpropositionen beskriver gäller sjukvårdsprodukter och livsmedel för medicinska ändamål. Socialstyrelsens egna inköp till statliga lager är avgränsade till vissa varor och ett högsta belopp. I kommunernas beredskapsbidrag gick 5 procent av de fördelade medlen till utrustning och material för lagerhållning, medan 58 procent gick till personal.",
+          "quote": {
+            "text": "Socialstyrelsen har fortsatt sitt uppdrag (regleringsbrevet för 2026 avseende Socialstyrelsen) att köpa in sjukvårdsprodukter som behövs för traumavård och sådan CBRN-utrustning som bör finnas i lager som staten ansvarar för till ett värde av högst 800 miljoner kronor.",
+            "source": "HE031d11",
+            "by": "Regeringen i budgetpropositionen"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att staten tar ansvar för trygghet i kriser och att företag kan delta frivilligt genom avtal. Spänningen ligger i att stora statliga lager och medel kan driva ut marknaden och belasta skattebetalarna.",
+      "conservatism": "Den som utgår från konservativ tradition kan värdera förutseende och ett samhälle som klarar svåra tider genom att ha förnödenheter i reserv. Samtidigt kan det finnas en spänning mellan statens vilja att lagra mycket och försiktighet med stora utgifter.",
+      "socialism": "En socialistisk läsning kan lägga vikt vid att gemensamma lager av läkemedel och sjukvårdsprodukter skyddar alla invånare lika. En spänning är hur kostnader och ansvar fördelas mellan stat, regioner, kommuner och företag, och om företagen styr för mycket.",
+      "ecologism": "Den som utgår från ekologism kan värdera att ett samhälle blir mer motståndskraftigt och mindre sårbart för störda leveranskedjor. En spänning är att stora lager av drivmedel och varor kräver resurser och kan binda samhället vid en fossil och resurskrävande ordning."
+    }
+  },
+  "progress": {
+    "basis": "139145c566e76231",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [],
+    "remaining": [
+      {
+        "text": "Dokumenten visar ingen ökning av beredskapslagren jämfört med läget när löftet gavs. Regeringen beskriver fortsatta låneramar och redan ingångna överenskommelser, inte större lager.",
+        "cites": ["HE031d11"]
+      },
+      {
+        "text": "Propositionen föreslår att riksdagen godkänner en investeringsplan för 2027–2029, men anger ingen ny mängd eller nivå för lagerhållning av drivmedel, medicinsk utrustning eller livsmedel.",
+        "cites": ["HE031d11"]
+      },
+      {
+        "text": "Utredningen om privat-offentlig samverkan lämnar förslag om samverkan mellan företag och stat och om beredskapsavtal, men föreslår ingen ökning av de statliga lagren av drivmedel eller livsmedel.",
+        "cites": ["HEB368"]
+      }
+    ],
+    "against": []
+  }
 }

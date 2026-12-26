@@ -68,5 +68,100 @@
       "relevance": "full",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "4b70d5e48475e6a3",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet säger att vattenförvaltningen, alltså det system där staten sätter och följer upp krav på kvaliteten i sjöar, vattendrag och kustvatten, ska ses över samtidigt som vattenkraftens miljöanpassning stärks. En utredning föreslår bland annat att miljökvalitetsmålen utgår från god status, att kommunernas roll förtydligas och att Havs- och vattenmyndigheten kan anpassa mål efter en begäran. En annan utredning gäller kraven på vattenmiljön i Natura 2000-områden.",
+      "affected": [
+        {
+          "group": "Ägare till vattenkraftverk",
+          "text": "Företag, kommuner och privatpersoner äger kraftverk som påverkas, och utredningen bedömer att förslagen kan förkorta och effektivisera handläggningen för kraftverk som ansöker om omprövning.",
+          "cites": ["HEB371", "HEB370d2"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Utredningen föreslår att kommunernas roll förtydligas så att de blir mer delaktiga i det vattenförvaltningsarbete som staten ansvarar för.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Länsstyrelserna",
+          "text": "Länsstyrelserna arbetar i dag med att koppla bevarandemålen för Natura 2000-områden till vattenförvaltningen, ett arbete som utredningen beskriver som resurskrävande.",
+          "cites": ["HEB371"]
+        },
+        {
+          "group": "Havs- och vattenmyndigheten",
+          "text": "Myndigheten är föreskrivande och samordnande inom vattenförvaltningen och behöver enligt förslaget uppdatera föreskrifter och vägledningar.",
+          "cites": ["HEB371"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB370", "HEB370d2", "HEB371"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Två statliga utredningar har lämnat betänkanden i december 2026. Den från 16 december går igenom hela vattenförvaltningen. Den föreslår bland annat att kommunernas roll förtydligas och att samverkan vid omprövningen av vattenkraftens miljövillkor begränsas till en översyn av statusklassificeringen. Det knyter an till löftet, som kopplar översynen till vattenkraftens miljöanpassning. Utredningen beskriver här hur dagens system fungerar.",
+          "quote": {
+            "text": "Som vi har beskrivit i bland annat avsnitt 11.5.3 innebär den nuvarande svenska regleringen i stället att mycket stor vikt läggs vid administrativt arbete med att fastställa normer för varje vattenförekomst, inte sällan utifrån ett bristfälligt underlag. Samtidigt är kopplingen till de åtgärder som krävs för att uppnå normerna både svag och oklar.",
+            "source": "HEB370d2",
+            "by": "Utredningen i betänkandet från 16 december 2026"
+          }
+        },
+        "negative": {
+          "text": "Betänkandet från 8 december 2026 gäller en avgränsad del av vattenförvaltningen, nämligen vattenmiljökrav i Natura 2000-områden. Utredningen skriver att förslaget bara gäller ytvatten, så grundvatten ligger utanför. Det är därmed smalare än löftet om att se över vattenförvaltningen som helhet.",
+          "quote": {
+            "text": "Utredningens förslag innebär att de krav på ytvattenmiljöns kvalitet som behövs för att tillgodose bevarandemålens ekologiska behov inte längre ska regleras genom miljökvalitetsnormer.",
+            "source": "HEB371",
+            "by": "Utredningen i betänkandet från 8 december 2026"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid enklare och mer förutsägbara regler för dem som söker tillstånd, och vid att verksamheter och kommuner kan begära att mål anpassas. Spänningen är att kraven blir mindre samlade, så det kan bli otydligare vilka krav en verksamhet ska följa.",
+      "conservatism": "Den som utgår från konservatism kan värdera att vattenkraftens funktion, kulturmiljöer och landsbygdens livskraft värnas och att kommuner och myndigheter får tydliga roller. En spänning är att ett ändrat system kan rubba arbetssätt som myndigheterna redan har.",
+      "socialism": "En socialistisk läsning lägger vikt vid att vattenmiljön är en gemensam resurs som staten och kommunerna ansvarar för, och att kommunerna görs mer delaktiga. Spänningen gäller om enklare prövning för kraftverksägare får större vikt än det gemensamma intresset av god vattenmiljö.",
+      "ecologism": "Den som utgår från ekologism kan värdera att god status blir utgångspunkten för miljökvalitetsmålen i vattenförekomsterna. Samtidigt kan enklare prövning och möjligheten till mindre stränga mål dra åt andra hållet för vattenmiljöns långsiktiga skydd."
+    }
+  },
+  "progress": {
+    "basis": "4b70d5e48475e6a3",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "En statlig utredning har gått igenom hur vattendirektivet genomförs i Sverige och lämnat förslag som ska ge enklare prövning. Den utgår från hur vattenförvaltningen fungerar i dag.",
+        "cites": ["HEB370", "HEB370d2"]
+      },
+      {
+        "text": "Utredningen föreslår att kravet på god status för vattenförekomster slås fast på förordningsnivå. Den vill också förtydliga kommunernas roll i vattenförvaltningen.",
+        "cites": ["HEB370d2"]
+      },
+      {
+        "text": "Utredningen föreslår att samverkan vid omprövning av vattenkraft inte längre ska omfatta en översyn av miljökvalitetsnormerna. Samverkan ska gälla statusklassificeringen.",
+        "cites": ["HEB370", "HEB370d2"]
+      },
+      {
+        "text": "En andra utredning har granskat hur vattenmiljökrav för Natura 2000-områden genomförs. Den föreslår att kraven på ytvattnets kvalitet anges i bevarandeplaner i stället för i miljökvalitetsnormer.",
+        "cites": ["HEB371"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Dokumenten innehåller förslag till nya regler men visar inget beslut om att ändra vattenförvaltningen. Ingen regeländring framgår av dem.",
+        "cites": ["HEB370", "HEB371"]
+      },
+      {
+        "text": "Utredningen om Natura 2000 föreslår regler för ytvatten och omfattar inte grundvatten. Där kan särskilda kvalitetskrav fastställas på nuvarande sätt.",
+        "cites": ["HEB371"]
+      }
+    ],
+    "against": []
+  }
 }

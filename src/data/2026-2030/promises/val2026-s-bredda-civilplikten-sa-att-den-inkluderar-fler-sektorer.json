@@ -50,5 +50,44 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "701821be177a66fa",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att civilplikten, alltså skyldigheten att tjänstgöra i det civila försvaret, ska gälla fler samhällsområden. Valprogrammet nämner bland annat infrastruktur, sjukvård, dricksvatten och el- och livsmedelsförsörjning och vill att näringslivet engageras i totalförsvaret. Riksdagen har antagit lagändringar som ställer tydligare krav på bland andra Riksbanken och betalningsföretag att ha en bemannad krigsorganisation. Totalförsvarets plikt- och prövningsverk får också begära in uppgifter om utbildning och kompetens för att hitta lämpliga personer. Lagändringarna föreslås börja gälla den 1 januari 2027.",
+      "affected": [
+        {
+          "group": "Bemanningsansvariga",
+          "text": "Statliga myndigheter, kommuner, regioner och vissa enskilda aktörer ska registrera de totalförsvarspliktiga som placerats i deras krigsorganisation.",
+          "cites": ["HE01FöU3"]
+        },
+        {
+          "group": "Riksbanken och betalningsföretag",
+          "text": "De får tydligare krav på att ha en planerad och bemannad krigsorganisation.",
+          "cites": ["HE01FöU3"]
+        },
+        {
+          "group": "Totalförsvarspliktiga",
+          "text": "Uppgifter om deras utbildning och kompetens kan begäras in för att identifiera vem som passar för civilplikt och värnplikt, och säkerhetsprövningen av civilpliktiga ändras.",
+          "cites": ["HE01FöU3"]
+        },
+        {
+          "group": "Näringslivet",
+          "text": "Valprogrammet ser det som en huvuduppgift att engagera näringslivet i totalförsvaret, och näringsidkare kan bli ombedda att lämna uppgifter om personalens kompetens.",
+          "cites": ["valmanifest-2026-s", "HE01FöU3"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HE01FöU3"]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att samhällets säkerhet kan motivera gemensamma skyldigheter när fler sektorer ska kunna bemannas i kris. Samtidigt ser den en spänning i att staten får utökade möjligheter att begära in uppgifter om enskilda och styra vem som ska tjänstgöra.",
+      "conservatism": "Den som utgår från konservatism kan värdera att civilplikten stärker samhällets motståndskraft och bygger på tanken om plikt mot landet. Samtidigt kan hen se en spänning i att nya krav på kommuner, regioner och företag ändrar ansvar som vuxit fram över tid.",
+      "socialism": "En socialistisk läsning kan värdera att samhället gemensamt bygger ut det civila försvaret så att sjukvård, el och dricksvatten skyddas. Den ser också en spänning i vem som bär kostnaderna, eftersom kommuner och regioner kan behöva full ersättning från staten.",
+      "ecologism": "Den som utgår från ekologism kan värdera att grundläggande funktioner som dricksvatten, el och livsmedelsförsörjning får ett starkare skydd och bättre uthållighet. En spänning är att satsningar på beredskap och personal kan konkurrera om resurser med andra långsiktiga mål."
+    }
+  }
 }

@@ -78,5 +78,107 @@
       "relevance": "partial",
       "note": "Följdändring i riksdagsordningen: hur riksdagen kan skilja en ledamot från uppdraget, till exempel i styrelsen för den myndighet som administrerar domstolarna."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "0ac9885ef6709208",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en ändring i regeringsformen, en av Sveriges grundlagar, så att politiker får svårare att styra domstolarna. Riksdagen har antagit ändringen. Den myndighet som administrerar domstolarna ska ledas av en styrelse där en majoritet av ledamöterna är domare. Regeringsformen ska ange hur många justitieråd de högsta domstolarna har och ha nya regler om avgångsskyldighet på grund av ålder för ordinarie domare. Myndigheter under regeringen ska inte längre kunna utöva tillsyn över domstolarnas rättskipande verksamhet. Det blir också svårare att ändra grundlagarna. Ändringarna gäller från 1 april 2027.",
+      "affected": [
+        {
+          "group": "Domare",
+          "text": "Ordinarie domare får regler om avgångsskyldighet på grund av ålder i regeringsformen, och en majoritet av ledamöterna i styrelsen för domstolsadministrationen ska vara domare.",
+          "cites": ["HE01KU4", "HC03165"]
+        },
+        {
+          "group": "Regeringen",
+          "text": "Regeringens möjligheter att styra den centrala domstolsadministrationen genom föreskrifter i förordning och uppdrag begränsas.",
+          "cites": ["HC03165"]
+        },
+        {
+          "group": "Riksdagens ombudsmän och Riksrevisionen",
+          "text": "De får som enda myndigheter utöva tillsyn över eller granska domstolarnas rättskipande verksamhet, vilket de redan kan i dag.",
+          "cites": ["HC03165"]
+        },
+        {
+          "group": "Riksdagen",
+          "text": "Riksdagen får högre krav för att ändra grundlagarna, bland annat en majoritet på minst två tredjedelar vid det andra beslutet.",
+          "cites": ["HE01KU4"]
+        }
+      ],
+      "cites": ["HC03165", "HE01KU4", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att utvecklingen i delar av omvärlden visar att politiska krafter kan undergräva demokratin och rättsstaten på kort tid. Den pekar på att regeringsformen inte anger avgångsåldern för domare, vilket ger en riksdag eller regering utrymme att påverka sammansättningen av domstolarna genom att sänka åldern. Moderaterna skriver i valmanifestet att skyddet för domstolarnas och domarnas oberoende ska stärkas långsiktigt.",
+          "quote": {
+            "text": "Vikten av att säkerställa att det finns ett robust skydd för demokratins grundstrukturer, inklusive ett oberoende domstolsväsende, bör inte underskattas.",
+            "source": "HC03165",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "En reservation från SD i betänkandet vill att riksdagen ska förkasta hela lagförslaget. Kritiken gäller främst kravet på två tredjedelars majoritet för alla grundlagsändringar, som reservanterna kallar alltför långtgående. Reservationen säger samtidigt att SD står bakom övriga delar av förslaget, men att det bara kan antas eller förkastas i sin helhet.",
+          "quote": {
+            "text": "Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
+            "source": "HE01KU4",
+            "by": "Reservation (SD) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen lade fram propositionen i april 2025. Riksdagen antog förslaget som vilande den 1 oktober 2025, och konstitutionsutskottet föreslog i oktober 2026 att riksdagen slutligt antar det. Förslaget innebär att myndigheten som administrerar domstolarna ska ledas av en styrelse med domarmajoritet, att antalet justitieråd skrivs in i regeringsformen och att myndigheter under regeringen inte längre ska få utöva tillsyn över domstolarnas rättskipande verksamhet."
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HC03165",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att förslagen stärker skyddet för folkstyrelsen och domstolarnas och domarnas oberoende långsiktigt.",
+        "Kostnaderna för en ändrad ledningsform med styrelse på den centrala domstolsadministrationen, bland annat fler möten, bedöms bli marginella och rymmas inom befintliga anslagsramar.",
+        "Regeringen bedömer att ändringarna inte i sig får effekter på statens budget som behöver redovisas.",
+        "När domstolarnas rättskipande verksamhet undantas från Justitiekanslerns tillsyn kan kontrollen av utgifterna för rättsliga biträden bli mindre effektiv."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att domstolar som inte styrs av politiker skyddar enskilda mot maktmissbruk. Spänningen är att en domarmajoritet i styrelsen för domstolsadministrationen flyttar inflytande från folkvalda till en yrkesgrupp.",
+      "conservatism": "Den som utgår från konservativa värden kan värdera att rättsstatens institutioner skyddas och att grundlagen blir mer beständig. Spänningen är att nya grundlagsregler om antalet justitieråd och avgångsålder ändrar en etablerad ordning.",
+      "socialism": "En socialistisk läsning kan lägga vikt vid att domstolarna ger alla lika rätt, oavsett vem som sitter vid makten. Spänningen är att folkvalda får mindre möjlighet att styra, när regeringens styrning av domstolsadministrationen begränsas.",
+      "ecologism": "Den som utgår från ekologism kan värdera att grundläggande spelregler skyddas långsiktigt, eftersom långsiktiga beslut behöver stabila institutioner. Spänningen är att reglerna handlar om hur makten fördelas och att det blir svårare att ändra grundlagarna."
+    }
+  },
+  "progress": {
+    "basis": "0ac9885ef6709208",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Regeringen lade i april 2025 fram ett förslag om ändringar i regeringsformen som ska stärka domstolarnas och domarnas oberoende långsiktigt.",
+        "cites": ["HC03165"]
+      },
+      {
+        "text": "Riksdagen antog förslaget som vilande den 1 oktober 2025. Konstitutionsutskottet föreslog efter valet att riksdagen skulle anta det slutligt.",
+        "cites": ["HE01KU4"]
+      },
+      {
+        "text": "Förslaget minskar risken för politisk styrning av domstolsadministrationen. Myndigheten som administrerar domstolarna ska ledas av en styrelse där de flesta ledamöterna är domare.",
+        "cites": ["HE01KU4", "sfs-2026-1896"]
+      },
+      {
+        "text": "Regeringsformen ska ange antalet justitieråd och regler om avgångsålder för domare. Myndigheter under regeringen ska inte kunna utöva tillsyn över rättskipningen. Ändringen träder i kraft 1 april 2027.",
+        "cites": ["HE01KU4", "sfs-2026-1895"]
+      }
+    ],
+    "remaining": [],
+    "against": []
+  }
 }

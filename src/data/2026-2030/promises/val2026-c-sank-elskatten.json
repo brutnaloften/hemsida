@@ -48,5 +48,125 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "5c8ac57c109df4a5",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att sänka skatten på el. Energiskatten på el var 36,0 öre per kilowattimme under 2026. Den räknas upp varje år efter konsumentprisindex och blir 36,2 öre från den 1 januari 2027. Regeringen föreslår att skatten sänks till 36,0 öre från den 1 februari 2027, alltså till 2026 års nivå.",
+      "affected": [
+        {
+          "group": "Hushåll",
+          "text": "Hushållens skatt på el sänks med 0,2 öre per kilowattimme från den 1 februari 2027, och förslaget berör cirka 48 terawattimmar hushållsel per år.",
+          "cites": ["HE0334"]
+        },
+        {
+          "group": "Företag",
+          "text": "De flesta företag får lägre skattekostnader, men inte där elen redan beskattas med 0,6 öre per kilowattimme, till exempel i industriell tillverkning och i jordbruk, skogsbruk och vattenbruk.",
+          "cites": ["HE0334"]
+        },
+        {
+          "group": "Kommuner och regioner",
+          "text": "Kommunernas och regionernas skatt på el i deras verksamheter minskar på samma sätt som för företag och hushåll.",
+          "cites": ["HE0334"]
+        }
+      ],
+      "cites": ["HE0334", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i sitt valmanifest att vardagen har blivit dyrare och att el, mat och boende \"gröper hål i plånboken\". Partiet vill sänka elkostnaderna med flera åtgärder, bland annat lägre elskatt. Regeringen skriver i propositionen att elpriserna är höga och svårförutsägbara, särskilt i södra Sverige. Företagarna, Svenskt Näringsliv, Småföretagarnas riksförbund och Villaägarnas riksförbund välkomnar en lägre elskatt eftersom den minskar elkostnaderna.",
+          "quote": {
+            "text": "På så vis kommer de orimliga elkostnaderna kunna dämpas och fler människor få mer pengar i plånboken.",
+            "source": "valmanifest-2026-c",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Statens energimyndighet och Naturskyddsföreningen avstyrker i sina remissvar en lägre elskatt. Båda pekar på att elskatten bidrar till målen om energieffektivisering, och Naturvårdsverket tar upp samma sak. Regeringen skriver också att lägre skatt kan öka efterfrågan på el, vilket i nästa steg kan driva elpriset uppåt. Regeringen bedömer dock att just det förslaget är för litet för att ge någon betydande effekt på efterfrågan.",
+          "quote": {
+            "text": "Naturskyddsföreningen och Statens energimyndighet avstyrker förslaget. Båda dessa nämner elskattens betydelse för att nå målen om energieffektivisering, något som även Naturvårdsverket tar upp.",
+            "source": "HE0334",
+            "by": "Regeringen i propositionen, om remissinstansernas svar"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 21 december 2026 en proposition om att sänka energiskatten på el till 36,0 öre per kilowattimme. Det är 0,2 öre lägre än de 36,2 öre som annars hade gällt efter den årliga uppräkningen. Regeringen räknar med att skatteintäkterna minskar med 0,15 miljarder kronor under 2027 och att hushållens skattekostnader blir 0,10 miljarder kronor lägre.",
+          "quote": {
+            "text": "För att skatten under 2027 inte ska vara högre än 2026 års nivå föreslår regeringen att skattesatsen sänks till den nivå som gällt under 2026, dvs. 36,0 öre per kilowattimme.",
+            "source": "HE0334",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Jämfört med läget när löftet gavs ändras skatten inte. Den var 36,0 öre per kilowattimme under 2026 och blir 36,0 öre enligt förslaget, så förslaget hindrar en höjning men sänker inte nivån. För ett hushåll med 20 000 kilowattimmar per år blir effekten 44 kronor lägre kostnad under 2027 jämfört med den uppräknade skatten. Skattebelastningen minskar inte heller för industrins, jordbrukets, skogsbrukets och vattenbrukets elanvändning, som redan beskattas med 0,6 öre.",
+          "quote": {
+            "text": "För ett hushåll som förbrukar 20 000 kilowattimmar per år innebär det att kostnaden för energiskatt, inklusive mervärdesskatt, sammantaget beräknas bli 44 kronor lägre 2027 jämfört med om skattebeloppet bibehålls på den nivå som gäller från och med den 1 januari 2027.",
+            "source": "HE0334",
+            "by": "Regeringen i propositionen"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HE0334",
+      "figures": [
+        {
+          "value": "0,15",
+          "unit": "miljarder kronor",
+          "text": "Beräknad minskning av statens skatteintäkter under 2027 till följd av förslaget.",
+          "quote": "beräknas minska statens skatteintäkter med 0,15 miljarder kronor under 2027"
+        },
+        {
+          "value": "44",
+          "unit": "kronor",
+          "text": "Lägre kostnad för energiskatt inklusive moms under 2027 för ett hushåll som förbrukar 20 000 kilowattimmar per år.",
+          "quote": "För ett hushåll som förbrukar 20 000 kilowattimmar per år innebär det att kostnaden för energiskatt, inklusive mervärdesskatt, sammantaget beräknas bli 44 kronor lägre 2027"
+        },
+        {
+          "value": "0,02",
+          "unit": "miljarder kronor",
+          "text": "Lägre skattekostnader för berörda företag under 2027.",
+          "quote": "Under 2027 bedöms företagens skattekostnader, med hänsyn tagen till hur såväl energiskatt som bolagsskatt påverkas, bli 0,02 miljarder kronor lägre"
+        }
+      ],
+      "notes": [
+        "Sänkningen bedöms inte vara tillräckligt stor för att ha någon betydande effekt på efterfrågan på el.",
+        "Att skatten ändras under året kan ge företag som söker återbetalning något högre administrativa kostnader, men ökningen bedöms som begränsad.",
+        "Hushållens skattekostnader för energiskatt och moms bedöms bli 0,10 miljarder kronor lägre 2027 jämfört med gällande regler."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att människor och företag får behålla mer av sina pengar och att skatten inte ökar av sig själv genom uppräkning. Samtidigt kan den se att sänkningen är liten och att statens intäkter minskar.",
+      "conservatism": "Den som utgår från konservativa tankar kan värdera att hushållens vardagsekonomi och trygghet stärks och att skatten hålls på en nivå som hushållen känner igen. Samtidigt kan hon vilja ha försiktighet med att ändra ett system som räknas upp efter prisutvecklingen.",
+      "socialism": "En socialistisk läsning kan värdera att lägre elkostnader hjälper hushåll med små marginaler och att också kommuner och regioner får lägre kostnader. Samtidigt kan den fråga sig hur stora vinsterna blir för den enskilda och vad lägre statsintäkter betyder för gemensamma resurser.",
+      "ecologism": "Den som utgår från ekologism kan se att lägre elkostnader underlättar en övergång till el. Samtidigt kan en lägre elskatt minska incitamentet till energieffektivisering, och därför kan frågan om sänkningens storlek väga tungt."
+    }
+  },
+  "progress": {
+    "basis": "5c8ac57c109df4a5",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [],
+    "remaining": [
+      {
+        "text": "Regeringens förslag sätter energiskatten på el till 36,0 öre per kilowattimme. Det är samma nivå som gällde under 2026, så skatten blir inte lägre än när löftet gavs.",
+        "cites": ["HE0334"]
+      },
+      {
+        "text": "Förslaget innehåller ingen sänkning under 2026 års nivå. Flera remissinstanser, bland andra Svenskt Näringsliv och Villaägarnas riksförbund, efterfrågar en större generell sänkning av skattesatsen.",
+        "cites": ["HE0334"]
+      }
+    ],
+    "against": []
+  }
 }

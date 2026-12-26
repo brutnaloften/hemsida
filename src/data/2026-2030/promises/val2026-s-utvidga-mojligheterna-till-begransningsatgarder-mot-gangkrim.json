@@ -80,5 +80,88 @@
       "relevance": "partial",
       "note": "Föreningsfriheten får begränsas för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Lagen gäller en del av löftet."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "a8890f5ad10ce50a",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att fler åtgärder ska kunna sättas in mot gängkriminella. Grundlagen ändras så att lag får begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Ändringen börjar gälla den 1 januari 2027. Riksdagen har dessutom beslutat om regler som gör det möjligt att förverka en bostadsrätt vid brott. En statlig utredning föreslår ändringar i reglerna om preventiva vistelseförbud.",
+      "affected": [
+        {
+          "group": "Kriminella sammanslutningar",
+          "text": "Grundlagsändringen gör det möjligt att i lag begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning.",
+          "cites": ["HD0378", "sfs-2026-1894"]
+        },
+        {
+          "group": "Bostadsrättshavare",
+          "text": "Bostadsrätten ska vara förverkad om lägenheten används för att begå brott av allvarligt slag eller om brottslighet försämrar närmiljön för grannarna.",
+          "cites": ["HE01CU2"]
+        },
+        {
+          "group": "Bostadsrättsföreningar",
+          "text": "Föreningarna får utökade och förtydligade möjligheter att neka medlemskap på grund av brott och bättre möjligheter att kontrollera hur lägenheter används.",
+          "cites": ["HE01CU2"]
+        },
+        {
+          "group": "Personer med vistelseförbud",
+          "text": "Utredningen föreslår att polisen ska kunna delge förbud genom husrannsakan och att straffansvaret utvidgas för den som hindrar den elektroniska övervakningen.",
+          "cites": ["HEB362"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HD0378", "sfs-2026-1894", "HE01CU2", "HEB362"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Partiet beskriver i sitt valprogram en växande gängkriminalitet sedan mitten av 2000-talet, där våldet blivit grövre och de kriminella yngre, och vill att tryggheten ska återupprättas \"med alla medel\". I propositionen om begränsad föreningsfrihet noterar regeringen att en majoritet av remissinstanserna, bland dem Polismyndigheten, Åklagarmyndigheten och Ekobrottsmyndigheten, instämmer eller inte har invändningar mot utökade möjligheter mot kriminella sammanslutningar. Vänsterpartiet kallar i ett särskilt yttrande den organiserade brottsligheten \"systemhotande\".",
+          "quote": {
+            "text": "En svensk maffialag ska införas samtidigt som möjligheterna till begränsningsåtgärder mot gängkriminella utvidgas. De kriminellas egendom ska förverkas och fonderas till stöd för brottsutsatta områden och trygghetsskapande insatser.",
+            "source": "valmanifest-2026-s",
+            "by": "Partiets valprogram"
+          }
+        },
+        "negative": {
+          "text": "Flera remissinstanser, bland dem Civil Rights Defenders, Juristkommissionen, Svenska kyrkan, Sveriges advokatsamfund, Saco, TCO och Uppsala universitet, anser enligt propositionen att skälen för att utöka möjligheterna att begränsa föreningsfriheten inte är tillräckliga. Regeringen skriver själv att möjligheterna bör utökas endast om starka skäl talar för det. Vänsterpartiet uttrycker i ett särskilt yttrande en legitim oro för att ändringen på sikt kan hota fackföreningsrörelsen och folkrörelserna.",
+          "quote": {
+            "text": "Forum – idéburna organisationer med social inriktning anser att en möjlighet att begränsa föreningsfriheten i förhållande till kriminella sammanslutningar utgör ett principiellt skifte med långtgående konsekvenser för demokratin och rättssäkerheten.",
+            "source": "HD0378",
+            "by": "Remissinstanser enligt propositionen"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB362",
+      "figures": [
+        {
+          "value": "fem",
+          "unit": "procent",
+          "text": "Utredningen antar att antalet misstänkta överträdelser ökar med denna andel när straffansvaret utvidgas.",
+          "quote": "Vi antar att den marginella ökningen kommer att vara fem procent."
+        },
+        {
+          "value": "31",
+          "unit": "beslut år 2025",
+          "text": "Så många beslut om brottsmisstanke om överträdelse av vistelseförbud med elektronisk övervakning fattade Åklagarmyndigheten år 2025.",
+          "quote": "Med utgångspunkt i antalet Åklagarmyndighetens beslut rörande brottsmisstankar om överträdelse av vistelseförbud med villkor om elektronisk övervakning för år 2025, som var 31"
+        },
+        {
+          "value": "33",
+          "unit": "överträdelser per år",
+          "text": "Utredningens uppskattning av antalet misstänkta överträdelser per helår från och med år 2028.",
+          "quote": "antalet misstänkta överträdelser av vistelseförbud per helår som lagändringarna är i kraft, dvs. från och med år 2028, kommer att uppgå till cirka 33."
+        }
+      ],
+      "notes": [
+        "Utredningen skärper straffskalan för uppsåtliga brott genom att böter tas bort från den.",
+        "Straffskärpningen ger en smärre utökning av möjligheterna att använda tvångsmedel som husrannsakan vid utredning av uppsåtliga brott.",
+        "Utredningen bedömer att straffhotet i viss mån kan avskräcka från förbudsgrundande brottslighet, men att effektens storlek inte går att bedöma.",
+        "Förslagen bedöms inte påverka den enskildes möjligheter att försvara sig mot brottsmisstankar."
+      ]
+    }
+  }
 }
