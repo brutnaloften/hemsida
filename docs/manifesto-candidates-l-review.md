@@ -1,8 +1,8 @@
 # Review of Liberalerna 2022 manifesto candidates
 
-Companion to `src/data/2022-2026/candidates/valmanifest-2022-l.json` (bead hemsida-chv.6). Nothing has been deleted or merged; every editorial call is left to the reviewer (hemsida-chv.8). Page numbers are PDF pages (cover = 1), the same as `source.page` in the candidate file; the printed page number in the manifesto is the PDF page minus 1.
+Companion to `src/data/2022-2026/candidates/valmanifest-2022-l.json`. Nothing has been deleted or merged; every editorial call is left to the reviewer. Page numbers are PDF pages (cover = 1), the same as `source.page` in the candidate file; the printed page number in the manifesto is the PDF page minus 1.
 
-Extraction was done by a Claude Code subagent on the user's subscription (no Anthropic API calls), reading the PDF text page by page and following `EXTRACTION_RULES` in `tools/lib/manifesto-extract.ts`. 233 candidates, ids prefixed `val2022-l-`, `link` empty (linking is hemsida-chv.7). Every verdict is `unassessed`. The `section` field is `<chapter heading> > <point number>. <point heading>`.
+Extraction was done by a Claude Code subagent on the user's subscription (no Anthropic API calls), reading the PDF text page by page and following `EXTRACTION_RULES` in `tools/lib/manifesto-extract.ts`. 233 candidates, ids prefixed `val2022-l-`, `link` empty. Every verdict is `unassessed`. The `section` field is `<chapter heading> > <point number>. <point heading>`.
 
 Verification: `node --experimental-strip-types tools/validate-manifesto-candidates.ts --source valmanifest-2022-l --pages-text tools/out/valmanifest-2022-l.txt` reports 0 errors (schema, unique ids, every quote verbatim on its cited page). Type split: legislative 105, other_action 76, vague 27, budget 15, outcome 6, inquiry 4.
 

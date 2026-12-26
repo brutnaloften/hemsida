@@ -189,6 +189,9 @@ export function looseKey(s: string): string {
 /**
  * How a quote matched the page text: `exact` after normalisation (the primary check),
  * `loose` only when hyphens and spaces are ignored entirely, or `none`.
+ *
+ * Each strict mode reads every soft hyphen the same way, so a quote crossing both kinds (one that
+ * joins a word and one the PDF draws as a visible hyphen) fails both and can only match loosely.
  */
 export function quoteMatchKind(pageText: string, quote: string): 'exact' | 'loose' | 'none' {
   if (normalizeText(quote) === '') return 'none';
@@ -263,25 +266,10 @@ export function quoteMatches(pageText: string, quote: string): boolean {
 }
 
 /**
- * Merge freshly extracted entries into an existing candidate list. Existing entries from
- * pages the new entries cover are replaced (re-run semantics); the result is sorted by page, then id.
- */
-export function mergeEntries(
-  existing: readonly ManifestoEntry[],
-  fresh: readonly ManifestoEntry[],
-): ManifestoEntry[] {
-  const pages = new Set(fresh.map((e) => e.promise.source.page));
-  const kept = existing.filter((e) => !pages.has(e.promise.source.page));
-  return [...kept, ...fresh].sort(
-    (a, b) =>
-      (a.promise.source.page ?? 0) - (b.promise.source.page ?? 0) ||
-      a.promise.id.localeCompare(b.promise.id),
-  );
-}
-
-/**
  * Build entries for a batch of raw candidates and merge them into the existing file contents.
- * Ids are derived (collisions with other promises or kept entries get a numeric suffix).
+ * Existing entries from pages the batch covers, or from `replacePages` (the whole page range of a
+ * re-run chunk, so a page that now yields nothing is cleared too), are replaced; the result is
+ * sorted by page, then id. Ids are derived (collisions with other promises or kept entries get a numeric suffix).
  * Throws on the first invalid candidate, so nothing is written for a bad batch.
  */
 export function addRawCandidates(
@@ -291,6 +279,7 @@ export function addRawCandidates(
   existing: readonly ManifestoEntry[],
   verdictDate: string,
   term = '2022-2026',
+  replacePages: Iterable<number> = [],
 ): ManifestoEntry[] {
   const parsed = rawList.map((r, i) => {
     const res = rawManifestoCandidateSchema.safeParse(r);
@@ -300,15 +289,25 @@ export function addRawCandidates(
     }
     return res.data;
   });
-  const pages = new Set(parsed.map((r) => r.page));
+  const pages = new Set([...replacePages, ...parsed.map((r) => r.page)]);
   const kept = existing.filter((e) => !pages.has(e.promise.source.page ?? -1));
   const taken = new Set([...existingIds, ...kept.map((e) => e.promise.id)]);
-  const fresh = parsed.map((r) => {
-    const entry = toManifestoEntry(r, source, taken, verdictDate, term);
+  const fresh = parsed.map((r, i) => {
+    let entry: ManifestoEntry;
+    try {
+      entry = toManifestoEntry(r, source, taken, verdictDate, term);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      throw new Error(`raw candidate [${i}] (${r.slug || r.title}): ${message}`, { cause: err });
+    }
     taken.add(entry.promise.id);
     return entry;
   });
-  return mergeEntries(existing, fresh);
+  return [...kept, ...fresh].sort(
+    (a, b) =>
+      (a.promise.source.page ?? 0) - (b.promise.source.page ?? 0) ||
+      a.promise.id.localeCompare(b.promise.id),
+  );
 }
 
 /**

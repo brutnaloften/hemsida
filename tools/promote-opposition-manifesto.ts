@@ -4,7 +4,7 @@
  * `evidence: []`. `vague` promises become `not_assessable`, as for L, M and KD; everything else
  * stays `unassessed`. Party and id prefix come from the source record; roles were fixed at
  * extraction (TERM_ROLES), so no role is assumed here.
- *   node --experimental-strip-types tools/promote-opposition-manifesto.ts --source valmanifest-2022-s [--term 2022-2026]
+ *   node --experimental-strip-types tools/promote-opposition-manifesto.ts --source valmanifest-2022-s --term 2022-2026 [--force]
  * Writes src/data/<term>/promises/<id-prefix>*.json and docs/manifesto-promotion-map-<id-prefix>.md.
  * Rerunning on the same candidates rewrites the same files and removes stale ones with the same id
  * prefix, but refuses (unless --force) when an existing file has evidence or a verdict beyond

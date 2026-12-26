@@ -31,7 +31,7 @@ How candidate promises are extracted from a party's election manifesto (valmanif
      --source valmanifest-2022-l --input tools/out/raw-pages-1-10.json
    ```
 
-   It validates each raw candidate, derives ids (suffixing collisions with promise files and other entries), and merges into `src/data/2022-2026/candidates/<source-id>.json`, sorted by page then id. Entries already in the file from pages covered by the input are replaced, so re-running a chunk is safe. Nothing is written if any raw candidate is invalid. `--date` sets the verdict date (default today); `--data-dir` and `--term` override the data location.
+   It validates each raw candidate, derives ids (suffixing collisions with promise files and other entries), and merges into `src/data/2022-2026/candidates/<source-id>.json`, sorted by page then id. Entries already in the file from pages covered by the input are replaced, so re-running a chunk is safe; pass the chunk's page range as `--pages 11-20` to also clear pages that now yield nothing. Nothing is written if any raw candidate is invalid. `--date` sets the verdict date (default today); `--data-dir` and `--term` override the data location.
 
 3. Validate:
 
@@ -42,7 +42,7 @@ How candidate promises are extracted from a party's election manifesto (valmanif
 
    Use `--pdf path` instead of `--pages-text` to run `pdftotext` (must be on PATH) from the validator. `--tido path` points at a Tidö candidates file; by default the Tidö ids come from `promises/tido-*.json`, falling back to `candidates/tidoavtalet.json`. `--data-dir` and `--term` override the data location (default `src/data`, `2022-2026`).
 
-4. The validator checks: every entry against the schema, source id and id prefix, unique ids that do not collide with existing promise files, every quote a verbatim substring of its cited page (whitespace, quote style, dashes and line-break hyphenation are normalised; see _Loose quote fallback_), and, when links are present, that every linked id is a Tidö promise, that `link.outcome` is a valid outcome label, that `promises` has no duplicates, and that `not_addressed` holds iff `promises` is empty. It exits non-zero on any error. Fix the file (or the quote) and rerun. Without page text the quote check is skipped with a warning. The Tidö candidate file is only read when some entry has a `link`.
+4. The validator checks: every entry against the schema, source id and id prefix, unique ids that do not collide with existing promise files, every quote a verbatim substring of its cited page (whitespace, quote style, dashes and line-break hyphenation are normalised, and a soft hyphen is read first as joining the word and then as a visible hyphen; see _Loose quote fallback_), and, when links are present, that every linked id is a Tidö promise, that `link.outcome` is a valid outcome label, that `promises` has no duplicates, and that `not_addressed` holds iff `promises` is empty. It exits non-zero on any error. Fix the file (or the quote) and rerun. Without page text the quote check is skipped with a warning. The Tidö candidate file is only read when some entry has a `link`.
 
 ### Loose quote fallback
 

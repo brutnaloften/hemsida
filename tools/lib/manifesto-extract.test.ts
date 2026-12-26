@@ -119,6 +119,30 @@ describe('addRawCandidates', () => {
     ]);
   });
 
+  it('clears replaced pages the new input yields nothing for', () => {
+    const first = addRawCandidates(
+      [raw({ page: 5 }), raw({ page: 2 })],
+      srcL,
+      new Set(),
+      [],
+      '2026-10-28',
+    );
+    const second = addRawCandidates([], srcL, new Set(), first, '2026-10-28', '2022-2026', [4, 5]);
+    expect(second.map((e) => e.promise.source.page)).toEqual([2]);
+  });
+
+  it('says which raw candidate failed', () => {
+    expect(() =>
+      addRawCandidates(
+        [raw(), raw({ type: 'nope', slug: 'bad' })],
+        srcL,
+        new Set(),
+        [],
+        '2026-10-28',
+      ),
+    ).toThrow(/raw candidate \[1\] \(bad\): unknown type "nope"/);
+  });
+
   it('avoids ids of existing promise files', () => {
     const out = addRawCandidates(
       [raw()],
@@ -218,6 +242,12 @@ describe('midWordCut', () => {
   it('accepts whole-word quotes', () => {
     expect(midWordCut(page, 'ge makt åt Sverigedemokraterna,')).toBeNull();
     expect(midWordCut('abc def.', 'def')).toBeNull();
+  });
+});
+
+describe('midWordCut in hyphen mode', () => {
+  it('finds a cut in a quote that only matches with the soft hyphen read as visible', () => {
+    expect(midWordCut('hälso\u00AD och sjukvården', 'hälso- och sjuk')).toBe('end');
   });
 });
 

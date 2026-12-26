@@ -12,10 +12,15 @@ import { joinPages } from './lib/pdf-text.ts';
 
 const args = process.argv.slice(2);
 const pyIdx = args.indexOf('--python');
-const python = pyIdx >= 0 ? (args.splice(pyIdx, 2)[1] ?? 'python3') : 'python3';
+const python = pyIdx >= 0 ? args.splice(pyIdx, 2)[1] : 'python3';
 const [pdf, sourceId] = args;
-if (!pdf || !sourceId) {
+if (!pdf || !sourceId || !python) {
   console.error('usage: extract-pdf-text.ts <file.pdf> <source-id> [--python path]');
+  process.exit(1);
+}
+// The id names the output file, so it must not be able to leave tools/out.
+if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sourceId)) {
+  console.error(`invalid source id "${sourceId}": expected a lowercase slug`);
   process.exit(1);
 }
 

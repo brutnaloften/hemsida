@@ -32,13 +32,21 @@ function fail(msg: string): never {
   process.exit(2);
 }
 
+function readJson(path: string): unknown {
+  try {
+    return loadJson(path);
+  } catch (err) {
+    fail(`cannot read ${path}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 if (!values.source) fail('--source <source-id> is required');
 const dataDir = resolve(values['data-dir']!);
 const termDir = resolve(dataDir, values.term!);
 
 const sourcePath = resolve(dataDir, 'sources', `${values.source}.json`);
 if (!existsSync(sourcePath)) fail(`source file not found: ${sourcePath}`);
-const parsedSource = sourceSchema.safeParse(loadJson(sourcePath));
+const parsedSource = sourceSchema.safeParse(readJson(sourcePath));
 if (!parsedSource.success) {
   const issues = parsedSource.error.issues.map((e) => `${e.path.join('.')}: ${e.message}`);
   fail(`invalid source file ${sourcePath}: ${issues.join('; ')}`);
@@ -76,14 +84,14 @@ const promiseFiles = existsSync(promisesDir)
   : [];
 const existingIds = new Set(
   promiseFiles.map((f) => {
-    const id = (loadJson(resolve(promisesDir, f)) as { id?: unknown }).id;
+    const id = (readJson(resolve(promisesDir, f)) as { id?: unknown }).id;
     return typeof id === 'string' ? id : f.replace(/\.json$/, '');
   }),
 );
 
 // Tidö ids: promoted promise files first, falling back to the candidate file.
 // The fallback file is only required when some candidate actually has a link.
-const candidates = loadJson(candidatesPath);
+const candidates = readJson(candidatesPath);
 const hasLinks =
   Array.isArray(candidates) &&
   candidates.some((e) => typeof e === 'object' && e !== null && 'link' in e && e.link);
@@ -93,7 +101,7 @@ if (hasLinks && (values.tido || tidoIds.size === 0)) {
     ? resolve(values.tido)
     : resolve(termDir, 'candidates', 'tidoavtalet.json');
   if (!existsSync(tidoPath)) fail(`Tidö candidates not found: ${tidoPath}`);
-  const tido = loadJson(tidoPath) as { promise?: { id?: string } }[];
+  const tido = readJson(tidoPath) as { promise?: { id?: string } }[];
   tidoIds = new Set(tido.flatMap((e) => (e.promise?.id ? [e.promise.id] : [])));
 }
 
