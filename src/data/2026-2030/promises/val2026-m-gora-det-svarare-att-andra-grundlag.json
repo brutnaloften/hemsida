@@ -17,12 +17,29 @@
   "committee": "KU",
   "keywords": ["grundlagsändring", "regeringsformen", "tvåtredjedelsmajoritet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i april 2025 att det ska bli svårare att ändra grundlag. Minst hälften av riksdagens ledamöter ska rösta för det första, vilande beslutet och minst två tredjedelar för det andra beslutet efter ett val. Riksdagen antog förslaget som vilande hösten 2025 och fattade efter valet det slutliga beslutet hösten 2026. Ändringen i regeringsformen träder i kraft 1 april 2027.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03165",
+      "designation": "Prop. 2024/25:165",
+      "title": "Stärkt skydd för demokratin och domstolarnas oberoende",
+      "date": "2025-04-28",
+      "url": "https://data.riksdagen.se/dokument/HC03165.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HE01KU4",
@@ -39,6 +56,16 @@
       "date": "2026-11-27",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1895",
+      "designation": "SFS 2026:1895",
+      "title": "Lag (2026:1895) om ändring i regeringsformen",
+      "date": "2027-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261895.html",
+      "relevance": "full",
       "note": null
     }
   ]
