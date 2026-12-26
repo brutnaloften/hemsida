@@ -55,6 +55,29 @@ export function isBetDecided(xml: string): boolean {
 }
 
 /**
+ * Whether one of a betänkande's own committee points (`utskottsforslag`) adopts a bill only as
+ * vilande ("Riksdagen antar som vilande ...", a first reading of a constitutional amendment) or
+ * declares it vilande (a vilandeförklaring): the final decision is then taken by the next Riksdag
+ * (hemsida-7lus). Only the points' `rubrik` and `forslag` are read, not the body text, which may
+ * mention another betänkande's first reading (an abortion-law betänkande citing KU's).
+ */
+export function hasVilandeDecision(xml: string): boolean {
+  const closeIdx = xml.indexOf('</dokument>');
+  if (closeIdx === -1 || !/<doktyp>bet<\/doktyp>/.test(xml.slice(0, closeIdx))) return false;
+  for (const block of xml.split('<utskottsforslag>').slice(1)) {
+    const body = block.split('</utskottsforslag>')[0] ?? '';
+    const text = [/<rubrik>([^<]*)<\/rubrik>/, /<forslag>([^<]*)<\/forslag>/]
+      .map((re) => body.match(re)?.[1] ?? '')
+      .join(' ')
+      // the fields carry escaped HTML: drop the tags so a span cannot split the words
+      .replace(/&lt;[^]*?&gt;/g, ' ')
+      .replace(/\s+/g, ' ');
+    if (/\bsom vilande\b|\bvilandeförklar/i.test(text)) return true;
+  }
+  return false;
+}
+
+/**
  * Whether a cached document is a betänkande that is NOT yet known to have a recorded decision
  * (`isBetDecided`) -- i.e. its cached XML is stale and worth refetching (hemsida-ber9: the text
  * fetcher caches a document's XML forever, so a bet fetched while still only planned would

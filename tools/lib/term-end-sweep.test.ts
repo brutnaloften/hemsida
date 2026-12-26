@@ -12,6 +12,7 @@ import {
   isExpiring,
   propStatusFrom,
   withIdPrefix,
+  type BetDecision,
   type PropStatus,
 } from './term-end-sweep.ts';
 
@@ -100,8 +101,13 @@ describe('classify', () => {
 });
 
 describe('term-end finalisation (hemsida-7lus)', () => {
-  const ctx = (status: Record<string, PropStatus>) => ({
+  const ctx = (
+    status: Record<string, PropStatus>,
+    decisions: Record<string, Partial<BetDecision>> = {},
+  ) => ({
     propStatus: (id: string) => status[id] ?? 'no_law',
+    betDecision: (id: string): BetDecision | undefined =>
+      decisions[id] ? { props: [], decided: true, vilande: false, ...decisions[id] } : undefined,
   });
   const prop = (id: string, date = '2024-01-01') =>
     ev('prop', { dok_id: id, designation: `Prop. 2023/24:${id}`, date });
@@ -132,22 +138,83 @@ describe('term-end finalisation (hemsida-7lus)', () => {
     expect(c?.group).toBe('bill decided after the term, vilande or undetermined');
   });
 
-  it('a bill with no law counts as decided only with a later betänkande of the term', () => {
-    const lawless = ctx({ P1: 'no_law' });
-    expect(classify(promise('in_progress', [prop('P1'), bet()]), lawless)?.action).toBe(
+  it('a bill with no law counts as decided only by a recorded betänkande of the term that handles it', () => {
+    const decides = { 'bet-2023/24': { props: ['P1'] } };
+    // A partial bill: a full one that changes no law is a retype candidate (below).
+    const p1 = { ...prop('P1'), relevance: 'partial' };
+    expect(classify(promise('in_progress', [p1, bet()]), ctx({}, decides))?.action).toBe(
       'expire_not_delivered',
     );
-    // No betänkande, or only one from the riksmöte after the term: still open.
-    expect(classify(promise('in_progress', [prop('P1')]), lawless)?.action).toBe(
+    // No betänkande, or one whose XML is not there: still open.
+    expect(classify(promise('in_progress', [p1]), ctx({}, decides))?.action).toBe(
       'keep_needs_decision',
     );
+    expect(classify(promise('in_progress', [p1, bet()]), ctx({}))?.action).toBe(
+      'keep_needs_decision',
+    );
+    // A betänkande of the term that handles another bill did not decide this one, whatever its date.
     expect(
-      classify(promise('in_progress', [prop('P1'), bet('2026/27', '2026-11-01')]), lawless)?.action,
+      classify(promise('in_progress', [p1, bet()]), ctx({}, { 'bet-2023/24': { props: ['P2'] } }))
+        ?.action,
     ).toBe('keep_needs_decision');
-    // A betänkande dated before the bill did not decide it.
+    // Only planned, not decided.
     expect(
-      classify(promise('in_progress', [prop('P1', '2024-08-01'), bet()]), lawless)?.action,
+      classify(
+        promise('in_progress', [p1, bet()]),
+        ctx({}, { 'bet-2023/24': { props: ['P1'], decided: false } }),
+      )?.action,
     ).toBe('keep_needs_decision');
+    // Decided by the riksmöte after the term.
+    expect(
+      classify(
+        promise('in_progress', [p1, bet('2026/27', '2026-11-01')]),
+        ctx({}, { 'bet-2026/27': { props: ['P1'] } }),
+      )?.action,
+    ).toBe('keep_needs_decision');
+  });
+
+  it('keeps a constitutional bill adopted as vilande in the term (KU first reading)', () => {
+    const ku = ev('bet', {
+      dok_id: 'KU34',
+      designation: 'Bet. 2025/26:KU34',
+      date: '2026-03-01',
+      relevance: 'full',
+    });
+    const p = promise('in_progress', [prop('P78', '2025-11-01'), ku]);
+    const c = classify(p, ctx({}, { KU34: { props: ['P78'], vilande: true } }));
+    expect(c?.action).toBe('keep_needs_decision');
+    expect(c?.group).toBe('bill decided after the term, vilande or undetermined');
+    // Also when the bill is not linked and only the vilande betänkande is evidence.
+    expect(
+      classify(
+        promise('in_progress', [ku, ev('sou')]),
+        ctx({}, { KU34: { props: ['P78'], vilande: true } }),
+      )?.action,
+    ).toBe('keep_needs_decision');
+  });
+
+  it('keeps a promise delivered by a bill that changes no law (retype candidate)', () => {
+    const decided = { 'bet-2023/24': { props: ['P1'] } };
+    const group = 'delivered by a bill that changes no law (retype or rule-check candidate)';
+    // The linked bill judged full.
+    const c = classify(promise('in_progress', [prop('P1'), bet()]), ctx({}, decided));
+    expect(c?.action).toBe('keep_needs_decision');
+    expect(c?.group).toBe(group);
+    // A full betänkande deciding a lawless bill that is not linked.
+    const fullBet = ev('bet', { dok_id: 'bet-2023/24', designation: 'Bet. 2023/24:NU14' });
+    expect(classify(promise('in_progress', [fullBet, ev('sou')]), ctx({}, decided))?.group).toBe(
+      group,
+    );
+    // A partial bill with a partial betänkande still expires.
+    expect(
+      classify(
+        promise(
+          'in_progress',
+          [prop('P1', '2024-01-01'), bet()].map((e) => ({ ...e, relevance: 'partial' })),
+        ),
+        ctx({}, decided),
+      )?.action,
+    ).toBe('expire_not_delivered');
   });
 
   it('a budget-bill chapter is never an open bill', () => {

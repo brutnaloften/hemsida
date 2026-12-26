@@ -12,8 +12,9 @@
  *   motions, a tillkännagivande) no longer blocks it, nor does a linked bill decided in the term
  *   without a law that delivers the promise. It stays `in_progress` when a linked bill was decided
  *   after the term or is vilande (its laws are decided by the next Riksdag), or when the proposition
- *   status cannot be told; an other_action promise whose linked bill enacted laws is kept as a retype
- *   candidate (it may have been delivered by law, which only a legislative promise is judged on);
+ *   status cannot be told (a bill with no law that no betänkande of the evidence is recorded to have
+ *   decided); a promise that a bill with no law delivered (judged `full`) and an other_action promise
+ *   whose linked bill enacted laws are kept as retype candidates;
  * - nothing else changes. `unfulfilled` is never set here.
  *
  * Pure logic. The CLI (tools/term-end-sweep.ts) loads the files and writes the report.
@@ -48,9 +49,21 @@ export function isExpiring(action: SweepAction): boolean {
  */
 export type PropStatus = 'enacted' | 'late' | 'no_law';
 
+/** What a betänkande's own XML records (`tools/lib/decided-by.ts`). */
+export interface BetDecision {
+  /** Propositions it handles (`behandlar`). */
+  props: readonly string[];
+  /** The chamber's decision is recorded (`rdbeslut`). */
+  decided: boolean;
+  /** A committee point adopts a bill only as vilande, or declares one vilande. */
+  vilande: boolean;
+}
+
 /** Store data the finalisation step needs; without it, no `expire_not_delivered` is proposed. */
 export interface SweepContext {
   propStatus: (dokId: string) => PropStatus;
+  /** A betänkande's decision from its cached XML; undefined when the XML is not there. */
+  betDecision: (dokId: string) => BetDecision | undefined;
 }
 
 /** `PropStatus` of every proposition in an SFS store (`byProp` with the prop corrections applied). */
@@ -220,8 +233,9 @@ export function classify(p: PromiseRecord, ctx?: SweepContext): SweepItem | null
 
 /**
  * Term-end finalisation for a legislative or other_action `in_progress` promise that does not
- * qualify for a law-backed verdict: expire it unless a linked bill is still open at term end.
- * Null when the promise is outside this step (other types, statistic or budget evidence).
+ * qualify for a law-backed verdict: expire it unless a linked bill is still open at term end or was
+ * delivered without a law. Null when the promise is outside this step (other types, statistic or
+ * budget evidence).
  */
 function notDelivered(
   p: PromiseRecord,
@@ -235,20 +249,52 @@ function notDelivered(
   const props = riksdag.filter(
     (e) => e.kind === 'prop' && !isAnnualBudgetBillDesignation(e.designation),
   );
-  const bets = riksdag.filter((e) => e.kind === 'bet' && rmYear(e.designation) < end);
+  // Every betänkande on the promise, whatever its label: which bills it decided, and how.
+  const bets = p.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => e.kind === 'bet')
+    .map((e) => ({ e, d: ctx.betDecision(e.dok_id) }));
+  const handling = (propId: string) => bets.filter((b) => b.d?.props.includes(propId));
+  // A bill with no law is decided in the term when a betänkande of the term that handles it has a
+  // recorded, final decision (not vilande); otherwise its decision cannot be told and it stays open.
+  const lawlessDecided = (propId: string) =>
+    handling(propId).some((b) => b.d!.decided && rmYear(b.e.designation) < end);
   const status = props.map((e) => {
+    if (handling(e.dok_id).some((b) => b.d!.vilande)) return 'open';
     const s = ctx.propStatus(e.dok_id);
-    // A bill that changes no law is decided in the term when a betänkande of the term, dated on or
-    // after it, is evidence too; otherwise its decision cannot be told and it is left open.
-    if (s === 'no_law') return bets.some((b) => b.date >= e.date) ? 'decided' : 'open';
+    if (s === 'no_law') return lawlessDecided(e.dok_id) ? 'decided' : 'open';
     return s === 'late' ? 'open' : 'enacted';
   });
   const open = props.filter((_, i) => status[i] === 'open');
-  if (open.length > 0) {
+  const vilandeBets = bets.filter((b) => b.d?.vilande).map((b) => b.e);
+  if (open.length > 0 || vilandeBets.length > 0) {
+    const what = [...open, ...vilandeBets].map((e) => e.designation).join('; ');
     return {
       expire: false,
       group: 'bill decided after the term, vilande or undetermined',
-      why: `Linked bill ${open.map((e) => e.designation).join('; ')} has no law decided in the term (decided after it, vilande, no in-force date, or no deciding betänkande of the term); stays in_progress.`,
+      why: `${what}: a linked bill has no law decided in the term (decided after it, vilande, no in-force date, or no recorded deciding betänkande of the term), or a betänkande adopts a bill as vilande; stays in_progress.`,
+    };
+  }
+  // Delivered by a bill that changes no law: the linked bill, or a betänkande that decided one, is
+  // judged to deliver all of the promise. Only a law is judged for a legislative verdict, so this is
+  // a retype or rule-check candidate, not an expiry.
+  const lawlessDelivering = [
+    ...props.filter((e, i) => status[i] === 'decided' && e.relevance === 'full'),
+    ...bets
+      .filter(
+        (b) =>
+          b.e.relevance === 'full' &&
+          b.d?.decided &&
+          rmYear(b.e.designation) < end &&
+          b.d.props.some((id) => ctx.propStatus(id) === 'no_law'),
+      )
+      .map((b) => b.e),
+  ];
+  if (lawlessDelivering.length > 0) {
+    return {
+      expire: false,
+      group: 'delivered by a bill that changes no law (retype or rule-check candidate)',
+      why: `${lawlessDelivering.map((e) => e.designation).join('; ')} judged full: a bill that changes no law was decided in the term and may have delivered the promise; retype or decide before expiring.`,
     };
   }
   const enacted = props.filter((_, i) => status[i] === 'enacted');
@@ -293,6 +339,8 @@ export interface SweepReport {
   unfulfilledCandidates: { id: string; act: string; why: string }[];
   /** Outside-law check of the legislative promises to be expired (set by the CLI). */
   lawCheck?: LawCheck;
+  /** False when the term had not ended on `date` (set by the CLI; `--apply` then refuses). */
+  termEnded?: boolean;
 }
 
 const bump = (m: Record<string, number>, k: string) => (m[k] = (m[k] ?? 0) + 1);
@@ -370,6 +418,12 @@ export function renderMarkdown(r: SweepReport): string {
     '',
     `Generated ${r.generatedAt}; sweep date ${r.date}. Nothing was changed.`,
     '',
+    ...(r.termEnded === false
+      ? [
+          `**The term had not ended on ${r.date}: this is a preview only, and \`--apply\` refuses.**`,
+          '',
+        ]
+      : []),
     '## Summary',
     '',
     `- ${r.total} promises in the term`,
