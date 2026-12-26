@@ -166,6 +166,7 @@ describe('number checks', () => {
       ['Förslaget minskar skatteintäkterna med 0,15 miljarder kronor 2027.', false],
       ['Brottet kan minska efterfrågan på exploaterad arbetskraft.', false],
       ['Skatten blir lägre än den nivån som annars gällt.', false],
+      ['Svenskt Näringsliv efterfrågar en större generell sänkning av skattesatsen på el.', false],
     ];
     for (const [text, flagged] of cases) {
       expect(startingPointProblems(text, 'none').length > 0, text).toBe(flagged);

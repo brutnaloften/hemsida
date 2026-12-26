@@ -115,7 +115,7 @@ const CHANGE_REFERENCE = words([
 ]);
 /** The promise itself or what someone wants, not what a proposal does. */
 const ABOUT_THE_PROMISE = words([
-  String.raw`löfte\p{L}*|lova\p{L}*|lovar|lovade|vill|vilja|krav\p{L}*`,
+  String.raw`löfte\p{L}*|lova\p{L}*|lovar|lovade|vill|vilja|krav\p{L}*|kräver|efterfråga\p{L}*|önska\p{L}*`,
 ]);
 
 export type NetChange = 'none' | 'some' | 'not_applicable';
