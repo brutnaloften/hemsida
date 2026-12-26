@@ -40,6 +40,15 @@ describe('progressView', () => {
     expect(progressView(stale, running)).toBeUndefined();
   });
 
+  it('is undefined when the lists are omitted on purpose, so the box renders as before', () => {
+    const p = elskatt();
+    const omitted = {
+      ...p,
+      progress: { ...p.progress!, done: [], remaining: [], against: [], omitted: true as const },
+    };
+    expect(progressView(omitted, running)).toBeUndefined();
+  });
+
   it('is undefined for verdicts without lists', () => {
     expect(progressView(withVerdict(elskatt(), 'unassessed'), running)).toBeUndefined();
   });

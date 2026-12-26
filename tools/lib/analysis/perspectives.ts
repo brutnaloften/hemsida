@@ -20,6 +20,7 @@ import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untruste
 import { absenceSentences } from '../write-reasoning.ts';
 import {
   commonProblems,
+  conclusionFirstProblems,
   mergeNetChange,
   quoteProblem,
   startingPointProblems,
@@ -33,13 +34,14 @@ import {
   deliveringLaws,
   executionAllowed,
   NET_CHANGE_RULE,
+  ORDER_RULE,
   renderMaterial,
   STARTING_POINT_RULE,
   type AnalysisContext,
 } from './material.ts';
 
 /** Bump when the instructions or the passage selection change in a way that changes the output. */
-export const PERSPECTIVES_TEMPLATE_VERSION = 'v5';
+export const PERSPECTIVES_TEMPLATE_VERSION = 'v6';
 
 export const PERSPECTIVES_INSTRUCTIONS = `Du skriver vinklade läsningar av ett politiskt löfte för en svensk granskningssajt. Sajten har redan en neutral bedömning av löftet. Dina texter visas för sig, tydligt märkta som skrivna av en AI-modell och medvetet vinklade, så att läsaren ser de bästa argumenten åt båda hållen. Läsaren är en vanlig medborgare utan förkunskaper.
 
@@ -53,7 +55,8 @@ Regler:
 - Använd bara fakta som finns i underlaget nedan. Lägg inte till egna fakta, siffror eller händelser. Gissa inte.
 - Varje siffra i en text ska stå i något av dokumenten eller i källan.
 - ${STARTING_POINT_RULE} ${NET_CHANGE_RULE} Det gäller paret "Om genomförandet".
-- Är net_change "none" har genomförandet inte flyttat nivån från utgångsläget. Lämna då den positiva sidan om genomförandet tom (""); den negativa sidan säger att nivån inte ändras jämfört med läget när löftet gavs. Lämna den positiva sidan tom också när inget dokument efter löftet levererar något, till exempel när det enda nya dokumentet är ett tilläggsdirektiv som bara ger en utredning längre tid.
+- ${ORDER_RULE} Det gäller paret "Om genomförandet".
+- Är net_change "none" har genomförandet inte flyttat nivån från utgångsläget. Lämna då den positiva sidan om genomförandet tom (""); den negativa sidan säger först vad som föreslås eller har beslutats och sedan att nivån inte ändras jämfört med läget när löftet gavs. Lämna den positiva sidan tom också när inget dokument efter löftet levererar något, till exempel när det enda nya dokumentet är ett tilläggsdirektiv som bara ger en utredning längre tid.
 - ${BEFORE_PROMISE_RULE} Det gäller paret "Om genomförandet": dess positiva sida nämner inga år före löftet. I paret "Om löftet" får äldre dokument ge argument.
 - Finns en utfärdad lag som levererar löftet, beskriv lagen som det slutliga beslutet, inte utskottets förslag.
 - Upprepa inte och ifrågasätt inte sajtens bedömning. Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning.
@@ -226,6 +229,7 @@ export function perspectiveProblems(raw: RawPerspectives, ctx: AnalysisContext):
     if (side.startsWith('execution')) {
       for (const problem of startingPointProblems(text, netChange))
         problems.push({ side, problem });
+      for (const problem of conclusionFirstProblems(text)) problems.push({ side, problem });
     }
     if (side === 'execution_positive') {
       if (quoteGiven && early.has(s.quote_source.trim())) {

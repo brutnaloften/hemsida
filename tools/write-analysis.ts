@@ -7,12 +7,18 @@
  *     [--model claude-sonnet-5-5] [--judge claude|fake] [--concurrency 3] [--force] [--stale-only]
  *     [--dry-run] [--max-cost 10] [--report tools/out/analysis-report.json] [--prompts-dir <dir>]
  *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
+ *     [--doc-text-dir tools/out/document-text] [--allow-missing-text]
  *
  * Runs on the local Claude login only (the `claude` judge refuses an API key). Input per promise:
  * its source page (`<source-dir>/<source-id>.txt`, form-feed separated pages from
  * tools/extract-pdf-text.ts), its verdict and reasoning, its agreement entries, its budget and
  * statistic evidence and passages from each Riksdag evidence document (cached text, fetched at
- * 1 request/s when missing). Three model calls at most: perspectives, the descriptive sections
+ * 1 request/s when missing). A document the open data has no text for (an SOU only published as a
+ * PDF on regeringen.se) is read from `<doc-text-dir>/<dok_id>.html`, which
+ * tools/import-document-text.ts writes; a promise with an evidence document that has no text at
+ * all is skipped as skipped_missing_text and named on stderr, unless --allow-missing-text (the
+ * prompt then says "(ingen text)" for it). The progress call gets a shorter selection of passages
+ * than the other two and no source page. Three model calls at most: perspectives, the descriptive sections
  * (meaning, effects, ideology) and the progress lists, in the order progress, descriptive sections,
  * perspectives: a call that finds the documents leave the level unchanged (`net_change` "none")
  * carries that into the later calls' prompts and checks. Every answer is checked
@@ -76,6 +82,7 @@ import {
   renderProgressPrompt,
   toProgress,
   unflattenProgress,
+  withOmission,
   withoutSourceCites,
   type RawProgress,
 } from './lib/analysis/progress.ts';
@@ -122,6 +129,10 @@ const { values } = parseArgs({
     'text-dir': { type: 'string', default: 'tools/out/riksdag-text' },
     'sfs-text-dir': { type: 'string', default: 'tools/out/sfs-text' },
     'source-dir': { type: 'string', default: 'tools/out' },
+    /** Converted text for documents the open data has none for (tools/import-document-text.ts). */
+    'doc-text-dir': { type: 'string', default: 'tools/out/document-text' },
+    /** Go on without a document's text instead of skipping the promise. */
+    'allow-missing-text': { type: 'boolean', default: false },
     date: { type: 'string' },
     /** Overall cap on SDK-reported cost (USD) for the run: no new promise starts once reached. */
     'max-cost': { type: 'string', default: '10' },
@@ -165,10 +176,30 @@ function loadSource(id: string) {
   return existsSync(file) ? sourceSchema.parse(JSON.parse(readFileSync(file, 'utf8'))) : undefined;
 }
 
+/** Under this many characters of body text a document counts as having no text. */
+const MIN_TEXT_CHARS = 100;
+
+/** The converted text of a document the open data has none for, if one has been imported. */
+function localDocumentText(dokId: string): string | null {
+  const file = resolve(root, values['doc-text-dir']!, `${dokId}.html`);
+  return existsSync(file) ? readFileSync(file, 'utf8') : null;
+}
+
+const textChars = (paras: readonly Paragraph[]) => paras.reduce((n, p) => n + p.text.length, 0);
+
 async function documentParagraphs(e: RiksdagEvidence): Promise<Paragraph[]> {
   if (e.kind === 'sfs') {
     const file = resolve(root, values['sfs-text-dir']!, `${e.dok_id}.txt`);
     const raw = existsSync(file) ? readFileSync(file, 'utf8') : ((await fetchText(e.dok_id)) ?? '');
+    if (raw.trim() === '') {
+      const local = localDocumentText(e.dok_id);
+      if (local) {
+        return annotateParagraphs(parseRiksdagText(local), 'other').map((p) => ({
+          ...p,
+          speaker: { kind: 'other' as const, parties: [], label: 'Lagtexten' },
+        }));
+      }
+    }
     return raw
       .split(/(?<=[.:])\s+(?=\d+ (?:kap\.|§))|\n\s*\n/)
       .map((text, index) => ({
@@ -182,13 +213,20 @@ async function documentParagraphs(e: RiksdagEvidence): Promise<Paragraph[]> {
       .filter((p) => p.text.length > 0);
   }
   const raw = await fetchText(e.dok_id);
-  return raw ? annotateParagraphs(parseRiksdagText(raw), e.kind) : [];
+  const paras = raw ? annotateParagraphs(parseRiksdagText(raw), e.kind) : [];
+  if (textChars(paras) >= MIN_TEXT_CHARS) return paras;
+  // data.riksdagen.se has no text (404) or an empty one: an imported conversion, if there is one.
+  const local = localDocumentText(e.dok_id);
+  return local ? annotateParagraphs(parseRiksdagText(local), e.kind) : paras;
 }
 
 const fmtMn = (n: number) => `${Math.round(n).toLocaleString('sv-SE')} mn kr`;
 
-async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
+async function buildContext(
+  p: PromiseRecord,
+): Promise<{ ctx: AnalysisContext; missingText: string[] }> {
   const terms = searchTerms(p);
+  const missingText: string[] = [];
   const documents: DocumentMaterial[] = [];
   const riksdag = p.evidence.filter(isRiksdagEvidence);
   const withParas: {
@@ -199,8 +237,14 @@ async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
   }[] = [];
   // Fewer documents get more room each; the whole input stays around 40 000 characters.
   const perDoc = Math.max(5000, Math.min(14000, Math.floor(36000 / Math.max(1, riksdag.length))));
+  // The progress call gets about a quarter of that (hemsida-agri): the passages that match best.
+  const perDocBrief = Math.max(
+    1500,
+    Math.min(4000, Math.floor(10000 / Math.max(1, riksdag.length))),
+  );
   for (const e of riksdag) {
     const paras = await documentParagraphs(e);
+    if (textChars(paras) < MIN_TEXT_CHARS) missingText.push(`${e.dok_id} (${e.designation})`);
     withParas.push({
       kind: e.kind,
       designation: e.designation,
@@ -216,6 +260,7 @@ async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
       // The header line too, so a text may give the law's or document's own designation and date.
       fullText: [`${e.designation} ${e.title} ${e.date}`, ...paras.map((x) => x.text)].join('\n'),
       passages: selectPassages(paras, terms, perDoc),
+      brief: selectPassages(paras, terms, perDocBrief),
       ...(impact ? { impact } : {}),
     });
   }
@@ -243,7 +288,7 @@ async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
       `${AGREEMENT_OUTCOME_PHRASES[e.outcome]} ${name} (${e.date}).${e.note ? ` ${e.note}` : ''}`,
     ];
   });
-  return {
+  const ctx: AnalysisContext = {
     promise: p,
     termRunning,
     ...(src ? { promiseDate: src.date } : {}),
@@ -261,6 +306,7 @@ async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
     documents,
     ...(isOppositionOnly(p) ? { opposition: { acts: ownActs(p, withParas) } } : {}),
   };
+  return { ctx, missingText };
 }
 
 interface CallReport {
@@ -284,15 +330,18 @@ interface ItemReport {
     | 'skipped_current'
     | 'skipped_no_material'
     | 'skipped_budget'
+    | 'skipped_missing_text'
     | 'failed'
     | 'dry_run';
   analysis: 'written' | 'removed' | 'kept' | 'none';
-  progress: 'written' | 'removed' | 'kept' | 'none';
+  progress: 'written' | 'omitted' | 'removed' | 'kept' | 'none';
   sections: string[];
   tokens: number;
   cost_usd: number;
   duration_ms: number;
   calls: CallReport[];
+  /** Evidence documents without any text (`skipped_missing_text`, or warned with --allow-missing-text). */
+  missing_text?: string[];
 }
 
 const judgeOpts = [values.judge!, values.model!, values['dry-run']!] as const;
@@ -400,7 +449,16 @@ async function run(id: string): Promise<ItemReport> {
   if (!wantAnalysis && !wantProgress) return { ...base, status: 'skipped_current' };
 
   const started = Date.now();
-  const ctx = await buildContext(p);
+  const { ctx, missingText } = await buildContext(p);
+  if (missingText.length > 0) {
+    const how =
+      'fetch a law with tools/fetch-sfs-text.ts, import any other document with tools/import-document-text.ts <pdf or url> <dok_id>, or pass --allow-missing-text';
+    if (!values['allow-missing-text']) {
+      console.error(`${id}: no text for ${missingText.join(', ')}; skipped (${how})`);
+      return { ...base, status: 'skipped_missing_text', missing_text: missingText };
+    }
+    console.error(`${id}: no text for ${missingText.join(', ')}; going on without it`);
+  }
   const calls: CallReport[] = [];
 
   let progressOut: RawProgress | undefined;
@@ -411,7 +469,8 @@ async function run(id: string): Promise<ItemReport> {
       judges.progress,
       PROGRESS_INSTRUCTIONS,
       renderProgressPrompt(ctx),
-      (flat) => withoutSourceCites(unflattenProgress(flat), ctx),
+      // Lists that would only repeat the reasoning or the promise are left out on purpose.
+      (flat) => withOmission(withoutSourceCites(unflattenProgress(flat), ctx), ctx),
       (raw) => progressProblems(raw, ctx).map((x) => `${x.where}: ${x.problem}`),
       () => false,
       // One short call: a third attempt is cheap, and the lists are the promise page's answer.
@@ -477,6 +536,7 @@ async function run(id: string): Promise<ItemReport> {
 
   const report: ItemReport = {
     ...base,
+    ...(missingText.length > 0 ? { missing_text: missingText } : {}),
     calls,
     tokens: calls.reduce((s, c) => s + c.tokens, 0),
     cost_usd: calls.reduce((s, c) => s + (c.cost_usd ?? 0), 0),
@@ -520,9 +580,10 @@ async function run(id: string): Promise<ItemReport> {
 
   if (wantProgress) {
     if (progressOut) {
+      // An omitted record is current too, so reruns and the pipeline leave it until evidence changes.
       rawJson.progress = toProgress(progressOut, p, { model: values.model!, date: today });
-      report.progress = 'written';
-      report.sections.push('progress');
+      report.progress = progressOut.omit ? 'omitted' : 'written';
+      report.sections.push(progressOut.omit ? 'progress(omitted)' : 'progress');
     } else if ('progress' in rawJson && !progressAllowed(ctx)) {
       delete rawJson.progress;
       report.progress = 'removed';
@@ -535,13 +596,14 @@ async function run(id: string): Promise<ItemReport> {
   if (
     report.analysis === 'written' ||
     report.progress === 'written' ||
+    report.progress === 'omitted' ||
     report.analysis === 'removed' ||
     report.progress === 'removed'
   ) {
     writeFile(file, rawJson);
   }
   report.status =
-    report.analysis === 'written' || report.progress === 'written'
+    report.analysis === 'written' || report.progress === 'written' || report.progress === 'omitted'
       ? 'written'
       : failed
         ? 'failed'
@@ -610,6 +672,7 @@ const summary = {
     failed: reports.filter((r) => r.status === 'failed').length,
     nothing_to_say: reports.filter((r) => r.status === 'nothing_to_say').length,
     skipped: reports.filter((r) => r.status.startsWith('skipped')).length,
+    skipped_missing_text: reports.filter((r) => r.status === 'skipped_missing_text').length,
     tokens: reports.reduce((s, r) => s + r.tokens, 0),
     cost_usd: reports.reduce((s, r) => s + r.cost_usd, 0),
   },
@@ -617,3 +680,9 @@ const summary = {
 };
 writeJson(resolve(root, values.report!), summary);
 console.log(JSON.stringify(summary.totals));
+const missing = reports.filter((r) => r.status === 'skipped_missing_text');
+if (missing.length > 0) {
+  console.error(
+    `${missing.length} promise(s) skipped for evidence without text: ${missing.map((r) => `${r.id} [${r.missing_text?.join(', ')}]`).join('; ')}`,
+  );
+}

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   commonProblems,
+  conclusionFirstProblems,
   containsNumber,
+  remainingLineProblems,
   numbersIn,
   retryPrompt,
   startingPointProblems,
@@ -28,6 +30,7 @@ import {
   renderProgressPrompt,
   toProgress,
   unflattenProgress,
+  withOmission,
   withoutSourceCites,
   type RawProgress,
 } from './progress.ts';
@@ -165,12 +168,68 @@ describe('number checks', () => {
       ['Skattebelastningen minskar inte för el som redan är undantagen.', false],
       ['Förslaget minskar skatteintäkterna med 0,15 miljarder kronor 2027.', false],
       ['Brottet kan minska efterfrågan på exploaterad arbetskraft.', false],
-      ['Skatten blir lägre än den nivån som annars gällt.', false],
+      // Measured only against the counterfactual: it must also state the starting level.
+      ['Skatten blir lägre än den nivån som annars gällt.', true],
       ['Svenskt Näringsliv efterfrågar en större generell sänkning av skattesatsen på el.', false],
     ];
     for (const [text, flagged] of cases) {
       expect(startingPointProblems(text, 'none').length > 0, text).toBe(flagged);
     }
+  });
+
+  it('asks a text that compares with the counterfactual to state the starting level too', () => {
+    const counterfactual =
+      'Hushållen får lägre skatt på el än om skatten ligger kvar på den uppräknade nivån.';
+    expect(startingPointProblems(counterfactual, 'none').join(' ')).toMatch(
+      /same as when the promise was made/,
+    );
+    expect(startingPointProblems(counterfactual, 'none', { statement: false })).toEqual([]);
+    expect(
+      startingPointProblems(`Skatten blir densamma som när löftet gavs. ${counterfactual}`, 'none'),
+    ).toEqual([]);
+    expect(startingPointProblems(counterfactual, 'some')).toEqual([]);
+    // The proposal itself, with its figures, first; then the starting level.
+    const proposal =
+      'Regeringen föreslår att energiskatten på el sänks från 36,2 till 36,0 öre från den 1 februari 2027.';
+    expect(startingPointProblems(proposal, 'none').join(' ')).toMatch(/same as when the promise/);
+    expect(
+      startingPointProblems(`${proposal} Det är samma nivå som när löftet gavs.`, 'none'),
+    ).toEqual([]);
+  });
+
+  it('rejects a text that opens with a conclusion before saying what is proposed', () => {
+    expect(
+      conclusionFirstProblems(
+        'Propositionen ändrar inte elskatten jämfört med läget när löftet gavs. Regeringen föreslår 36,0 öre.',
+      ).join(' '),
+    ).toMatch(/opens with a conclusion/);
+    expect(
+      conclusionFirstProblems(
+        'Regeringen föreslår att elskatten sätts till 36,0 öre från den 1 februari 2027, samma nivå som 2026.',
+      ),
+    ).toEqual([]);
+    expect(conclusionFirstProblems('Löftet gäller en åldersgräns för sociala medier.')).toEqual([]);
+    // A year is no proposal: the opening is still a bare conclusion.
+    expect(
+      conclusionFirstProblems(
+        'Regeringens förslag ändrar inte elskatten jämfört med 2026 års nivå. Regeringen föreslår 36,0 öre.',
+      ).join(' '),
+    ).toMatch(/opens with a conclusion/);
+  });
+
+  it('rejects remaining lines that are commentary, wishes or repeats', () => {
+    const lines = [
+      'Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs.',
+      'Propositionen ändrar inte elskatten jämfört med nivån när löftet gavs.',
+      'Flera remissinstanser efterfrågar en större generell sänkning av elskatten.',
+      'Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs 2026.',
+      'Riksdagen behöver besluta om lagen.',
+    ];
+    const found = remainingLineProblems(lines);
+    expect(found.map((x) => x.index)).toEqual([1, 2, 3]);
+    expect(found[0]!.problem).toMatch(/does not change/);
+    expect(found[1]!.problem).toMatch(/commentary/);
+    expect(found[2]!.problem).toMatch(/repeats remaining line 1/);
   });
 
   it('builds a retry prompt that lists the problems', () => {
@@ -199,6 +258,20 @@ describe('impactPassages', () => {
     expect(out).not.toContain('Bakgrunden');
     expect(impactPassages([para(0, 'Inget här om konsekvenserna.', 'Bakgrund')], [])).toBe('');
   });
+
+  it('keeps cost totals over paragraphs that only match the promise (hemsida-e5jq)', () => {
+    const filler = 'Åldersgränsen för sociala medier påverkar barn och plattformar. '.repeat(15);
+    const paras = [
+      ...Array.from({ length: 8 }, (_, i) => para(i, filler, '14 Konsekvenser')),
+      para(
+        8,
+        'PTS uppskattar kostnaden till 1,7 miljoner kronor per årsarbetskraft, det vill säga 3,4 miljoner kronor totalt.',
+        '14 Konsekvenser',
+      ),
+    ];
+    const out = impactPassages(paras, ['åldersg', 'sociala', 'barn'], 2500);
+    expect(out).toContain('3,4 miljoner kronor totalt');
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -209,7 +282,7 @@ const progress = (over: Partial<RawProgress> = {}): RawProgress => ({
   done: [],
   remaining: [
     {
-      text: 'En sänkning av elskatten. Förslaget håller skatten på 36,0 öre per kilowattimme, samma nivå som 2026.',
+      text: 'Elskatten behöver sänkas under 36,0 öre per kilowattimme, samma nivå som 2026.',
       cites: ['HE0334'],
     },
   ],
@@ -307,6 +380,54 @@ describe('progressProblems', () => {
     expect(PROGRESS_INSTRUCTIONS).toContain('Utgångsläget');
   });
 
+  it('leaves out lists that would only repeat the reasoning or the promise', () => {
+    const single = withOmission(progress(), ctx());
+    expect(single.omit).toBe(true);
+    expect(single.remaining).toEqual([]);
+    expect(problems(single)).toEqual([]);
+    const rec = toProgress(single, promise, { model: 'm', date: '2026-12-26' });
+    expect(rec).toMatchObject({ omitted: true, done: [], remaining: [], against: [] });
+    // Recorded as current, so a rerun does not write the lists again.
+    expect(isCurrent(promise, rec)).toBe(true);
+    expect(promiseSchema.safeParse({ ...promise, progress: rec }).success).toBe(true);
+
+    const restating = progress({
+      remaining: [
+        { text: 'Sänk elskatten och energiskatten på el för hushållen.', cites: ['HE0334'] },
+        { text: 'Elskatten och energiskatten på el sänks för hushållen.', cites: ['HE0334'] },
+      ],
+    });
+    expect(withOmission(restating, ctx()).omit).toBe(true);
+
+    const steps = progress({
+      remaining: [
+        { text: 'Elskatten behöver sänkas under 36,0 öre per kilowattimme.', cites: ['HE0334'] },
+        { text: 'Riksdagen behöver besluta om propositionen i kammaren.', cites: ['HE0334'] },
+      ],
+    });
+    expect(withOmission(steps, ctx()).omit).toBe(false);
+    expect(withOmission(progress({ omit: true, remaining: steps.remaining }), ctx()).omit).toBe(
+      true,
+    );
+    expect(unflattenProgress(flattenProgress({ ...steps, omit: true })).omit).toBe(true);
+
+    // An empty or short answer that breaks the verdict rules is not hidden as an omission.
+    const withVerdict = (value: 'fulfilled' | 'partially_fulfilled' | 'broken') =>
+      ctx({ promise: { ...promise, verdict: { ...promise.verdict, value } } });
+    const empty = progress({ remaining: [] });
+    for (const v of ['fulfilled', 'partially_fulfilled', 'broken'] as const) {
+      const c = withVerdict(v);
+      const out = withOmission(empty, c);
+      expect(out.omit).toBe(false);
+      expect(problems(out, c).length).toBeGreaterThan(0);
+    }
+    const noRemaining = withOmission(empty, ctx());
+    expect(noRemaining.omit).toBe(false);
+    expect(problems(noRemaining).join(' ')).toMatch(/lists what is not delivered/);
+    // A single remaining line on a broken promise breaks its rules too.
+    expect(withOmission(progress(), withVerdict('broken')).omit).toBe(false);
+  });
+
   it('drops cites of the promise source', () => {
     const remaining = [
       { text: 'En sänkning jämfört med nivån 2026.', cites: ['valmanifest-2026-c', 'HE0334'] },
@@ -317,7 +438,7 @@ describe('progressProblems', () => {
   });
 
   it('round-trips the flat answer and the fake judge gives a usable one', async () => {
-    expect(unflattenProgress(flattenProgress(progress()))).toEqual(progress());
+    expect(unflattenProgress(flattenProgress(progress()))).toEqual({ ...progress(), omit: false });
     const res = await progressJudge.createFakeJudge().judge({
       instructions: PROGRESS_INSTRUCTIONS,
       context: { prompt: 'x' },
