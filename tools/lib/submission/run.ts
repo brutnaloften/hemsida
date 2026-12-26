@@ -100,6 +100,7 @@ import {
   type PromiseReviewJudge,
 } from './promise-review.ts';
 import type { SubmissionFinding, SubmissionOutcome } from './outcome.ts';
+import { loadSourceDates, promiseMadeOn } from '../source-dates.ts';
 
 export interface ProcessSubmissionDeps {
   root: string;
@@ -502,6 +503,7 @@ async function runEvidenceFlow(
       items: batchItems,
       history,
       today: deps.today,
+      madeOn: promiseMadeOn(originalBase, loadSourceDates(deps.root)),
       reasoningJudge: deps.reasoningJudge,
       term,
       maxCostUsd: deps.budget.remaining(),

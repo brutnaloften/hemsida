@@ -44,6 +44,7 @@ import type { FileReviewResult } from './report.ts';
 import type { VerdictHistoryFile } from './history.ts';
 import type { RevertPlanItem } from './policy.ts';
 import type { Finding, RelabelCandidate, RelabelInput, RelabelObjection } from './types.ts';
+import { promiseMadeOn } from '../source-dates.ts';
 
 /** Default bound on extra attempts after the first pass (design R-4: "Andreas suggested ~2 extra
  * tries"). Attempt 1 always runs when a file is eligible at all; attempts beyond this many stop
@@ -156,6 +157,9 @@ export interface RunRetriesOptions {
   fetchText: PrepareOptions['fetchText'];
   history: VerdictHistoryFile;
   today: string;
+  /** Source id -> date (`../source-dates.ts`), so a re-grounded text gets the promise's date
+   * (hemsida-jail). */
+  sourceDates?: ReadonlyMap<string, string>;
 
   /** The separate retry ledger (design R-5); never the first pass's own `REVIEW_MAX_COST_USD`
    * budget. */
@@ -400,6 +404,7 @@ export function estimateAttemptCostUsd(opts: {
   head: PromiseRecord;
   reasoningModel: string;
   today: string;
+  madeOn?: string | undefined;
   reviewSystemPrompt: string;
   reviewContext: ReviewContext;
   reviewModel: string;
@@ -425,8 +430,12 @@ export function estimateAttemptCostUsd(opts: {
   // estimate.
   const objectionPadding = opts.relabelInput.objections.map((o) => o.detail).join('\n').length;
   const prompt =
-    buildReasoningPrompt(opts.head, items, opts.today, opts.head.type === 'inquiry') +
-    'x'.repeat(objectionPadding);
+    buildReasoningPrompt(
+      { ...opts.head, madeOn: opts.madeOn },
+      items,
+      opts.today,
+      opts.head.type === 'inquiry',
+    ) + 'x'.repeat(objectionPadding);
   const reasoningEstimate = estimateReasoningCostUsd(opts.reasoningModel, prompt, instructions);
   const reviewEstimate = estimateReviewCostUsd(
     opts.reviewSystemPrompt,
@@ -570,7 +579,9 @@ async function runRetryForFile(
       objections,
     };
 
+    const madeOn = opts.sourceDates ? promiseMadeOn(head, opts.sourceDates) : undefined;
     const estimate = estimateAttemptCostUsd({
+      madeOn,
       relabelSystemPrompt,
       relabelInput,
       relabelModel: opts.relabelModel,
@@ -693,6 +704,7 @@ async function runRetryForFile(
       textByDokId,
       history: opts.history,
       today: opts.today,
+      madeOn,
       reasoningJudge: opts.reasoningJudge,
       objections,
       term,

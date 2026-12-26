@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isSkrivelse, type StoreDocument } from './lib/apply-links.ts';
 import { writeFileAtomic, writeJsonAtomic } from './lib/json.ts';
+import { loadTermPromises, priorProps } from './lib/prior-props.ts';
 import { defaultStorePath, loadStore } from './lib/riksdag-ingest.ts';
 import { isRepealOnly, repealDateFromText } from './lib/sfs-law-text.ts';
 import {
@@ -81,7 +82,10 @@ const riksdagStore = loadStore(
   term,
 );
 
-const docs = Object.values(riksdagStore.documents) as StoreDocument[];
+const stored = Object.values(riksdagStore.documents) as StoreDocument[];
+// Propositions promises link from before the store's window (hemsida-nrj6).
+const prior = priorProps(loadTermPromises(root, term), riksdagStore.documents);
+const docs = [...stored, ...prior];
 const byRef = new Map<string, string>();
 // Several documents can share a reference (a budget bill's utgiftsområden): the main one, the shortest dok_id, wins.
 for (const d of docs) {

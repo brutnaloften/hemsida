@@ -317,6 +317,23 @@ describe('buildSubmissionEvidenceCandidate', () => {
     );
   });
 
+  it('hemsida-jail: gives the reasoning writer the date the promise was made', async () => {
+    let seenPrompt = '';
+    const capturingJudge: ReasoningJudge = {
+      kind: 'fake',
+      async write(prompt, instructions) {
+        seenPrompt = prompt;
+        return (await createFakeReasoningJudge().write(prompt, instructions)) as {
+          reasoning: string;
+        };
+      },
+    };
+    await buildSubmissionEvidenceCandidate(
+      input({ reasoningJudge: capturingJudge, madeOn: '2022-10-14' }),
+    );
+    expect(seenPrompt).toContain('Löftet gavs: 2022-10-14');
+  });
+
   // Code review on PR #398, blocking finding #1: a failure AFTER the reasoning call has already
   // spent real money (here, `promiseSchema.parse` throwing on the resulting record) must still
   // report that real cost, not 0 — the exact contract code review #367 finding #1 established.
