@@ -9,6 +9,7 @@ import { WEB_SUBMISSION_ROUTES, webSubmissionConfig } from './src/lib/web-submis
 
 const dataDir = new URL('./src/data', import.meta.url).pathname;
 const defaultTerm = publishedDefaultTerm(dataDir);
+const outDir = new URL('./dist', import.meta.url).pathname;
 
 export default defineConfig({
   output: 'static',
@@ -31,7 +32,7 @@ export default defineConfig({
     react(),
     webSubmissionPages(),
     // Leave out pages that are not their own canonical URL.
-    sitemap({ filter: (page) => isSitemapPage(page, defaultTerm) }),
+    sitemap({ filter: (page) => isSitemapPage(page, defaultTerm, outDir) }),
   ],
   vite: {
     plugins: [tailwindcss()],
