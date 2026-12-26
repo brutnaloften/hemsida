@@ -19,8 +19,8 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen förlängde i oktober 2026 tiden för utredningen om en åldersgräns på sociala medier, som ska redovisa sitt uppdrag senast den 31 december 2026. Arbetet förbereder löftet.",
-    "date": "2026-12-14",
+    "reasoning": "Regeringen beslutade i oktober 2025 att utreda en åldersgräns för barns användning av sociala medier (Dir. 2025:91). I delbetänkandet SOU 2026:35 den 2 juni 2026 föreslog utredningen en ny lag med en åldersgräns på 15 år och vissa undantag, som enligt förslaget ska börja gälla den 1 januari 2028. Direktivet och delbetänkandet kom före mandatperioden. I oktober 2026 gav regeringen utredningen längre tid för det återstående arbetet, till den 31 december 2026 (Dir. 2026:123). Löftet kräver en lag, och dokumenten visar hittills utredningens förslag.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -30,6 +30,26 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB191",
+      "designation": "Dir. 2025:91",
+      "title": "En åldersgräns till skydd för barns hälsa och trygghet i digitala miljöer",
+      "date": "2025-10-09",
+      "url": "https://data.riksdagen.se/dokument/HDB191.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB335",
+      "designation": "SOU 2026:35",
+      "title": "En åldersgräns för barns tillgång till sociala medier",
+      "date": "2026-06-02",
+      "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/06/sou-202635/",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HEB1123",
