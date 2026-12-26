@@ -90,7 +90,7 @@ describe('eval-submissions --judge fake', () => {
     // whole reason `judgeDependent` exists). But the fake judge's actual `action` on each of them
     // is still fully deterministic -- never a flaky model call -- so its OWN expectation
     // (`expectedUnderFakeJudge`) is asserted here too (code review on PR #369, non-blocking
-    // finding #3: this used to go unchecked, leaving 5 of 22 cases' fake-judge behaviour
+    // finding #3: this used to go unchecked, leaving the judge-dependent cases' fake-judge behaviour
     // unverified even though it never varies between runs).
     const excused = report.scores.filter((s: { judgeDependent: boolean }) => s.judgeDependent);
     expect(excused.length).toBeGreaterThanOrEqual(5);
@@ -145,7 +145,7 @@ describe('eval-submissions --judge fake', () => {
     const outDir = mkdtempSync(join(tmpdir(), 'eval-submissions-cli-'));
     tmpDirs.push(outDir);
     // `--judge fake` is fully deterministic (no network, no real model variance): under the real,
-    // committed fixture set, its total cost across all 22 cases is well over $1 (several
+    // committed fixture set, its total cost across all 23 cases is well over $1 (several
     // individual cases already cost $0.14-$0.24 -- see tools/submission-eval/README.md). A $0.30
     // cap with --concurrency 1 (so admission is strictly sequential, no race) must therefore stop
     // the run well before the last case, proving --max-cost is a REAL enforced cap, not just a

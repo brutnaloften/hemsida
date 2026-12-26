@@ -12,6 +12,7 @@
  * `eval-regrounding.ts`/`eval-data-review.ts` harness: this is a local-subscription-or-offline tool,
  * never billed per token in CI).
  */
+import { createHash } from 'node:crypto';
 import { isolatedQuery } from './isolated-query.ts';
 import { priceForModel } from './api-billing.ts';
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
@@ -28,6 +29,36 @@ import { absenceSentences } from './write-reasoning.ts';
  * the stale-cache failure mode this constant exists to make detectable.
  */
 export const ABSENCE_AUDIT_TEMPLATE_VERSION = 1;
+
+/**
+ * The `tools/audit-absence-claims.ts` cache key: the claim's own identity plus a hash of each cited
+ * document's paragraph text and {@link ABSENCE_AUDIT_TEMPLATE_VERSION}, so a text refresh or a
+ * prompt change never serves a stale verdict. Changing what goes in here discards the cache.
+ */
+export function absenceAuditCacheKey(input: {
+  model: string;
+  title: string;
+  description: string;
+  sentence: string;
+  docs: readonly { dok_id: string; paragraphs: readonly string[] }[];
+}): string {
+  const docFingerprints = input.docs.map((d) => ({
+    dok_id: d.dok_id,
+    textHash: createHash('sha256').update(d.paragraphs.join('\n')).digest('hex'),
+  }));
+  return createHash('sha256')
+    .update(
+      JSON.stringify([
+        ABSENCE_AUDIT_TEMPLATE_VERSION,
+        input.model,
+        input.title,
+        input.description,
+        input.sentence,
+        docFingerprints,
+      ]),
+    )
+    .digest('hex');
+}
 
 export interface Passage {
   designation: string;

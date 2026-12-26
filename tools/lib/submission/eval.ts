@@ -567,8 +567,8 @@ export function buildReport(
   meta: { judgeKind: string; model: string; draftModel: string },
 ): SubmissionEvalReport {
   const scored = scores.filter((s) => !(meta.judgeKind === 'fake' && s.judgeDependent));
-  // Accept precision/recall are about the accept_evidence/accept_new_promise judgment specifically
-  // -- a verdict-guard case's `open_pr` (adding a `contradicts` entry, verdict untouched) is not an
+  // Accept precision/recall are about the accept/reject judgment, over every scored case but the
+  // verdict guards -- a verdict-guard case's `open_pr` (adding a `contradicts` entry, verdict untouched) is not an
   // "accept" in that sense, so it is excluded from this pool entirely rather than counted as a
   // predicted-positive with no matching true positive (code review on PR #369, blocking finding
   // #1/#2: that double-counting is exactly what made the previous report's precision figure and
@@ -615,7 +615,7 @@ export function renderReportMarkdown(r: SubmissionEvalReport): string {
     `${r.totalCases} case(s), ${r.excludedCount} excluded (judge-dependent, fake judge only).`,
     '',
     `- Accept precision: ${r.acceptPrecision === null ? 'n/a' : r.acceptPrecision.toFixed(2)} ` +
-      '(accept_evidence/accept_new_promise cases only; a verdict-guard case like ' +
+      '(cases expected or observed to open a PR; a verdict-guard case like ' +
       'reject-contradicting-document is excluded from this pool -- see "Verdict-promotion checks")',
     `- Accept recall: ${r.acceptRecall === null ? 'n/a' : r.acceptRecall.toFixed(2)}`,
     `- False accepts: ${r.falseAccepts.length}${r.falseAccepts.length ? ` (${r.falseAccepts.map((f) => f.id).join(', ')})` : ''}` +

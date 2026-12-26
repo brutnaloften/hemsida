@@ -27,7 +27,7 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   // never writes this path itself, but a revert commit (which re-runs this same staging guard) must
   // be allowed to stage it alongside the promise files it restores.
   /^src\/data\/\d{4}-\d{4}\/verdict-history\.json$/,
-  // hemsida-5n3 (code review round 1 rework): the dedicated completeness marker
+  // hemsida-5n3: the dedicated completeness marker
   // (`tools/lib/reasoning-completeness.ts`), separate from `freshness.json` on purpose — see that
   // file's own doc comment. Only this pipeline, and only after its own hold-back/revert check,
   // ever advances it.
@@ -161,7 +161,7 @@ export function promiseIdsWithNewPropPairs(
  * Whether this run's unresolved candidates are inside the SCORED WINDOW — only then must the
  * freshness watermark be held back (see `tools/riksdag-incremental.ts`'s "CRITICAL" comment on this).
  * A `write-reasoning` step ending anything but `complete` must NOT hold the watermark back by itself
- * (review round 2, Critical A): its own placeholder is already safe to publish, has nothing to do
+ * (hemsida-hmf2): its own placeholder is already safe to publish, has nothing to do
  * with which documents this run's window covered, and the straggler-retry mechanism above already
  * keeps trying it on later runs independently — so a single promise permanently stuck on write-
  * reasoning's validator would otherwise block the watermark forever, even once link-pairs/judge-sfs

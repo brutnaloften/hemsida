@@ -4,8 +4,8 @@ import { COMMITTEE_NAMES } from './schema.ts';
 
 describe('slugify', () => {
   it('truncates at the last word boundary instead of mid-word', () => {
-    // The actual M 2026 manifesto promise behind PR #306: before this fix,
-    // its slug was cut at the hard 60-char boundary mid-word, producing the
+    // The model-proposed slug text (`raw.slug`, not the promise's title) behind
+    // PR #306: before this fix, its slug was cut at the hard 60-char boundary mid-word, producing the
     // stub "val2026-m-sank-aldersgransen-pa-systembolaget-till-18-ar-for-ol-och-vi"
     // (losing the trailing "n" of "vin") before being hand-renamed in commit
     // 72e61edc.
@@ -54,7 +54,11 @@ describe('slugify', () => {
     expect(slugify(justUnder60)).toBe(justUnder60);
   });
 
-  it('falls back to a hard cut when a single word has no earlier hyphen to back off to', () => {
+  it('hard cuts at 60 characters when there is no hyphen to back off to', () => {
+    expect(slugify('b'.repeat(70))).toBe('b'.repeat(60));
+  });
+
+  it('backs off to an early hyphen even when that drops almost the whole slug', () => {
     // Known degenerate case: a short first word followed by one very long
     // word with no further hyphens anywhere near the limit. Backing off to
     // the only available hyphen collapses the slug down to just that first

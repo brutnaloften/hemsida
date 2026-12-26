@@ -1,5 +1,8 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
+  ABSENCE_AUDIT_TEMPLATE_VERSION,
+  absenceAuditCacheKey,
   auditAbsenceClaim,
   cleanStems,
   createAbsenceAuditJudge,
@@ -166,5 +169,28 @@ describe('promiseClaims', () => {
     expect(claims.map((c) => c.source)).toEqual(['reasoning', 'sfs-note']);
     expect(claims[1]!.sentence).toBe('Lagen inför ingen avgift.');
     expect(claims[1]!.docs.map((d) => d.dok_id)).toEqual(['prop-1']);
+  });
+});
+
+describe('absenceAuditCacheKey', () => {
+  const input = {
+    model: 'm',
+    title: 't',
+    description: 'd',
+    sentence: 's',
+    docs: [{ dok_id: 'X1', paragraphs: ['first', 'second'] }],
+  };
+  const sha = (s: string) => createHash('sha256').update(s).digest('hex');
+
+  it('keeps the layout the existing cache files were written under', () => {
+    const fingerprints = [{ dok_id: 'X1', textHash: sha('first\nsecond') }];
+    expect(absenceAuditCacheKey(input)).toBe(
+      sha(JSON.stringify([ABSENCE_AUDIT_TEMPLATE_VERSION, 'm', 't', 'd', 's', fingerprints])),
+    );
+  });
+
+  it("changes when a cited document's text changes", () => {
+    const changed = { ...input, docs: [{ dok_id: 'X1', paragraphs: ['first', 'edited'] }] };
+    expect(absenceAuditCacheKey(changed)).not.toBe(absenceAuditCacheKey(input));
   });
 });

@@ -152,7 +152,7 @@ const FUTURE_LAW_NOTE =
  * defensible claim, the same principle already applied to the `no_evidence` verdict value
  * (`docs/data-model.md`, "Rules for setting a verdict from evidence"). `date` here is never read from
  * `src/data/freshness.json`'s ingest watermark — that watermark advances on ingestion alone and is
- * not itself a completeness proof (code review round 1, hemsida-5n3: PR #319 bootstrapped
+ * not itself a completeness proof (hemsida-5n3: PR #319 bootstrapped
  * `riksdag-2026-2030`'s watermark from an ingest-only run, "rather than running any scoring/judging
  * against it"). Instead `date` comes from the dedicated, separately-written marker
  * (`tools/lib/reasoning-completeness.ts`, `src/data/<term>/reasoning-completeness.json`): `tools/
@@ -167,7 +167,7 @@ const FUTURE_LAW_NOTE =
  * same `completeThrough` date, matched against the exact licensed phrasing) can recognise it without
  * reopening the ban on every other absence claim.
  */
-// Minor finding, code review round 2: `reasoningProblems`'s `foundInRegisterThrough` only matches
+// `reasoningProblems`'s `foundInRegisterThrough` only matches
 // the literal ISO `completeThrough` string (e.g. "2026-09-30"), never a Swedish long-form date like
 // "30 september 2026". That is safe because the worked example below embeds the real, already-
 // interpolated ISO string in the licensed sentence it shows the model ("till exempel ... fram till
@@ -354,8 +354,8 @@ export function agreementSourceIds(): ReadonlySet<string> {
 /** The job flags `tools/write-reasoning.ts`'s own CLI job loop derives from a promise/verdict/
  * evidence combination, given here once so every caller that builds a `ReasoningJob` for a promise
  * — the CLI itself, and `tools/lib/data-review/retry-candidate.ts`'s re-grounded candidates — checks
- * the SAME validator rules a fresh judgement's text would be checked against (code review round 1
- * on hemsida-rbfg.4: a separately-reimplemented, narrower `coverage` computation there missed the
+ * the SAME validator rules a fresh judgement's text would be checked against (hemsida-rbfg.4: a
+ * separately-reimplemented, narrower `coverage` computation there missed the
  * manifesto-in_progress and unconfirmed-full-law cases entirely, letting a candidate's text claim
  * full coverage when the CLI's own text for the identical situation would have been rejected). */
 export interface ReasoningJobFlags {
@@ -709,7 +709,7 @@ function refersToItselfAsAi(text: string): boolean {
  * `completeThrough` (hemsida-5n3) must mirror the date the job's own `reasoningInstructions` call
  * was given, if any: only then does a sentence naming "riksdagens register" count as an allowed
  * claim that no decision was found, alongside the existing "about the listed documents" carve-out —
- * and even then, only a sentence that IS, in its entirety (code review round 2: not merely contains
+ * and even then, only a sentence that IS, in its entirety (not merely contains
  * somewhere), the exact construction the prompt's own exception text licenses — "inget beslut har
  * hittats i riksdagens register (fram) till (och med) den <completeThrough date>", optionally followed
  * by closing punctuation and nothing else. `foundInRegisterThrough` anchors the match to the whole
@@ -717,7 +717,7 @@ function refersToItselfAsAi(text: string): boolean {
  * licensed one — a negated "inte ... hittats", a second false claim after the date ("... och inget
  * beslut kommer"), or an unrelated claim tacked on ("... och regeringen har övergett löftet") — fails
  * the anchor and falls through to `NO_DECISION_NOUN`/`NOT_DECIDED_CLAIM` below exactly as an ordinary
- * unlicensed "no decision" sentence would. Code review round 1: a sentence that names "riksdagens
+ * unlicensed "no decision" sentence would. A sentence that names "riksdagens
  * register" without "hittats", or with "hittats" but no date, must still be rejected — the carve-out
  * is for the specific sentence the prompt licensed, not for any mention of the register. Defaults to
  * `undefined`, so every existing caller (and every cached text written before this parameter existed)
@@ -792,7 +792,7 @@ export function reasoningProblems(
   // IS, in its entirety, the EXACT construction the prompt's own exception licenses — not merely a
   // sentence that mentions "riksdagens register", "hittats" and the date somewhere — is allowed to say
   // the same thing about it. Anchoring to the whole sentence (rather than testing presence of the
-  // three tokens anywhere in it, code review round 2) is what rejects a sentence that smuggles in an
+  // three tokens anywhere in it) is what rejects a sentence that smuggles in an
   // extra, unlicensed clause alongside the licensed one: a negation ("... inte har hittats ..."), a
   // second false claim riding along after the date, or an unrelated claim tacked on with "och". Any of
   // those leave content outside the anchored match, so the sentence falls through to the ordinary

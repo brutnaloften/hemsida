@@ -632,11 +632,15 @@ export function renderRetryEvalMarkdown(summary: RetryRunSummary): string {
           '| --- | --- | --- | --- | --- | --- | --- |',
           ...summary.gaming.map((g) => {
             const audits = g.signals.absenceClaimAudits;
-            const auditedCell = audits
-              ? audits.length
-                ? audits.map((a) => a.verdict).join(', ')
-                : 'n/a (no claims)'
-              : 'not audited';
+            const claims = g.signals.absenceClaimSentences.length;
+            let auditedCell = 'not audited';
+            if (claims === 0) auditedCell = 'n/a (no claims)';
+            else if (audits?.length) {
+              auditedCell = audits.map((a) => a.verdict).join(', ');
+              // The budget ran out or a call failed partway through this file's claims.
+              if (audits.length < claims)
+                auditedCell += ` (partial: ${audits.length}/${claims} audited)`;
+            }
             return (
               `| ${g.id} | ${g.signals.reasoningOnlyChange ? 'yes' : 'no'} | ` +
               `${g.signals.reasoningLooksLikeWordingEdit ? 'yes' : 'no'} (${g.signals.reasoningSimilarity.toFixed(2)}) | ` +

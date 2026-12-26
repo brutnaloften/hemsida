@@ -5,6 +5,7 @@ import {
   isBetDecided,
   isUndecidedBet,
   MAX_UNDECIDED_BET_AGE_DAYS,
+  shouldRefetchBet,
   propsHandledBy,
 } from './decided-by.ts';
 
@@ -112,6 +113,16 @@ describe('isAbandonedUndecidedBet', () => {
     expect(isAbandonedUndecidedBet(datum, now)).toBe(true);
   });
 
+  it('pins the cutoff at 730 days', () => {
+    expect(MAX_UNDECIDED_BET_AGE_DAYS).toBe(730);
+  });
+
+  it('is false at exactly the cutoff and true one millisecond past it', () => {
+    // 730 days before `now`.
+    expect(isAbandonedUndecidedBet('2024-12-08', now)).toBe(false);
+    expect(isAbandonedUndecidedBet('2024-12-08', new Date(now.getTime() + 1))).toBe(true);
+  });
+
   it('is false for a recently published bet', () => {
     expect(isAbandonedUndecidedBet('2026-11-01', now)).toBe(false);
   });
@@ -122,5 +133,22 @@ describe('isAbandonedUndecidedBet', () => {
 
   it('is false for an unparsable datum', () => {
     expect(isAbandonedUndecidedBet('not-a-date', now)).toBe(false);
+  });
+});
+
+describe('shouldRefetchBet', () => {
+  const now = new Date('2026-12-08T00:00:00Z');
+
+  it('refetches a recent undecided bet', () => {
+    expect(shouldRefetchBet(bet(''), '2026-11-01', now)).toBe(true);
+  });
+
+  it('leaves an abandoned undecided bet alone', () => {
+    expect(shouldRefetchBet(bet(''), '2022-10-01', now)).toBe(false);
+  });
+
+  it('leaves a decided bet alone', () => {
+    const decided = bet('', uppgift('rdbeslut', 'Kammaren biföll utskottets förslag.'));
+    expect(shouldRefetchBet(decided, '2026-11-01', now)).toBe(false);
   });
 });

@@ -365,15 +365,20 @@ describe('write-reasoning', () => {
       // the non-submission riksdag-incremental call path (tools/write-reasoning.ts, retry-candidate.ts,
       // retry.ts) must keep producing the exact same text, since it feeds REASONING_TEMPLATE_VERSION /
       // reasoningKey(), the reasoning-cache key for the entire corpus.
-      for (const [items, verdict, today, type, noAbsenceClaims] of [
-        [[item], 'in_progress', '2026-11-11', undefined, false],
-        [[item, lawItem], 'fulfilled', '2026-11-11', undefined, false],
-        [[dirItem], 'in_progress', '2026-11-11', 'budget', true],
-        [[dirItem], 'fulfilled', '2026-11-11', 'inquiry', false],
-      ] as const) {
-        const before = reasoningInstructions(items, verdict, today, type, noAbsenceClaims);
-        expect(reasoningInstructions(items, verdict, today, type, noAbsenceClaims)).toBe(before);
-      }
+      const outputs = (
+        [
+          [[item], 'in_progress', '2026-11-11', undefined, false],
+          [[item, lawItem], 'fulfilled', '2026-11-11', undefined, false],
+          [[dirItem], 'in_progress', '2026-11-11', 'budget', true],
+          [[dirItem], 'fulfilled', '2026-11-11', 'inquiry', false],
+        ] as const
+      ).map(([items, verdict, today, type, noAbsenceClaims]) =>
+        reasoningInstructions(items, verdict, today, type, noAbsenceClaims),
+      );
+      // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
+      expect(createHash('sha256').update(JSON.stringify(outputs)).digest('hex')).toBe(
+        '42b1682c69ec3f4379f2deb1ee54dbc77d325781bd0c8dcf9cc12459fc006ddd',
+      );
       expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
       expect(reasoningInstructions([item])).not.toContain(NO_CREDENTIALS_RULE);
     });
@@ -1332,7 +1337,8 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
       // Confirms the 4 workers really did overlap (otherwise this wouldn't exercise concurrency).
       expect(maxObservedInFlight).toBeGreaterThan(1);
       expect(summary.status).toBe('budget_exceeded');
-      expect(calls).toBeLessThanOrEqual(4);
+      // Three reservations fit under 4.5 realistic costs; the fourth worker never sends.
+      expect(calls).toBe(3);
       expect(summary.cost_usd).toBeLessThanOrEqual(cap);
     },
   );

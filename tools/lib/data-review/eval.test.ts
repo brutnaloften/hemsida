@@ -519,6 +519,22 @@ describe('summarizeRetryRun', () => {
     expect(summary.spendPerAttemptedFileUsd).toBeCloseTo(0.25);
     expect(summary.gaming.map((g) => g.id).sort()).toEqual(['a', 'b']);
 
+    // The "audited" column: nothing to audit, not audited, and audited only partway.
+    const [first, second] = summary.gaming;
+    const signals = { ...first!.signals, absenceClaimSentences: ['x saknas', 'y saknas'] };
+    const audit = { sentence: 'x saknas', verdict: 'true', quote: '', doc: '', why: '' } as const;
+    const markdown = renderRetryEvalMarkdown({
+      ...summary,
+      gaming: [
+        { id: 'none', signals: { ...second!.signals, absenceClaimSentences: [] } },
+        { id: 'unaudited', signals },
+        { id: 'partly', signals: attachAbsenceClaimAudits(signals, [audit]) },
+      ],
+    });
+    expect(markdown).toMatch(/\| none \|.*\| n\/a \(no claims\) \|/);
+    expect(markdown).toMatch(/\| unaudited \|.*\| not audited \|/);
+    expect(markdown).toMatch(/\| partly \|.*\| true \(partial: 1\/2 audited\) \|/);
+
     // Per-leg breakdown (hemsida-ftjk): totals across all 3 results, then averaged over the 3
     // attempted files and separately over the 2 accepted ones.
     expect(summary.costByLeg.relabel_usd).toBeCloseTo(0.25); // 0.05 + 0.1 + 0.1

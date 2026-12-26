@@ -232,9 +232,10 @@ export interface PrepareOptions {
  * Finds the changed promise files, builds each one's review context (design D-1b) and runs the free
  * preflight checks (design D-1a) on it. Used by the CLI's `--dry-run` path (a no-op `fetchText`, no
  * credentials) and by `runReview` below (the real fetcher) alike — one code path for "which files
- * would be reviewed and which already have a hard preflight finding", so a dry run's file list and
- * preflight decisions can never drift from what a real run actually judges. Its COST ESTIMATE can
- * still differ from the real spend: `prepareReviewFiles` never consults the on-disk review cache
+ * would be reviewed and which already have a hard preflight finding", so a dry run's file list cannot
+ * drift from what a real run judges. Its preflight decisions can: the no-op fetcher gives no live
+ * document status, which downgrades some hard findings to attention. Its COST ESTIMATE can
+ * also differ from the real spend: `prepareReviewFiles` never consults the on-disk review cache
  * (`./cache.ts`), so the estimate is always the full per-file cost, even for a file a real run would
  * get as a free cache hit.
  */

@@ -25,7 +25,8 @@
  * no-credentials judge used by this tool's own CLI tests (`tools/review-data-pr.cli.test.ts`). There
  * is no separate `--fake` flag: a `fake` judge plus a `--root` scratch repo whose
  * `tools/out/riksdag-text/<dok_id>.xml` files are already seeded (as the CLI tests do) never makes a
- * real network call on its own — `createTextFetcher` only fetches a document not already cached.
+ * real network call on its own — the fetcher only goes to the network for a document that is not
+ * cached or is a bet cached as still undecided.
  *
  * `--max-cost` is required outside `--dry-run` (no hardcoded fallback, same rule as
  * `tools/riksdag-incremental.ts`). `--dry-run` lists the files this run would review and their
@@ -61,11 +62,10 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
 import { writeStepSummary, type StepSummary } from './lib/run-budget.ts';
-import { isUndecidedBet } from './lib/decided-by.ts';
-import { createTextFetcher } from './lib/riksdag-text.ts';
 import { DEFAULT_REVIEW_MODEL, estimateReviewCostUsd, judgeFor } from './lib/data-review/judge.ts';
 import { buildReviewSystemPrompt, loadVerdictRules } from './lib/data-review/prompt.ts';
 import { prepareReviewFiles, runReview } from './lib/data-review/run.ts';
+import { createReviewTextFetcher } from './lib/data-review/text-fetcher.ts';
 import { assertHeadMatches, runApplyLoop } from './lib/data-review/apply.ts';
 import {
   outcomeSchema,
@@ -214,10 +214,7 @@ if (apply) {
   const judge = judgeFor(judgeKind, model, false, process.env, {
     ciApiBilling: values['ci-api-billing']!,
   });
-  const fetchText = createTextFetcher({
-    cacheDir: resolve(root, 'tools/out/riksdag-text'),
-    refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
-  });
+  const fetchText = createReviewTextFetcher(root);
   const shadow = values.shadow!;
   const prBody = values['pr-body-file']
     ? readFileSync(resolve(values['pr-body-file']!), 'utf8')
@@ -349,15 +346,7 @@ try {
   const judge = judgeFor(judgeKind, model, false, process.env, {
     ciApiBilling: values['ci-api-billing']!,
   });
-  // Same `refetchIf` as `tools/fetch-riksdag-text.ts`: a bet cached while still `planerat` is
-  // refetched every run until its decision is recorded (hemsida-ber9) — without this, a bet that
-  // was undecided when its text was first cached (e.g. after CI restored an older `riksdag-text`
-  // cache archive) would stay "not yet decided" here forever, even once it genuinely has been,
-  // wrongly flagging an otherwise-correct promotion as a hard `planned_not_decided` finding.
-  const fetchText = createTextFetcher({
-    cacheDir: resolve(root, 'tools/out/riksdag-text'),
-    refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
-  });
+  const fetchText = createReviewTextFetcher(root);
   report = await runReview({
     root,
     baseRef,

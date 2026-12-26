@@ -106,6 +106,8 @@ function reasoningItemsFor(
  * carries `UNTRUSTED_DATA_RULE`/`NO_CREDENTIALS_RULE`, and `promise.title`/`promise.description`
  * are wrapped with `renderUntrusted()` before they reach the user message, matching every other
  * submission judge prompt (`evidence-prompt.ts`, `promise-prompt.ts`, `promise-review-prompt.ts`).
+ * In this evidence flow both come from the promise already in the repo, not from text the
+ * submitter typed; the wrapping (whose labels say "submitted") is defence in depth.
  */
 function reasoningJobFor(
   promise: PromiseRecord,

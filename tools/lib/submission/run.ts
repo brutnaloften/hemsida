@@ -417,10 +417,16 @@ async function runEvidenceFlow(
 
   // The register date is wrong for some documents (tools/document-date-overrides.json); correct it
   // before it reaches the evidence, as apply-links does.
+  // Deduped by `dok_id` (hemsida-z5x0): two source lines naming the same document (e.g. its id and
+  // its URL) must not draft and bill it twice.
   const riksdagItems = withItemDates(
-    resolved.items.filter(
-      (i): i is Extract<ResolvedItem, { kind: 'riksdag' }> => i.kind === 'riksdag',
-    ),
+    [
+      ...new Map(
+        resolved.items
+          .filter((i): i is Extract<ResolvedItem, { kind: 'riksdag' }> => i.kind === 'riksdag')
+          .map((i) => [i.doc.dok_id, i]),
+      ).values(),
+    ],
     loadDateOverrides(deps.root),
   );
 
@@ -428,12 +434,6 @@ async function runEvidenceFlow(
   // stands TODAY (`originalBase`), never against a "running" candidate carrying a sibling
   // document's own proposed evidence, since no two submitted documents ever depend on each
   // other's draft outcome.
-  // Known limitation: `riksdagItems` is not deduped by `dok_id` before this loop. If two of the
-  // submitter's source refs resolve to the same document, it is drafted twice and (if kept both
-  // times) its quote/note each appear twice in `quotes`/`noteEnParts` below; `batchItems` also
-  // carries two entries for the same `dok_id`, so `buildSubmissionEvidenceCandidateBatch`'s
-  // `perDoc` map only keeps the last one. Rare (a submitter would have to cite the same document
-  // twice) and harmless beyond a cosmetically duplicated PR body line, so not fixed here.
   const batchItems: SubmissionEvidenceBatchItem[] = [];
   // Draft-side note/quote for every document that made it into `batchItems`, looked up by dok_id
   // once the batch below tells us which of them were actually `included`.

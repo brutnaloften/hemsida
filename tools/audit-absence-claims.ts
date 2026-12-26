@@ -16,14 +16,13 @@
  * documents' own text (so a document refresh busts the cache) and the prompt/passage-selection
  * template version in lib/absence-audit.ts (so an edit to those prompts busts it too).
  */
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
 import {
-  ABSENCE_AUDIT_TEMPLATE_VERSION,
+  absenceAuditCacheKey,
   auditAbsenceClaim,
   createClaudeAbsenceAuditJudge,
   promiseClaims,
@@ -106,30 +105,15 @@ interface Result {
 }
 
 async function audit(c: CorpusClaim): Promise<Result> {
-  // Cached by the claim's own identity (model, title/description, sentence, cited docs) plus a
-  // hash of each cited document's own paragraph text and the prompt/passage-selection template
-  // version, rather than by the fully-rendered prompt: the rendered prompt embeds the passages
-  // the model's own stems call picks, so keying on it directly would miss the cache on every run
-  // (the stems call is deliberately not re-run on a cache hit). Hashing the document text and
-  // template version instead means a riksdag-text refresh or an edit to the stems/judge prompts
-  // or pickPassages/renderPassages in lib/absence-audit.ts (which must bump
-  // ABSENCE_AUDIT_TEMPLATE_VERSION) busts this cache instead of silently serving a stale verdict.
-  const docFingerprints = c.docs.map((d) => ({
-    dok_id: d.dok_id,
-    textHash: createHash('sha256').update(paragraphs(d.dok_id).join('\n')).digest('hex'),
-  }));
-  const key = createHash('sha256')
-    .update(
-      JSON.stringify([
-        ABSENCE_AUDIT_TEMPLATE_VERSION,
-        values.model,
-        c.title,
-        c.description,
-        c.sentence,
-        docFingerprints,
-      ]),
-    )
-    .digest('hex');
+  // Keyed on the documents' text rather than the rendered prompt: the prompt embeds the passages
+  // the model's own stems call picks, and that call is deliberately not re-run on a cache hit.
+  const key = absenceAuditCacheKey({
+    model: values.model!,
+    title: c.title,
+    description: c.description,
+    sentence: c.sentence,
+    docs: c.docs.map((d) => ({ dok_id: d.dok_id, paragraphs: paragraphs(d.dok_id) })),
+  });
   const cachePath = resolve(cacheDir, `${key}.json`);
   // The key is the claim's content only, so which promise and field it came from is not cached.
   const origin = { id: c.id, verdict: c.verdict, source: c.source };
