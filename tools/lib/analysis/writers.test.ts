@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { containsNumber, numbersIn, retryPrompt, unsupportedNumbers } from './checks.ts';
+import {
+  commonProblems,
+  containsNumber,
+  numbersIn,
+  retryPrompt,
+  startingPointProblems,
+  unsupportedNumbers,
+  yearsIn,
+} from './checks.ts';
 import { impactPassages, type AnalysisContext } from './material.ts';
 import {
   flattenOverview,
@@ -109,6 +117,59 @@ describe('number checks', () => {
     expect(unsupportedNumbers('Skatten blir 35,5 öre från 1 april.', [PROP_TEXT])).toEqual([
       '35,5',
     ]);
+  });
+
+  it('reads Swedish number words as figures', () => {
+    expect(numbersIn('Ett maxstraff på tolv års fängelse och tjugofem fall.')).toEqual([
+      '12',
+      '25',
+    ]);
+    expect(containsNumber('straffet är tolv år', '12')).toBe(true);
+    expect(containsNumber('straffet är 12 år', '12')).toBe(true);
+    expect(containsNumber('tolvhundra', '12')).toBe(false);
+    expect(unsupportedNumbers('Sedan dess gäller tolv års fängelse.', [PROP_TEXT])).toEqual(['12']);
+    expect(unsupportedNumbers('Det gäller i tolv månader.', ['under 12 månader'])).toEqual([]);
+  });
+
+  it('finds calendar years, not designations', () => {
+    expect(
+      yearsIn('Prop. 2025/26:313 och SFS 2026:1895, beslutad i december 2025, gäller i 2027.'),
+    ).toEqual([2025, 2027]);
+    expect(yearsIn('Enligt ramdirektivet för vatten från 2000 och under 2026.')).toEqual([2026]);
+  });
+
+  it('bans talk about the documents', () => {
+    expect(
+      commonProblems('Dokumenten visar ingen sänkning.', { termRunning: true }).join(' '),
+    ).toMatch(/talks about the material/);
+  });
+
+  it('asks for a reference point once the level is unchanged', () => {
+    const cut = 'Hushållens skatt på el sänks med 0,2 öre per kilowattimme.';
+    expect(startingPointProblems(cut, 'some')).toEqual([]);
+    expect(startingPointProblems(cut, 'none')).toHaveLength(1);
+    expect(
+      startingPointProblems(
+        'Skatten blir 0,2 öre lägre jämfört med den uppräknade nivån, samma som 2026.',
+        'none',
+      ),
+    ).toEqual([]);
+    expect(startingPointProblems('Löftet om en lägre elskatt kan locka hushåll.', 'none')).toEqual(
+      [],
+    );
+    const cases: [string, boolean][] = [
+      ['Skatten på el i kommunernas och regionernas verksamheter minskar på samma sätt.', true],
+      ['En läsning kan se värdet i att lägre elkostnader når alla hushåll.', true],
+      ['De flesta företag får lägre skattekostnader.', true],
+      ['Att skatten ändras kan ge företag ökade administrativa kostnader.', false],
+      ['Skattebelastningen minskar inte för el som redan är undantagen.', false],
+      ['Förslaget minskar skatteintäkterna med 0,15 miljarder kronor 2027.', false],
+      ['Brottet kan minska efterfrågan på exploaterad arbetskraft.', false],
+      ['Skatten blir lägre än den nivån som annars gällt.', false],
+    ];
+    for (const [text, flagged] of cases) {
+      expect(startingPointProblems(text, 'none').length > 0, text).toBe(flagged);
+    }
   });
 
   it('builds a retry prompt that lists the problems', () => {
@@ -305,6 +366,7 @@ const overview = (over: Partial<RawOverview> = {}): RawOverview => ({
     socialism: IDEO('En socialistisk läsning'),
     ecologism: IDEO('En ekologisk läsning'),
   },
+  net_change: 'not_applicable',
   notes: '',
   ...over,
 });
@@ -416,5 +478,83 @@ describe('overviewProblems', () => {
       context: { prompt: renderOverviewPrompt(ctx()) },
     });
     expect(sectionsOf(unflattenOverview(res.output))).toEqual([]);
+  });
+});
+
+describe('rules from the first sample review', () => {
+  const law = {
+    kind: 'sfs',
+    dok_id: 'sfs-2027-10',
+    designation: 'SFS 2027:10',
+    title: 'Lag om ändring i lagen om skatt på energi',
+    date: '2027-01-20',
+    url: 'https://svenskforfattningssamling.se/doc/202710.html',
+    relevance: 'partial',
+    note: null,
+  };
+  const fulfilled = {
+    ...promise,
+    verdict: { ...promise.verdict, value: 'partially_fulfilled' as const },
+    evidence: [...promise.evidence, law] as typeof promise.evidence,
+  };
+  const done = [
+    {
+      text: 'Regeringen föreslår att skatten sätts till 36,0 öre per kilowattimme.',
+      cites: ['HE0334'],
+    },
+  ];
+
+  it('asks a done line to state and cite the law that delivers the promise', () => {
+    const c = ctx({ promise: fulfilled });
+    expect(problems(progress({ done, net_change: 'some' }), c).join(' ')).toMatch(
+      /a law delivers the promise/,
+    );
+    const withLaw = [{ ...done[0]!, cites: ['sfs-2027-10', 'HE0334'] }];
+    expect(problems(progress({ done: withLaw, net_change: 'some' }), c).join(' ')).not.toMatch(
+      /a law delivers the promise/,
+    );
+    expect(renderProgressPrompt(c)).toMatch(/Utfärdad lag som levererar löftet: sfs-2027-10/);
+  });
+
+  it('does not count a document or a year from before the promise as done', () => {
+    const c = ctx({ promiseDate: '2027-01-01' });
+    expect(problems(progress({ done, net_change: 'some' }), c).join(' ')).toMatch(
+      /only documents from before the promise/,
+    );
+    expect(renderProgressPrompt(c)).toMatch(/före löftet: bakgrund/);
+    const year = [
+      { text: 'Regionerna fick pengar i december 2025 för att stärka lagren.', cites: ['HE0334'] },
+    ];
+    expect(
+      problems(
+        progress({ done: year, net_change: 'some' }),
+        ctx({ promiseDate: '2026-09-01' }),
+      ).join(' '),
+    ).toMatch(/from 2025, before the promise/);
+  });
+
+  it('carries no change into the affected groups and the ideology texts', () => {
+    const affected = [
+      {
+        group: 'Hushåll',
+        text: 'Hushållen får lägre elkostnader enligt regeringen.',
+        cites: ['HE0334'],
+      },
+      {
+        group: 'Företag',
+        text: 'Företagen får också lägre elkostnader enligt regeringen.',
+        cites: ['HE0334'],
+      },
+    ];
+    const r = overview({ affected });
+    expect(sectionsOf(r).filter((p) => p.section === 'meaning')).toEqual([]);
+    expect(
+      sectionsOf(r, ctx({ netChange: 'none' }))
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/affected_1: presents a change/);
+    expect(sectionsOf({ ...r, net_change: 'none' }).some((p) => p.section === 'meaning')).toBe(
+      true,
+    );
   });
 });

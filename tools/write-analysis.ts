@@ -5,7 +5,7 @@
  *   node --experimental-strip-types tools/write-analysis.ts --ids <id,id,...> | --ids-file f.json
  *     [--term 2026-2030] [--sections meaning,perspectives,effects,ideology,progress]
  *     [--model claude-sonnet-5-5] [--judge claude|fake] [--concurrency 3] [--force] [--stale-only]
- *     [--dry-run] [--report tools/out/analysis-report.json] [--prompts-dir <dir>]
+ *     [--dry-run] [--max-cost 10] [--report tools/out/analysis-report.json] [--prompts-dir <dir>]
  *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
  *
  * Runs on the local Claude login only (the `claude` judge refuses an API key). Input per promise:
@@ -13,11 +13,17 @@
  * tools/extract-pdf-text.ts), its verdict and reasoning, its agreement entries, its budget and
  * statistic evidence and passages from each Riksdag evidence document (cached text, fetched at
  * 1 request/s when missing). Three model calls at most: perspectives, the descriptive sections
- * (meaning, effects, ideology) and the progress lists. Every answer is checked
- * (tools/lib/analysis/); a failing answer is retried with its problems listed (once, twice for
- * the short progress call). Perspectives
+ * (meaning, effects, ideology) and the progress lists, in the order progress, descriptive sections,
+ * perspectives: a call that finds the documents leave the level unchanged (`net_change` "none")
+ * carries that into the later calls' prompts and checks. Every answer is checked
+ * (tools/lib/analysis/); a failing answer is retried with its problems listed (once for perspectives,
+ * twice for the overview and the short progress call). Perspectives
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
+ *
+ * --max-cost (default 10 USD, SDK-reported) is an overall cap per run: once the promises finished so
+ * far have spent it, the rest are reported as skipped_budget. Calls already running finish, so a run
+ * can end up to one promise per worker above the cap.
  *
  * A field whose `basis` matches the promise is skipped unless --force; --stale-only rewrites only
  * fields that exist and are stale (for the incremental pipeline). --dry-run builds the prompts
@@ -29,7 +35,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJson } from './lib/json.ts';
-import { retryPrompt } from './lib/analysis/checks.ts';
+import { mergeNetChange, retryPrompt } from './lib/analysis/checks.ts';
 import {
   executionAllowed,
   impactPassages,
@@ -53,6 +59,7 @@ import {
 } from './lib/analysis/overview.ts';
 import {
   absenceWarnings,
+  hasStorablePair,
   perspectiveProblems,
   perspectivesJudge,
   PERSPECTIVES_INSTRUCTIONS,
@@ -116,6 +123,8 @@ const { values } = parseArgs({
     'sfs-text-dir': { type: 'string', default: 'tools/out/sfs-text' },
     'source-dir': { type: 'string', default: 'tools/out' },
     date: { type: 'string' },
+    /** Overall cap on SDK-reported cost (USD) for the run: no new promise starts once reached. */
+    'max-cost': { type: 'string', default: '10' },
     /** Write each rendered prompt to <dir>/<id>.<call>.txt, to read what the model sees. */
     'prompts-dir': { type: 'string' },
   },
@@ -127,6 +136,11 @@ for (const s of sections) {
     console.error(`unknown section ${s}; expected ${SECTIONS.join(', ')}`);
     process.exit(1);
   }
+}
+const maxCost = Number(values['max-cost']);
+if (!Number.isFinite(maxCost) || maxCost <= 0) {
+  console.error('--max-cost must be a positive number of USD');
+  process.exit(1);
 }
 const promiseDir = resolve(root, 'src/data', values.term!, 'promises');
 const ids: string[] = values.ids
@@ -199,7 +213,8 @@ async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
       id: e.dok_id,
       kind: e.kind,
       label: e.designation,
-      fullText: paras.map((x) => x.text).join('\n'),
+      // The header line too, so a text may give the law's or document's own designation and date.
+      fullText: [`${e.designation} ${e.title} ${e.date}`, ...paras.map((x) => x.text)].join('\n'),
       passages: selectPassages(paras, terms, perDoc),
       ...(impact ? { impact } : {}),
     });
@@ -231,6 +246,7 @@ async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
   return {
     promise: p,
     termRunning,
+    ...(src ? { promiseDate: src.date } : {}),
     ...(src && pages.length > 0
       ? {
           source: {
@@ -267,6 +283,7 @@ interface ItemReport {
     | 'nothing_to_say'
     | 'skipped_current'
     | 'skipped_no_material'
+    | 'skipped_budget'
     | 'failed'
     | 'dry_run';
   analysis: 'written' | 'removed' | 'kept' | 'none';
@@ -386,23 +403,25 @@ async function run(id: string): Promise<ItemReport> {
   const ctx = await buildContext(p);
   const calls: CallReport[] = [];
 
-  let perspectivesOut: RawPerspectives | undefined;
-  if (wantAnalysis && sections.has('perspectives')) {
+  let progressOut: RawProgress | undefined;
+  if (wantProgress && progressAllowed(ctx)) {
     const r = await checkedCall(
-      'perspectives',
+      'progress',
       id,
-      judges.perspectives,
-      PERSPECTIVES_INSTRUCTIONS,
-      renderPerspectivesPrompt(ctx),
-      unflatten,
-      (raw) => perspectiveProblems(raw, ctx).map((x) => `${x.side}: ${x.problem}`),
-      (raw) => toPerspectives(raw, { execution: executionAllowed(ctx) }) === undefined,
+      judges.progress,
+      PROGRESS_INSTRUCTIONS,
+      renderProgressPrompt(ctx),
+      (flat) => withoutSourceCites(unflattenProgress(flat), ctx),
+      (raw) => progressProblems(raw, ctx).map((x) => `${x.where}: ${x.problem}`),
+      () => false,
+      // One short call: a third attempt is cheap, and the lists are the promise page's answer.
+      3,
     );
-    if (r.output)
-      r.report.warnings = absenceWarnings(r.output).map((w) => `${w.side}: ${w.problem}`);
     if (r.output) r.report.notes = r.output.notes;
     calls.push(r.report);
-    if (r.report.status === 'ok') perspectivesOut = r.output;
+    if (r.report.status === 'ok') progressOut = r.output;
+    // Its starting point carries into the analysis calls' prompts and checks.
+    if (r.output) ctx.netChange = mergeNetChange(ctx.netChange, r.output.net_change);
   }
 
   let overviewOut: { raw: RawOverview; problems: SectionProblem[] } | undefined;
@@ -423,8 +442,11 @@ async function run(id: string): Promise<ItemReport> {
         return lastProblems.map((x) => `${x.section}: ${x.problem}`);
       },
       (raw) => raw.meaning.text === '' && raw.effects.doc === '' && raw.ideology.liberalism === '',
+      // A third attempt: the starting-point rule often needs two rounds of rewording.
+      3,
     );
     if (r.output) r.report.notes = r.output.notes;
+    if (r.output) ctx.netChange = mergeNetChange(ctx.netChange, r.output.net_change);
     calls.push(r.report);
     if (r.output && r.report.error === undefined) {
       overviewOut = { raw: r.output, problems: lastProblems };
@@ -433,23 +455,24 @@ async function run(id: string): Promise<ItemReport> {
     }
   }
 
-  let progressOut: RawProgress | undefined;
-  if (wantProgress && progressAllowed(ctx)) {
+  let perspectivesOut: RawPerspectives | undefined;
+  if (wantAnalysis && sections.has('perspectives')) {
     const r = await checkedCall(
-      'progress',
+      'perspectives',
       id,
-      judges.progress,
-      PROGRESS_INSTRUCTIONS,
-      renderProgressPrompt(ctx),
-      (flat) => withoutSourceCites(unflattenProgress(flat), ctx),
-      (raw) => progressProblems(raw, ctx).map((x) => `${x.where}: ${x.problem}`),
-      () => false,
-      // One short call: a third attempt is cheap, and the lists are the promise page's answer.
-      3,
+      judges.perspectives,
+      PERSPECTIVES_INSTRUCTIONS,
+      renderPerspectivesPrompt(ctx),
+      unflatten,
+      (raw) => perspectiveProblems(raw, ctx).map((x) => `${x.side}: ${x.problem}`),
+      // Unchecked: an answer that breaks the pair rules is retried, not thrown on (toPerspectives parses).
+      (raw) => !hasStorablePair(raw, executionAllowed(ctx)),
     );
+    if (r.output)
+      r.report.warnings = absenceWarnings(r.output).map((w) => `${w.side}: ${w.problem}`);
     if (r.output) r.report.notes = r.output.notes;
     calls.push(r.report);
-    if (r.report.status === 'ok') progressOut = r.output;
+    if (r.report.status === 'ok') perspectivesOut = r.output;
   }
 
   const report: ItemReport = {
@@ -531,6 +554,22 @@ const queue = [...ids];
 const workers = Array.from({ length: Math.max(1, Number(values.concurrency)) }, async () => {
   for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
     let r: ItemReport;
+    const spent = reports.reduce((s, x) => s + x.cost_usd, 0);
+    if (spent >= maxCost) {
+      reports.push({
+        id,
+        status: 'skipped_budget',
+        analysis: 'none',
+        progress: 'none',
+        sections: [],
+        tokens: 0,
+        cost_usd: 0,
+        duration_ms: 0,
+        calls: [],
+      });
+      console.log(`${'skipped_budget'.padEnd(20)} ${id} (spent ${spent.toFixed(2)} of ${maxCost})`);
+      continue;
+    }
     try {
       r = await run(id);
     } catch (err) {

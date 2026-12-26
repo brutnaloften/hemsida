@@ -17,6 +17,20 @@ import { renderUntrusted } from '../submission/untrusted.ts';
 export const STARTING_POINT_RULE =
   'Utgångsläget: en förändring mäts från läget när löftet gavs. Beskriver en text vad ett förslag eller en lag ändrar, säg först hur mycket det ändras jämfört med det läget. Blir det ingen förändring jämfört med det läget har löftet inte genomförts i den delen, även om förslaget kallas en sänkning eller en höjning. Undantag: ett löfte att stoppa eller riva upp en höjning mäts mot vad som annars hade hänt, och ett löfte att återställa en nivå mäts mot den nivån.';
 
+/**
+ * How every writer declares the starting point (its `net_change` answer field). A call's "none"
+ * carries into the later calls' prompts and checks (`AnalysisContext.netChange`).
+ */
+export const NET_CHANGE_RULE =
+  'net_change gäller bara löften om en nivå eller en mängd, till exempel en skatt, en avgift, en ersättning, ett anslag eller ett straff: ange "none" när det som dokumenten visar inte ändrar nivån jämfört med läget när löftet gavs, och "some" när det ändrar den i löftets riktning. För alla andra löften, till exempel om en utredning, en ny regel, en myndighet eller en strategi, ange "not_applicable". Är net_change "none" ska varje mening som säger att något sänks, höjs, minskar, ökar, blir lägre eller högre också säga jämfört med vad (till exempel "jämfört med den uppräknade nivån" eller "samma nivå som när löftet gavs"), utom när meningen handlar om själva löftet eller om vad någon vill.';
+
+/**
+ * Nothing done before the promise was made counts as delivering it, even when a later document
+ * describes it; continued funding of something that already existed is not delivery either.
+ */
+export const BEFORE_PROMISE_RULE =
+  'Bara det som har gjorts efter att löftet gavs räknas som genomförande. Ett beslut, ett direktiv, en överenskommelse eller pengar från före löftets datum räknas aldrig som genomförande, inte heller när ett senare dokument beskriver dem. Fortsatta pengar till något som redan fanns är inget genomförande. Dokument märkta "före löftet" får användas som bakgrund, aldrig som något som är gjort.';
+
 /** Material kinds that are numbers from the site's own data, not a document with text to quote. */
 export const NUMBER_KINDS = new Set(['budget', 'statistic']);
 
@@ -55,6 +69,26 @@ export interface AnalysisContext {
    * at least one; government acts are not the party's delivery.
    */
   opposition?: { acts: string[] };
+  /** When the promise was made (its source's date, YYYY-MM-DD); earlier steps are not delivery. */
+  promiseDate?: string;
+  /** The starting point as an earlier call declared it (`NET_CHANGE_RULE`). */
+  netChange?: 'none' | 'some' | 'not_applicable';
+}
+
+/** Evidence documents dated before the promise was made: background, never delivery. */
+export function beforePromise(ctx: Pick<AnalysisContext, 'promiseDate'>, date: string): boolean {
+  return ctx.promiseDate !== undefined && date < ctx.promiseDate;
+}
+
+/** Laws (SFS) that deliver all or part of the promise: the final decision, not a committee's proposal. */
+export function deliveringLaws(ctx: Pick<AnalysisContext, 'promise'>): string[] {
+  return ctx.promise.evidence.flatMap((e) =>
+    isRiksdagEvidence(e) &&
+    e.kind === 'sfs' &&
+    (e.relevance === 'full' || e.relevance === 'partial')
+      ? [e.dok_id]
+      : [],
+  );
 }
 
 /** Every party of the promise is in opposition. */
@@ -67,10 +101,30 @@ export function executionAllowed(ctx: Pick<AnalysisContext, 'opposition'>): bool
   return ctx.opposition === undefined || ctx.opposition.acts.length > 0;
 }
 
+/** A reservation or motion that asks for something rather than only stating a view. */
+const PROPOSAL =
+  /föresl\p{L}*|ställer sig bakom|tillkännage\p{L}*|bifall\p{L}*|avslå\p{L}*|yrka\p{L}*|bör\b|kräver|vill att/iu;
+
+/**
+ * The stems an own act must match: the promise's curated keywords, or (without any) the words of
+ * its title and description. Title words alone are too loose ("människor" matches "människohandel").
+ */
+export function actTerms(p: Pick<PromiseRecord, 'title' | 'keywords' | 'description'>): string[] {
+  const keywords = p.keywords
+    .map((w) => w.toLowerCase().trim())
+    .filter((w) => w.length >= 4 && !STOP.has(w));
+  return keywords.length > 0
+    ? [...new Set(keywords.map((w) => (w.length > 7 ? w.slice(0, 7) : w)))]
+    : searchTerms(p);
+}
+
 /**
  * The party's own acts in the promise's Riksdag documents: a linked motion, or a reservation or
- * motion paragraph signed by one of the promise's parties that touches the promise (matches one of
- * its search terms). Labels are for the prompt.
+ * motion signed by one of the promise's parties that proposes something on the promise's subject.
+ * The reservation is read whole (heading, signatures and body together): it must match one of the
+ * promise's keywords (`actTerms`) and ask for something (`PROPOSAL`). A reservation that only
+ * shares a word with the promise's title, or a special statement, is not the party's act on the
+ * promise. Labels are for the prompt.
  */
 export function ownActs(
   p: Pick<PromiseRecord, 'parties' | 'title' | 'keywords' | 'description'>,
@@ -81,7 +135,7 @@ export function ownActs(
     paragraphs: readonly Paragraph[];
   }[],
 ): string[] {
-  const terms = searchTerms(p);
+  const terms = actTerms(p);
   const acts = new Set<string>();
   for (const d of docs) {
     if (d.relevance === 'contradicts') continue;
@@ -89,14 +143,21 @@ export function ownActs(
       acts.add(`motion ${d.designation}`);
       continue;
     }
+    const groups = new Map<string, { label: string; text: string }>();
     for (const para of d.paragraphs) {
       const k = para.speaker.kind;
       // A special statement proposes nothing; only a reservation or a motion is the party's own act.
       if (k !== 'reservation' && k !== 'motion') continue;
       if (!para.speaker.parties.some((x) => (p.parties as readonly string[]).includes(x))) continue;
-      const text = para.text.toLowerCase();
-      if (!terms.some((t) => text.includes(t))) continue;
-      acts.add(`${para.speaker.label} i ${d.designation}`);
+      const key = `${para.speaker.label}|${para.section}`;
+      const g = groups.get(key) ?? { label: para.speaker.label, text: '' };
+      g.text += `\n${para.text}`;
+      groups.set(key, g);
+    }
+    for (const g of groups.values()) {
+      const text = g.text.toLowerCase();
+      if (!terms.some((t) => text.includes(t)) || !PROPOSAL.test(text)) continue;
+      acts.add(`${g.label} i ${d.designation}`);
     }
   }
   return [...acts];
@@ -243,6 +304,10 @@ export function renderMaterial(
     `Parti: ${p.parties.map((x) => `${x} (${p.roles[x] ?? 'okänd roll'})`).join(', ')}`,
     `Typ av löfte: ${p.type}${p.negative ? ' (ett löfte att INTE göra något)' : ''}`,
     `Mandatperiod: ${p.term} (${ctx.termRunning ? 'pågår' : 'är slut'})`,
+    ctx.promiseDate ? `Löftet gavs: ${ctx.promiseDate}` : '',
+    ctx.netChange === 'none'
+      ? 'Utgångsläget: det som dokumenten visar ändrar inte nivån jämfört med läget när löftet gavs (net_change "none"). Säg i varje mening om en sänkning eller höjning jämfört med vad.'
+      : '',
     `Bedömning (visas redan på sajten, upprepa den inte): ${VERDICT_SV[p.verdict.value] ?? p.verdict.value}`,
     p.verdict.reasoning ? `Motivering till bedömningen: ${p.verdict.reasoning}` : '',
     ...(opts.extra ?? []),
@@ -264,7 +329,7 @@ export function renderMaterial(
     const doc = ctx.documents.find((d) => d.id === e.dok_id);
     lines.push(
       '',
-      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
+      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}${beforePromise(ctx, e.date) ? ', före löftet: bakgrund, inget genomförande' : ''}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
       doc && doc.passages
         ? renderUntrusted(`${e.designation}, id ${e.dok_id}`, doc.passages)
         : '(ingen text)',

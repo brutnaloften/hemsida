@@ -18,28 +18,40 @@ import {
 import { createStructuredJudgeFactory } from '../submission/structured-judge.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
 import { absenceSentences } from '../write-reasoning.ts';
-import { citedTexts, commonProblems, unsupportedNumbers } from './checks.ts';
 import {
+  citedTexts,
+  commonProblems,
+  mergeNetChange,
+  startingPointProblems,
+  unsupportedNumbers,
+  yearsIn,
+} from './checks.ts';
+import {
+  BEFORE_PROMISE_RULE,
+  beforePromise,
+  deliveringLaws,
   executionAllowed,
+  NET_CHANGE_RULE,
   renderMaterial,
   STARTING_POINT_RULE,
   type AnalysisContext,
 } from './material.ts';
 
-export const PROGRESS_TEMPLATE_VERSION = 'v2';
+export const PROGRESS_TEMPLATE_VERSION = 'v3';
 
 export const PROGRESS_INSTRUCTIONS = `Du skriver korta listor om ett politiskt löfte för en svensk granskningssajt: vad dokumenten visar är gjort (done), vilka delar av löftet dokumenten inte levererar (remaining) och vad som motverkar löftet (against). Listorna visas under sajtens bedömning, så att läsaren snabbt ser vad som är gjort och vad som inte är det. Läsaren är en vanlig medborgare utan förkunskaper.
 
 Regler:
 - Använd bara fakta som finns i dokumenten nedan. Varje siffra i en rad ska stå i ett dokument som raden citerar. Gissa inte.
-- ${STARTING_POINT_RULE} Ett förslag eller en lag som inte ändrar något jämfört med läget när löftet gavs hör hemma under remaining, aldrig under done. net_change gäller bara löften om en nivå eller en mängd, till exempel en skatt, en avgift, en ersättning, ett anslag eller ett straff: ange "none" när det som dokumenten visar inte ändrar nivån jämfört med det läget, och "some" när det ändrar den i löftets riktning. För alla andra löften, till exempel om en utredning, en ny regel, en myndighet eller en strategi, ange "not_applicable".
-- done: det ett dokument visar är gjort, mätt mot löftet. Varje rad citerar minst ett dokument som täcker hela eller en del av löftet, aldrig ett dokument som motverkar det.
+- ${STARTING_POINT_RULE} Ett förslag eller en lag som inte ändrar något jämfört med läget när löftet gavs hör hemma under remaining, aldrig under done. ${NET_CHANGE_RULE}
+- ${BEFORE_PROMISE_RULE}
+- done: det ett dokument visar är gjort efter att löftet gavs, mätt mot löftet. Varje rad citerar minst ett dokument som täcker hela eller en del av löftet, aldrig ett dokument som motverkar det och aldrig bara dokument från före löftet. Finns en utfärdad lag (sfs) som täcker hela eller en del av löftet, säger första raden att lagen är beslutad och citerar lagen: ett utskotts förslag är inte det slutliga beslutet. Nämn inga år före löftet i done.
 - remaining: de delar av löftet som dokumenten inte levererar. Första raden är den största luckan. Blir det ingen förändring jämfört med utgångsläget säger första raden det. Ta inte med steg som inte skulle leverera löftet ändå: om ett förslag inte ändrar något är det ingen lucka att riksdagen inte har röstat om det. Säger en rad att något saknas i ett dokument eller inte finns med där, ska raden citera det dokumentet, och dokumentet självt ska visa det.
 - against: dokument som motverkar löftet. Varje rad citerar ett dokument som motverkar löftet.
 - När något börjar gälla hör inte hemma i remaining eller against: ett datum för ikraftträdande är ingen lucka.
 - Högst fyra rader per lista. Lämna en lista tom hellre än att tänja den.
 - Varje rad är ett sakligt påstående på 20–220 tecken, en eller två meningar. Inga tidsord: skriv aldrig "ännu", "än så länge", "hittills", "fortfarande", "inte hunnit" eller "återstår". Rubriken på sajten säger vilken tid som gäller, så raden ska vara sann också när mandatperioden är slut. Inga värderande ord som "bara", "endast", "enbart", "äntligen" eller "tyvärr". Skriv aldrig att något "bara är ett förslag", och kritisera inte tiden.
-- Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning. Nämn inga dokument-id i texten; dokumenten anges i cites. Skriv inte om underlaget, utdragen eller anteckningarna.
+- Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning. Nämn inga dokument-id i texten; dokumenten anges i cites. Skriv inte om underlaget, utdragen eller anteckningarna, och inled aldrig med "Dokumenten visar" eller "Dokumenten innehåller": säg vilket dokument det gäller och vad det säger ("Propositionen föreslår ...", "Regeringen har inte ...").
 - Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Inget tankstreck av engelsk typ (—). Inled inte en mening med en siffra.
 - cites är en kommaseparerad lista med dokumentens id, som de står efter "Dokument, id" eller "Belägg, id" nedan. Källan (valmanifestet eller överenskommelsen) citeras aldrig i listorna.
 - Är partiet i opposition: done tar bara upp vad partiet självt har gjort i riksdagen (egna motioner, reservationer det står bakom) och riksdagsbeslut i frågan. remaining tar bara upp luckor i partiets egna steg mätt mot löftet. Skriv aldrig att regeringen inte har gjort något: partiet bedöms inte efter regeringens steg.
@@ -150,6 +162,12 @@ export function renderProgressPrompt(ctx: AnalysisContext): string {
     extra.push('Löftet är delvis genomfört: done och remaining har minst en rad var.');
   }
   if (v === 'broken') extra.push('Löftet har brutits: against har minst en rad, remaining är tom.');
+  const laws = deliveringLaws(ctx);
+  if (laws.length > 0 && (v === 'fulfilled' || v === 'partially_fulfilled')) {
+    extra.push(
+      `Utfärdad lag som levererar löftet: ${laws.join(', ')}. Första raden i done säger att lagen är beslutad och citerar den.`,
+    );
+  }
   return renderMaterial(ctx, { extra });
 }
 
@@ -169,9 +187,26 @@ export interface LineProblem {
 export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LineProblem[] {
   const out: LineProblem[] = [];
   const kinds = new Map<string, string>();
+  const early = new Set<string>();
   for (const e of ctx.promise.evidence) {
     const id = progressCiteId(e);
-    if (id !== undefined) kinds.set(id, e.kind);
+    if (id === undefined) continue;
+    kinds.set(id, e.kind);
+    if ('date' in e && typeof e.date === 'string' && beforePromise(ctx, e.date)) early.add(id);
+  }
+  const netChange = mergeNetChange(ctx.netChange, raw.net_change);
+  const promiseYear = ctx.promiseDate ? Number(ctx.promiseDate.slice(0, 4)) : undefined;
+  const laws = deliveringLaws(ctx);
+  const v = ctx.promise.verdict.value;
+  if (
+    laws.length > 0 &&
+    (v === 'fulfilled' || v === 'partially_fulfilled') &&
+    !raw.done.some((l) => l.cites.some((c) => laws.includes(c)))
+  ) {
+    out.push({
+      where: 'done',
+      problem: `a law delivers the promise (${laws.join(', ')}): a done line states that it is decided and cites it`,
+    });
   }
   if (!['none', 'some', 'not_applicable'].includes(raw.net_change)) {
     out.push({ where: 'net_change', problem: 'net_change is none, some or not_applicable' });
@@ -212,6 +247,26 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
             where,
             problem: `says something is missing without citing the document: "${s}"`,
           });
+        }
+      }
+      // A remaining line names the missing change ("En sänkning av elskatten."); done is barred above.
+      if (k === 'against') {
+        for (const problem of startingPointProblems(t, netChange)) out.push({ where, problem });
+      }
+      if (k === 'done' && line.cites.length > 0 && line.cites.every((c) => early.has(c))) {
+        out.push({
+          where,
+          problem: 'cites only documents from before the promise: earlier steps are not delivery',
+        });
+      }
+      if (k === 'done' && promiseYear !== undefined) {
+        for (const y of yearsIn(t)) {
+          if (y < promiseYear) {
+            out.push({
+              where,
+              problem: `describes a step from ${y}, before the promise was made: that is not delivery`,
+            });
+          }
         }
       }
       if (k === 'done' && ZERO_CHANGE.test(t)) {

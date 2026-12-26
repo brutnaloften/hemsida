@@ -13,29 +13,42 @@ import { perspectivesSchema, type Perspectives, type PerspectiveSide } from '../
 import { createStructuredJudgeFactory } from '../submission/structured-judge.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
 import { absenceSentences } from '../write-reasoning.ts';
-import { commonProblems, quoteProblem, unsupportedNumbers } from './checks.ts';
 import {
+  commonProblems,
+  mergeNetChange,
+  quoteProblem,
+  startingPointProblems,
+  unsupportedNumbers,
+  yearsIn,
+} from './checks.ts';
+import {
+  BEFORE_PROMISE_RULE,
+  beforePromise,
+  deliveringLaws,
   executionAllowed,
+  NET_CHANGE_RULE,
   renderMaterial,
   STARTING_POINT_RULE,
   type AnalysisContext,
 } from './material.ts';
 
 /** Bump when the instructions or the passage selection change in a way that changes the output. */
-export const PERSPECTIVES_TEMPLATE_VERSION = 'v3';
+export const PERSPECTIVES_TEMPLATE_VERSION = 'v4';
 
 export const PERSPECTIVES_INSTRUCTIONS = `Du skriver vinklade läsningar av ett politiskt löfte för en svensk granskningssajt. Sajten har redan en neutral bedömning av löftet. Dina texter visas för sig, tydligt märkta som skrivna av en AI-modell och medvetet vinklade, så att läsaren ser de bästa argumenten åt båda hållen. Läsaren är en vanlig medborgare utan förkunskaper.
 
 Du skriver två par:
 1. "Om löftet": är löftet en bra idé? Positivt perspektiv ger de starkaste argumenten för det som lovas, negativt perspektiv de starkaste argumenten emot. Använd bara argument som någon faktiskt har fört fram i underlaget: partiets eget valmanifest eller överenskommelsen, en proposition, ett betänkande, en reservation, ett särskilt yttrande, en motion, ett kommittédirektiv, en utredning eller en sammanfattning av remissvar. Säg vem som för fram argumentet ("Regeringen skriver ...", "En reservation från S och V ...", "Partiet skriver i sitt valmanifest ...").
-2. "Om genomförandet": hur har det gått hittills? Mät bara mot det som lovades. Positivt perspektiv lyfter det som har gjorts och det som stämmer med löftet. Negativt perspektiv lyfter där genomförandet är mindre än, smalare än eller annorlunda än det som lovades. Kritik av själva idén hör hemma i "Om löftet", inte här.
+2. "Om genomförandet": hur har det gått hittills? Mät bara mot det som lovades. Positivt perspektiv lyfter det som har gjorts efter att löftet gavs och det som stämmer med löftet. Negativt perspektiv lyfter där genomförandet är mindre än, smalare än eller annorlunda än det som lovades. Kritik av själva idén hör hemma i "Om löftet", inte här.
 
-Svarsfälten: promise_* är paret "Om löftet" och execution_* paret "Om genomförandet"; *_positive och *_negative är de två sidorna. Varje sida har en text och, om den citerar, citatet (quote_text), källans id (quote_source) och vem som säger det (quote_by).
+Svarsfälten: promise_* är paret "Om löftet" och execution_* paret "Om genomförandet"; *_positive och *_negative är de två sidorna. Varje sida har en text och, om den citerar, citatet (quote_text), källans id (quote_source) och vem som säger det (quote_by). net_change är utgångsläget för genomförandet (se reglerna).
 
 Regler:
 - Använd bara fakta som finns i underlaget nedan. Lägg inte till egna fakta, siffror eller händelser. Gissa inte.
 - Varje siffra i en text ska stå i något av dokumenten eller i källan.
-- ${STARTING_POINT_RULE}
+- ${STARTING_POINT_RULE} ${NET_CHANGE_RULE} Det gäller paret "Om genomförandet".
+- ${BEFORE_PROMISE_RULE} Det gäller paret "Om genomförandet": dess positiva sida nämner inga år före löftet. I paret "Om löftet" får äldre dokument ge argument.
+- Finns en utfärdad lag som levererar löftet, beskriv lagen som det slutliga beslutet, inte utskottets förslag.
 - Upprepa inte och ifrågasätt inte sajtens bedömning. Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning.
 - Mandatperioden pågår om underlaget säger det. Då får ingen text, och särskilt inte ett negativt perspektiv, kritisera tiden: skriv aldrig att något "bara är ett förslag", "bara en utredning", "ännu inte" har hänt, "fortfarande" saknas, att tiden är kort, att något dröjer eller går långsamt. Kritisera inte heller när en åtgärd börjar gälla eller träder i kraft, till exempel att den gäller från ett senare datum än årsskiftet eller "först" från ett visst år. Datum för ikraftträdande hör inte hemma i ett negativt perspektiv. Ett negativt perspektiv får däremot visa vad ett förslag, ett direktiv eller en lag gör mindre av än löftet, om underlaget visar det.
 - Du ser bara utdrag ur dokumenten. Påstå därför aldrig att något saknas, inte nämns eller lämnas utanför, om inte dokumentet självt säger det. Säger dokumentet det, citera det.
@@ -43,11 +56,11 @@ Regler:
 - Ett citat ska handla om samma åtgärd som löftet. Handlar det om något bredare eller annat, skriv i texten vad det gällde eller välj ett annat citat.
 - Inom ett par har antingen båda sidor ett citat eller ingen av dem.
 - Hellre en tom sida än en tänjd. Lämna en sida tom ("") om underlaget inte ger något ärligt att säga för den. För ett löfte som har genomförts i sin helhet är det negativa perspektivet om genomförandet oftast tomt. Paret "Om löftet" visas bara när båda sidor finns; har bara den ena sidan något att stå på, lämna båda tomma.
-- Skriv inte om underlaget, utdragen eller anteckningarna; läsaren ser dem inte. Skriv om det dokumenten säger.
+- Skriv inte om underlaget, utdragen eller anteckningarna och inte "dokumenten visar"; läsaren ser dem inte. Säg vem eller vilket dokument som säger något ("Regeringen skriver i propositionen ...").
 - Ett negativt perspektiv om genomförandet får inte säga att något "är en utredning, inte en lag" eller liknande. Att en åtgärd ännu är på förslags- eller utredningsstadiet är ingen brist under en pågående mandatperiod.
 - Är partiet i opposition handlar "Om genomförandet" bara om vad partiet självt har gjort i riksdagen (egna motioner och reservationer), mätt mot löftet. Regeringens åtgärder är inte partiets genomförande. Underlaget säger om partiet har agerat självt; har det inte det, lämna hela paret tomt.
 - Använd inte partiets egna argument mot sitt eget löfte som negativt perspektiv om löftet. Ta argument från andra.
-- Ha samma ton och ungefär samma längd på båda sidor i ett par: 250–600 tecken per sida, två till fyra meningar. Skriv sakligt och konkret, med siffror och datum ur underlaget där de finns.
+- Fatta dig kort: två eller tre meningar per sida, 150–400 tecken, och högst ett citat, det i citatfälten. Lägg inga egna citat med citattecken i texten. Ha samma ton och ungefär samma längd på båda sidor i ett par. Skriv sakligt och konkret, med den viktigaste siffran eller det viktigaste datumet ur underlaget där det finns.
 - Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Ingen tankstreck av engelsk typ (—), inga ord som "sviker", "lyckas", "misslyckas", "tyvärr". Inled inte en mening med en siffra. Inga rubriker eller punktlistor.
 - Nämn inga dokument-id. Beskriv dokumenten med ord ("propositionen i december 2026", "en reservation i betänkandet").
 - I "notes" skriver du på engelska, kort, vad som var svårt eller osäkert. Det visas inte på sajten.
@@ -73,7 +86,7 @@ export interface RawSide {
   quote_source: string;
   quote_by: string;
 }
-export type RawPerspectives = Record<SideKey, RawSide> & { notes: string };
+export type RawPerspectives = Record<SideKey, RawSide> & { net_change?: string; notes: string };
 
 const SIDE_FIELDS = ['text', 'quote_text', 'quote_source', 'quote_by'] as const;
 const FLAT_KEYS = SIDE_KEYS.flatMap((k) => SIDE_FIELDS.map((f) => `${k}_${f}`));
@@ -82,12 +95,14 @@ const FLAT_KEYS = SIDE_KEYS.flatMap((k) => SIDE_FIELDS.map((f) => `${k}_${f}`));
 export const PERSPECTIVES_JSON_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: [...FLAT_KEYS, 'notes'],
-  properties: Object.fromEntries([...FLAT_KEYS, 'notes'].map((k) => [k, { type: 'string' }])),
+  required: [...FLAT_KEYS, 'net_change', 'notes'],
+  properties: Object.fromEntries(
+    [...FLAT_KEYS, 'net_change', 'notes'].map((k) => [k, { type: 'string' }]),
+  ),
 } as const;
 
 export const flatPerspectivesSchema = z.strictObject(
-  Object.fromEntries([...FLAT_KEYS, 'notes'].map((k) => [k, z.string()])) as Record<
+  Object.fromEntries([...FLAT_KEYS, 'net_change', 'notes'].map((k) => [k, z.string()])) as Record<
     string,
     z.ZodString
   >,
@@ -106,26 +121,33 @@ export function unflatten(flat: FlatPerspectives): RawPerspectives {
     promise_negative: side('promise_negative'),
     execution_positive: side('execution_positive'),
     execution_negative: side('execution_negative'),
+    net_change: (flat.net_change ?? '').trim(),
     notes: flat.notes ?? '',
   };
 }
 
 export function flatten(raw: RawPerspectives): FlatPerspectives {
-  const out: FlatPerspectives = { notes: raw.notes };
+  const out: FlatPerspectives = { net_change: raw.net_change ?? '', notes: raw.notes };
   for (const k of SIDE_KEYS) for (const f of SIDE_FIELDS) out[`${k}_${f}`] = raw[k][f];
   return out;
 }
 
 export function renderPerspectivesPrompt(ctx: AnalysisContext): string {
-  return renderMaterial(ctx, {
-    extra: ctx.opposition
-      ? [
-          ctx.opposition.acts.length > 0
-            ? `Partiet är i opposition. Partiets egna steg i dokumenten: ${ctx.opposition.acts.join('; ')}. Skriv "Om genomförandet" bara om dem.`
-            : 'Partiet är i opposition och har inte agerat självt i dokumenten. Lämna paret "Om genomförandet" helt tomt.',
-        ]
-      : [],
-  });
+  const extra: string[] = [];
+  if (ctx.opposition) {
+    extra.push(
+      ctx.opposition.acts.length > 0
+        ? `Partiet är i opposition. Partiets egna steg i dokumenten: ${ctx.opposition.acts.join('; ')}. Skriv "Om genomförandet" bara om dem.`
+        : 'Partiet är i opposition och har inte agerat självt i dokumenten. Lämna paret "Om genomförandet" helt tomt.',
+    );
+  }
+  const laws = deliveringLaws(ctx);
+  if (laws.length > 0) {
+    extra.push(
+      `Utfärdad lag som levererar hela eller en del av löftet: ${laws.join(', ')}. Beskriv den som riksdagens slutliga beslut.`,
+    );
+  }
+  return renderMaterial(ctx, { extra });
 }
 
 // ---------------------------------------------------------------------------
@@ -141,6 +163,15 @@ export interface SideProblem {
 export function perspectiveProblems(raw: RawPerspectives, ctx: AnalysisContext): SideProblem[] {
   const problems: SideProblem[] = [];
   const allTexts = [...ctx.documents.map((d) => d.fullText), ...(ctx.source?.pages ?? [])];
+  const netChange = mergeNetChange(ctx.netChange, raw.net_change);
+  const promiseYear = ctx.promiseDate ? Number(ctx.promiseDate.slice(0, 4)) : undefined;
+  const early = new Set(
+    ctx.promise.evidence.flatMap((e) =>
+      'dok_id' in e && 'date' in e && typeof e.date === 'string' && beforePromise(ctx, e.date)
+        ? [String(e.dok_id)]
+        : [],
+    ),
+  );
   for (const side of SIDE_KEYS) {
     const s = raw[side];
     const text = s.text.trim();
@@ -149,8 +180,39 @@ export function perspectiveProblems(raw: RawPerspectives, ctx: AnalysisContext):
       if (quoteGiven) problems.push({ side, problem: 'a quote without text' });
       continue;
     }
-    if (text.length < 150 || text.length > 800) {
-      problems.push({ side, problem: `text is ${text.length} characters, expected 250–600` });
+    if (text.length < 120 || text.length > 450) {
+      problems.push({ side, problem: `text is ${text.length} characters, expected 150–400` });
+    }
+    const sentences = sentenceCount(text);
+    if (sentences > 3) {
+      problems.push({ side, problem: `${sentences} sentences, expected two or three` });
+    }
+    if (quoteGiven && /["”“»«]/.test(text)) {
+      problems.push({
+        side,
+        problem: 'quotation marks in the text: the side has one quote, in the quote fields',
+      });
+    }
+    if (side.startsWith('execution')) {
+      for (const problem of startingPointProblems(text, netChange))
+        problems.push({ side, problem });
+    }
+    if (side === 'execution_positive') {
+      if (quoteGiven && early.has(s.quote_source.trim())) {
+        problems.push({
+          side,
+          problem:
+            'quotes a document from before the promise as delivery: earlier steps do not count',
+        });
+      }
+      for (const y of yearsIn(text)) {
+        if (promiseYear !== undefined && y < promiseYear) {
+          problems.push({
+            side,
+            problem: `credits a step from ${y}, before the promise was made: that is not delivery`,
+          });
+        }
+      }
     }
     for (const problem of commonProblems(text, {
       termRunning: ctx.termRunning,
@@ -216,6 +278,14 @@ export function perspectiveProblems(raw: RawPerspectives, ctx: AnalysisContext):
     }
   }
   return problems;
+}
+
+/** Sentences in a text; an abbreviation ("bl.a.", "dvs.") or a designation does not end one. */
+export function sentenceCount(text: string): number {
+  return text
+    .trim()
+    .split(/(?<=[.!?])\s+(?=[A-ZÅÄÖ])/u)
+    .filter((x) => x.trim() !== '').length;
 }
 
 /** The model found nothing honest to write on any side: a valid answer, but nothing to store. */
@@ -309,6 +379,7 @@ export const perspectivesJudge = createStructuredJudgeFactory<{ prompt: string }
         promise_negative: side,
         execution_positive: side,
         execution_negative: empty,
+        net_change: 'not_applicable',
         notes: 'fake',
       });
     },

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { promiseSchema } from '@/schema/promise';
+import { evidenceSchema, promiseSchema } from '@/schema/promise';
+import { evidenceBasis } from '@/schema/basis';
 import { progressCiteId, progressLineSchema } from '@/schema/progress';
 
 const doc = (kind: string, dok_id: string, relevance: string) => ({
@@ -49,8 +50,20 @@ function progress(extra: Record<string, unknown> = {}) {
   };
 }
 
-const parse = (p: unknown, over: Record<string, unknown> = {}) =>
-  promiseSchema.safeParse({ ...base, ...over, progress: p });
+/** The basis a field written from `raw` (a promise without the field) carries. */
+const currentBasis = (raw: Record<string, unknown>) =>
+  evidenceBasis({
+    ...(raw as never as Parameters<typeof evidenceBasis>[0]),
+    evidence: ((raw.evidence as unknown[]) ?? []).map((e) => evidenceSchema.parse(e)),
+  });
+
+/** Parses with `p` stamped as current, so the verdict- and evidence-dependent rules apply. */
+const parse = (p: Record<string, unknown>, over: Record<string, unknown> = {}) =>
+  promiseSchema.safeParse({
+    ...base,
+    ...over,
+    progress: { ...p, basis: currentBasis({ ...base, ...over }) },
+  });
 const messages = (r: ReturnType<typeof parse>) =>
   // Only the progress rules: the verdicts here are not backed by the evidence checkVerdictEvidence wants.
   r.success
@@ -183,5 +196,44 @@ describe('progressCiteId', () => {
     expect(progressCiteId({ kind: 'budget', anslag: { kod: '1234567' } })).toBe('budget:1234567');
     expect(progressCiteId({ kind: 'statistic', series: 'scb-x' })).toBe('statistic:scb-x');
     expect(progressCiteId({ kind: 'agreement' })).toBeUndefined();
+  });
+});
+
+describe('a stale progress field', () => {
+  const issues = (raw: Record<string, unknown>) => {
+    const r = promiseSchema.safeParse(raw);
+    return r.success ? [] : r.error.issues.filter((i) => i.path[0] === 'progress');
+  };
+  const writtenFor = (over: Record<string, unknown>) => ({
+    ...progress({ done: [DONE] }),
+    basis: currentBasis({ ...base, ...over }),
+  });
+
+  it('validates after a revert to unassessed', () => {
+    const p = writtenFor({});
+    expect(issues({ ...base, ...verdict('unassessed'), progress: p })).toEqual([]);
+  });
+
+  it('validates after a promotion to fulfilled with remaining lines left', () => {
+    expect(issues({ ...base, ...verdict('fulfilled'), progress: writtenFor({}) })).toEqual([]);
+  });
+
+  it('validates after a cited evidence entry is removed or relabelled', () => {
+    const p = writtenFor({});
+    expect(issues({ ...base, evidence: [doc('bet', 'B1', 'contradicts')], progress: p })).toEqual(
+      [],
+    );
+    expect(
+      issues({
+        ...base,
+        evidence: [doc('prop', 'P1', 'contradicts'), doc('bet', 'B1', 'contradicts')],
+        progress: p,
+      }),
+    ).toEqual([]);
+  });
+
+  it('still has its own shape checked', () => {
+    const p = { ...writtenFor({}), done: [line('Ännu inte gjort, men på gång nu.')] };
+    expect(issues({ ...base, ...verdict('unassessed'), progress: p }).length).toBeGreaterThan(0);
   });
 });

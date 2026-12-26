@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { promiseSchema } from '@/schema/promise';
+import { evidenceSchema, promiseSchema } from '@/schema/promise';
 import { evidenceBasis, isCurrent } from '@/schema/basis';
 import { perspectivePairSchema } from '@/schema/perspectives';
 
@@ -91,8 +91,20 @@ function analysis(extra: Record<string, unknown> = {}) {
   };
 }
 
-const parse = (a: unknown, over: Record<string, unknown> = {}) =>
-  promiseSchema.safeParse({ ...base, ...over, analysis: a });
+/** The basis a field written from `raw` (a promise without the field) carries. */
+const currentBasis = (raw: Record<string, unknown>) =>
+  evidenceBasis({
+    ...(raw as never as Parameters<typeof evidenceBasis>[0]),
+    evidence: ((raw.evidence as unknown[]) ?? []).map((e) => evidenceSchema.parse(e)),
+  });
+
+/** Parses with `a` stamped as current, so the evidence-dependent rules apply. */
+const parse = (a: Record<string, unknown>, over: Record<string, unknown> = {}) =>
+  promiseSchema.safeParse({
+    ...base,
+    ...over,
+    analysis: { ...a, basis: currentBasis({ ...base, ...over }) },
+  });
 const messages = (r: ReturnType<typeof parse>) =>
   r.success ? [] : r.error.issues.map((i) => i.message).join(' | ');
 
@@ -220,6 +232,18 @@ describe('evidenceBasis', () => {
     expect(evidenceBasis({ ...p, source: { ...p.source, page: 18 } })).not.toBe(b);
     expect(evidenceBasis({ ...p, evidence: [{ ...prop, note: 'Ny.' }, bet] })).not.toBe(b);
     expect(evidenceBasis({ ...p, evidence: [prop, { ...bet, votes: { C: 'yes' } }] })).toBe(b);
+  });
+});
+
+describe('a stale analysis', () => {
+  it('still validates when the evidence it cites is removed afterwards', () => {
+    const stale = { ...analysis(), basis: evidenceBasis(promiseSchema.parse(base)) };
+    const r = promiseSchema.safeParse({ ...base, evidence: [], analysis: stale });
+    expect(r.success ? [] : r.error.issues.filter((i) => i.path[0] === 'analysis')).toEqual([]);
+  });
+
+  it('is checked again once it is current', () => {
+    expect(parse(analysis(), { evidence: [] }).success).toBe(false);
   });
 });
 

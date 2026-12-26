@@ -24,13 +24,20 @@ import {
   citedTexts,
   commonProblems,
   containsNumber,
+  mergeNetChange,
   numbersIn,
+  startingPointProblems,
   unsupportedNumbers,
   words,
 } from './checks.ts';
-import { renderMaterial, STARTING_POINT_RULE, type AnalysisContext } from './material.ts';
+import {
+  NET_CHANGE_RULE,
+  renderMaterial,
+  STARTING_POINT_RULE,
+  type AnalysisContext,
+} from './material.ts';
 
-export const OVERVIEW_TEMPLATE_VERSION = 'v1';
+export const OVERVIEW_TEMPLATE_VERSION = 'v2';
 
 export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett politiskt löfte för en svensk granskningssajt. Läsaren är en vanlig medborgare utan förkunskaper. Sajten har redan en bedömning av löftet; dina texter beskriver, de värderar inte.
 
@@ -41,11 +48,11 @@ export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett 
 3. ideology ("Ideologiska perspektiv"): hur fyra politiska idétraditioner kan se på löftet: liberalism, konservatism, socialism och ekologism. En eller två meningar var, 120–350 tecken, ungefär lika långa. Beskriv tankesätt, aldrig en slutsats: skriv "En liberal läsning lägger vikt vid ..." eller "Den som utgår från ... kan ...", aldrig "Liberaler är emot ...". Varje text nämner en sak traditionen kan värdera i löftet och en spänning, så att ingen text blir bara beröm eller bara kritik. Inga egna fakta: använd bara det som står i dina texter i meaning och effects, inga nya siffror och inga nya åtgärder. Nämn inga partier, politiker eller "partiet". Kan du inte skriva en naturlig läsning för alla fyra, lämna alla fyra tomma.
 
 Regler för alla tre:
-- Använd bara fakta som finns i dokumenten nedan. Varje siffra i meaning och affected ska stå i ett dokument som texten citerar; varje siffra i effects ska stå i konsekvensanalysen. Gissa inte.
-- ${STARTING_POINT_RULE}
+- Använd bara fakta som finns i dokumenten nedan. Varje siffra i meaning och affected ska stå i ett dokument som texten citerar; varje siffra i effects ska stå i konsekvensanalysen. Gissa inte. Knyt en siffra eller ett datum bara till det som dokumentet själv knyter den till: en straffskala som redan gäller är inte en nyhet från ett senare datum.
+- ${STARTING_POINT_RULE} Det gäller alla tre avsnitten, också "Vem påverkas?" och ideology: skriv aldrig att en grupp får lägre eller högre kostnader utan att säga jämfört med vad. ${NET_CHANGE_RULE}
 - Mandatperioden pågår om underlaget säger det. Kritisera då inte tiden och skriv aldrig att något "bara är ett förslag".
 - Påstå aldrig att något saknas eller inte nämns, om inte ett dokument som texten citerar självt visar det.
-- Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning. Nämn inga dokument-id i texterna. Skriv inte om underlaget, utdragen eller anteckningarna; läsaren ser dem inte.
+- Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning. Nämn inga dokument-id i texterna. Skriv inte om underlaget, utdragen eller anteckningarna och inte "dokumenten visar"; läsaren ser dem inte. Säg vilket dokument det gäller ("propositionen", "utredningen").
 - Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Inget tankstreck av engelsk typ (—), inga ord som "sviker", "lyckas", "misslyckas", "tyvärr", "äntligen". Inled inte en mening med en siffra. Inga rubriker eller punktlistor.
 - Id-listor (cites) är kommaseparerade, med id som de står efter "id" nedan.
 - I "notes" skriver du på engelska, kort, vad som var svårt eller osäkert. Det visas inte på sajten.
@@ -71,6 +78,7 @@ const FLAT_KEYS = [
   ]),
   ...NOTES.map((i) => `effects_note_${i}`),
   ...IDEOLOGIES.map((k) => `ideology_${k}`),
+  'net_change',
   'notes',
 ];
 
@@ -95,6 +103,8 @@ export interface RawOverview {
     notes: string[];
   };
   ideology: Record<(typeof IDEOLOGIES)[number], string>;
+  /** none / some / not_applicable (NET_CHANGE_RULE). */
+  net_change: string;
   notes: string;
 }
 
@@ -127,6 +137,7 @@ export function unflattenOverview(f: FlatOverview): RawOverview {
       (typeof IDEOLOGIES)[number],
       string
     >,
+    net_change: g('net_change'),
     notes: f.notes ?? '',
   };
 }
@@ -136,6 +147,7 @@ export function flattenOverview(r: RawOverview): FlatOverview {
     meaning_text: r.meaning.text,
     meaning_cites: r.meaning.cites.join(', '),
     effects_doc: r.effects.doc,
+    net_change: r.net_change,
     notes: r.notes,
   };
   for (const i of AFFECTED) {
@@ -187,6 +199,10 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
   ]);
   // Descriptive texts may say when a measure starts; only "only a proposal" is barred.
   const opts = { termRunning: ctx.termRunning, negative: false };
+  const netChange = mergeNetChange(ctx.netChange, raw.net_change);
+  const level = (section: OverviewSection, where: string, text: string) => {
+    for (const p of startingPointProblems(text, netChange)) add(section, `${where}${p}`);
+  };
 
   // meaning
   const m = raw.meaning;
@@ -200,6 +216,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
     if (m.cites.length === 0) add('meaning', 'meaning_cites is empty');
     for (const c of m.cites) if (!allowed.has(c)) add('meaning', `cites ${c}, not in the material`);
     for (const p of commonProblems(m.text, opts)) add('meaning', p);
+    level('meaning', '', m.text);
     for (const n of unsupportedNumbers(m.text, citedTexts(ctx, m.cites))) {
       add('meaning', `the figure ${n} is in none of the documents meaning cites`);
     }
@@ -213,6 +230,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
       if (a.cites.length === 0) add('meaning', `${where}: no cites`);
       for (const c of a.cites) if (!allowed.has(c)) add('meaning', `${where}: cites ${c}`);
       for (const p of commonProblems(a.text, opts)) add('meaning', `${where}: ${p}`);
+      level('meaning', `${where}: `, a.text);
       for (const n of unsupportedNumbers(a.text, citedTexts(ctx, a.cites))) {
         add('meaning', `${where}: the figure ${n} is in none of its cited documents`);
       }
@@ -249,6 +267,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
           add('effects', `${where}: the value ${f.value} is not in the document`);
         }
         for (const p of commonProblems(f.text, opts)) add('effects', `${where}: ${p}`);
+        level('effects', `${where}: `, f.text);
         for (const n of unsupportedNumbers(f.text, [doc.fullText])) {
           add('effects', `${where}: the figure ${n} is not in the document`);
         }
@@ -257,6 +276,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
         const where = `effects_note_${i + 1}`;
         if (note.length < 20 || note.length > 300) add('effects', `${where}: length`);
         for (const p of commonProblems(note, opts)) add('effects', `${where}: ${p}`);
+        level('effects', `${where}: `, note);
         for (const n of unsupportedNumbers(note, [doc.fullText])) {
           add('effects', `${where}: the figure ${n} is not in the document`);
         }
@@ -286,6 +306,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
       const t = texts[i]!;
       if (t.length < 80 || t.length > 450) add('ideology', `${k}: ${t.length} characters`);
       for (const p of commonProblems(t, opts)) add('ideology', `${k}: ${p}`);
+      level('ideology', `${k}: `, t);
       const party = PARTY_WORDS.exec(t) ?? PARTY_ABBREVIATIONS.exec(t);
       if (party) add('ideology', `${k}: names a party ("${party[0]}")`);
       const verdict = IDEOLOGY_VERDICT.exec(t);
@@ -339,7 +360,7 @@ export function toOverviewSections(
 }
 
 const FAKE_MEANING =
-  'Löftet betyder att partiet vill ändra reglerna, och dokumenten beskriver hur ett förslag om saken ser ut. Texten är en platshållare från den falska modellen.';
+  'Löftet betyder att partiet vill ändra reglerna, och regeringen beskriver i ett förslag hur det ska gå till. Texten är en platshållare från den falska modellen.';
 
 export const overviewJudge = createStructuredJudgeFactory<{ prompt: string }, FlatOverview>({
   toolName: 'write_overview',
@@ -354,6 +375,7 @@ export const overviewJudge = createStructuredJudgeFactory<{ prompt: string }, Fl
       affected: [],
       effects: { doc: '', figures: [], notes: [] },
       ideology: { liberalism: '', conservatism: '', socialism: '', ecologism: '' },
+      net_change: 'not_applicable',
       notes: 'fake',
     }),
 });
