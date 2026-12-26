@@ -3267,6 +3267,24 @@ describe('applyLinksIneligibility (shared with explainApplyLinksNoChange, hemsid
         'not_ai_assessed',
       ],
       [ai('fulfilled'), 'unreproducible_verdict'],
+      [
+        ai('in_progress', {
+          type: 'inquiry',
+          evidence: [
+            {
+              kind: 'mot',
+              dok_id: 'HA022112',
+              designation: 'Mot. 2022/23:2112',
+              title: 'Motion',
+              date: '2022-11-24',
+              url: 'https://data.riksdagen.se/dokument/HA022112',
+              relevance: 'full',
+              note: null,
+            },
+          ],
+        }),
+        'unreproducible_verdict',
+      ],
       [base, null],
     ];
     for (const [p, reason] of cases) {

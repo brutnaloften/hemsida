@@ -1559,6 +1559,16 @@ export function applyLinksIneligibility(
     !(promise.type === 'inquiry' || (promise.type === 'legislative' && sfs))
   )
     return 'unreproducible_verdict';
+  // An opposition-only inquiry promise judged on the party's own motion (hemsida-89cr): this tool
+  // never reads motions (they are added by hand), so recomputing would drop the verdict. Keep it.
+  if (
+    promise.type === 'inquiry' &&
+    ['in_progress', 'partially_fulfilled', 'fulfilled'].includes(promise.verdict.value) &&
+    promise.evidence.some(
+      (e) => isRiksdagEvidence(e) && e.kind === 'mot' && e.relevance !== 'contradicts',
+    )
+  )
+    return 'unreproducible_verdict';
   const useSfs = !!sfs && promise.type === 'legislative';
   const allRiksdag = promise.evidence.filter(isRiksdagEvidence);
   const existingRiksdag = useSfs ? allRiksdag.filter((e) => e.kind !== 'sfs') : allRiksdag;

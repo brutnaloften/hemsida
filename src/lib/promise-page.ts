@@ -106,6 +106,7 @@ export function buildTimelineSteps(
   promise: Pick<PromiseRecord, 'source' | 'evidence'> & {
     roles?: PromiseRecord['roles'];
     verdict?: Pick<PromiseRecord['verdict'], 'value'>;
+    negative?: PromiseRecord['negative'];
   },
   source: Source | undefined,
 ): TimelineStep[] {
@@ -141,12 +142,14 @@ export function buildTimelineSteps(
       })),
   ].sort(byDate);
 
-  // Government acts never break an opposition-only promise, so there the law does not count.
+  // Government acts never break an opposition-only promise, so there the law does not count. On a
+  // broken negative promise the act it ruled out is the contradicting entry of any kind.
   const brokenByLaw =
     promise.verdict?.value === 'broken' &&
     Object.values(promise.roles ?? {}).some((r) => r === 'government' || r === 'support');
   const fillsStage = (d: RiksdagEvidence) =>
-    d.relevance !== 'contradicts' || (brokenByLaw && d.kind === 'sfs');
+    d.relevance !== 'contradicts' ||
+    (brokenByLaw && (d.kind === 'sfs' || promise.negative === true));
 
   const missing: TimelineStep[] =
     promise.verdict?.value === 'not_assessable'
