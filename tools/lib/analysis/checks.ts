@@ -186,10 +186,17 @@ const NO_CHANGE_CLAIM = words([
  */
 export function conclusionFirstProblems(text: string): string[] {
   const first = text.split(/(?<=[.!?])\s+/)[0] ?? '';
-  if (!NO_CHANGE_CLAIM.test(first) || /\d/.test(first)) return [];
+  if (!NO_CHANGE_CLAIM.test(first) || STATES_PROPOSAL.test(first) || figureNotYear(first)) {
+    return [];
+  }
   return [
     `opens with a conclusion ("${first.slice(0, 120)}"): say first what is proposed or decided (from what level, to what, from when), then what that means against the level when the promise was made`,
   ];
+}
+
+/** A figure other than a bare year ("36,0 öre", "1 februari"); "2026" alone states no proposal. */
+function figureNotYear(sentence: string): boolean {
+  return (sentence.match(/\d[\d,]*/g) ?? []).some((n) => !/^(?:19|20)\d{2}$/.test(n));
 }
 
 /** Commentary or critics' wishes, which are no step still missing for the promise. */

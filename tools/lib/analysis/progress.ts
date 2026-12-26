@@ -178,11 +178,26 @@ export function restatesPromise(text: string, ctx: Pick<AnalysisContext, 'promis
 export function omissionReason(raw: RawProgress, ctx: AnalysisContext): string | undefined {
   if (raw.omit) return 'the model left the lists out';
   if (raw.done.length > 0 || raw.against.length > 0) return undefined;
+  // Forced only on lists that are valid for the verdict as returned: an empty answer on a fulfilled,
+  // partially fulfilled or broken promise, or one with no remaining line, is a broken answer to
+  // retry, not a short one to leave out (review of hemsida-agri).
+  if (!listsFitVerdict(raw, ctx)) return undefined;
   if (raw.remaining.length <= 1) return 'nothing done and at most one remaining line';
   if (raw.remaining.every((l) => restatesPromise(l.text, ctx))) {
     return 'nothing done and every remaining line restates the promise';
   }
   return undefined;
+}
+
+/** Whether the returned lists, kept as they are, pass the verdict-dependent list rules. */
+function listsFitVerdict(raw: RawProgress, ctx: AnalysisContext): boolean {
+  const draft = toProgressRecord(
+    { ...raw, omit: false },
+    ctx.promise,
+    { model: 'draft', date: '2000-01-01' },
+    false,
+  );
+  return progressIssues({ ...ctx.promise, progress: draft }).length === 0;
 }
 
 /** The answer with the lists emptied and `omit` set when `omissionReason` says so. Run after `withoutSourceCites`. */

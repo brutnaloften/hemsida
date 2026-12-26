@@ -209,6 +209,12 @@ describe('number checks', () => {
       ),
     ).toEqual([]);
     expect(conclusionFirstProblems('Löftet gäller en åldersgräns för sociala medier.')).toEqual([]);
+    // A year is no proposal: the opening is still a bare conclusion.
+    expect(
+      conclusionFirstProblems(
+        'Regeringens förslag ändrar inte elskatten jämfört med 2026 års nivå. Regeringen föreslår 36,0 öre.',
+      ).join(' '),
+    ).toMatch(/opens with a conclusion/);
   });
 
   it('rejects remaining lines that are commentary, wishes or repeats', () => {
@@ -404,6 +410,22 @@ describe('progressProblems', () => {
       true,
     );
     expect(unflattenProgress(flattenProgress({ ...steps, omit: true })).omit).toBe(true);
+
+    // An empty or short answer that breaks the verdict rules is not hidden as an omission.
+    const withVerdict = (value: 'fulfilled' | 'partially_fulfilled' | 'broken') =>
+      ctx({ promise: { ...promise, verdict: { ...promise.verdict, value } } });
+    const empty = progress({ remaining: [] });
+    for (const v of ['fulfilled', 'partially_fulfilled', 'broken'] as const) {
+      const c = withVerdict(v);
+      const out = withOmission(empty, c);
+      expect(out.omit).toBe(false);
+      expect(problems(out, c).length).toBeGreaterThan(0);
+    }
+    const noRemaining = withOmission(empty, ctx());
+    expect(noRemaining.omit).toBe(false);
+    expect(problems(noRemaining).join(' ')).toMatch(/lists what is not delivered/);
+    // A single remaining line on a broken promise breaks its rules too.
+    expect(withOmission(progress(), withVerdict('broken')).omit).toBe(false);
   });
 
   it('drops cites of the promise source', () => {
