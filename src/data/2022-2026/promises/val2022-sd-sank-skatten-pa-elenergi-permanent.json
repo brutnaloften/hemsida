@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["energiskatt", "elskatt", "elektrifiering"],
   "verdict": {
-    "value": "fulfilled",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "I budgetpropositionen för 2026 föreslog regeringen att energiskatten på el sänks till 36,0 öre per kilowattimme, och riksdagen beslutade om det i budgetbehandlingen hösten 2025. Den lägre skattesatsen gäller från den 1 januari 2026 utan slutdatum, och senare år räknas om med den som utgångspunkt.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade hösten 2025, på förslag i budgetpropositionen för 2026, att energiskatten på el sänks från den 1 januari 2026 till 36,0 öre per kilowattimme. Det är 8,2 öre lägre än de 44,2 öre som skatten annars skulle ha räknats om till. Men 36,0 öre är samma nivå som 2022, när löftet gavs, och propositionen kallar den själv 2022 års nivå. Jämfört med när löftet gavs har skatten alltså inte sänkts, och sänkningen räknas därför inte som att löftet är uppfyllt. Löftet gällde dessutom en permanent sänkning, men skatten räknas om varje år efter konsumentprisindex och låg efter 2022 högre igen innan den sänktes tillbaka.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "I budgetpropositionen för 2026 föreslog regeringen att energiskatten på el sänks till 36,0 öre per kilowattimme, och riksdagen beslutade om det i budgetbehandlingen hösten 2025. Den lägre skattesatsen gäller från den 1 januari 2026 utan slutdatum, och senare år räknas om med den som utgångspunkt.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -45,8 +51,8 @@
       "title": "Budgetpropositionen för 2026",
       "date": "2025-09-22",
       "url": "https://data.riksdagen.se/dokument/HD031.html",
-      "relevance": "full",
-      "note": null
+      "relevance": "partial",
+      "note": "Regeringen föreslår att elskatten för 2026 sänks från den omräknade nivån 44,2 till 36,0 öre per kilowattimme. Det är samma nivå som 2022, när löftet gavs, så förslaget ändrar inte skatten jämfört med då."
     },
     {
       "kind": "bet",
@@ -56,17 +62,7 @@
       "date": "2025-11-21",
       "url": "https://data.riksdagen.se/dokument/HD01FiU1.html",
       "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2025-1357",
-      "designation": "SFS 2025:1357",
-      "title": "Lag (2025:1357) om ändring i lagen (1994:1776) om skatt på energi",
-      "date": "2026-01-01",
-      "url": "https://svenskforfattningssamling.se/doc/20251357.html",
-      "relevance": "full",
-      "note": "Sänker energiskatten på el till 36,0 öre per kilowattimme från 2026, utan slutdatum."
+      "note": "Betänkandet gäller bland annat förslaget att sänka elskatten för 2026 till 36,0 öre per kilowattimme. Det är samma nivå som 2022, när löftet gavs, så beslutet ändrar inte skatten jämfört med då."
     }
   ]
 }
