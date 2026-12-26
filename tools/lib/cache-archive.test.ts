@@ -244,6 +244,7 @@ describe('verification', () => {
     expect(nfd).not.toBe(nfc); // sanity: the two forms really are different byte sequences
     const listing = [`-rw-r--r-- user/wheel       2 2026-11-08 19:11 ${nfd}`].join('\n');
     expect(() => verifyPackedMembers([nfc], listing)).toThrow(/NFD/);
+    expect(() => verifyPackedMembers([nfc], listing)).toThrow(/brew install gnu-tar/);
     expect(() => verifyPackedMembers([nfc], listing)).toThrow(/unexpected member/);
     expect(() => verifyPackedMembers([nfc], listing)).toThrow(/missing member/);
   });

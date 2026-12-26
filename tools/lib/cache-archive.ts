@@ -384,7 +384,8 @@ export function verifyPackedMembers(files: readonly string[], listing: string): 
     throw new Error(
       `pack wrote an archive whose member names do not match the files on disk — likely a tar that stores ` +
         `non-ASCII names decomposed (NFD), e.g. bsdtar on macOS, while the files (and manifest) are composed ` +
-        `(NFC): ${problems.slice(0, 5).join('; ')}`,
+        `(NFC). On macOS, pack with GNU tar: \`brew install gnu-tar\`, then put its gnubin directory first on ` +
+        `PATH (\`export PATH="$(brew --prefix gnu-tar)/libexec/gnubin:$PATH"\`). ${problems.slice(0, 5).join('; ')}`,
     );
 }
 
