@@ -695,26 +695,20 @@ function opposedSentence(riksdag: readonly RiksdagEvidence[]): string {
   return `${opposed.length === 1 ? 'Ett dokument' : 'Dokument'} motverkar löftet: ${list}.`;
 }
 
-/** What a document is, as the opening words of a `no_evidence` reasoning sentence. */
+/**
+ * What a document is, as the opening words of a `no_evidence` reasoning sentence, or '' when the
+ * designation already says it ("Bet.", "Prop.", "Dir.", "Mot.", "Skr.", "SFS"), so the kind is not
+ * named twice ("Riksdagens betänkande Bet. ...").
+ */
 function documentLabel(e: RiksdagEvidence): string {
   if (isBudgetPropEvidence(e)) return 'Budgetpropositionens kapitel';
   switch (e.kind) {
-    case 'bet':
-      return 'Riksdagens betänkande';
-    case 'dir':
-      return 'Kommittédirektivet';
     case 'sou':
       return 'Utredningens betänkande';
     case 'ds':
       return 'Departementspromemorian';
-    case 'prop':
-      return 'Propositionen';
-    case 'mot':
-      return 'Motionen';
-    case 'skr':
-      return 'Regeringens skrivelse';
     default:
-      return 'Lagen';
+      return '';
   }
 }
 
@@ -740,7 +734,7 @@ export function noEvidenceReasoning(
     : 'räcker inte för att visa att arbetet med löftet har kommit i gång';
   const first =
     docs.length === 1
-      ? `${documentLabel(docs[0]!)} ${named(docs[0]!)} ${not}.`
+      ? `${[documentLabel(docs[0]!), named(docs[0]!)].filter(Boolean).join(' ')} ${not}.`
       : `Dokumenten ${docs
           .map(named)
           .join(', ')
@@ -955,6 +949,17 @@ export function withDirOverrides(
   });
 }
 
+/**
+ * Promises a link run must not touch while an owner decision on them is open: `apply-links` would
+ * otherwise set a verdict the decision has not made (for example `no_evidence` from the template).
+ * Each entry names the bead holding the decision; remove it when the verdict is set by hand.
+ */
+export const HELD_PROMISES: ReadonlyMap<string, string> = new Map([
+  // Bet. 2026/27:FiU12 (an utskottsinitiativ, no bill) moves the AI part; owner wants in_progress,
+  // which needs a planning document that does not exist yet.
+  ['val2026-l-stark-europas-egen-kapacitet-inom-halvledare-molntjanster', 'hemsida-4eyf'],
+]);
+
 /** Verdicts set only by an individual assessment, never recomputed by a link run. */
 const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abandoned', 'broken']);
 
@@ -1159,10 +1164,17 @@ export function applyLinks(
     if (sameEvidence) return null;
     // This tool's own text lists the documents, so it follows the evidence; a hand-written one
     // stays as it is. With no Riksdag document left the promise falls back below.
-    if (riksdag.length > 0 || !isMechanicalNoEvidence(promise, existingRiksdag)) {
+    // A hand-written text is kept only while a document it cites is still there: one whose cited
+    // documents were all rejected would no longer back the verdict (checkVerdictEvidence).
+    const mechanical = isMechanicalNoEvidence(promise, existingRiksdag);
+    const keep = mechanical
+      ? riksdag.length > 0
+      : riksdag.some((e) => promise.verdict.reasoning.includes(e.designation)) ||
+        !existingRiksdag.some((e) => promise.verdict.reasoning.includes(e.designation));
+    if (keep) {
       return {
         evidence,
-        verdict: isMechanicalNoEvidence(promise, existingRiksdag)
+        verdict: mechanical
           ? {
               ...promise.verdict,
               reasoning: noEvidenceReasoning(promise.type, riksdag),
@@ -1195,10 +1207,11 @@ export function applyLinks(
           assessedBy: 'ai',
           reasoning,
           date: today,
-          history:
-            promise.verdict.value === 'no_evidence'
-              ? promise.verdict.history
-              : [...promise.verdict.history, asHistory(promise.verdict)],
+          // Only this tool's own text is replaced without a trace; a hand-written no_evidence text
+          // (an individual reading) goes to history like any other earlier verdict.
+          history: isMechanicalNoEvidence(promise, existingRiksdag)
+            ? promise.verdict.history
+            : [...promise.verdict.history, asHistory(promise.verdict)],
         },
       };
     }
@@ -1690,6 +1703,7 @@ function sameEvidenceSet(a: readonly Evidence[], b: readonly Evidence[]): boolea
  * sentence, since they are not the same situation for a submitter. */
 export const APPLY_LINKS_NO_CHANGE_REASONS = [
   'unmanaged_type',
+  'held_for_decision',
   'expired',
   'not_ai_assessed',
   'unreproducible_verdict',
@@ -1748,6 +1762,8 @@ export function applyLinksIneligibility(
 ): Exclude<ApplyLinksNoChangeReason, 'no_actual_change'> | null {
   // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
   if (UNMANAGED_TYPES.has(promise.type)) return 'unmanaged_type';
+  // An open owner decision (HELD_PROMISES): nothing is changed until it is made.
+  if (HELD_PROMISES.has(promise.id)) return 'held_for_decision';
   // `expired` is set only by the term-end sweep; a link run never recomputes or overwrites it.
   if (promise.verdict.value === 'expired') return 'expired';
   // `unfulfilled`, `abandoned` and `broken` come only from an individual assessment that read the

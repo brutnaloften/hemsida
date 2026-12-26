@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["nationell strategi", "våld mot barn", "barnskydd", "kränkningar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade den 30 juli 2026, innan mandatperioden började, om en nationell strategi för att förebygga och bekämpa våld mot barn, En uppväxt fri från våld. Beslutet redovisas i Bet. 2026/27:SoU1 från december 2026, där riksdagen behandlade regeringens redovisning av tidigare tillkännagivanden om våld mot barn. Före strategin lämnade utredningen En uppväxt fri från våld förslag till en sådan strategi i SOU 2022:70.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,8 +37,8 @@
       "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
-      "relevance": "partial",
-      "note": null
+      "relevance": "full",
+      "note": "Utskottet återger att regeringen den 30 juli 2026 beslutade om En uppväxt fri från våld – Nationell strategi för att förebygga och bekämpa våld mot barn (S2026/01542)."
     },
     {
       "kind": "agreement",

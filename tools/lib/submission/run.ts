@@ -268,6 +268,8 @@ const NO_CHANGE_REASON_SV: Record<SubmissionEvidenceNoChangeReason, string> = {
   already_present: 'det redan finns som belägg på löftet',
   unmanaged_type:
     'den här typen av löfte (budget) inte hanteras via riksdagsdokument, utan via statistik',
+  held_for_decision:
+    'bedömningen av löftet väntar på ett beslut och ändras inte automatiskt under tiden',
   expired: 'löftet är markerat som avslutat (expired) och inte uppdateras automatiskt',
   not_ai_assessed: 'löftets nuvarande bedömning är satt manuellt och inte ändras automatiskt',
   unreproducible_verdict:
