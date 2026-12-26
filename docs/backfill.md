@@ -84,11 +84,11 @@ pnpm score tools/score-configs/tido-corpus-claude-v1.json --shard 2/20 --concurr
 - **Interrupted or stopped runs resume**: run the same command again; finished requests are cache hits. **The budget cap is per run**, not cumulative (spend restarts at 0 each run), so every restart gets a fresh cap. A `budget_exceeded` stop (exit 1) means the estimate was too low: report it to the maintainer instead of restarting in a loop.
 - **Skipped requests**: a run can end `incomplete` (exit 1) with `N skipped` (the model ran out of turns on those requests). Re-run the same command once to send them; if the same ones keep being skipped, report it instead of looping.
 - **Rate limits**: if requests fail with rate-limit or usage-limit errors, stop; do not loop. The window is per account and more concurrency does not help. Wait for the reset and re-run the same command. Partial progress is fine, the delta in step 5 contains what is done.
-- An unsharded whole-corpus run holds every document in memory (the `score` script sets a 12 GB heap, so it needs a machine with that much free RAM); use shards.
+- An unsharded whole-corpus run reads document text when it needs it, so it runs on the default Node heap, but planning parses every document twice and takes a while (about 15 minutes for 7,226 documents). Use shards to split the work between people.
 
 ## 4. Link scores to candidates (maintainer)
 
-`tools/link-scores.ts` reads one run's `results.json` and refuses an incomplete run, so a shard run alone is not enough. To link the whole corpus: `fetch score-cache` (everyone's deltas), run the **unsharded** config (needs a machine with room for the 12 GB heap) with `--dry-run` (the uncached request count must be 0, so the real run costs nothing), run it for real to produce `results.json`, then:
+`tools/link-scores.ts` reads one run's `results.json` and refuses an incomplete run, so a shard run alone is not enough. To link the whole corpus: `fetch score-cache` (everyone's deltas), run the **unsharded** config with `--dry-run` (the uncached request count must be 0, so the real run costs nothing), run it for real to produce `results.json`, then:
 
 ```sh
 node --experimental-strip-types tools/link-scores.ts --run tido-corpus-claude-v1 --dry-run
