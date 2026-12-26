@@ -31,10 +31,10 @@
     "tillståndsprövning"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lämnade i januari 2025 förslag för att effektivisera tillståndsprövningen av ny kärnkraft: en begränsad prövning enligt miljöbalken, ett principbeslut och Strålsäkerhetsmyndigheten som beslutande myndighet. I oktober 2025 kom en ny utredning som gäller kärnavfallssystemet och vad tillståndsprövningen omfattar. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i maj 2024 fram ett förslag om en mer effektiv miljöprövning, och riksdagen beslutade om det i oktober 2024. Ändringen i miljöbalken trädde i kraft 1 januari 2025 och täcker en del av löftet. Två statliga utredningar om ny kärnkraft, från januari och oktober 2025, hör också till löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -46,10 +46,46 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning lämnade i januari 2025 förslag för att effektivisera tillståndsprövningen av ny kärnkraft: en begränsad prövning enligt miljöbalken, ett principbeslut och Strålsäkerhetsmyndigheten som beslutande myndighet. I oktober 2025 kom en ny utredning som gäller kärnavfallssystemet och vad tillståndsprövningen omfattar. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i januari 2025 förslag för att effektivisera tillståndsprövningen av ny kärnkraft: en begränsad prövning enligt miljöbalken, ett principbeslut och Strålsäkerhetsmyndigheten som beslutande myndighet. I oktober 2025 kom en ny utredning som gäller kärnavfallssystemet och vad tillståndsprövningen omfattar. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB03152",
+      "designation": "Prop. 2023/24:152",
+      "title": "Steg på vägen mot en mer effektiv miljöprövning",
+      "date": "2024-05-28",
+      "url": "https://data.riksdagen.se/dokument/HB03152.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU4",
+      "designation": "Bet. 2024/25:MJU4",
+      "title": "Steg på vägen mot en mer effektiv miljöprövning",
+      "date": "2024-10-18",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-963",
+      "designation": "SFS 2024:963",
+      "title": "Lag (2024:963) om ändring i miljöbalken",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024963.html",
+      "relevance": "partial",
+      "note": "Kammarkollegiet är inte längre part, men fyra myndigheter och kommunen kan fortfarande föra talan i ett tillståndsmål. Ett snabbspår för ny kärnkraft finns inte i lagen."
+    },
     {
       "kind": "sou",
       "dok_id": "HDB37",

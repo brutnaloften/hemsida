@@ -17,10 +17,10 @@
   "committee": "MJU",
   "keywords": ["strandskydd", "landsbygd", "byggande"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i maj 2026 tilläggsdirektiv till Strandskyddsutredningen. Direktivet behandlar en del av löftet om att reformera strandskyddet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i februari 2025 fram förslaget \"Lättnader i strandskyddet – ett första steg\", och riksdagen beslutade om det i maj 2025. Ändringar i miljöbalken och plan- och bygglagen trädde i kraft 1 juli 2025. Dokumenten beskriver det som ett första steg, så de täcker en del av löftet om att reformera strandskyddet så att det tillåter mer byggande.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Ett dokument i riksdagens register visar att åtgärden pågår: Dir. 2026:30 (Tilläggsdirektiv till Strandskyddsutredningen (KN 2025:01)). Dokumentet behandlar bara en del av löftet. Ingen SFS-författning är kopplad till löftet, så det bedöms inte som uppfyllt.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2026 tilläggsdirektiv till Strandskyddsutredningen. Direktivet behandlar en del av löftet om att reformera strandskyddet.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -43,6 +49,76 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0388",
+      "designation": "Prop. 2023/24:88",
+      "title": "En tydligare process för tillståndsprövning av elnät",
+      "date": "2024-03-19",
+      "url": "https://data.riksdagen.se/dokument/HB0388.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU15",
+      "designation": "Bet. 2023/24:NU15",
+      "title": "En tydligare process för tillståndsprövning av elnät",
+      "date": "2024-05-16",
+      "url": "https://data.riksdagen.se/dokument/HB01NU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-421",
+      "designation": "SFS 2024:421",
+      "title": "Lag (2024:421) om ändring i miljöbalken",
+      "date": "2024-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024421.html",
+      "relevance": "partial",
+      "note": "Lagen gör bara undantag för kraftledningar och är ingen bredare reform av strandskyddet."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03102",
+      "designation": "Prop. 2024/25:102",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-02-10",
+      "url": "https://data.riksdagen.se/dokument/HC03102.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU16",
+      "designation": "Bet. 2024/25:MJU16",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-05-09",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-512",
+      "designation": "SFS 2025:512",
+      "title": "Lag (2025:512) om ändring i miljöbalken",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025512.html",
+      "relevance": "partial",
+      "note": "Lagen är ett första steg. Den gör vissa undantag från strandskyddet, men reglerna för att bygga bostäder nära stränder är i stort sett oförändrade."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-514",
+      "designation": "SFS 2025:514",
+      "title": "Lag (2025:514) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025514.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller följdändringar till strandskyddsreformen. Själva lättnaderna finns i miljöbalken."
     },
     {
       "kind": "dir",

@@ -17,9 +17,9 @@
   "committee": "AU",
   "keywords": ["nyanlända", "särbehandling", "bostadskö", "subventionerade anställningar"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2024 en utredare i uppdrag att ta fram ett nytt bosättningssystem med tidsbegränsat boende. Utredningen föreslog i april 2025 en lag om etableringsboende, och regeringen lade i mars 2026 fram en proposition. Riksdagen beslutade i juni 2026 om en ny bosättningslag med tidsbegränsat boende för vissa nyanlända. Dokumenten gäller bara bostadsdelen.",
+    "reasoning": "Regeringen gav i februari 2024 en utredning i uppdrag att se över bosättningen av nyanlända. Förslaget lades fram i april 2025 och i mars 2026 följde en proposition. Riksdagen beslutade i juni 2026 om en ny lag om bosättning för vissa nyanlända, som träder i kraft 1 januari 2027. Lagen täcker en del av löftet, den som gäller bostäder.",
     "date": "2026-12-26",
     "history": [
       {
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i februari 2024 en utredare i uppdrag att ta fram ett nytt bosättningssystem med tidsbegränsat boende. Utredningen föreslog i april 2025 en lag om etableringsboende, och regeringen lade i mars 2026 fram en proposition. Riksdagen beslutade i juni 2026 om en ny bosättningslag med tidsbegränsat boende för vissa nyanlända. Dokumenten gäller bara bostadsdelen.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2024 en utredare i uppdrag att ta fram ett nytt bosättningssystem med tidsbegränsat boende. Utredningen föreslog i april 2025 en lag om etableringsboende, och regeringen lade i mars 2026 fram en proposition. Riksdagen beslutade i juni 2026 om en ny bosättningslag med tidsbegränsat boende för vissa nyanlända. Dokumenten gäller bara bostadsdelen.",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -83,6 +89,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01AU14.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1326",
+      "designation": "SFS 2026:1326",
+      "title": "Lag (2026:1326) om bosättning för vissa nyanlända invandrare",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261326.html",
+      "relevance": "partial",
+      "note": "Lagen begränsar rätten till bostad för nyanlända till 36 månader men tar inte bort den, och den innehåller inget om jobb."
     }
   ]
 }

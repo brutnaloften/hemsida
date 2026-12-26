@@ -3307,8 +3307,9 @@
     "reason": "Read in SFS 2026:853: 5 kap. 11 a-11 g §§ socialförsäkringsbalken add a qualification period (five years' residence or a work income) for eight benefits. It is a waiting period for benefits, not a requirement on anyone to make themselves employable; at most an incentive, so not delivered. (hemsida-5vr5)"
   },
   "val2022-sd-stoppa-positiv-sarbehandling-av-nyanlanda::sfs-2026-1326": {
-    "label": "none",
-    "reason": "Read in SFS 2026:1326: keeps municipal settlement after anvisning and gives newly arrived refugees a statutory right to housing for 36 months (11-12 §§), which can end early under 13 §. The law expressly provides the housing arrangement the promise wants stopped, time-limited, and says nothing on jobs; that is not stopping it. (hemsida-5vr5)"
+    "label": "weaker",
+    "reason": "Read in SFS 2026:1326 and Prop. 2025/26:215 (HD03215): the right to housing that a municipality must arrange for newly arrived refugees is limited to 36 months (12 §) and can end early if a person aged 20 or over is not in a labour-market programme without good reason (13 §). The proposition sets the 36-month cap to 'begränsa tiden för särbehandling i förhållande till andra kommuninvånare', and calls the right to housing 'en positiv särbehandling'. So the housing preference is limited, not stopped, and nothing is about jobs: a weaker form of the promise, as the PR 580 review suggested, consistent with the partial on val2022-sd-oka-kraven-pa-icke-integrerade. In force 1 January 2027. Replaces the earlier none. (hemsida-d8cu)",
+    "missing_sv": "Lagen begränsar rätten till bostad för nyanlända till 36 månader men tar inte bort den, och den innehåller inget om jobb."
   },
   "val2022-sd-utvisa-terrordomda::sfs-2026-1432": {
     "label": "none",
@@ -3332,7 +3333,7 @@
   },
   "val2022-l-stoppa-dold-finansiering-av-trossamfund::sfs-2024-487": {
     "label": "none",
-    "reason": "Read in SFS 2024:487: 4 § 3 makes state grants depend on the community's religious activity being financed mainly by members resident in Sweden, and 5 § adds a democracy condition. A grant condition only: a community that forgoes grants may take any money, and there is no disclosure or ban on hidden financing. Adjacent, not the promise. (hemsida-5vr5)"
+    "reason": "Read in SFS 2024:487: 4 § 3 makes state grants depend on the community's religious activity being financed mainly by members resident in Sweden, and 5 § adds a democracy condition. A grant condition only: a community that forgoes grants may take any money, from anyone, and the law has no rule on disclosing financing and no ban on hidden financing. A partial reading was considered (PR 580 review) and not taken, because the promise is to stop hidden financing, and the law only decides who gets state money. Kept as none, consistent with SFS 2024:489 on this promise and with the SD foreign-funding sibling. (hemsida-5vr5, hemsida-d8cu)"
   },
   "val2022-l-stoppa-dold-finansiering-av-trossamfund::sfs-2024-489": {
     "label": "none",
@@ -3773,5 +3774,230 @@
   "val2022-m-utvisa-utlanningar-som-begar-hedersbrott::sfs-2026-1259": {
     "label": "partial",
     "reason": "Read in SFS 2026:1259: 8 a kap. 1 § now says 'En utlänning ska utvisas' when sentenced to more than fines and the reasons for expulsion outweigh those against, which reaches non-citizens convicted of honour crimes; nothing specific to honour crimes and a case-by-case weighing remains: partial. The same general rule is none on val2022-sd-utvisa-terrordomda only because of the committed hemsida-2gz rejection of that pair; reconciling the two is follow-up hemsida-peyg. (hemsida-5vr5, PR 580 review)"
+  },
+  "tido-tillstandsprocess::sfs-2024-963": {
+    "label": "weaker",
+    "reason": "Read in SFS 2024:963: 22 kap. 6 § now lists Naturvårdsverket, Havs- och vattenmyndigheten, MSB and the länsstyrelse as the authorities that may act as parties in an ansökningsmål; Kammarkollegiet is gone from the list. That cuts the number of party authorities, the same direction as the promise, but four authorities (and the municipality) remain, so the 'only one authority' rule is delivered in a clearly weaker form. No nuclear fast track is in the law. (hemsida-d8cu)",
+    "missing_sv": "Kammarkollegiet är inte längre part, men fyra myndigheter och kommunen kan fortfarande föra talan i ett tillståndsmål. Ett snabbspår för ny kärnkraft finns inte i lagen."
+  },
+  "tido-vistelseforbud::sfs-2024-7": {
+    "label": "none",
+    "reason": "Read in SFS 2024:7: a preventive vistelseförbud decided by a prosecutor on a police notification (11 §), for at most six months at a time (8 §), with no link to a sentence. The promise is a court-imposed ban of up to ten years after a served prison sentence on the Danish model; that instrument is what the linked inquiry (Ett ändamålsenligt samhällsskydd) treats. A different instrument, not a weaker form of it. (hemsida-d8cu)"
+  },
+  "val2022-c-bredda-och-fordjupa-investeraravdraget::sfs-2024-366": {
+    "label": "none",
+    "reason": "Read in SFS 2024:366: 43 kap. 16 a-16 b §§ ITL make an acquired business count against the company when its turnover is 10 percent or more of the company's, to keep the rules within the EU block exemption. That narrows the deduction; nothing widens or deepens it. (hemsida-d8cu)"
+  },
+  "val2022-c-reformera-strandskyddet::sfs-2025-512": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:512 (Prop. 2024/25:102, 'ett första steg'): no strandskydd at lakes of one hectare or less, streams two metres wide or less and waters made after 1975 (7 kap. 13 a-13 c §§), a wider exemption for farming, forestry, fishing and aquaculture (16 §) and a new dispensation ground for businesses in areas with low building pressure (18 f §). Housing still needs the existing dispensation and LIS rules (18 g-18 h §§, renumbered, not eased), and the government has ordered a further inquiry (Dir. HDB159). Partial; the same label as on the L and SD reform promises and on M's avskaffa. (hemsida-d8cu)",
+    "missing_sv": "Lagen är ett första steg. Den gör vissa undantag från strandskyddet, men reglerna för att bygga bostäder nära stränder på landsbygden är i stort sett oförändrade."
+  },
+  "val2022-c-reformera-strandskyddet::sfs-2025-514": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:514, the PBL part of the same reform: new 4 kap. 17 a § lets a municipality keep strandskydd lifted when a new detaljplan replaces an old one, and 9 kap. 3 § adds aquaculture to the bygglov exemption; the rest are cross-references. A small part of the reform, which sits mainly in SFS 2025:512: partial, as on the L and SD siblings. (hemsida-d8cu)",
+    "missing_sv": "Lagen innehåller följdändringar till strandskyddsreformen. Själva lättnaderna finns i miljöbalken, och reglerna för att bygga bostäder på landsbygden är i stort sett oförändrade."
+  },
+  "val2022-c-skarpta-regler-for-partifinansiering::sfs-2026-1461": {
+    "label": "partial",
+    "reason": "Read in SFS 2026:1461: parties, side organisations, members and candidates may not take anonymous (9 §) or foreign contributions (9 a §, narrow exceptions), the recipient must investigate a donor's identity in some cases (21 a §) and reporting is widened. A clear tightening of the financing rules, in force 1 July 2027; the promise's second part, resilience against infiltration beyond the money, is not in the law: partial. (hemsida-d8cu)",
+    "missing_sv": "Lagen skärper reglerna för bidrag till partier, men den innehåller inget om att stärka partiernas motståndskraft mot infiltration i övrigt."
+  },
+  "val2022-c-stang-daliga-skolor::sfs-2026-1634": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1634: new approval conditions for private owners (2 a kap.), a value-transfer ban, sanction fees (26 kap. 10 a-10 g §§) and state measures for rectification extended to private schools (26 kap. 17 §). Revoking an approval or banning an operation for serious failings (26 kap. 13, 15 and 16 b §§) already existed; nothing makes poor quality a ground for closing a school, and municipal schools are not touched. (hemsida-d8cu)"
+  },
+  "val2022-c-starkare-diskrimineringsforbud::sfs-2025-586": {
+    "label": "none",
+    "reason": "Read in SFS 2025:586: sexual offences, fraud gradings and kön added as a hate-crime motive in 29 kap. 2 § p. 7. Neither the crime of olaga diskriminering (16 kap. 9 §) nor diskrimineringslagen is touched; an aggravating ground for sentencing is not the discrimination ban. The hate-crime part is evidence on the sibling promise on new hate-crime grounds. (hemsida-d8cu)"
+  },
+  "val2022-c-starkare-minoritetsskydd::sfs-2023-664": {
+    "label": "none",
+    "reason": "Read in SFS 2023:664: a general support scheme for news media; 8 § lets support go to news media aimed mainly at the national minorities. A condition in a media grant, not a strengthening of minority protection. (hemsida-d8cu)"
+  },
+  "val2022-c-starkare-minoritetsskydd::sfs-2023-689": {
+    "label": "none",
+    "reason": "Read in SFS 2023:689: 15 kap. 19 § and 18 kap. 19 § skollagen give pupils of the national minorities mother-tongue tuition in upper secondary school without the requirement of good prior knowledge. That is the position of the minority languages, which the source sentence lists separately and which is its own promise (val2022-c-starkare-minoritetssprak, where this law is partial). Nothing else on minority protection. (hemsida-d8cu)"
+  },
+  "val2022-kd-skattelattnad-for-aldre-som-arbetar::sfs-2024-1131": {
+    "label": "weaker",
+    "reason": "Read in SFS 2024:1131 against SFS 2023:757: 67 kap. 8 § ITL, the jobbskatteavdrag for those aged 66 and over, loses its phase-out above 10.48 prisbasbelopp, so older people who work with high incomes pay less tax (Prop. 2024/25:1: \"De största skattesänkningarna får arbetande över 66 år med höga inkomster\"). The change is general: the same law removes the phase-out in 67 kap. 7 § for those under 66 as well, and the raised 66+ grundavdrag is a pensioner tax cut, judged none on this promise elsewhere. No measure targets those aged 69+, and the relief only reaches high earners: weaker. (hemsida-d8cu)",
+    "missing_sv": "Lagen sänker skatten något för den som har fyllt 66 år och arbetar, men det finns ingen särskild skattelättnad för äldre från 69 år."
+  },
+  "val2022-l-aterinfor-avdrag-for-privat-pensionssparande::sfs-2024-1131": {
+    "label": "none",
+    "reason": "Read in SFS 2024:1131: 42 kap. 45-49 §§ ITL give a tax-free base amount on ISK, kapitalförsäkring and PEPP savings in general. No deduction for private pension saving is brought back; consistent with the none on val2022-sd-underlatta-privat-pensionssparande. (hemsida-d8cu)"
+  },
+  "val2022-l-aterstart-av-ringhals-1-och-2::sfs-2026-587": {
+    "label": "partial",
+    "reason": "Read in SFS 2026:587 and Prop. 2025/26:171: 15 a § kärntekniklagen, which forbade taking a permanently shut-down reactor back into commercial operation, is repealed, and 7 e § lets a reactor be shut down 'tills vidare'. The proposition says this means a reactor that has been shut down can be restarted if it meets the requirements. That removes the legal bar to a restart of Ringhals 1 and 2, which the promise asks for; nothing else in the law is aimed at these reactors: partial. Consistent with the partial on tido-lagandringar-ny-karnkraft-miljobalken. (hemsida-d8cu)",
+    "missing_sv": "Lagen tar bort förbudet mot att starta om en permanent avstängd reaktor, men den innehåller inget som särskilt gäller Ringhals 1 och 2."
+  },
+  "val2022-l-staten-tar-storre-ansvar-for-sjukvardens-strategiska-planeri::sfs-2023-191": {
+    "label": "none",
+    "reason": "Read in SFS 2023:191: a definition of sjukvårdsprodukter (2 kap. 8 §) and a duty that care providers have the products they need (5 kap. 2 §). A duty on the providers; nothing moves responsibility to the state. (hemsida-d8cu)"
+  },
+  "val2022-l-staten-tar-storre-ansvar-for-sjukvardens-strategiska-planeri::sfs-2025-1399": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:1399: the government or an authority it names may decide that a municipality or region must help another in a katastroftillstånd (16 a kap. 5 §), the government may declare a kvalificerat katastroftillstånd (9 §), and the government may issue planning instructions for höjd beredskap (6 kap. 2 § p. 6). A larger state role in the promise's beredskap part; strategic planning, placement of highly specialised care and long-term skills supply are not touched: partial. (hemsida-d8cu)",
+    "missing_sv": "Lagen ger staten ett större ansvar för sjukvårdens beredskap, men inte för den strategiska planeringen, placeringen av högspecialiserad vård eller kompetensförsörjningen."
+  },
+  "val2022-l-staten-tar-storre-ansvar-for-sjukvardens-strategiska-planeri::sfs-2026-86": {
+    "label": "none",
+    "reason": "Read in SFS 2026:86: one new paragraph, 10 kap. 6 § HSL, which requires the regions to offer specialist training posts for hospital physicists. A duty on the regions for one profession; it gives the state no larger responsibility. (hemsida-d8cu)"
+  },
+  "val2022-l-statliga-skolakuter::sfs-2026-1634": {
+    "label": "partial",
+    "reason": "Read in SFS 2026:1634: 26 kap. 17 § now lets Skolinspektionen decide on statliga åtgärder för rättelse, at the owner's cost, also for a private owner (before only for a municipality or region), when an order has not been followed and the failing is serious, though for a private school only where there are special reasons not to revoke the approval. The state can thus step in at schools that do not work, in all school types, but only in exceptional cases and with no standing state skolakut: partial. In force 1 July 2027. (hemsida-d8cu)",
+    "missing_sv": "Staten kan i undantagsfall vidta åtgärder i en skola som har allvarliga brister, även i fristående skolor, men lagen inrättar inga statliga skolakuter som tar över skolor."
+  },
+  "val2022-m-bortre-tidsgrans-handlaggningstider::sfs-2022-1647": {
+    "label": "none",
+    "reason": "Read in SFS 2022:1647: aktiebolagslagen rules on cross-border mergers, divisions and conversions under an EU directive, with a three-month time for Bolagsverket's certificates that may be exceeded. A directive deadline for one kind of case, not a long-stop limit on authorities' handling times. (hemsida-d8cu)"
+  },
+  "val2022-m-bortre-tidsgrans-handlaggningstider::sfs-2022-1648": {
+    "label": "none",
+    "reason": "Read in SFS 2022:1648: the same cross-border merger rules for ekonomiska föreningar, with a three-month time for the merger certificate that may be exceeded. Not a long-stop limit on authorities' handling times; consistent with SFS 2022:1647. (hemsida-d8cu)"
+  },
+  "val2022-m-langtidsovervakning-fotboja::sfs-2026-1425": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1425: the new 10 kap. utlänningslagen on uppsikt and förvar, including förstärkt uppsikt (a residence duty that can be monitored electronically) for foreigners awaiting removal. A migration control measure, not long-term monitoring of offenders. (hemsida-d8cu)"
+  },
+  "val2022-m-langtidsovervakning-fotboja::sfs-2026-1638": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1638: 5 a kap. lets a social services condition that a child stay at home be checked electronically, at most three months at a time (the condition itself at most six). A short-term control tool for children under the new social services act, not long-term monitoring. (hemsida-d8cu)"
+  },
+  "val2022-m-langtidsovervakning-fotboja::sfs-2026-1653": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1653: enforcement of villkorligt fängelse, with electronic checks of helghemarrest (3 kap. 6 §) and of special instructions, at most six months at a time (3 kap. 9 §). Monitoring within a sentence's probation period, not a new long-term monitoring option. (hemsida-d8cu)"
+  },
+  "val2022-m-langtidsovervakning-fotboja::sfs-2026-924": {
+    "label": "none",
+    "reason": "Read in SFS 2026:924: 26 kap. 16-17 §§ make a vistelseföreskrift mandatory for gang-linked convicts under supervision and require electronic monitoring of it unless clearly unnecessary, at most six months at a time. Electronic monitoring of instructions already existed (17 §, 2021:249); this widens its use within the supervision period and is not a new long-term monitoring option. The same law is partial on val2022-sd-inskrankningar-av-rorelsefrihet-efter-straff because that promise asks for restrictions on movement, which 16 § delivers. (hemsida-d8cu)"
+  },
+  "val2022-m-lovskola-fran-lagstadiet::sfs-2026-1243": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1243: 10 kap. 23 a-23 b §§ require lovskola only for pupils who have finished year 9 or are in year 10 and risk missing upper secondary eligibility, and 1 kap. 3 § defines lovskola as not compulsory. Nothing for the lower years and no duty to attend. (hemsida-d8cu)"
+  },
+  "val2022-m-sankt-kostnad-anstalla-nyanlanda::sfs-2024-1158": {
+    "label": "none",
+    "reason": "Read in SFS 2024:1158: the växa-stöd, lower employer contributions for a one-person firm's first two employees, with no targeting of newly arrived or long-term unemployed people. Consistent with the none on val2022-m-sankt-kostnad-anstalla-langtidsarbetslosa. (hemsida-d8cu)"
+  },
+  "val2022-m-sankt-kostnad-anstalla-nyanlanda::sfs-2026-100": {
+    "label": "none",
+    "reason": "Read in SFS 2026:100: lower employer contributions for everyone aged 18-22, temporary. An age-based youth measure, not aimed at newly arrived or long-term unemployed people; consistent with the none on val2022-m-sankt-kostnad-anstalla-langtidsarbetslosa. (hemsida-d8cu)"
+  },
+  "val2022-m-starka-aganderatt-jordbrukare::sfs-2026-1238": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1238: 12 kap. 6 b-6 c §§ (consultation notices for forestry measures only where the government says so), 26 kap. 21 § and 16 kap. 13 § all concern skogsbruk. Forestry is not farming; consistent with the nones on the KD and M agriculture promises. (hemsida-d8cu)"
+  },
+  "val2022-m-starka-aganderatt-jordbrukare::sfs-2026-1239": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1239: skogsvårdslagen 40 § only moves appeals against Skogsstyrelsen decisions to the mark- och miljödomstol. A forestry procedure change, not a stronger property right for farmers; consistent with the KD sibling. (hemsida-d8cu)"
+  },
+  "val2022-m-starka-aganderatt-jordbrukare::sfs-2026-1241": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1241: 20 kap. 2-3 §§ OSL let authorities give species information to a landowner planning a forestry measure. A narrow forestry secrecy rule; consistent with the KD and M siblings. (hemsida-d8cu)"
+  },
+  "val2022-m-starka-aganderatt-jordbrukare::sfs-2026-1385": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1385 against SFS 2025:270: 31 kap. 4 § first paragraph 7 is new and gives a landowner compensation when an artskydd dispensation is refused or given with conditions, with a repayment duty in 15 a §. It applies to all landowners and concerns species protection; the earlier review of this promise rejected its proposition (Prop. 2025/26:230) because species-protection and forestry measures are not the strengthening of farmers' ownership rights the promise means, and this label follows that committed decision. The law also has no in-force date ('den dag som regeringen bestämmer'). (hemsida-d8cu)"
+  },
+  "val2022-m-ta-gangens-pengar-omvand-bevisbordan::sfs-2024-782": {
+    "label": "partial",
+    "reason": "Read in SFS 2024:782: the procedure for självständigt förverkande, with investigation, seizure and simplified decisions. The procedural half of the forfeiture reform whose substance is SFS 2024:783; partial, the same label as on val2022-kd-beslagta-kriminellas-statussymboler. (hemsida-d8cu)",
+    "missing_sv": "Lagen gäller förfarandet vid förverkande. Den inför ingen omvänd bevisbörda och riktar sig inte särskilt mot gängmedlemmar."
+  },
+  "val2022-m-ta-gangens-pengar-omvand-bevisbordan::sfs-2024-783": {
+    "label": "partial",
+    "reason": "Read in SFS 2024:783: 36 kap. 5 § BrB, property is forfeited when it is 'klart mera sannolikt' that it comes from criminal activity, with no conviction needed (självständigt förverkande), and 6 § extended forfeiture at 'övervägande sannolikt'. A lower standard of proof, not a formal reversed burden, and not aimed at gangs only: partial, as on the KD sibling and tido-nya-forverkandeformer. (hemsida-d8cu)",
+    "missing_sv": "Lagen sänker beviskraven för att förverka egendom, men den inför ingen omvänd bevisbörda och riktar sig inte särskilt mot gängmedlemmar."
+  },
+  "val2022-m-ta-gangens-pengar-omvand-bevisbordan::sfs-2024-784": {
+    "label": "partial",
+    "reason": "Read in SFS 2024:784: rättegångsbalken gets penningbeslag (27 kap. 1 a §) and seizure and search to investigate forfeiture. The coercive-measures half of the same forfeiture reform; partial, as on the KD sibling. (hemsida-d8cu)",
+    "missing_sv": "Lagen ger nya tvångsmedel för att utreda förverkande. Den inför ingen omvänd bevisbörda och riktar sig inte särskilt mot gängmedlemmar."
+  },
+  "val2022-mp-fasa-ut-giftiga-amnen-fran-barnprodukter::sfs-2022-1774": {
+    "label": "none",
+    "reason": "Read in SFS 2022:1774 (a budget-bill law, Prop. 2022/23:1): a technical rewrite of the existing 2016 tax on chemicals in certain electronics (repeals 5-7 §§ and the annex, updates the KN numbers and deductions). It phases nothing out, bans nothing and is not about children's products. (hemsida-d8cu)"
+  },
+  "val2022-s-alla-kommuner-ska-ta-sin-del-av-ansvaret::sfs-2026-1326": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1326: every municipality must still receive newly arrived people after anvisning (5 §), the same duty as in the repealed 2016 act, and the distribution now weighs integration criteria, among them areas with large utanförskap (7 § p. 6), plus the municipality's own wishes (8 §). A settlement scheme for refugees with an unchanged duty, not a new responsibility for well-off municipalities to break housing segregation. Consistent with the committed rejections of Prop. 2025/26:215, Bet. 2025/26:AU14 and the directive for this promise. (hemsida-d8cu)"
+  },
+  "val2022-s-infor-arbetsmarknadsprovning::sfs-2026-295": {
+    "label": "none",
+    "reason": "Read in SFS 2026:295: 6 kap. 2 § sets a wage floor of 90 percent of the median wage and a health-insurance requirement, and 9 § lets the government exclude occupations. There is no test of whether labour is available for the job, and the government's directive on this promise (Dir. HBB125) dropped the labour-market test and replaced it with these conditions. A replacement instrument, not a weaker test. (hemsida-d8cu)"
+  },
+  "val2022-s-permanenta-hojd-a-kassa::sfs-2024-506": {
+    "label": "none",
+    "reason": "Read in SFS 2024:506, the new a-kassa act: 5 kap. 4 § sets 80 percent of the income base, 10 § steps the level down by 10 points after 100 days and 5 more after 200, and the ceiling is left to the government (5 kap. 2 §). The temporarily raised amounts are not in the law, so nothing makes them permanent. (hemsida-d8cu)"
+  },
+  "val2022-s-villkor-sa-att-valfardspengar-gar-till-medarbetare::sfs-2026-1634": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1634: a value-transfer ban for private school owners in three situations (2 a kap. 16-21 §§), separate accounting (22-24 §§), repayment of misused grants (26 a kap.) and sanction fees. Rules that keep school money in private operators' schools; the promise is about conditions on the welfare money the state gives municipalities and regions so that it reaches the staff, and nothing in the law ties money to staff or touches those grants. Consistent with the committed rejection of this law, Prop. 2025/26:292 and Bet. 2025/26:UbU30 for this promise (PR 238 review). (hemsida-d8cu)"
+  },
+  "val2022-sd-hindra-utlandsk-finansiering-av-extremistiska-trossamfund::sfs-2023-677": {
+    "label": "none",
+    "reason": "Read in SFS 2023:677: freezing of assets of persons suspected or convicted of terrorist offences, under UN resolution 1373. Aimed at persons linked to terrorism, not at foreign funding of religious communities or organisations. (hemsida-d8cu)"
+  },
+  "val2022-sd-hindra-utlandsk-finansiering-av-extremistiska-trossamfund::sfs-2024-487": {
+    "label": "none",
+    "reason": "Read in SFS 2024:487: 4 § 3 makes a state grant depend on the community's religious activity being financed mainly by members resident in Sweden, and 5 § adds a democracy condition. A condition for state money only: a community that forgoes the grant may take any foreign money. Consistent with the none on val2022-l-stoppa-dold-finansiering-av-trossamfund; the law is partial on the SD and M promises that are about stopping state support. (hemsida-d8cu)"
+  },
+  "val2022-sd-hindra-utlandsk-finansiering-av-extremistiska-trossamfund::sfs-2024-489": {
+    "label": "none",
+    "reason": "Read in SFS 2024:489: 18-19 §§ lagen om trossamfund set the same conditions (financing mainly from residents in Sweden, democracy) for statlig avgiftshjälp. A condition on state support, not a bar on foreign funding; consistent with SFS 2024:487 and the L sibling. (hemsida-d8cu)"
+  },
+  "val2022-sd-hindra-utlandsk-finansiering-av-extremistiska-trossamfund::sfs-2026-1461": {
+    "label": "none",
+    "reason": "Read in SFS 2026:1461: the ban on foreign contributions (9 a §) applies to political parties, their side organisations, members and candidates only. Religious communities and other organisations are not covered. (hemsida-d8cu)"
+  },
+  "val2022-sd-hoj-ersattningen-de-forsta-100-dagarna::sfs-2024-506": {
+    "label": "none",
+    "reason": "Read in SFS 2024:506, the new a-kassa act: 5 kap. 4 § sets 80 percent of the income base, 10 § steps the level down by 10 points after 100 days and 5 more after 200, and the ceiling is left to the government (5 kap. 2 §). No level or amount for the first 100 days is raised in the law; the step-down only lowers the benefit later in the period. (hemsida-d8cu)"
+  },
+  "val2022-sd-reformera-strandskyddet::sfs-2024-421": {
+    "label": "partial",
+    "reason": "Read in SFS 2024:421: 7 kap. 16 § p. 4 miljöbalken exempts building and maintaining power lines under a nätkoncession from the strandskydd prohibitions. A narrow easing that allows one kind of building: partial. (hemsida-d8cu)",
+    "missing_sv": "Lagen gör bara undantag för kraftledningar och är ingen bredare reform av strandskyddet."
+  },
+  "val2022-sd-reformera-strandskyddet::sfs-2025-512": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:512 (Prop. 2024/25:102, 'ett första steg'): no strandskydd at small lakes, narrow streams and waters made after 1975 (7 kap. 13 a-13 c §§), a wider exemption for the primary industries (16 §) and a new business dispensation ground (18 f §). It allows more building, the promise's direction, but housing still falls under the old dispensation and LIS rules and the government ordered further steps (Dir. HDB159, HEB130). The judge's full (medium) is lowered to partial, the same label as on the C and L reform promises. (hemsida-d8cu)",
+    "missing_sv": "Lagen är ett första steg. Den gör vissa undantag från strandskyddet, men reglerna för att bygga bostäder nära stränder är i stort sett oförändrade."
+  },
+  "val2022-sd-reformera-strandskyddet::sfs-2025-514": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:514: the PBL follow-on of the reform (4 kap. 17 a §, keep strandskydd lifted in a replacing detaljplan; aquaculture in 9 kap. 3 §). Partial, as on the C and L siblings. (hemsida-d8cu)",
+    "missing_sv": "Lagen innehåller följdändringar till strandskyddsreformen. Själva lättnaderna finns i miljöbalken."
+  },
+  "val2022-sd-starka-yttrandefriheten-pa-internet::sfs-2026-241": {
+    "label": "none",
+    "reason": "Read in SFS 2026:241: implements the EU anti-SLAPP directive for civil disputes with cross-border effects (speedy handling, security for costs, Swedish jurisdiction); tryck- and yttrandefrihetsmål are excluded (1-2 §§). Nothing is about the internet or about freedom of expression online. (hemsida-d8cu)"
+  },
+  "val2022-sd-statligt-helhetsansvar-for-personlig-assistans::sfs-2025-1298": {
+    "label": "none",
+    "reason": "Read in SFS 2025:1298: stronger IVO supervision of LSS providers (sanction fees, a ban on unlicensed activity, municipal reporting duties). The split of responsibility between state and municipalities is unchanged; consistent with the none on val2022-s-sakra-ratten-till-personlig-assistans. (hemsida-d8cu)"
+  },
+  "val2022-v-gemensam-vardnad-for-valdsutovare::sfs-2024-1174": {
+    "label": "partial",
+    "reason": "Read in SFS 2024:1174: 6 kap. 2 a § föräldrabalken gives special weight to the risk that the child or someone else in the family is subjected to violence, 15 § gives the child umgänge only when it is not against the child's best interests, and 19 a § requires a psychologist's opinion when needed to assess the risk. That strengthens the child perspective in custody cases, the promise's first part; nothing makes joint custody impossible for a violent parent: partial, as on val2022-mp-skydda-barn-fran-umgange-med-valdsam-foralder. (hemsida-d8cu)",
+    "missing_sv": "Lagen stärker barnperspektivet i vårdnadsmål, men den hindrar inte att en förälder som utövat våld behåller gemensam vårdnad."
+  },
+  "val2022-v-hoja-studiestodet::sfs-2024-1087": {
+    "label": "none",
+    "reason": "Read in SFS 2024:1087: omställningsstudiestöd may be given for another 22 weeks once 15 years have passed since the first 22 (21 a §), while 15 a § narrows which courses qualify. The amounts are not raised and the general studiestöd is not touched; a second round of a transition benefit after 15 years is not a higher study aid. (hemsida-d8cu)"
+  },
+  "val2022-l-reformera-strandskyddet::sfs-2025-512": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:512 (Prop. 2024/25:102, 'ett första steg'): no strandskydd at small lakes, narrow streams and waters made after 1975 (7 kap. 13 a-13 c §§), with the länsstyrelse able to keep it in a single case where it matters for the protection's purposes, a wider exemption for the primary industries (16 §) and a dispensation ground for businesses in areas with low building pressure (18 f §). It makes building near shores easier in the countryside, the promise's direction, but housing still falls under the existing dispensation and LIS rules (renumbered, not eased) and the government has ordered further steps (Dir. HEB130): partial, the same label as on the C and SD reform promises. (hemsida-d8cu)",
+    "missing_sv": "Lagen är ett första steg. Den gör vissa undantag från strandskyddet, men reglerna för att bygga bostäder nära stränder på landsbygden är i stort sett oförändrade."
+  },
+  "val2022-l-reformera-strandskyddet::sfs-2025-514": {
+    "label": "partial",
+    "reason": "Read in SFS 2025:514, the PBL part of the same reform: new 4 kap. 17 a § lets a municipality keep strandskydd lifted when a new detaljplan replaces an old one, and 9 kap. 3 § adds aquaculture to the bygglov exemption; the rest are cross-references. Partial, as on the C and SD siblings. (hemsida-d8cu)",
+    "missing_sv": "Lagen innehåller följdändringar till strandskyddsreformen. Själva lättnaderna finns i miljöbalken, och reglerna för att bygga bostäder på landsbygden är i stort sett oförändrade."
   }
 }

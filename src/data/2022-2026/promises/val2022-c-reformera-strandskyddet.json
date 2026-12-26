@@ -17,10 +17,10 @@
   "committee": "MJU",
   "keywords": ["strandskydd", "landsbygd", "bygga", "bo"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2025 en utredare i uppdrag att föreslå ytterligare lättnader i strandskyddet, så att det blir lättare att bygga nära vatten, bland annat i kust- och landsbygdssamhällen. Dokumentet visar ett utredningsuppdrag, inget lagförslag eller beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i februari 2025 fram ett förslag om lättnader i strandskyddet som ett första steg, och riksdagen beslutade om det i maj 2025. Ändringar i miljöbalken och plan- och bygglagen trädde i kraft den 1 juli 2025. De täcker en del av löftet om ett reformerat strandskydd. I juni 2025 gavs direktiv om ett reformerat strandskydd.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -32,10 +32,36 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i juni 2025 en utredare i uppdrag att föreslå ytterligare lättnader i strandskyddet, så att det blir lättare att bygga nära vatten, bland annat i kust- och landsbygdssamhällen. Dokumentet visar ett utredningsuppdrag, inget lagförslag eller beslut.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2025 en utredare i uppdrag att föreslå ytterligare lättnader i strandskyddet, så att det blir lättare att bygga nära vatten, bland annat i kust- och landsbygdssamhällen. Dokumentet visar ett utredningsuppdrag, inget lagförslag eller beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03102",
+      "designation": "Prop. 2024/25:102",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-02-10",
+      "url": "https://data.riksdagen.se/dokument/HC03102.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU16",
+      "designation": "Bet. 2024/25:MJU16",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-05-09",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU16.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HDB159",
@@ -45,6 +71,26 @@
       "url": "https://data.riksdagen.se/dokument/HDB159.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-512",
+      "designation": "SFS 2025:512",
+      "title": "Lag (2025:512) om ändring i miljöbalken",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025512.html",
+      "relevance": "partial",
+      "note": "Lagen är ett första steg. Den gör vissa undantag från strandskyddet, men reglerna för att bygga bostäder nära stränder på landsbygden är i stort sett oförändrade."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-514",
+      "designation": "SFS 2025:514",
+      "title": "Lag (2025:514) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025514.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller följdändringar till strandskyddsreformen. Själva lättnaderna finns i miljöbalken, och reglerna för att bygga bostäder på landsbygden är i stort sett oförändrade."
     }
   ]
 }

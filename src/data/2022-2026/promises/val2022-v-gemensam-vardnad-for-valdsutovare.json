@@ -17,10 +17,10 @@
   "committee": "CU",
   "keywords": ["vårdnad", "gemensam vårdnad", "våldsutövare", "föräldrabalken"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2025 en utredning i uppdrag att stärka barnets perspektiv i vårdnadstvister, genom juridiskt ombud, ställning och stöd för barnet. Det gäller delen om att stärka barnperspektivet. Dokumenten visar ett utredningsuppdrag, inget beslut om ändrade regler.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i september 2024 fram förslaget \"Tryggare hem för barn\", och riksdagen beslutade om det i november 2024. Ändringen i föräldrabalken trädde i kraft den 1 januari 2025 och genomför en del av löftet. Därefter beslutade regeringen i juli 2025 om direktiv om barnets rätt att komma till tals i familjerättsliga frågor, vilket också rör en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -32,10 +32,46 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i juli 2025 en utredning i uppdrag att stärka barnets perspektiv i vårdnadstvister, genom juridiskt ombud, ställning och stöd för barnet. Det gäller delen om att stärka barnperspektivet. Dokumenten visar ett utredningsuppdrag, inget beslut om ändrade regler.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2025 en utredning i uppdrag att stärka barnets perspektiv i vårdnadstvister, genom juridiskt ombud, ställning och stöd för barnet. Det gäller delen om att stärka barnperspektivet. Dokumenten visar ett utredningsuppdrag, inget beslut om ändrade regler.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC0310",
+      "designation": "Prop. 2024/25:10",
+      "title": "Tryggare hem för barn",
+      "date": "2024-09-17",
+      "url": "https://data.riksdagen.se/dokument/HC0310.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01CU4",
+      "designation": "Bet. 2024/25:CU4",
+      "title": "Tryggare hem för barn",
+      "date": "2024-11-21",
+      "url": "https://data.riksdagen.se/dokument/HC01CU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1174",
+      "designation": "SFS 2024:1174",
+      "title": "Lag (2024:1174) om ändring i föräldrabalken",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241174.html",
+      "relevance": "partial",
+      "note": "Lagen stärker barnperspektivet i vårdnadsmål, men den hindrar inte att en förälder som utövat våld behåller gemensam vårdnad."
+    },
     {
       "kind": "dir",
       "dok_id": "HDB172",
