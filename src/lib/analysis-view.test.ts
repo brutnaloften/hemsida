@@ -46,6 +46,10 @@ describe('link card and sections', () => {
     expect(linkCardSummary(noEffects as Analysis)).toBe(
       'Vad det betyder, perspektiv och ideologiska perspektiv.',
     );
+    const { ideology: _n, ...noIdeology } = a;
+    expect(linkCardSummary(noIdeology as Analysis)).toBe(
+      'Vad det betyder, perspektiv samt kostnad och effekter.',
+    );
     const { perspectives: _p, effects: _e, ideology: _i, ...meaningOnly } = a;
     expect(linkCardSummary(meaningOnly as Analysis)).toBe('Vad det betyder.');
   });
@@ -57,7 +61,7 @@ describe('perspectivePairs', () => {
     expect(pairs.map((p) => p.title)).toEqual(['Om löftet', 'Om genomförandet']);
     expect(pairs[1]!.sides.map((s) => s.key)).toEqual(['negative']);
     expect(pairs[1]!.missing).toEqual([
-      'Dokumenten ger inget att bygga ett positivt perspektiv på.',
+      'Dokumenten ger inget underlag för ett positivt perspektiv.',
     ]);
     expect(pairs[0]!.sides[1]!.quote?.label).toBe('HE0334');
   });
@@ -65,9 +69,16 @@ describe('perspectivePairs', () => {
 
 describe('small helpers', () => {
   it('names who made the impact assessment', () => {
-    const doc = (kind: string) => ({ kind, designation: 'D 1' }) as RiksdagEvidence;
-    expect(effectsLead(doc('prop'))).toBe('Ur regeringens konsekvensanalys i D 1.');
-    expect(effectsLead(doc('sou'))).toBe('Ur utredningens konsekvensanalys i D 1.');
+    const doc = (kind: string, designation: string) => ({ kind, designation }) as RiksdagEvidence;
+    expect(effectsLead(doc('prop', 'Prop. 2026/27:17'))).toBe(
+      'Ur regeringens konsekvensanalys i prop. 2026/27:17.',
+    );
+    expect(effectsLead(doc('sou', 'SOU 2026:62'))).toBe(
+      'Ur utredningens konsekvensanalys i SOU 2026:62.',
+    );
+    expect(effectsLead(doc('ds', 'Ds 2026:5'))).toBe(
+      'Ur promemorians konsekvensanalys i Ds 2026:5.',
+    );
     expect(effectsLead(undefined)).toBeUndefined();
   });
   it('takes the first sentence', () => {

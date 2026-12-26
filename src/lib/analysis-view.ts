@@ -46,13 +46,13 @@ export function analysisSections(a: Analysis): SectionKey[] {
 
 /**
  * "Vad det betyder, perspektiv och kostnad och effekter." Only the sections the page has, in page
- * order; "samt" before the last when the one before it already has an "och".
+ * order; "samt" before the last when it or the one before it already has an "och".
  */
 export function linkCardSummary(a: Analysis): string {
   const parts = analysisSections(a).map((k) => SECTION_PHRASES[k]);
   const last = parts.at(-1);
   const head = parts.slice(0, -1);
-  const glue = head.at(-1)?.includes(' och ') ? 'samt' : 'och';
+  const glue = [head.at(-1), last].some((p) => p?.includes(' och ')) ? 'samt' : 'och';
   const joined = head.length === 0 ? (last ?? '') : `${head.join(', ')} ${glue} ${last}`;
   return `${joined.charAt(0).toUpperCase()}${joined.slice(1)}.`;
 }
@@ -131,7 +131,7 @@ export function perspectivePairs(
       sides: keys.flatMap((k) => (p[k] ? [side(k, p[k]!)] : [])),
       missing: keys
         .filter((k) => !p[k])
-        .map((k) => `Dokumenten ger inget att bygga ett ${SIDE_META[k].adjective} perspektiv på.`),
+        .map((k) => `Dokumenten ger inget underlag för ett ${SIDE_META[k].adjective} perspektiv.`),
     };
   };
   const { promise: about, execution } = perspectives;
@@ -146,7 +146,9 @@ export function effectsLead(doc: RiksdagEvidence | undefined): string | undefine
   if (!doc) return undefined;
   const who =
     doc.kind === 'prop' ? 'regeringens' : doc.kind === 'sou' ? 'utredningens' : 'promemorians';
-  return `Ur ${who} konsekvensanalys i ${doc.designation}.`;
+  // "Prop." takes a lower-case p in running text; "SOU" and "Ds" stay as they are.
+  const name = doc.kind === 'prop' ? doc.designation.replace(/^Prop\./, 'prop.') : doc.designation;
+  return `Ur ${who} konsekvensanalys i ${name}.`;
 }
 
 export const IDEOLOGY_LABELS: Record<(typeof IDEOLOGIES)[number], string> = {
