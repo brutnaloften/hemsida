@@ -47,7 +47,7 @@ export const VERDICTS = [
 /** Swedish display labels for verdict values. */
 export const VERDICT_LABELS: Record<(typeof VERDICTS)[number], string> = {
   unassessed: 'Inte bedömt',
-  no_evidence: 'Inga belägg funna',
+  no_evidence: 'Inga framsteg',
   in_progress: 'Pågår',
   fulfilled: 'Uppfyllt',
   partially_fulfilled: 'Delvis uppfyllt',
@@ -725,7 +725,13 @@ function checkVerdictEvidence(
       );
     }
   }
-  if (value === 'no_evidence') {
+  // `no_evidence` on a promise with Riksdag documents means "documents read, none moves the promise
+  // forward" (hemsida-chul): naming one of those documents is the record of what was read, so no
+  // search note is needed then. Without such a citation the reasoning records a search as before.
+  const citesOwnDocument = p.evidence
+    .filter(isRiksdagEvidence)
+    .some((e) => citesDesignation(reasoning, e.designation));
+  if (value === 'no_evidence' && !citesOwnDocument) {
     const text = reasoning.toLowerCase();
     const committee = p.committee?.trim() || undefined;
     const keywords = p.keywords.map((t) => t.trim()).filter((t) => t !== '');

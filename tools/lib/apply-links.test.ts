@@ -3484,3 +3484,99 @@ describe('a no_evidence verdict (hemsida-z90k)', () => {
     expect(r.verdict.history.at(-1)?.value).toBe('no_evidence');
   });
 });
+
+describe('documents that do not qualify give no_evidence in a running term (hemsida-chul)', () => {
+  const running = promiseSchema.parse({
+    ...base,
+    id: 'val2026-x',
+    term: '2026-2030',
+    verdict: { value: 'unassessed', reasoning: '', date: '2026-11-25' },
+  });
+  const p = (id: string, over: Partial<JudgedPair> = {}) =>
+    pair(id, { promise_id: 'val2026-x', label: 'partial', ...over });
+  const termDocs = new Map([
+    ...docs,
+    ['B7', { ...doc('B7', 'bet', '2026-12-10', 'SoU1'), rm: '2026/27' }],
+    ['B8', { ...doc('B8', 'bet', '2026-12-12', 'SoU3'), rm: '2026/27' }],
+    ['S7', { ...doc('S7', 'sou', '2026-12-01', '60'), rm: '2026/27' }],
+    ['P7', { ...doc('P7', 'prop', '2026-12-05', '30'), rm: '2026/27' }],
+  ]);
+  const run = (promise: typeof running, pairs: JudgedPair[], today = '2026-12-26') =>
+    applyLinks(promise, pairs, termDocs, today);
+  const parsed = (promise: typeof running, r: NonNullable<ReturnType<typeof run>>) =>
+    promiseSchema.parse({ ...promise, ...r });
+
+  it('sets no_evidence with a reasoning that names the betänkande and says why it is not enough', () => {
+    const r = run(running, [p('B7', { stage: 'definitive' })])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.assessedBy).toBe('ai');
+    expect(r.verdict.reasoning).toMatch(
+      /^Riksdagens betänkande Bet\. 2026\/27:SoU1 \(Titel B7\) räcker inte för att visa att arbetet med löftet har kommit i gång\. Ett betänkande /,
+    );
+    expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed']);
+    // The schema accepts it: it cites its own document instead of recording a search.
+    expect(() => parsed(running, r)).not.toThrow();
+  });
+
+  it('gives an outcome promise the outcome reason, even for a planning document', () => {
+    const outcome = promiseSchema.parse({ ...running, type: 'outcome' });
+    const r = run(outcome, [p('S7')])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.reasoning).toContain('räcker inte för att visa att löftet uppfylls');
+    expect(r.verdict.reasoning).toContain('statistik');
+    expect(() => parsed(outcome, r)).not.toThrow();
+  });
+
+  it('says a document that works against the promise does not count', () => {
+    const r = run(running, [p('B7', { label: 'contradicts', handSet: { note: null } })])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.reasoning).toContain('går emot löftet');
+  });
+
+  it('keeps a promise without documents, and one of an ended term, unassessed', () => {
+    expect(run(running, [])).toBeNull();
+    const ended = promiseSchema.parse({ ...base, verdict: running.verdict });
+    const r = applyLinks(ended, [pair('B1', { stage: 'definitive' })], docs, '2026-12-26')!;
+    expect(r.verdict.value).toBe('unassessed');
+  });
+
+  it('is stable on a rerun and rewrites its own text when the evidence grows', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    expect(run(first, [p('B7', { stage: 'definitive' })])).toBeNull();
+    const grown = run(first, [p('B7', { stage: 'definitive' }), p('B8', { stage: 'definitive' })])!;
+    expect(grown.verdict.value).toBe('no_evidence');
+    expect(grown.verdict.reasoning).toMatch(
+      /^Dokumenten Bet\. 2026\/27:SoU1 \(Titel B7\) och Bet\. 2026\/27:SoU3 \(Titel B8\) räcker inte/,
+    );
+    expect(grown.verdict.history.map((h) => h.value)).toEqual(['unassessed']);
+  });
+
+  it('keeps a hand-written no_evidence reasoning when only the evidence grows', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    const hand = promiseSchema.parse({
+      ...first,
+      verdict: { ...first.verdict, reasoning: 'Bet. 2026/27:SoU1 höjer bara anslaget med index.' },
+    });
+    const r = run(hand, [p('B7', { stage: 'definitive' }), p('B8', { stage: 'definitive' })])!;
+    expect(r.verdict.reasoning).toBe('Bet. 2026/27:SoU1 höjer bara anslaget med index.');
+    expect(r.evidence).toHaveLength(2);
+  });
+
+  it('moves to in_progress once a proposition arrives', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    const r = run(first, [p('B7', { stage: 'definitive' }), p('P7')])!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'no_evidence']);
+  });
+
+  it('turns an AI in_progress whose planning document is dropped into no_evidence', () => {
+    const inProgress = parsed(running, run(running, [p('B7', { stage: 'definitive' }), p('P7')])!);
+    expect(inProgress.verdict.value).toBe('in_progress');
+    const r = run(inProgress, [
+      p('B7', { stage: 'definitive' }),
+      p('P7', { label: 'no_match', proposed: false }),
+    ])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'in_progress']);
+  });
+});

@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["bidragsfusk", "bidragsspärr", "välfärdsbrott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i Dir. 2026:104 en utredare i uppdrag att pröva om sekretessen mellan myndigheter ska avskaffas, bland annat för att motverka fusk och felaktiga utbetalningar, men löftet gäller ett resultat, att bidragsfusket halveras, och det kan ett direktiv inte visa. Bättre informationsdelning mellan myndigheter är ett av de två medel som Moderaterna nämner i löftet. Utredaren ska slutredovisa uppdraget senast den 15 juni 2029.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-09-03",
       "url": "https://data.riksdagen.se/dokument/HEB1104.html",
       "relevance": "partial",
-      "note": null
+      "note": "Utredaren ska ta ställning till om sekretessen till skydd för enskilds personliga och ekonomiska förhållanden ska avskaffas mellan myndigheter och slutredovisa senast den 15 juni 2029."
     },
     {
       "kind": "agreement",

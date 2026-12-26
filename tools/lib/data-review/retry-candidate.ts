@@ -177,6 +177,8 @@ function assertInvariant(condition: boolean, message: string): void {
  * does not know about must be rejected outright, not silently treated as the lowest rank). */
 const RANKED_VERDICT_VALUES: ReadonlySet<string> = new Set([
   'unassessed',
+  // Set by applyLinks for documents that do not qualify (hemsida-chul); ranks as unassessed (0).
+  'no_evidence',
   'in_progress',
   'partially_fulfilled',
   'fulfilled',
@@ -477,8 +479,10 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
     const noteByDokId = new Map(relabel.kept.map((k) => [k.dok_id, k.note_en]));
     const designations = applied.evidence.filter(isRiksdagEvidence).map((e) => e.designation);
 
+    // `no_evidence` carries apply-links' own final text (`noEvidenceReasoning`, hemsida-chul), which
+    // the reasoning writer does not handle; like `unassessed` it is kept as it is.
     let reasoning = applied.verdict.reasoning;
-    if (applied.verdict.value !== 'unassessed') {
+    if (applied.verdict.value !== 'unassessed' && applied.verdict.value !== 'no_evidence') {
       const items = reasoningItemsFor(applied.evidence, noteByDokId);
       const job = reasoningJobFor(
         base,

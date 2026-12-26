@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["ambulanshelikopter", "akutsjukvård", "landsbygd", "tillgänglighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "SOU 2026:60 är en statlig utredning om Sveriges flygplatser som bland annat föreslår ett nationellt nät av helikopterflygplatser, men den föreslår inget om att ambulanshelikoptrar ska finnas i hela landet. Utredningen konstaterar att vissa regioner saknar egen ambulanshelikopter och skriver att nätet av helikopterflygplatser kan förbättra tillgången till ambulans- och sjuktransporter. Förslaget gäller platser att landa på, inte tillgången till helikoptrar, och det är ett förslag från utredningen, inte ett beslut.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-09-30",
       "url": "https://data.riksdagen.se/dokument/HEB360.html",
       "relevance": "partial",
-      "note": null
+      "note": "Utredningen föreslår ett nationellt nät av helikopterflygplatser för samhällsviktig luftfart, bland annat vid sjukhus, men inget om tillgången till ambulanshelikoptrar."
     },
     {
       "kind": "agreement",

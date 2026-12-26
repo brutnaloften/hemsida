@@ -6,15 +6,19 @@
  *  - evidence = the pairs the judge proposed (match or partial at the configured confidence)
  *    whose stage is not `background`, skrivelser excluded, one entry per document; `match` becomes relevance `full`, `partial` becomes `partial`;
  *  - the verdict is `in_progress` when the evidence includes a dir, sou, ds or prop, otherwise
- *    the promise stays `unassessed` (a betänkande alone may only reject motions); a lone annual
+ *    the promise gets `no_evidence` (below; a betänkande alone may only reject motions); a lone annual
  *    budget-bill chapter (`Prop. <rm>:1`) never counts by itself (hemsida-1ds7: most such chapters
  *    just continue funding that was already there), only next to another dir/sou/ds/prop, or once it
  *    delivers a law through the SFS step below; and an `outcome` promise never reaches `in_progress`
  *    from Riksdag documents at all (a measured result decides it, see docs/data-model.md);
- *  - never `no_evidence` (the search must be exhaustive first) and never `broken` (a `contradicts`
- *    label is written as `contradicts` evidence, "Motverkar", but never counts toward a verdict);
- *    an existing `no_evidence` verdict is kept until a new supporting planning document or a
- *    delivering law arrives (see the guard in `applyLinks`);
+ *  - `no_evidence` ("documents read, none moves the promise forward", hemsida-chul) instead of
+ *    `unassessed` when, in a running term, the promise ends up with Riksdag documents but none of
+ *    them qualifies a verdict (a betänkande alone, a lone budget-bill chapter, an outcome promise's
+ *    documents, a document that works against it), with a reasoning from `noEvidenceReasoning`; a
+ *    promise without Riksdag documents stays `unassessed`. An existing `no_evidence` verdict is kept
+ *    until a new supporting planning document or a delivering law arrives (see the guard in
+ *    `applyLinks`). Never `broken` (a `contradicts` label is written as `contradicts` evidence,
+ *    "Motverkar", but never counts toward a verdict);
  *  - SFS (only when `sfs` is passed, and only for `legislative` promises): the laws reached through the
  *    propositions in the evidence (`sfs.byProp`) become `sfs` evidence when the judge (or an override)
  *    gave them coverage full, partial or weaker (relevance `full` for full, otherwise `partial`, with
@@ -46,8 +50,8 @@
  *    relevance (see lib/dir-overrides.ts);
  *  - a `contradicts` pair (proposed, stage not `background`) becomes evidence with relevance
  *    `contradicts` ("Motverkar") on any eligible promise; it never counts toward the verdict, never
- *    pulls in a deciding betänkande, and a promise whose only evidence works against it stays
- *    `unassessed`;
+ *    pulls in a deciding betänkande, and a promise whose only evidence works against it gets
+ *    `no_evidence` (above);
  *  - the betänkande that decided a linked proposition (from `decidedBy`, derived from the
  *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive --
  *    but ONLY once `decidedBets` confirms it actually is one (from `isBetDecided`, decided-by.ts: a
@@ -691,6 +695,98 @@ function opposedSentence(riksdag: readonly RiksdagEvidence[]): string {
   return `${opposed.length === 1 ? 'Ett dokument' : 'Dokument'} motverkar löftet: ${list}.`;
 }
 
+/** What a document is, as the opening words of a `no_evidence` reasoning sentence. */
+function documentLabel(e: RiksdagEvidence): string {
+  if (isBudgetPropEvidence(e)) return 'Budgetpropositionens kapitel';
+  switch (e.kind) {
+    case 'bet':
+      return 'Riksdagens betänkande';
+    case 'dir':
+      return 'Kommittédirektivet';
+    case 'sou':
+      return 'Utredningens betänkande';
+    case 'ds':
+      return 'Departementspromemorian';
+    case 'prop':
+      return 'Propositionen';
+    case 'mot':
+      return 'Motionen';
+    case 'skr':
+      return 'Regeringens skrivelse';
+    default:
+      return 'Lagen';
+  }
+}
+
+/**
+ * The reasoning of a `no_evidence` verdict this tool sets ("documents read, none moves the promise
+ * forward", hemsida-chul): the promise has Riksdag documents, but none of them qualifies a verdict
+ * under the rules (docs/data-model.md). The first sentence names the documents and says they are
+ * not enough, so it stands alone on the page; the next ones give the rule's reason for each kind
+ * of document present. It claims nothing about the documents' content beyond what the judge's
+ * label says. Not rewritten by write-reasoning (which only writes in_progress/fulfilled/
+ * partially_fulfilled), so it is final text; deterministic, so a rerun recognises its own text
+ * (`isMechanicalNoEvidence`) and rewrites it when the evidence changes.
+ */
+export function noEvidenceReasoning(
+  type: PromiseRecord['type'],
+  riksdag: readonly RiksdagEvidence[],
+): string {
+  const docs = riksdag.filter((e) => e.kind !== 'sfs');
+  const named = (e: RiksdagEvidence) => `${e.designation} (${e.title})`;
+  const outcome = type === 'outcome';
+  const not = outcome
+    ? 'räcker inte för att visa att löftet uppfylls'
+    : 'räcker inte för att visa att arbetet med löftet har kommit i gång';
+  const first =
+    docs.length === 1
+      ? `${documentLabel(docs[0]!)} ${named(docs[0]!)} ${not}.`
+      : `Dokumenten ${docs
+          .map(named)
+          .join(', ')
+          .replace(/, ([^,]*)$/, ' och $1')} ${not}.`;
+  const out = [first];
+  if (outcome) {
+    out.push(
+      'Löftet gäller ett resultat, och det avgörs av statistik över resultatet, inte av riksdagens dokument ensamma.',
+    );
+    return out.join(' ');
+  }
+  const against = docs.filter((e) => e.relevance === 'contradicts');
+  const supporting = docs.filter((e) => e.relevance !== 'contradicts');
+  if (against.length > 0) {
+    out.push(
+      docs.length === 1
+        ? 'Dokumentet går emot löftet och räknas därför inte som framsteg.'
+        : `${against.map((e) => e.designation).join(' och ')} går emot löftet och räknas därför inte som framsteg.`,
+    );
+  }
+  if (supporting.some((e) => e.kind === 'bet')) {
+    out.push(
+      'Ett betänkande visar vad riksdagen beslutade i ett ärende, men räknas inte ensamt som ett steg mot löftet.',
+    );
+  }
+  if (supporting.some(isBudgetPropEvidence)) {
+    out.push(
+      'Ett kapitel i budgetpropositionen räknas inte ensamt, eftersom det oftast fortsätter anslag som redan fanns.',
+    );
+  }
+  out.push(
+    type === 'inquiry'
+      ? 'För ett löfte om en utredning behövs ett kommittédirektiv.'
+      : 'För att löftet ska räknas som påbörjat behövs ett kommittédirektiv, en utredning, en departementspromemoria eller en proposition om det som löftet gäller.',
+  );
+  return out.join(' ');
+}
+
+/** Whether a `no_evidence` verdict carries this tool's own text for `riksdag` (not a hand-written one). */
+function isMechanicalNoEvidence(promise: PromiseRecord, riksdag: readonly RiksdagEvidence[]) {
+  return (
+    promise.verdict.value === 'no_evidence' &&
+    promise.verdict.reasoning === noEvidenceReasoning(promise.type, riksdag)
+  );
+}
+
 /** Placeholder sentences about the laws; write-reasoning replaces them with prose later. */
 function sfsReasoning(o: SfsOutcome, today: string): string {
   const inForce = o.laws.filter((l) => l.law.ikraft <= today);
@@ -1046,25 +1142,66 @@ export function applyLinks(
     JSON.stringify(riksdag.map((e) => [e.dok_id, e.relevance])) ===
     JSON.stringify(existingRiksdag.map((e) => [e.dok_id, e.relevance]));
 
-  // `no_evidence` is never set by this tool: it is an individual finding that the documents already
-  // attached do not deliver the promise (docs/data-model.md), e.g. a proposal that only restores the
-  // level in force when the promise was made (hemsida-z90k). A rerun must not turn the same documents
-  // back into `in_progress`, nor fall back to `unassessed`: the verdict is kept, and only evidence
-  // that changes nothing about it (a deciding betänkande, a new note) is merged. It is recomputed as
-  // usual once a supporting dir/sou/ds/prop that is not in its evidence yet arrives, or a law of a
-  // linked proposition is judged to deliver something.
+  // A `no_evidence` verdict says the documents already attached do not move the promise forward
+  // (docs/data-model.md), either set below for documents that do not qualify, or by an individual
+  // reading, e.g. a proposal that only restores the level in force when the promise was made
+  // (hemsida-z90k). A rerun must not turn the same documents back into `in_progress`, nor fall back
+  // to `unassessed`: the verdict is kept, and only evidence that changes nothing about it (a
+  // deciding betänkande, a new note) is merged. It is recomputed as usual once a supporting
+  // dir/sou/ds/prop that is not in its evidence yet arrives, or a law of a linked proposition is
+  // judged to deliver something.
   if (
     promise.verdict.value === 'no_evidence' &&
     !actionPlanning.some(
       (e) => !existingRiksdag.some((x) => x.dok_id === e.doc.dok_id) || deliversLaw(e.doc.dok_id),
     )
   ) {
-    return sameEvidence ? null : { evidence, verdict: promise.verdict };
+    if (sameEvidence) return null;
+    // This tool's own text lists the documents, so it follows the evidence; a hand-written one
+    // stays as it is. With no Riksdag document left the promise falls back below.
+    if (riksdag.length > 0 || !isMechanicalNoEvidence(promise, existingRiksdag)) {
+      return {
+        evidence,
+        verdict: isMechanicalNoEvidence(promise, existingRiksdag)
+          ? {
+              ...promise.verdict,
+              reasoning: noEvidenceReasoning(promise.type, riksdag),
+              date: today,
+            }
+          : promise.verdict,
+      };
+    }
   }
 
   if (!hasPlanning) {
-    // Nothing that shows action. An AI verdict falls back to unassessed (and keeps its old text in
-    // history); an unassessed promise only gains evidence.
+    // Nothing that shows action. In a running term, a promise that now has Riksdag documents gets
+    // `no_evidence` ("documents read, none moves the promise forward", hemsida-chul) with a reasoning
+    // that names them and says why they do not count; the earlier verdict goes to history. A promise
+    // with no Riksdag document, or one of an ended term (the term-end sweep decides those), keeps
+    // the old behaviour: an AI verdict falls back to unassessed (and keeps its old text in history),
+    // an unassessed promise only gains evidence.
+    if (riksdag.length > 0 && !termHasEnded(promise.term, today)) {
+      const reasoning = noEvidenceReasoning(promise.type, riksdag);
+      if (
+        sameEvidence &&
+        promise.verdict.value === 'no_evidence' &&
+        promise.verdict.reasoning === reasoning
+      )
+        return null;
+      return {
+        evidence,
+        verdict: {
+          value: 'no_evidence',
+          assessedBy: 'ai',
+          reasoning,
+          date: today,
+          history:
+            promise.verdict.value === 'no_evidence'
+              ? promise.verdict.history
+              : [...promise.verdict.history, asHistory(promise.verdict)],
+        },
+      };
+    }
     if (rerunAi) {
       return {
         evidence,

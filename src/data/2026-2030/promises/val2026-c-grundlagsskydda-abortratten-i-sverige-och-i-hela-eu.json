@@ -17,12 +17,47 @@
   "committee": "KU",
   "keywords": ["abort", "grundlag", "aborträtt", "EU"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2026 slutligt att föra in rätten till abort i regeringsformen, men ändringen tillåter att rätten begränsas i lag för andra än svenska medborgare. Ändringen, SFS 2026:1894, träder i kraft den 1 januari 2027 och gäller Sverige, inte EU. Regeringen lade fram förslaget i Prop. 2025/26:78 i december 2025, och riksdagen antog det som vilande i maj 2026, innan Centerpartiet gav löftet. I Bet. 2026/27:SoU3 gav riksdagen också regeringen i uppdrag att återkomma med ett förslag om att abortlagen ska slå fast att rätten till abort gäller alla som vistas i Sverige.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "agreement",
+      "source": "samarbetsregeringen-2026",
+      "date": "2026-11-27",
+      "promises": [],
+      "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0378",
+      "designation": "Prop. 2025/26:78",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2025-12-05",
+      "url": "https://data.riksdagen.se/dokument/HD0378.html",
+      "relevance": "partial",
+      "note": "Regeringen föreslog att rätten till abort förs in i regeringsformen, med en möjlighet att begränsa den i lag för andra än svenska medborgare."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01KU9",
+      "designation": "Bet. 2026/27:KU9",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap (vilande grundlagsförslag)",
+      "date": "2026-11-05",
+      "url": "https://data.riksdagen.se/dokument/HE01KU9.html",
+      "relevance": "partial",
+      "note": "Riksdagen antog slutligt grundlagsändringen den 11 november 2026."
+    },
     {
       "kind": "bet",
       "dok_id": "HE01SoU3",
@@ -31,15 +66,17 @@
       "date": "2026-11-18",
       "url": "https://data.riksdagen.se/dokument/HE01SoU3.html",
       "relevance": "partial",
-      "note": null
+      "note": "Riksdagen antog ändringar i abortlagen och gav regeringen i uppdrag att återkomma med ett förslag om att rätten till abort gäller alla som vistas i Sverige."
     },
     {
-      "kind": "agreement",
-      "source": "samarbetsregeringen-2026",
-      "date": "2026-11-27",
-      "promises": [],
-      "outcome": "not_addressed",
-      "note": null
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1894",
+      "designation": "SFS 2026:1894",
+      "title": "Lag (2026:1894) om ändring i regeringsformen",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261894.html",
+      "relevance": "partial",
+      "note": "Rätten att avbryta en graviditet förs in i 2 kap. 13 § regeringsformen, men 2 kap. 25 § tillåter särskilda begränsningar i lag för andra än svenska medborgare. Lagen gäller Sverige och inte EU."
     }
   ]
 }

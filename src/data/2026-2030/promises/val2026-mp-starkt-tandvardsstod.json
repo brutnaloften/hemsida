@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["tandvård", "tandvårdsstöd", "högkostnadsskydd", "tandvårdsreform"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagens beslut om budgeten för hälso- och sjukvård 2027 (Bet. 2026/27:SoU1) gör ingen ny förstärkning av tandvårdsstödet och ändrar inte hur tandvården finansieras. Anslaget till tandvårdsförmånerna, 15 582 miljoner kronor, ökar främst för att fler väntas använda den särskilda tandvårdsersättningen, och med 53 miljoner kronor för det förstärkta högkostnadsskyddet för äldre som infördes den 1 januari 2026. Budgeten lades fram av en övergångsregering och utgick från 2026 års budget.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Anslaget till tandvårdsförmånerna ökar 2027 av högre volymer och med 53 miljoner kronor för det förstärkta högkostnadsskyddet för äldre från 2026."
     }
   ]
 }

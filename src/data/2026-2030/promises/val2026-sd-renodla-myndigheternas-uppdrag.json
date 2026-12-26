@@ -17,10 +17,17 @@
   "committee": "FiU",
   "keywords": ["myndigheter", "renodla uppdrag", "effektivisering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2026 att avveckla Utbetalningsmyndighetens system med transaktionskonto, Bet. 2026/27:FiU7, vilket gäller en enda myndighets uppdrag och inte myndigheternas uppdrag i stort. Förslaget kom från regeringen under förra mandatperioden, i Prop. 2025/26:277. Regeringen beskriver avvecklingen som en renodling av myndighetens verksamhet till kärnuppgiften att förebygga, förhindra och upptäcka felaktiga utbetalningar.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-10-21",
       "url": "https://data.riksdagen.se/dokument/HE01FiU7.html",
       "relevance": "partial",
-      "note": null
+      "note": "Riksdagen avvecklar Utbetalningsmyndighetens system med transaktionskonto, vilket regeringen beskriver som en renodling av den myndighetens verksamhet. Beslutet gäller en myndighet och bygger på en proposition från förra mandatperioden."
     }
   ]
 }
