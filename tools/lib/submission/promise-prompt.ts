@@ -18,6 +18,7 @@ import { PARTIES, PROMISE_TYPES, type Source } from '../../../src/schema/promise
 import { COMMITTEES } from '../common.ts';
 import { EXTRACTION_RULES } from '../manifesto-extract.ts';
 import { REVIEW_CONFIDENCES, reviewConfidenceSchema } from '../data-review/judge.ts';
+import { SWEDISH_COPY_RULES } from '../swedish-copy-rules.ts';
 import { NO_CREDENTIALS_RULE, renderUntrusted, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 
 /** Bumped whenever this module's *structure* changes (fixed instructions, rendering) in a way
@@ -84,7 +85,8 @@ Call the \`promise_draft\` tool exactly once with your answer; never reply with 
 
 /** The full system prompt: fixed role text, `UNTRUSTED_DATA_RULE` + `NO_CREDENTIALS_RULE`
  * (epic S-2, S-11(d)), the field rules loaded verbatim, `EXTRACTION_RULES` (manifesto-extract.ts,
- * where they apply to a single located passage), and the output instructions. */
+ * where they apply to a single located passage), the output instructions and the swedish-copy hard
+ * rules for the Swedish title and description (`../swedish-copy-rules.ts`, hemsida-ol3f). */
 export function buildPromiseDraftSystemPrompt(fieldRules: string): string {
   return [
     DRAFTER_ROLE,
@@ -94,6 +96,8 @@ export function buildPromiseDraftSystemPrompt(fieldRules: string): string {
     'Extraction rules (tools/lib/manifesto-extract.ts, apply to this single passage):\n\n' +
       EXTRACTION_RULES,
     OUTPUT_INSTRUCTIONS,
+    'The Swedish title and description follow these rules (.claude/skills/swedish-copy/SKILL.md); a title may be a short phrase rather than a full sentence, and faithfulness to the passage always comes first:\n\n' +
+      SWEDISH_COPY_RULES,
   ].join('\n\n---\n\n');
 }
 

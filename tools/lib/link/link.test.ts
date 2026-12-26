@@ -868,3 +868,28 @@ describe('evidence and inputs', () => {
     });
   });
 });
+
+describe('ci-incremental link configs (hemsida-4hqz)', () => {
+  const configs = ['2022-2026', '2026-2030'].map((term) =>
+    parseLinkConfig(
+      JSON.parse(
+        readFileSync(
+          resolve(import.meta.dirname, `../../link-configs/ci-incremental-${term}-v1.json`),
+          'utf8',
+        ),
+      ),
+    ),
+  );
+
+  it('share one instruction text, which judges a restored level as partial and asks for both levels', () => {
+    expect(configs[0]!.instructions).toBe(configs[1]!.instructions);
+    for (const c of configs) {
+      expect(c.template_version).toBe('v3');
+      expect(c.instructions).toContain('only restores an earlier level');
+      expect(c.instructions).toContain('is partial, not match');
+      expect(c.instructions).toContain(
+        'states the level it changes from and the level it changes to',
+      );
+    }
+  });
+});

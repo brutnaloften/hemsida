@@ -14,6 +14,7 @@ import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billi
 import { createClient } from './claude.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
+import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
 export const REASONING_TEMPLATE_VERSION = 'v3';
 
@@ -181,6 +182,28 @@ function completenessInstructions(date: string): string {
 }
 
 /**
+ * A document that changes a level, rate or amount (hemsida-4hqz, from visitor feedback on
+ * val2026-c-sank-elskatten): "regeringen föreslog att skatten sänks till 36,0 öre" hides that 36,0 was
+ * the earlier level, so a reader takes a restored level for a cut. The text states the level it
+ * changes from, as the note gives it, and says so when the new level only restores an earlier one.
+ */
+export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal som i anteckningen (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som en tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
+
+/**
+ * Appended to every reasoning prompt (`reasoningInstructions`, so also the data-review retry and the
+ * user-submission path): the level-change rule and the swedish-copy hard rules (hemsida-ol3f).
+ *
+ * Deliberately left out of the cache key (`reasoningKey` strips it): both rules shape how a NEW text
+ * is worded and widen nothing an existing text may claim, while hashing them would change every key
+ * at once, so every cached text in `tools/out/reasoning-cache` would be re-bought on its next run and
+ * each of the hand-corrected pins in `tools/reasoning-pins.json` would go stale and be overwritten by
+ * a model text the next time its promise is touched. A text is still rewritten whenever its evidence
+ * changes (the prompt part of the key) or it fails the validator. Changing this block therefore never
+ * forces a rewrite; a change that must reach existing texts belongs in the keyed instructions above.
+ */
+export const REASONING_WRITING_RULES = `\n\n${LEVEL_CHANGE_RULE}\n\n${SWEDISH_COPY_RULES}`;
+
+/**
  * The system prompt for a promise: the base instructions plus the extra rules when needed. A law in
  * An issued law (SFS entry) is what makes fulfilled / partially_fulfilled, in force or not: a law
  * whose in-force date is still ahead gets future-tense instructions; for in_progress it adds a note.
@@ -199,7 +222,8 @@ export function reasoningInstructions(
 ): string {
   return (
     reasoningInstructionsCore(items, verdict, today, type, noAbsenceClaims) +
-    (completeThrough ? completenessInstructions(completeThrough) : '')
+    (completeThrough ? completenessInstructions(completeThrough) : '') +
+    REASONING_WRITING_RULES
   );
 }
 
@@ -533,6 +557,8 @@ export function reasoningKey(
   prompt: string,
   instructions: string = REASONING_INSTRUCTIONS,
 ): string {
+  // The writing rules never take part in the key (see REASONING_WRITING_RULES).
+  instructions = instructions.replace(REASONING_WRITING_RULES, '');
   const parts =
     kind === 'claude'
       ? [model, templateVersion(instructions), instructions, prompt]

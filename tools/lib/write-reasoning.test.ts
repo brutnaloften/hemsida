@@ -17,6 +17,8 @@ import {
   absenceSentences,
   REASONING_MAX_OUTPUT_TOKENS,
   REASONING_TEMPLATE_VERSION,
+  REASONING_WRITING_RULES,
+  LEVEL_CHANGE_RULE,
   reasoningInstructions,
   reasoningJobFlags,
   reasoningKey,
@@ -28,6 +30,7 @@ import {
   type ReasoningJob,
 } from './write-reasoning.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
+import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
 const item: ReasoningItem = {
   kind: 'prop',
@@ -375,8 +378,12 @@ describe('write-reasoning', () => {
       ).map(([items, verdict, today, type, noAbsenceClaims]) =>
         reasoningInstructions(items, verdict, today, type, noAbsenceClaims),
       );
+      // Every prompt ends with the writing rules, which stay out of the cache key (hemsida-4hqz,
+      // hemsida-ol3f); the keyed part before them is unchanged.
+      for (const o of outputs) expect(o.endsWith(REASONING_WRITING_RULES)).toBe(true);
+      const keyed = outputs.map((o) => o.replace(REASONING_WRITING_RULES, ''));
       // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
-      expect(createHash('sha256').update(JSON.stringify(outputs)).digest('hex')).toBe(
+      expect(createHash('sha256').update(JSON.stringify(keyed)).digest('hex')).toBe(
         '42b1682c69ec3f4379f2deb1ee54dbc77d325781bd0c8dcf9cc12459fc006ddd',
       );
       expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
@@ -1045,9 +1052,10 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     expect(reasoningKey('claude', model, prompt, instructions)).toBe(expected);
     // Same real instructions used elsewhere in this file: the kind-aware formula still matches the
     // old one for `claude`, whichever template version they resolve to.
+    // The writing rules are stripped before hashing (see REASONING_WRITING_RULES).
     const real = reasoningInstructions([item]);
     const expectedReal = createHash('sha256')
-      .update(JSON.stringify([model, 'v4', real, prompt]))
+      .update(JSON.stringify([model, 'v4', real.replace(REASONING_WRITING_RULES, ''), prompt]))
       .digest('hex');
     expect(reasoningKey('claude', model, prompt, real)).toBe(expectedReal);
   });
@@ -1509,6 +1517,49 @@ describe('recovery (hemsida-4np.21.9)', () => {
     const instructions = reasoningInstructions([item]);
     expect(reasoningKey('api', 'm', prompt, instructions)).toBe(
       reasoningKey('api', 'm', prompt, instructions),
+    );
+  });
+});
+
+describe('writing rules (hemsida-4hqz, hemsida-ol3f)', () => {
+  const item = {
+    kind: 'prop',
+    date: '2026-12-21',
+    title: 'Extra ändringsbudget',
+    note: 'Lowers the tax from 36.2 to 36.0 öre/kWh, the 2026 level.',
+    relevance: 'partial',
+  } as const;
+  const law = { ...item, kind: 'sfs', relevance: 'full' as const, date: '2026-01-01' };
+  const dir = { ...item, kind: 'dir' as const, relevance: 'full' as const };
+
+  it('carries the level-change rule and the swedish-copy hard rules on every prompt variant', () => {
+    const variants = [
+      reasoningInstructions([item]),
+      reasoningInstructions([item], 'in_progress', '2026-12-26', 'budget', true),
+      reasoningInstructions([item], 'in_progress', '2026-12-26', 'legislative', true),
+      reasoningInstructions([item, law], 'fulfilled', '2026-12-26'),
+      reasoningInstructions([dir], 'fulfilled', '2026-12-26', 'inquiry'),
+      reasoningInstructions([item], 'in_progress', '2026-12-26', undefined, false, '2026-12-01'),
+      submissionReasoningInstructions([item]),
+    ];
+    for (const v of variants) {
+      expect(v).toContain(LEVEL_CHANGE_RULE);
+      expect(v).toContain(SWEDISH_COPY_RULES);
+    }
+    expect(LEVEL_CHANGE_RULE).toContain('från 36,2 till 36,0');
+    expect(SWEDISH_COPY_RULES).toMatch(/Börja aldrig en mening med en siffra/);
+  });
+
+  it('keeps the writing rules out of the cache key, so cached texts and pins stay valid', () => {
+    for (const kind of ['claude', 'api']) {
+      const full = reasoningInstructions([item, law], 'fulfilled', '2026-12-26');
+      expect(reasoningKey(kind, 'm', 'p', full)).toBe(
+        reasoningKey(kind, 'm', 'p', full.replace(REASONING_WRITING_RULES, '')),
+      );
+    }
+    // The rest of the instructions still changes the key.
+    expect(reasoningKey('claude', 'm', 'p', reasoningInstructions([item]))).not.toBe(
+      reasoningKey('claude', 'm', 'p', reasoningInstructions([item, law], 'fulfilled')),
     );
   });
 });

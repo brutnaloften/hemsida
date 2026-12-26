@@ -15,6 +15,7 @@ import {
   loadPromiseFieldRules,
   type PromiseDraftContext,
 } from './promise-prompt.ts';
+import { SWEDISH_COPY_RULES } from '../swedish-copy-rules.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -65,6 +66,11 @@ describe('buildPromiseDraftSystemPrompt', () => {
     expect(prompt).toContain(UNTRUSTED_DATA_RULE);
     expect(prompt).toContain(NO_CREDENTIALS_RULE);
     expect(prompt).toContain('SOME FIELD RULES TEXT');
+  });
+
+  it('ends with the swedish-copy hard rules for the Swedish fields (hemsida-ol3f)', () => {
+    const prompt = buildPromiseDraftSystemPrompt('SOME FIELD RULES TEXT');
+    expect(prompt.endsWith(SWEDISH_COPY_RULES)).toBe(true);
   });
 });
 
