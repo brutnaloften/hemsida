@@ -20,9 +20,9 @@
   "committee": "SfU",
   "keywords": ["preskription", "utvisningsbeslut", "avvisning", "ny asylansökan", "återreseförbud"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i februari 2024 längre preskriptionstid för avlägsnandebeslut, från fyra till fem år. Regeringen lade i januari 2025 fram ett förslag om längre återreseförbud och slopat spårbyte efter avslag. Riksdagen biföll förslaget i mars 2025 med ändrade preskriptionsregler. Dokumenten rör löftet indirekt, genom att skjuta upp när en ny prövning kan ske.",
+    "reasoning": "En statlig utredning lade i februari 2024 fram förslag om preskription av avlägsnandebeslut och frågor om återreseförbud. Regeringen följde upp med en proposition i januari 2025, och riksdagen beslutade i mars 2025 i enlighet med den. Lagen, som ändrar utlänningslagen och genomför löftet i sin helhet, trädde i kraft den 1 april 2025.",
     "date": "2026-12-26",
     "history": [
       {
@@ -95,6 +95,16 @@
         "rubrik": "Regeringens lagförslag",
         "votering_id": "68ea69c5-6449-4128-af9b-1de692c54812"
       }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-225",
+      "designation": "SFS 2025:225",
+      "title": "Lag (2025:225) om ändring i utlänningslagen (2005:716)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025225.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }
