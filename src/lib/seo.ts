@@ -54,6 +54,17 @@ export function promiseTitle(parties: readonly string[], title: string, verdict:
   return branded.length <= MAX_TITLE ? branded : base;
 }
 
+/**
+ * Title of a promise's Analys page: "Analys: <title> – <party names> – Brutna Löften", the site name
+ * only when it still fits. `parties` are display names.
+ */
+export function analysisTitle(parties: readonly string[], title: string): string {
+  const separator = title.includes(':') ? ' – ' : ': ';
+  const base = `Analys${separator}${title} – ${parties.join(', ')}`;
+  const branded = `${base} – ${SITE_NAME}`;
+  return branded.length <= MAX_TITLE ? branded : base;
+}
+
 /** Verdict first; the AI marker closes the text and survives when the promise is cut. */
 export function promiseDescription(p: {
   parties: readonly string[];

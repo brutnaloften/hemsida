@@ -17,13 +17,16 @@ import RiksdagEntry from '@/components/RiksdagEntry.astro';
 import ReviewBlock from '@/components/ReviewBlock.astro';
 import BudgetEntry from '@/components/BudgetEntry.astro';
 import StatisticEntry from '@/components/StatisticEntry.astro';
+import ProgressLists from '@/components/ProgressLists.astro';
+import { evidenceAnchor, progressView } from '@/lib/progress-view';
+import { analysisState, linkCardSummary } from '@/lib/analysis-view';
 import { TYPE_LABELS, partyName } from '@/lib/promise-labels';
 import { buildReverseIndex, linkedRiksdagTimelines } from '@/lib/agreement-index';
 import { breadcrumbLd, claimReviewLd, promiseDescription, promiseTitle } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
-import { ROLE_LABELS, termOfFilePath, termPagePath } from '@/lib/terms';
+import { isTermEnded, ROLE_LABELS, termOfFilePath, termPagePath } from '@/lib/terms';
 import { getTerms } from '@/lib/term-data';
-import { promisePath } from '@/lib/timeline';
+import { analysisPath, promisePath } from '@/lib/timeline';
 import {
   buildTimelineSteps,
   historyUrl,
@@ -59,6 +62,7 @@ export const getStaticPaths = (async () => {
       promise,
       term: termOfFilePath(filePath ?? ''),
       termRecord: terms.find((t) => t.id === termOfFilePath(filePath ?? '')),
+      termEnded: terms.some((t) => t.id === termOfFilePath(filePath ?? '') && isTermEnded(t, terms)),
       sources,
       series: Object.fromEntries(
         seriesRows
@@ -86,6 +90,7 @@ const {
   promise,
   term,
   termRecord,
+  termEnded,
   sources,
   series,
   titles,
@@ -140,6 +145,25 @@ const jsonLd = [
   ),
 ];
 const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
+// Klart / Återstår lists and the Analys link card: only from fields that match the promise as it
+// is now. Without them every line below renders exactly as before (docs/design/analys-page.md).
+const progress = progressView(promise, {
+  ended: termEnded,
+  // The build date: "börjar gälla den …" stays until the first build after that day.
+  today: new Date().toISOString().slice(0, 10),
+  seriesLabels: Object.fromEntries(Object.entries(series).map(([id, s]) => [id, s.label])),
+});
+const analysis = analysisState(promise) === 'current' ? promise.analysis : undefined;
+// Timeline anchors for the lists' citations, one per cited document (the first entry for it).
+const usedAnchors = new Set<string>();
+const anchorFor = (e: Parameters<typeof evidenceAnchor>[0]) => {
+  if (!progress) return undefined;
+  const a = evidenceAnchor(e);
+  if (a === undefined || usedAnchors.has(a)) return undefined;
+  usedAnchors.add(a);
+  return a;
+};
+const stepClass = 'relative pb-8 pl-6 last:pb-0';
 ---
 
 <Layout
@@ -248,7 +272,19 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
                 {reasoning.lead !== '' && (
                   <p class={verdict.value === 'expired' ? 'mt-1' : 'mt-3'}>{reasoning.lead}</p>
                 )}
-                {reasoning.details.map((d) => <p class="mt-3 text-sm">{d}</p>)}
+                {progress && <ProgressLists view={progress} />}
+                {progress ? (
+                  reasoning.details.length > 0 && (
+                    <details class="mt-2">
+                      <summary class="min-h-11 cursor-pointer py-3 text-sm font-medium">
+                        Hela motiveringen
+                      </summary>
+                      {reasoning.details.map((d) => <p class="mt-2 text-sm">{d}</p>)}
+                    </details>
+                  )
+                ) : (
+                  reasoning.details.map((d) => <p class="mt-3 text-sm">{d}</p>)
+                )}
                 <p class="mt-2 text-sm text-muted-foreground">
                   {verdict.value === 'expired' ? 'Satt' : 'Bedömt'} {verdict.date}
                 </p>
@@ -279,6 +315,20 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
             />
           )}
         </section>
+        {
+          analysis && (
+            <a
+              href={`${base}${analysisPath(promise.id)}`}
+              class="mt-4 flex min-h-11 items-center justify-between gap-3 border-2 border-foreground p-4 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span class="min-w-0">
+                <span class="block font-semibold">Analys av löftet</span>
+                <span class="block text-sm text-muted-foreground">{linkCardSummary(analysis)}</span>
+              </span>
+              <span aria-hidden="true" class="text-xl">&rarr;</span>
+            </a>
+          )
+        }
 
         <section class="mt-10" aria-labelledby="tidslinje">
           <h2 id="tidslinje" class="font-serif text-2xl font-semibold">Vad har hänt?</h2>
@@ -288,7 +338,10 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
           <ol class="mt-6 ml-1.5 border-l-2 border-foreground/80">
             {
               steps.map((s) => (
-                <li class="relative pb-8 pl-6 last:pb-0">
+                <li
+                  id={'evidence' in s ? anchorFor(s.evidence) : undefined}
+                  class={progress && 'evidence' in s ? `${stepClass} scroll-mt-20` : stepClass}
+                >
                   {s.type === 'promise' && (
                     <>
                       <TimelineMarker step="promise" />

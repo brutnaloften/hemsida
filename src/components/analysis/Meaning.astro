@@ -1,0 +1,53 @@
+---
+/** "Vad betyder det?": the promise and any proposal or law in plain words, and who is affected. */
+import type { Meaning } from '@/schema/analysis';
+import type { CiteLink } from '@/lib/analysis-view';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  meaning: Meaning;
+  cite: (id: string) => CiteLink;
+  class?: string;
+}
+const { meaning, cite, class: className } = Astro.props;
+const link = 'underline underline-offset-2';
+---
+
+<section class={className} aria-labelledby="vad-betyder-det">
+  <SectionHeading id="vad-betyder-det" ai={meaning.by === 'ai'}>Vad betyder det?</SectionHeading>
+  <p class="mt-3 leading-relaxed">{meaning.text}</p>
+  {
+    meaning.affected && (
+      <>
+        <h3 class="mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Vem påverkas?
+        </h3>
+        <dl class="mt-2 grid gap-x-6 gap-y-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
+          {meaning.affected.map((g) => (
+            <>
+              <dt class="font-semibold [overflow-wrap:anywhere]">{g.group}</dt>
+              <dd class="-mt-2 sm:mt-0">
+                {g.text}
+                {g.cites.map((c) => {
+                  const l = cite(c);
+                  return (
+                    <>
+                      {' '}
+                      {l.href ? (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" class={`text-xs text-muted-foreground [overflow-wrap:anywhere] ${link}`}>
+                          {l.label}
+                        </a>
+                      ) : (
+                        <span class="text-xs text-muted-foreground">{l.label}</span>
+                      )}
+                    </>
+                  );
+                })}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </>
+    )
+  }
+</section>

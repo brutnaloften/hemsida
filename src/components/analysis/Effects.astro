@@ -1,0 +1,40 @@
+---
+/** "Kostnad och effekter": figures and effect sentences from the impact assessment of one document. */
+import type { Effects } from '@/schema/analysis';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  effects: Effects;
+  lead: string | undefined;
+  class?: string;
+}
+const { effects, lead, class: className } = Astro.props;
+---
+
+<section class={className} aria-labelledby="kostnad-och-effekter">
+  <SectionHeading id="kostnad-och-effekter" ai={effects.by === 'ai'}>Kostnad och effekter</SectionHeading>
+  {lead && <p class="mt-3 text-sm text-muted-foreground">{lead}</p>}
+  {
+    effects.figures.length > 0 && (
+      <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {effects.figures.map((f) => (
+          <div class="min-w-0 border-t-4 border-foreground pt-2 text-sm">
+            <p class="font-serif text-4xl font-bold leading-none">
+              {f.value} <span class="text-lg font-semibold">{f.unit}</span>
+            </p>
+            <p class="mt-2">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    )
+  }
+  {
+    effects.notes.length > 0 && (
+      <ul class="mt-6 grid list-disc gap-2 pl-5">
+        {effects.notes.map((n) => (
+          <li>{n}</li>
+        ))}
+      </ul>
+    )
+  }
+</section>

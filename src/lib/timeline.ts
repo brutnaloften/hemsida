@@ -30,3 +30,8 @@ export const isRiksdag: (e: Evidence) => e is RiksdagEvidence = isRiksdagEvidenc
 export function promisePath(id: string): string {
   return `lofte/${id}/`;
 }
+
+/** Site-relative path of a promise's Analys page (only built for promises with `analysis`). */
+export function analysisPath(id: string): string {
+  return `${promisePath(id)}analys/`;
+}

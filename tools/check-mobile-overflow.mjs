@@ -52,6 +52,9 @@ const fail = (msg) => {
   console.log(msg);
 };
 
+/** The popup an AI tag opens, named by its button's aria-describedby (as popupOf in Layout.astro). */
+const popupId = (locator) => locator.locator('[aria-describedby]').getAttribute('aria-describedby');
+
 /**
  * Wait until the page can answer an interaction: islands hydrated (a re-render can blur a tag and
  * close its popup) and the popup script's delegated listeners attached, probed with a synthetic
@@ -63,8 +66,9 @@ const waitForScripts = async (page) => {
       () => {
         if (document.querySelector('astro-island[ssr]')) return false;
         const tag = document.querySelector('.ai-tag');
-        const popup = document.getElementById('ai-warning');
-        if (!tag || !popup) return true;
+        const id = tag?.querySelector('[aria-describedby]')?.getAttribute('aria-describedby');
+        const popup = id ? document.getElementById(id) : null;
+        if (!popup) return true;
         tag.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
         const attached = !popup.hidden;
         popup.hidden = true;
@@ -78,21 +82,23 @@ const waitForScripts = async (page) => {
     });
 };
 
-/** Close the shared popup, so one left open by an earlier step cannot pass for this one. */
+/** Close the shared popups, so one left open by an earlier step cannot pass for this one. */
 const closePopup = (page) =>
   page.evaluate(() => {
-    const popup = document.getElementById('ai-warning');
-    if (popup) popup.hidden = true;
+    for (const tag of document.querySelectorAll('.ai-tag [aria-describedby]')) {
+      const popup = document.getElementById(tag.getAttribute('aria-describedby'));
+      if (popup) popup.hidden = true;
+    }
   });
 
-/** The shared popup, opened from the n-th AI tag with `open`, as a rect plus the overflow it causes. */
+/** The tag's popup, opened from the n-th AI tag with `open`, as a rect plus the overflow it causes. */
 const measureTag = (page, n, open, block) =>
   page.evaluate(
     async ([n, open, block]) => {
       const tag = document.querySelectorAll('.ai-tag')[n];
       const anchor = tag.firstElementChild;
-      // One popup for all tags, rendered by Layout.astro (AI_WARNING_ID in ai-tag.tsx).
-      const popup = document.getElementById('ai-warning');
+      // One popup per kind of tag, shared by its tags and rendered by Layout.astro.
+      const popup = document.getElementById(anchor.getAttribute('aria-describedby'));
       // Scroll first, then open: the popup must follow the tag, not sit at its unscrolled position.
       anchor.scrollIntoView({ block, inline: 'nearest' });
       if (open === 'focus') anchor.focus({ preventScroll: true });
@@ -131,8 +137,9 @@ const checkTap = async (page, path) => {
   await anchor.tap();
   await page.waitForTimeout(100);
   tagsChecked++;
-  if (await page.locator('#ai-warning').isHidden())
-    fail(`${path} (AI tag #0, tap): popup #ai-warning not open after the tap`);
+  const id = await popupId(page.locator('.ai-tag').first());
+  if (await page.locator(`#${id}`).isHidden())
+    fail(`${path} (AI tag #0, tap): popup #${id} not open after the tap`);
   await anchor.blur();
 };
 
@@ -143,9 +150,14 @@ const checkResize = async (page, n, path) => {
   const anchor = page.locator('.ai-tag').nth(n).locator('button');
   await anchor.focus();
   await page.setViewportSize({ width, height: 800 });
+  const id = await popupId(page.locator('.ai-tag').nth(n));
   const m = await anchor.evaluate(async (a) => {
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const popup = document.getElementById('ai-warning');
+    const popup = document.getElementById(a.getAttribute('aria-describedby'));
+    if (!popup) {
+      a.blur();
+      return { shown: false };
+    }
     const r = popup.getBoundingClientRect();
     const t = a.getBoundingClientRect();
     a.blur();
@@ -162,7 +174,7 @@ const checkResize = async (page, n, path) => {
   });
   tagsChecked++;
   const label = `${path} (AI tag #${n}, open during a resize)`;
-  if (!m.shown) fail(`${label}: popup #ai-warning not shown`);
+  if (!m.shown) fail(`${label}: popup #${id} not shown`);
   else if (m.left < -0.5 || m.right > m.vw + 0.5 || !adjacent(m))
     fail(
       `${label}: popup spans x ${m.left.toFixed(0)}..${m.right.toFixed(0)} of 0..${m.vw}, ` +
@@ -212,8 +224,10 @@ const checkPage = async (page, state, path) => {
       if (how === 'hover') await page.mouse.move(0, 0);
       tagsChecked++;
       const label = `${path} (AI tag #${n}, ${how}, scrolled to ${block})`;
-      if (!m.shown) fail(`${label}: popup #ai-warning not shown`);
-      else if (m.left < -0.5 || m.right > m.vw + 0.5)
+      if (!m.shown) {
+        const id = await popupId(page.locator('.ai-tag').nth(n));
+        fail(`${label}: popup #${id} not shown`);
+      } else if (m.left < -0.5 || m.right > m.vw + 0.5)
         fail(
           `${label}: popup spans ${m.left.toFixed(0)}..${m.right.toFixed(0)}, viewport 0..${m.vw}`,
         );

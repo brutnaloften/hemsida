@@ -1,0 +1,59 @@
+---
+/** One list of the verdict box's Klart / Återstår / Motverkar block (see ProgressLists.astro). */
+import type { ListView } from '@/lib/progress-view';
+
+interface Props {
+  list: ListView;
+}
+const { list } = Astro.props;
+
+// Timeline shapes, no verdict colours: a filled square with a tick, a dashed square, the dashed
+// diamond of "Motverkar".
+const MARKERS: Record<ListView['key'], string> = {
+  done: 'inline-flex size-5 shrink-0 items-center justify-center bg-foreground text-background',
+  remaining: 'inline-block size-5 shrink-0 border-2 border-dashed border-[var(--dashed)] bg-background',
+  against:
+    'mx-[3px] inline-block size-3.5 shrink-0 rotate-45 border-2 border-dashed border-[var(--evidence-contradicts-border)] bg-background',
+};
+const headingId = `lista-${list.key}`;
+---
+
+<div class="min-w-0">
+  <h3 id={headingId} class="flex items-center gap-2 text-sm font-semibold">
+    <span aria-hidden="true" class={MARKERS[list.key]}>
+      {
+        list.key === 'done' && (
+          <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 8.5l3.2 3L13 4.5" />
+          </svg>
+        )
+      }
+    </span>
+    {list.heading}
+  </h3>
+  {
+    list.lines.length > 0 ? (
+      <ul class="mt-2 grid list-disc gap-2 pl-5 text-sm" aria-labelledby={headingId}>
+        {list.lines.map((l) => (
+          <li>
+            {l.text}
+            {l.cites.map((c) => (
+              <>
+                {' '}
+                <a
+                  href={c.href}
+                  class="text-xs text-muted-foreground underline underline-offset-2 [overflow-wrap:anywhere] sm:whitespace-nowrap"
+                >
+                  {c.label}
+                </a>
+              </>
+            ))}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      list.empty && <p class="mt-2 text-sm text-muted-foreground">{list.empty}</p>
+    )
+  }
+  {list.after && <p class="mt-2 text-sm">{list.after}</p>}
+</div>
