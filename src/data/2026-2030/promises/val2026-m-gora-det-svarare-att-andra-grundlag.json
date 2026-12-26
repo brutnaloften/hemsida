@@ -99,17 +99,17 @@
       "by": "ai",
       "promise": {
         "positive": {
-          "text": "Regeringen skriver i propositionen att utvecklingen i delar av omvärlden visar att politiska krafter kan undergräva demokratin och rättsstaten på kort tid. Den menar att grundlagarna bör kräva mer för att ändras, så att en hastigt uppblossad opinion inte kan rubba grundprinciperna. Regeringen anser också att minoritetens intressen ska beaktas när grundlagen ändras.",
+          "text": "Regeringen skriver i propositionen att grundlagarna uttrycker värden som samhället bygger på och att de inte bör kunna ändras alltför snabbt och enkelt. Den menar att högre krav ger skydd om demokratin kommer under tryck, som i flera andra länder.",
           "quote": {
-            "text": "I och med att grundlagarna ger uttryck för viktiga värden och principer som det svenska samhället bygger på och som är grundläggande för vår konstitutionella demokrati är det avgörande att en ändring av dessa inte kan genomföras alltför snabbt och enkelt.",
+            "text": "På det sättet kan den demokratiska styrelseformen skyddas även i en situation där en hastigt uppblossad folkopinion ifrågasätter annars vedertagna grundprinciper.",
             "source": "HC03165",
             "by": "Regeringen i propositionen"
           }
         },
         "negative": {
-          "text": "SD reserverade sig mot förslaget i konstitutionsutskottets betänkande. Partiet skriver att dagens ordning med två likalydande beslut och ett val emellan redan ger ett starkt skydd. SD välkomnar ett starkare lås för vissa fundamentala delar, men anser att ett generellt krav gör förslaget alltför långtgående. Även remissinstanser som Lunds och Stockholms universitet förordade en skiktad modell där den strängare ordningen bara gäller centrala delar.",
+          "text": "SD reserverade sig mot förslaget i konstitutionsutskottets betänkande. Partiet välkomnar ett starkare skydd för vissa fundamentala delar men anser att ett generellt krav på kvalificerad majoritet för alla grundlagsändringar är alltför långtgående.",
           "quote": {
-            "text": "Ett generellt krav på kvalificerad majoritet för alla grundlagsändringar kan innebära ett hinder för en stabil, långsiktig och nödvändig grundlagsutveckling. Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
+            "text": "Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
             "source": "HE01KU4",
             "by": "Reservation (SD) i betänkandet"
           }
@@ -117,7 +117,7 @@
       },
       "execution": {
         "positive": {
-          "text": "Regeringen lade fram propositionen i april 2025. Riksdagen antog förslaget som vilande den 1 oktober 2025, och i oktober 2026 föreslog konstitutionsutskottet att riksdagen slutligt antar det. Kraven blir minst hälften av ledamöterna vid det första beslutet och minst två tredjedelar vid det andra efter ett val. De gäller också huvudbestämmelser i riksdagsordningen. Det vilande beslutet ska som huvudregel fattas senast fyra månader före valdagen."
+          "text": "Efter att löftet gavs föreslog konstitutionsutskottet i oktober 2026 att riksdagen slutligt antar ändringen, och beslutet ledde till lag 2026:1895 om ändring i regeringsformen. Kravet på kvalificerad majoritet i det andra beslutet gäller även huvudbestämmelser i riksdagsordningen, och det vilande beslutet ska som huvudregel fattas senast fyra månader före valdagen."
         }
       }
     },
@@ -146,15 +146,15 @@
     "model": "claude-sonnet-5-5",
     "done": [
       {
-        "text": "Regeringen föreslog i propositionen att det ska bli svårare att ändra grundlag, med ytterligare krav för att grundlagarna ska kunna ändras.",
-        "cites": ["HC03165"]
+        "text": "Lag (2026:1895) om ändring i regeringsformen är beslutad. Ändringen gör det svårare att ändra grundlag och träder i kraft den 1 april 2027.",
+        "cites": ["sfs-2026-1895", "HE01KU4"]
       },
       {
-        "text": "Riksdagen beslutade den 1 oktober 2025 att anta regeringens förslag till ändring i regeringsformen som vilande. Konstitutionsutskottet föreslår att riksdagen antar det slutligt.",
+        "text": "Konstitutionsutskottet föreslår att riksdagen slutligt antar förslaget. Det kräver minst hälften av ledamöterna för ett vilande beslut och minst två tredjedelar för det andra beslutet efter ett val.",
         "cites": ["HE01KU4"]
       },
       {
-        "text": "Förslaget kräver minst hälften av ledamöterna för det första beslutet och minst två tredjedelar för det andra beslutet efter val. Tidigare räckte enkel majoritet vid båda besluten.",
+        "text": "Kraven gäller också när huvudbestämmelser i riksdagsordningen ändras som grundlag. Ett vilande beslut måste som huvudregel fattas senast fyra månader före valdagen.",
         "cites": ["HE01KU4"]
       }
     ],

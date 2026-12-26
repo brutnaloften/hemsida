@@ -84,17 +84,17 @@
       "by": "ai",
       "execution": {
         "positive": {
-          "text": "Regeringen gav den 3 september 2026 en särskild utredare i uppdrag att se över samhällets skyddsnät mot mäns våld mot kvinnor och identifiera brister i det, särskilt kring riskfaktorer som strypvåld. Direktivet tar upp Socialstyrelsens skade- och dödsfallsutredningar, som granskar dödligt våld, och ber utredaren se över vilka fall av dödligt våld mot kvinnor som ska omfattas av skyldigheten att göra en sådan utredning. Det ligger nära löftets mål att granska hur samhället brustit.",
+          "text": "Regeringen beslutade i september 2026 ett utredningsdirektiv om kvinnofrid. Utredaren ska göra en översyn av samhällets skyddsnät och identifiera brister, särskilt kring riskfaktorer som strypvåld. Det ligger nära löftets syfte att se över var samhället brustit i sitt stöd.",
           "quote": {
-            "text": "Inom ramen för en sådan kartläggning kan det finnas skäl att särskilt se över vilka gärningar - som innefattat dödligt våld mot kvinnor - som bör omfattas av skyldigheten att genomföra en skade- och dödsfallsutredning.",
+            "text": "Det är också av vikt att klarlägga vad bristerna kan bero på och hur samhällets aktörer kan agera annorlunda för att förhindra att det inträffar igen.",
             "source": "HEB1113",
             "by": "Regeringen i direktivet"
           }
         },
         "negative": {
-          "text": "Löftet gäller en haverikommission för varje kvinna som mördas. Direktivet beskriver i stället en översyn av skyddsnätet som helhet och ber utredaren analysera om lagen om utredningar för att förebygga vissa skador och dödsfall är ändamålsenligt utformad. Vilka gärningar som ska omfattas av utredningsskyldigheten lämnas som en fråga för utredaren, så direktivet innebär ingen särskild granskning av varje mord på en kvinna.",
+          "text": "Löftet gäller att tillsätta en haverikommission för varje kvinna som mördas. Direktivet ger i stället en särskild utredare i uppdrag att göra en samlad översyn av skyddsnätet och att se över Socialstyrelsens skade- och dödsfallsutredningar. Det är en annan form än en kommission i varje enskilt fall.",
           "quote": {
-            "text": "Det finns även i övrigt anledning att analysera om lagen om utredningar för att förebygga vissa skador och dödsfall är ändamålsenligt utformad i förhållande till dess syfte, och att den möjliggör att regeringen ges erforderligt underlag för att förebygga dödligt våld mot kvinnor.",
+            "text": "Inom ramen för en sådan kartläggning kan det finnas skäl att särskilt se över vilka gärningar - som innefattat dödligt våld mot kvinnor - som bör omfattas av skyldigheten att genomföra en skade- och dödsfallsutredning.",
             "source": "HEB1113",
             "by": "Regeringen i direktivet"
           }
@@ -114,18 +114,23 @@
     "date": "2026-12-26",
     "by": "ai",
     "model": "claude-sonnet-5-5",
-    "done": [],
+    "done": [
+      {
+        "text": "Regeringen beslutade i direktiv att en särskild utredare ska se över samhällets skyddsnät mot mäns våld mot kvinnor och identifiera brister i myndigheternas arbete.",
+        "cites": ["HEB1113"]
+      },
+      {
+        "text": "Utredaren ska se över vilka dödliga våldsgärningar mot kvinnor som ska omfattas av skyldigheten att göra skade- och dödsfallsutredning, och om lagen om sådana utredningar är ändamålsenlig.",
+        "cites": ["HEB1113"]
+      }
+    ],
     "remaining": [
       {
-        "text": "Direktivet ändrar inget jämfört med läget när löftet gavs. Det tillsätter ingen haverikommission för varje kvinna som mördas, utan ger en särskild utredare i uppdrag att se över skyddsnätet.",
+        "text": "Direktivet innehåller inget krav på att en haverikommission tillsätts för varje kvinna som mördas. Det ger en översyn av regelverket och skyddsnätet, inte en kommission per dödsfall.",
         "cites": ["HEB1113"]
       },
       {
-        "text": "Utredaren ska se över vilka gärningar med dödligt våld mot kvinnor som bör omfattas av skyldigheten att göra en skade- och dödsfallsutredning. Direktivet slår inte fast att varje mord ska utredas.",
-        "cites": ["HEB1113"]
-      },
-      {
-        "text": "Direktivet innehåller inget lagförslag. Utredaren ska analysera om lagen om utredningar för att förebygga vissa skador och dödsfall är ändamålsenlig, och uppdraget slutredovisas senast den 3 september 2029.",
+        "text": "Utredaren ska redovisa uppdraget senast den 3 september 2029. Före det finns inget förslag om att tillsätta kommissioner efter varje mord på en kvinna.",
         "cites": ["HEB1113"]
       }
     ],

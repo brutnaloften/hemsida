@@ -104,20 +104,10 @@
       "by": "ai",
       "execution": {
         "positive": {
-          "text": "Två statliga utredningar har lämnat betänkanden i december 2026. Den från 16 december går igenom hela vattenförvaltningen. Den föreslår bland annat att kommunernas roll förtydligas och att samverkan vid omprövningen av vattenkraftens miljövillkor begränsas till en översyn av statusklassificeringen. Det knyter an till löftet, som kopplar översynen till vattenkraftens miljöanpassning. Utredningen beskriver här hur dagens system fungerar.",
-          "quote": {
-            "text": "Som vi har beskrivit i bland annat avsnitt 11.5.3 innebär den nuvarande svenska regleringen i stället att mycket stor vikt läggs vid administrativt arbete med att fastställa normer för varje vattenförekomst, inte sällan utifrån ett bristfälligt underlag. Samtidigt är kopplingen till de åtgärder som krävs för att uppnå normerna både svag och oklar.",
-            "source": "HEB370d2",
-            "by": "Utredningen i betänkandet från 16 december 2026"
-          }
+          "text": "Efter att löftet gavs den 3 juli 2026 har två statliga utredningar lämnats i december. Betänkandet från den 16 december går igenom vattenförvaltningen i stort. Det föreslår bland annat att kommunernas roll förtydligas och att samverkan vid omprövning av vattenkraftens miljövillkor ändras så att den gäller en översyn av statusklassificeringen."
         },
         "negative": {
-          "text": "Betänkandet från 8 december 2026 gäller en avgränsad del av vattenförvaltningen, nämligen vattenmiljökrav i Natura 2000-områden. Utredningen skriver att förslaget bara gäller ytvatten, så grundvatten ligger utanför. Det är därmed smalare än löftet om att se över vattenförvaltningen som helhet.",
-          "quote": {
-            "text": "Utredningens förslag innebär att de krav på ytvattenmiljöns kvalitet som behövs för att tillgodose bevarandemålens ekologiska behov inte längre ska regleras genom miljökvalitetsnormer.",
-            "source": "HEB371",
-            "by": "Utredningen i betänkandet från 8 december 2026"
-          }
+          "text": "Utredningen från den 8 december rör bara vattenmiljökrav i Natura 2000-områden, alltså en avgränsad del av vattenförvaltningen. Dess förslag gäller dessutom ytvatten, så särskilda kvalitetskrav för grundvatten ligger utanför förslaget."
         }
       }
     },
@@ -136,29 +126,25 @@
     "model": "claude-sonnet-5-5",
     "done": [
       {
-        "text": "En statlig utredning har gått igenom hur vattendirektivet genomförs i Sverige och lämnat förslag som ska ge enklare prövning. Den utgår från hur vattenförvaltningen fungerar i dag.",
+        "text": "Utredningen SOU 2026:70 går igenom vattenförvaltningen i stort och föreslår bland annat att kommunernas roll inom vattenförvaltningen förtydligas.",
+        "cites": ["HEB370d2", "HEB370"]
+      },
+      {
+        "text": "SOU 2026:70 föreslår att samverkan vid omprövning av vattenkraftens miljövillkor ska avse statusklassificeringen. Översynen av miljökvalitetsnormerna i samverkan slopas.",
         "cites": ["HEB370", "HEB370d2"]
       },
       {
-        "text": "Utredningen föreslår att kravet på god status för vattenförekomster slås fast på förordningsnivå. Den vill också förtydliga kommunernas roll i vattenförvaltningen.",
-        "cites": ["HEB370d2"]
-      },
-      {
-        "text": "Utredningen föreslår att samverkan vid omprövning av vattenkraft inte längre ska omfatta en översyn av miljökvalitetsnormerna. Samverkan ska gälla statusklassificeringen.",
-        "cites": ["HEB370", "HEB370d2"]
-      },
-      {
-        "text": "En andra utredning har granskat hur vattenmiljökrav för Natura 2000-områden genomförs. Den föreslår att kraven på ytvattnets kvalitet anges i bevarandeplaner i stället för i miljökvalitetsnormer.",
+        "text": "SOU 2026:71 föreslår att krav på ytvattenkvalitet i Natura 2000-områden anges i bevarandeplaner i stället för i miljökvalitetsnormer.",
         "cites": ["HEB371"]
       }
     ],
     "remaining": [
       {
-        "text": "Dokumenten innehåller förslag till nya regler men visar inget beslut om att ändra vattenförvaltningen. Ingen regeländring framgår av dem.",
+        "text": "SOU 2026:70 och SOU 2026:71 lämnar förslag till ändrade regler. Någon av utredningarna är inte ett beslut om ändrad lagstiftning eller ändrade förordningar.",
         "cites": ["HEB370", "HEB371"]
       },
       {
-        "text": "Utredningen om Natura 2000 föreslår regler för ytvatten och omfattar inte grundvatten. Där kan särskilda kvalitetskrav fastställas på nuvarande sätt.",
+        "text": "Förslaget i SOU 2026:71 gäller ytvatten. Särskilda kvalitetskrav för grundvatten i Natura 2000-områden omfattas inte av det.",
         "cites": ["HEB371"]
       }
     ],

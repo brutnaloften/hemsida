@@ -114,15 +114,15 @@
       "by": "ai",
       "execution": {
         "positive": {
-          "text": "Regeringen tillsatte i juni 2023 en utredning om hur tillståndsprövningen enligt miljöbalken kan förenklas och förkortas. Regeringen har aviserat en ny myndighet för miljöprövning i budgetpropositionen för 2026 och beslutat om direktiv för en organisationskommitté som ska förbereda den. I september 2026 gav regeringen en särskild utredare i uppdrag att analysera mark- och miljödomstolarnas roll i den reformerade miljöprövningen. I december 2026 lades tre utredningar fram om enklare prövning av vattenverksamheter, vattendirektivet och omprövning av industriutsläpp.",
+          "text": "Regeringen gav i september 2026 ett direktiv om hur mark- och miljödomstolarnas roll och processregler ska anpassas till en reformerad miljöprövning. I december 2026 kom dessutom två utredningar, en om enklare prövning av vattenverksamheter och en om enklare omprövning av industriutsläpp. Båda rör prövning enligt miljöbalken.",
           "quote": {
-            "text": "Regeringen har under mandatperioden dessutom initierat ett omfattande reformarbete i syfte att förenkla och förkorta processerna samtidigt som ett högt miljöskydd upprätthålls.",
+            "text": "Det finns därmed ett behov av att se över de processuella regelverk som mark- och miljödomstolarna har att tillämpa och anpassa dessa till domstolarnas nya roll för att prövningen ska bli så effektiv som möjligt, i syfte att ge reformen fullt genomslag.",
             "source": "HEB1109",
             "by": "Regeringen i direktivet i september 2026"
           }
         },
         "negative": {
-          "text": "Direktivet från september 2026 gäller mark- och miljödomstolarnas roll och de processregler de tillämpar, alltså en del av löftet. Syftet beskrivs som en effektiv och rättssäker prövning, och direktivet nämner inte någon halvering av tiden. De tre utredningarna från december 2026 rör vattenverksamheter, vattendirektivet och industriutsläpp, vilket är delar av miljöbalken och inte hela balken som löftet gäller.",
+          "text": "Löftet gäller en reform av miljöbalken så att tiden för tillståndsprocesser halveras. Direktivet i september 2026 gäller däremot mark- och miljödomstolarnas roll och processregler, och de två utredningarna i december 2026 gäller vattenverksamheter respektive industriutsläpp. Det är delar av miljöbalken, inte hela reformen.",
           "quote": {
             "text": "Reformernas samlade konsekvenser för mark- och miljödomstolarna har dock inte belysts i tillräcklig utsträckning i det tidigare utredningsarbetet.",
             "source": "HEB1109",
@@ -168,18 +168,27 @@
     "date": "2026-12-26",
     "by": "ai",
     "model": "claude-sonnet-5-5",
-    "done": [],
+    "done": [
+      {
+        "text": "Regeringen beslutade i september 2026 ett utredningsuppdrag om mark- och miljödomstolarnas roll i en reformerad miljöprövning, för att prövningen ska bli effektiv och rättssäker.",
+        "cites": ["HEB1109"]
+      },
+      {
+        "text": "En utredning överlämnade i december 2026 betänkandet om ett förbättrat genomförande av vattendirektivet, med förslag om enklare prövning.",
+        "cites": ["HEB370", "HEB370d2"]
+      },
+      {
+        "text": "En utredning överlämnade i december 2026 betänkandet om enkel omprövning av industriutsläppsverksamheter i den nya miljöprövningsprocessen.",
+        "cites": ["HEB372"]
+      }
+    ],
     "remaining": [
       {
-        "text": "Dokumenten innehåller inget beslutat krav som kortar tiden för tillståndsprocesser jämfört med läget när löftet gavs. De beskriver utredningsuppdrag och förslag.",
-        "cites": ["HEB1109", "HEB370", "HEB372"]
+        "text": "Direktivet ger en utredare i uppdrag att analysera och föreslå förändringar, men det innehåller inget beslut om att ändra miljöbalken. Tiden för tillståndsprocesser är därmed inte ändrad.",
+        "cites": ["HEB1109"]
       },
       {
-        "text": "Utredningarna om vattenverksamheter och industriutsläpp gäller delar av miljöbalken. Förslagen halverar inte tiden för tillståndsprocesser i miljöbalken som helhet.",
-        "cites": ["HEB370", "HEB372"]
-      },
-      {
-        "text": "Uppdraget till utredaren gäller mark- och miljödomstolarnas roll och processregler. Det tar inte upp hur målkonflikter mellan lokal miljöpåverkan och stor klimatnytta ska hanteras.",
+        "text": "Direktivet om mark- och miljödomstolarna anger inget mål om att halvera tiden för tillståndsprocesser. Det talar om att förenkla och förkorta processerna.",
         "cites": ["HEB1109"]
       }
     ],

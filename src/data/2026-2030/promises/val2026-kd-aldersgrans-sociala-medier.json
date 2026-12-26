@@ -79,7 +79,7 @@
       "by": "ai",
       "execution": {
         "positive": {
-          "text": "Regeringen har satt igång arbetet med löftet. Den beslutade den 9 oktober 2025 om kommittédirektiv till en utredning om en åldersgräns till skydd för barns hälsa och trygghet i digitala miljöer. Den 22 oktober 2026 beslutade regeringen om tilläggsdirektiv till samma utredning, som nu ska redovisa sitt uppdrag senast den 31 december 2026. Utredningen hanterar alltså just den åldersgräns på sociala medier som Kristdemokraterna lovade i valmanifestet."
+          "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Enligt direktivet ska uppdraget redovisas senast den 31 december 2026. Utredningen arbetar alltså med den åldersgräns som löftet gäller."
         }
       }
     },
@@ -98,17 +98,13 @@
     "model": "claude-sonnet-5-5",
     "done": [
       {
-        "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Utredningen ska redovisa senast den 31 december 2026 i stället för den 14 november 2026.",
+        "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Direktivet flyttar redovisningen från den 14 november 2026 till den 31 december 2026.",
         "cites": ["HEB1123"]
       }
     ],
     "remaining": [
       {
-        "text": "Direktivet innehåller inget förslag om en åldersgräns. Det anger ingen ålder och ingen lagändring, och det ändrar inte reglerna för sociala medier.",
-        "cites": ["HEB1123"]
-      },
-      {
-        "text": "Direktivet tar inte upp stöd till föräldrar att säga nej, som löftet också nämner.",
+        "text": "Tilläggsdirektivet innehåller inget förslag om vilken åldersgräns som ska gälla och ingen lag som inför en åldersgräns. Det reglerar utredningens tid för redovisning.",
         "cites": ["HEB1123"]
       }
     ],

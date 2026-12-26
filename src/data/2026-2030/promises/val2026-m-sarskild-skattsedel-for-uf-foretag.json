@@ -79,37 +79,37 @@
       "by": "ai",
       "promise": {
         "positive": {
-          "text": "Regeringen skriver i utredningsdirektivet att ett förenklat förfarande kan göra det lättare att sälja tjänster i UF-företag. Idag kan kunden bli skyldig att göra skatteavdrag, betala arbetsgivaravgifter och lämna kontrolluppgift. Det avskräcker enligt utredningen vissa gymnasieskolor från UF-företag inom tjänstesektorn, till exempel inom VVS, bygg och el. Moderaterna tar upp en särskild skattsedel i sitt valmanifest som en del av arbetet för minskat regelkrångel.",
+          "text": "Utredningen i Ds 2026:21 beskriver att dagens regler avskräcker övningsföretag från att sälja tjänster. Kunden kan bli skyldig att göra skatteavdrag, betala arbetsgivaravgifter och lämna kontrolluppgift. Det drabbar enligt utredningen särskilt yrkesprogram som bygg, el och VVS, där eleverna ofta vill driva eget företag senare.",
           "quote": {
-            "text": "Om UF- företagets bolagsmän själv sköter administrationen av preliminärskatten och socialavgifter skulle dock den administrativa bördan för potentiella kunder minska och efterfrågan på UF-företag inom tjänstesektorn kan förväntas öka.",
+            "text": "Enligt UF gör nuvarande skatteregler det nästan omöjligt att driva ett UF-företag inom tjänstesektorn.",
             "source": "HEB421",
-            "by": "Regeringen i utredningens direktiv"
+            "by": "Utredningen i Ds 2026:21, om Ung Företagsamhets syn"
           }
         },
         "negative": {
-          "text": "Utredningen bedömer att en särskild skattsedel får begränsad räckvidd. Antalet UF-företagare väntas inte öka markant, och elever som bara säljer varor har ingen nytta av den. Utredningen skriver också att förfarandet ger eleven ett större eget personligt ansvar, och att vissa elever därför kan föredra de vanliga reglerna.",
+          "text": "Utredningen i Ds 2026:21 räknar med att nyttan blir begränsad. Elever som bara säljer varor har ingen nytta av ett särskilt förfarande, och reglerna är frivilliga. Eleven tar dessutom över ansvaret för att betala in skatt och avgifter, vilket kan göra att somliga väljer bort det.",
           "quote": {
-            "text": "Det är viktigt att beakta att de övningsföretagare som bara tänker sälja varor, inte tjänster, rimligen inte kommer att ansöka eftersom de inte har någon nytta av det särskilda förfarandet. Reglerna är dessutom frivilliga.",
+            "text": "Vissa elever som säljer tjänster kanske föredrar det ordinarie skatteinbetalningsförfarandet eftersom det förenklade förfarandet innebär ett större eget personligt ansvar för eleven.",
             "source": "HEB421",
-            "by": "Utredningen i departementsskrivelsen"
+            "by": "Utredningen i Ds 2026:21"
           }
         }
       },
       "execution": {
         "positive": {
-          "text": "Regeringen lät i november 2026 ta fram en departementspromemoria med förslag om ett förenklat skatteförfarande för övningsföretag. Eleverna ska kunna ansöka om en ny form av debiterad preliminärskatt, kallad ÖA-skatt, som efterliknar F-skatt så långt det är möjligt. Förslaget omfattar företag motsvarande dagens UF-företag och dessutom sommarlovsföretag. Det svarar mot löftet om en särskild skattsedel för UF-företag.",
+          "text": "Regeringen lät ta fram departementspromemorian Ds 2026:21, som är daterad den 19 november 2026. Den föreslår en ny form av debiterad preliminärskatt, ÖA-skatt, för unga i övningsföretag. Den som godkänns betalar själv in preliminärskatt och socialavgifter, och kunden gör inget skatteavdrag.",
           "quote": {
-            "text": "Med den avgränsning av begreppet som utredningen har valt kommer övningsföretag motsvarande dagens UF-företag att omfattas. Även sommarlovsföretag och liknande kommer att omfattas.",
+            "text": "Regelverket bör efterlikna F-skatt så långt det är möjligt och lämpligt.",
             "source": "HEB421",
-            "by": "Utredningen i departementsskrivelsen"
+            "by": "Utredningen i Ds 2026:21"
           }
         },
         "negative": {
-          "text": "Förslaget är utformat som en ny form av debiterad preliminärskatt, ÖA-skatt, och inte som en skattsedel med samma namn eller ställning som F-skatt. Det gäller ersättning för tjänster som övningsföretaget fakturerar. Det är frivilligt för eleven, och med enstaka undantag kan bara den som är 16–20 år godkännas. Löftet nämner inga sådana avgränsningar.",
+          "text": "Förslaget gäller bara den som ansöker och blir godkänd, och med enstaka undantag bara personer mellan 16 och 20 år. Det är alltså ett valbart förfarande för den enskilde och inte en skattsedel som alla UF-företag automatiskt får.",
           "quote": {
-            "text": "Nedan lämnas förslag om att unga som deltar i övningsföretag ska kunna ansöka om godkännande för en ny form av debiterad preliminärskatt, ÖA-skatt, och få ansvara för inbetalningen av denna och socialavgifter avseende ersättning för tjänster som övningsföretaget fakturerar sina kunder.",
+            "text": "Om den unge inte ansöker om att få tillämpa det särskilda regelverket, eller ansökan inte blir godkänd, gäller alltså vanliga skatteförfaranderegler.",
             "source": "HEB421",
-            "by": "Utredningen i departementsskrivelsen"
+            "by": "Utredningen i Ds 2026:21"
           }
         }
       }
@@ -147,21 +147,21 @@
     "model": "claude-sonnet-5-5",
     "done": [
       {
-        "text": "Departementsskrivelsen föreslår en ny form av debiterad preliminärskatt, ÖA-skatt, som liknar F-skatt. Unga i övningsföretag som säljer tjänster kan ansöka och själva betala in skatt och socialavgifter.",
+        "text": "Promemorian Ds 2026:21 föreslår att unga i övningsföretag, bland annat UF-företag, kan ansöka om en ny form av debiterad preliminärskatt, ÖA-skatt, som liknar F-skatt.",
         "cites": ["HEB421"]
       },
       {
-        "text": "Förslaget omfattar övningsföretag motsvarande dagens UF-företag, och även sommarlovsföretag och liknande. Kunden ska inte göra skatteavdrag på ersättning till den som är godkänd för ÖA-skatt.",
+        "text": "Promemorian föreslår att eleverna själva ska betala in sin preliminärskatt och sina socialavgifter för ersättning för tjänster. Då görs inget skatteavdrag när kunden betalar.",
         "cites": ["HEB421"]
       }
     ],
     "remaining": [
       {
-        "text": "Dokumentet innehåller ett förslag om ÖA-skatt. Det visar inget fattat beslut om att införa en särskild skattsedel för UF-företag, så i dag gäller de vanliga skattereglerna för UF-företag.",
+        "text": "Promemorian innehåller förslag. Ingen lag om ÖA-skatt eller någon annan särskild skattsedel för UF-företag är beslutad av riksdagen.",
         "cites": ["HEB421"]
       },
       {
-        "text": "Reglerna är tänkta som valbara. Elever som inte ansöker, eller vars ansökan inte godkänns, omfattas av vanliga skatteförfaranderegler.",
+        "text": "Förslaget gör ÖA-skatt valbar för eleven. Den som inte ansöker, eller inte blir godkänd, omfattas av de vanliga skattereglerna.",
         "cites": ["HEB421"]
       }
     ],

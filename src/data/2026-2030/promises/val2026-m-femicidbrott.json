@@ -77,12 +77,40 @@
     },
     "perspectives": {
       "by": "ai",
-      "execution": {
+      "promise": {
         "positive": {
-          "text": "Regeringen beslutade i september 2026 direktiv till en utredning om förstärkta åtgärder mot mäns våld mot kvinnor. I direktivet tar regeringen upp ett särskilt femicidbrott för uppsåtligt dödande av flickor och kvinnor, vilket är samma åtgärd som valmanifestet nämner. Regeringen skriver att begreppet femicid kan göra det enklare att följa utvecklingen av dödligt våld mot kvinnor över tid."
+          "text": "Regeringen skriver i direktivet från september 2026 att ett särskilt femicidbrott skulle synliggöra dödande av kvinnor tydligare i lagen. Begreppet skulle göra det enklare att följa utvecklingen över tid och att se riskfaktorer och systembrister.",
+          "quote": {
+            "text": "Exempelvis skulle en utökad användning av begreppet femicid kunna bidra till en bredare förståelse av dödligt våld mot kvinnor, genom att det blir enklare att följa utvecklingen av sådant våld över tid och att riskfaktorer, systembrister och behov av stärkt samordning därigenom kan bli lättare att identifiera.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
         },
         "negative": {
-          "text": "Valmanifestet lovar att införa brottsrubriceringen femicidbrott. Direktivet är formulerat mer öppet än så. Regeringen skriver att det finns anledning att överväga om dödande av flickor eller kvinnor ska synliggöras genom ett särskilt femicidbrott, och direktivet innehåller inget beslut om att brottet ska införas. Frågan är dessutom en av flera i ett bredare uppdrag om mäns våld mot kvinnor."
+          "text": "Regeringen beskriver i direktivet att mord och dråp i dag regleras könsneutralt och att det följer brottsbalkens systematik. Ett särskilt brott för dödande av kvinnor skulle skilja sig från den ordningen, och därför ska utredaren väga för- och nackdelar.",
+          "quote": {
+            "text": "Bestämmelserna är könsneutrala till sin utformning, dvs. könet på de inblandade personerna saknar betydelse för bestämmelsernas tillämpning. En sådan utformning ligger i linje med den könsneutrala systematik som brottsbalken i övrigt, med undantag för brotten grov kvinnofridskränkning och barnadråp, bygger på.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade i direktiv den 3 september 2026 att en utredare ska ta upp frågan om ett särskilt femicidbrott för dödande av kvinnor. Direktivet utgår från att begreppet kan göra dödligt våld mot kvinnor lättare att följa och förstå.",
+          "quote": {
+            "text": "Exempelvis skulle en utökad användning av begreppet femicid kunna bidra till en bredare förståelse av dödligt våld mot kvinnor, genom att det blir enklare att följa utvecklingen av sådant våld över tid och att riskfaktorer, systembrister och behov av stärkt samordning därigenom kan bli lättare att identifiera.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet formulerar frågan som en prövning: regeringen skriver att det finns anledning att överväga ett femicidbrott. Valmanifestet lovar i stället att brottsrubriceringen ska införas.",
+          "quote": {
+            "text": "Det finns emellertid anledning att överväga om uppsåtligt dödande av flickor eller kvinnor bör synliggöras i ännu högre utsträckning i strafflagstiftningen, genom införandet av ett särskilt femicidbrott.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
         }
       }
     },
@@ -99,18 +127,23 @@
     "date": "2026-12-26",
     "by": "ai",
     "model": "claude-sonnet-5-5",
-    "done": [],
+    "done": [
+      {
+        "text": "Regeringen har utfärdat ett utredningsdirektiv. Utredaren ska överväga om uppsåtligt dödande av flickor och kvinnor ska synliggöras genom ett särskilt femicidbrott.",
+        "cites": ["HEB1113"]
+      }
+    ],
     "remaining": [
       {
-        "text": "Dokumenten ändrar ingenting i lagen jämfört med läget när löftet gavs. Dödligt våld mot kvinnor regleras av de könsneutrala brotten mord och dråp, och något femicidbrott finns inte.",
+        "text": "Direktivet beslutar inte om något femicidbrott. Mord och dråp i brottsbalken är könsneutrala, och ingen lag om ett särskilt brott för dödligt våld mot kvinnor finns i dokumentet.",
         "cites": ["HEB1113"]
       },
       {
-        "text": "Direktivet säger att det finns anledning att överväga ett särskilt femicidbrott. Det innehåller inget beslut om att införa brottet.",
+        "text": "Direktivet säger att utredaren ska överväga ett femicidbrott. Det lovar inte att brottet införs.",
         "cites": ["HEB1113"]
       },
       {
-        "text": "Uppdraget till utredaren ska redovisas senast den 3 september 2029. Det är även slutredovisningen av uppdraget.",
+        "text": "Uppdraget om att förebygga och bekämpa mäns våld mot kvinnor ska redovisas senast den 3 september 2029. Direktivet anger ingen tidpunkt för en proposition.",
         "cites": ["HEB1113"]
       }
     ],
