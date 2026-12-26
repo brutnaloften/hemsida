@@ -75,14 +75,6 @@
       ],
       "cites": ["valmanifest-2026-kd", "HEB1123"]
     },
-    "perspectives": {
-      "by": "ai",
-      "execution": {
-        "positive": {
-          "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Enligt direktivet ska uppdraget redovisas senast den 31 december 2026. Utredningen arbetar alltså med den åldersgräns som löftet gäller."
-        }
-      }
-    },
     "ideology": {
       "by": "ai",
       "liberalism": "En liberal läsning lägger vikt vid individens frihet och vid att barn behöver skydd mot skadliga algoritmer. Spänningen ligger i att en gräns som staten sätter också begränsar valfriheten för både barn och föräldrar.",
@@ -96,15 +88,14 @@
     "date": "2026-12-26",
     "by": "ai",
     "model": "claude-sonnet-5-5",
-    "done": [
-      {
-        "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Direktivet flyttar redovisningen från den 14 november 2026 till den 31 december 2026.",
-        "cites": ["HEB1123"]
-      }
-    ],
+    "done": [],
     "remaining": [
       {
-        "text": "Tilläggsdirektivet innehåller inget förslag om vilken åldersgräns som ska gälla och ingen lag som inför en åldersgräns. Det reglerar utredningens tid för redovisning.",
+        "text": "Tilläggsdirektivet innehåller inget förslag om själva åldersgränsen för sociala medier. Det ändrar utredningens redovisningsdatum till den 31 december 2026.",
+        "cites": ["HEB1123"]
+      },
+      {
+        "text": "Tilläggsdirektivet är ingen lag och inför ingen åldersgräns. Det handlar om när utredningen om en åldersgräns på sociala medier ska redovisa sitt uppdrag.",
         "cites": ["HEB1123"]
       }
     ],

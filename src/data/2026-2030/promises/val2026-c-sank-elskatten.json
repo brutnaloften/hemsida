@@ -79,15 +79,15 @@
       "by": "ai",
       "promise": {
         "positive": {
-          "text": "Centerpartiet skriver i sitt valmanifest att lägre elskatt ingår i ett paket för att sänka hushållens elkostnader. Partiet kopplar det till en pressad vardagsekonomi, där många hushåll upplever att el och boende tär på plånboken.",
+          "text": "Centerpartiet skriver i sitt valmanifest att vardagen har blivit dyrare och att el, mat och boende gröper hål i hushållens plånböcker. Sänkt elskatt är en av tre åtgärder på elkostnaderna, vid sidan av bromsade elnätsavgifter och pausade effektavgifter.",
           "quote": {
-            "text": "Sänk kostnaderna på el. Bromsa höjningarna av elnätsavgifterna, pausa effektavgifterna och sänk elskatten. På så vis kommer de orimliga elkostnaderna kunna dämpas och fler människor få mer pengar i plånboken.",
+            "text": "Bromsa höjningarna av elnätsavgifterna, pausa effektavgifterna och sänk elskatten. På så vis kommer de orimliga elkostnaderna kunna dämpas och fler människor få mer pengar i plånboken.",
             "source": "valmanifest-2026-c",
             "by": "Partiets valmanifest"
           }
         },
         "negative": {
-          "text": "Naturskyddsföreningen och Statens energimyndighet avstyrker i remissen regeringens förslag om lägre elskatt. Energimyndigheten menar också att en slopad indexering ger sänkta reala elkostnader över tid, och förordar ett aktivt beslut om skattenivån.",
+          "text": "Regeringen redovisar i propositionen att flera remissinstanser avstyrkte promemorian om att slopa indexeringen av elskatten. De pekar på att skatten har betydelse för energieffektiviseringen. Statens energimyndighet påpekar också att slopad indexering sänker de reala elkostnaderna över tid.",
           "quote": {
             "text": "Naturskyddsföreningen och Statens energimyndighet avstyrker förslaget. Båda dessa nämner elskattens betydelse för att nå målen om energieffektivisering, något som även Naturvårdsverket tar upp.",
             "source": "HE0334",
@@ -96,21 +96,8 @@
         }
       },
       "execution": {
-        "positive": {
-          "text": "Regeringen beslutade den 21 december 2026 en proposition som sänker energiskatten på el till 36,0 öre per kilowattimme från den 1 februari 2027, jämfört med den uppräknade nivån på 36,2 öre. För ett hushåll med 20 000 kilowattimmar blir kostnaden 44 kronor lägre under 2027 jämfört med den uppräknade nivån.",
-          "quote": {
-            "text": "Förslaget leder till att skattebeloppet från och med den 1 februari 2027 sänks med 0,2 öre per kilowattimme, jämfört med det skattebelopp som gäller från och med den 1 januari 2027.",
-            "source": "HE0334",
-            "by": "Regeringen i propositionen"
-          }
-        },
         "negative": {
-          "text": "Regeringens förslag sänker skatten med 0,2 öre jämfört med den uppräknade nivån på 36,2 öre, men det är samma nivå som när löftet gavs, 36,0 öre per kilowattimme. Jämfört med läget när löftet gavs ändras alltså inte elskatten.",
-          "quote": {
-            "text": "Därmed ska skattesatsen 36,2 öre per kilowattimme gälla från och med den 1 januari 2027, vilket är en högre skattesats än 36,0 öre per kilowattimme som har gällt sedan den 1 januari 2026.",
-            "source": "HE0334",
-            "by": "Regeringen i propositionen"
-          }
+          "text": "Regeringen föreslår i propositionen i december 2026 att energiskatten på el sätts till 36,0 öre per kilowattimme. Det är samma nivå som när löftet gavs, så nivån ändras inte jämfört med läget när löftet gavs. Sänkningen med 0,2 öre gäller bara jämfört med den uppräknade nivån på 36,2 öre."
         }
       }
     },
@@ -133,7 +120,7 @@
         {
           "value": "0,10",
           "unit": "mdkr",
-          "text": "Hushållens samlade skattekostnader för energiskatt och moms på el bedöms bli lägre 2027 jämfört med gällande regler.",
+          "text": "Hushållens samlade skattekostnader för energiskatt och moms på el bedöms bli lägre 2027 jämfört med den uppräknade nivån.",
           "quote": "hushållens skattekostnader, avseende energiskatt på el och mervärdesskatt, bli 0,10 miljarder kronor lägre 2027 jämfört med gällande regler"
         }
       ],
@@ -159,11 +146,15 @@
     "done": [],
     "remaining": [
       {
-        "text": "Propositionen ändrar inte elskatten jämfört med nivån när löftet gavs. Skattesatsen blir 36,0 öre per kilowattimme, samma nivå som under 2026.",
+        "text": "Propositionen ändrar inte elskatten jämfört med nivån när löftet gavs. Skattesatsen 36,0 öre per kilowattimme är samma nivå som under 2026.",
         "cites": ["HE0334"]
       },
       {
-        "text": "Propositionen föreslår ingen skattesats lägre än 36,0 öre per kilowattimme, trots att Företagarna och Svenskt Näringsliv efterfrågar en större generell sänkning av elskatten.",
+        "text": "Sänkningen från 36,2 till 36,0 öre per kilowattimme gäller jämfört med den uppräknade nivån för 2027. Den ger samma nivå som under 2026, inte en lägre.",
+        "cites": ["HE0334"]
+      },
+      {
+        "text": "Flera remissinstanser, bland andra Svenskt Näringsliv och Villaägarnas riksförbund, efterfrågar en större generell sänkning av elskatten. Propositionen innehåller ingen sådan sänkning.",
         "cites": ["HE0334"]
       }
     ],

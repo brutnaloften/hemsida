@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   absenceWarnings,
   flatten,
+  hasDelivery,
   hasStorablePair,
   isEmptyAnswer,
   perspectiveProblems,
@@ -420,6 +421,80 @@ describe('the new side rules', () => {
         .join(' '),
     ).toMatch(/compared with what/);
     expect(perspectiveProblems({ ...cut, net_change: 'none' }, ctx()).length).toBeGreaterThan(0);
+  });
+});
+
+describe('the positive execution side', () => {
+  const NEGATIVE =
+    'Regeringen föreslår i propositionen 36,0 öre per kilowattimme, jämfört med den uppräknade nivån, och det är samma nivå som när löftet gavs, så skatten ändras inte jämfört med det läget.';
+
+  it('is left out when the level does not move from the starting point', () => {
+    const withPositive = raw({ execution_negative: side({ text: NEGATIVE }) });
+    for (const [r, c] of [
+      [{ ...withPositive, net_change: 'none' }, ctx()],
+      [withPositive, { ...ctx(), netChange: 'none' as const }],
+    ] as const) {
+      expect(
+        perspectiveProblems(r, c)
+          .filter((p) => p.side === 'execution_positive')
+          .map((p) => p.problem)
+          .join(' '),
+      ).toMatch(/net_change is none: .*leave execution_positive empty/);
+    }
+    expect(renderPerspectivesPrompt({ ...ctx(), netChange: 'none' })).toMatch(
+      /lämna execution_positive tom/,
+    );
+    expect(PERSPECTIVES_INSTRUCTIONS).toMatch(
+      /Är net_change "none"[^\n]*positiva sidan om genomförandet tom/,
+    );
+  });
+
+  it('stores the negative side alone, which the schema accepts', () => {
+    const r = raw({
+      execution_positive: none,
+      execution_negative: side({ text: NEGATIVE }),
+      net_change: 'none',
+    });
+    expect(perspectiveProblems(r, ctx())).toEqual([]);
+    const stored = toPerspectives(r);
+    expect(stored?.execution).toEqual({ negative: { text: NEGATIVE } });
+  });
+
+  it('is left out when the only new document gives an inquiry more time', () => {
+    const title =
+      'Tilläggsdirektiv till Utredningen om en åldersgräns på sociala medier (S 2025:11)';
+    const text = `Dir. 2026:123 ${title} 2026-10-22\nFörlängd tid för uppdraget\nUtredningstiden förlängs. Uppdraget ska i stället redovisas senast den 31 december 2026.`;
+    const p = promiseSchema.parse({
+      ...promise,
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'HEB1123',
+          designation: 'Dir. 2026:123',
+          title,
+          date: '2026-10-22',
+          url: 'https://data.riksdagen.se/dokument/HEB1123.html',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+    });
+    const c: AnalysisContext = {
+      ...ctx(),
+      promise: p,
+      documents: [
+        { id: 'HEB1123', kind: 'dir', label: 'Dir. 2026:123', fullText: text, passages: text },
+      ],
+    };
+    expect(hasDelivery(c)).toBe(false);
+    expect(hasDelivery(ctx())).toBe(true);
+    expect(
+      perspectiveProblems(raw(), c)
+        .map((x) => x.problem)
+        .join(' '),
+    ).toMatch(/a deadline extension is not delivery/);
+    expect(renderPerspectivesPrompt(c)).toMatch(/Inget dokument efter löftet levererar/);
+    expect(perspectiveProblems(raw({ execution_positive: none }), c)).toEqual([]);
   });
 });
 

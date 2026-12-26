@@ -8,7 +8,7 @@ import {
   unsupportedNumbers,
   yearsIn,
 } from './checks.ts';
-import { impactPassages, type AnalysisContext } from './material.ts';
+import { impactPassages, isDeadlineOnlyDirective, type AnalysisContext } from './material.ts';
 import {
   flattenOverview,
   overviewJudge,
@@ -557,5 +557,90 @@ describe('rules from the first sample review', () => {
     expect(sectionsOf({ ...r, net_change: 'none' }).some((p) => p.section === 'meaning')).toBe(
       true,
     );
+  });
+});
+
+// A tilläggsdirektiv that only moves the reporting date (Dir. 2026:123 in the KD social-media sample).
+const EXTENSION_TITLE =
+  'Tilläggsdirektiv till Utredningen om en åldersgräns på sociala medier (S 2025:11)';
+const EXTENSION_TEXT = `Dir. 2026:123 ${EXTENSION_TITLE} 2026-10-22
+Förlängd tid för uppdraget
+Regeringen beslutade den 9 oktober 2025 kommittédirektiv om en åldersgräns till skydd för barns hälsa och trygghet i digitala miljöer (dir. 2025:91). Uppdraget skulle enligt direktiven redovisas senast den 14 november 2026.
+Utredningstiden förlängs. Uppdraget ska i stället redovisas senast den 31 december 2026.`;
+const extension = {
+  kind: 'dir',
+  dok_id: 'HEB1123',
+  designation: 'Dir. 2026:123',
+  title: EXTENSION_TITLE,
+  date: '2026-10-22',
+  url: 'https://data.riksdagen.se/dokument/HEB1123.html',
+  relevance: 'partial',
+  note: null,
+};
+
+describe('a directive that only extends an inquiry', () => {
+  it('is told apart from one that also changes the remit', () => {
+    expect(isDeadlineOnlyDirective(extension, EXTENSION_TEXT)).toBe(true);
+    expect(
+      isDeadlineOnlyDirective(
+        extension,
+        EXTENSION_TEXT.replace(
+          'Förlängd tid för uppdraget',
+          'Utvidgning av och förlängd tid för uppdraget',
+        ),
+      ),
+    ).toBe(false);
+    expect(
+      isDeadlineOnlyDirective(
+        extension,
+        `${EXTENSION_TEXT}\nUtredaren får nu i uppdrag att föreslå en lag.`,
+      ),
+    ).toBe(false);
+    expect(
+      isDeadlineOnlyDirective(extension, `${EXTENSION_TEXT}\n${'Bakgrund. '.repeat(200)}`),
+    ).toBe(false);
+    expect(
+      isDeadlineOnlyDirective(
+        { ...extension, title: 'Kommittédirektiv om en åldersgräns' },
+        EXTENSION_TEXT,
+      ),
+    ).toBe(false);
+    expect(isDeadlineOnlyDirective({ ...extension, kind: 'prop' }, EXTENSION_TEXT)).toBe(false);
+  });
+
+  it('is never a done line on its own', () => {
+    const p = {
+      ...promise,
+      evidence: [...promise.evidence, extension] as typeof promise.evidence,
+    };
+    const c = ctx({
+      promise: p,
+      documents: [
+        ...ctx().documents,
+        {
+          id: 'HEB1123',
+          kind: 'dir',
+          label: 'Dir. 2026:123',
+          fullText: EXTENSION_TEXT,
+          passages: EXTENSION_TEXT,
+        },
+      ],
+    });
+    const done = [
+      {
+        text: 'Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv som flyttar redovisningen till den 31 december 2026.',
+        cites: ['HEB1123'],
+      },
+    ];
+    expect(problems(progress({ done, net_change: 'not_applicable' }), c).join(' ')).toMatch(
+      /more time: a deadline extension delivers nothing/,
+    );
+    // Cited next to a document that delivers something, the line is judged on that document.
+    const withProp = [{ ...done[0]!, cites: ['HEB1123', 'HE0334'] }];
+    expect(problems(progress({ done: withProp, net_change: 'some' }), c).join(' ')).not.toMatch(
+      /deadline extension/,
+    );
+    expect(renderProgressPrompt(c)).toMatch(/ger bara utredningen längre tid: inget genomförande/);
+    expect(PROGRESS_INSTRUCTIONS).toMatch(/tilläggsdirektiv som bara ger en utredning längre tid/);
   });
 });

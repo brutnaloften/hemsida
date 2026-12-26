@@ -29,7 +29,43 @@ export const NET_CHANGE_RULE =
  * describes it; continued funding of something that already existed is not delivery either.
  */
 export const BEFORE_PROMISE_RULE =
-  'Bara det som har gjorts efter att löftet gavs räknas som genomförande. Ett beslut, ett direktiv, en överenskommelse eller pengar från före löftets datum räknas aldrig som genomförande, inte heller när ett senare dokument beskriver dem. Fortsatta pengar till något som redan fanns är inget genomförande. Dokument märkta "före löftet" får användas som bakgrund, aldrig som något som är gjort.';
+  'Bara det som har gjorts efter att löftet gavs räknas som genomförande. Ett beslut, ett direktiv, en överenskommelse eller pengar från före löftets datum räknas aldrig som genomförande, inte heller när ett senare dokument beskriver dem. Fortsatta pengar till något som redan fanns är inget genomförande, och ett tilläggsdirektiv som bara ger en utredning längre tid är inget genomförande. Dokument märkta "före löftet" får användas som bakgrund, aldrig som något som är gjort.';
+
+/**
+ * A tilläggsdirektiv that only gives an inquiry more time ("Förlängd tid för uppdraget"). Moving a
+ * reporting date delivers nothing toward what was promised, so it is never delivery. One that also
+ * widens or changes the remit ("Utvidgning av och förlängd tid", "i uppdrag att") is not caught.
+ */
+const DEADLINE_ONLY_TEXT = /förlängd tid|förlängs/iu;
+const REMIT_CHANGE =
+  /utvidg\p{L}*|utök\p{L}*|ändring\p{L}* (?:i|av)|ändrat uppdrag|utöver|i uppdrag att|ytterligare uppdrag|tilläggsuppdrag|ska (?:också|även|dessutom)/iu;
+/** Pure extensions are a few short paragraphs; a real change of remit runs far longer. */
+const DEADLINE_ONLY_MAX_CHARS = 1500;
+
+export function isDeadlineOnlyDirective(
+  e: { kind: string; title?: string },
+  fullText: string | undefined,
+): boolean {
+  return (
+    e.kind === 'dir' &&
+    /tilläggsdirektiv/iu.test(e.title ?? '') &&
+    fullText !== undefined &&
+    fullText.length <= DEADLINE_ONLY_MAX_CHARS &&
+    DEADLINE_ONLY_TEXT.test(fullText) &&
+    !REMIT_CHANGE.test(fullText)
+  );
+}
+
+/** The `dok_id`s of the promise's evidence that only extend an inquiry's time. */
+export function deadlineOnlyIds(ctx: Pick<AnalysisContext, 'promise' | 'documents'>): Set<string> {
+  const out = new Set<string>();
+  for (const e of ctx.promise.evidence) {
+    if (!isRiksdagEvidence(e)) continue;
+    const doc = ctx.documents.find((d) => d.id === e.dok_id);
+    if (isDeadlineOnlyDirective(e, doc?.fullText)) out.add(e.dok_id);
+  }
+  return out;
+}
 
 /** Material kinds that are numbers from the site's own data, not a document with text to quote. */
 export const NUMBER_KINDS = new Set(['budget', 'statistic']);
@@ -327,9 +363,12 @@ export function renderMaterial(
   for (const e of p.evidence) {
     if (!isRiksdagEvidence(e)) continue;
     const doc = ctx.documents.find((d) => d.id === e.dok_id);
+    const deadlineOnly = isDeadlineOnlyDirective(e, doc?.fullText)
+      ? ', ger bara utredningen längre tid: inget genomförande'
+      : '';
     lines.push(
       '',
-      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}${beforePromise(ctx, e.date) ? ', före löftet: bakgrund, inget genomförande' : ''}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
+      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}${beforePromise(ctx, e.date) ? ', före löftet: bakgrund, inget genomförande' : ''}${deadlineOnly}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
       doc && doc.passages
         ? renderUntrusted(`${e.designation}, id ${e.dok_id}`, doc.passages)
         : '(ingen text)',

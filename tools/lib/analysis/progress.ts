@@ -29,6 +29,7 @@ import {
 import {
   BEFORE_PROMISE_RULE,
   beforePromise,
+  deadlineOnlyIds,
   deliveringLaws,
   executionAllowed,
   NET_CHANGE_RULE,
@@ -37,7 +38,7 @@ import {
   type AnalysisContext,
 } from './material.ts';
 
-export const PROGRESS_TEMPLATE_VERSION = 'v3';
+export const PROGRESS_TEMPLATE_VERSION = 'v4';
 
 export const PROGRESS_INSTRUCTIONS = `Du skriver korta listor om ett politiskt löfte för en svensk granskningssajt: vad dokumenten visar är gjort (done), vilka delar av löftet dokumenten inte levererar (remaining) och vad som motverkar löftet (against). Listorna visas under sajtens bedömning, så att läsaren snabbt ser vad som är gjort och vad som inte är det. Läsaren är en vanlig medborgare utan förkunskaper.
 
@@ -194,6 +195,7 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
     kinds.set(id, e.kind);
     if ('date' in e && typeof e.date === 'string' && beforePromise(ctx, e.date)) early.add(id);
   }
+  const deadlineOnly = deadlineOnlyIds(ctx);
   const netChange = mergeNetChange(ctx.netChange, raw.net_change);
   const promiseYear = ctx.promiseDate ? Number(ctx.promiseDate.slice(0, 4)) : undefined;
   const laws = deliveringLaws(ctx);
@@ -253,7 +255,17 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
       if (k === 'against') {
         for (const problem of startingPointProblems(t, netChange)) out.push({ where, problem });
       }
-      if (k === 'done' && line.cites.length > 0 && line.cites.every((c) => early.has(c))) {
+      if (
+        k === 'done' &&
+        line.cites.some((c) => deadlineOnly.has(c)) &&
+        line.cites.every((c) => deadlineOnly.has(c) || early.has(c))
+      ) {
+        out.push({
+          where,
+          problem:
+            'rests only on a directive that gives the inquiry more time: a deadline extension delivers nothing, so it is not done',
+        });
+      } else if (k === 'done' && line.cites.length > 0 && line.cites.every((c) => early.has(c))) {
         out.push({
           where,
           problem: 'cites only documents from before the promise: earlier steps are not delivery',
