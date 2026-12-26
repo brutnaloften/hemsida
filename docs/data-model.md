@@ -406,6 +406,8 @@ Two optional model-written fields (bead `hemsida-jpgr`; presentation in `docs/de
 
 `done`, `remaining` and `against` hold at most four lines each; a line is `{ text, cites }`. A cite is a Riksdag `dok_id`, `budget:<anslag kod>` or `statistic:<series>` of the promise's own evidence (`progressCiteId`); agreement entries are not citable. `by` is `ai` or `human`; `model` is required for `ai`.
 
+**Which lists the site shows** (owner rule, `hemsida-144y`, `shownProgressLists` in `src/schema/progress.ts`): only when part of the promise is decided and part is not. That is a `partially_fulfilled` or `in_progress` promise with at least one `done` line citing a decided document (`DECIDED_KINDS`: `sfs`, `bet` or `budget`, relevance `full`/`partial`) and at least one `remaining` line. Klart means a part that is decided or delivered; a directive, an inquiry, a proposal or a motion is never Klart, so `done` lines that cite only such documents are not shown. Every other verdict shows no lists, `fulfilled` and `broken` included. This is a display rule on top of the schema below, which stays as it was so records written before it remain valid; the page simply does not show them. `tools/write-analysis.ts` follows it: it makes the progress call only when `progressListsPossible` holds (one of the two verdicts, with a decided document dated on or after the promise among the evidence), removes a stored `progress` record from any other promise, rejects a `done` line that cites no decided document, and stores an `in_progress` answer with an empty `done` as `omitted`.
+
 Rules enforced by the schema (`progressIssues`, `src/schema/progress.ts`):
 
 | Verdict                                              | `done`                     | `remaining` | `against` |

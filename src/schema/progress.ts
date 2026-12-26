@@ -104,6 +104,46 @@ export function progressCiteId(e: CitableEvidence): string | undefined {
 /** Verdicts with no lists: nothing has been judged, so there is nothing to list. */
 const NO_PROGRESS = new Set(['unassessed', 'no_evidence', 'not_assessable']);
 
+/**
+ * Evidence kinds that record a decided step (hemsida-144y): an issued law, a Riksdag decision
+ * (betänkande) or a decided appropriation. A directive, an inquiry, a proposal, a motion or a
+ * skrivelse is never Klart: it is a step on the way, not a part that is decided.
+ */
+export const DECIDED_KINDS: ReadonlySet<string> = new Set(['sfs', 'bet', 'budget']);
+
+/** Verdicts whose promise page shows the lists at all (hemsida-144y). */
+export const LIST_VERDICTS: ReadonlySet<string> = new Set(['partially_fulfilled', 'in_progress']);
+
+/** An evidence entry that delivers a decided part of the promise: decided kind, `full`/`partial`. */
+export function isDecidedEvidence(e: CitableEvidence): boolean {
+  return DECIDED_KINDS.has(e.kind) && (e.relevance === 'full' || e.relevance === 'partial');
+}
+
+/**
+ * The lists the promise page shows, or undefined for none (owner rule, hemsida-144y): only when
+ * part of the promise is decided and part is not. That is a `partially_fulfilled` or `in_progress`
+ * promise with at least one Klart line that cites a decided document (`isDecidedEvidence`) and at
+ * least one Återstår line. Klart lines that cite no decided document (an inquiry or a proposal) are
+ * dropped. Every other verdict gets no lists, `fulfilled` and `broken` included, so a record
+ * written under the earlier rules stays valid and simply shows nothing. Does not check staleness
+ * or `omitted`; the caller does.
+ */
+export function shownProgressLists(p: {
+  verdict: { value: string };
+  evidence: readonly CitableEvidence[];
+  progress: Pick<Progress, 'done' | 'remaining' | 'against'>;
+}): Pick<Progress, 'done' | 'remaining' | 'against'> | undefined {
+  if (!LIST_VERDICTS.has(p.verdict.value)) return undefined;
+  const decided = new Set<string>();
+  for (const e of p.evidence) {
+    const id = progressCiteId(e);
+    if (id !== undefined && isDecidedEvidence(e)) decided.add(id);
+  }
+  const done = p.progress.done.filter((l) => l.cites.some((c) => decided.has(c)));
+  if (done.length === 0 || p.progress.remaining.length === 0) return undefined;
+  return { done, remaining: p.progress.remaining, against: p.progress.against };
+}
+
 /** One problem with a promise's `progress` against its verdict and evidence. */
 export interface ProgressIssue {
   path: (string | number)[];

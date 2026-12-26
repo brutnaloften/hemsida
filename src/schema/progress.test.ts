@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evidenceSchema, promiseSchema } from '@/schema/promise';
 import { evidenceBasis } from '@/schema/basis';
-import { progressCiteId, progressLineSchema } from '@/schema/progress';
+import { progressCiteId, progressLineSchema, shownProgressLists } from '@/schema/progress';
 
 const doc = (kind: string, dok_id: string, relevance: string) => ({
   kind,
@@ -243,5 +243,50 @@ describe('a stale progress field', () => {
   it('still has its own shape checked', () => {
     const p = { ...writtenFor({}), done: [line('Ännu inte gjort, men på gång nu.')] };
     expect(issues({ ...base, ...verdict('unassessed'), progress: p }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('shownProgressLists (hemsida-144y)', () => {
+  const evidence = [
+    doc('prop', 'P1', 'partial'),
+    doc('bet', 'B2', 'partial'),
+    doc('sfs', 'S1', 'full'),
+    doc('dir', 'D1', 'full'),
+    doc('bet', 'B1', 'contradicts'),
+  ];
+  const lists = (done: { text: string; cites: string[] }[], remaining = [LEFT]) => ({
+    done,
+    remaining,
+    against: [],
+  });
+  const shown = (value: string, l: ReturnType<typeof lists>) =>
+    shownProgressLists({ verdict: { value }, evidence, progress: l });
+  const decidedLine = line('Riksdagen har beslutat om en del av sänkningen.', ['B2']);
+
+  it('shows in_progress and partially_fulfilled with a decided part and a remaining line', () => {
+    for (const v of ['in_progress', 'partially_fulfilled']) {
+      expect(shown(v, lists([decidedLine]))?.done).toEqual([decidedLine]);
+    }
+    const law = line('Riksdagen har beslutat lagen om sänkt skatt.', ['S1']);
+    expect(shown('partially_fulfilled', lists([law]))?.done).toEqual([law]);
+  });
+
+  it('never counts an inquiry, directive, proposal or motion as Klart', () => {
+    expect(shown('in_progress', lists([DONE]))).toBeUndefined();
+    expect(
+      shown('in_progress', lists([line('Regeringen har tillsatt en utredning.', ['D1'])])),
+    ).toBeUndefined();
+    // Mixed: the proposal-only line is dropped, the decided one stays.
+    expect(shown('in_progress', lists([DONE, decidedLine]))?.done).toEqual([decidedLine]);
+  });
+
+  it('needs a remaining line', () => {
+    expect(shown('in_progress', lists([decidedLine], []))).toBeUndefined();
+  });
+
+  it('shows nothing for any other verdict', () => {
+    for (const v of ['fulfilled', 'broken', 'unfulfilled', 'abandoned', 'expired', 'unassessed']) {
+      expect(shown(v, lists([decidedLine]))).toBeUndefined();
+    }
   });
 });

@@ -7,6 +7,8 @@
 import { z } from 'zod';
 import {
   evidenceBasis,
+  isDecidedEvidence,
+  LIST_VERDICTS,
   progressCiteId,
   progressIssues,
   PROGRESS_JUDGEMENT_WORDS,
@@ -41,7 +43,7 @@ import {
   type AnalysisContext,
 } from './material.ts';
 
-export const PROGRESS_TEMPLATE_VERSION = 'v5';
+export const PROGRESS_TEMPLATE_VERSION = 'v6';
 
 export const PROGRESS_INSTRUCTIONS = `Du skriver korta listor om ett politiskt löfte för en svensk granskningssajt: vad dokumenten visar är gjort (done), vilka delar av löftet dokumenten inte levererar (remaining) och vad som motverkar löftet (against). Listorna visas under sajtens bedömning, så att läsaren snabbt ser vad som är gjort och vad som inte är det. Läsaren är en vanlig medborgare utan förkunskaper.
 
@@ -50,7 +52,7 @@ Regler:
 - ${STARTING_POINT_RULE} Ett förslag eller en lag som inte ändrar något jämfört med läget när löftet gavs hör hemma under remaining, aldrig under done. ${NET_CHANGE_RULE}
 - ${ORDER_RULE}
 - ${BEFORE_PROMISE_RULE}
-- done: det ett dokument visar är gjort efter att löftet gavs, mätt mot löftet. Varje rad citerar minst ett dokument som täcker hela eller en del av löftet, aldrig ett dokument som motverkar det och aldrig bara dokument från före löftet. Finns en utfärdad lag (sfs) som täcker hela eller en del av löftet, säger första raden att lagen är beslutad och citerar lagen: ett utskotts förslag är inte det slutliga beslutet. Nämn inga år före löftet i done.
+- done: bara det som är beslutat efter att löftet gavs, mätt mot löftet: en utfärdad lag (sfs), ett riksdagsbeslut (bet) eller ett beslutat anslag (budget). Ett direktiv, en utredning, en promemoria, ett förslag (prop), en skrivelse eller en motion är aldrig done, hur långt det än går: det är ett steg på vägen och hör hemma under remaining som det som saknas ("Riksdagen behöver besluta om förslaget."). Varje done-rad citerar minst ett sådant beslutat dokument som täcker hela eller en del av löftet, aldrig ett dokument som motverkar det och aldrig bara dokument från före löftet. Är inget beslutat, lämna done tom. Finns en utfärdad lag (sfs) som täcker hela eller en del av löftet, säger första raden att lagen är beslutad och citerar lagen: ett utskotts förslag är inte det slutliga beslutet. Nämn inga år före löftet i done.
 - remaining: det som fortfarande saknas för att löftet ska vara genomfört, varje rad en konkret åtgärd eller ett konkret resultat, till exempel "Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs." eller "Riksdagen behöver besluta om lagen.". Första raden är den största luckan. Skriv inga kommentarer om vad ett dokument gör eller inte gör ("Propositionen ändrar inte ..."), inga remissinstansers, kritikers eller andras önskemål och ingen rad som upprepar en annan. Färre rader är bättre än tänjda. Ta inte med steg som inte skulle leverera löftet ändå: om ett förslag inte ändrar något är det ingen lucka att riksdagen inte har röstat om det. Säger en rad att något saknas i ett dokument eller inte finns med där, ska raden citera det dokumentet, och dokumentet självt ska visa det.
 - against: dokument som motverkar löftet. Varje rad citerar ett dokument som motverkar löftet.
 - När något börjar gälla hör inte hemma i remaining eller against: ett datum för ikraftträdande är ingen lucka.
@@ -60,7 +62,7 @@ Regler:
 - Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Inget tankstreck av engelsk typ (—). Inled inte en mening med en siffra.
 - cites är en kommaseparerad lista med dokumentens id, som de står efter "Dokument, id" eller "Belägg, id" nedan. Källan (valmanifestet eller överenskommelsen) citeras aldrig i listorna.
 - Är partiet i opposition: done tar bara upp vad partiet självt har gjort i riksdagen (egna motioner, reservationer det står bakom) och riksdagsbeslut i frågan. remaining tar bara upp luckor i partiets egna steg mätt mot löftet. Skriv aldrig att regeringen inte har gjort något: partiet bedöms inte efter regeringens steg.
-- omit: svara "yes" när listorna bara skulle upprepa motiveringen till bedömningen eller säga om löftet, till exempel ett löfte med en enda del där inget är gjort ("Skatten behöver sänkas", "Riksdagen behöver besluta"). Listorna är värda att skriva när löftet har flera delar eller konkreta steg, där några är gjorda och några inte. Svarar du "yes", lämna alla rader tomma; annars "no".
+- omit: svara "yes" när listorna bara skulle upprepa motiveringen till bedömningen eller säga om löftet, till exempel ett löfte med en enda del där inget är beslutat ("Skatten behöver sänkas", "Riksdagen behöver besluta"). Listorna visas bara när en del av löftet är beslutad och en del inte är det, så done och remaining har minst en rad var. Svarar du "yes", lämna alla rader tomma; annars "no".
 - I "notes" skriver du på engelska, kort, vad som var svårt eller osäkert. Det visas inte på sajten.
 
 Svarsfälten: done_1_text till done_4_text med done_1_cites till done_4_cites, likadant för remaining och against, samt omit, net_change och notes. Lämna oanvända fält tomma ("").
@@ -177,6 +179,11 @@ export function restatesPromise(text: string, ctx: Pick<AnalysisContext, 'promis
  */
 export function omissionReason(raw: RawProgress, ctx: AnalysisContext): string | undefined {
   if (raw.omit) return 'the model left the lists out';
+  // In progress with nothing decided: the page shows no lists (hemsida-144y), so none are stored.
+  // A partially fulfilled promise has a law, so an empty done there is a broken answer to retry.
+  if (ctx.promise.verdict.value === 'in_progress' && raw.done.length === 0) {
+    return 'nothing decided is done';
+  }
   if (raw.done.length > 0 || raw.against.length > 0) return undefined;
   // Forced only on lists that are valid for the verdict as returned: an empty answer on a fulfilled,
   // partially fulfilled or broken promise, or one with no remaining line, is a broken answer to
@@ -214,15 +221,38 @@ export function withOmission(raw: RawProgress, ctx: AnalysisContext): RawProgres
   };
 }
 
-/** Verdicts the lists are written for (the schema refuses them on the rest). */
-const NO_PROGRESS = new Set(['unassessed', 'no_evidence', 'not_assessable']);
+/**
+ * Whether the promise page could show lists for this promise at all, from the verdict and the
+ * evidence alone (hemsida-144y, `shownProgressLists`): `partially_fulfilled` or `in_progress`, with
+ * a decided document (law, Riksdag decision, appropriation) among its evidence. No model call is
+ * worth making otherwise, and a stored record is removed.
+ */
+export function progressListsPossible(
+  p: Pick<PromiseRecord, 'verdict' | 'evidence'>,
+  promiseDate?: string,
+): boolean {
+  return (
+    LIST_VERDICTS.has(p.verdict.value) &&
+    p.evidence.some(
+      (e) =>
+        isDecidedEvidence(e) &&
+        !(
+          promiseDate !== undefined &&
+          'date' in e &&
+          typeof e.date === 'string' &&
+          e.date < promiseDate
+        ),
+    )
+  );
+}
 
 /**
- * Whether a promise gets lists at all: a verdict that has them, and for an opposition promise a
- * step the party took itself (docs/design/analys-page.md, "Opposition promises").
+ * Whether a promise gets lists at all: part decided and part not (`progressListsPossible`, with
+ * evidence from before the promise not counting), and for an opposition promise a step the party
+ * took itself (docs/design/analys-page.md, "Opposition promises").
  */
 export function progressAllowed(ctx: AnalysisContext): boolean {
-  return !NO_PROGRESS.has(ctx.promise.verdict.value) && executionAllowed(ctx);
+  return progressListsPossible(ctx.promise, ctx.promiseDate) && executionAllowed(ctx);
 }
 
 export function renderProgressPrompt(ctx: AnalysisContext): string {
@@ -233,11 +263,14 @@ export function renderProgressPrompt(ctx: AnalysisContext): string {
     );
   }
   const v = ctx.promise.verdict.value;
-  if (v === 'fulfilled') extra.push('Löftet är genomfört: lämna remaining och against tomma.');
   if (v === 'partially_fulfilled') {
     extra.push('Löftet är delvis genomfört: done och remaining har minst en rad var.');
   }
-  if (v === 'broken') extra.push('Löftet har brutits: against har minst en rad, remaining är tom.');
+  if (v === 'in_progress') {
+    extra.push(
+      'Löftet är på väg: done tar bara upp det som är beslutat (lag, riksdagsbeslut, anslag), remaining har minst en rad.',
+    );
+  }
   const laws = deliveringLaws(ctx);
   if (laws.length > 0 && (v === 'fulfilled' || v === 'partially_fulfilled')) {
     extra.push(
@@ -269,10 +302,12 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
   if (raw.omit) return out;
   const kinds = new Map<string, string>();
   const early = new Set<string>();
+  const decided = new Set<string>();
   for (const e of ctx.promise.evidence) {
     const id = progressCiteId(e);
     if (id === undefined) continue;
     kinds.set(id, e.kind);
+    if (isDecidedEvidence(e)) decided.add(id);
     if ('date' in e && typeof e.date === 'string' && beforePromise(ctx, e.date)) early.add(id);
   }
   const deadlineOnly = deadlineOnlyIds(ctx);
@@ -357,6 +392,13 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
             });
           }
         }
+      }
+      if (k === 'done' && line.cites.length > 0 && !line.cites.some((c) => decided.has(c))) {
+        out.push({
+          where,
+          problem:
+            'cites no decided document (law, Riksdag decision, appropriation): a directive, inquiry, proposal or motion is never done, it goes under remaining',
+        });
       }
       if (k === 'done' && ZERO_CHANGE.test(t)) {
         out.push({

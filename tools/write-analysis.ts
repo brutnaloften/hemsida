@@ -27,6 +27,12 @@
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
  *
+ * The progress call is made only for a promise the page can show lists for (hemsida-144y): an
+ * `in_progress` or `partially_fulfilled` promise with a decided document (law, Riksdag decision,
+ * appropriation) among its evidence. Any other promise gets no call, and a `progress` record it
+ * still has is removed. An `in_progress` answer with nothing decided under done is stored as
+ * omitted.
+ *
  * --max-cost (default 10 USD, SDK-reported) is an overall cap per run: once the promises finished so
  * far have spent it, the rest are reported as skipped_budget. Calls already running finish, so a run
  * can end up to one promise per worker above the cap.
@@ -77,6 +83,7 @@ import {
 import {
   progressAllowed,
   progressJudge,
+  progressListsPossible,
   progressProblems,
   PROGRESS_INSTRUCTIONS,
   renderProgressPrompt,
@@ -445,7 +452,11 @@ async function run(id: string): Promise<ItemReport> {
   const wantAnalysis =
     want('analysis') &&
     ['meaning', 'perspectives', 'effects', 'ideology'].some((s) => sections.has(s as Section));
-  const wantProgress = want('progress') && sections.has('progress');
+  // A stored record the page can never show (hemsida-144y: not partly decided) is removed on any
+  // run that covers progress, current or not, without a model call.
+  const dropProgress =
+    sections.has('progress') && p.progress !== undefined && !progressListsPossible(p);
+  const wantProgress = (want('progress') || dropProgress) && sections.has('progress');
   if (!wantAnalysis && !wantProgress) return { ...base, status: 'skipped_current' };
 
   const started = Date.now();
