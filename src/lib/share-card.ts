@@ -85,10 +85,8 @@ function chip(party: Party, role: Role | undefined): Node {
   );
 }
 
-export function cardTree(card: ShareCard, css: string): Node {
-  const colors = verdictColors(css, card.verdict);
-  const dashed = card.verdict === 'unassessed' || card.verdict === 'no_evidence';
-  const names = card.parties.map(partyName).join(', ');
+/** The white card with the yellow top rule that every share card shares. */
+function frame(children: Node[]): Node {
   return box(
     {
       width: CARD_WIDTH,
@@ -101,58 +99,121 @@ export function cardTree(card: ShareCard, css: string): Node {
       borderTop: `20px solid ${HIGHLIGHT}`,
       padding: '40px 64px 48px',
     },
-    [
-      box({ justifyContent: 'space-between', alignItems: 'center' }, [
-        box({ alignItems: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 38 }, [
-          box({ marginRight: 10 }, 'Brutna'),
-          box({ backgroundColor: HIGHLIGHT, padding: '0 8px' }, 'Löften'),
-        ]),
-        card.term
-          ? box({ fontSize: 24, color: SOFT }, `Mandatperioden ${card.term.replace('-', '–')}`)
-          : box({}),
-      ]),
-      box({ marginTop: 36, alignItems: 'center', gap: 12 }, [
-        ...card.parties.map((p) => chip(p, card.roles[p])),
-        // Several full names do not fit beside the chips; the chips already identify them.
-        ...(card.parties.length === 1
-          ? [box({ marginLeft: 8, fontSize: 30, color: SOFT }, names)]
-          : []),
-      ]),
-      box({ flexGrow: 1, alignItems: 'center' }, [
-        box(
-          {
-            display: 'block',
-            width: '100%',
-            fontFamily: SERIF,
-            fontWeight: 700,
-            fontSize: titleSize(card.title),
-            lineHeight: 1.15,
-            lineClamp: 4,
-            wordBreak: 'break-word',
-          },
-          card.title,
-        ),
-      ]),
-      box({ justifyContent: 'space-between', alignItems: 'center' }, [
-        box({ alignItems: 'center', gap: 20 }, [
-          box({ fontSize: 26, fontWeight: 600 }, 'Vår bedömning'),
-          box(
-            {
-              padding: '14px 32px',
-              borderRadius: 999,
-              border: `3px ${dashed ? 'dashed' : 'solid'} ${colors.border}`,
-              backgroundColor: colors.bg,
-              color: colors.fg,
-              fontSize: 36,
-              fontWeight: 700,
-            },
-            VERDICT_LABELS[card.verdict],
-          ),
-        ]),
-        card.ai ? box({ fontSize: 22, color: SOFT }, 'Bedömd av en AI-modell') : box({}),
-      ]),
-    ],
+    children,
   );
+}
+
+/** Logo on the left, the term on the right. */
+function header(term: string | undefined): Node {
+  return box({ justifyContent: 'space-between', alignItems: 'center' }, [
+    box({ alignItems: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 38 }, [
+      box({ marginRight: 10 }, 'Brutna'),
+      box({ backgroundColor: HIGHLIGHT, padding: '0 8px' }, 'Löften'),
+    ]),
+    term ? box({ fontSize: 24, color: SOFT }, `Mandatperioden ${term.replace('-', '–')}`) : box({}),
+  ]);
+}
+
+function verdictPill(css: string, verdict: Verdict, text: string, fontSize: number): Node {
+  const colors = verdictColors(css, verdict);
+  const dashed = verdict === 'unassessed' || verdict === 'no_evidence';
+  return box(
+    {
+      padding: fontSize > 30 ? '14px 32px' : '10px 22px',
+      borderRadius: 999,
+      border: `3px ${dashed ? 'dashed' : 'solid'} ${colors.border}`,
+      backgroundColor: colors.bg,
+      color: colors.fg,
+      fontSize,
+      fontWeight: 700,
+    },
+    text,
+  );
+}
+
+export function cardTree(card: ShareCard, css: string): Node {
+  const names = card.parties.map(partyName).join(', ');
+  return frame([
+    header(card.term),
+    box({ marginTop: 36, alignItems: 'center', gap: 12 }, [
+      ...card.parties.map((p) => chip(p, card.roles[p])),
+      // Several full names do not fit beside the chips; the chips already identify them.
+      ...(card.parties.length === 1
+        ? [box({ marginLeft: 8, fontSize: 30, color: SOFT }, names)]
+        : []),
+    ]),
+    box({ flexGrow: 1, alignItems: 'center' }, [
+      box(
+        {
+          display: 'block',
+          width: '100%',
+          fontFamily: SERIF,
+          fontWeight: 700,
+          fontSize: titleSize(card.title),
+          lineHeight: 1.15,
+          lineClamp: 4,
+          wordBreak: 'break-word',
+        },
+        card.title,
+      ),
+    ]),
+    box({ justifyContent: 'space-between', alignItems: 'center' }, [
+      box({ alignItems: 'center', gap: 20 }, [
+        box({ fontSize: 26, fontWeight: 600 }, 'Vår bedömning'),
+        verdictPill(css, card.verdict, VERDICT_LABELS[card.verdict], 36),
+      ]),
+      card.ai ? box({ fontSize: 22, color: SOFT }, 'Bedömd av en AI-modell') : box({}),
+    ]),
+  ]);
+}
+
+/** Share card of a party's report card ("Facit") for one term, `src/pages/og/facit/`. */
+export interface FacitShareCard {
+  party: Party;
+  role: Role | undefined;
+  term: string;
+  ended: boolean;
+  /** The party's manifesto promises in the term. */
+  total: number;
+  /** The report card's outcome rows, in the page's order. */
+  rows: readonly { verdict: Verdict; n: number }[];
+  /** Latest verdict date, formatted ("1 december 2026"); shown while the term is running. */
+  dateText: string;
+}
+
+export function facitCardTree(card: FacitShareCard, css: string): Node {
+  const count = `${card.total.toLocaleString('sv-SE')} ${card.total === 1 ? 'vallöfte' : 'vallöften'}`;
+  return frame([
+    header(card.term),
+    box({ marginTop: 36, alignItems: 'center', gap: 20 }, [
+      chip(card.party, card.role),
+      box({ fontFamily: SERIF, fontWeight: 700, fontSize: 64 }, partyName(card.party)),
+    ]),
+    box({ marginTop: 20, fontSize: 32, color: SOFT }, [
+      box(
+        { fontWeight: 600, color: INK, marginRight: 12 },
+        card.ended ? 'Facit' : 'Läget hittills',
+      ),
+      box({}, `för ${count}`),
+    ]),
+    box({ flexGrow: 1, alignItems: 'center' }, [
+      box(
+        { flexWrap: 'wrap', gap: 14 },
+        card.rows.map((r) =>
+          verdictPill(
+            css,
+            r.verdict,
+            `${VERDICT_LABELS[r.verdict]} ${r.n.toLocaleString('sv-SE')}`,
+            28,
+          ),
+        ),
+      ),
+    ]),
+    box({ justifyContent: 'space-between', alignItems: 'center', fontSize: 22, color: SOFT }, [
+      box({}, 'Bedömningarna är gjorda av en AI-modell'),
+      card.ended ? box({}) : box({}, `Läget den ${card.dateText}`),
+    ]),
+  ]);
 }
 
 let fontCache: Font[] | undefined;
@@ -181,7 +242,15 @@ function fonts(): Font[] {
 
 /** PNG of the card. A palette keeps each file small; there are thousands of them. */
 export async function renderCard(card: ShareCard, css: string): Promise<Buffer> {
-  const svg = await satori(cardTree(card, css) as Parameters<typeof satori>[0], {
+  return renderTree(cardTree(card, css));
+}
+
+export async function renderFacitCard(card: FacitShareCard, css: string): Promise<Buffer> {
+  return renderTree(facitCardTree(card, css));
+}
+
+async function renderTree(tree: Node): Promise<Buffer> {
+  const svg = await satori(tree as Parameters<typeof satori>[0], {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     fonts: fonts(),

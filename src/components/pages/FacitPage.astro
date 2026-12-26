@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import VerdictBar from '@/components/VerdictBar.astro';
@@ -27,7 +28,7 @@ const promises = (await getCollection('promises'))
   .map((e) => e.data);
 const model = buildTermFacit(termRecord, terms, sources, promises);
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const path = (kind: Parameters<typeof termPagePath>[0], param?: string) =>
   `${base}${termPagePath(kind, term, param)}`;
 const num = (n: number) => n.toLocaleString('sv-SE');
@@ -136,6 +137,11 @@ const lead = model.ended
           )}
 
           <ReadingGuide term={term} ended={model.ended} overview rolesPending={termRecord.rolesPending ?? false} />
+          <p class="mt-6">
+            <a href={`${base}${term}/facit.csv`} download={`facit-${term}.csv`} class="inline-flex min-h-11 items-center underline underline-offset-2">
+              Ladda ner siffrorna (CSV)
+            </a>
+          </p>
         </>
       )
     }

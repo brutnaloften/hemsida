@@ -4,7 +4,7 @@
  * the term record's role order, and shares exist only for one party's own total.
  */
 import { AREAS } from '@/schema/areas';
-import { agreementName } from '@/schema/promise';
+import { VERDICTS as VERDICT_VALUES, agreementName } from '@/schema/promise';
 import type { PromiseRecord, VERDICTS } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import { manifestoOnly } from '@/lib/manifesto';
@@ -259,4 +259,54 @@ export function shareText(
   return f.ended
     ? `${name} hade ${count} under mandatperioden ${f.term}: ${breakdown}. ${ai} Källa: Brutna Löften, ${date}.`
     : `${name} har ${count} under mandatperioden ${f.term}. Läget den ${date}: ${breakdown}. Mandatperioden pågår, så siffrorna kan fortfarande ändras. ${ai} Källa: Brutna Löften.`;
+}
+
+const csvCell = (v: string | number): string => {
+  const t = String(v);
+  return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+
+/**
+ * The overview numbers as CSV (`/[term]/facit.csv`): one row per party in the page's order, the
+ * same manifesto-only counts as the cards. Column names are the schema's own identifiers so the
+ * file stays stable when the Swedish labels change. `role` is empty while roles are pending.
+ */
+export function facitCsv(model: TermFacit): string {
+  const header = [
+    'term',
+    'party',
+    'role',
+    'total',
+    ...VERDICT_VALUES,
+    'expired_with_documents',
+    'expired_without_documents',
+    'data_date',
+  ];
+  const rows = model.groups.flatMap((g) =>
+    g.parties.map((f) => [
+      f.term,
+      f.party,
+      f.role ?? '',
+      f.total,
+      ...VERDICT_VALUES.map((v) => f.counts[v]),
+      f.expired.withDocuments,
+      f.expired.withoutDocuments,
+      f.dataDate,
+    ]),
+  );
+  return [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+/** Share image path of a party's report card, relative to the site root; none without promises. */
+export function facitImagePath(
+  f: Pick<PartyFacit, 'party' | 'term' | 'total'>,
+): string | undefined {
+  return f.total > 0 ? `og/facit/${f.term}/${f.party.toLowerCase()}.png` : undefined;
+}
+
+/** The report card's outcome rows flattened for the share image, in the page's order. */
+export function facitCardRows(f: Pick<PartyFacit, 'counts' | 'expired' | 'ended'>) {
+  return outcomeGroups(f.counts, f.expired, f.ended).flatMap((g) =>
+    g.rows.map(({ verdict, n }) => ({ verdict, n })),
+  );
 }

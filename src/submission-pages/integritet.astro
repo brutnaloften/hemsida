@@ -2,11 +2,12 @@
 // Routed only while web submissions are on (astro.config.mjs, src/lib/web-submission-config.mjs).
 // Describes what the code actually stores: the Worker (worker/README.md, "Privacy"), the islands
 // in src/components/submission/ and the site's own localStorage keys. Change it with them.
+import { siteBase } from '@/lib/site-base';
 import Layout from '../layouts/Layout.astro';
 import { PUBLISHER } from '../lib/publisher';
 import { REPO_URL } from '../lib/repo';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const link = 'underline underline-offset-4 hover:text-foreground';
 const GITHUB_PRIVACY =
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';

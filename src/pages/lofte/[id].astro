@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
@@ -101,7 +102,7 @@ const links = source ? sourceLinks(source) : undefined;
 const { verdict } = promise;
 const steps = buildTimelineSteps(promise, source);
 const link = 'underline underline-offset-2';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const mainParty = promise.parties[0];
 const backHref = term && mainParty ? termPagePath('party', term, mainParty) : 'search';
 const agreementSource = promise.evidence.flatMap((e) =>

@@ -6,11 +6,13 @@ import {
   CARD_HEIGHT,
   CARD_WIDTH,
   cardTree,
+  facitCardTree,
+  renderFacitCard,
   renderCard,
   titleSize,
   verdictColors,
 } from './share-card';
-import type { ShareCard } from './share-card';
+import type { FacitShareCard, ShareCard } from './share-card';
 
 const css = readFileSync(new URL('../styles/globals.css', import.meta.url), 'utf-8');
 
@@ -49,6 +51,49 @@ describe('share cards', () => {
 
   it('renders a PNG of the Open Graph size', async () => {
     const meta = await sharp(await renderCard(card, css)).metadata();
+    expect(meta).toMatchObject({ format: 'png', width: CARD_WIDTH, height: CARD_HEIGHT });
+  });
+});
+
+describe('facit share cards', () => {
+  const facit: FacitShareCard = {
+    party: 'M',
+    role: 'government',
+    term: '2022-2026',
+    ended: false,
+    total: 1234,
+    rows: [
+      { verdict: 'fulfilled', n: 12 },
+      { verdict: 'broken', n: 0 },
+    ],
+    dateText: '1 december 2026',
+  };
+
+  it('shows party, total, every outcome row, the AI note and the date while running', () => {
+    const text = JSON.stringify(facitCardTree(facit, css));
+    for (const expected of [
+      'Moderaterna',
+      'Läget hittills',
+      '1\u00a0234 vallöften',
+      `${VERDICT_LABELS.fulfilled} 12`,
+      `${VERDICT_LABELS.broken} 0`,
+      'Mandatperioden 2022–2026',
+      'AI-modell',
+      'Läget den 1 december 2026',
+    ]) {
+      expect(text).toContain(expected);
+    }
+  });
+
+  it('says Facit and drops the date once the term has ended', () => {
+    const text = JSON.stringify(facitCardTree({ ...facit, ended: true, total: 1 }, css));
+    expect(text).toContain('Facit');
+    expect(text).toContain('1 vallöfte"');
+    expect(text).not.toContain('Läget');
+  });
+
+  it('renders a PNG of the Open Graph size', async () => {
+    const meta = await sharp(await renderFacitCard(facit, css)).metadata();
     expect(meta).toMatchObject({ format: 'png', width: CARD_WIDTH, height: CARD_HEIGHT });
   });
 });

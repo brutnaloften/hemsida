@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import Layout from '../../layouts/Layout.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { groupByDate, type RecentChange } from '@/lib/recent-changes';
@@ -14,7 +15,7 @@ interface Props {
   lastPage: number;
 }
 const { term, changes, page, lastPage } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const groups = groupByDate(changes);
 const pageHref = (n: number) => `${base}${termPagePath('senaste', term)}${n > 1 ? `${n}/` : ''}`;
 const pageSuffix = page > 1 ? `, sida ${page}` : '';

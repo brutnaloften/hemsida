@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   buildPartyFacit,
   buildTermFacit,
+  facitCardRows,
+  facitCsv,
+  facitImagePath,
   outcomeGroups,
   shareOf,
   shareText,
@@ -93,6 +96,57 @@ describe('buildTermFacit', () => {
       ['Opposition', ['S']],
     ]);
     expect(t.agreements).toEqual([]);
+  });
+});
+
+describe('facitCsv', () => {
+  it('writes one row per party in page order with every verdict column', () => {
+    const csv = facitCsv(
+      buildTermFacit(term, endedTerms, sources, [
+        p('fulfilled'),
+        p('expired', { date: '2026-12-01' }),
+        p('broken', { parties: ['S'] }),
+      ]),
+    );
+    const lines = csv.split('\r\n');
+    expect(lines[0]).toBe(
+      'term,party,role,total,unassessed,no_evidence,in_progress,fulfilled,partially_fulfilled,unfulfilled,abandoned,broken,not_assessable,expired,expired_with_documents,expired_without_documents,data_date',
+    );
+    expect(lines.slice(1, 4).map((l) => l.split(',').slice(0, 4).join(','))).toEqual([
+      '2022-2026,M,government,2',
+      '2022-2026,L,government,0',
+      '2022-2026,S,opposition,1',
+    ]);
+    expect(lines[1]).toMatch(/,2026-12-01$/);
+    expect(lines.at(-1)).toBe('');
+  });
+
+  it('leaves the role empty while roles are pending', () => {
+    const csv = facitCsv(
+      buildTermFacit({ ...term, rolesPending: true }, endedTerms, sources, [p('fulfilled')]),
+    );
+    expect(csv.split('\r\n')[1]).toMatch(/^2022-2026,M,,1,/);
+  });
+});
+
+describe('facit share image', () => {
+  it('has a path only when the party has promises', () => {
+    expect(facitImagePath({ party: 'KD', term: '2022-2026', total: 3 })).toBe(
+      'og/facit/2022-2026/kd.png',
+    );
+    expect(facitImagePath({ party: 'KD', term: '2022-2026', total: 0 })).toBeUndefined();
+  });
+
+  it('flattens the outcome rows in page order', () => {
+    const f = buildPartyFacit(term, endedTerms, 'M', sources, [p('fulfilled'), p('expired')]);
+    expect(facitCardRows(f).map((r) => `${r.verdict}:${r.n}`)).toEqual([
+      'fulfilled:1',
+      'partially_fulfilled:0',
+      'in_progress:0',
+      'expired:1',
+      'broken:0',
+      'not_assessable:0',
+    ]);
   });
 });
 

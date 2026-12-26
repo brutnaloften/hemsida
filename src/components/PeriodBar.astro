@@ -4,6 +4,7 @@
  * pages. Server-rendered links, no JS: segments from `sm` up (up to three terms),
  * a <details> dropdown on narrow screens or with more than three terms.
  */
+import { siteBase } from '@/lib/site-base';
 import { getTerms } from '@/lib/term-data';
 import { dataStatusLabel, termPagePath, type PageKind } from '@/lib/terms';
 
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const { kind, term, param, subtitles = {} } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 
 const allTerms = await getTerms();
 const items = allTerms.map((t) => ({

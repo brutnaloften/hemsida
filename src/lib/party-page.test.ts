@@ -103,7 +103,7 @@ const row = (
   area: string,
   other = false,
   verdict: PartyRow['verdict'] = 'unassessed',
-) => ({ id, title: id, area, href: id, verdict, other }) as PartyRow;
+) => ({ id, title: id, area, verdict, ...(other && { other: true }) }) as PartyRow;
 
 describe('rows', () => {
   const rows = [
