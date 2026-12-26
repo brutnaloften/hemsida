@@ -2916,5 +2916,9 @@
     "label": "partial",
     "reason": "Judge label partial kept. The override only pins the gap text committed and reviewed in PR #538 (law read in Prop. 2025/26:218), so that --refresh-sfs-notes, needed to correct the SFS 2026:1321 and 2026:1323 notes, does not replace it with the fmfk-sfs judge's rewording (hemsida-fmfk, code review round 2 on PR #548).",
     "missing_sv": "Texten visar ingen särskild straffskärpning för upprepad brottslighet som sådan utöver det högre gemensamma straffet. Den visar inte heller att allt som understödjer organiserad kriminalitet täcks, till exempel stöd utan eget brott."
+  },
+  "val2022-m-sekretess-polis-socialtjanst-no-entry::sfs-2026-1647": {
+    "label": "none",
+    "reason": "SFS 2026:1647 adds the new act on insatser utan samtycke to socialtjänstsekretess (26 kap. 1 § OSL) and to 35 kap. 20 §, and creates secrecy for a police register (35 kap. 21 a §). It widens secrecy, removes no barrier between police and socialtjänst and sets up no no-entry programme."
   }
 }
