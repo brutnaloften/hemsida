@@ -19,9 +19,9 @@ const files = readdirSync(promisesDir).filter((f) => f.startsWith(ID_PREFIX));
 const committed = files.map((f) => loadJson(resolve(promisesDir, f)) as PromiseRecord);
 const allIds = new Set(readdirSync(promisesDir).map((f) => f.replace(/\.json$/, '')));
 
-describe('promote', () => {
-  const result = promote(candidates);
+const result = promote(candidates);
 
+describe('promote', () => {
   it('turns every candidate into one promise', () => {
     expect(result.promises).toHaveLength(candidates.length);
     expect(new Set(result.map.map((m) => m.promise)).size).toBe(candidates.length);
@@ -52,9 +52,7 @@ describe('committed promise files', () => {
       evidence: p.evidence.filter((e) => e.kind === 'agreement'),
     });
     for (const p of committed) {
-      expect(generated(p)).toEqual(
-        generated(promote(candidates).promises.find((q) => q.id === p.id)!),
-      );
+      expect(generated(p)).toEqual(generated(result.promises.find((q) => q.id === p.id)!));
     }
   });
 

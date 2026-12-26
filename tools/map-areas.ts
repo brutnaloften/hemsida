@@ -26,6 +26,17 @@ const refIdx = args.indexOf('--from-ref');
 const fromRef = refIdx >= 0 ? args[refIdx + 1] : undefined;
 
 const root = new URL('..', import.meta.url);
+if (refIdx >= 0) {
+  try {
+    execFileSync('git', ['rev-parse', '--verify', '--end-of-options', `${fromRef}^{commit}`], {
+      cwd: fileURLToPath(root),
+      stdio: 'ignore',
+    });
+  } catch {
+    console.error(`--from-ref: ${fromRef ?? '(missing)'} does not resolve to a commit`);
+    process.exit(2);
+  }
+}
 const { mapping, overrides } = loadAreaMapping();
 
 type P = { id: string; area: string; committee?: string };

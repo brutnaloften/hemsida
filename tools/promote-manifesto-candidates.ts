@@ -4,6 +4,7 @@
  *   node --experimental-strip-types tools/promote-manifesto-candidates.ts
  * Writes src/data/2022-2026/promises/val2022-l-*.json and the map doc. Idempotent: it rewrites the
  * same files and removes stale val2022-l-*.json files. The candidates file is left alone.
+ * Run `pnpm fmt` afterwards: the written files are not formatted.
  */
 
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

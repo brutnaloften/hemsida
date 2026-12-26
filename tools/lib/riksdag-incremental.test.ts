@@ -12,6 +12,7 @@ import {
   parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
+  resolveRetryMode,
   shouldHoldBackWatermark,
   shouldOpenPr,
   type StepReport,
@@ -540,5 +541,21 @@ describe('shouldHoldBackWatermark', () => {
 
   it('is false for an empty report list', () => {
     expect(shouldHoldBackWatermark([])).toBe(false);
+  });
+});
+
+describe('resolveRetryMode', () => {
+  it('maps unset to shadow and passes the three modes through', () => {
+    expect(resolveRetryMode(undefined)).toEqual({ mode: 'shadow' });
+    expect(resolveRetryMode('')).toEqual({ mode: 'shadow' });
+    for (const mode of ['off', 'shadow', 'on'] as const) {
+      expect(resolveRetryMode(mode)).toEqual({ mode });
+    }
+  });
+
+  it('defaults an unknown value to off, with a warning', () => {
+    const r = resolveRetryMode('ON');
+    expect(r.mode).toBe('off');
+    expect(r.warning).toContain('"ON"');
   });
 });

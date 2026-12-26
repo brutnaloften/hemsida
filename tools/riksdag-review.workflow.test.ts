@@ -97,15 +97,8 @@ describe('riksdag-review.yml', () => {
       yaml.indexOf('- name: Resolve retry cost cap'),
     );
     expect(retryModeStep).toMatch(/DATA_REVIEW_RETRY:\s*\$\{\{\s*vars\.DATA_REVIEW_RETRY\s*\}\}/);
-    // The empty-string case (unset repo var) resolves to shadow.
-    expect(retryModeStep).toMatch(/""\)\s*\n\s*MODE="shadow"/);
-    // on/off/shadow pass through unchanged.
-    expect(retryModeStep).toMatch(
-      /off\s*\|\s*shadow\s*\|\s*on\)\s*\n\s*MODE="\$DATA_REVIEW_RETRY"/,
-    );
-    // Anything else defaults to off, with a warning, not silently to shadow or on.
-    expect(retryModeStep).toMatch(/::warning::/);
-    expect(retryModeStep).toMatch(/\*\)\s*\n(?:.*\n)*?\s*MODE="off"/);
+    // The mapping itself is `resolveRetryMode`, tested directly in lib/riksdag-incremental.test.ts.
+    expect(retryModeStep).toMatch(/resolveRetryMode\(process\.env\.DATA_REVIEW_RETRY\)/);
     expect(retryModeStep).toMatch(/echo "mode=\$MODE" >> "\$GITHUB_OUTPUT"/);
   });
 

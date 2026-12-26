@@ -116,6 +116,7 @@ describe('renderOutcomeMarkdown', () => {
             attempts: 2,
             original_categories: ['evidence_mismatch'],
             dropped: ['doc-42'],
+            review_summary: 'The remaining documents\nsupport the verdict.',
             spend_usd: 0.12,
             applied: true,
           },
@@ -138,6 +139,7 @@ describe('renderOutcomeMarkdown', () => {
     expect(md).toContain('tido-accepted');
     expect(md).toContain('evidence_mismatch');
     expect(md).toContain('dropped: doc-42');
+    expect(md).toContain('  - Review: The remaining documents support the verdict.');
     expect(md).toContain('**Re-grounding attempted, reverted:**');
     expect(md).toContain('tido-reverted');
     expect(md).toContain('rejected at confidence medium on the last attempt');

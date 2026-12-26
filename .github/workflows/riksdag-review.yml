@@ -240,18 +240,12 @@ jobs:
           DATA_REVIEW_RETRY: ${{ vars.DATA_REVIEW_RETRY }}
         run: |
           set -euo pipefail
-          case "$DATA_REVIEW_RETRY" in
-            "")
-              MODE="shadow"
-              ;;
-            off | shadow | on)
-              MODE="$DATA_REVIEW_RETRY"
-              ;;
-            *)
-              echo "::warning::riksdag-review: vars.DATA_REVIEW_RETRY='$DATA_REVIEW_RETRY' is not one of off/shadow/on; defaulting to off"
-              MODE="off"
-              ;;
-          esac
+          MODE=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveRetryMode } from './tools/lib/riksdag-incremental.ts';
+            const { mode, warning } = resolveRetryMode(process.env.DATA_REVIEW_RETRY);
+            if (warning) console.error('::warning::' + warning.replace(/[\r\n]+/g, ' '));
+            console.log(mode);
+          ")
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
       - name: Resolve retry cost cap

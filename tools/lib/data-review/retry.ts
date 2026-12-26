@@ -245,7 +245,7 @@ function anyWindowLeaks(reasoningLower: string, forbidden: string): string | und
  * alternation requires one more trailing letter group) but does match every inflection of the noun,
  * including the definite plural and compounds like "revisionsgranskaren"; `invän(de|der|ts?)\b` and
  * `invändningen\b` are exact forms, so the legitimate plural "invändningar" never matches;
- * `(tidigare|förra|ursprungliga)[,\s]+(\S+[,\s]+)?motivering(en|ens|ar|arna)?\b` catches the
+ * `(tidigare|förra|ursprungliga)[,\s]+(\S+[,\s]+)?motivering(en|ens|ar|arna|arnas)?\b` catches the
  * "earlier/former/original reasoning" paraphrase family across its own inflections, with at most
  * one word (or a bare comma) inserted between the two halves. This list is deliberately NOT
  * exhaustive of every conceivable inflection or paraphrase (round 3's reviewer: diminishing
@@ -255,7 +255,7 @@ const LEAK_META_REGEXES: readonly RegExp[] = [
   /granskar(e|en|ens|es|na|nas)\b/,
   /invän(de|der|ts?)\b/,
   /invändningen\b/,
-  /(tidigare|förra|ursprungliga)[,\s]+(\S+[,\s]+)?motivering(en|ens|ar|arna)?\b/,
+  /(tidigare|förra|ursprungliga)[,\s]+(\S+[,\s]+)?motivering(en|ens|ar|arna|arnas)?\b/,
 ];
 
 /** Fixed, literal phrases this still catches as whole strings (no known real-variant paraphrase

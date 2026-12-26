@@ -629,11 +629,11 @@ function categoriesOf(findings: readonly { category: string }[]): string[] {
  * mislabeling an ordinary rejection as an internal error. Now keyed on the `'unexpected error:'`
  * marker specifically, so only the genuinely unexpected case collapses; the raw text is still
  * visible in the tool's own `log(...)` output either way. */
-function sanitizeRetryStatus(reason: string): string {
+export function sanitizeRetryStatus(reason: string): string {
   if (
     reason.startsWith('relabel error:') ||
     reason.startsWith('blind review was unjudged:') ||
-    reason.includes('unexpected error:') ||
+    reason.startsWith('candidate build failed: unexpected error:') ||
     reason.startsWith('internal error') ||
     reason.includes('(internal error)')
   ) {
@@ -759,6 +759,7 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
           dropped: r.dropped.map((d) => d.designation),
           spend_usd: r.spend_usd,
           applied: opts.retryMode === 'on',
+          ...(r.review.summary_en ? { review_summary: r.review.summary_en } : {}),
         }
       : {
           id: r.id,

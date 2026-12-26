@@ -23,7 +23,12 @@ const sources = defineCollection({
 
 // Term records (government, support, opposition, agreements): src/data/<term>/term.json
 const terms = defineCollection({
-  loader: glob({ pattern: patterns.terms, base: 'src/data' }),
+  loader: glob({
+    pattern: patterns.terms,
+    base: 'src/data',
+    // `<term>/term.json` -> `<term>`, so `getEntry('terms', '2022-2026')` works.
+    generateId: ({ entry }) => entry.split('/')[0]!,
+  }),
   schema: termSchema,
 });
 

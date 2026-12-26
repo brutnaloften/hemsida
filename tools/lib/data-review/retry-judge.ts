@@ -372,17 +372,22 @@ const AMBIGUOUS_MODEL_ALIASES = new Set(['default', 'opusplan']);
  * a trailing space the earlier, single up-front `.trim()` never saw).
  */
 function stripContextWindowSuffix(model: string): string {
-  return model.replace(/\[[^[\]]*\]$/, '').trim();
+  return model.replace(/(\s*\[[^[\]]*\])+$/, '').trim();
 }
 
 /** The id normalized just enough to check against `AMBIGUOUS_MODEL_ALIASES` and emptiness: lowercased,
- * trimmed, with the context-window suffix stripped (and the result trimmed again, see
- * `stripContextWindowSuffix`'s comment). Shared by `createRelabelJudge`'s checks on `model` and
+ * with invisible format characters (zero-width space and the like) and an `anthropic/` provider
+ * prefix removed, trimmed, with every trailing context-window suffix stripped (and the result
+ * trimmed again, see `stripContextWindowSuffix`'s comment). Shared by `createRelabelJudge`'s checks on `model` and
  * `reviewerModel` (round 4: round 3 only ran these checks on `model`, not `reviewerModel`, even
  * though a reviewer model string comes from the same free-form `--model` CLI flag as the relabel
  * model in `review-data-pr.ts`). */
 function normalizeModelIdForValidation(model: string): string {
-  return stripContextWindowSuffix(model.trim().toLowerCase());
+  const visible = model
+    .replace(/\p{Cf}/gu, '')
+    .trim()
+    .toLowerCase();
+  return stripContextWindowSuffix(visible.replace(/^anthropic\//, ''));
 }
 
 /**
@@ -647,16 +652,21 @@ export function quoteFoundInText(quote: string, text: string): boolean {
   const normQuote = normalizeThousandsSpacing(collapsedQuote);
   const normText = normalizeThousandsSpacing(collapseWhitespace(text));
   if (normQuote.length === 0) return false;
-  const startsWithDigit = /\d/.test(normQuote[0]!);
-  const endsWithDigit = /\d/.test(normQuote[normQuote.length - 1]!);
+  // A quote cut off right at a decimal separator ("... till 15,") is still a number quote: look
+  // past one leading/trailing '.'/',' when deciding whether an edge is a digit.
+  const lead = /^[.,]/.test(normQuote) ? 1 : 0;
+  const trail = /[.,]$/.test(normQuote) ? 1 : 0;
+  const startsWithDigit = /\d/.test(normQuote[lead] ?? '');
+  const endsWithDigit = /\d/.test(normQuote[normQuote.length - 1 - trail] ?? '');
 
   let fromIndex = 0;
   for (;;) {
     const idx = normText.indexOf(normQuote, fromIndex);
     if (idx < 0) return false;
-    const validStart = !startsWithDigit || !continuesIntoALargerNumber(normText, idx - 1, -1);
+    const validStart =
+      !startsWithDigit || !continuesIntoALargerNumber(normText, idx + lead - 1, -1);
     const validEnd =
-      !endsWithDigit || !continuesIntoALargerNumber(normText, idx + normQuote.length, 1);
+      !endsWithDigit || !continuesIntoALargerNumber(normText, idx + normQuote.length - trail, 1);
     if (validStart && validEnd) return true;
     fromIndex = idx + 1;
   }

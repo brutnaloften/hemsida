@@ -288,6 +288,6 @@ export function formatSummary(s: RecallSummary): string {
     `Run ${s.run}: ${s.documents_scored} documents scored, ${s.promises} promises, threshold ${s.threshold}, top-k ${s.top_k}`,
     `High-scoring pairs: ${s.high_pairs}; already keyword candidates: ${s.high_in_keywords} (${pct(s.high_in_keywords, s.high_pairs)}); missed by keywords: ${s.high_missed} across ${s.promises_with_gain} promises`,
     `Keyword candidates: ${s.keyword_candidates}; below threshold: ${s.keyword_low} (${pct(s.keyword_low, s.keyword_candidates)}); not in run: ${s.keyword_unscored}`,
-    `Added to files: ${s.added}; skipped as rejected: ${s.skipped_rejected}; skipped as unknown or outside the term window: ${s.skipped_unknown}`,
+    `In files from this run alone: ${s.added} (re-runs report the same, see files written below); skipped as rejected: ${s.skipped_rejected}; skipped as unknown or outside the term window: ${s.skipped_unknown}`,
   ].join('\n');
 }

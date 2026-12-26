@@ -71,9 +71,7 @@ export function loadInputs(
   if (docCfg.kind === 'cache') {
     const storeFile = opts.storePath ?? defaultStorePath(root, config.inputs.promises.term);
     if (!existsSync(storeFile))
-      throw new Error(
-        `Riksdag store ${storeFile} not found; run ingest-riksdag (or fetch the riksdag-store data) first`,
-      );
+      throw new Error(`Riksdag store ${storeFile} not found; run ingest-riksdag first`);
     const store = loadStore(storeFile, config.inputs.promises.term);
     const selected = selectCacheDocuments(readdirSync(textDir), store.documents, docCfg);
     // Eval-pairs titles win so the eval requests keep their cache keys.
@@ -88,17 +86,24 @@ export function loadInputs(
     ids = ids.filter((id) => inShard(id, shard));
   }
 
-  const documents = ids.map((id) => {
-    let raw: string;
-    try {
-      raw = readText(resolve(textDir, `${id}.xml`));
-    } catch {
-      throw new Error(`no cached text for document ${id} in ${textDir} (fetch it first)`);
-    }
+  const documents = ids.map((id): PlanDocument => {
+    const path = resolve(textDir, `${id}.xml`);
+    const missing = () =>
+      new Error(`no cached text for document ${id} in ${textDir} (fetch it first)`);
+    if (!opts.readText && !existsSync(path)) throw missing();
     return {
       id,
       title: titles.get(id) ?? id,
-      paragraphs: parseRiksdagText(raw).map((p) => p.text),
+      // Read on every access, never retained: the whole corpus does not fit in the heap.
+      get paragraphs() {
+        let raw: string;
+        try {
+          raw = readText(path);
+        } catch {
+          throw missing();
+        }
+        return parseRiksdagText(raw).map((p) => p.text);
+      },
     };
   });
 
