@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { activeAnslag, anslagForUo, areas, totalsForYear, years } from '@/lib/budget/data';
+import { activeAnslag, anslagForUo, areas, meta, totalsForYear, years } from '@/lib/budget/data';
+import { isPreliminary } from '@/components/budget/YearSelect';
+import { revenueExplanation } from '@/lib/budget/revenue-labels';
 import {
+  BALANCE_DESCRIPTION,
   STAT_LEVEL,
   anslagSlug,
   buildBalance,
@@ -16,6 +19,7 @@ import {
   hrefFor,
   idForPath,
   pathForId,
+  pageDescription,
   pathTo,
   splitChildren,
   type BudgetNode,
@@ -356,7 +360,8 @@ describe('leaf polish helpers', () => {
   it('sideGap explains a difference and is silent when the totals agree', () => {
     expect(sideGap('utgifter', 1402.3, 1405.8)?.gap).toBe(3.5);
     expect(sideGap('utgifter', 100, 100)).toBeUndefined();
-    expect(sideGap('inkomster', 100, 90)?.gap).toBe(-10);
+    // Revenue boxes sum to statens inkomster by construction: nothing to explain there.
+    expect(sideGap('inkomster', 100, 90)).toBeUndefined();
   });
 
   it('describeNode names the node it is given', () => {
@@ -367,9 +372,54 @@ describe('leaf polish helpers', () => {
     expect(describeNode(node, 2025, 'utgifter', false, '')).toContain('statens utgifter');
   });
 
-  it('year options carry the side-specific preliminary flags', () => {
-    const latest = yearOptions().at(-1)!;
-    expect(typeof latest.revenuePreliminary).toBe('boolean');
-    expect(typeof latest.spendingPreliminary).toBe('boolean');
+  it('year options carry the side-specific preliminary flags from meta.json', () => {
+    for (const o of yearOptions()) {
+      expect(o.revenuePreliminary).toBe(meta.yearStatus.revenue[String(o.year)] !== 'final');
+      expect(o.spendingPreliminary).toBe(meta.yearStatus.expenditure[String(o.year)] !== 'final');
+    }
+  });
+
+  it('isPreliminary reads the flag of the page side, and either flag on the balance view', () => {
+    const y = { year: 2025, revenuePreliminary: true, spendingPreliminary: false };
+    expect(isPreliminary(y, 'inkomster')).toBe(true);
+    expect(isPreliminary(y, 'utgifter')).toBe(false);
+    expect(isPreliminary(y)).toBe(true);
+    const final = { ...y, revenuePreliminary: false };
+    expect(isPreliminary(final)).toBe(false);
+  });
+
+  it('page codes are unique across every revenue node', () => {
+    const seen = new Map<string, string>();
+    const walk = (n: BudgetNode) => {
+      const p = pathForId(n.id);
+      expect(p).toBeDefined();
+      const key = `${p!.side}/${p!.segments.join('/')}`;
+      expect(seen.get(key), `${n.id} and ${seen.get(key)} share ${key}`).toBeUndefined();
+      seen.set(key, n.id);
+      n.children?.forEach(walk);
+    };
+    for (const year of years) {
+      seen.clear();
+      walk(buildRevenueTree(year, opts));
+    }
+  });
+
+  it('pageDescription matches the static wording of each kind of page', () => {
+    const year = years[years.length - 1];
+    const spending = buildSpendingTree(year, opts);
+    expect(pageDescription(spending, year, 'utgifter', true, 'x')).toContain('27 utgiftsområdena');
+    const uo = findNode(spending, 'uo:9')!;
+    expect(pageDescription(uo, year, 'utgifter', true, '1 mdkr')).toBe(
+      `Utgiftsområde 9, ${uo.name}: 1 mdkr ${year}, fördelade på anslag.`,
+    );
+    const revenue = buildRevenueTree(year, opts);
+    expect(pageDescription(revenue, year, 'inkomster', true, 'x')).toBe(
+      revenueExplanation('root:inkomster'),
+    );
+    const leaf = { id: 'anslag:x', name: 'Ett anslag', href: '/', value: 1, kind: 'leaf' } as const;
+    expect(pageDescription(leaf, year, 'utgifter', true, '1 mnkr')).toBe(
+      describeNode(leaf, year, 'utgifter', true, '1 mnkr'),
+    );
+    expect(BALANCE_DESCRIPTION).toContain('Statens budget');
   });
 });

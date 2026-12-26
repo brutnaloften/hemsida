@@ -55,6 +55,9 @@ describe('other formats', () => {
     expect(formatKr(1234)).toBe(`1${NBSP}230${NBSP}kr`);
     expect(formatKr(4)).toBe(`<${NBSP}10${NBSP}kr`);
     expect(formatKr(0)).toBe(`0${NBSP}kr`);
+    // Negative amounts round like their positive counterparts, and a tiny one is not "< 10 kr".
+    expect(formatKr(-15)).toBe(`${formatNumber(-20)}${NBSP}kr`);
+    expect(formatKr(-4)).toBe(`0${NBSP}kr`);
   });
   it('rounds half away from zero', () => {
     expect(formatNumber(1.05, 1)).toBe('1,1');

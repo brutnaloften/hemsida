@@ -7,9 +7,10 @@ import type { YearOption } from '@/components/budget/YearSelect';
 import { LeafView } from '@/components/budget/LeafView';
 import {
   balanceFrom,
+  BALANCE_DESCRIPTION,
   baseOf,
-  describeNode,
   existsIn,
+  pageDescription,
   type Side,
   levelHref,
   pathTo,
@@ -227,18 +228,19 @@ export default function BudgetExplorer({ initial, years, drill }: Props) {
       setNotice(message);
       setAnnouncement(`Visar ${title} ${next.year}${count ? `, ${count} poster` : ''}.`);
       document.title = `${title} ${next.year} – Brutna Löften`;
-      // The static page's description names the leaf it was built for; follow the climb.
-      if (shown) {
-        setDescription(
-          describeNode(
-            shown,
-            next.year,
-            sideOf(shown.id),
-            existsIn(shown, next.year),
-            formatAmountWords(shown.value ?? 0),
-          ),
-        );
-      }
+      // The static page's description names the node it was built for; follow the climb and the
+      // year, in the same wording the static page of the shown node has.
+      setDescription(
+        shown
+          ? pageDescription(
+              shown,
+              next.year,
+              sideOf(shown.id),
+              existsIn(shown, next.year),
+              formatAmountWords(shown.value ?? 0),
+            )
+          : BALANCE_DESCRIPTION,
+      );
       const url = urlFor(next, latest, trees);
       if (opts.push) window.history.pushState(null, '', url);
       else window.history.replaceState(null, '', url);

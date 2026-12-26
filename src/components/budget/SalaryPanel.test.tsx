@@ -4,11 +4,20 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SalaryPanel, usePersistedSalary } from '@/components/budget/SalaryPanel';
 import { SALARY_STORAGE_KEY } from '@/lib/budget/salary-storage';
-import { estimateFor } from '@/lib/budget/salary-view';
+import { DEFAULT_INPUTS, estimateFor } from '@/lib/budget/salary-view';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-function Harness({ year, navKey = 'a' }: { year: number; navKey?: string }) {
+function Harness({
+  year,
+  navKey = 'a',
+  remount = false,
+}: {
+  year: number;
+  navKey?: string;
+  /** Remount the panel on every navigation, as the island does when the view changes. */
+  remount?: boolean;
+}) {
   const [state, setState] = usePersistedSalary(navKey);
   const estimate = useMemo(
     () =>
@@ -17,7 +26,15 @@ function Harness({ year, navKey = 'a' }: { year: number; navKey?: string }) {
         : estimateFor({ ...state.inputs, monthly: state.applied }, year),
     [state, year],
   );
-  return <SalaryPanel state={state} onChange={setState} estimate={estimate} year={year} />;
+  return (
+    <SalaryPanel
+      key={remount ? navKey : undefined}
+      state={state}
+      onChange={setState}
+      estimate={estimate}
+      year={year}
+    />
+  );
 }
 
 let host: HTMLDivElement;
@@ -201,6 +218,26 @@ describe('SalaryPanel', () => {
       await act(async () => root.unmount());
       host.replaceChildren();
     }
+  });
+
+  it('keeps "Ändra antaganden" open across a remount and states the default assumptions', async () => {
+    const root = createRoot(host);
+    await act(async () => root.render(<Harness year={2026} navKey="a" remount />));
+    await openPanel();
+    const details = host.querySelector('details')!;
+    expect(details.open).toBe(false);
+    expect(details.textContent).toContain(
+      `Standardvärdena är ${DEFAULT_INPUTS.consumption} procent och ${DEFAULT_INPUTS.vat} procent`,
+    );
+    await act(async () => {
+      details.open = true;
+      details.dispatchEvent(new Event('toggle'));
+    });
+    await act(async () => root.render(<Harness year={2026} navKey="b" remount />));
+    expect(expanded()).toBe('false');
+    await openPanel();
+    expect(host.querySelector('details')!.open).toBe(true);
+    await act(async () => root.unmount());
   });
 
   it('lets the assumptions be edited', async () => {

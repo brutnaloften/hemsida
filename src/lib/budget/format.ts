@@ -61,13 +61,15 @@ export function formatAmount(mnKr: number): string {
 }
 
 /**
- * Kronor rounded to `step` (10 per box, 100 for a total, P8). Amounts under one step read
- * "< 10 kr". No "≈": the caller adds it where the copy needs it.
+ * Kronor rounded to `step` (10 per box, 100 for a total, P8), half away from zero so a negative
+ * amount rounds like its positive counterpart. Positive amounts under one step read "< 10 kr",
+ * negative ones "0 kr" (a "< 10 kr" would claim a positive amount). No "≈": the caller adds it
+ * where the copy needs it.
  */
 export function formatKr(kr: number, step = 10): string {
   if (kr === 0) return `0${NBSP}kr`;
-  if (Math.abs(kr) < step) return `<${NBSP}${formatNumber(step)}${NBSP}kr`;
-  return `${formatNumber(Math.round(kr / step) * step)}${NBSP}kr`;
+  if (Math.abs(kr) < step) return kr > 0 ? `<${NBSP}${formatNumber(step)}${NBSP}kr` : `0${NBSP}kr`;
+  return `${formatNumber(Math.sign(kr) * Math.round(Math.abs(kr) / step) * step)}${NBSP}kr`;
 }
 
 /** A share as words for screen readers: "11,7 procent", "mindre än 0,1 procent" like the visible label. */

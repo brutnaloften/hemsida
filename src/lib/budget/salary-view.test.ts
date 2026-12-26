@@ -13,6 +13,7 @@ import {
   periodLabel,
   salaryNavKey,
 } from './salary-view';
+import { formatNumber } from './format';
 
 const NBSP = ' ';
 
@@ -126,6 +127,12 @@ describe('revenuePartOf', () => {
   it('speaks a negative amount', () => {
     expect(krWords(-1_234)).toBe(`minus ungefär 1${NBSP}230 kronor`);
     expect(krWords(-3)).toBe('ungefär 0 kronor');
+  });
+  it('shows a negative amount the way it speaks it', () => {
+    // Visible and spoken amounts agree, also at a half step and under one step.
+    expect(formatPart(-15)).toBe(`≈${NBSP}${formatNumber(-20)}${NBSP}kr`);
+    expect(krWords(-15)).toBe(`minus ungefär 20 kronor`);
+    expect(formatPart(-3)).toBe(`≈${NBSP}0${NBSP}kr`);
   });
 });
 

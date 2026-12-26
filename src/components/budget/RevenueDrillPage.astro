@@ -3,10 +3,10 @@ import Layout from '@/layouts/Layout.astro';
 import AboutNumbers from '@/components/budget/AboutNumbers.astro';
 import BudgetExplorer from '@/components/budget/BudgetExplorer';
 import { crumbsFor } from '@/components/budget/Breadcrumbs';
-import { latestYear, meta, years } from '@/lib/budget/data';
+import { latestYear } from '@/lib/budget/data';
+import { formatAmountWords } from '@/lib/budget/format';
 import { STAT_LEVEL, type BudgetNode } from '@/lib/budget/core';
-import { revenueExplanation } from '@/lib/budget/revenue-labels';
-import { buildBalance, withoutChildren } from '@/lib/budget/view';
+import { buildBalance, pageDescription, withoutChildren, yearOptions } from '@/lib/budget/view';
 
 interface Props {
   /** Chain from the revenue root to the page's node (inclusive). */
@@ -24,14 +24,13 @@ const node = chain[chain.length - 1];
 const pageNode: BudgetNode = { ...node, children: node.children?.map(slim) };
 const crumbs = crumbsFor(chain.map(slim), 'inkomster', STAT_LEVEL);
 const balance = withoutChildren(buildBalance(latestYear));
-const yearOptions = years.map((year) => ({
-  year,
-  revenuePreliminary: meta.yearStatus.revenue[String(year)] !== 'final',
-  spendingPreliminary: meta.yearStatus.expenditure[String(year)] !== 'final',
-}));
-const description =
-  revenueExplanation(node.id) ??
-  `${node.name}: hur mycket staten tog in ${latestYear} och vad det består av.`;
+const description = pageDescription(
+  node,
+  latestYear,
+  'inkomster',
+  true,
+  formatAmountWords(node.value ?? 0),
+);
 ---
 
 <Layout title={`${node.name} ${latestYear} – Brutna Löften`} description={description}>
@@ -39,7 +38,7 @@ const description =
     <BudgetExplorer
       client:idle
       initial={balance}
-      years={yearOptions}
+      years={yearOptions()}
       drill={{ node: pageNode, side: 'inkomster', sideTotal, crumbs }}
     />
     <AboutNumbers />

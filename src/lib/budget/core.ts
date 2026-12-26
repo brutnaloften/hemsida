@@ -6,6 +6,7 @@
  */
 import type { YearTotals } from '@/lib/budget/data';
 import { LABELS, smallerLabel } from '@/lib/budget/labels';
+import { revenueExplanation } from '@/lib/budget/revenue-labels';
 
 // --- Types -------------------------------------------------------------------
 
@@ -95,6 +96,37 @@ export function describeNode(
     : `${node.name} i ${sideLabel}, utfall per år från Ekonomistyrningsverket.`;
 }
 
+/** Meta description of the balance view (/budget/stat/). */
+export const BALANCE_DESCRIPTION =
+  'Vad staten gav ut och tog in, och vad som blev över eller saknades. Statens budget i ett diagram, med utfall från Ekonomistyrningsverket.';
+
+/**
+ * Meta description of the page that shows `node` in `year`: the same text the static page of the
+ * node has (for the latest year), so the island can keep it when the view climbs or the year changes.
+ * Leaf pages use describeNode; drill pages have their own wording per level.
+ */
+export function pageDescription(
+  node: BudgetNode,
+  year: number,
+  side: Side,
+  present: boolean,
+  amountWords: string,
+): string {
+  if (node.kind !== 'leaf' && present) {
+    if (node.id === 'root:utgifter')
+      return 'Statens utgifter fördelade på de 27 utgiftsområdena, med utfall från Ekonomistyrningsverket.';
+    const uo = /^uo:(\d+)$/.exec(node.id);
+    if (uo)
+      return `Utgiftsområde ${uo[1]}, ${node.name}: ${amountWords} ${year}, fördelade på anslag.`;
+    if (side === 'inkomster')
+      return (
+        revenueExplanation(node.id) ??
+        `${node.name}: hur mycket staten tog in ${year} och vad det består av.`
+      );
+  }
+  return describeNode(node, year, side, present, amountWords);
+}
+
 /**
  * Explains why a side root's total differs from the base its children's shares are taken of
  * (spending: the UO sum 1 402,3 vs statens utgifter 1 405,8). Undefined when they agree.
@@ -104,14 +136,14 @@ export function sideGap(
   rootValue: number,
   sideTotal: number,
 ): { gap: number; text: string } | undefined {
+  // The revenue root is the sum of every titel, which is statens inkomster (view.test.ts checks it
+  // every year), so only the spending side has items outside the boxes to explain.
+  if (side === 'inkomster') return undefined;
   const gap = round1(sideTotal - rootValue);
   if (gap === 0) return undefined;
   return {
     gap,
-    text:
-      side === 'utgifter'
-        ? 'Procenten på de följande sidorna räknas av statens totala utgifter, som även omfattar övriga poster: Riksgäldskontorets nettoutlåning och en kassamässig korrigering.'
-        : 'Procenten på de följande sidorna räknas av statens totala inkomster, som även omfattar övriga poster som inte ingår i rutorna.',
+    text: 'Procenten på de följande sidorna räknas av statens totala utgifter, som även omfattar övriga poster: Riksgäldskontorets nettoutlåning och en kassamässig korrigering.',
   };
 }
 
