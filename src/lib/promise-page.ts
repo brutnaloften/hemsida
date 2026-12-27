@@ -320,6 +320,13 @@ export function whyFulfilled(
   }
   if (promise.type === 'outcome')
     return 'Löftet gäller ett resultat. Statistiken visar att målet har nåtts, och det finns också dokument om åtgärder.';
+  if (promise.type === 'budget') {
+    const decisions = docs.flatMap((e) => ('budget_decision' in e ? [e.budget_decision] : []));
+    if (decisions.some((d) => d?.covers === 'money'))
+      return 'Löftet gäller både pengar och en lag. Riksdagen har beslutat om pengarna, och lagen är utfärdad.';
+    if (decisions.some((d) => d?.covers === 'whole'))
+      return 'Löftet gäller pengar, och riksdagens beslut om budgeten visar att de går till det som lovades.';
+  }
   const laws = docs.filter((e) => e.kind === 'sfs');
   if (laws.length > 0 && laws.every(isForordning))
     return 'Regeringen kan själv besluta om det som lovades, och förordningen är utfärdad.';

@@ -26,15 +26,21 @@
     "klimatinvesteringar"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i budgetpropositionen i november 2022 pengar till internationella klimatinvesteringar, och riksdagen beslutade om dem i december 2022. I september 2023 föreslogs ett högre belopp, och riksdagen godkände i december 2023 medlen och ett ändrat ändamål. Dokumenten täcker bara en del av löftet, nämligen finansieringen av insatserna.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen föreslog i budgetpropositionen i november 2022 att programmet för internationella klimatinvesteringar skulle förstärkas med 60 miljoner kronor 2023, för samarbeten i linje med Parisavtalets artikel 6, och riksdagen beslutade om det i december 2022. Ett år senare höjde riksdagen anslaget till 263 miljoner kronor för 2024 och breddade vad det får användas till. Programmet har alltså utvecklats med beslutade pengar.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i budgetpropositionen i november 2022 pengar till internationella klimatinvesteringar, och riksdagen beslutade om dem i december 2022. I september 2023 föreslogs ett högre belopp, och riksdagen godkände i december 2023 medlen och ett ändrat ändamål. Dokumenten täcker bara en del av löftet, nämligen finansieringen av insatserna.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -56,8 +62,13 @@
       "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
       "date": "2022-12-15",
       "url": "https://data.riksdagen.se/dokument/HA01MJU1.html",
-      "relevance": "partial",
-      "note": null
+      "relevance": "full",
+      "note": "Budgeten för 2023 förstärker programmet för internationella klimatinvesteringar med 60 miljoner kronor, för samarbeten i linje med Parisavtalets artikel 6.",
+      "budget_decision": {
+        "promise_quote": "Ett program för internationella klimatinvesteringar i enlighet med Parisavtalets artikel sex utvecklas",
+        "decision_quote": "Regeringen förstärker därför programmet för insatser för internationella klimatinvesteringar med 60 miljoner kronor för 2023 (anslaget 1:12)",
+        "covers": "whole"
+      }
     },
     {
       "kind": "prop",

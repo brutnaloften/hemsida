@@ -26,15 +26,21 @@
     "elever med behov"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för utbildning, med 400 miljoner kronor 2023 som ökar till 800 miljoner 2025 för speciallärare, specialpedagogiska insatser och särskilda undervisningsgrupper. Regeringen lade i mars 2026 fram ett förslag om förbättrat stöd i skolan, och riksdagen fattade beslut i juni 2026. Dessa dokument och ett beslut om betygssystemet i juni 2026 täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för 2023 med bland annat 400 miljoner kronor mer till speciallärare, specialpedagogiska insatser och särskilda undervisningsgrupper. Regeringen föreslog i mars 2026 ändringar i skollagen om stödet till elever, bland annat friare regler för stöd i särskild undervisningsgrupp. Riksdagen antog förslaget, och lagen utfärdades i juni 2026 (SFS 2026:1242). Den träder i kraft den 1 juli 2028. Pengarna och lagen täcker tillsammans löftet.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2022 om budgeten för utbildning, med 400 miljoner kronor 2023 som ökar till 800 miljoner 2025 för speciallärare, specialpedagogiska insatser och särskilda undervisningsgrupper. Regeringen lade i mars 2026 fram ett förslag om förbättrat stöd i skolan, och riksdagen fattade beslut i juni 2026. Dessa dokument och ett beslut om betygssystemet i juni 2026 täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -47,7 +53,13 @@
       "date": "2022-12-14",
       "url": "https://data.riksdagen.se/dokument/HA01UbU1.html",
       "relevance": "full",
-      "note": null
+      "note": "Budgeten för 2023 ökar anslaget med 400 miljoner kronor till speciallärare, specialpedagogiska insatser och särskilda undervisningsgrupper.",
+      "budget_decision": {
+        "promise_quote": "Satsningar görs för ytterligare speciallärare och för att fler elever ska kunna undervisas i särskilda undervisningsgrupper",
+        "decision_quote": "För ökad tillgång till speciallärare, specialpedagogiska insatser och särskilda undervisningsgrupper ökas anslaget med 400 miljoner kronor 2023",
+        "covers": "money",
+        "rest": ["SFS 2026:1242"]
+      }
     },
     {
       "kind": "prop",
@@ -78,6 +90,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01UbU26.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1242",
+      "designation": "SFS 2026:1242",
+      "title": "Lag (2026:1242) om ändring i skollagen (2010:800)",
+      "date": "2028-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261242.html",
+      "relevance": "partial",
+      "note": "Gäller friare regler för stöd i särskild undervisningsgrupp. Pengarna till speciallärare finns i budgeten."
     }
   ]
 }

@@ -1097,3 +1097,91 @@ describe('sourceRefSchema', () => {
     expect(sourceRefSchema.safeParse({ id: 'a', page: 0 }).success).toBe(false);
   });
 });
+
+describe('budget decisions', () => {
+  const bet = (budget_decision?: object, relevance = 'full') => ({
+    kind: 'bet',
+    dok_id: 'HA01X1',
+    designation: 'Bet. 2022/23:X1',
+    title: 'Budget',
+    date: '2022-12-15',
+    url: 'https://data.riksdagen.se/dokument/HA01X1.html',
+    relevance,
+    ...(budget_decision && { budget_decision }),
+  });
+  const sfs = (relevance: 'full' | 'partial') => ({
+    kind: 'sfs',
+    dok_id: 'sfs-2024-710',
+    designation: 'SFS 2024:710',
+    title: 'Lag',
+    date: '2024-11-07',
+    url: 'https://svenskforfattningssamling.se/doc/2024710.html',
+    relevance,
+  });
+  const decision = (covers: string, rest?: string[]) => ({
+    promise_quote: 'mer resurser',
+    decision_quote: 'anslaget ökas med 299 miljoner kronor',
+    covers,
+    ...(rest && { rest }),
+  });
+  const promise = (value: string, evidence: object[], over: object = {}) => ({
+    id: 'x-tullen',
+    term: '2022-2026',
+    title: 'Tull',
+    description: 'Mer resurser och befogenheter.',
+    source: { id: 'valmanifest-2022-m' },
+    parties: ['M'],
+    roles: { M: 'government' },
+    type: 'budget',
+    area: 'Kriminalpolitik',
+    verdict: { value, assessedBy: 'ai', reasoning: 'Beslutat.', date: '2026-12-27' },
+    evidence,
+    ...over,
+  });
+  const ok = (p: object) => promiseSchema.safeParse(p).success;
+
+  it('gives fulfilled when the decision covers the whole promise', () => {
+    expect(ok(promise('fulfilled', [bet(decision('whole'))]))).toBe(true);
+    expect(ok(promise('in_progress', [bet(decision('part'))]))).toBe(true);
+  });
+
+  it('gives fulfilled with a partial law that delivers the rest', () => {
+    const money = bet(decision('money', ['SFS 2024:710']));
+    expect(ok(promise('fulfilled', [money, sfs('partial')]))).toBe(true);
+    // the named law has to be on the promise
+    expect(ok(promise('fulfilled', [money]))).toBe(false);
+    expect(ok(promise('partially_fulfilled', [money]))).toBe(true);
+  });
+
+  it('gives only partially_fulfilled for a part', () => {
+    expect(ok(promise('partially_fulfilled', [bet(decision('part'))]))).toBe(true);
+    expect(ok(promise('fulfilled', [bet(decision('part'))]))).toBe(false);
+  });
+
+  it('never gives fulfilled from a partial law alone', () => {
+    expect(ok(promise('partially_fulfilled', [sfs('partial')]))).toBe(true);
+    expect(ok(promise('fulfilled', [sfs('partial')]))).toBe(false);
+    expect(ok(promise('fulfilled', [sfs('partial')], { type: 'legislative' }))).toBe(false);
+    expect(ok(promise('fulfilled', [sfs('full')], { type: 'legislative' }))).toBe(true);
+  });
+
+  it('does not count a bet without a decision, or for an opposition promise', () => {
+    expect(ok(promise('partially_fulfilled', [bet()]))).toBe(false);
+    expect(ok(promise('fulfilled', [bet(decision('whole'))], { roles: { M: 'opposition' } }))).toBe(
+      false,
+    );
+  });
+
+  it('rejects a misplaced or malformed decision', () => {
+    const invalid = [
+      promise('unassessed', [bet(decision('whole'))], { type: 'legislative' }),
+      promise('unassessed', [bet({ ...decision('whole'), promise_quote: 'fler poliser' })]),
+      promise('unassessed', [bet({ ...decision('whole'), decision_quote: 'mer pengar' })]),
+      promise('unassessed', [bet(decision('money'))]),
+      promise('unassessed', [bet(decision('whole', ['SFS 2024:710']))]),
+      promise('unassessed', [bet(decision('whole'), 'contradicts')]),
+      promise('unassessed', [{ ...bet(decision('whole')), kind: 'prop' }]),
+    ];
+    for (const p of invalid) expect(ok(p)).toBe(false);
+  });
+});

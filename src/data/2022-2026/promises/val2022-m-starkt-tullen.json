@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["tullen", "stöldligor", "vapensmuggling", "befogenheter"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Anslaget 1:2 Tullverket ökade nominellt från ett utfall på 2 469 miljoner kronor 2022 till 3 189 miljoner kronor 2025, alltså 719 miljoner kronor eller +29,1 procent (i fasta priser +14,9 procent). Regeringen föreslog 2 589 miljoner kronor för 2023, knappt 107 miljoner kronor mer än 2022 (Bet. 2022/23:SkU1), och 3 174 miljoner kronor för 2025, drygt 299 miljoner kronor mer än 2024, varav 198 miljoner kronor för att motverka den kriminella ekonomin (Bet. 2024/25:SkU1). Löftet gäller också kraftfulla befogenheter. Riksdagen beslutade 2024 om en ny tullbefogenhetslag (Prop. 2023/24:132, Bet. 2024/25:SkU2) som samlar Tullverkets befogenheter i en lag och ger tulltjänstemän nya eller utvidgade befogenheter i kontrollen och i brottsbekämpningen, bland annat rätt att använda våld i fler situationer, en utökad rätt att stoppa fordon och större möjligheter att leda förundersökning. Lagen trädde i kraft den 7 november 2024 (SFS 2024:710). Tullverket har alltså fått både mer resurser och utökade befogenheter. För att löftet ska räknas som uppfyllt krävs ett belägg som täcker hela löftet, men anslaget och lagen täcker var sin del. Källa: ESV:s årsutfall och betänkandena. Därför delvis uppfyllt.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen har beslutat om både mer pengar och större befogenheter till tullen. Anslaget till Tullverket för 2025 blev 3 174 miljoner kronor, drygt 299 miljoner mer än 2024 (Bet. 2024/25:SkU1), och utbetalningarna ökade från 2 469 miljoner kronor 2022 till 3 189 miljoner kronor 2025. En ny tullbefogenhetslag, med bland annat större möjligheter att stoppa fordon och använda våld, trädde i kraft den 7 november 2024 (SFS 2024:710).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Anslaget 1:2 Tullverket ökade nominellt från ett utfall på 2 469 miljoner kronor 2022 till 3 189 miljoner kronor 2025, alltså 719 miljoner kronor eller +29,1 procent (i fasta priser +14,9 procent). Regeringen föreslog 2 589 miljoner kronor för 2023, knappt 107 miljoner kronor mer än 2022 (Bet. 2022/23:SkU1), och 3 174 miljoner kronor för 2025, drygt 299 miljoner kronor mer än 2024, varav 198 miljoner kronor för att motverka den kriminella ekonomin (Bet. 2024/25:SkU1). Löftet gäller också kraftfulla befogenheter. Riksdagen beslutade 2024 om en ny tullbefogenhetslag (Prop. 2023/24:132, Bet. 2024/25:SkU2) som samlar Tullverkets befogenheter i en lag och ger tulltjänstemän nya eller utvidgade befogenheter i kontrollen och i brottsbekämpningen, bland annat rätt att använda våld i fler situationer, en utökad rätt att stoppa fordon och större möjligheter att leda förundersökning. Lagen trädde i kraft den 7 november 2024 (SFS 2024:710). Tullverket har alltså fått både mer resurser och utökade befogenheter. För att löftet ska räknas som uppfyllt krävs ett belägg som täcker hela löftet, men anslaget och lagen täcker var sin del. Källa: ESV:s årsutfall och betänkandena. Därför delvis uppfyllt.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -56,7 +62,13 @@
       "date": "2024-11-28",
       "url": "https://data.riksdagen.se/dokument/HC01SkU1.html",
       "relevance": "full",
-      "note": null
+      "note": "Riksdagen anvisar 3 174 miljoner kronor till Tullverket för 2025, drygt 299 miljoner mer än 2024.",
+      "budget_decision": {
+        "promise_quote": "mer resurser",
+        "decision_quote": "I förhållande till anvisade medel i statens budget för 2024 föreslås anslagsnivån sammantaget öka med drygt 299 miljoner kronor",
+        "covers": "money",
+        "rest": ["SFS 2024:710"]
+      }
     },
     {
       "kind": "budget",

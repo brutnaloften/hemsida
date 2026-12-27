@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["lovskola", "skola", "stödinsatser", "kunskapsutveckling"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog 100 mn kr extra för 2023 inom anslaget 1:5 Utveckling av skolväsendet och annan pedagogisk verksamhet, bland annat för lovskola till elever i lägre årskurser (Bet. 2022/23:UbU1). Utfallet redovisas för hela anslaget, som rymmer många satsningar: nominellt 4 513 mn kr 2022, 3 307 mn kr 2023 och 5 237 mn kr 2025. Beloppet för lovskola efter 2023 går därför att följa först i andra uppgifter, och löftet bedöms som pågående.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för 2023 med 100 miljoner kronor mer till bland annat lovskola för elever i lägre årskurser. Pengarna gäller 2023, och därför räknas löftet som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog 100 mn kr extra för 2023 inom anslaget 1:5 Utveckling av skolväsendet och annan pedagogisk verksamhet, bland annat för lovskola till elever i lägre årskurser (Bet. 2022/23:UbU1). Utfallet redovisas för hela anslaget, som rymmer många satsningar: nominellt 4 513 mn kr 2022, 3 307 mn kr 2023 och 5 237 mn kr 2025. Beloppet för lovskola efter 2023 går därför att följa först i andra uppgifter, och löftet bedöms som pågående.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -46,7 +52,12 @@
       "date": "2022-12-14",
       "url": "https://data.riksdagen.se/dokument/HA01UbU1.html",
       "relevance": "partial",
-      "note": null
+      "note": null,
+      "budget_decision": {
+        "promise_quote": "Lovskolan ska utökas för barn som halkar efter",
+        "decision_quote": "För att bl.a. erbjuda lovskola till elever i lägre årskurser ökas anslaget med 100 miljoner kronor 2023",
+        "covers": "part"
+      }
     },
     {
       "kind": "budget",
