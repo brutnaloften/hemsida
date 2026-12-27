@@ -167,7 +167,7 @@ describe('decideOutcome', () => {
             finding({
               category: 'other_rule_violation',
               severity: 'hard',
-              detail: 'moved to broken',
+              detail: 'moved to unfulfilled',
             }),
           ],
         }),
@@ -179,7 +179,24 @@ describe('decideOutcome', () => {
     const result = decideOutcome(r, { round: 1 });
     expect(result.action).toBe('escalate');
     expect(result.reasons.join(' ')).toMatch(/hard other_rule_violation/);
-    expect(result.reasons.join(' ')).toMatch(/moved to broken/);
+    expect(result.reasons.join(' ')).toMatch(/moved to unfulfilled/);
+  });
+
+  it('reverts, never escalates, a broken the strict review rejects (hemsida-fu6g)', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [finding({ category: 'unsupported_broken', severity: 'hard' })],
+        }),
+        fileResult({ id: 'b' }),
+        fileResult({ id: 'c' }),
+      ],
+    });
+    const result = decideOutcome(r, { round: 1 });
+    expect(result.action).toBe('revert_and_continue');
+    expect(result.revert?.map((f) => f.id)).toEqual(['a']);
   });
 
   it('does not escalate on a minor or attention other_rule_violation finding', () => {

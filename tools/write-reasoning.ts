@@ -79,6 +79,7 @@ import { loadSourceDates, promiseMadeOn } from './lib/source-dates.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import {
   buildReasoningPrompt,
+  earlierBreak,
   createReasoningJudge,
   hasLawInForce,
   isReasoningCached,
@@ -249,7 +250,11 @@ async function run(): Promise<void> {
       continue;
     }
     const prompt = buildReasoningPrompt(
-      { ...p, madeOn: promiseMadeOn(p, sourceDates) },
+      {
+        ...p,
+        madeOn: promiseMadeOn(p, sourceDates),
+        earlierBreak: earlierBreak(p.verdict.history),
+      },
       items,
       today,
       inquiry,

@@ -22,10 +22,17 @@
     "personlig assistans"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "I Bet. 2026/27:SoU1 beslutade riksdagen att schablonbeloppet för assistansersättning höjs med 1,5 procent 2027, samma uppräkning som 2026, men beslutet knyter inte beloppet till kostnadsutvecklingen. Schablonen blir 352,90 kronor i timmen, 5,20 kronor mer än 2026. Budgeten lades fram av en övergångsregering och utgick från 2026 års budget.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -36,7 +43,7 @@
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Schablonbeloppet höjs med 1,5 procent till 352,90 kronor i timmen 2027, samma uppräkning som 2026."
     },
     {
       "kind": "agreement",

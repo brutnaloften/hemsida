@@ -558,7 +558,7 @@ export interface InterruptedOutcome {
  */
 /**
  * What to do after a committed partial run, per step. A step inside the scored window (link-pairs,
- * judge-sfs) held the watermark back, so the next run redoes the window from the cache; a step
+ * judge-sfs, judge-contrary) held the watermark back, so the next run redoes the window from the cache; a step
  * outside it (write-reasoning, write-progress, rewrite-analysis) did not, so the watermark advanced.
  * write-reasoning's stragglers are retried by later runs (reasoning-pending.json); the
  * write-analysis steps are not: what they left undone stays missing or stale (the site hides both)

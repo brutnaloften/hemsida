@@ -33,6 +33,12 @@ export const FINDING_CATEGORIES = [
   'false_decision_claim',
   /** A date relationship between evidence entries (or a placeholder date) looks wrong. */
   'date_inconsistency',
+  /**
+   * A `broken` verdict the decision text does not bear out: no explicit contrary act of the
+   * promise's own party, or a decision before the promise was made (hemsida-fu6g). Reverts the
+   * file; never retried.
+   */
+  'unsupported_broken',
   /** Any other violation of docs/data-model.md's verdict rules, including a verdict regression. */
   'other_rule_violation',
   /**

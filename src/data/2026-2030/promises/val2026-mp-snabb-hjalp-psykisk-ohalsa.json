@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["psykisk ohälsa", "barn och unga", "vårdgaranti", "BUP"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Ds 2026:18 är en slutredovisning från en delegation på Socialdepartementet med förslag om bättre samverkan mellan socialtjänsten och barn- och ungdomspsykiatrin för att förhindra att unga dras in i kriminalitet, och den gäller en avgränsad grupp barn, inte snabb hjälp vid psykisk ohälsa i stort. Delegationen föreslår bland annat att alla regioner inrättar en konsultationsfunktion som kan bedöma barn och unga i målgruppen och remittera dem till rätt vårdnivå. Det är förslag, inte beslut.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-09-03",
       "url": "https://data.riksdagen.se/dokument/HEB418.html",
       "relevance": "partial",
-      "note": null
+      "note": "Delegationen föreslår en konsultationsfunktion i varje region, ett nationellt kunskapsstöd och att regionen vid behov deltar i samverkan mellan skola, socialtjänst, polis och fritid."
     }
   ]
 }

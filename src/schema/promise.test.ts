@@ -730,6 +730,40 @@ describe('promiseSchema', () => {
       }
     });
 
+    it("broken is allowed on a contradicting bet with the promise party's own recorded vote", () => {
+      const point = { punkt: '1', rubrik: 'Vilande förslag', votering_id: 'V1' };
+      const bet = (votes: object | undefined, vote_point: object | undefined = point) =>
+        ev('bet', {
+          designation: 'Bet. 2026/27:KU9',
+          relevance: 'contradicts',
+          ...(votes ? { votes } : {}),
+          ...(votes && vote_point ? { vote_point } : {}),
+        });
+      const text = 'Partiet röstade för Bet. 2026/27:KU9.';
+      for (const roles of [{ S: 'opposition' }, { S: 'government' }]) {
+        const p = { parties: ['S'], roles };
+        expect(ok(make('broken', text, [bet({ S: 'yes', M: 'no' })], p))).toBe(true);
+        expect(ok(make('broken', text, [bet({ S: 'no' })], p))).toBe(true);
+        // no vote of the promise party, or only an absent/abstain, or no point: not its own act
+        expect(ok(make('broken', text, [bet({ M: 'yes' })], p))).toBe(false);
+        expect(ok(make('broken', text, [bet({ S: 'abstain' })], p))).toBe(false);
+        expect(ok(make('broken', text, [bet(undefined)], p))).toBe(false);
+        expect(ok(make('broken', 'Partiet röstade för.', [bet({ S: 'yes' })], p))).toBe(false);
+        // still qualifies nothing else
+        expect(ok(make('in_progress', text, [bet({ S: 'yes' })], p))).toBe(false);
+      }
+      // A joint promise needs a recorded yes or no of every one of its parties.
+      const joint = { parties: ['S', 'V'], roles: { S: 'opposition', V: 'opposition' } };
+      expect(ok(make('broken', text, [bet({ S: 'yes', V: 'yes' })], joint))).toBe(true);
+      expect(ok(make('broken', text, [bet({ S: 'yes' })], joint))).toBe(false);
+      expect(ok(make('broken', text, [bet({ S: 'yes', V: 'absent' })], joint))).toBe(false);
+      const noPoint = { ...bet({ S: 'yes' }) } as Record<string, unknown>;
+      delete noPoint.vote_point;
+      expect(
+        ok(make('broken', text, [noPoint], { parties: ['S'], roles: { S: 'opposition' } })),
+      ).toBe(false);
+    });
+
     it('a government law never breaks an opposition-only promise', () => {
       const law = ev('sfs', { relevance: 'contradicts' });
       for (const type of ['legislative', 'budget']) {
@@ -886,6 +920,21 @@ describe('promiseSchema', () => {
         ).join();
         expect(m).toContain('SfU (Socialförsäkringsutskottet)');
         expect(m).toContain('"asyl", "uppehållstillstånd"');
+      });
+
+      it('accepts reasoning that cites one of its own Riksdag documents instead of a search (hemsida-chul)', () => {
+        const bet = ev('bet', { designation: 'Bet. 2026/27:SoU1' });
+        const r =
+          'Riksdagens betänkande Bet. 2026/27:SoU1 räcker inte för att visa att arbetet med löftet har kommit i gång.';
+        expect(ok(make('no_evidence', r, [bet], withTerms))).toBe(true);
+        const against = ev('bet', { designation: 'Bet. 2026/27:SoU1', relevance: 'contradicts' });
+        expect(ok(make('no_evidence', r, [against], withTerms))).toBe(true);
+        // A designation that is only a prefix of the cited one does not count, nor one not in evidence.
+        const other = ev('bet', { designation: 'Bet. 2026/27:SoU1' });
+        expect(ok(make('no_evidence', 'Bet. 2026/27:SoU12 räcker inte.', [other], withTerms))).toBe(
+          false,
+        );
+        expect(ok(make('no_evidence', r, [], withTerms))).toBe(false);
       });
 
       it('falls back to a minimum length when the promise has no committee or keywords', () => {

@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["vaccination", "äldre", "vaccinationsprogram"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagens beslut om budgeten för hälso- och sjukvård 2027 (Bet. 2026/27:SoU1) tillsätter ingen utredning, men betänkandet redovisar att regeringen redan 2026 gav Folkhälsomyndigheten i uppdrag att redovisa vilka vaccinationer som bör ingå i ett vaccinationsprogram för personer som är 65 år eller äldre. Uppdraget ska slutredovisas senast den 1 december 2027. Regeringen har också tillsatt en utredning om statens ansvar för läkemedel och vaccin (dir. 2026:23), som ska föreslå bedömningskriterier för att införa vaccinationsprogram.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Betänkandet redovisar regeringens uppdrag till Folkhälsomyndigheten att redovisa vilka vaccinationer som bör ingå i ett program för personer som är 65 år eller äldre, och utredningen enligt dir. 2026:23."
     }
   ]
 }

@@ -17,12 +17,37 @@
   "committee": "KU",
   "keywords": ["abort", "grundlag", "regeringsformen", "aborträtt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade den 11 november 2026 slutligt att föra in rätten till abort i regeringsformen, i Bet. 2026/27:KU9. Regeringen lade fram förslaget i Prop. 2025/26:78 i december 2025, och riksdagen antog det som vilande i maj 2026, före valet. Lagen, SFS 2026:1894, träder i kraft den 1 januari 2027.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "agreement",
+      "source": "samarbetsregeringen-2026",
+      "date": "2026-11-27",
+      "promises": [],
+      "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0378",
+      "designation": "Prop. 2025/26:78",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2025-12-05",
+      "url": "https://data.riksdagen.se/dokument/HD0378.html",
+      "relevance": "full",
+      "note": "Regeringen föreslog att rätten till abort förs in i regeringsformen som en ny grundläggande fri- och rättighet."
+    },
     {
       "kind": "bet",
       "dok_id": "HE01KU9",
@@ -31,14 +56,16 @@
       "date": "2026-11-05",
       "url": "https://data.riksdagen.se/dokument/HE01KU9.html",
       "relevance": "full",
-      "note": null
+      "note": "Riksdagen antog slutligt grundlagsändringen om rätt till abort den 11 november 2026."
     },
     {
-      "kind": "agreement",
-      "source": "samarbetsregeringen-2026",
-      "date": "2026-11-27",
-      "promises": [],
-      "outcome": "not_addressed",
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1894",
+      "designation": "SFS 2026:1894",
+      "title": "Lag (2026:1894) om ändring i regeringsformen",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261894.html",
+      "relevance": "full",
       "note": null
     }
   ]

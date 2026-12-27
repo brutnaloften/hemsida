@@ -21,6 +21,7 @@ import { absenceSentences } from '../write-reasoning.ts';
 import {
   isCurrent,
   isRiksdagEvidence,
+  shownProgressLists,
   type Evidence,
   type Progress,
   type PromiseRecord,
@@ -403,8 +404,8 @@ export interface ReviewContext {
   preflightFindings: readonly Finding[];
   /**
    * The head's Klart / Återstår / Motverkar lists (hemsida-jpgr), only when they are current (their
-   * `basis` matches the head promise) and not `omitted`: a stale or omitted list is never shown on
-   * the site, so there is nothing to judge. `changed` is false when base has the same, current lists.
+   * `basis` matches the head promise), not `omitted` and shown under the list rule
+   * (`shownProgressLists`): a list the site does not show has nothing to judge. `changed` is false when base has the same, current lists.
    */
   progress?: {
     changed: boolean;
@@ -416,18 +417,23 @@ export interface ReviewContext {
 
 type ProgressLines = Progress['done'];
 
-/** The head's current progress lists for the review, or undefined when absent, stale or omitted. */
+/** The head's progress lists as the promise page shows them, or undefined when it shows none. */
 export function reviewProgress(
   base: PromiseRecord | undefined,
   head: PromiseRecord,
 ): ReviewContext['progress'] {
-  // Shown on the site only when current and not `omitted` (src/lib/progress-view.ts): an omitted
-  // record (no lists on purpose, three empty lists) has no line to judge.
+  // Only what the promise page shows (src/lib/progress-view.ts): a current, not `omitted` record,
+  // filtered by the owner's list rule (`shownProgressLists`: a list verdict, a decided Klart line and
+  // an Återstår line). Without the promise date here, a Klart line on a document from before the
+  // promise is still shown to the reviewer, which only errs towards judging more.
   const shown = (x: PromiseRecord | undefined) =>
-    x?.progress && !x.progress.omitted && isCurrent(x, x.progress) ? x.progress : undefined;
+    x?.progress && !x.progress.omitted && isCurrent(x, x.progress)
+      ? shownProgressLists({ ...x, progress: x.progress })
+      : undefined;
   const p = shown(head);
   if (!p) return undefined;
-  const lists = (x: Progress) => JSON.stringify([x.done, x.remaining, x.against]);
+  const lists = (x: Pick<Progress, 'done' | 'remaining' | 'against'>) =>
+    JSON.stringify([x.done, x.remaining, x.against]);
   const before = shown(base);
   return {
     changed: before === undefined || lists(before) !== lists(p),

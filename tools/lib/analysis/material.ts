@@ -121,6 +121,12 @@ export interface AnalysisContext {
   promiseDate?: string;
   /** The starting point as an earlier call declared it (`NET_CHANGE_RULE`). */
   netChange?: 'none' | 'some' | 'not_applicable';
+  /**
+   * Whether a betänkande of the evidence decided one of the given linked propositions, with a
+   * recorded, non-vilande chamber decision (`DecidedOptions.betDecides`, from the cached XML).
+   * Unset: a betänkande counts when the promise has a linked `full`/`partial` proposition.
+   */
+  betDecides?: (betDokId: string, propDokIds: readonly string[]) => boolean;
 }
 
 /** Evidence documents dated before the promise was made: background, never delivery. */
@@ -423,7 +429,7 @@ export function sourceExcerpt(pages: readonly string[], page: number | undefined
 
 const VERDICT_SV: Record<string, string> = {
   unassessed: 'inte bedömt',
-  no_evidence: 'inga belägg',
+  no_evidence: 'inga framsteg',
   in_progress: 'pågår',
   fulfilled: 'uppfyllt',
   partially_fulfilled: 'delvis uppfyllt',

@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["vaccination", "äldrevaccination", "äldres hälsa", "vaccinationsprogram"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagens beslut om budgeten för hälso- och sjukvård 2027 (Bet. 2026/27:SoU1) inrättar inget nationellt vaccinationsprogram för äldre och har inga pengar öronmärkta för ett sådant. Betänkandet redovisar att regeringen 2026 gav Folkhälsomyndigheten och SBU i uppdrag att ta fram underlag om vaccinationer för personer som är 65 år eller äldre, med slutredovisning senast den 1 april och den 1 december 2027. Enligt regeringen ska uppdragen, tillsammans med en utredning om statens ansvar för läkemedel och vaccin (dir. 2026:23), göra det möjligt att införa ett vaccinationsprogram för äldre i framtiden.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Betänkandet redovisar regeringens uppdrag till Folkhälsomyndigheten och SBU om vaccinationer för personer som är 65 år eller äldre och utredningen enligt dir. 2026:23, som ska möjliggöra ett framtida vaccinationsprogram för äldre."
     },
     {
       "kind": "agreement",

@@ -262,6 +262,10 @@ if (dryRun) {
         'promise a law new since the last merged run reaches (src/data/<term>/sfs-considered-laws.json).',
     );
     console.log('8. apply-links --incremental again, with the SFS run, to fold in law coverage.');
+    console.log(
+      '8b. judge-contrary: the bet/sfs entries this run linked, tested against the same parties’ ' +
+        'other promises on the topic; may set broken (strictly reviewed).',
+    );
     console.log('9. write-reasoning on the touched promises.');
     const analysisCapText = values['analysis-max-cost']!;
     console.log(
@@ -787,7 +791,77 @@ try {
     });
     touched2 = readTouched(touchedPath2);
   }
-  const touchedIds = [...new Set([...touched1, ...touched2])].sort();
+  const linkedIds = [...new Set([...touched1, ...touched2])].sort();
+
+  // --- 8b. Contrary decisions (hemsida-fu6g): the bet/sfs entries this run linked are tested
+  // against the same parties' other promises on the topic by a stricter judge, which may set
+  // `broken` (tools/judge-contrary.ts). The data-PR review checks every new `broken` strictly.
+  const contraryRunName = `${linkRunName}-contrary`;
+  const contraryTouchedPath = resolve(scoreOutDir, `${contraryRunName}-touched.json`);
+  let contraryIds: string[] = [];
+  if (linkedIds.length === 0) {
+    console.error('No promise changed this run; skipping the contrary-decision check.');
+  } else if (budget.remaining() <= 0) {
+    console.error(
+      `No budget remaining ($${budget.remaining().toFixed(4)}); skipping the contrary-decision check.`,
+    );
+    stepReports.push(
+      reportOf('judge-contrary', contraryRunName, {
+        status: 'budget_exceeded',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: linkedIds.length,
+        total: linkedIds.length,
+        remaining: linkedIds.length,
+      }),
+    );
+  } else {
+    const idsPath = resolve(scoreOutDir, `${contraryRunName}-ids.json`);
+    writeFileSync(idsPath, JSON.stringify(linkedIds));
+    const contrarySummaryPath = resolve(scoreOutDir, `${contraryRunName}-summary.json`);
+    const contrarySummary = runBilled(
+      [
+        '--experimental-strip-types',
+        resolve(scriptRoot, 'tools/judge-contrary.ts'),
+        '--term',
+        term,
+        '--root',
+        root,
+        '--ids-file',
+        idsPath,
+        '--base-ref',
+        baseRef,
+        '--judge',
+        fake ? 'fake' : 'api',
+        ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
+        '--max-cost',
+        String(budget.remaining()),
+        '--today',
+        today,
+        '--summary-out',
+        contrarySummaryPath,
+        '--touched-out',
+        contraryTouchedPath,
+        '--report-out',
+        resolve(scoreOutDir, `${contraryRunName}-report.json`),
+        '--text-dir',
+        resolve(scoreOutDir, 'riksdag-text'),
+        '--sfs-text-dir',
+        resolve(scoreOutDir, 'sfs-text'),
+        '--cache-dir',
+        resolve(scoreOutDir, 'contrary-judge-cache'),
+        '--votes-cache',
+        resolve(scoreOutDir, 'votes-cache'),
+      ],
+      contrarySummaryPath,
+      'judge-contrary',
+      contraryRunName,
+    );
+    budget.record('judge-contrary', contrarySummary.cost_usd);
+    contraryIds = readTouched(contraryTouchedPath);
+  }
+  const touchedIds = [...new Set([...linkedIds, ...contraryIds])].sort();
 
   // --- Verdict transitions for the PR body: base (before this run) vs the file apply-links just wrote,
   // read from the actual working tree — NOT from a git ref, since nothing has been committed yet. -----
