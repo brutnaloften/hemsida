@@ -30,5 +30,6 @@ const href = anslagHref(e.anslag);
   <p class="text-sm">
     {change.years}: {change.before} &rarr; {change.after} ({change.delta})
   </p>
+  {change.realContext && <p class="text-sm text-muted-foreground">{change.realContext}</p>}
   {e.note && <p class="text-sm">{e.note}</p>}
 </div>
