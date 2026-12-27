@@ -1005,3 +1005,22 @@ describe('ideology screen', () => {
     expect(applyScreen(ideology, raw)).toEqual(ideology);
   });
 });
+
+describe('time words in meaning and affected', () => {
+  const text = 'Hittills har regeringen lagt fram ett förslag om hur elskatten ska beräknas 2027.';
+  const found = (raw: RawOverview, c = ctx()) =>
+    overviewProblems(raw, c).filter((x) => x.problem.includes('how far the work has got'));
+  const meaning = { text, cites: ['HE0334'] };
+
+  it('rejects them while the term runs, and ideology falls with meaning', () => {
+    const raw = overview({ meaning });
+    expect(found(raw)).toHaveLength(1);
+    expect(toOverviewSections(raw, overviewProblems(raw, ctx())).ideology).toBeUndefined();
+    const affected = overview().affected.map((a) => ({ ...a, text: `Än så länge: ${a.text}` }));
+    expect(found(overview({ affected }))).toHaveLength(2);
+  });
+
+  it('allows them after the term', () => {
+    expect(found(overview({ meaning }), ctx({ termRunning: false }))).toEqual([]);
+  });
+});

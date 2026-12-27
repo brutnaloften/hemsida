@@ -31,6 +31,12 @@
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
  *
+ * Fresh perspective sides and effects items that pass the checks go through one more call
+ * (--screen-model; tools/lib/analysis/stretch-screen.ts) that reads them against the same material
+ * and drops stretched ones: a neighbouring matter, a delivery or shortfall that is none, the
+ * writer's own inference. It can only drop, under the schema's pair rules. If that call fails, the
+ * stored `analysis` is left as it is and the promise is `failed`, so a later run does it again.
+ *
  * Ideology readings that pass the checks go through one more call (--screen-model, default
  * Sonnet; tools/lib/analysis/ideology-screen.ts) that drops stretched readings: a tradition without a
  * direct stake in the promise, or a generic argument (often the negative perspective's) dressed in a
@@ -68,12 +74,13 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJson } from './lib/json.ts';
 import { writeStepSummary, type StepSummary } from './lib/run-budget.ts';
-import { mergeNetChange, retryPrompt } from './lib/analysis/checks.ts';
+import { containsNumber, mergeNetChange, numbersIn, retryPrompt } from './lib/analysis/checks.ts';
 import {
   executionAllowed,
   impactPassages,
   isOppositionOnly,
   ownActs,
+  renderMaterial,
   searchTerms,
   selectPassages,
   sourceExcerpt,
@@ -90,6 +97,16 @@ import {
   screenProblems,
   unflattenScreen,
 } from './lib/analysis/ideology-screen.ts';
+import {
+  applyStretchScreen,
+  renderStretchPrompt,
+  STRETCH_SCREEN_INSTRUCTIONS,
+  stretchDrops,
+  stretchItems,
+  stretchProblems,
+  stretchScreenJudge,
+  unflattenStretch,
+} from './lib/analysis/stretch-screen.ts';
 import {
   overviewJudge,
   overviewProblems,
@@ -163,7 +180,7 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2026-2030' },
     sections: { type: 'string', default: SECTIONS.join(',') },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
-    /** The model for the ideology screen (a second, independent check). */
+    /** The model for the two screens (second, independent checks). */
     'screen-model': { type: 'string', default: DEFAULT_SCREEN_MODEL },
     judge: { type: 'string', default: 'claude' },
     concurrency: { type: 'string', default: '3' },
@@ -381,7 +398,7 @@ async function buildContext(
 }
 
 interface CallReport {
-  call: 'perspectives' | 'overview' | 'progress' | 'ideology_screen';
+  call: 'perspectives' | 'overview' | 'progress' | 'stretch_screen' | 'ideology_screen';
   status: 'ok' | 'empty' | 'failed' | 'dry_run';
   attempts: number;
   tokens: number;
@@ -426,6 +443,7 @@ const factories = {
   perspectives: perspectivesJudge,
   overview: overviewJudge,
   progress: progressJudge,
+  stretch_screen: stretchScreenJudge,
   ideology_screen: ideologyScreenJudge,
 };
 const judges = {
@@ -433,6 +451,13 @@ const judges = {
   overview: overviewJudge.judgeFor(...judgeOpts),
   progress: progressJudge.judgeFor(...judgeOpts),
   screen: ideologyScreenJudge.judgeFor(
+    values.judge!,
+    values['screen-model']!,
+    values['dry-run']!,
+    process.env,
+    { ciApiBilling: values['ci-api-billing']! },
+  ),
+  stretch: stretchScreenJudge.judgeFor(
     values.judge!,
     values['screen-model']!,
     values['dry-run']!,
@@ -453,7 +478,7 @@ const spentById = new Map<string, number>();
  */
 function estimateCallUsd(call: CallReport['call'], instructions: string, prompt: string): number {
   try {
-    const model = call === 'ideology_screen' ? values['screen-model']! : values.model!;
+    const model = call.endsWith('_screen') ? values['screen-model']! : values.model!;
     return factories[call].estimateCostUsd(instructions, { prompt }, model);
   } catch {
     return 0;
@@ -538,6 +563,25 @@ async function checkedCall<T>(
 function writeFile(file: string, json: Record<string, unknown>): void {
   promiseSchema.parse(json);
   writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
+}
+
+/** The readings whose figures are all in the texts that stay on the page, or undefined. */
+function withFiguresOnPage(
+  ideology: NonNullable<Analysis['ideology']>,
+  page: Partial<Analysis>,
+): Analysis['ideology'] {
+  const text = [
+    page.meaning?.text ?? '',
+    ...(page.meaning?.affected?.map((a) => a.text) ?? []),
+    ...(page.effects?.figures.flatMap((f) => [f.value, f.text]) ?? []),
+    ...(page.effects?.notes ?? []),
+  ].join('\n');
+  const kept = IDEOLOGIES.filter(
+    (k) =>
+      ideology[k] !== undefined && numbersIn(ideology[k]).every((n) => containsNumber(text, n)),
+  );
+  if (kept.length === 0) return undefined;
+  return { by: ideology.by, ...Object.fromEntries(kept.map((k) => [k, ideology[k]])) };
 }
 
 async function run(id: string): Promise<ItemReport> {
@@ -674,6 +718,8 @@ async function run(id: string): Promise<ItemReport> {
   if (values['dry-run']) return { ...report, status: 'dry_run' };
   if (calls.some((c) => c.error !== undefined)) return report;
 
+  /** A failed stretch screen leaves the stored analysis as it is, so a later run writes it. */
+  let unscreened = false;
   if (wantAnalysis) {
     const previous = p.analysis && isCurrent(p, p.analysis) ? p.analysis : undefined;
     const kept = <K extends 'meaning' | 'perspectives' | 'effects' | 'ideology'>(s: K) =>
@@ -688,8 +734,44 @@ async function run(id: string): Promise<ItemReport> {
       effects: sections.has('effects') ? fresh.effects : kept('effects'),
       ideology: sections.has('ideology') ? fresh.ideology : kept('ideology'),
     };
+    // The second check on fresh perspective sides and effects items (hemsida-lhcx): it only drops.
+    const fresh2 = {
+      perspectives: sections.has('perspectives') ? candidate.perspectives : undefined,
+      effects: sections.has('effects') ? candidate.effects : undefined,
+    };
+    if (Object.keys(stretchItems(fresh2)).length > 0) {
+      const r = await checkedCall(
+        'stretch_screen',
+        id,
+        judges.stretch,
+        STRETCH_SCREEN_INSTRUCTIONS,
+        renderStretchPrompt(renderMaterial(ctx, { impact: fresh2.effects !== undefined }), fresh2),
+        unflattenStretch,
+        (raw) => stretchProblems(raw, fresh2),
+        () => false,
+      );
+      if (r.output) {
+        r.report.notes = r.output.notes;
+        r.report.warnings = stretchDrops(r.output, fresh2);
+      }
+      calls.push(r.report);
+      report.tokens += r.report.tokens;
+      report.cost_usd += r.report.cost_usd ?? 0;
+      if (r.report.error !== undefined || !r.output) {
+        unscreened = true;
+      } else {
+        // An item without a clear verdict after the retry is dropped with the rest.
+        const screened = applyStretchScreen(fresh2, r.output);
+        if (fresh2.perspectives) candidate.perspectives = screened.perspectives;
+        if (fresh2.effects) candidate.effects = screened.effects;
+        // A reading may not use a figure that is no longer on the page.
+        if (fresh2.effects && candidate.ideology) {
+          candidate.ideology = withFiguresOnPage(candidate.ideology, candidate);
+        }
+      }
+    }
     // The second check on fresh ideology readings, after perspectives so it can spot recycling.
-    if (sections.has('ideology') && candidate.ideology) {
+    if (!unscreened && sections.has('ideology') && candidate.ideology) {
       const ideology = candidate.ideology;
       const r = await checkedCall(
         'ideology_screen',
@@ -732,7 +814,9 @@ async function run(id: string): Promise<ItemReport> {
       }
     }
     const present = Object.entries(candidate).filter(([, v]) => v !== undefined);
-    if (candidate.meaning || candidate.perspectives) {
+    if (unscreened) {
+      report.analysis = p.analysis ? 'kept' : 'none';
+    } else if (candidate.meaning || candidate.perspectives) {
       rawJson.analysis = analysisSchema.parse({
         basis: evidenceBasis(p),
         date: today,
@@ -776,8 +860,11 @@ async function run(id: string): Promise<ItemReport> {
   ) {
     writeFile(file, rawJson);
   }
-  report.status =
-    report.analysis === 'written' || report.progress === 'written' || report.progress === 'omitted'
+  report.status = unscreened
+    ? 'failed'
+    : report.analysis === 'written' ||
+        report.progress === 'written' ||
+        report.progress === 'omitted'
       ? 'written'
       : failed
         ? 'failed'

@@ -40,13 +40,13 @@ import {
   type AnalysisContext,
 } from './material.ts';
 
-export const OVERVIEW_TEMPLATE_VERSION = 'v5';
+export const OVERVIEW_TEMPLATE_VERSION = 'v6';
 
 export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett politiskt löfte för en svensk granskningssajt. Läsaren är en vanlig medborgare utan förkunskaper. Sajten har redan en bedömning av löftet; dina texter beskriver, de värderar inte.
 
-1. meaning ("Vad betyder det?"): 60–700 tecken som med vanliga ord förklarar vad löftet och, om det finns, förslaget eller lagen betyder i praktiken. Beskriv, värdera inte. Ange i meaning_cites de dokument-id (och källans id) som texten bygger på, minst ett. Valfritt "Vem påverkas?": två till fem grupper (affected_N_group, kort namn som "Hushåll"), var och en med en mening (affected_N_text) och de dokument den bygger på (affected_N_cites). Hitta inte på grupper ur allmän kunskap; varje grupp ska nämnas i ett dokument den citerar. Lämna alla affected-fält tomma om dokumenten inte nämner minst två grupper.
+1. meaning ("Vad betyder det?"): 60–700 tecken som med vanliga ord förklarar vad löftet och, om det finns, förslaget eller lagen betyder i praktiken. Beskriv, värdera inte. Ange i meaning_cites de dokument-id (och källans id) som texten bygger på, minst ett. Valfritt "Vem påverkas?": två till fem grupper (affected_N_group, kort namn som "Hushåll"), var och en med en mening (affected_N_text) och de dokument den bygger på (affected_N_cites). Hitta inte på grupper ur allmän kunskap; varje grupp ska nämnas i ett dokument den citerar. Lämna alla affected-fält tomma om dokumenten inte nämner minst två grupper. Så länge mandatperioden pågår beskriver meaning och affected förslaget eller beslutet, inte hur långt arbetet har kommit: skriv inte "hittills", "än så länge", "ännu", "fortfarande" eller "återstår".
 
-2. effects ("Kostnad och effekter"): bara ur konsekvensanalysen i en proposition, en SOU eller en Ds nedan (de avsnitt som är märkta "Konsekvensanalys i ..."). Ange dokumentets id i effects_doc. Upp till tre siffror (effects_N_value som dokumentet skriver den, till exempel "0,15"; effects_N_unit, till exempel "mdkr" eller "kr per år"; effects_N_text, en mening om vad siffran gäller; effects_N_quote, ett ordagrant citat på 20–400 tecken ur konsekvensanalysen som innehåller siffran precis som i value). Upp till fyra meningar om andra effekter som analysen beskriver (effects_note_N). Räkna inte, lägg inte ihop och räkna inte om siffror. Säger konsekvensanalysen inget om det löftet gäller, eller finns ingen sådan analys, lämna alla effects-fält tomma.
+2. effects ("Kostnad och effekter"): bara ur konsekvensanalysen i en proposition, en SOU eller en Ds nedan (de avsnitt som är märkta "Konsekvensanalys i ..."). Ange dokumentets id i effects_doc. Upp till tre siffror (effects_N_value som dokumentet skriver den, till exempel "0,15"; effects_N_unit, till exempel "mdkr" eller "kr per år"; effects_N_text, en mening om vad siffran gäller; effects_N_quote, ett ordagrant citat på 20–400 tecken ur konsekvensanalysen som innehåller siffran precis som i value). Upp till fyra meningar om andra effekter som analysen beskriver (effects_note_N). Räkna inte, lägg inte ihop och räkna inte om siffror. Varje siffra och mening ska vara en kostnad eller effekt av just den del som gör det löftet säger. Ta inte med siffror för andra förslag i samma dokument, utredningens totalsumma när den mest gäller annat, nuläget eller andra bakgrundsuppgifter, eller jämförelser med andra kostnader. Säger konsekvensanalysen inget om det löftet gäller, eller finns ingen sådan analys, lämna alla effects-fält tomma.
 
 3. ideology ("Ideologiska perspektiv"): hur politiska idétraditioner kan se på löftet. Fyra traditioner kan tas med: liberalism, konservatism, socialism och ekologism. Ta bara med en tradition som har en direkt koppling till det löftet gör, byggd på traditionens egna kärnfrågor: för liberalism individens frihet och rättigheter, marknaden och statens gränser; för konservatism tradition, familj, gemenskap, ordning och försiktig förändring; för socialism jämlikhet, fördelning, arbete och gemensamma lösningar; för ekologism natur, klimat, resursanvändning och ekologiska gränser. Hellre ingen text än en tänjd. Bygg aldrig en läsning genom att ta ett allmänt argument för eller emot löftet, till exempel att reglerna kan kringgås, att effekten är liten eller att det kostar, och sätta traditionens namn på det. Lägg inte till "samtidigt kan ..." eller "spänningen är ..." för balansens skull: en läsning får nämna både det traditionen kan värdera och det den kan ifrågasätta, men bara när båda följer av traditionens egna värden. En läsning ska säga något som bara den traditionen skulle säga: vilken av dess kärnfrågor som berörs av det löftet ändrar, och hur den traditionen då ser på ändringen. Återge inte vad en utredning, ett direktiv, en proposition, ett utskott eller ett valprogram säger, väger, bedömer eller vill uppnå, och bygg inte läsningen på en detalj ur ett förslag. Väg inte två värden mot varandra och sluta inte med att en fråga "blir central" eller återstår. Säg inte bara om löftet med traditionens ord. Lämna fältet tomt ("") för varje tradition som saknar en sådan koppling; ofta har bara en eller två traditioner något att säga, och har ingen det, lämna alla fyra tomma. En eller två meningar per tradition, 120–350 tecken, ungefär lika långa. Beskriv tankesätt, aldrig en slutsats: skriv "En liberal läsning lägger vikt vid ..." eller "Den som utgår från ... kan ...", aldrig "Liberaler är emot ...". Inga egna fakta: använd bara det som står i dina texter i meaning och effects, inga nya siffror och inga nya åtgärder. Nämn inga partier, politiker eller "partiet".
 
@@ -187,6 +187,12 @@ const PARTY_WORDS = words([
   String.raw`socialdemokrat\p{L}*|moderaterna\p{L}*|centerpartiet|liberalerna|kristdemokrat\p{L}*|sverigedemokrat\p{L}*|vänsterpartiet|miljöpartiet|partiet|partiets|regeringspartie\p{L}*|oppositionen`,
 ]);
 const PARTY_ABBREVIATIONS = words(['S|M|C|L|KD|SD|V|MP'], 'u');
+/**
+ * How far the work has got, which "Vad betyder det?" does not say while the term runs
+ * (hemsida-lhcx): "Hittills har regeringen ...", "än så länge gäller det två delar".
+ */
+const PROGRESS_TIME = words([String.raw`hittills|än så länge|ännu|fortfarande|återstår`]);
+
 /** A conclusion rather than a reading: "liberaler är emot", "konservatismen stöder". */
 const IDEOLOGY_VERDICT = words([
   String.raw`är emot|är för|stöder|stödjer|motsätter sig|avvisar|välkomnar|förkastar|säger nej|säger ja`,
@@ -206,6 +212,15 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
   const netChange = mergeNetChange(ctx.netChange, raw.net_change);
   // Effects restate the impact assessment's own comparison; the other texts are read on their own
   // and must also state the starting level.
+  const timeWords = (where: string, text: string) => {
+    const word = ctx.termRunning ? PROGRESS_TIME.exec(text) : null;
+    if (word) {
+      add(
+        'meaning',
+        `${where}says how far the work has got ("${word[0]}") during a running term; describe the proposal or decision only`,
+      );
+    }
+  };
   const level = (section: OverviewSection, where: string, text: string) => {
     const statement = section !== 'effects';
     for (const p of startingPointProblems(text, netChange, { statement })) {
@@ -226,6 +241,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
     for (const c of m.cites) if (!allowed.has(c)) add('meaning', `cites ${c}, not in the material`);
     for (const p of commonProblems(m.text, opts)) add('meaning', p);
     for (const p of conclusionFirstProblems(m.text)) add('meaning', p);
+    timeWords('', m.text);
     level('meaning', '', m.text);
     for (const n of unsupportedNumbers(m.text, citedTexts(ctx, m.cites))) {
       add('meaning', `the figure ${n} is in none of the documents meaning cites`);
@@ -241,6 +257,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
       for (const c of a.cites) if (!allowed.has(c)) add('meaning', `${where}: cites ${c}`);
       for (const p of commonProblems(a.text, opts)) add('meaning', `${where}: ${p}`);
       level('meaning', `${where}: `, a.text);
+      timeWords(`${where}: `, a.text);
       for (const n of unsupportedNumbers(a.text, citedTexts(ctx, a.cites))) {
         add('meaning', `${where}: the figure ${n} is in none of its cited documents`);
       }

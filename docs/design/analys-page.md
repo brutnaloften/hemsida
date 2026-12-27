@@ -408,6 +408,24 @@ and harmless, but not grounded. That is the bar this section can meet:
   traditioner med en tydlig koppling till löftet tas med. Texterna beskriver tankesätt, inte vad
   partierna tycker."
 
+**Silence over stretching in the other sections** (hemsida-lhcx). The perspectives writer stays
+on the promised measure and leaves a side empty rather than crediting a neighbouring step or
+naming a shortfall that is none; effects figures are of the part that does what the promise says.
+`meaning` and `affected` may not say how far the work has got ("hittills", "än så länge", "ännu",
+"fortfarande", "återstår") while the term runs. After the checks a second model call
+(`tools/lib/analysis/stretch-screen.ts`, Sonnet by default) reads each fresh side, figure and note
+against the same material and can only drop it (faults: elsewhere, unsupported, beside). The pair
+rules then apply: the promise pair goes when one side does, and a lone execution side loses its
+quote (or goes too, if it says something is missing). If the call fails, the stored `analysis` is
+left unchanged and the run is `incomplete`. It costs about 0.06–0.10 USD a promise, inside
+`--max-cost` (in CI, `--analysis-max-cost`), so a capped run rewrites fewer analyses.
+
+Measured with `tools/eval-stretch-screen.ts` on 27 promises of PR #603 (one run; `tune` cases were
+read while writing the instructions, `held` ones only scored): stretched items shown 3 of 22 (tune)
+and 1 of 15 (held), smaller stretches 0 of 7, unfaulted items still shown 40 of 52 and 14 of 25,
+some of those lost with their pair. The labels come from a review that only named faults, so an
+unfaulted item is not proven good.
+
 Shipping rule: the owner reads it on the sample run before backfill. If any of the sample texts
 reads as an opinion about the promise, cut the section rather than tune the prompt.
 

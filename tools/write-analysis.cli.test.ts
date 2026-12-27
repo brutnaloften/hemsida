@@ -16,7 +16,7 @@ describe('write-analysis CLI, api judge wiring', () => {
   // Every judge, the ideology screen included, is built at startup. A judge built without the
   // ci-api-billing opt-in throws the billing gate there, before any promise is read, which would
   // break every CI `--judge api` call (also `--sections progress`, which never screens).
-  it('builds every judge, the ideology screen included, under --judge api --ci-api-billing', () => {
+  it('builds every judge, the screens included, under --judge api --ci-api-billing', () => {
     dir = mkdtempSync(join(tmpdir(), 'write-analysis-cli-'));
     mkdirSync(join(dir, 'src/data/2026-2030/promises'), { recursive: true });
     const report = join(dir, 'report.json');
