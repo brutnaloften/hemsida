@@ -68,15 +68,8 @@
     },
     "ideology": {
       "by": "ai",
-      "silent": {
-        "conservatism": {
-          "why": "outside",
-          "text": "Löftet handlar om inkomstskatten för låg- och medelinkomsttagare. Det rör inte tradition, familj eller nedärvda institutioner, som konservatismen främst utgår från."
-        },
-        "ecologism": {
-          "why": "outside",
-          "text": "Löftet gäller skatten på arbetsinkomster för vanliga löntagare. Det rör varken klimat eller resursanvändning, som ekologismen främst utgår från."
-        }
+      "divided": {
+        "socialism": "Socialismen ger inget entydigt svar här. Lägre skatt ökar hushållens inkomster och gynnar låginkomsttagare, men traditionen värnar också skatter som finansierar gemensam välfärd."
       }
     }
   }

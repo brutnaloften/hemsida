@@ -190,21 +190,17 @@ describe('analysis field', () => {
     ).toBe(false);
   });
 
-  it('takes a note on a tradition without a reading, not on one with', () => {
-    const note = {
-      why: 'outside',
-      text: 'Löftet rör inte natur eller klimat, som ekologismen utgår från.',
-    };
+  it('takes a note on a divided tradition without a reading, not on one with', () => {
+    const note = 'Konservatismen ger inget entydigt svar här, eftersom två värden drar isär.';
     const { ecologism: _drop, ...three } = analysis().ideology;
-    const noted = { ...three, silent: { ecologism: note } };
+    const noted = { ...three, divided: { ecologism: note } };
     expect(parse(analysis({ ideology: noted })).success).toBe(true);
-    expect(parse(analysis({ ideology: { by: 'ai', silent: { ecologism: note } } })).success).toBe(
-      true,
-    );
-    expect(messages(parse(analysis({ ideology: { by: 'ai', silent: {} } })))).toMatch(
+    const only = { by: 'ai', divided: { ecologism: note } };
+    expect(parse(analysis({ ideology: only })).success).toBe(true);
+    expect(messages(parse(analysis({ ideology: { by: 'ai', divided: {} } })))).toMatch(
       /at least one reading or note/,
     );
-    const both = { ...analysis().ideology, silent: { ecologism: note } };
+    const both = { ...analysis().ideology, divided: { ecologism: note } };
     expect(messages(parse(analysis({ ideology: both })))).toMatch(/not both/);
   });
 

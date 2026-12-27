@@ -138,15 +138,8 @@
     },
     "ideology": {
       "by": "ai",
-      "silent": {
-        "socialism": {
-          "why": "outside",
-          "text": "Löftet gäller hur lång tid tillståndsprövning av kraftverk och vattenverksamhet tar. Det rör inte fördelning, klass eller arbetets villkor, som socialismen främst utgår från."
-        },
-        "ecologism": {
-          "why": "divided",
-          "text": "Ekologismen ger inget entydigt svar här. Snabb utbyggnad av förnybar kraft minskar klimatpåverkan, men kortare prövning av vattenkraft kan skada vattenmiljöer och biologisk mångfald."
-        }
+      "divided": {
+        "ecologism": "Ekologismen ger inget entydigt svar här. Den vill ha snabb utbyggnad av förnybar kraft för klimatet, men vattenkraft skadar vattenmiljöer och fiskar, och kortare prövning kan ge svagare skydd för naturen."
       }
     }
   }

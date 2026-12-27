@@ -8,6 +8,7 @@ import {
   effectsLead,
   firstSentence,
   ideologyReadings,
+  unconnectedLine,
   linkCardSummary,
   perspectivePairs,
 } from '@/lib/analysis-view';
@@ -100,17 +101,24 @@ describe('ideologyReadings', () => {
     ).toEqual(['Liberalism', 'Ekologism']);
   });
 
-  it('marks a note on a tradition without a reading, in the same fixed order', () => {
+  it('marks a divided note, and names the rest in one line', () => {
     const text = 'En läsning som är tillräckligt lång för att klara schemat och visas på sidan.';
-    const note = { why: 'outside' as const, text: 'Löftet rör inte natur, klimat eller resurser.' };
-    expect(
-      ideologyReadings({ by: 'ai', ecologism: text, silent: { liberalism: note } }).map((r) => [
-        r.label,
-        r.silent,
-      ]),
-    ).toEqual([
+    const note = 'Liberalismen ger inget entydigt svar här, eftersom två värden drar isär.';
+    const ideology = { by: 'ai' as const, ecologism: text, divided: { liberalism: note } };
+    expect(ideologyReadings(ideology).map((r) => [r.label, r.divided])).toEqual([
       ['Liberalism', true],
       ['Ekologism', false],
     ]);
+    expect(unconnectedLine(ideology)).toBe(
+      'Ingen tydlig koppling till löftet: konservatism och socialism.',
+    );
+    expect(unconnectedLine({ by: 'ai', liberalism: text })).toBe(
+      'Ingen tydlig koppling till löftet: konservatism, socialism och ekologism.',
+    );
+    const all = { conservatism: text, socialism: text, ecologism: text };
+    expect(unconnectedLine({ by: 'ai', ...all })).toBe(
+      'Ingen tydlig koppling till löftet: liberalism.',
+    );
+    expect(unconnectedLine({ by: 'ai', liberalism: text, ...all })).toBeUndefined();
   });
 });

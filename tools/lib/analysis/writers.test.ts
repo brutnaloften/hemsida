@@ -45,17 +45,17 @@ import {
   unflattenScreen,
 } from './ideology-screen.ts';
 import {
-  applySilenceScreen,
+  applyDividedScreen,
   askedTraditions,
-  renderSilencePrompt,
-  renderSilenceScreenPrompt,
-  silenceProblems,
-  silentTraditions,
-  toSilentNotes,
-  unflattenSilence,
-  unflattenSilenceScreen,
-  withSilentNotes,
-} from './silence.ts';
+  dividedProblems,
+  renderDividedPrompt,
+  renderDividedScreenPrompt,
+  toDividedNotes,
+  unflattenDivided,
+  unflattenDividedScreen,
+  unreadTraditions,
+  withDividedNotes,
+} from './divided.ts';
 import type { Paragraph } from '../riksdag-text.ts';
 import { isCurrent, promiseSchema } from '../schema.ts';
 import { UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
@@ -1052,26 +1052,18 @@ describe('time words in meaning and affected', () => {
   });
 });
 
-describe('notes on traditions without a reading', () => {
-  const NOTE = 'Löftet rör inte natur, klimat eller resurser, som ekologismen utgår från.';
-  const raw = (over: Record<string, string>) =>
-    unflattenSilence({
-      liberalism_why: 'direct',
-      conservatism_why: 'direct',
-      socialism_why: 'direct',
-      ecologism_why: 'outside',
-      ecologism_text: NOTE,
-      ...over,
-    });
+describe('notes on divided traditions', () => {
+  const NOTE = 'Ekologismen ger inget entydigt svar här. Förnybar kraft drar mot vattenmiljöer.';
+  const raw = (over: Record<string, string>) => unflattenDivided({ ecologism_text: NOTE, ...over });
   const all = ['liberalism', 'conservatism', 'socialism', 'ecologism'] as const;
 
   it('asks only about the traditions without a reading', () => {
-    expect(silentTraditions({ by: 'ai', liberalism: 'x' })).toEqual([
+    expect(unreadTraditions({ by: 'ai', liberalism: 'x' })).toEqual([
       'conservatism',
       'socialism',
       'ecologism',
     ]);
-    expect(silentTraditions(undefined)).toEqual(all);
+    expect(unreadTraditions(undefined)).toEqual(all);
   });
 
   it('rewrites only the dropped notes in the second round', () => {
@@ -1081,39 +1073,38 @@ describe('notes on traditions without a reading', () => {
       dropped: { ecologism: { text: NOTE, reason: 'untrue' } },
     };
     expect(askedTraditions(input)).toEqual(['ecologism']);
-    expect(renderSilencePrompt(input)).toContain(`- ecologism: ${NOTE} Invändning: untrue`);
-    expect(renderSilenceScreenPrompt(input, {})).not.toContain('untrue');
+    expect(renderDividedPrompt(input)).toContain(`- ecologism: ${NOTE} Invändning: untrue`);
+    expect(renderDividedScreenPrompt(input, {})).not.toContain('untrue');
   });
 
-  it('makes no note for a direct stake, and drops a note that fails its checks', () => {
-    expect(toSilentNotes(raw({}), all)).toEqual({ ecologism: { why: 'outside', text: NOTE } });
-    const bad = raw({ socialism_why: 'outside', socialism_text: NOTE });
-    expect(silenceProblems(bad, all).map((x) => x.tradition)).toEqual(['ecologism']);
+  it('takes a note only where one is written, and drops a note that fails its checks', () => {
+    expect(toDividedNotes(raw({}), all)).toEqual({ ecologism: NOTE });
+    const bad = raw({ socialism_text: NOTE });
+    expect(dividedProblems(bad, all).map((x) => x.tradition)).toEqual(['ecologism']);
     const party = raw({ ecologism_text: `${NOTE} Det säger partiet.` });
-    expect(toSilentNotes(party, all)).toEqual({});
-    expect(silenceProblems(raw({ ecologism_why: 'maybe' }), all)).toHaveLength(1);
+    expect(toDividedNotes(party, all)).toEqual({});
   });
 
   it('keeps a note only on a clear keep with no fault', () => {
-    const notes = toSilentNotes(raw({}), all);
+    const notes = toDividedNotes(raw({}), all);
     const screen = (over: Record<string, string>) =>
-      unflattenSilenceScreen({
+      unflattenDividedScreen({
         ecologism_stake: 'no',
         ecologism_untrue: 'no',
         ecologism_stock: 'no',
         ecologism_verdict: 'keep',
         ...over,
       });
-    expect(applySilenceScreen(notes, screen({}))).toEqual(notes);
-    expect(applySilenceScreen(notes, screen({ ecologism_stake: 'yes' }))).toEqual({});
-    expect(applySilenceScreen(notes, screen({ ecologism_verdict: '' }))).toEqual({});
+    expect(applyDividedScreen(notes, screen({}))).toEqual(notes);
+    expect(applyDividedScreen(notes, screen({ ecologism_stake: 'yes' }))).toEqual({});
+    expect(applyDividedScreen(notes, screen({ ecologism_verdict: '' }))).toEqual({});
   });
 
   it('adds notes beside the readings, and leaves no empty section', () => {
-    const notes = toSilentNotes(raw({}), all);
-    expect(withSilentNotes(undefined, notes)).toEqual({ by: 'ai', silent: notes });
-    expect(withSilentNotes(undefined, {})).toBeUndefined();
-    expect(withSilentNotes({ by: 'ai', liberalism: 'x', silent: notes }, {})).toEqual({
+    const notes = toDividedNotes(raw({}), all);
+    expect(withDividedNotes(undefined, notes)).toEqual({ by: 'ai', divided: notes });
+    expect(withDividedNotes(undefined, {})).toBeUndefined();
+    expect(withDividedNotes({ by: 'ai', liberalism: 'x', divided: notes }, {})).toEqual({
       by: 'ai',
       liberalism: 'x',
     });
