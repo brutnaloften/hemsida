@@ -28,6 +28,23 @@ const ENTITIES: Record<string, string> = {
   hellip: '…',
   rarr: '→',
   larr: '←',
+  middot: '·',
+  copy: '©',
+  bull: '•',
+  shy: '',
+  laquo: '«',
+  raquo: '»',
+  lsaquo: '‹',
+  rsaquo: '›',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  times: '×',
+  minus: '−',
+  sect: '§',
+  deg: '°',
+  euro: '€',
 };
 
 function decodeEntities(s: string): string {
