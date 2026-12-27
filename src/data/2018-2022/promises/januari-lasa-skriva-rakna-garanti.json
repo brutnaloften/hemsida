@@ -20,10 +20,10 @@
   "committee": "UbU",
   "keywords": ["läsa-skriva-räkna-garanti", "garanti för tidiga stödinsatser", "lågstadiet"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om en garanti för tidiga stödinsatser i svenska och matematik för elever i grundsärskolan. Riksdagen biföll i juni 2022 förslaget och utvidgade läsa-skriva-räkna-garantin till elever som följer grundsärskolans läroplaner. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-12-26",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om elevhälsa och om utbildningen för elever med intellektuell funktionsnedsättning. Riksdagen beslutade om förslaget i juni 2022. Lagändringen utvidgar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, och den delen gäller från den 1 juli 2024. Det är en del av löftet om läsa-skriva-räkna-garantin.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
@@ -35,6 +35,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen lade i mars 2022 fram ett förslag om en garanti för tidiga stödinsatser i svenska och matematik för elever i grundsärskolan. Riksdagen biföll i juni 2022 förslaget och utvidgade läsa-skriva-räkna-garantin till elever som följer grundsärskolans läroplaner. Dokumenten täcker bara en del av löftet.",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om en garanti för tidiga stödinsatser i svenska och matematik för elever i grundsärskolan. Riksdagen biföll i juni 2022 förslaget och utvidgade läsa-skriva-räkna-garantin till elever som följer grundsärskolans läroplaner. Dokumenten täcker bara en del av löftet.",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -58,6 +64,16 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1315",
+      "designation": "SFS 2022:1315",
+      "title": "Lag (2022:1315) om ändring i skollagen (2010:800)",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221315.html",
+      "relevance": "partial",
+      "note": "Lagen utökar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024. Den gäller inte övriga elever."
     }
   ]
 }

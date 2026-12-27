@@ -12,7 +12,7 @@
   "roles": {
     "MP": "government"
   },
-  "type": "other_action",
+  "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",
   "keywords": [
@@ -22,10 +22,10 @@
     "skattebefrielse"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juli 2021 att skatteåterbetalningen på diesel för jord-, skogs- och vattenbruk fasas ut till 2030, tillsammans med kompensation i form av ett jordbruksavdrag. Det gäller en nationell subvention. Riksdagen beslutade i juni 2022 om retroaktivt sänkt dieselskatt för samma branscher, vilket motverkar löftet.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i maj 2021 att slopa nedsättningen av energiskatt på bränslen i industri, jordbruk, skogsbruk och vattenbruk. Lagändringarna trädde i kraft den 1 juli 2021 och den 1 januari 2022. Det fasar ut en av de fossila subventionerna i Sverige och täcker alltså en del av löftet. I juni 2022 beslutade riksdagen att retroaktivt sänka skatten på diesel inom jord-, skogs- och vattenbruk, vilket motverkar löftet.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
@@ -37,6 +37,12 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning föreslog i juli 2021 att skatteåterbetalningen på diesel för jord-, skogs- och vattenbruk fasas ut till 2030, tillsammans med kompensation i form av ett jordbruksavdrag. Det gäller en nationell subvention. Riksdagen beslutade i juni 2022 om retroaktivt sänkt dieselskatt för samma branscher, vilket motverkar löftet.",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juli 2021 att skatteåterbetalningen på diesel för jord-, skogs- och vattenbruk fasas ut till 2030, tillsammans med kompensation i form av ett jordbruksavdrag. Det gäller en nationell subvention. Riksdagen beslutade i juni 2022 om retroaktivt sänkt dieselskatt för samma branscher, vilket motverkar löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -50,6 +56,36 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H80397",
+      "designation": "Prop. 2020/21:97",
+      "title": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H80397.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU24",
+      "designation": "Bet. 2020/21:SkU24",
+      "title": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "date": "2021-05-11",
+      "url": "https://data.riksdagen.se/dokument/H801SkU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-409",
+      "designation": "SFS 2021:409",
+      "title": "Lag (2021:409) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021409.html",
+      "relevance": "partial",
+      "note": "Lagen slopar inte nedsättningen helt, eftersom det sker i en separat lag den 1 januari 2022. Den rör inte andra fossila subventioner i Sverige och inte heller subventioner inom EU eller globalt."
+    },
+    {
       "kind": "sou",
       "dok_id": "H9B367",
       "designation": "SOU 2021:67",
@@ -58,6 +94,16 @@
       "url": "https://data.riksdagen.se/dokument/H9B367.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-410",
+      "designation": "SFS 2021:410",
+      "title": "Lag (2021:410) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021410.html",
+      "relevance": "partial",
+      "note": "Lagen fasar inte ut övriga fossila subventioner i Sverige, och den gäller inte subventioner inom EU eller globalt."
     },
     {
       "kind": "bet",
