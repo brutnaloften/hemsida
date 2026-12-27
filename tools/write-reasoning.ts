@@ -67,6 +67,7 @@
  * the flag falls back to the dedicated marker file on disk, `tools/lib/reasoning-completeness.ts`'s
  * `src/data/<term>/reasoning-completeness.json` — still never `freshness.json`.
  */
+import { betDecisionDate } from './lib/decided-by.ts';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -214,6 +215,12 @@ async function run(): Promise<void> {
     ? new Set(z.array(z.string()).parse(loadJson(resolve(values['ids-file']!))))
     : undefined;
   const jobs: Job[] = [];
+  const textDir = resolve(root, 'tools/out/riksdag-text');
+  // Unknown (no cached XML, or no decision in it) means the text may not say when it was decided.
+  const decisionDateOf = (dokId: string): string | undefined => {
+    const path = resolve(textDir, `${dokId}.xml`);
+    return existsSync(path) ? betDecisionDate(readFileSync(path, 'utf8')) : undefined;
+  };
   // When each promise was made, for the level-change rule (hemsida-k75u).
   const sourceDates = loadSourceDates(root);
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
@@ -227,6 +234,7 @@ async function run(): Promise<void> {
     const items: ReasoningItem[] = riksdag.map((e) => ({
       kind: e.kind,
       date: e.date,
+      ...(e.kind === 'bet' ? { decided: decisionDateOf(e.dok_id) } : {}),
       ...(e.in_force_unset ? { inForceUnset: true } : {}),
       title: e.title,
       relevance: e.relevance,

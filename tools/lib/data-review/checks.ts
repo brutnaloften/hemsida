@@ -11,6 +11,7 @@
  * verdict rules must not promote on a lone continuing budget line). See docs/data-model.md and
  * PR #326's review comments (the spec source for every check below).
  */
+import { wrongDecisionMonths } from '../decided-by.ts';
 import type { DocumentStatus } from '../riksdag.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
 import {
@@ -215,6 +216,30 @@ function checkFalseDecisionClaim(head: PromiseRecord, docMeta: DocMeta): Finding
   ];
 }
 
+/**
+ * `false_decision_claim` [attention]: the reasoning names a month for a Riksdag decision that no
+ * betänkande on the promise was decided in (hemsida-vq7f: typically the publication month). Only
+ * when every `bet` entry's decision date is known from `docMeta`.
+ */
+function checkDecisionMonth(head: PromiseRecord, docMeta: DocMeta): Finding[] {
+  const bets = head.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'bet');
+  const dates = bets.flatMap((e) =>
+    (docMeta[e.dok_id]?.activities ?? [])
+      .filter((a) => a.kod === 'BES' && a.status === 'inträffat')
+      .map((a) => a.datum.slice(0, 10)),
+  );
+  if (bets.length === 0 || bets.some((e) => !docMeta[e.dok_id]?.activities.length)) return [];
+  const wrong = wrongDecisionMonths(head.verdict.reasoning, dates);
+  if (wrong.length === 0) return [];
+  return [
+    {
+      category: 'false_decision_claim',
+      severity: 'attention',
+      detail: `reasoning says the Riksdag decided in ${wrong.join(', ')}, but its betänkanden were decided ${dates.join(', ')}`,
+    },
+  ];
+}
+
 const BUDGET_PROP_DESIGNATION = /^Prop\.\s*\d{4}\/\d{2}:1$/;
 const BUDGET_PROP_TITLE = /^Budgetpropositionen/i;
 
@@ -398,6 +423,7 @@ export function runPreflight(input: PreflightInput): Finding[] {
     ...checkPlannedNotDecided(base, head, docMeta),
     ...checkDateInconsistency(base, head, docMeta),
     ...checkFalseDecisionClaim(head, docMeta),
+    ...checkDecisionMonth(head, docMeta),
     ...checkContinuingBudgetLine(base, head),
     ...checkUnitError(head),
     ...checkFalseAbsenceClaim(head),

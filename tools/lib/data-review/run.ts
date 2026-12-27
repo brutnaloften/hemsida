@@ -13,7 +13,7 @@
  */
 import { gitAt, parseNameList } from '../pr.ts';
 import { runPreflight, runPrChecks, type DocMeta, type PrCheckInput } from './checks.ts';
-import { isBetDecided, propsHandledBy } from '../decided-by.ts';
+import { betDecisionDate, isBetDecided, propsHandledBy } from '../decided-by.ts';
 import { buildReviewContext, diffEvidence, type ReviewContext } from './context.ts';
 import { buildReviewSystemPrompt, rulesHash, REVIEW_TEMPLATE_VERSION } from './prompt.ts';
 import {
@@ -79,10 +79,11 @@ function safeJsonParse(text: string | undefined): unknown {
  * same cached text, never a second live-status fixture) gets real preflight behaviour for free, and
  * a standalone review job still never needs anything beyond the one document fetch design D-12
  * already asks for. The `document`/`committeeProposals`/`activities` fields of `DocumentStatus` are
- * filled with harmless placeholders: nothing downstream (`./checks.ts`, `./context.ts`) reads them.
+ * filled with harmless placeholders, except the one `BES` activity that carries the decision date.
  */
 export function docStatusFromXml(xml: string): DocMeta[string] {
   const decided = isBetDecided(xml);
+  const decisionDate = betDecisionDate(xml);
   return {
     document: {
       dok_id: '',
@@ -109,7 +110,9 @@ export function docStatusFromXml(xml: string): DocMeta[string] {
       ref_dok_titel: '',
     })),
     committeeProposals: [],
-    activities: [],
+    activities: decisionDate
+      ? [{ kod: 'BES', namn: '', datum: decisionDate, status: 'inträffat', ordning: '' }]
+      : [],
     notes: decided
       ? [{ kod: 'rdbeslut', text: '(decided; see the cached dokumentstatus text)' }]
       : [],

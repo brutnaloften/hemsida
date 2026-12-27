@@ -12,6 +12,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
+import { wrongDecisionMonths } from './decided-by.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
@@ -222,6 +223,13 @@ export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar
  */
 export const REASONING_WRITING_RULES = `\n\n${LEVEL_CHANGE_RULE}\n\n${SWEDISH_COPY_RULES}`;
 
+/** How `dateLabel` marks a betänkande; `reasoningProblems` reads the dates back from the prompt. */
+const BET_DECIDED_LABEL = 'riksdagen fattade beslut';
+const BET_UNKNOWN_LABEL = 'datum för riksdagens beslut okänt';
+
+/** Added only for a promise with a betänkande, so other cached texts stay valid (hemsida-vq7f). */
+export const BET_DATE_RULE = `\n\nFör ett betänkande är det bara datumet efter "${BET_DECIDED_LABEL}" som säger när riksdagen beslutade. Datumet efter "publicerat" är när betänkandet publicerades, före beslutet. Står det "${BET_UNKNOWN_LABEL}", ange ingen månad eller dag för riksdagens beslut.`;
+
 /**
  * The system prompt for a promise: the base instructions plus the extra rules when needed. A law in
  * An issued law (SFS entry) is what makes fulfilled / partially_fulfilled, in force or not: a law
@@ -242,6 +250,7 @@ export function reasoningInstructions(
   return (
     reasoningInstructionsCore(items, verdict, today, type, noAbsenceClaims) +
     (completeThrough ? completenessInstructions(completeThrough) : '') +
+    (items.some((i) => i.kind === 'bet') ? BET_DATE_RULE : '') +
     REASONING_WRITING_RULES
   );
 }
@@ -381,6 +390,8 @@ export const REASONING_JSON_SCHEMA = {
 export interface ReasoningItem {
   kind: string;
   date: string;
+  /** A `bet` only: the day the Riksdag decided it (`betDecisionDate`); `date` is its publication. */
+  decided?: string | undefined;
   title: string;
   relevance: 'full' | 'partial' | 'contradicts';
   /** How far along the document is: a betänkande is only a decision when `definitive`. */
@@ -492,6 +503,11 @@ function kindLabel(i: ReasoningItem): string {
 function dateLabel(i: ReasoningItem, today: string, unknownJan1 = false): string {
   // The register dates some SOUs 1 January (a placeholder); an inquiry text must not repeat it.
   if (unknownJan1 && i.kind === 'sou' && /-01-01$/.test(i.date)) return 'okänt';
+  if (i.kind === 'bet') {
+    return i.decided
+      ? `${BET_DECIDED_LABEL} ${i.decided}`
+      : `publicerat ${i.date}, ${BET_UNKNOWN_LABEL}`;
+  }
   if (i.kind !== 'sfs') return i.date;
   if (i.inForceUnset) return `utfärdad ${i.date}, datum för ikraftträdande inte bestämt`;
   return `${i.date <= today ? 'trädde i kraft' : 'träder i kraft'} ${i.date}`;
@@ -927,6 +943,15 @@ export function reasoningProblems(
       break;
     }
   }
+  // Only for a prompt that lists a betänkande: a decision month must be one of the known dates.
+  const decisionDates = [
+    ...(prompt ?? '').matchAll(new RegExp(`${BET_DECIDED_LABEL} (\\d{4}-\\d{2}-\\d{2})`, 'g')),
+  ].map((m) => m[1]!);
+  if (
+    (decisionDates.length > 0 || prompt?.includes(BET_UNKNOWN_LABEL)) &&
+    wrongDecisionMonths(text, decisionDates).length > 0
+  )
+    problems.push('states a Riksdag decision month that no known decision date supports');
   if (text.length > 600) problems.push('too long');
   return problems;
 }

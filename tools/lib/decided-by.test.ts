@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDecisions,
+  betDecisionDate,
   hasVilandeDecision,
   isAbandonedUndecidedBet,
   isBetDecided,
@@ -8,6 +9,7 @@ import {
   MAX_UNDECIDED_BET_AGE_DAYS,
   shouldRefetchBet,
   propsHandledBy,
+  wrongDecisionMonths,
 } from './decided-by.ts';
 
 const ref = (type: string, docType: string, id: string) =>
@@ -196,5 +198,60 @@ describe('hasVilandeDecision', () => {
     expect(hasVilandeDecision(withPoints(vilande).replace('<doktyp>bet', '<doktyp>prop'))).toBe(
       false,
     );
+  });
+});
+
+describe('betDecisionDate', () => {
+  const xml = (activities: string, decided = true) =>
+    `<dokumentstatus><dokument><doktyp>bet</doktyp><datum>2026-05-28 00:00:00</datum></dokument>` +
+    `<dokaktivitet>${activities}</dokaktivitet>` +
+    (decided
+      ? '<dokuppgift><uppgift><kod>rdbeslut</kod><text>Kammaren biföll.</text></uppgift></dokuppgift>'
+      : '') +
+    '</dokumentstatus>';
+  const bes = (date: string, status = 'inträffat') =>
+    `<aktivitet><kod>BES</kod><datum>${date} 00:00:00</datum><status>${status}</status></aktivitet>`;
+
+  it('takes the latest decision that has happened, not the publication date', () => {
+    expect(betDecisionDate(xml(bes('2026-06-17') + bes('2026-06-15')))).toBe('2026-06-17');
+  });
+
+  it('knows no date for a planned decision or one with no recorded decision', () => {
+    expect(betDecisionDate(xml(bes('2026-06-17', 'planerat')))).toBeUndefined();
+    expect(betDecisionDate(xml(bes('2026-06-17'), false))).toBeUndefined();
+  });
+});
+
+describe('wrongDecisionMonths', () => {
+  const dates = ['2026-06-15'];
+  it('flags another month or year', () => {
+    expect(wrongDecisionMonths('Riksdagen beslutade i maj 2026 att ...', dates)).toEqual([
+      'maj 2026',
+    ]);
+    expect(wrongDecisionMonths('I maj beslutade riksdagen om det.', dates)).toEqual(['maj']);
+    expect(wrongDecisionMonths('Riksdagen har sagt ja i juni 2025.', dates)).toEqual(['juni 2025']);
+  });
+
+  it('sees past a short object between the verb and the date', () => {
+    for (const text of [
+      'Riksdagen beslutade om det i maj.',
+      'Riksdagen biföll propositionen i maj.',
+      'Riksdagen beslutade om ändringar i skollagen i maj.',
+    ])
+      expect(wrongDecisionMonths(text, dates)).toEqual(['maj']);
+  });
+
+  it('accepts the decision month', () => {
+    expect(wrongDecisionMonths('Riksdagen beslutade den 15 juni 2026 om det.', dates)).toEqual([]);
+  });
+
+  it('leaves the months of proposals and laws alone', () => {
+    const text =
+      'Efter ett förslag i mars 2026 beslutade riksdagen att lagen ska börja gälla i juli.';
+    expect(wrongDecisionMonths(text, dates)).toEqual([]);
+  });
+
+  it('flags any decision month when none is known', () => {
+    expect(wrongDecisionMonths('Riksdagen beslutade i juni.', [])).toEqual(['juni']);
   });
 });
