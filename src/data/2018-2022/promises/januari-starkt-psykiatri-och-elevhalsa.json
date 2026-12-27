@@ -20,17 +20,39 @@
   "committee": "SoU",
   "keywords": ["psykiatri", "elevhälsa", "psykisk hälsa"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "I budgeten för 2021 höjdes anslaget för psykiatri och psykisk hälsa med omkring 1,2 miljarder kronor för att bekämpa psykisk ohälsa (Bet. 2020/21:SoU1). Beslutet visar inga nya pengar till elevhälsan.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU1",
+      "designation": "Bet. 2020/21:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H801SoU1.html",
+      "relevance": "partial",
+      "note": "Omkring 1,2 miljarder kronor mer mot psykisk ohälsa 2021; gäller inte elevhälsan.",
+      "budget_decision": {
+        "promise_quote": "Psykiatrin",
+        "decision_quote": "Anslaget ökas enligt förslaget med 1 177 500 000 kronor 2021 för att bekämpa psykisk ohälsa och sjukdom.",
+        "covers": "part"
+      }
+    }
+  ]
 }

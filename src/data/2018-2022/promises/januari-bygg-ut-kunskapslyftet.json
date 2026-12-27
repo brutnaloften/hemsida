@@ -20,17 +20,49 @@
   "committee": "UbU",
   "keywords": ["kunskapslyftet", "yrkeshögskola", "vuxenutbildning", "arbetsmarknadsutbildning"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "I december 2020 beslutade riksdagen om budgeten för 2021, som byggde ut yrkesvux med omkring 1 miljard kronor, gav yrkeshögskolan fler platser och fortsatte utbyggnaden av högskolan (Bet. 2020/21:UbU1). Samma budget gav mer pengar till arbetsmarknadsutbildning (Bet. 2020/21:AU2).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU1",
+      "designation": "Bet. 2020/21:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2020-12-16",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "relevance": "full",
+      "note": "Fler platser i yrkesvux, yrkeshögskola och högskola i budgeten för 2021.",
+      "budget_decision": {
+        "promise_quote": "Kunskapslyftet byggs ut",
+        "decision_quote": "Satsningen på regionalt yrkesvux föreslås uppgå till 1 miljard kronor 2021. Utskottet ställer sig bakom regeringens förslag om att yrkesutbildningen för vuxna förstärks och byggs ut och att ytterligare medel tillförs yrkeshögskolan för en fortsatt ökning av platserna",
+        "covers": "whole"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801AU2",
+      "designation": "Bet. 2020/21:AU2",
+      "title": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "date": "2020-12-16",
+      "url": "https://data.riksdagen.se/dokument/H801AU2.html",
+      "relevance": "partial",
+      "note": "Riksdagen ställde sig bakom ökade resurser till arbetsmarknadsutbildning."
+    }
+  ]
 }

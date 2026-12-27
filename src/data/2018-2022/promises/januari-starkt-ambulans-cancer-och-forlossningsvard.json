@@ -20,17 +20,49 @@
   "committee": "SoU",
   "keywords": ["ambulanssjukvård", "cancervård", "förlossningsvård", "statsbidrag"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "I budgeten för 2021 avsattes 1,5 miljarder kronor till förlossningsvård, kvinnors hälsa och neonatalvård (Bet. 2020/21:SoU1). Det är något mer än de 1,4 miljarder som avsattes för 2019, medan beloppet för 2020 var lägre (Bet. 2018/19:SoU1). Socialutskottet välkomnade också satsningar på cancervården och ambulansvården, men betänkandet anger inget belopp för ambulansvården.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU1",
+      "designation": "Bet. 2020/21:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H801SoU1.html",
+      "relevance": "partial",
+      "note": "1,5 miljarder kronor till förlossningsvård och kvinnors hälsa 2021; inget belopp för ambulansvården.",
+      "budget_decision": {
+        "promise_quote": "förlossningsvården stärks",
+        "decision_quote": "För att stärka förlossningsvård, kvinnors hälsa och neonatalvård föreslår regeringen att totalt 1 500 000 000 kronor avsätts 2021.",
+        "covers": "part"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SoU1",
+      "designation": "Bet. 2018/19:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2018-12-20",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "relevance": "partial",
+      "note": "Nivån att jämföra med: 400 miljoner kronor för 2019 utöver 1 miljard kronor per år."
+    }
+  ]
 }

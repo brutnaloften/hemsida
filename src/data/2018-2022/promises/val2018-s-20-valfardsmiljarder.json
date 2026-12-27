@@ -17,15 +17,21 @@
   "committee": "FiU",
   "keywords": ["välfärdsmiljarder", "generella statsbidrag", "kommuner"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Budgeten för 2021 höjde de generella statsbidragen till kommuner och regioner med omkring 27,7 miljarder kronor jämfört med 2019, mer än de 20 miljarder som utlovades (Bet. 2020/21:FiU3). Omkring 2,2 miljarder av höjningen är ersättning för sänkt skatt för pensionärer och inga nya pengar till välfärden, men resten överstiger ändå 20 miljarder. En del av höjningen var tillfällig.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": ["januari-okade-generella-statsbidrag-kommuner-landsting"],
       "outcome": "weakened",
       "note": "Avtalet förstärker de generella statsbidragen i jämn takt men anger inget belopp."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU3",
+      "designation": "Bet. 2020/21:FiU3",
+      "title": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801FiU3.html",
+      "relevance": "full",
+      "note": "Det generella statsbidraget höjs med omkring 27,7 miljarder kronor jämfört med 2019.",
+      "budget_decision": {
+        "promise_quote": "Satsa minst 20 välfärdsmiljarder",
+        "decision_quote": "Förslaget innebär en höjning av anslaget med ca 27,7 miljarder kronor jämfört med 2019.",
+        "covers": "whole"
+      }
     }
   ]
 }

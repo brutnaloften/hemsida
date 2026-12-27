@@ -20,17 +20,39 @@
   "committee": "KU",
   "keywords": ["mediestöd", "presstöd", "lokaljournalistik", "oberoende medier"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2019 att höja anslaget till mediestöd med 85 miljoner kronor för 2020, bland annat för lokal journalistik i svagt bevakade områden (Bet. 2019/20:KU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701KU1",
+      "designation": "Bet. 2019/20:KU1",
+      "title": "Utgiftsområde 1 Rikets styrelse",
+      "date": "2019-12-04",
+      "url": "https://data.riksdagen.se/dokument/H701KU1.html",
+      "relevance": "full",
+      "note": "Anslaget 8:1 Mediestöd höjs med 85 miljoner kronor för 2020.",
+      "budget_decision": {
+        "promise_quote": "Förstärk mediestödet",
+        "decision_quote": "Den anslagsförändring som föreslås innebär att anslaget ökas med 85 000 000 kronor för 2020 för att förbättra förutsättningarna för bl.a. lokal journalistik i landets svagt bevakade områden.",
+        "covers": "whole"
+      }
+    }
+  ]
 }
