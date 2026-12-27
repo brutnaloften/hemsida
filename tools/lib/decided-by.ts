@@ -55,6 +55,71 @@ export function isBetDecided(xml: string): boolean {
 }
 
 /**
+ * The day the Riksdag decided a betänkande (YYYY-MM-DD), from its own XML: the latest `BES`
+ * activity that has happened (`inträffat`), and only when the decision is recorded (`isBetDecided`).
+ * The document's `datum`, which a `bet` evidence entry stores, is its publication date, usually
+ * one to three weeks earlier (hemsida-vq7f).
+ */
+export function betDecisionDate(xml: string): string | undefined {
+  if (!isBetDecided(xml)) return undefined;
+  const dates: string[] = [];
+  for (const block of xml.split('<aktivitet>').slice(1)) {
+    const body = block.split('</aktivitet>')[0] ?? '';
+    if (!body.includes('<kod>BES</kod>') || !body.includes('<status>inträffat</status>')) continue;
+    const date = body.match(/<datum>(\d{4}-\d{2}-\d{2})/)?.[1];
+    if (date) dates.push(date);
+  }
+  return dates.sort().at(-1);
+}
+
+const MONTHS = [
+  'januari',
+  'februari',
+  'mars',
+  'april',
+  'maj',
+  'juni',
+  'juli',
+  'augusti',
+  'september',
+  'oktober',
+  'november',
+  'december',
+];
+const MONTH = `(${MONTHS.join('|')})(?!\\p{L})(?:\\s+(\\d{4}))?`;
+const WHEN = `(?:i|den\\s+\\d{1,2})\\s+${MONTH}`;
+const DECIDED_VERB = '(?:beslutade|beslutat|antog|antagit|sade|sa|sagt|röstade|biföll)';
+// Only small words may stand between the verb and the date: "beslutade att lagen ska börja
+// gälla i juli" is about the law's start, not the day of the decision.
+const FILLER =
+  '(?:\\s+(?:sedan|därefter|också|även|senare|redan|slutligen|det|den|detta|förslaget|ja|nej|till))*';
+const DECISION_CLAIMS = [
+  `riksdagen(?:\\s+har)?\\s+${DECIDED_VERB}${FILLER}\\s+${WHEN}`,
+  // Only when the date opens the clause: in "efter ett förslag i mars beslutade riksdagen" the
+  // month is the proposal's.
+  `(?:^|[.!?;:,]\\s+|(?<!\\p{L})(?:och|men)\\s+)${WHEN}\\s+${DECIDED_VERB}\\s+riksdagen`,
+];
+
+/**
+ * The months a Swedish text says the Riksdag decided something in that none of `decisionDates`
+ * falls in (a claimed year must match too). With no known date, every such month is returned.
+ */
+export function wrongDecisionMonths(text: string, decisionDates: readonly string[]): string[] {
+  const wrong: string[] = [];
+  for (const pattern of DECISION_CLAIMS) {
+    for (const m of text.matchAll(new RegExp(pattern, 'giu'))) {
+      const month = String(MONTHS.indexOf(m[1]!.toLowerCase()) + 1).padStart(2, '0');
+      const year = m[2];
+      const known = decisionDates.some(
+        (d) => d.slice(5, 7) === month && (!year || d.startsWith(year)),
+      );
+      if (!known) wrong.push(year ? `${m[1]} ${year}` : m[1]!);
+    }
+  }
+  return wrong;
+}
+
+/**
  * Whether one of a betänkande's own committee points (`utskottsforslag`) adopts a bill only as
  * vilande ("Riksdagen antar som vilande ...", a first reading of a constitutional amendment) or
  * declares it vilande (a vilandeförklaring): the final decision is then taken by the next Riksdag

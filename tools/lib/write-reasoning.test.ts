@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  BET_DATE_RULE,
   buildReasoningPrompt,
   earlierBreak,
   createApiReasoningJudge,
@@ -1654,5 +1655,51 @@ describe('zero net change since the promise (hemsida-k75u)', () => {
     );
     expect(LEVEL_CHANGE_RULE).toContain('ett löfte om att återställa en tidigare nivå');
     expect(LEVEL_CHANGE_RULE).toContain('så skriv inte att förslaget inte räknas');
+  });
+});
+
+describe('the decision date of a betänkande (hemsida-vq7f)', () => {
+  const bet: ReasoningItem = {
+    kind: 'bet',
+    date: '2026-05-28',
+    title: 'Ett betänkande',
+    relevance: 'partial',
+    stage: 'definitive',
+    note: '',
+  };
+  const promise = { title: 'Löfte', description: 'Beskrivning' };
+  const text = (month: string) => `Riksdagen beslutade i ${month} att införa ett stöd.`;
+  const problems = (month: string, item: ReasoningItem) =>
+    reasoningProblems(
+      text(month),
+      [],
+      false,
+      undefined,
+      false,
+      false,
+      false,
+      undefined,
+      buildReasoningPrompt(promise, [item], '2026-12-27'),
+    );
+
+  it('gives the writer the decision date instead of the publication date', () => {
+    const prompt = buildReasoningPrompt(promise, [{ ...bet, decided: '2026-06-15' }]);
+    expect(prompt).toContain('riksdagen fattade beslut 2026-06-15');
+    expect(prompt).not.toContain('2026-05-28');
+    expect(buildReasoningPrompt(promise, [bet])).toContain(
+      'publicerat 2026-05-28, datum för riksdagens beslut okänt',
+    );
+  });
+
+  it('adds the date rule only when there is a betänkande', () => {
+    expect(reasoningInstructions([bet])).toContain(BET_DATE_RULE);
+    expect(reasoningInstructions([{ ...bet, kind: 'prop' }])).not.toContain(BET_DATE_RULE);
+  });
+
+  it('rejects the publication month, and any month when the date is unknown', () => {
+    const rejected = 'states a Riksdag decision month that no known decision date supports';
+    expect(problems('maj 2026', { ...bet, decided: '2026-06-15' })).toContain(rejected);
+    expect(problems('juni 2026', { ...bet, decided: '2026-06-15' })).not.toContain(rejected);
+    expect(problems('maj 2026', bet)).toContain(rejected);
   });
 });

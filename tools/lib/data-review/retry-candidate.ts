@@ -17,7 +17,7 @@ import {
   type JudgedPair,
   type StoreDocument,
 } from '../apply-links.ts';
-import { addDecisions, isBetDecided } from '../decided-by.ts';
+import { addDecisions, betDecisionDate, isBetDecided } from '../decided-by.ts';
 import {
   isRiksdagEvidence,
   promiseSchema,
@@ -373,10 +373,12 @@ function exclusionReason(
 function reasoningItemsFor(
   evidence: readonly Evidence[],
   noteByDokId: ReadonlyMap<string, string>,
+  textByDokId: Readonly<Record<string, string>>,
 ): ReasoningItem[] {
   return evidence.filter(isRiksdagEvidence).map((e) => ({
     kind: e.kind,
     date: e.date,
+    ...(e.kind === 'bet' ? { decided: betDecisionDate(textByDokId[e.dok_id] ?? '') } : {}),
     ...(e.in_force_unset ? { inForceUnset: true } : {}),
     title: e.title,
     relevance: e.relevance,
@@ -484,7 +486,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
     // the reasoning writer does not handle; like `unassessed` it is kept as it is.
     let reasoning = applied.verdict.reasoning;
     if (applied.verdict.value !== 'unassessed' && applied.verdict.value !== 'no_evidence') {
-      const items = reasoningItemsFor(applied.evidence, noteByDokId);
+      const items = reasoningItemsFor(applied.evidence, noteByDokId, textByDokId);
       const job = reasoningJobFor(
         base,
         applied.verdict.value,

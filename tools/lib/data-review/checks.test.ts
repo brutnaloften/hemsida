@@ -822,3 +822,32 @@ describe('runPrChecks: sfs-considered-laws.json (hemsida-8acj)', () => {
     );
   });
 });
+
+describe('decision month (hemsida-vq7f)', () => {
+  const head = promise({
+    evidence: [riksdagEvidence({ kind: 'bet', dok_id: 'B1', date: '2026-05-28' })],
+    verdict: {
+      value: 'in_progress',
+      reasoning: 'Riksdagen beslutade i maj 2026 att införa ett stöd.',
+      date: '2026-12-01',
+      history: [],
+    },
+  });
+  const decidedOn = (datum: string) => ({
+    B1: docStatus(document({ dok_id: 'B1', status: '' }), {
+      decided: true,
+      activities: [{ kod: 'BES', namn: '', datum, status: 'inträffat', ordning: '' }],
+    }),
+  });
+  const monthFindings = (docMeta: DocMeta) =>
+    runPreflight(preflight({ head, docMeta })).filter((f) => f.detail.includes('decided in'));
+
+  it('flags a month the betänkande was not decided in', () => {
+    expect(monthFindings(decidedOn('2026-06-15'))).toHaveLength(1);
+    expect(monthFindings(decidedOn('2026-05-30'))).toEqual([]);
+  });
+
+  it('stays quiet when the decision date is unknown', () => {
+    expect(monthFindings({})).toEqual([]);
+  });
+});

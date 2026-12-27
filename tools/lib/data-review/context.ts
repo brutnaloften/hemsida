@@ -344,15 +344,7 @@ export function toSearchStem(stem: string): string {
 /** Live-status summary of one document for the header line, or 'unknown' when no `docMeta` entry. */
 export interface DocumentLiveStatus {
   decided: boolean;
-  /**
-   * Deliberately NEVER set today (`liveStatusOf` below never produces one): `dokumentstatus` has
-   * no single field that is the decision date. `./checks.ts`'s `isDecided` comment on why no
-   * other signal (`beslutdatumtid`, a `BES` dokaktivitet) is trusted applies just as much here —
-   * inventing a `decisionDate` from an untrusted signal would hand the judge a wrong fact dressed
-   * as a right one, which is worse than no date at all. The field stays on the type so a future
-   * bead can fill it once a trustworthy date source exists (e.g. the `rdbeslut` note itself
-   * gaining a date in a future API version), without another interface change.
-   */
+  /** The latest `BES` activity that has happened, for a decided document. */
   decisionDate?: string;
 }
 
@@ -481,7 +473,13 @@ function newRiksdagEvidence(diff: EvidenceDiff): RiksdagEvidence[] {
 function liveStatusOf(meta: DocMeta[string] | undefined): DocumentLiveStatus | undefined {
   if (meta === undefined) return undefined;
   const decision = meta.notes.find((n) => n.kod === 'rdbeslut' && n.text.trim() !== '');
-  return decision ? { decided: true } : { decided: false };
+  if (!decision) return { decided: false };
+  const decisionDate = meta.activities
+    .filter((a) => a.kod === 'BES' && a.status === 'inträffat')
+    .map((a) => a.datum.slice(0, 10))
+    .sort()
+    .at(-1);
+  return decisionDate ? { decided: true, decisionDate } : { decided: true };
 }
 
 export interface BuildReviewContextInput {
@@ -675,7 +673,7 @@ export function renderReviewContext(ctx: ReviewContext): string {
       const liveLine =
         doc.live === undefined
           ? 'Live status: unknown (no dokumentstatus given)'
-          : `Live status: ${doc.live.decided ? 'decided (rdbeslut note present)' : 'NOT decided yet (planerat)'}`;
+          : `Live status: ${doc.live.decided ? `decided (rdbeslut note present)${doc.live.decisionDate ? `, decided ${doc.live.decisionDate}; the document date is its publication` : ''}` : 'NOT decided yet (planerat)'}`;
       const passagesText = doc.passages.length
         ? doc.passages.map((p) => `- ${p.text}`).join('\n')
         : '(no full-text passage matched the reasoning’s claim stems)';
