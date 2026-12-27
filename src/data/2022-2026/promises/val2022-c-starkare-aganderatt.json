@@ -17,15 +17,21 @@
   "committee": "KU",
   "keywords": ["äganderätt", "egendomsskydd", "rådighetsinskränkning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i april 2026 att fastighetsägare ska få rätt till ersättning när artskyddet hindrar dem från att använda sin mark, och riksdagen har beslutat om förslaget. Lagändringen börjar gälla den dag regeringen bestämmer. En parlamentarisk kommitté föreslog dessutom i augusti 2026 att egendomsskyddet i regeringsformen ska stärkas, med ändringar som föreslås börja gälla 2031. Den tidigare fri- och rättighetskommittén lade i januari 2025 inget förslag om att ändra egendomsskyddet.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2026 att markägare ska få ersättning när artskyddet gör att de nekas dispens eller får villkor som avsevärt försvårar pågående markanvändning. Lagen utfärdades den 18 juni 2026, men regeringen har inte bestämt när den ska träda i kraft. Den stärker äganderätten på ett område och genomför därför en del av löftet. En utredning föreslog i augusti 2026 ett starkare egendomsskydd i regeringsformen.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i april 2026 att fastighetsägare ska få rätt till ersättning när artskyddet hindrar dem från att använda sin mark, och riksdagen har beslutat om förslaget. Lagändringen börjar gälla den dag regeringen bestämmer. En parlamentarisk kommitté föreslog dessutom i augusti 2026 att egendomsskyddet i regeringsformen ska stärkas, med ändringar som föreslås börja gälla 2031. Den tidigare fri- och rättighetskommittén lade i januari 2025 inget förslag om att ändra egendomsskyddet.",
+        "date": "2026-12-23"
       }
     ]
   },
@@ -61,16 +67,6 @@
       "note": null
     },
     {
-      "kind": "sou",
-      "dok_id": "HEB354",
-      "designation": "SOU 2026:54",
-      "title": "Stärkt egendomsskydd i regeringsformen",
-      "date": "2026-08-17",
-      "url": "https://data.riksdagen.se/dokument/HEB354.html",
-      "relevance": "partial",
-      "note": "Förslaget till ändring i regeringsformen är inte beslutat och föreslås börja gälla 2031."
-    },
-    {
       "kind": "prop",
       "dok_id": "HD03230",
       "designation": "Prop. 2025/26:230",
@@ -89,6 +85,27 @@
       "url": "https://data.riksdagen.se/dokument/HD01MJU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1385",
+      "designation": "SFS 2026:1385",
+      "title": "Lag (2026:1385) om ändring i miljöbalken",
+      "date": "2026-06-18",
+      "url": "https://svenskforfattningssamling.se/doc/20261385.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara ersättning när artskyddet begränsar pågående markanvändning och stärker inte äganderätten i övrigt.",
+      "in_force_unset": true
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB354",
+      "designation": "SOU 2026:54",
+      "title": "Stärkt egendomsskydd i regeringsformen",
+      "date": "2026-08-17",
+      "url": "https://data.riksdagen.se/dokument/HEB354.html",
+      "relevance": "partial",
+      "note": "Förslaget till ändring i regeringsformen är inte beslutat och föreslås börja gälla 2031."
     }
   ]
 }

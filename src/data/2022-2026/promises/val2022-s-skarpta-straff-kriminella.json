@@ -17,19 +17,55 @@
   "committee": "JuU",
   "keywords": ["straff", "gängbrottslighet", "straffskärpning", "kriminalitet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2023 om skärpta straff för brott i kriminella nätverk och i juni 2026 om dubbla straffvärden och skärpta straffskalor för sådana brott. Under juni–augusti 2026 beslutade riksdagen även om strängare utvisningsregler, skärpta regler för unga lagöverträdare och ett nytt påföljdssystem. Dessa tre gäller delar av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i maj 2023 om skärpta straff för brott i kriminella nätverk, och ändringar i brottsbalken och andra lagar trädde i kraft från juli 2023. Skärpta straff för allvarliga vapen- och sprängämnesbrott började gälla 1 januari 2024. Fler straffskärpningar i brottsbalken har följt, bland annat 2026. Två lagar om ändring i brottsbalken är utfärdade, men regeringen har inte bestämt när de ska träda i kraft.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i maj 2023 om skärpta straff för brott i kriminella nätverk och i juni 2026 om dubbla straffvärden och skärpta straffskalor för sådana brott. Under juni–augusti 2026 beslutade riksdagen även om strängare utvisningsregler, skärpta regler för unga lagöverträdare och ett nytt påföljdssystem. Dessa tre gäller delar av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA0353",
+      "designation": "Prop. 2022/23:53",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-01-31",
+      "url": "https://data.riksdagen.se/dokument/HA0353.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA0373",
+      "designation": "Prop. 2022/23:73",
+      "title": "En särskild straffbestämmelse för deltagande i en terroristorganisation",
+      "date": "2023-03-09",
+      "url": "https://data.riksdagen.se/dokument/HA0373.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU20",
+      "designation": "Bet. 2022/23:JuU20",
+      "title": "En särskild straffbestämmelse för deltagande i en terroristorganisation",
+      "date": "2023-04-27",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU20.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HA01JuU8",
@@ -38,6 +74,328 @@
       "date": "2023-05-03",
       "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
       "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-227",
+      "designation": "SFS 2023:227",
+      "title": "Lag (2023:227) om ändring i terroristbrottslagen (2022:666)",
+      "date": "2023-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023227.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för gängrelaterad brottslighet i allmänhet, eftersom den bara gäller terroristorganisationer."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-256",
+      "designation": "SFS 2023:256",
+      "title": "Lag (2023:256) om ändring i rättegångsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023256.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inga straffskalor för gängrelaterad brottslighet. De straffskärpningarna ligger i andra lagar i propositionen, till exempel brottsbalken och narkotikastrafflagen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-257",
+      "designation": "SFS 2023:257",
+      "title": "Lag (2023:257) om ändring i brottsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023257.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för gängrelaterad brottslighet i allmänhet, och straffskärpningen för narkotikabrott och häktningspresumtionen ligger i andra lagar i propositionen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-258",
+      "designation": "SFS 2023:258",
+      "title": "Lag (2023:258) om ändring i narkotikastrafflagen (1968:64)",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023258.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för övrig gängrelaterad brottslighet, till exempel våldsbrott, utpressning eller rån, och den höjer inte straffmaximum för narkotikabrott."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0333",
+      "designation": "Prop. 2023/24:33",
+      "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+      "date": "2023-10-26",
+      "url": "https://data.riksdagen.se/dokument/HB0333.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU4",
+      "designation": "Bet. 2023/24:JuU4",
+      "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+      "date": "2023-12-07",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-872",
+      "designation": "SFS 2023:872",
+      "title": "Lag (2023:872) om ändring i vapenlagen (1996:67)",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023872.html",
+      "relevance": "partial",
+      "note": "Lagen rör bara vapenbrott och skärper inte straffen för övrig gängrelaterad brottslighet, till exempel våldsbrott, utpressning eller rekrytering av unga."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-873",
+      "designation": "SFS 2023:873",
+      "title": "Lag (2023:873) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023873.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för övrig gängrelaterad brottslighet utanför vapen- och sprängämnessmuggling. Skärpningarna i vapenlagen och lagen om brandfarliga och explosiva varor ligger i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-874",
+      "designation": "SFS 2023:874",
+      "title": "Lag (2023:874) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023874.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för andra gängrelaterade brott, till exempel vapenbrott och smuggling, som regleras i andra lagar, och den täcker inte gängbrottslighet i stort."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03141",
+      "designation": "Prop. 2024/25:141",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03141.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03124",
+      "designation": "Prop. 2024/25:124",
+      "title": "Skärpt syn på sexuella kränkningar, bedrägerier mot äldre och brott med kön som hatbrottsmotiv",
+      "date": "2025-03-27",
+      "url": "https://data.riksdagen.se/dokument/HC03124.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU29",
+      "designation": "Bet. 2024/25:JuU29",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU30",
+      "designation": "Bet. 2024/25:JuU30",
+      "title": "Skärpt syn på sexuella kränkningar, bedrägerier mot äldre och brott med kön som hatbrottsmotiv",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03175",
+      "designation": "Prop. 2024/25:175",
+      "title": "Hemliga och preventiva tvångsmedel när barn under 15 år begår brott",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HC03175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-586",
+      "designation": "SFS 2025:586",
+      "title": "Lag (2025:586) om ändring i brottsbalken",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025586.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen allmän straffskärpning för gängrelaterad brottslighet, till exempel våldsbrott, vapenbrott eller narkotikabrott, och de flesta ändringarna rör andra områden."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-579",
+      "designation": "SFS 2025:579",
+      "title": "Lag (2025:579) om ändring i brottsbalken",
+      "date": "2025-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025579.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara brott mot tjänstemän och vissa samhällsnyttiga funktioner. Den skärper inte straffen för gängrelaterad brottslighet i övrigt, till exempel våldsbrott, vapenbrott eller narkotikabrott."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU2",
+      "designation": "Bet. 2025/26:JuU2",
+      "title": "Hemliga och preventiva tvångsmedel när barn under 15 år begår brott",
+      "date": "2025-09-16",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-860",
+      "designation": "SFS 2025:860",
+      "title": "Lag (2025:860) om ändring i rättegångsbalken",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025860.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inga straff för gängrelaterad brottslighet och ändrar inga straffskalor eller påföljder."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0334",
+      "designation": "Prop. 2025/26:34",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0334.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU8",
+      "designation": "Bet. 2025/26:JuU8",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-11-28",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1415",
+      "designation": "SFS 2025:1415",
+      "title": "Lag (2025:1415) om ändring i brottsbalken",
+      "date": "2025-12-04",
+      "url": "https://svenskforfattningssamling.se/doc/20251415.html",
+      "relevance": "partial",
+      "note": "Lagen gäller inte specifikt gängrelaterad brottslighet, höjer inga straffskalor och träffar inte straff under tre år. Den gäller bara nya domar och träder i kraft först den dag regeringen bestämmer.",
+      "in_force_unset": true
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1416",
+      "designation": "SFS 2025:1416",
+      "title": "Lag (2025:1416) om ändring i brottsbalken",
+      "date": "2025-12-04",
+      "url": "https://svenskforfattningssamling.se/doc/20251416.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffskalorna för gängrelaterad brottslighet och gäller inte särskilt gängbrott. Ikraftträdandet bestäms av regeringen, och straff som dömts ut före ikraftträdandet omfattas inte.",
+      "in_force_unset": true
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1414",
+      "designation": "SFS 2025:1414",
+      "title": "Lag (2025:1414) om ändring i brottsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251414.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig inte särskilt mot gängrelaterad brottslighet och ändrar inga straffskalor för enskilda brott. Höjningen till tre fjärdedelar gäller bara straff på sex år eller mer, och den vidare höjningen sker i en separat lag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0395",
+      "designation": "Prop. 2025/26:95",
+      "title": "Säkerhetsförvaring – en ny tidsobestämd frihetsberövande påföljd",
+      "date": "2026-01-22",
+      "url": "https://data.riksdagen.se/dokument/HD0395.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU27",
+      "designation": "Bet. 2025/26:JuU27",
+      "title": "Säkerhetsförvaring – en ny tidsobestämd frihetsberövande påföljd",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03181",
+      "designation": "Prop. 2025/26:181",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03213",
+      "designation": "Prop. 2025/26:213",
+      "title": "Stärkt lagstiftning mot hedersrelaterat våld och förtryck",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD03213.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03235",
+      "designation": "Prop. 2025/26:235",
+      "title": "Skärpta regler om utvisning på grund av brott",
+      "date": "2026-04-01",
+      "url": "https://data.riksdagen.se/dokument/HD03235.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-253",
+      "designation": "SFS 2026:253",
+      "title": "Lag (2026:253) om ändring i brottsbalken",
+      "date": "2026-04-15",
+      "url": "https://svenskforfattningssamling.se/doc/2026253.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffskalorna för gängrelaterad brottslighet i allmänhet och riktar sig inte särskilt mot gängbrott."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU43",
+      "designation": "Bet. 2025/26:JuU43",
+      "title": "Stärkt lagstiftning mot hedersrelaterat våld och förtryck",
+      "date": "2026-05-20",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU43.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU38",
+      "designation": "Bet. 2025/26:JuU38",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-05-27",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU38.html",
+      "relevance": "partial",
       "note": null
     },
     {
@@ -62,6 +420,16 @@
     },
     {
       "kind": "prop",
+      "dok_id": "HD03293",
+      "designation": "Prop. 2025/26:293",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03293.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
       "dok_id": "HD03297",
       "designation": "Prop. 2025/26:297",
       "title": "Ett nytt straffrättsligt påföljdssystem",
@@ -69,6 +437,76 @@
       "url": "https://data.riksdagen.se/dokument/HD03297.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-924",
+      "designation": "SFS 2026:924",
+      "title": "Lag (2026:924) om ändring i brottsbalken",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026924.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffskalorna för gängrelaterad brottslighet i allmänhet. Den ändrar inte straffen för grova våldsbrott, sprängningar eller vapenbrott."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-950",
+      "designation": "SFS 2026:950",
+      "title": "Lag (2026:950) om ändring i brottsbalken",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026950.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för gängrelaterad brottslighet i övrigt, och texten visar inga strängare straff för gängkriminella."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "partial",
+      "note": "Lagen är inte avgränsad till gängrelaterad brottslighet, och många av skärpningarna gäller brott utan koppling till gäng. Andra delar av propositionen, som häktningspresumtionen, finns i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1320",
+      "designation": "SFS 2026:1320",
+      "title": "Lag (2026:1320) om ändring i skattebrottslagen (1971:69)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261320.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara grovt skattebrott och inte gängrelaterad brottslighet i övrigt. Den innehåller inte heller någon skärpning som riktar sig mot kriminella nätverk."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1321",
+      "designation": "SFS 2026:1321",
+      "title": "Lag (2026:1321) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261321.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar bara tre smugglingsbrott och höjer inte maximistraffet. Den berör inte gängrelaterad brottslighet i övrigt och innehåller ingen särskild straffskärpning för brott med koppling till kriminella nätverk."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1322",
+      "designation": "SFS 2026:1322",
+      "title": "Lag (2026:1322) om ändring i bidragsbrottslagen (2007:612)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261322.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara grovt bidragsbrott och omfattar inte gängrelaterad brottslighet i övrigt, till exempel våldsbrott, vapenbrott eller brott kopplade till kriminella nätverk."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1323",
+      "designation": "SFS 2026:1323",
+      "title": "Lag (2026:1323) om ändring i lagen (2014:307) om straff för penningtvättsbrott",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261323.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för gängrelaterad brottslighet i övrigt, och den innehåller ingen regel om kriminella nätverk eller straffen för andra brott."
     },
     {
       "kind": "bet",
@@ -89,6 +527,46 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1259",
+      "designation": "SFS 2026:1259",
+      "title": "Lag (2026:1259) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261259.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för gängrelaterad brottslighet och höjer inga straffskalor för sådana brott. Den gäller bara utlänningar och utvisning som tilläggspåföljd."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1528",
+      "designation": "SFS 2026:1528",
+      "title": "Lag (2026:1528) om ändring i brottsbalken",
+      "date": "2026-09-10",
+      "url": "https://svenskforfattningssamling.se/doc/20261528.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för gängrelaterad brottslighet i allmänhet och gäller bara unga lagöverträdare. Ändringar av ungdomsövervakning och andra påföljder ligger i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1545",
+      "designation": "SFS 2026:1545",
+      "title": "Lag (2026:1545) om ändring i lagen (2020:62) om hemlig dataavläsning",
+      "date": "2026-09-10",
+      "url": "https://svenskforfattningssamling.se/doc/20261545.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte själv straffen för gängrelaterad brottslighet, eftersom straffskalor, ungdomsreduktion och påföljder ändras i andra lagar i propositionen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1546",
+      "designation": "SFS 2026:1546",
+      "title": "Lag (2026:1546) om ändring i lagen (2020:616) om verkställighet av ungdomsövervakning",
+      "date": "2026-09-10",
+      "url": "https://svenskforfattningssamling.se/doc/20261546.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte straffskalorna, straffmaximum, ungdomsreduktionen eller straffbarhetsåldern, och den skärper inte straffen för gängrelaterad brottslighet i stort."
     }
   ]
 }

@@ -26,15 +26,21 @@
     "straffmätning"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2025 att vissa billighetsskäl tas bort och att de som finns kvar förtydligas. Regeringen lade i juni 2026 fram ett förslag om att ta bort vissa billighetsskäl och införa en mer nyanserad straffmätning. Riksdagen biföll förslaget i augusti 2026. Dokumenten täcker en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i augusti 2026 om ett nytt påföljdssystem, som regeringen hade föreslagit i juni samma år. Lagen ersätter dagens långa lista över skäl för lägre straff med en kortare och skriver om reglerna om försvårande och förmildrande omständigheter. Några skäl för lägre straff finns kvar, till exempel att den tilltalade frivilligt har angett sig, så lagen genomför en del av löftet. Lagen utfärdades den 20 augusti 2026, men regeringen har inte bestämt när den ska träda i kraft.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2025 att vissa billighetsskäl tas bort och att de som finns kvar förtydligas. Regeringen lade i juni 2026 fram ett förslag om att ta bort vissa billighetsskäl och införa en mer nyanserad straffmätning. Riksdagen biföll förslaget i augusti 2026. Dokumenten täcker en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -68,6 +74,17 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1654",
+      "designation": "SFS 2026:1654",
+      "title": "Lag (2026:1654) om ändring i brottsbalken",
+      "date": "2026-08-20",
+      "url": "https://svenskforfattningssamling.se/doc/20261654.html",
+      "relevance": "partial",
+      "note": "Några billighetsskäl finns kvar i lagen, till exempel att den tilltalade frivilligt har angett sig eller försökt begränsa skadan av brottet, så de är inte helt borttagna.",
+      "in_force_unset": true
     }
   ]
 }
