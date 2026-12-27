@@ -642,7 +642,7 @@ jobs:
           if [ "$WANTED" != "true" ]; then
             SPENT=$(node -p "Number(JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).spend.spent_usd).toFixed(4)")
             printf '%s\n\n%s\n' \
-              "Inskicket har dragits tillbaka eller ersatts, så vi har inte granskat det. Inget förslag har skapats." \
+              "Inskicket har dragits tillbaka eller ersatts. Inget förslag har skapats." \
               "<!-- submission-cost usd=$SPENT -->" > /tmp/unwanted-comment.md
             gh issue comment "$ISSUE_NUMBER" --body-file /tmp/unwanted-comment.md
           fi
