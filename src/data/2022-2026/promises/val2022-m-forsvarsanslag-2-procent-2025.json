@@ -17,21 +17,15 @@
   "committee": "FöU",
   "keywords": ["försvarsanslag", "2 procent av BNP", "försvarsutgifter", "försvarsbudget"],
   "verdict": {
-    "value": "fulfilled",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2023 om budgeten för 2024, där anslagen till det militära försvaret ökade med mer än 27 miljarder kronor. Försvarsutgifterna bedömdes då nå 2 procent av BNP redan 2024 (Bet. 2023/24:FöU1).",
-    "date": "2026-12-27",
+    "reasoning": "Utgiftsområde 6 Försvar och samhällets krisberedskap hade ett utfall på 83 541 mn kr 2022, 128 177 mn kr 2024 (1,99 procent av BNP) och 163 509 mn kr 2025. Utgiftsområdet följer en annan indelning än Natos definition av försvarsutgifter, eftersom det även rymmer krisberedskap, räddningstjänst och strålsäkerhet. BNP 2025 hör till annan statistik än budgetdatan. Kvoten är ett sammanhang till löftet och ingen mätning av det, eftersom budgetdatan följer utgiftsområdets indelning med en annan avgränsning än Natos.",
+    "date": "2026-11-25",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "Utgiftsområde 6 Försvar och samhällets krisberedskap hade ett utfall på 83 541 mn kr 2022, 128 177 mn kr 2024 (1,99 procent av BNP) och 163 509 mn kr 2025. Utgiftsområdet följer inte Natos definition av försvarsutgifter, eftersom det även rymmer krisberedskap, räddningstjänst och strålsäkerhet. Budgetdatan har ingen avgränsning enligt Nato, och BNP 2025 hör till annan statistik än budgetdatan. Kvoten är därför ett sammanhang och inget mått på löftet, och det lämnas obedömt.",
         "date": "2026-11-24"
-      },
-      {
-        "value": "expired",
-        "assessedBy": "ai",
-        "reasoning": "Utgiftsområde 6 Försvar och samhällets krisberedskap hade ett utfall på 83 541 mn kr 2022, 128 177 mn kr 2024 (1,99 procent av BNP) och 163 509 mn kr 2025. Utgiftsområdet följer en annan indelning än Natos definition av försvarsutgifter, eftersom det även rymmer krisberedskap, räddningstjänst och strålsäkerhet. BNP 2025 hör till annan statistik än budgetdatan. Kvoten är ett sammanhang till löftet och ingen mätning av det, eftersom budgetdatan följer utgiftsområdets indelning med en annan avgränsning än Natos.",
-        "date": "2026-11-25"
       }
     ]
   },
@@ -53,21 +47,6 @@
       "url": "https://data.riksdagen.se/dokument/HA01FöU1.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HB01FöU1",
-      "designation": "Bet. 2023/24:FöU1",
-      "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
-      "date": "2023-11-30",
-      "url": "https://data.riksdagen.se/dokument/HB01FöU1.html",
-      "relevance": "full",
-      "note": "Försvarsutgifterna bedöms nå 2 procent av BNP redan 2024.",
-      "budget_decision": {
-        "promise_quote": "2 procent av BNP redan år 2025",
-        "decision_quote": "Anslagen till det militära försvaret föreslås öka med mer än 27 miljarder kronor mellan 2023 och 2024.",
-        "covers": "whole"
-      }
     }
   ]
 }
