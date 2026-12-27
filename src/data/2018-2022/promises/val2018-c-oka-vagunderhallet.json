@@ -17,21 +17,15 @@
   "committee": "TU",
   "keywords": ["vägunderhåll", "enskilda vägar", "statsbidrag", "vägar"],
   "verdict": {
-    "value": "fulfilled",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade om en särskild satsning på 354 miljoner kronor för de enskilda vägarna 2020–2022 (Bet. 2019/20:TU1) och om 500 miljoner kronor mer till vägunderhåll för 2021 (Bet. 2020/21:TU1).",
-    "date": "2026-12-27",
+    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
-      },
-      {
-        "value": "expired",
-        "assessedBy": "ai",
-        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-        "date": "2026-12-24"
       }
     ]
   },
@@ -43,36 +37,6 @@
       "promises": ["januari-starkt-vagunderhall"],
       "outcome": "included",
       "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "H701TU1",
-      "designation": "Bet. 2019/20:TU1",
-      "title": "Utgiftsområde 22 Kommunikationer",
-      "date": "2019-12-12",
-      "url": "https://data.riksdagen.se/dokument/H701TU1.html",
-      "relevance": "full",
-      "note": "354 miljoner kronor till de enskilda vägarnas funktion och bärighet 2020–2022.",
-      "budget_decision": {
-        "promise_quote": "underhållet av såväl de enskilda som de allmänna vägarna",
-        "decision_quote": "en särskild satsning för att förbättra de enskilda vägarnas funktion och bärighet med 354 miljoner kronor och underhåll av järnvägar med 300 miljoner kronor under perioden 2020–2022",
-        "covers": "whole"
-      }
-    },
-    {
-      "kind": "bet",
-      "dok_id": "H801TU1",
-      "designation": "Bet. 2020/21:TU1",
-      "title": "Utgiftsområde 22 Kommunikationer",
-      "date": "2020-12-15",
-      "url": "https://data.riksdagen.se/dokument/H801TU1.html",
-      "relevance": "partial",
-      "note": "500 miljoner kronor mer till vägunderhåll 2021; posten för bärighet och tjälsäkring ökar från omkring 1,25 till 1,48 miljarder kronor.",
-      "budget_decision": {
-        "promise_quote": "allmänna vägarna",
-        "decision_quote": "anslaget 1:2 Vidmakthållande av statens transportinfrastruktur därför ökas med 500 miljoner kronor till vägunderhåll",
-        "covers": "part"
-      }
     }
   ]
 }
