@@ -12,7 +12,6 @@ import { IDEOLOGIES, type Ideology, type Perspectives } from '../schema.ts';
 import { createStructuredJudgeFactory } from '../submission/structured-judge.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
 
-export const IDEOLOGY_SCREEN_TEMPLATE_VERSION = 'v1';
 export const DEFAULT_SCREEN_MODEL = 'claude-haiku-5-5';
 
 type Tradition = (typeof IDEOLOGIES)[number];
@@ -97,14 +96,15 @@ export function renderScreenPrompt(input: ScreenInput): string {
   return lines.join('\n');
 }
 
-/** Readings without a clear keep/drop, or a verdict for a tradition that has no reading. */
+/**
+ * Readings without a clear keep/drop. A verdict for a tradition that has no reading is ignored
+ * (applyScreen never keeps one), so it does not cost a retry.
+ */
 export function screenProblems(raw: RawIdeologyScreen, ideology: Ideology): string[] {
   const out: string[] = [];
   for (const k of IDEOLOGIES) {
     const v = raw[k].verdict;
-    if (ideology[k] === undefined) {
-      if (v !== '') out.push(`${k}: has no reading, leave its fields empty`);
-    } else if (v !== 'keep' && v !== 'drop') {
+    if (ideology[k] !== undefined && v !== 'keep' && v !== 'drop') {
       out.push(`${k}: verdict must be "keep" or "drop", not "${v}"`);
     }
   }

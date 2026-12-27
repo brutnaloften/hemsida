@@ -965,12 +965,13 @@ describe('ideology screen', () => {
     expect(applyScreen(ideology, allDropped)).toBeUndefined();
   });
 
-  it('flags unclear verdicts and verdicts for absent readings, and drops the unclear one', () => {
+  it('flags unclear verdicts, ignores verdicts for absent readings, and drops the unclear one', () => {
     const raw = unflattenScreen(
       flat({ socialism_verdict: 'maybe', ecologism_verdict: 'keep', liberalism_verdict: 'keep' }),
     );
-    expect(screenProblems(raw, ideology).join(' ')).toMatch(/socialism: verdict must be/);
-    expect(screenProblems(raw, ideology).join(' ')).toMatch(/liberalism: has no reading/);
+    expect(screenProblems(raw, ideology)).toEqual([
+      'socialism: verdict must be "keep" or "drop", not "maybe"',
+    ]);
     expect(applyScreen(ideology, raw)).toEqual({ by: 'ai', ecologism: ideology.ecologism });
   });
 

@@ -41,6 +41,15 @@ export const FINDING_CATEGORIES = [
   'unsupported_broken',
   /** Any other violation of docs/data-model.md's verdict rules, including a verdict regression. */
   'other_rule_violation',
+  /**
+   * A Klart / Återstår / Motverkar line (hemsida-jpgr) the documents do not support: a `done` line
+   * for something that changes nothing from where things stood when the promise was made (the
+   * starting-point rule), a figure or claim the cited document does not carry, a list that
+   * contradicts the reasoning. Hard: the whole file reverts, which takes the lists with it. Not
+   * retryable (`./policy.ts`'s `RETRYABLE_CATEGORIES`): a retry rewrites the reasoning, which only
+   * makes the lists stale.
+   */
+  'progress_line',
   /** A real but non-blocking issue (grammar, generous relevance, an untidy title): never reverts. */
   'minor',
 ] as const;
