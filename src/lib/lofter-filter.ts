@@ -49,7 +49,8 @@ export interface LofterRow extends FilterableRow {
   parties: string[];
   /** Page of the source document the promise was taken from. */
   page?: number;
-  assessedBy?: 'ai' | 'human';
+  /** What the AI tag on the row marks (see aiTagKind); left out when there is no tag. */
+  aiTag?: 'verdict' | 'text';
   /** Searchable text that is not shown in the list: description, keywords, committee, type. */
   text: string;
 }

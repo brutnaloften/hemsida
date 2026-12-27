@@ -24,6 +24,7 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
 ---
 
 <Layout
+  aiText
   title={`Löften ${term} – Brutna Löften`}
   description={`Sök och filtrera partiernas politiska löften för mandatperioden ${term} efter parti, bedömning och område.`}
   period={{ kind: 'lofter', term }}

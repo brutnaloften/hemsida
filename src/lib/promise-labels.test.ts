@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EXPIRED_FALLBACK } from '../schema/promise';
 import { EVIDENCE_KINDS, PARTIES, PROMISE_TYPES, VERDICTS } from '@/schema/promise';
 import {
   EVIDENCE_KIND_LABELS,
@@ -6,6 +7,7 @@ import {
   SPEAKER_ROLE_LABELS,
   TYPE_LABELS,
   VERDICT_DESCRIPTIONS,
+  aiTagKind,
 } from '@/lib/promise-labels';
 import { PARTY_DISPLAY_NAMES } from '../../tools/lib/submission/issue.ts';
 
@@ -34,4 +36,21 @@ describe('promise labels', () => {
       expect(PARTY_DISPLAY_NAMES).toEqual(PARTY_NAMES);
     },
   );
+});
+
+describe('aiTagKind', () => {
+  const v = { value: 'expired' as const, assessedBy: 'ai' as const };
+
+  it('tags a model-set verdict', () => {
+    expect(aiTagKind({ ...v, value: 'fulfilled', reasoning: 'x' })).toBe('verdict');
+  });
+
+  it('tags only the text of a swept verdict, and only when a model wrote it', () => {
+    expect(aiTagKind({ ...v, reasoning: 'Riksdagen beslutade om en del.' })).toBe('text');
+    expect(aiTagKind({ ...v, reasoning: EXPIRED_FALLBACK })).toBeUndefined();
+  });
+
+  it('has no tag without assessedBy ai', () => {
+    expect(aiTagKind({ value: 'unassessed', reasoning: '' })).toBeUndefined();
+  });
 });

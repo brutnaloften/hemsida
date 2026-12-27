@@ -21,11 +21,18 @@
  */
 
 import { countsUndated, decidedAfterTerm } from './apply-links.ts';
-import { isAnnualBudgetBillDesignation, isRiksdagEvidence, promiseSchema } from './schema.ts';
+import {
+  EXPIRED_FALLBACK,
+  isAnnualBudgetBillDesignation,
+  isRiksdagEvidence,
+  promiseSchema,
+} from './schema.ts';
 import type { PromiseRecord } from './schema.ts';
 import type { LawCheck } from './term-end-law-check.ts';
 import { lawCheckLines } from './term-end-law-check.ts';
 import { absenceSentences } from './write-reasoning.ts';
+
+export { EXPIRED_FALLBACK };
 
 export type SweepAction =
   | 'expire' // unassessed -> expired
@@ -132,9 +139,6 @@ const FAILURE_WORDING =
 export function failureImplying(reasoning: string): boolean {
   return FAILURE_WORDING.test(reasoning) || absenceSentences(reasoning).length > 0;
 }
-
-/** Fallback reasoning for an empty one (the schema needs reasoning for `expired`). */
-export const EXPIRED_FALLBACK = 'Mandatperioden löpte ut utan avgörande bedömning.';
 
 /** Riksdag evidence that counts toward a verdict (a `contradicts` entry never does). */
 function countingRiksdag(p: PromiseRecord) {

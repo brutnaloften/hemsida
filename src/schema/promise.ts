@@ -414,6 +414,12 @@ function requireReasoning(
 }
 
 /**
+ * The sentence the term-end sweep writes when a promise it expires has no reasoning. No model wrote
+ * it, so the site shows no AI tag for it.
+ */
+export const EXPIRED_FALLBACK = 'Mandatperioden löpte ut utan avgörande bedömning.';
+
+/**
  * `expired` is set only by the term-end sweep, which is a model run: it must say so with
  * `assessedBy: 'ai'`. It needs reasoning (general rule above) and no evidence.
  */

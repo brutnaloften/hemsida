@@ -1,9 +1,10 @@
-import type {
-  PROMISE_TYPES,
-  PARTIES,
-  EVIDENCE_KINDS,
-  VERDICTS,
-  EvidenceFigure,
+import {
+  EXPIRED_FALLBACK,
+  type PROMISE_TYPES,
+  type PARTIES,
+  type EVIDENCE_KINDS,
+  type VERDICTS,
+  type EvidenceFigure,
 } from '@/schema/promise';
 
 type Party = (typeof PARTIES)[number];
@@ -75,3 +76,19 @@ export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
   expired:
     'Mandatperioden löpte ut utan att det gick att göra en avgörande bedömning. Det säger inte att löftet har svikits.',
 };
+
+/**
+ * What the AI tag next to a verdict marks, if anything. `expired` ("Löpt ut") is set by the
+ * rule-based term-end sweep (although it records `assessedBy: 'ai'`), so there the tag can only mark
+ * a model-written reasoning, which the sweep keeps, not the verdict.
+ */
+export function aiTagKind(v: {
+  value: (typeof VERDICTS)[number];
+  assessedBy?: 'ai' | 'human' | undefined;
+  reasoning: string;
+}): 'verdict' | 'text' | undefined {
+  if (v.assessedBy !== 'ai') return undefined;
+  if (v.value !== 'expired') return 'verdict';
+  const reasoning = v.reasoning.trim();
+  return reasoning === '' || reasoning === EXPIRED_FALLBACK ? undefined : 'text';
+}

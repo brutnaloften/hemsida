@@ -22,7 +22,8 @@ interface Props {
 }
 
 /**
- * Small "AI" tag next to a verdict set by a model, or next to a model-written text (`kind="text"`).
+ * Small "AI" tag next to a verdict set by a model, or next to a model-written text (`kind="text"`,
+ * also a swept "Löpt ut" verdict whose reasoning a model wrote; see aiTagKind).
  * Hover, focus or tap shows the matching shared warning popup (positioned by a delegated script in
  * Layout.astro, so the tag has no handlers of its own, also where a React island renders it);
  * screen readers get the same element as the tag's description. It is a button, so never put it

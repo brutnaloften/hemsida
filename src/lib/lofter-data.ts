@@ -4,7 +4,7 @@
  */
 import { getCollection } from 'astro:content';
 import type { LofterRow } from '@/lib/lofter-filter';
-import { TYPE_LABELS } from '@/lib/promise-labels';
+import { TYPE_LABELS, aiTagKind } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
 import { partyRole, termOfFilePath } from '@/lib/terms';
 import { isAgreement } from '@/lib/timeline';
@@ -26,6 +26,7 @@ export async function getLofterData(term: string) {
       const latest =
         entries.length > 0 ? entries.reduce((a, b) => (b.date > a.date ? b : a)) : undefined;
       if (latest) agreementIds.add(latest.source);
+      const aiTag = aiTagKind(p.verdict);
       return {
         id: p.id,
         title: p.title,
@@ -33,7 +34,7 @@ export async function getLofterData(term: string) {
         parties: p.parties,
         verdict: p.verdict.value,
         ...(p.source.page !== undefined && { page: p.source.page }),
-        ...(p.verdict.assessedBy && { assessedBy: p.verdict.assessedBy }),
+        ...(aiTag && { aiTag }),
         ...(latest?.outcome && { outcome: latest.outcome }),
         text: [p.description, p.keywords.join(' '), p.committee ?? '', TYPE_LABELS[p.type]]
           .filter(Boolean)

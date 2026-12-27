@@ -7,7 +7,7 @@ import VerdictCounts from '@/components/VerdictCounts.astro';
 import PartyList from '@/components/PartyList';
 import PartyOutcomeCounts from '@/components/PartyOutcomeCounts.astro';
 import { PartyChip } from '@/components/ui/party-chip';
-import { partyName } from '@/lib/promise-labels';
+import { partyName, aiTagKind } from '@/lib/promise-labels';
 import { PARTY_LIST_ANCHOR, agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page';
 import { breadcrumbLd, partyDescription } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
@@ -51,12 +51,13 @@ const toRow =
   (other: boolean) =>
   (p: (typeof all)[number]): PartyRow => {
     const outcome = agreement ? agreementEntry(p.evidence, agreement.source.id) : undefined;
+    const aiTag = aiTagKind(p.verdict);
     return {
       id: p.id,
       title: p.title,
       area: p.area,
       verdict: p.verdict.value,
-      ...(p.verdict.assessedBy && { assessedBy: p.verdict.assessedBy }),
+      ...(aiTag && { aiTag }),
       ...(p.source.page !== undefined && { page: p.source.page }),
       ...(outcome && { outcome }),
       ...(other && { other: true as const }),
@@ -83,6 +84,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 ---
 
 <Layout
+  aiText
   title={`${name} ${term} – Brutna Löften`}
   description={partyDescription(party, term, rows.map((r) => r.verdict))}
   jsonLd={[
