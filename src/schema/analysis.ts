@@ -65,10 +65,14 @@ export const effectsSchema = z
 export const IDEOLOGIES = ['liberalism', 'conservatism', 'socialism', 'ecologism'] as const;
 
 const ideologyText = z.string().min(80).max(450).optional();
+/** The note on a tradition that is divided on the matter (hemsida-mu5g). */
+const dividedText = z.string().min(40).max(250).optional();
+
 /**
- * Each reading is optional on its own (hemsida-7gt3): a tradition is only included when it has a
- * direct stake in the promise from its own concerns. At least one is required; with none the
- * section is left out.
+ * Each reading is optional on its own (hemsida-7gt3): a tradition only has one when it has a
+ * direct stake in the promise from its own concerns. A tradition that is divided on the matter may
+ * instead have a short note in `divided` (hemsida-mu5g); the page lists all the others in one
+ * line of its own. At least one reading or note is required; with none the section is left out.
  */
 export const ideologySchema = z
   .object({
@@ -77,10 +81,23 @@ export const ideologySchema = z
     conservatism: ideologyText,
     socialism: ideologyText,
     ecologism: ideologyText,
+    divided: z
+      .object({
+        liberalism: dividedText,
+        conservatism: dividedText,
+        socialism: dividedText,
+        ecologism: dividedText,
+      })
+      .strict()
+      .optional(),
   })
   .strict()
-  .refine((i) => IDEOLOGIES.some((k) => i[k] !== undefined), {
-    message: 'ideology needs at least one reading (leave the section out otherwise)',
+  .refine((i) => IDEOLOGIES.some((k) => i[k] !== undefined || i.divided?.[k] !== undefined), {
+    message: 'ideology needs at least one reading or note (leave the section out otherwise)',
+  })
+  .refine((i) => IDEOLOGIES.every((k) => i[k] === undefined || i.divided?.[k] === undefined), {
+    path: ['divided'],
+    message: 'a tradition has a reading or a note, not both',
   });
 
 export const analysisSchema = z
@@ -108,6 +125,7 @@ export const analysisSchema = z
 export type Meaning = z.infer<typeof meaningSchema>;
 export type Effects = z.infer<typeof effectsSchema>;
 export type Ideology = z.infer<typeof ideologySchema>;
+export type DividedNotes = NonNullable<Ideology['divided']>;
 export type Analysis = z.infer<typeof analysisSchema>;
 
 /** The evidence fields `analysisIssues` reads; structural, to avoid importing promise.ts. */

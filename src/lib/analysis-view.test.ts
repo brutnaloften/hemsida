@@ -8,6 +8,7 @@ import {
   effectsLead,
   firstSentence,
   ideologyReadings,
+  noReadingLine,
   linkCardSummary,
   perspectivePairs,
 } from '@/lib/analysis-view';
@@ -98,5 +99,22 @@ describe('ideologyReadings', () => {
     expect(
       ideologyReadings({ by: 'ai', ecologism: text, liberalism: text }).map((r) => r.label),
     ).toEqual(['Liberalism', 'Ekologism']);
+  });
+
+  it('marks a divided note, and names the rest in one line', () => {
+    const text = 'En läsning som är tillräckligt lång för att klara schemat och visas på sidan.';
+    const note = 'Liberalismen ger inget entydigt svar här, eftersom två värden drar isär.';
+    const ideology = { by: 'ai' as const, ecologism: text, divided: { liberalism: note } };
+    expect(ideologyReadings(ideology).map((r) => [r.label, r.divided])).toEqual([
+      ['Liberalism', true],
+      ['Ekologism', false],
+    ]);
+    expect(noReadingLine(ideology)).toBe('Vi har ingen läsning för konservatism och socialism.');
+    expect(noReadingLine({ by: 'ai', liberalism: text })).toBe(
+      'Vi har ingen läsning för konservatism, socialism och ekologism.',
+    );
+    const all = { conservatism: text, socialism: text, ecologism: text };
+    expect(noReadingLine({ by: 'ai', ...all })).toBe('Vi har ingen läsning för liberalism.');
+    expect(noReadingLine({ by: 'ai', liberalism: text, ...all })).toBeUndefined();
   });
 });

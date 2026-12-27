@@ -44,6 +44,18 @@ import {
   screenProblems,
   unflattenScreen,
 } from './ideology-screen.ts';
+import {
+  applyDividedScreen,
+  askedTraditions,
+  dividedProblems,
+  renderDividedPrompt,
+  renderDividedScreenPrompt,
+  toDividedNotes,
+  unflattenDivided,
+  unflattenDividedScreen,
+  unreadTraditions,
+  withDividedNotes,
+} from './divided.ts';
 import type { Paragraph } from '../riksdag-text.ts';
 import { isCurrent, promiseSchema } from '../schema.ts';
 import { UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
@@ -1037,5 +1049,64 @@ describe('time words in meaning and affected', () => {
 
   it('allows them after the term', () => {
     expect(found(overview({ meaning }), ctx({ termRunning: false }))).toEqual([]);
+  });
+});
+
+describe('notes on divided traditions', () => {
+  const NOTE = 'Ekologismen ger inget entydigt svar här. Förnybar kraft drar mot vattenmiljöer.';
+  const raw = (over: Record<string, string>) => unflattenDivided({ ecologism_text: NOTE, ...over });
+  const all = ['liberalism', 'conservatism', 'socialism', 'ecologism'] as const;
+
+  it('asks only about the traditions without a reading', () => {
+    expect(unreadTraditions({ by: 'ai', liberalism: 'x' })).toEqual([
+      'conservatism',
+      'socialism',
+      'ecologism',
+    ]);
+    expect(unreadTraditions(undefined)).toEqual(all);
+  });
+
+  it('rewrites only the dropped notes in the second round', () => {
+    const input = {
+      title: 'Löfte',
+      rejected: [],
+      dropped: { ecologism: { text: NOTE, reason: 'untrue' } },
+    };
+    expect(askedTraditions(input)).toEqual(['ecologism']);
+    expect(renderDividedPrompt(input)).toContain(`- ecologism: ${NOTE} Invändning: untrue`);
+    expect(renderDividedScreenPrompt(input, {})).not.toContain('untrue');
+  });
+
+  it('takes a note only where one is written, and drops a note that fails its checks', () => {
+    expect(toDividedNotes(raw({}), all)).toEqual({ ecologism: NOTE });
+    const bad = raw({ socialism_text: NOTE });
+    expect(dividedProblems(bad, all).map((x) => x.tradition)).toEqual(['ecologism']);
+    const party = raw({ ecologism_text: `${NOTE} Det säger partiet.` });
+    expect(toDividedNotes(party, all)).toEqual({});
+  });
+
+  it('keeps a note only on a clear keep with no fault', () => {
+    const notes = toDividedNotes(raw({}), all);
+    const screen = (over: Record<string, string>) =>
+      unflattenDividedScreen({
+        ecologism_stake: 'no',
+        ecologism_untrue: 'no',
+        ecologism_stock: 'no',
+        ecologism_verdict: 'keep',
+        ...over,
+      });
+    expect(applyDividedScreen(notes, screen({}))).toEqual(notes);
+    expect(applyDividedScreen(notes, screen({ ecologism_stake: 'yes' }))).toEqual({});
+    expect(applyDividedScreen(notes, screen({ ecologism_verdict: '' }))).toEqual({});
+  });
+
+  it('adds notes beside the readings, and leaves no empty section', () => {
+    const notes = toDividedNotes(raw({}), all);
+    expect(withDividedNotes(undefined, notes)).toEqual({ by: 'ai', divided: notes });
+    expect(withDividedNotes(undefined, {})).toBeUndefined();
+    expect(withDividedNotes({ by: 'ai', liberalism: 'x', divided: notes }, {})).toEqual({
+      by: 'ai',
+      liberalism: 'x',
+    });
   });
 });
