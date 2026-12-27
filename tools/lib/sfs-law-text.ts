@@ -430,15 +430,19 @@ export function startLeftToGovernment(text: string): boolean {
  * when not cached), keyed by store key. On an ended term such a law counts for the verdict from its
  * issue date (docs/data-model.md, "Term-end finalisation", hemsida-29jr), so the date has to be
  * known; a law with no cached text, no "Utfärdad den" in it, or another reason for having no date is
- * left out.
+ * left out, and so is a law whose start an ikraftträdandeförordning has set (`start_set_by`), or one
+ * that only rewrites another act's in-force provision.
  */
 export function issuedDatesOfUndated(
-  laws: Readonly<Record<string, Pick<SfsLaw, 'ikraft'>>>,
+  laws: Readonly<Record<string, Pick<SfsLaw, 'ikraft' | 'omfattning' | 'start_set_by'>>>,
   readText: (key: string) => string | null,
 ): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [key, law] of Object.entries(laws)) {
-    if (law.ikraft) continue;
+    if (law.ikraft || law.start_set_by?.length) continue;
+    // An act that rewrites another act's in-force provision ("ändr. p 1 ikrafttr. till 2022:394")
+    // quotes that act's "träder i kraft den dag som regeringen bestämmer", not its own start.
+    if (/ikraf+t*r\S*\s+till\b/i.test(law.omfattning ?? '')) continue;
     const text = readText(key);
     const date = text && startLeftToGovernment(text) ? issuedOn(text) : undefined;
     if (date) out[key] = date;

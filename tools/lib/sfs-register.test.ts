@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applySfsPropCorrections,
   applySfsSupplements,
+  applyStartOrdinances,
   classifySearchPage,
   matchingLaws,
   mergeLaw,
@@ -15,6 +16,7 @@ import {
   sfsKey,
   sfsPropCorrectionsSchema,
   sfsSupplementsSchema,
+  startOrdinances,
   unsourcedNeighbours,
   type BasedEntry,
 } from './sfs-register.ts';
@@ -369,5 +371,89 @@ describe('unsourcedNeighbours', () => {
       entry('2026:252'),
     ];
     expect(unsourcedNeighbours(others, { 'sfs-2026-252': linked })).toEqual([]);
+  });
+});
+
+/** The register page of 1993:1301 (excerpt): SFS 2025:54 sets the start of the repeal 2024:1313. */
+const RUSSIA_TREATY_HTML = `<div class="search-results-content">
+  <div class="result-inner-box bold">SFS-nummer · 1993:1301 · <a href="/sfst?bet=1993:1301">Visa fulltext</a></div>
+  <div class="result-inner-box"><span class="bold">Lag (1993:1301) om dubbelbeskattningsavtal mellan Sverige och Ryssland</span></div>
+  <div class="result-inner-box"><span class="bold">Ikraft:</span> 1996-01-01</div>
+  <div class="result-inner-box"><span class="bold">Förarbeten:</span> Prop. 1993/94:6, bet. 1993/94:SkU4, rskr. 1993/94:48</div>
+  <div class="result-inner-sub-box-container">
+    <div class="result-inner-sub-box-header">Ändring, SFS 2019:327</div>
+    <div class="result-inner-sub-box"><span class="bold">Rubrik:</span> F&#246;rordning (2019:327) om ikrafttr&#228;dande av lagen (2019:175) om &#228;ndring i lagen (1993:1301) om dubbelbeskattningsavtal mellan Sverige och Ryssland</div>
+    <div class="result-inner-sub-box"><span class="bold">Omfattning:</span> ikrafttr. av 2019:175</div>
+  </div>
+  <div class="result-inner-sub-box-container">
+    <div class="result-inner-sub-box-header">Ändring, SFS 2024:1313</div>
+    <div class="result-inner-sub-box"><span class="bold">Rubrik:</span> Lag (2024:1313) om upph&#228;vande av lagen (1993:1301) om dubbelbeskattningsavtal mellan Sverige och Ryssland</div>
+    <div class="result-inner-sub-box"><span class="bold">Omfattning:</span> upph.</div>
+    <div class="result-inner-sub-box"><span class="bold">Förarbeten:</span> Prop. 2024/25:38, bet. 2024/25:SkU8, rskr. 2024/25:91</div>
+  </div>
+  <div class="result-inner-sub-box-container">
+    <div class="result-inner-sub-box-header">Ändring, SFS 2025:54</div>
+    <div class="result-inner-sub-box"><span class="bold">Rubrik:</span> F&#246;rordning (2025:54) om ikrafttr&#228;dande av lagen (2024:1313) om upph&#228;vande av lagen (1993:1301) om dubbelbeskattningsavtal mellan Sverige och Ryssland</div>
+    <div class="result-inner-sub-box"><span class="bold">Omfattning:</span> ikrafttr.</div>
+    <div class="result-inner-sub-box"><span class="bold">Ikraft:</span> 2025-02-10</div>
+  </div>
+</div>`;
+
+describe('startOrdinances (hemsida-29jr)', () => {
+  const page = parseRegisterPage(RUSSIA_TREATY_HTML);
+  const entries: BasedEntry[] = [page.base, ...page.amendments].map((e) => ({
+    ...e,
+    base_sfs: page.base.sfs,
+  }));
+
+  it('reads the law an ikraftträdandeförordning starts, from the Omfattning or the title', () => {
+    const found = startOrdinances(entries);
+    expect(found.get('2024:1313')).toEqual([{ sfs: '2025:54', ikraft: '2025-02-10', whole: true }]);
+    expect(found.get('2019:175')).toEqual([{ sfs: '2019:327', ikraft: null, whole: true }]);
+    expect(found.has('1993:1301')).toBe(false);
+  });
+
+  it('dates an undated law from it and records it, so its start is never called unset', () => {
+    const [law] = matchingLaws(page, '2024/25:38', () => 'HC0338');
+    expect(law!.ikraft).toBeNull();
+    const out = applyStartOrdinances({ 'sfs-2024-1313': law! }, startOrdinances(entries));
+    expect(out['sfs-2024-1313']).toMatchObject({ ikraft: '2025-02-10', start_set_by: ['2025:54'] });
+  });
+
+  it('keeps a law started only in part undated, but records the ordinance', () => {
+    const partial: BasedEntry = {
+      sfs: '2002:722',
+      title:
+        'Förordning (2002:722) om ikraftträdande i förhållande till Belgien av lagen (1997:209)',
+      omfattning: 'ikrafttr. av 1997:209 såvitt avser Belgien',
+      ikraft: '2002-10-14',
+      forarbeten: { props: [], bets: [], rskr: [], other: [] },
+      base_sfs: '1957:668',
+    };
+    const typo: BasedEntry = {
+      ...partial,
+      sfs: '2000:646',
+      title: '',
+      omfattning: 'ikraftr. av 2000:345',
+    };
+    const amendsOrdinance: BasedEntry = {
+      ...partial,
+      sfs: '1984:269',
+      title:
+        'Förordning (1984:269) om ändring i förordningen (1983:58) om ikraftträdande av lagen (1980:424)',
+      omfattning: 'ändr. av 1983:58',
+    };
+    const found = startOrdinances([partial, typo, amendsOrdinance]);
+    expect(found.get('1997:209')).toEqual([
+      { sfs: '2002:722', ikraft: '2002-10-14', whole: false },
+    ]);
+    expect(found.get('2000:345')?.[0]?.whole).toBe(true);
+    expect(found.has('1980:424')).toBe(false);
+    expect(found.has('1983:58')).toBe(false);
+    const law = { sfs: '1997:209', ikraft: null } as SfsLaw;
+    expect(applyStartOrdinances({ k: law }, found).k).toMatchObject({
+      ikraft: null,
+      start_set_by: ['2002:722'],
+    });
   });
 });

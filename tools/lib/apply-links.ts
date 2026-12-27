@@ -329,6 +329,8 @@ export interface SfsLawInfo {
    * (`issuedDatesOfUndated`): on an ended term such a law counts from it (`countsUndated`).
    */
   issued?: string;
+  /** Ikraftträdandeförordningar that set its start (`startOrdinances`): its date is not unset. */
+  start_set_by?: readonly string[];
 }
 
 /**
@@ -367,15 +369,19 @@ export function termEndDate(term: PromiseRecord['term']): string {
  * 2026-12-27, hemsida-29jr): once the term is over, a law the Riksdag decided and the government
  * issued within it counts even when the government has not set its in-force date, since nothing
  * more is pending in that term. It needs a known issue date (`issued`) before the term's end, a
- * decision within the term, and no cancellation in the register ("utgår genom", `isCancelledAct`).
+ * decision within the term, no cancellation in the register ("utgår genom", `isCancelledAct`) and no
+ * ikraftträdandeförordning setting its start (`start_set_by`), as of the register cache's date.
  * A running term keeps the rule that an undated law does not count.
  */
 export function countsUndated(
-  law: Pick<SfsLawInfo, 'rskr' | 'bets' | 'omfattning' | 'issued'> & { ikraft?: string | null },
+  law: Pick<SfsLawInfo, 'rskr' | 'bets' | 'omfattning' | 'issued' | 'start_set_by'> & {
+    ikraft?: string | null;
+  },
   term: PromiseRecord['term'],
 ): boolean {
   return (
     !law.ikraft &&
+    !law.start_set_by?.length &&
     law.issued !== undefined &&
     law.issued < termEndDate(term) &&
     !decidedAfterTerm(law, term) &&

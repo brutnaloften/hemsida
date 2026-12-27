@@ -323,6 +323,8 @@ export function whyFulfilled(
   // On an ended term a law counts without an in-force date (hemsida-29jr, `in_force_unset`).
   if (laws.length > 0 && laws.every((e) => e.kind === 'sfs' && e.in_force_unset))
     return 'Lagen är utfärdad. Mandatperioden är slut, så lagen räknas även om regeringen inte har bestämt när den ska träda i kraft.';
+  if (laws.some((e) => e.kind === 'sfs' && e.in_force_unset))
+    return 'Lagarna är utfärdade. Det räcker även om de träder i kraft senare. Mandatperioden är slut, så en lag räknas även om regeringen inte har bestämt när den ska träda i kraft.';
   if (laws.length > 0) return 'Lagen är utfärdad. Det räcker även om den träder i kraft senare.';
   if (promise.type === 'budget') {
     if (opposition)

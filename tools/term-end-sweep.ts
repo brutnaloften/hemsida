@@ -151,7 +151,11 @@ function sweepContext(): SweepContext | undefined {
     ]),
   );
   return {
-    propStatus: propStatusFrom({ laws, byProp: applySfsPropCorrections(store, corrections) }, term),
+    propStatus: propStatusFrom(
+      { laws, byProp: applySfsPropCorrections(store, corrections) },
+      term,
+      termHasEnded(term as PromiseRecord['term'], date),
+    ),
     betDecision,
   };
 }

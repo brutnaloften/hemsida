@@ -1210,6 +1210,15 @@ describe('applyLinks with SFS', () => {
         );
         expect(countsUndated({ ikraft: null, issued: '2026-06-01' }, '2022-2026')).toBe(true);
       });
+
+      it('countsUndated refuses a law whose start an ikraftträdandeförordning has set', () => {
+        expect(
+          countsUndated(
+            { ikraft: null, issued: '2026-06-01', start_set_by: ['2026:2000'] },
+            '2022-2026',
+          ),
+        ).toBe(false);
+      });
     });
   });
 

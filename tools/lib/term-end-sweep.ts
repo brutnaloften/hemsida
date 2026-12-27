@@ -71,7 +71,7 @@ export interface SweepContext {
 /**
  * `PropStatus` of every proposition in an SFS store (`byProp` with the prop corrections applied).
  * A law with no in-force date that the term decided and issued counts as enacted, as in apply-links
- * on an ended term (`countsUndated`, hemsida-29jr); it needs its issue date (`issued`).
+ * on an ended term (`countsUndated`, hemsida-29jr); it needs its issue date (`issued`) and `ended`.
  */
 export function propStatusFrom(
   sfs: {
@@ -84,18 +84,21 @@ export function propStatusFrom(
           bets?: string[];
           omfattning?: string | null;
           issued?: string;
+          start_set_by?: string[];
         }
       >
     >;
     byProp: Readonly<Record<string, readonly string[]>>;
   },
   term: string,
+  /** Whether the term has ended (`termHasEnded`); an undated law counts only then, as in apply-links. */
+  ended: boolean,
 ): (dokId: string) => PropStatus {
   const t = term as PromiseRecord['term'];
   return (dokId) => {
     const laws = (sfs.byProp[dokId] ?? []).map((k) => sfs.laws[k]).filter((l) => l !== undefined);
     if (laws.length === 0) return 'no_law';
-    return laws.some((l) => (l.ikraft && !decidedAfterTerm(l, t)) || countsUndated(l, t))
+    return laws.some((l) => (l.ikraft && !decidedAfterTerm(l, t)) || (ended && countsUndated(l, t)))
       ? 'enacted'
       : 'late';
   };

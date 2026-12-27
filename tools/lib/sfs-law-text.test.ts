@@ -398,14 +398,20 @@ describe('issue dates of undated laws (hemsida-29jr)', () => {
       c: `ingen rad ${gov}`,
       // An amendment of an amending act follows that act: not a law whose start is unset.
       d: 'Utfärdad den 3 december 2022 i stället för lydelsen enligt lagen (2022:887)',
+      e: `Utfärdad den 4 december 2022 ${gov}`,
+      f: `Utfärdad den 5 december 2022 ${gov}`,
     };
     expect(
       issuedDatesOfUndated(
         {
-          a: { ikraft: null },
-          b: { ikraft: '2023-01-01' },
-          c: { ikraft: null },
-          d: { ikraft: null },
+          a: { ikraft: null, omfattning: 'ändr. 2 §' },
+          b: { ikraft: '2023-01-01', omfattning: null },
+          c: { ikraft: null, omfattning: null },
+          d: { ikraft: null, omfattning: null },
+          // The government has set its start by an ikraftträdandeförordning.
+          e: { ikraft: null, omfattning: 'upph.', start_set_by: ['2023:5'] },
+          // It rewrites another act's in-force provision and quotes that act's start rule.
+          f: { ikraft: null, omfattning: 'ändr. p 1 ikrafttr. till 2022:394' },
         },
         (k) => texts[k] ?? null,
       ),

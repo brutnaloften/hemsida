@@ -257,6 +257,7 @@ describe('term-end finalisation (hemsida-7lus)', () => {
         byProp: { P1: ['a', 'b'], P2: ['b'], P3: ['c'] },
       },
       '2022-2026',
+      true,
     );
     expect(status('P1')).toBe('enacted');
     expect(status('P2')).toBe('late');
@@ -276,14 +277,35 @@ describe('term-end finalisation (hemsida-7lus)', () => {
             issued: '2026-08-20',
             omfattning: 'utgår genom 2027:1',
           },
+          d: {
+            ikraft: null,
+            rskr: ['2025/26:437'],
+            issued: '2026-08-20',
+            start_set_by: ['2026:2001'],
+          },
         },
-        byProp: { P1: ['a'], P2: ['b'], P3: ['c'] },
+        byProp: { P1: ['a'], P2: ['b'], P3: ['c'], P4: ['d'] },
       },
       '2022-2026',
+      true,
     );
     expect(status('P1')).toBe('enacted');
     expect(status('P2')).toBe('late');
     expect(status('P3')).toBe('late');
+    // The government has set its start by an ikraftträdandeförordning the register gives no date.
+    expect(status('P4')).toBe('late');
+  });
+
+  it('propStatusFrom does not count an undated law while the term is running', () => {
+    const status = propStatusFrom(
+      {
+        laws: { a: { ikraft: null, rskr: ['2025/26:437'], issued: '2026-08-20' } },
+        byProp: { P1: ['a'] },
+      },
+      '2022-2026',
+      false,
+    );
+    expect(status('P1')).toBe('late');
   });
 
   it('applyVerdict writes expired for the new action', () => {
