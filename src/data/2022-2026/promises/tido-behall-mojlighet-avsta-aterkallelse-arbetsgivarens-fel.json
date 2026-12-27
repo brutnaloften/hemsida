@@ -1,0 +1,58 @@
+{
+  "id": "tido-behall-mojlighet-avsta-aterkallelse-arbetsgivarens-fel",
+  "term": "2022-2026",
+  "title": "Behåll Migrationsverkets möjlighet att inte återkalla uppehållstillstånd när arbetsgivaren gjort mindre fel utan uppsåt",
+  "description": "Utredningen om arbetskraftsinvandring ska inte lägga förslag som inskränker Migrationsverkets möjlighet att avstå från att återkalla en arbetskraftsinvandrares tidsbegränsade uppehållstillstånd när arbetsgivaren utan uppsåt har begått mindre eller obetydliga fel i villkoren för arbetstillståndet, även om felet upptäcks efter att tillståndstiden löpt ut eller om Migrationsverket har uppmärksammat det.",
+  "source": {
+    "id": "tidoavtalet",
+    "page": 37,
+    "quote": "Utredningen ska inte lägga förslag som inskränker Migrationsverkets möjlighet"
+  },
+  "parties": ["M", "KD", "L", "SD"],
+  "roles": {
+    "M": "government",
+    "KD": "government",
+    "L": "government",
+    "SD": "support"
+  },
+  "type": "other_action",
+  "negative": true,
+  "area": "Migration och integration",
+  "committee": "SfU",
+  "keywords": ["återkallelse", "uppehållstillstånd", "arbetskraftsinvandring", "arbetsgivaren"],
+  "verdict": {
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i februari 2023 utredningen om arbetskraftsinvandring ett tilläggsdirektiv (Dir. 2023:25). Där står att utredningen inte ska lägga förslag som inskränker Migrationsverkets möjlighet att avstå från återkallelse vid arbetsgivarens mindre fel utan uppsåt. I december 2025 lämnade regeringen en proposition om arbetskraftsinvandring (Prop. 2025/26:87). Den återger att tillståndet inte behöver återkallas i ringa fall.",
+    "date": "2026-12-27",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB125",
+      "designation": "Dir. 2023:25",
+      "title": "Tilläggsdirektiv till Utredningen om en behovsprövad arbetskraftsinvandring (Ju 2022:11)",
+      "date": "2023-02-16",
+      "url": "https://data.riksdagen.se/dokument/HBB125.html",
+      "relevance": "full",
+      "note": "Direktivet anger: ”Utredningen ska inte lägga förslag som inskränker Migrationsverkets möjlighet enligt gällande rätt att avstå från att återkalla ett tidsbegränsat uppehållstillstånd för en arbetskraftsinvandrare på grund av att arbetsgivaren utan uppsåt begått mindre eller obetydliga fel i frågan om villkoren för arbetstillstånd, även om felet upptäcks efter det att tillståndstiden löpt ut eller om Migrationsverket uppmärksammat det.”"
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0387",
+      "designation": "Prop. 2025/26:87",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2025-12-16",
+      "url": "https://data.riksdagen.se/dokument/HD0387.html",
+      "relevance": "partial",
+      "note": "Propositionen återger att tillståndet enligt 7 kap. 7 e § utlänningslagen inte behöver återkallas i ringa fall eller om en återkallelse annars inte framstår som skälig, och tar upp hur mindre avvikelser från lönekravet kan bedömas."
+    }
+  ]
+}
