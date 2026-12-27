@@ -546,6 +546,21 @@ describe('progressProblems', () => {
     );
   });
 
+  it('asks for no against line when no evidence contradicts the promise (hemsida-pglt)', () => {
+    const rule = /lämna against tom/;
+    const only = (relevance: string) =>
+      renderProgressPrompt(
+        ctx({
+          promise: {
+            ...withDecided,
+            evidence: withDecided.evidence.map((e) => ({ ...e, relevance })),
+          } as typeof promise,
+        }),
+      );
+    expect(only('partial')).toMatch(rule);
+    expect(only('contradicts')).not.toMatch(rule);
+  });
+
   it('rejects a done line that cites only an inquiry or a proposal', () => {
     const done = [
       {
