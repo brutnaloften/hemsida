@@ -117,10 +117,12 @@ const history = historyUrl(term, promise.id);
 const assessed = verdict.value !== 'unassessed';
 const reasoning = splitReasoning(verdict.reasoning);
 const why = whyFulfilled(promise);
-// Every verdict except a swept one (`expired`) is model-set; `not_assessable` often lacks `assessedBy`.
+// Every verdict except a swept one (isSweptVerdict) is model-set; `not_assessable` often lacks `assessedBy`.
 const aiTag = verdict.value === 'not_assessable' ? 'verdict' : aiTagKind(verdict);
 const aiVerdict = aiTag === 'verdict';
-const historyRows = [...verdict.history].reverse().map((h) => ({ ...h, aiTag: aiTagKind(h) }));
+const historyRows = verdict.history
+  .map((h, i) => ({ ...h, aiTag: aiTagKind({ ...h, history: verdict.history.slice(0, i) }) }))
+  .reverse();
 const site = Astro.site!;
 const promiseCrumbs = [
   ...(term && mainParty

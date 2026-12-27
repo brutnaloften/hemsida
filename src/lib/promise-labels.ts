@@ -77,19 +77,37 @@ export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
     'Mandatperioden löpte ut utan att det gick att göra en avgörande bedömning. Det säger inte att löftet har svikits.',
 };
 
-/**
- * What the AI tag next to a verdict marks, if anything. `expired` ("Löpt ut") is set by the
- * rule-based term-end sweep (although it records `assessedBy: 'ai'`), so there the tag can only mark
- * a model-written reasoning, which the sweep keeps, not the verdict. List rows show no reasoning, so
- * they tag only `verdict`.
- */
-export function aiTagKind(v: {
+interface TaggedVerdict {
   value: (typeof VERDICTS)[number];
   assessedBy?: 'ai' | 'human' | undefined;
   reasoning: string;
-}): 'verdict' | 'reasoning' | undefined {
+  /** Earlier verdicts, oldest first; the last one is the verdict this one replaced. */
+  history?: readonly { value: (typeof VERDICTS)[number] }[] | undefined;
+}
+
+/**
+ * Whether the rule-based term-end sweep set this `expired` ("Löpt ut") verdict. The sweep only
+ * converts `unassessed` and `in_progress` verdicts, and it alone writes the fallback reasoning (which
+ * can follow another value, when a corrected verdict was expired again). Any other `expired` verdict
+ * is a model's own re-judgement (e.g. the starting-point rule, docs/data-model.md).
+ */
+export function isSweptVerdict(v: TaggedVerdict): boolean {
+  if (v.value !== 'expired') return false;
+  const reasoning = v.reasoning.trim();
+  if (reasoning === '' || reasoning === EXPIRED_FALLBACK) return true;
+  const replaced = v.history?.at(-1)?.value;
+  return replaced === 'unassessed' || replaced === 'in_progress';
+}
+
+/**
+ * What the AI tag next to a verdict marks, if anything. A swept verdict is set by fixed rules
+ * (although it records `assessedBy: 'ai'`), so there the tag can only mark a model-written
+ * reasoning, which the sweep keeps, not the verdict. List rows show no reasoning, so they tag only
+ * `verdict`.
+ */
+export function aiTagKind(v: TaggedVerdict): 'verdict' | 'reasoning' | undefined {
   if (v.assessedBy !== 'ai') return undefined;
-  if (v.value !== 'expired') return 'verdict';
+  if (!isSweptVerdict(v)) return 'verdict';
   const reasoning = v.reasoning.trim();
   return reasoning === '' || reasoning === EXPIRED_FALLBACK ? undefined : 'reasoning';
 }

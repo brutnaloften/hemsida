@@ -5,7 +5,7 @@
  */
 import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
 import { inPageHref } from '@/lib/in-page-link';
-import { EVIDENCE_KIND_LABELS } from '@/lib/promise-labels';
+import { EVIDENCE_KIND_LABELS, isSweptVerdict } from '@/lib/promise-labels';
 import { uniqueDocuments, type ReviewRecord } from '@/lib/promise-page';
 
 interface Props {
@@ -18,8 +18,8 @@ interface Props {
   historyHref: string | undefined;
 }
 const { verdict, ai, reasoningByAi, evidence, reviews, historyHref } = Astro.props;
-// `expired` is written by the rule-based term-end sweep, not judged by a model (docs/data-model.md).
-const swept = verdict.value === 'expired';
+// Set by the rule-based term-end sweep, not judged by a model (docs/data-model.md).
+const swept = isSweptVerdict(verdict);
 const assessed = verdict.value !== 'unassessed';
 const documents = uniqueDocuments(evidence.filter(isRiksdagEvidence));
 const hasFigures = evidence.some((e) => e.kind === 'budget' || e.kind === 'statistic');

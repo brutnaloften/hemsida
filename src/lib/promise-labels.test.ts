@@ -39,7 +39,11 @@ describe('promise labels', () => {
 });
 
 describe('aiTagKind', () => {
-  const v = { value: 'expired' as const, assessedBy: 'ai' as const };
+  const v = {
+    value: 'expired' as const,
+    assessedBy: 'ai' as const,
+    history: [{ value: 'unassessed' as const }],
+  };
 
   it('tags a model-set verdict', () => {
     expect(aiTagKind({ ...v, value: 'fulfilled', reasoning: 'x' })).toBe('verdict');
@@ -48,6 +52,23 @@ describe('aiTagKind', () => {
   it('tags only the reasoning of a swept verdict, and only when a model wrote it', () => {
     expect(aiTagKind({ ...v, reasoning: 'Riksdagen beslutade om en del.' })).toBe('reasoning');
     expect(aiTagKind({ ...v, reasoning: EXPIRED_FALLBACK })).toBeUndefined();
+  });
+
+  it('tags the verdict of an expiry a model judged, which replaced a decisive verdict', () => {
+    const history = [{ value: 'unassessed' as const }, { value: 'fulfilled' as const }];
+    expect(
+      aiTagKind({ ...v, history, reasoning: 'Lagen sänker skatten till 2022 års nivå.' }),
+    ).toBe('verdict');
+  });
+
+  it('treats the fallback reasoning as the sweep whatever it replaced', () => {
+    const history = [{ value: 'partially_fulfilled' as const }];
+    expect(aiTagKind({ ...v, history, reasoning: EXPIRED_FALLBACK })).toBeUndefined();
+  });
+
+  it('counts a replaced in_progress as swept', () => {
+    const history = [{ value: 'in_progress' as const }];
+    expect(aiTagKind({ ...v, history, reasoning: 'x' })).toBe('reasoning');
   });
 
   it('has no tag without assessedBy ai', () => {
