@@ -11,7 +11,7 @@ interface Props {
   /** Page of the source document. */
   page?: number;
   verdict: (typeof VERDICTS)[number];
-  assessedBy?: 'ai' | 'human';
+  aiTag?: boolean;
   outcome?: AgreementOutcome;
   /** The agreement `outcome` refers to; without it no agreement badge is shown. */
   agreement?: { shortTitle?: string; title: string };
@@ -27,7 +27,7 @@ export function PromiseRow({
   area,
   page,
   verdict,
-  assessedBy,
+  aiTag,
   outcome,
   agreement,
   leading,
@@ -56,7 +56,7 @@ export function PromiseRow({
           {agreement && outcome && <AgreementBadge outcome={outcome} source={agreement} />}
           <VerdictBadge verdict={verdict} />
         </span>
-        {assessedBy === 'ai' && <AiTag className="relative z-10" />}
+        {aiTag && <AiTag className="relative z-10" />}
       </span>
     </li>
   );

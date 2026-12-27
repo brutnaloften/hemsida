@@ -260,7 +260,7 @@ export default function PartyList({ rows, base, areas, agreement }: Props) {
                   title={r.title}
                   page={r.page}
                   verdict={r.verdict}
-                  assessedBy={r.assessedBy}
+                  aiTag={r.aiTag}
                   outcome={r.outcome}
                   agreement={agreement}
                 />

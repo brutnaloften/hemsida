@@ -1,4 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
+import { aiTagKind } from '@/lib/promise-labels';
 import { getCollection } from 'astro:content';
 import { renderCard, type ShareCard } from '@/lib/share-card';
 import { termOfFilePath } from '@/lib/terms';
@@ -17,7 +18,7 @@ export const getStaticPaths = (async () => {
         verdict: data.verdict.value,
         ai:
           data.verdict.value !== 'unassessed' &&
-          (data.verdict.assessedBy === 'ai' || data.verdict.value === 'not_assessable'),
+          (aiTagKind(data.verdict) === 'verdict' || data.verdict.value === 'not_assessable'),
         term: termOfFilePath(filePath ?? ''),
       } satisfies ShareCard,
     },

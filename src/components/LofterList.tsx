@@ -334,7 +334,7 @@ export default function LofterList({
               area={r.area}
               page={r.page}
               verdict={r.verdict}
-              assessedBy={r.assessedBy}
+              aiTag={r.aiTag}
               outcome={r.outcome}
               agreement={agreement}
               leading={
