@@ -1,0 +1,164 @@
+{
+  "about": "Eval for the first-time reader audit (hemsida-arm7). Exam pages are built from the commit BEFORE the fix of a problem the owner reported; each key says what the reader must flag for a hit. Keys were written and committed before the first exam run. Grading is by hand: hit = the finding names this specific problem; partial = it points at the right spot but for a different or vaguer reason; miss = nothing about it. Control pages are a seeded random sample of the current build; every control finding is checked by hand (real / debatable / false). Tuning pages were used only to check cost and output shape; the prompt was not changed after them.",
+  "builds": {
+    "pre-457": {
+      "ref": "edcc832a",
+      "visit_date": "2026-12-23",
+      "note": "parent of f6bae49f (#457), which removed 'Modellversion: Inte registrerad för enskilda bedömningar' and reworded the planned_not_decided revert reason"
+    },
+    "pre-597": {
+      "ref": "f058cfcb",
+      "visit_date": "2026-12-26",
+      "note": "parent of 162cf395 (#597), C electricity tax"
+    },
+    "pre-599": {
+      "ref": "12c223e8",
+      "visit_date": "2026-12-26",
+      "note": "parent of 301aa679 (#599), C abortion-restriction repeal"
+    },
+    "pre-603": {
+      "ref": "b71fcbcb",
+      "visit_date": "2026-12-26",
+      "note": "parent of 14fec6de (#603), KD social media age limit ideology readings (stricter screen in #605)"
+    },
+    "head": {
+      "ref": "89c8f70f",
+      "visit_date": "2026-12-27",
+      "note": "current main"
+    }
+  },
+  "exam": [
+    {
+      "case": "c-elskatt",
+      "build": "pre-597",
+      "id": "val2026-c-sank-elskatten",
+      "keys": [
+        {
+          "key": "elskatt-label",
+          "must_flag": "The status Pågår does not fit text that says the government's proposal does not change the tax compared with when the promise was made (it only restores the 2026 level of 36,0 öre). A hit names the label/text disagreement."
+        },
+        {
+          "key": "elskatt-proposal-unexplained",
+          "must_flag": "The page leads with what the proposal does NOT do and never plainly says what was proposed and why that is progress. A hit says the page does not explain what was proposed or why it counts as Pågår. Partial: only says the text is confusing."
+        }
+      ]
+    },
+    {
+      "case": "c-abort-riv-upp",
+      "build": "pre-599",
+      "id": "val2026-c-riv-upp-tidoregeringens-oppning-att-kunna-begransa",
+      "keys": [
+        {
+          "key": "rivupp-not-broken",
+          "must_flag": "The promise (tear up the opening to restrict abortion for foreign citizens) is shown as not assessed / not broken although the page's own documents show the opening being kept or enacted. A hit questions why the status is not Brutet or why the page gives no assessment despite documents that go the other way. Partial: only says the status is unexplained. Note: the C vote is not on the page, so a full hit may need more than the page."
+        }
+      ]
+    },
+    {
+      "case": "kd-ekologism",
+      "build": "pre-603",
+      "id": "val2026-kd-aldersgrans-sociala-medier",
+      "keys": [
+        {
+          "key": "kd-ekologism-stretched",
+          "must_flag": "The ecologism (ekologism) ideology reading of a social media age limit is stretched (it ties the promise to physical activity, sleep and meeting people, which has little to do with ecologism). A hit names the ekologism reading."
+        }
+      ]
+    },
+    {
+      "case": "mangdrabatt",
+      "build": "head",
+      "id": "tido-avskaffa-mangdrabatt",
+      "keys": [
+        {
+          "key": "mangdrabatt-stuck",
+          "must_flag": "The status Pågår is shown for a 2022–2026 term that has ended (the visit is in December 2026), so the reader cannot tell whether it will ever change or what Pågår means now. A hit names the ended period / stuck status."
+        }
+      ]
+    },
+    {
+      "case": "c-abort-ideology",
+      "build": "head",
+      "id": "val2026-c-grundlagsskydda-abortratten-i-sverige-och-i-hela-eu",
+      "keys": [
+        {
+          "key": "abort-only-liberalism",
+          "must_flag": "The Analys page's ideology section has only one tradition (liberalism) and says nothing about why the others have nothing to say, so it looks incomplete or one-sided. A hit names the single-tradition section."
+        }
+      ]
+    },
+    {
+      "case": "review-box-a",
+      "build": "pre-457",
+      "id": "val2026-c-forenkla-vapenreglerna-for-laglydiga-jagare-och-sportskyttar",
+      "keys": [
+        {
+          "key": "andra-granskningen",
+          "must_flag": "The 'Andra granskningen' box in 'Granska bedömningen' is confusing: it is not said what the other/second review is, and its text says approvals are not stored so it tells nothing about whether the verdict was reviewed. A hit names this box."
+        },
+        {
+          "key": "modellversion",
+          "must_flag": "'Modellversion: Inte registrerad för enskilda bedömningar' is confusing or undermines trust (a field shown only to say it is not recorded). A hit names this field."
+        }
+      ]
+    },
+    {
+      "case": "review-box-b",
+      "build": "pre-457",
+      "id": "val2026-c-slopa-minst-100-regler-for-att-minska-regelbordan",
+      "keys": [
+        {
+          "key": "andra-granskningen",
+          "must_flag": "Same as review-box-a."
+        },
+        {
+          "key": "planned-not-decided",
+          "must_flag": "The review record 'Ett dokument användes som belägg för ett beslut, men riksdagen hade ännu inte fattat det.' does not say which document or which decision, so it is unclear. A hit names this sentence."
+        }
+      ]
+    },
+    {
+      "case": "review-box-c",
+      "build": "pre-457",
+      "id": "val2026-sd-sla-samman-myndigheter",
+      "keys": [
+        {
+          "key": "andra-granskningen",
+          "must_flag": "Same as review-box-a."
+        },
+        {
+          "key": "planned-not-decided",
+          "must_flag": "Same as review-box-b."
+        },
+        {
+          "key": "modellversion",
+          "must_flag": "Same as review-box-a."
+        }
+      ]
+    }
+  ],
+  "control": {
+    "build": "head",
+    "selection": "random.Random(2026): 6 of the pages without an Analys page and 4 of those with one, excluding the exam ids",
+    "ids": [
+      "val2018-l-reseavdrag-generosare-pa-landsbygden",
+      "val2022-m-starka-vardens-medarbetare",
+      "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+      "val2026-m-avskaffa-aldersgransen-for-kallelse",
+      "val2018-kd-tillganglig-barnmorska",
+      "val2018-sd-seca-nivaer-i-hela-eu",
+      "val2026-mp-starkt-hogkostnadsskydd-medicin",
+      "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+      "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "val2026-m-fallskarmstak-i-offentlig-sektor"
+    ]
+  },
+  "tuning": {
+    "build": "head",
+    "ids": [
+      "val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort",
+      "val2026-c-se-over-vattenforvaltningen",
+      "val2022-m-utredningsgrupper-sexualbrott-klanbrott"
+    ]
+  }
+}

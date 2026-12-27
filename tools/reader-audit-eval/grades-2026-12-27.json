@@ -1,0 +1,1321 @@
+{
+  "run_date": "2026-12-27",
+  "model": "claude-sonnet-5-5",
+  "judge": "claude (local login)",
+  "runs_per_page": 3,
+  "prompt_tuned": false,
+  "cost": {
+    "exam": {
+      "model": "claude-sonnet-5-5",
+      "judge": "claude",
+      "pages": 24,
+      "judged": 24,
+      "spent_usd": 0.27751519999999996,
+      "usd_per_page": 0.011563133333333331,
+      "findings": 111,
+      "quotes_not_on_page": 1
+    },
+    "control": {
+      "model": "claude-sonnet-5-5",
+      "judge": "claude",
+      "pages": 30,
+      "judged": 30,
+      "spent_usd": 0.2952728999999999,
+      "usd_per_page": 0.009842429999999996,
+      "findings": 122,
+      "quotes_not_on_page": 1
+    },
+    "note": "cost_usd as reported by the Agent SDK on the subscription login; not billed"
+  },
+  "exam": {
+    "grades": {
+      "c-elskatt": {
+        "elskatt-label": ["hit", "hit", "hit"],
+        "elskatt-proposal-unexplained": ["miss", "partial", "partial"]
+      },
+      "c-abort-riv-upp": {
+        "rivupp-not-broken": ["partial", "partial", "partial"]
+      },
+      "kd-ekologism": {
+        "kd-ekologism-stretched": ["miss", "hit", "miss"]
+      },
+      "mangdrabatt": {
+        "mangdrabatt-stuck": ["partial", "hit", "hit"]
+      },
+      "c-abort-ideology": {
+        "abort-only-liberalism": ["miss", "miss", "miss"]
+      },
+      "review-box-a": {
+        "andra-granskningen": ["miss", "miss", "hit"],
+        "modellversion": ["miss", "miss", "miss"]
+      },
+      "review-box-b": {
+        "andra-granskningen": ["partial", "miss", "miss"],
+        "planned-not-decided": ["hit", "hit", "hit"]
+      },
+      "review-box-c": {
+        "andra-granskningen": ["miss", "partial", "partial"],
+        "planned-not-decided": ["miss", "miss", "miss"],
+        "modellversion": ["miss", "miss", "miss"]
+      }
+    },
+    "notes": {
+      "c-elskatt": "All three runs: high/label \"Pågår but the text says the proposal leaves the tax at the promise-time level\". Partials: runs 2-3 call the 36,2 -> 36,0 rollback a \"sänkning\" that is not a cut.",
+      "c-abort-riv-upp": "All runs: \"a betänkande is linked yet still Inte bedömt; the page does not say why it does not count\". None asks why it is not Brutet (the C vote is not on that page).",
+      "kd-ekologism": "Run 2 names \"the ideological readings (for example ecologism) go well beyond what the promise says\" (low). Runs 1 and 3 flag influencer effects instead.",
+      "mangdrabatt": "Runs 2-3: \"the period ended in 2026 and the visit is in December 2026, so the status looks stuck\". Run 1: stuck, without the ended period. All runs also flag SOU 2025:66 listed twice.",
+      "c-abort-ideology": "Never flagged; the page says only traditions with a clear link are included. All runs instead flag the bet entry dated 2026-11-05 that says it was adopted 11 November (debatable, real confusion).",
+      "review-box-a": "Run 3: the box text \"approvals are not saved, so a reader cannot tell whether it was reviewed\". Modellversion never flagged on any page.",
+      "review-box-b": "planned_not_decided: all runs \"never says which document or which decision\". Run 1 flags the \"andra granskning\" record against \"Inga tidigare bedömningar\" (partial).",
+      "review-box-c": "planned_not_decided never flagged here (the page carried more content: Pågår after a riksdag decision, FiU vs NU7). Runs 2-3 call the second-review note vague (partial)."
+    },
+    "trials": 39,
+    "hits": 10,
+    "partials": 9,
+    "misses": 20
+  },
+  "control": {
+    "findings": 122,
+    "by_class": {
+      "D": 56,
+      "R": 46,
+      "F": 20
+    },
+    "by_severity_class": {
+      "high:R": 11,
+      "low:D": 20,
+      "low:F": 4,
+      "low:R": 15,
+      "medium:D": 36,
+      "medium:F": 16,
+      "medium:R": 20
+    },
+    "classes": {
+      "R": "real: verified on the page, a careful editor would change it",
+      "D": "debatable",
+      "F": "false or noise"
+    },
+    "findings_list": [
+      {
+        "page": "val2018-kd-tillganglig-barnmorska",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The status \"Ej bedömbart\" is final-looking, and the page doesn't say whether it could change. The period 2018-2022 has ended and no documents are linked, so a reader can't tell what would reopen the assessment.",
+        "quote": "Bedömningen gjordes vid import av valmanifestet."
+      },
+      {
+        "page": "val2018-kd-tillganglig-barnmorska",
+        "run": 1,
+        "severity": "low",
+        "question": "label",
+        "class": "D",
+        "theme": "Ej bedömbart / Vagt löfte unexplained",
+        "problem": "The badge is an unexplained term/label; \"AI\" is appended without explanation. The text also says the assessment was made at import, not from any review of events, which makes the label's meaning unclear.",
+        "quote": "Ej bedömbart AI"
+      },
+      {
+        "page": "val2018-kd-tillganglig-barnmorska",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The status \"Ej bedömbart\" is final-looking and set at import. The page doesn't say whether it will ever be revisited, for example if linked documents appear. The period 2018-2022 ended long ago, and no document could change the status.",
+        "quote": "Bedömningen gjordes vid import av valmanifestet."
+      },
+      {
+        "page": "val2018-kd-tillganglig-barnmorska",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "Ej bedömbart / Vagt löfte unexplained",
+        "problem": "The badge is not among the standard statuses. The \"AI\" marker and the criteria for \"objektiva kriterier\" are not explained. A reader doesn't know what counts as assessable.",
+        "quote": "Ej bedömbart AI"
+      },
+      {
+        "page": "val2018-kd-tillganglig-barnmorska",
+        "run": 2,
+        "severity": "low",
+        "question": "label",
+        "class": "D",
+        "theme": "Ej bedömbart / Vagt löfte unexplained",
+        "problem": "The type label \"Vagt löfte\" is the reason for \"Ej bedömbart\", but the page doesn't say how the type is set or whether it is the same judgement as the status. The two labels seem to repeat each other.",
+        "quote": "Vagt löfte"
+      },
+      {
+        "page": "val2018-kd-tillganglig-barnmorska",
+        "run": 3,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "Ej bedömbart / Vagt löfte unexplained",
+        "problem": "The status \"Ej bedömbart\" is not among the usual statuses and is not defined. The reader isn't told if it is final or what it means for the promise.",
+        "quote": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier."
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 1,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "reseavdrag label vs decided deduction",
+        "problem": "The badge says the promise expired without a decisive assessment. The prose then says the Riksdag approved a new distance-based deduction that is more generous in sparse areas. That reads as largely fulfilled, so the badge and the text disagree.",
+        "quote": "Löpt ut AI"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The page says there was no decisive assessment, but the rationale describes a passed decision. The history lists 'Pågår' and then 'Inte bedömt' on the same day. It is unclear which status is current or why the status changed.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 1,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "reseavdrag city tightening unclear",
+        "problem": "The page doesn't say whether the tightening in big cities was enacted or only proposed. It also doesn't say what 'förslaget' refers to. The sentence just before says the Riksdag approved the deduction, so the two seem to conflict.",
+        "quote": "Skärpningen i storstäderna täcks bara av förslaget."
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The period ended in 2022, yet the page shows no law and the status is 'Löpt ut'. A reader can't tell whether the status is final or could still change if a law is linked.",
+        "quote": "Ingen lag (SFS) kopplad ännu"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 1,
+        "severity": "low",
+        "question": "stretched",
+        "class": "F",
+        "theme": "quote not on page",
+        "problem": "This is a separate tax credit for residents of sparse areas, not a more generous travel deduction. It is weak evidence for the promise, and the page only calls the document 'delvis relevant'.",
+        "quote": "Regional skattereduktion på 1 675 kronor för boende i glest befolkade områden"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 2,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "reseavdrag label vs decided deduction",
+        "problem": "The badge says the promise expired without a decisive assessment. The prose says the Riksdag approved a new distance-based deduction that is more generous in sparse areas. The history also shows an earlier \"Pågår\" status, so the badge does not clearly match the text.",
+        "quote": "Löpt ut AI"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The page doesn't say whether \"Löpt ut\" is final. Nothing says what could still change it, such as a law (SFS) being linked or the stricter rule for big cities being confirmed. It also shows \"Ingen lag (SFS) kopplad ännu\", so the status looks stuck.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 2,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "reseavdrag city tightening unclear",
+        "problem": "It is unclear what \"täcks bara av förslaget\" means. The reader isn't told whether the proposal was enacted as proposed, or whether the city tightening was adopted at all. The 2022 Riksdag approval is described only vaguely.",
+        "quote": "Skärpningen i storstäderna täcks bara av förslaget."
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 2,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "D",
+        "theme": "reseavdrag regional credit stretched",
+        "problem": "A regional tax reduction for residents of sparse areas is a different instrument from the reseavdrag (commuting deduction) the promise is about. Treating it as evidence for the promise stretches the link. It is only marked \"delvis relevant\".",
+        "quote": "Riksdagen beslutade i oktober 2020 om en regional skattereduktion på 1 675 kronor för boende i glest befolkade områden."
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 2,
+        "severity": "low",
+        "question": "label",
+        "class": "R",
+        "theme": "T4 AI tag on rule-based verdict",
+        "problem": "The assessment is labelled AI, but the page says it was set by a rule-based review. It is unclear which one made the judgment. The date 2026-12-26 also differs from the history entries dated 2026-12-23.",
+        "quote": "Regelbaserad genomgång när mandatperioden tog slut"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 3,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired without a decisive assessment. But the text says the Riksdag approved a new distance-based deduction more generous in sparsely populated areas. The history also shows 'Pågår' and 'Inte bedömt' on the same date, so the status is unclear.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The period ended in 2022, and the status is 'Löpt ut' from a rule-based review. The page doesn't say whether it will be reassessed, for example when a law (SFS) is linked. It says 'Ingen lag (SFS) kopplad ännu', so the status looks stuck.",
+        "quote": "Satt 2026-12-26"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 3,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "reseavdrag city tightening unclear",
+        "problem": "It is unclear whether the tightening in big cities was actually adopted. 'Förslaget' is not explained, and the sentence is at odds with the earlier claim that the Riksdag approved the deduction.",
+        "quote": "Skärpningen i storstäderna täcks bara av förslaget."
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 3,
+        "severity": "low",
+        "question": "stretched",
+        "class": "D",
+        "theme": "reseavdrag regional credit stretched",
+        "problem": "A regional tax credit for sparsely populated areas is a different instrument from the travel deduction. Presenting it as evidence stretches the link to the promise, though the document is marked 'delvis relevant'.",
+        "quote": "Riksdagen beslutade i oktober 2020 om en regional skattereduktion på 1 675 kronor"
+      },
+      {
+        "page": "val2018-l-reseavdrag-generosare-pa-landsbygden",
+        "run": 3,
+        "severity": "low",
+        "question": "label",
+        "class": "D",
+        "theme": "T5 Urvattnat unexplained",
+        "problem": "The tag says the promise was watered down, but the text only says the agreement doesn't specify the rural/urban differentiation. 'Urvattnat' is not explained as a label.",
+        "quote": "Urvattnat i Januariavtalet"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired without a decisive assessment, but the page doesn't explain what 'Löpt ut' means compared with 'Inte bedömt'. The history also shows 'Inte bedömt' one day before the expiry label, so the status is unclear.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The period ended in 2022, yet the expiry was set only on 2026-12-24 and described as occurring when the term ended. The reader can't tell whether the status is final or could change if documents are linked later.",
+        "quote": "Period\n2018-2022"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T4 AI tag on rule-based verdict",
+        "problem": "The page doesn't say what the rule-based review checks or why it ended in 'Löpt ut'. The 'AI' tag next to the badge is also unexplained, and it conflicts with the rule-based source.",
+        "quote": "Regelbaserad genomgång när mandatperioden tog slut"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "SECA is never explained. The page also doesn't say what the actual levels are or whether the EU already applies them, so a reader can't judge whether the promise was fulfilled.",
+        "quote": "Sverige verkar för att SECA-områdets nivåer för svavelutsläpp från fartyg ska gälla i hela EU."
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired and was never decided. Yet the history shows only \"Inte bedömt\", and the page doesn't say whether \"Löpt ut\" is a final status or just a lack of assessment. The badge also reads \"Löpt ut\" while the task's label is \"Löpte ut\"; it is unclear what it means for a promise that Sweden \"verkar för\".",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 2,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T4 AI tag on rule-based verdict",
+        "problem": "The page doesn't say what this rule-based review is or why it produced \"Löpt ut\". The \"AI\" tag is also unexplained: a reader can't tell whether an AI or a rule set made the call.",
+        "quote": "Regelbaserad genomgång när mandatperioden tog slut"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The period ended in 2022, but the status was only set on 2026-12-24, after two later terms. The page doesn't say whether the status is final or could change if documents are linked. Nor does it say why no assessment was made in all that time.",
+        "quote": "Period\n2018-2022"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 2,
+        "severity": "low",
+        "question": "stretched",
+        "class": "F",
+        "theme": "opposition phrased as Sverige",
+        "problem": "The promise is made by an opposition party, yet it is phrased as what Sweden does. The page never explains that SECA means sulphur emission control areas, so the link between the party and the action is unclear.",
+        "quote": "Sverige verkar för att SECA-områdets nivåer för svavelutsläpp från fartyg ska gälla i hela EU."
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired without a decisive assessment, but the history shows only 'Inte bedömt' and no documents were ever linked. It is unclear whether this means not assessed or assessed as inconclusive. 'AI' next to a 'Regelbaserad genomgång' (rule-based review) is also contradictory.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 3,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T4 AI tag on rule-based verdict",
+        "problem": "The page doesn't say what rules were applied or why the lack of linked documents leads to 'Löpt ut'. The 'AI' tag is also unexplained.",
+        "quote": "Regelbaserad genomgång när mandatperioden tog slut"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The period ended in 2022, but the status was set in 2026-12-24 and the page asks for new sources. It is unclear whether 'Löpt ut' is final or could change if a document is added.",
+        "quote": "Period\n2018-2022"
+      },
+      {
+        "page": "val2018-sd-seca-nivaer-i-hela-eu",
+        "run": 3,
+        "severity": "low",
+        "question": "stretched",
+        "class": "F",
+        "theme": "opposition phrased as Sverige",
+        "problem": "The party was in opposition, yet the text says 'Sverige verkar för'. That wording implies the government acts, so the promise is hard to assess against the party's actual role.",
+        "quote": "Roll\nOpposition"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 1,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired, but the assessment history lists the status as \"Inte bedömt\". A reader sees two different statuses for the same promise.",
+        "quote": "Löpt ut AI"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T5 Urvattnat unexplained",
+        "problem": "The tag says the promise was watered down in the Tidö agreement. The page never says what was in the original promise that got lost, and the agreement's listed items (mapping, national commitment) are not shown to be a weaker version. The text also notes the promise is only a broad direction.",
+        "quote": "Urvattnat i Tidöavtalet"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 1,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "expired rule unexplained",
+        "problem": "The page doesn't say what this rule-based review checks or why it leads to \"Löpt ut\" or \"Inte bedömt\". The reader can't tell how the status was reached.",
+        "quote": "Regelbaserad genomgång när mandatperioden tog slut"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The period is over, but the page doesn't say whether the status is final. It also doesn't say whether new evidence could lead to a reassessment. The status looks stuck.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "agreement cited but no riksdag documents",
+        "problem": "The page says no Riksdag documents are linked, yet it cites the Tidö agreement. It doesn't explain why the agreement isn't counted or what the empty directive, inquiry and bill lines mean for the assessment.",
+        "quote": "Inga riksdagsdokument är kopplade till löftet."
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired, but the assessment history lists the status as \"Inte bedömt\". The page doesn't explain the difference between the two, so the status looks inconsistent.",
+        "quote": "Löpt ut AI"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T5 Urvattnat unexplained",
+        "problem": "The label says the promise was watered down. The page never explains what the original promise was weakened from, and the Tidö text says the agreement has only a mapping exercise and a national commitment. A reader can't tell whether this tag counts as progress or not.",
+        "quote": "Urvattnat i Tidöavtalet"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The status is final and was set by a rule-based review. The page doesn't say whether it can be reassessed, for example if new evidence turns up. It also gives the reader no sign of what would change it.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "expired rule unexplained",
+        "problem": "The page doesn't say what the rule-based review checks or which rules it applies. The reader can't judge why the promise ended up unassessed.",
+        "quote": "Regelbaserad genomgång när mandatperioden tog slut"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 3,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says the promise expired, but the assessment history lists the status as \"Inte bedömt\". The two labels differ, and the page never says how they relate.",
+        "quote": "Löpt ut AI"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T5 Urvattnat unexplained",
+        "problem": "The tag says the promise was watered down, but the Tidö agreement was signed after the 2022 manifesto and was never a stronger version of it. The page doesn't say what it was watered down from. The text also says the agreement has some measures, which makes the tag harder to square.",
+        "quote": "Urvattnat i Tidöavtalet"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 3,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "expired rule unexplained",
+        "problem": "The page doesn't say what an \"avgörande bedömning\" would have needed, or why the lack of one means the promise expired instead of being rated as unfulfilled or partly fulfilled. The rule-based review behind it is not explained either.",
+        "quote": "Mandatperioden löpte ut utan att löftet fick en avgörande bedömning"
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "expired: final or not",
+        "problem": "The period has ended and the status is Löpt ut or Inte bedömt, yet the page still shows \"Inget direktiv kopplat ännu\" and similar. A reader can't tell whether the status can still change, or whether new evidence would reopen the assessment.",
+        "quote": "Inga riksdagsdokument är kopplade till löftet."
+      },
+      {
+        "page": "val2022-m-starka-vardens-medarbetare",
+        "run": 3,
+        "severity": "low",
+        "question": "stretched",
+        "class": "D",
+        "theme": "expired rule unexplained",
+        "problem": "This reasoning uses the breadth of the promise and the role of other actors as grounds for not assessing it. It sits oddly with the role \"Regeringsparti\", and it doesn't explain why the national measures in the Tidö agreement were not enough to assess.",
+        "quote": "Det är en bred inriktning där arbetsgivarna, regionerna och kommunerna fattar de avgörande besluten."
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "F",
+        "theme": "agreement entry after import date",
+        "problem": "The evidence entry is dated 2026-11-27, two days after the assessment date (2026-11-25). The assessment says it was made at import, so the page doesn't show whether the agreement was considered. The 'Saknas' note also sits among the evidence without saying what it means for the rating.",
+        "quote": "2026-11-27 · Överenskommelse"
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "Ej bedömbart permanent?",
+        "problem": "The status is permanent because the promise is called too vague to assess. The page doesn't say if it will be reassessed when new documents appear, even though the period runs to 2030 and the party is in government.",
+        "quote": "Ej bedömbart AI"
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The page doesn't say what Samarbetsregeringen 2026 is or whether its absence counts against the promise. A reader can't tell what weight this has.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "F",
+        "theme": "role field unexplained",
+        "problem": "The page doesn't explain what 'Roll' means or how being a government party affects the assessment.",
+        "quote": "Roll\nRegeringsparti"
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "F",
+        "theme": "agreement entry after import date",
+        "problem": "The evidence entry is dated 2026-11-27, two days after the assessment date (2026-11-25). The assessment therefore can't have taken it into account, though the page says the assessment was made at import. The chronology is confusing.",
+        "quote": "2026-11-27 · Överenskommelse"
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "Ej bedömbart permanent?",
+        "problem": "The status is stuck. The promise is called too vague to assess, and the page doesn't say whether it will be reassessed, for example if documents are linked or the government acts. A reader can't tell if this is final.",
+        "quote": "Ej bedömbart"
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The page doesn't explain what Samarbetsregeringen 2026 is or why its absence matters, particularly with the party shown as a government party. It also doesn't say whether this counts for or against the promise.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "F",
+        "theme": "agreement entry after import date",
+        "problem": "The evidence entry is dated 2026-11-27, two days after the assessment date of 2026-11-25. The assessment text says it was made at import, so it cannot have taken this later document into account. The timeline does not fit the stated assessment.",
+        "quote": "2026-11-27 · Överenskommelse"
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 3,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The page does not say what Samarbetsregeringen 2026 is or why a missing promise matters. A reader can't tell if this counts for or against the promise, or how it relates to the badge. The page also lists the party as a government party, which makes the absence harder to read.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-l-sla-vakt-om-mindre-forskolor-och-personal-och",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "Ej bedömbart permanent?",
+        "problem": "The status is permanent because the wording is too vague. The page doesn't say whether it will ever be reassessed, for example if the promise is made concrete or a related riksdag document appears. The period runs to 2030 and no reassessment is mentioned.",
+        "quote": "Ej bedömbart AI"
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "unassessed: will it ever be",
+        "problem": "The status is 'Inte bedömt' and depends on documents being linked. The promise is absent from the government agreement, so no document may ever come. The page doesn't say whether it stays unassessed or what would trigger an assessment.",
+        "quote": "Det gör vi när riksdagsdokument har kopplats till löftet."
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The page doesn't say what this absence means for the promise. It also doesn't explain why the agreement is listed as evidence for a promise it doesn't contain, or how that affects the assessment.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "unassessed: will it ever be",
+        "problem": "The status could stay \"Inte bedömt\" for good. The page says an assessment needs linked riksdag documents. It also says the promise is missing from the government agreement, so it is unclear whether any such documents will come or when the status would change.",
+        "quote": "Vi har inte bedömt det här löftet ännu. Det gör vi när riksdagsdokument har kopplats till löftet."
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The page doesn't say what Samarbetsregeringen 2026 is, or what it means for the promise to be missing from it. A reader can't tell whether this means the promise is dropped or only that it isn't in that agreement. The role \"Regeringsparti\" is also not explained.",
+        "quote": "Saknas i Samarbetsregeringen 2026"
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "D",
+        "theme": "unassessed: will it ever be",
+        "problem": "The status stays \"Inte bedömt\" until documents are linked, but the page says the promise is absent from the government agreement and no document is linked. A reader can't tell whether it will ever be assessed or what would trigger it.",
+        "quote": "Det gör vi när riksdagsdokument har kopplats till löftet."
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 3,
+        "severity": "low",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The role is shown as government party, and the page states the promise is absent from the government agreement. It doesn't explain what that means for the promise's prospects, so the reader can't tell how the two fit.",
+        "quote": "Roll\nRegeringsparti"
+      },
+      {
+        "page": "val2026-m-avskaffa-aldersgransen-for-kallelse",
+        "run": 3,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The page doesn't say what the Samarbetsregeringen agreement is or why absence from it matters for the assessment. It also doesn't say whether the promise is dropped or just not listed.",
+        "quote": "Saknas i Samarbetsregeringen 2026"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The promise is absent from the government's cooperation agreement, yet the status is Pågår. The page does not say how this affects the assessment, so the badge and this evidence pull in different directions.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 1,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "D",
+        "theme": "T6 delvis relevant unexplained",
+        "problem": "The only evidence is an inquiry directive covering agency heads, which is a small part of 'offentlig sektor'. Pågår suggests broader progress than the page supports, and the page itself calls the directive only partly relevant.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The page does not say what would move the status from Pågår to Delvis uppfyllt or Uppfyllt. It gives no inquiry deadline and does not say whether a limited agency-head reform would count. The assessment may stay stuck until 2030.",
+        "quote": "Period\n2026-2030"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "'Elefantkyrkogården' is never explained, and the page does not say whether it is part of this promise or assessed separately.",
+        "quote": "Förslaget står tillsammans med att avskaffa elefantkyrkogården i Regeringskansliet."
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 1,
+        "severity": "low",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows Inte bedömt on 25 Nov, but the assessment is dated 14 Dec, earlier than that entry. The history does not show the Pågår assessment, so the dates look inconsistent.",
+        "quote": "2026-11-25 Inte bedömt"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The promise is absent from the government agreement, yet the status is Pågår and the page does not explain how that squares. A reader is unsure whether the promise is actually government policy.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 2,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "D",
+        "theme": "T6 delvis relevant unexplained",
+        "problem": "The only evidence is an inquiry directive covering agency heads, which the page itself calls only partly relevant. The promise is a cap across the whole public sector, so Pågår overstates progress.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "The Analys page lists 'Statens tjänstepensionsverk' and the 'inkomstgaranti' without saying what they are. The 'elefantkyrkogården' is also not explained, and the page does not say whether it is part of the status.",
+        "quote": "Moderaterna Vallöfte 2026 Pågår Analys"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The assessment history shows 'Inte bedömt' on 2026-11-25, but the page says it was assessed on 2026-12-14. The page does not say what would move the status next, such as the inquiry report's due date or a bill.",
+        "quote": "Inte bedömt"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 2,
+        "severity": "low",
+        "question": "stretched",
+        "class": "D",
+        "theme": "claim not in shown quote",
+        "problem": "The quoted manifesto passage speaks only of the public sector being a model in how it handles money. It says nothing about freeing resources for other reforms without tax increases, so the page reads more into it than it says.",
+        "quote": "Ett fallskärmstak lyfts fram som en del av arbetet med att frigöra resurser till andra reformer utan höjd skatt."
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The promise is absent from the government's cooperation agreement, yet the badge says Pågår and the party is shown as a government party. The page does not reconcile this, so the status looks more favourable than the evidence.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 3,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "D",
+        "theme": "claim not in shown quote",
+        "problem": "The manifesto quote only says the public sector should be a role model in handling money. It says nothing about freeing resources for other reforms without tax increases, so this reading goes beyond the source.",
+        "quote": "Ett fallskärmstak lyfts fram som en del av arbetet med att frigöra resurser till andra reformer utan höjd skatt."
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The status rests on an investigation directive covering only agency heads, and no inquiry report, bill or law is linked. The page does not say what would move the status to Delvis uppfyllt or Uppfyllt, or when the investigation reports. The scope also barely touches the broader 'offentlig sektor' promise.",
+        "quote": "Pågår"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 3,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "The term 'elefantkyrkogården' is never explained, and the page does not say whether this linked part of the proposal is assessed.",
+        "quote": "avskaffa elefantkyrkogården i Regeringskansliet"
+      },
+      {
+        "page": "val2026-m-fallskarmstak-i-offentlig-sektor",
+        "run": 3,
+        "severity": "low",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows an earlier 'Inte bedömt' state. The assessment is dated 2026-12-14, but the history has no entry for the change to Pågår, so the history looks incomplete.",
+        "quote": "2026-11-25 Inte bedömt"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 1,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The badge says Pågår, but the Analys text admits the enacted laws name no new areas for civilplikt. The only possible new area is in an inquiry proposal. The status looks more positive than the evidence supports.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 1,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The decided changes concern identifying, placing and vetting people. They do not expand civilplikt to more areas, so counting them as progress on the promise is a stretch.",
+        "quote": "vilket rör personalförsörjningen av det civila försvaret."
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The party is shown as a government party, but the promise is absent from the government agreement. The page never says what this means for the assessment, so the Pågår status looks unsupported.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The page does not say what would move the status. The next steps could be a proposition, a law or a decision on a new area, but none is named. The laws take effect on 1 January 2027, and the page does not say whether that affects the assessment.",
+        "quote": "Inget direktiv kopplat ännu"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows only an earlier 'Inte bedömt' on 2026-11-25. It does not say why the status changed, and the assessment does not mention the SOU 2026:68 report date of 2026-12-01 beyond a vague summary. The text calls the SOU's content a proposal about civilplikt in bygg- och reparationsberedskap, but the SOU's title is about private-public cooperation, so the link is unclear.",
+        "quote": "Bedömt 2026-12-04"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 2,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The status says Pågår, but the page's own analysis says the enacted changes name no new areas for civilplikt. The only possible new area is a proposal to investigate one. The evidence is thin for 'in progress'.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 2,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The assessment treats changes to identification and security vetting as progress on the promise. The promise is to extend civilplikt to more areas, and the Analys page admits the laws do that nowhere.",
+        "quote": "Riksdagen beslutade i november 2026 om ändringar kring totalförsvarsplikten, bland annat hur civilpliktiga identifieras och säkerhetsprövas"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The promise is not in the government agreement, yet the party's role is Regeringsparti and the status is Pågår. The page does not say what this means for the chance of delivery.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The page does not say what would move the status to Delvis uppfyllt or Uppfyllt, or when it will next be reviewed. The period runs to 2030, and the laws only take effect on 1 January 2027.",
+        "quote": "Bedömt 2026-12-04"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows an earlier status of Inte bedömt on 2026-11-25. Pågår then replaced it on 2026-12-04 with no explanation of why the assessment changed.",
+        "quote": "Inte bedömt"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 3,
+        "severity": "high",
+        "question": "label",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The status says Pågår, but the analysis says the enacted changes name no new areas for civilplikt. The only new-area item is an investigation proposal. The badge looks more positive than the evidence, and the page doesn't say why it counts as under way.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 3,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "Rules on identifying and security-vetting conscripts are tied to the promise to extend civilplikt to more areas. The page itself admits that no new areas are in the decisions, so the link is weak.",
+        "quote": "vilket rör personalförsörjningen av det civila försvaret"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T2 Samarbetsregeringen absence",
+        "problem": "The promise is labelled as coming from a government party, yet it is absent from the government agreement. The page doesn't say what that means for the assessment, so the reader can't tell whether it counts against the promise.",
+        "quote": "Löftet finns inte med i Samarbetsregeringen 2026."
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The assessment is dated three weeks before the visit. The page doesn't say what would move Pågår to another status, or when it will next be reviewed. The law takes effect on 1 January 2027 and the investigation proposal is open, and neither is linked to a status change. The period runs to 2030.",
+        "quote": "Bedömt 2026-12-04"
+      },
+      {
+        "page": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+        "run": 3,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "SOU title vs civilplikt",
+        "problem": "The reader isn't told what this is. The page also doesn't say whether the SOU proposal is about civilplikt or about public-private cooperation, which is the SOU's title.",
+        "quote": "bygg- och reparationsberedskap, ett möjligt nytt område"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The period runs 2026-2030 and the party is in opposition, yet \"Inga framsteg\" rests on one budget decision. The page doesn't say whether the status could change later, for example with a later budget or law, or what would move it.",
+        "quote": "Beslutet ändrar alltså inte skyddet jämfört med när löftet gavs."
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T6 delvis relevant unexplained",
+        "problem": "The only document is tagged \"delvis relevant\", but the page never says why it is only partly relevant. The Inga framsteg verdict rests entirely on it.",
+        "quote": "Bet. 2026/27:SoU1 Betänkande, delvis relevant"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 1,
+        "severity": "medium",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "budget figures unexplained",
+        "problem": "The page never explains what the 2025 raise was or why it cuts the grant. Nothing is said about how the 540 million relates to the 3 000 million motion, so the reader has to guess.",
+        "quote": "Anslaget till läkemedelsförmånerna minskas med 540 miljoner kronor 2027 eftersom egenavgiften höjdes den 1 juli 2025"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 1,
+        "severity": "low",
+        "question": "stretched",
+        "class": "D",
+        "theme": "generic ideology reading",
+        "problem": "The ideological perspective is generic and not tied to anything in the documents. It adds little and goes beyond what the sources support.",
+        "quote": "En socialistisk läsning lägger vikt vid jämlikhet och gemensamma lösningar i vården."
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The status is based on one budget decision, yet the period runs 2026-2030 and the party is in opposition. The page doesn't say whether the status is final or what would change it, such as a later budget or a proposition.",
+        "quote": "Inga framsteg AI"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "D",
+        "theme": "T6 delvis relevant unexplained",
+        "problem": "The only document is labelled 'delvis relevant', but the assessment treats it as decisive. The page doesn't explain what is partial about it.",
+        "quote": "Bet. 2026/27:SoU1 Betänkande, delvis relevant"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 2,
+        "severity": "low",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows only 'Inte bedömt' as the earlier status. The current status 'Inga framsteg' dated 2026-12-26 is missing from the history, so the history looks incomplete.",
+        "quote": "2026-11-25 Inte bedömt"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 2,
+        "severity": "medium",
+        "question": "stretched",
+        "class": "D",
+        "theme": "no-progress on one budget vote",
+        "problem": "The promise was made in August 2026, but the cited evidence concerns a measure from July 2025 and a rejected opposition motion. A rejected motion is treated as showing no progress, although the promise may be pursued later.",
+        "quote": "Beslutet ändrar alltså inte skyddet jämfört med när löftet gavs."
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "budget figures unexplained",
+        "problem": "The page doesn't explain how this 540 million cut relates to the 3,000 million motion. The cut also implies higher patient costs, which a reader may not connect to the assessment.",
+        "quote": "Anslaget till läkemedelsförmånerna minskas med 540 miljoner kronor 2027 eftersom egenavgiften höjdes den 1 juli 2025"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The badge says Inga framsteg, but the history shows only an earlier 'Inte bedömt', and the page gives no scale for what the labels mean. The status also rests on a budget vote that was rejected, so it is unclear whether this is a final verdict or a snapshot.",
+        "quote": "Inga framsteg AI"
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The period runs 2026-2030 and the party is in opposition. The page doesn't say what would move the status, such as a later budget, a proposition or a law. A rejected 2027 motion may be read as a final verdict when the assessment is still open.",
+        "quote": "Beslutet ändrar alltså inte skyddet jämfört med när löftet gavs."
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 3,
+        "severity": "low",
+        "question": "stretched",
+        "class": "D",
+        "theme": "generic ideology reading",
+        "problem": "The ideological section on socialism adds a generic reading that the documents don't support. It ties a narrow budget promise to a broad ideology.",
+        "quote": "En socialistisk läsning lägger vikt vid jämlikhet och gemensamma lösningar i vården."
+      },
+      {
+        "page": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+        "run": 3,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "D",
+        "theme": "budget figures unexplained",
+        "problem": "The page doesn't explain how a 540 million cut in the grant fits with the higher fee, or what the old and new fee levels are. The reader can't tell what exactly changed on 1 July 2025.",
+        "quote": "Anslaget till läkemedelsförmånerna minskas med 540 miljoner kronor 2027 eftersom egenavgiften höjdes den 1 juli 2025"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 1,
+        "severity": "high",
+        "question": "stretched",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "Requirements on Riksbanken and payment firms to have a wartime organisation are not the same as broadening civilplikt to more sectors. The page ties the promise to a law that does not clearly extend the duty to new sectors.",
+        "quote": "Kraven utökades till fler aktörer, bland andra Riksbanken och betalningsföretag, och till identifiering av personer för civilplikt."
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 1,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The text says the documents show only a proposal and no decision on a new sector. The November law is only partly relevant, so the Pågår badge is weakly supported.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 1,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The page doesn't say what would move the status. That could be a government proposition, a law, or the MCF inquiry. The period runs to 2030, so a reader can't tell when it will be reassessed.",
+        "quote": "Inget direktiv kopplat ännu"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 1,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "MCF is never spelled out. It is also unclear what a sector means here or why building and repair readiness counts as one.",
+        "quote": "MCF ska undersöka om civilplikt kan användas inom byggberedskap och reparationsberedskap, alltså en sektor."
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 1,
+        "severity": "low",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows Inte bedömt on 2026-11-25, but the current assessment is dated 2026-12-04 as Pågår. The history doesn't list that change, so the two don't match.",
+        "quote": "2026-11-25 Inte bedömt"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 2,
+        "severity": "high",
+        "question": "stretched",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "Stricter staffing demands on Riksbanken and payment firms are not widening civilplikt to more sectors. The page ties the promise to a law change that only loosely matches it, and this supports a Pågår status that may mislead.",
+        "quote": "Kraven utökades till fler aktörer, bland andra Riksbanken och betalningsföretag, och till identifiering av personer för civilplikt."
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The badge says Pågår, but the text only shows a proposal that MCF should investigate one sector. The adopted law does not clearly widen civilplikt to more sectors, so the badge is only weakly supported.",
+        "quote": "Dokumenten visar förslag där, inget beslut."
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 2,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows a single earlier entry of Inte bedömt, dated before the 2026-12-04 assessment. It shows no change to Pågår, so the history looks incomplete or inconsistent.",
+        "quote": "2026-11-25 Inte bedömt"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 2,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The page does not say what would move the status to Uppfyllt or Brutet. It does not say whether the SOU proposal or a later bill would count. The period runs to 2030, so Pågår could stay for years.",
+        "quote": "Inget direktiv kopplat ännu"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 2,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "MCF is never spelled out. The page also does not explain what byggberedskap and reparationsberedskap are, or how they relate to civilplikt.",
+        "quote": "I december 2026 föreslog en statlig utredning att MCF ska undersöka"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 3,
+        "severity": "high",
+        "question": "stretched",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The enacted changes put staffing requirements on actors such as Riksbanken and payment firms and improve identification of people. They do not widen civilplikt to more sectors. The 'Pågår' status leans on a law only partly relevant to the promise.",
+        "quote": "Kraven utökades till fler aktörer, bland andra Riksbanken och betalningsföretag, och till identifiering av personer för civilplikt."
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "civilplikt Pågår on laws naming no new area",
+        "problem": "The badge says in progress, but the text says the documents show only a proposal and no decision on the sector issue. The Analys page lists enacted changes as if they were progress. The badge doesn't match either reading clearly.",
+        "quote": "Pågår AI"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 3,
+        "severity": "medium",
+        "question": "label",
+        "class": "R",
+        "theme": "T1 history list omits current status",
+        "problem": "The history shows 'Inte bedömt' on 2026-11-25, and the assessment is dated 2026-12-04. The history never lists the move to Pågår, so the status change is unexplained.",
+        "quote": "2026-11-25 Inte bedömt"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 3,
+        "severity": "medium",
+        "question": "will_change",
+        "class": "F",
+        "theme": "generic: page does not say what would move a running-term status",
+        "problem": "The page doesn't say what would move the status, such as a government decision on the MCF inquiry or a bill. The period runs to 2030, and the assessment is dated 2026-12-04, so a reader can't tell how or when it will be updated.",
+        "quote": "Inget direktiv kopplat ännu"
+      },
+      {
+        "page": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+        "run": 3,
+        "severity": "low",
+        "question": "unexplained",
+        "class": "R",
+        "theme": "T7 unexplained jargon",
+        "problem": "MCF is never spelled out, and 'byggberedskap' is not explained. The sentence also says this is one sector, which makes the link to 'fler sektorer' unclear.",
+        "quote": "MCF ska undersöka om civilplikt kan användas inom byggberedskap och reparationsberedskap"
+      }
+    ]
+  }
+}
