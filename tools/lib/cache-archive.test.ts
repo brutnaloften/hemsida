@@ -12,6 +12,8 @@ import {
   listCacheFiles,
   memberProblems,
   missingFrom,
+  planDelta,
+  withChainRuns,
   parseCacheManifest,
   parseTarListing,
   resolveChain,
@@ -391,5 +393,61 @@ describe('resolveChain', () => {
     await expect(
       resolveChain(m('2026-02-01', 'cache-score-cache-2026-01-01'), async () => other),
     ).rejects.toThrow(/not riksdag-text/);
+  });
+});
+
+describe('planDelta', () => {
+  const chain = [
+    { tag: 'a', files: ['1.json'] },
+    { tag: 'b', files: ['2.json'] },
+  ];
+  const all = ['1.json', '2.json', '3.json'];
+
+  it('writes a delta on the tip while the chain is shorter than the cap', () => {
+    expect(planDelta(all, chain, 3)).toEqual({ files: ['3.json'], base: 'b', missingLocally: 0 });
+  });
+
+  it('never compacts a cache without a cap', () => {
+    expect(planDelta(all, chain)).toMatchObject({ files: ['3.json'], base: 'b' });
+  });
+
+  it('writes a full snapshot once the chain has reached the cap', () => {
+    expect(planDelta(all, chain, 2)).toEqual({ files: all, base: null, missingLocally: 0 });
+  });
+
+  it('stays a delta when the local cache lacks files of the chain', () => {
+    expect(planDelta(['2.json', '3.json'], chain, 2)).toEqual({
+      files: ['3.json'],
+      base: 'b',
+      missingLocally: 1,
+    });
+  });
+
+  it('writes nothing when there is nothing new, even if compaction is due', () => {
+    expect(planDelta(['1.json', '2.json'], chain, 2).files).toEqual([]);
+  });
+});
+
+describe('withChainRuns', () => {
+  const run = (name: string, status: string) => ({
+    name,
+    scorerKind: 'jev',
+    model: 'jev-latest',
+    templateVersion: 'v1',
+    planHash: 'a'.repeat(64),
+    requestCount: 1,
+    status,
+  });
+  const coverage = (...runs: ReturnType<typeof run>[]) => ({
+    kind: 'score-cache' as const,
+    runs,
+    entryCount: 3,
+  });
+
+  it('keeps the runs of the replaced snapshots, the local entry winning', () => {
+    const merged = withChainRuns(coverage(run('b', 'done')), [
+      { coverage: coverage(run('a', 'done'), run('b', 'partial')) },
+    ]);
+    expect(merged).toEqual(coverage(run('a', 'done'), run('b', 'done')));
   });
 });

@@ -7,7 +7,8 @@
  * Add `--repo owner/name` to any command to target another repository (default: the checkout's remote).
  *
  * pack writes tools/out/cache-archives/<tag>/{<name>-<date>.tar.zst,cache-manifest.json}; with --delta only
- * files missing from the latest published snapshot are archived and the manifest points at it as `base`.
+ * files missing from the latest published snapshot are archived and the manifest points at it as `base`,
+ * unless the chain has reached the cache's `maxChain`, when a new full snapshot is written instead.
  * fetch downloads the newest snapshot (and its base chain) and unpacks it without overwriting existing files,
  * after checking sha256 and that the archive holds exactly the files the manifest lists. Needs `gh`, `tar`, `zstd`.
  */
@@ -39,14 +40,15 @@ import {
   MANIFEST_ASSET,
   memberProblems,
   parseTarListing,
-  missingFrom,
   parseCacheManifest,
+  planDelta,
   resolveChain,
   riksdagTextCoverage,
   linkCacheCoverageFrom,
   scoreCacheCoverageFrom,
   sha256File,
   verifyPackedMembers,
+  withChainRuns,
   ZSTD_READ,
 } from './lib/cache-archive.ts';
 import { writeJsonAtomic } from './lib/json.ts';
@@ -116,7 +118,7 @@ function remoteManifest(tag: string): CacheManifest {
 }
 
 async function pack(name: CacheName): Promise<string> {
-  const { dir, ext } = CACHES[name];
+  const { dir, ext, maxChain } = CACHES[name];
   const cacheDir = resolve(root, dir);
   // listCacheFiles treats a cacheDir that does not exist at all the same as an existing-but-empty
   // one (both -> []), so a fresh checkout with no cache-restore hit yet hits this same no-op message
@@ -124,19 +126,27 @@ async function pack(name: CacheName): Promise<string> {
   const all = listCacheFiles(cacheDir, ext);
   if (!all.length) throw new Error(`${cacheDir} has no ${ext} files`);
 
-  let base: CacheManifest | null = null;
+  let base: string | null = null;
   let files = all;
+  let replaced: CacheManifest[] = [];
   if (values.delta) {
     const tip = latestTag(releaseTags(), name);
     if (tip) {
-      base = remoteManifest(tip);
-      const chain = await resolveChain(base, async (t) => remoteManifest(t));
-      files = missingFrom(all, new Set(chain.flatMap((m) => m.files)));
-      if (!files.length) throw new Error(`nothing new since ${tip}`);
+      const chain = await resolveChain(remoteManifest(tip), async (t) => remoteManifest(t));
+      const plan = planDelta(all, chain, maxChain);
+      if (!plan.files.length) throw new Error(`nothing new since ${tip}`);
+      ({ files, base } = plan);
+      if (!base) {
+        replaced = chain;
+        console.error(`chain of ${chain.length} snapshots at ${tip}: writing a full snapshot`);
+      } else if (plan.missingLocally)
+        console.error(
+          `not compacting the chain: ${plan.missingLocally} of its files are not in ${cacheDir} (run fetch ${name})`,
+        );
     }
   }
 
-  const coverage =
+  const localCoverage =
     name === 'riksdag-text'
       ? riksdagTextCoverage(
           all,
@@ -147,6 +157,7 @@ async function pack(name: CacheName): Promise<string> {
       : name === 'score-cache'
         ? scoreCacheCoverageFrom(readRunManifests('runs'), all.length)
         : linkCacheCoverageFrom(readRunManifests('link-runs'), all.length);
+  const coverage = withChainRuns(localCoverage, replaced);
 
   const date = new Date().toISOString().slice(0, 10);
   const taken = new Set(releaseTags());
@@ -165,7 +176,7 @@ async function pack(name: CacheName): Promise<string> {
   const listFile = resolve(outDir, 'files.txt');
   writeFileSync(listFile, files.join('\n') + '\n');
   console.error(
-    `packing ${files.length} of ${all.length} files (${base ? `delta on ${base.tag}` : 'full'})...`,
+    `packing ${files.length} of ${all.length} files (${base ? `delta on ${base}` : 'full'})...`,
   );
   run('tar', [
     '--use-compress-program',
@@ -196,7 +207,7 @@ async function pack(name: CacheName): Promise<string> {
       bytes: statSync(archivePath).size,
       compression: 'zstd',
     },
-    base: base?.tag ?? null,
+    base,
     files,
     uncompressedBytes: files.reduce((sum, f) => sum + statSync(resolve(cacheDir, f)).size, 0),
     coverage,

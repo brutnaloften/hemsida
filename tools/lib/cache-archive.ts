@@ -19,11 +19,15 @@ const fileName = z.string().regex(/^[\p{L}\p{N}][\p{L}\p{N}._-]*$/u);
 export const CACHE_NAMES = ['riksdag-text', 'score-cache', 'link-cache'] as const;
 export type CacheName = (typeof CACHE_NAMES)[number];
 
-/** Extension of the entries and default directory (relative to the repo root) of each cache. */
-export const CACHES: Record<CacheName, { dir: string; ext: string }> = {
+/**
+ * Extension of the entries and default directory (relative to the repo root) of each cache. `maxChain` caps
+ * the snapshots a `pack --delta` chain may hold, the full one included (see `planDelta`); without it a
+ * chain is never compacted automatically (`riksdag-text` is too large to re-upload unasked).
+ */
+export const CACHES: Record<CacheName, { dir: string; ext: string; maxChain?: number }> = {
   'riksdag-text': { dir: 'tools/out/riksdag-text', ext: '.xml' },
-  'score-cache': { dir: 'tools/out/score-cache', ext: '.json' },
-  'link-cache': { dir: 'tools/out/link-cache', ext: '.json' },
+  'score-cache': { dir: 'tools/out/score-cache', ext: '.json', maxChain: 4 },
+  'link-cache': { dir: 'tools/out/link-cache', ext: '.json', maxChain: 4 },
 };
 
 const scoringRunSchema = z.strictObject({
@@ -144,6 +148,52 @@ export function listCacheFiles(dir: string, ext: string): string[] {
 /** What a delta archive holds: every file the base snapshots lack. */
 export function missingFrom(all: readonly string[], have: ReadonlySet<string>): string[] {
   return all.filter((f) => !have.has(f));
+}
+
+export interface DeltaPlan {
+  /** What the new archive holds; empty when the cache has nothing the chain lacks. */
+  files: string[];
+  /** Tag to record as `base`; null when the chain is compacted into a new full snapshot. */
+  base: string | null;
+  /** Chain files the local cache does not have, when that is why a due compaction was skipped. */
+  missingLocally: number;
+}
+
+/**
+ * What `pack --delta` should write on top of `chain` (oldest first, as `resolveChain` returns it): a delta,
+ * or, when one more delta would make the chain longer than `maxChain`, a full snapshot that starts a new
+ * chain. A full snapshot is only written from a cache that holds every file of the chain, since `fetch`
+ * of it no longer reads the older snapshots; otherwise it stays a delta.
+ */
+export function planDelta(
+  all: readonly string[],
+  chain: readonly Pick<CacheManifest, 'tag' | 'files'>[],
+  maxChain?: number,
+): DeltaPlan {
+  const inChain = new Set(chain.flatMap((m) => m.files));
+  const fresh = missingFrom(all, inChain);
+  const tip = chain.at(-1)?.tag ?? null;
+  const due = maxChain !== undefined && chain.length >= maxChain;
+  if (!due || !fresh.length) return { files: fresh, base: tip, missingLocally: 0 };
+  const missingLocally = missingFrom([...inChain], new Set(all)).length;
+  if (missingLocally) return { files: fresh, base: tip, missingLocally };
+  return { files: [...all], base: null, missingLocally: 0 };
+}
+
+/**
+ * Coverage of a full snapshot that replaces `chain`: the runs of all its snapshots plus the local ones (a
+ * machine usually has only the latest run manifests). A later entry for the same run wins.
+ */
+export function withChainRuns(
+  coverage: CacheManifest['coverage'],
+  chain: readonly Pick<CacheManifest, 'coverage'>[],
+): CacheManifest['coverage'] {
+  if (coverage.kind === 'riksdag-text') return coverage;
+  const byRun = new Map<string, ScoringRun | LinkRun>();
+  for (const c of [...chain.map((m) => m.coverage), coverage])
+    if (c.kind === coverage.kind) for (const r of c.runs) byRun.set(`${r.name}\n${r.planHash}`, r);
+  const runs = [...byRun.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return cacheManifestSchema.shape.coverage.parse({ ...coverage, runs });
 }
 
 export interface StoreDoc {
