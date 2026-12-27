@@ -19,8 +19,8 @@
   "verdict": {
     "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Regeringen föreslog i oktober 2021 en skattelättnad för cyklar som arbetsgivaren tillhandahåller för privat bruk. Liberalerna yrkade att riksdagen skulle avslå hela propositionen. I motionen skrev partiet att ett sådant undantag i skattesystemet bör svara mot ett tydligt behov, men också att det i princip inte har något emot att arbetsgivare får skäl att erbjuda cyklar. Riksdagen beslutade om lättnaden i november 2021. Sedan den 1 januari 2022 beskattas en sådan cykelförmån bara till den del värdet överstiger 3 000 kronor, en skattelättnad för privat cykelanvändning.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
@@ -37,6 +37,36 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": "Avtalet vill att skattereglerna underlättar cykelpendling men nämner inga subventioner till privata cykelköp."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "H9024241",
+      "designation": "Mot. 2021/22:4241",
+      "title": "med anledning av prop. 2021/22:34 Skattelättnad för cykelförmån och skattefri uthyrning av personliga tillgångar",
+      "date": "2021-10-27",
+      "url": "https://data.riksdagen.se/dokument/H9024241.html",
+      "relevance": "partial",
+      "note": "Liberalernas motion yrkar att riksdagen avslår hela propositionen, också skattelättnaden för cykelförmån."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU1",
+      "designation": "Bet. 2021/22:FiU1",
+      "title": "Statens budget 2022 - Rambeslutet",
+      "date": "2021-11-24",
+      "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
+      "relevance": "contradicts",
+      "note": "Riksdagen antog skattelättnaden för cykelförmån i samband med beslutet om budgetens ramar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1158",
+      "designation": "SFS 2021:1158",
+      "title": "Lag (2021:1158) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211158.html",
+      "relevance": "contradicts",
+      "note": "Lagen ger en skattelättnad för cyklar som arbetsgivaren tillhandahåller för privat bruk. Det gäller en förmån och inte köp i butik, men staten avstår skatt för privat användning av cyklar."
     }
   ]
 }
