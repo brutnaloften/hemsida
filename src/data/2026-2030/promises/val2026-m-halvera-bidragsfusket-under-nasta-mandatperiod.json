@@ -48,5 +48,52 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "8fc04b9b13059ad2",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att Moderaterna vill skapa förutsättningar för att minst halvera bidragsfusket under nästa mandatperiod. Valmanifestet nämner två medel: en generell bidragsspärr och effektivare informationsdelning mellan myndigheterna. Regeringen har gett en utredare i uppdrag att pröva om sekretessen mellan myndigheter ska avskaffas, bland annat för att fusk och felaktiga utbetalningar ska kunna motverkas.",
+      "affected": [
+        {
+          "group": "Myndigheter",
+          "text": "Utredaren ska pröva om sekretessen till skydd för enskildas personliga och ekonomiska förhållanden ska avskaffas mellan myndigheter, så att de kan dela uppgifter lättare.",
+          "cites": ["HEB1104"]
+        },
+        {
+          "group": "Enskilda aktörer",
+          "text": "Utredaren ska också se över om sekretessbelagda uppgifter ska kunna delas till enskilda aktörer i vissa situationer, för att brott och felaktiga utbetalningar ska kunna upptäckas.",
+          "cites": ["HEB1104"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB1104"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen utfärdade den 3 september 2026, två dagar efter löftet, ett direktiv som ger en särskild utredare i uppdrag att ta ställning till om sekretessen till skydd för enskilds personliga och ekonomiska förhållanden ska avskaffas mellan myndigheter. Det motsvarar löftets del om effektivare informationsdelning, och regeringen kopplar det till arbetet mot fusk och felaktiga utbetalningar.",
+          "quote": {
+            "text": "Samarbete mellan myndigheter är dessutom nödvändigt för att exempelvis fusk och felaktiga utbetalningar, regelöverträdelser, oegentligheter och brottslig verksamhet ska kunna motverkas.",
+            "source": "HEB1104",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet rör en av löftets två åtgärder, informationsdelningen, och gäller sekretessreglerna mellan myndigheter. Det sätter inget mål för hur mycket bidragsfusket ska minska. Regeringen skriver dessutom i direktivet att ett avskaffande av sekretessen kan lämna dataskyddsrättsliga hinder för att lämna uppgifter.",
+          "quote": {
+            "text": "Det kan medföra att det saknas dataskyddsrättsliga förutsättningar att lämna uppgifter trots att sekretessen upphör.",
+            "source": "HEB1104",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid individens skydd mot staten och kan därför se att uppgifter om personliga och ekonomiska förhållanden ska kunna delas mellan myndigheter bara om enskildas integritet värnas. Direktivet nämner själv integritetsskyddet som något utredaren ska säkerställa."
+    }
+  }
 }

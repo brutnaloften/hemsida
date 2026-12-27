@@ -48,5 +48,45 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "e9d5ca909d0a98f4",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Moderaterna lovar i valmanifestet att inrätta ett system med haverikommissioner som granskar vad som hänt varje gång en kvinna mördas. Regeringen har den 3 september 2026 gett en särskild utredare i uppdrag att se över myndigheternas arbete mot mäns våld mot kvinnor och identifiera brister i skyddsnätet. Utredaren ska också ta ställning till om reglerna och åtgärderna är effektiva. Uppdraget ska redovisas senast den 3 september 2029.",
+      "affected": [
+        {
+          "group": "Våldsutsatta kvinnor",
+          "text": "Översynen gäller hur myndigheterna upptäcker och skyddar kvinnor som utsätts för eller riskerar att utsättas för våld, och utredaren ska peka ut brister i skyddsnätet.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialtjänsten är en central aktör i översynen och dess arbete med stöd, skydd och insatser för att ändra beteendet hos den som utövar våld ska ses över.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Polis, åklagare och rättsväsendet",
+          "text": "Polismyndigheten, åklagarna, domstolarna och Kriminalvården ingår i den kedja av myndigheter vars arbete mot våld mot kvinnor och våld i nära relationer ska granskas.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Hälso- och sjukvården",
+          "text": "Hälso- och sjukvården och tandvården nämns som aktörer som har en viktig roll i att identifiera utsatta personer och våldsutövare, och deras arbete ingår i översynen.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB1113"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 3 september 2026 ett direktiv om en särskild utredare som ska se över myndigheternas arbete mot mäns våld mot kvinnor. Regeringen pekar på att Socialstyrelsens skade- och dödsfallsutredningar återkommande rapporterar brister i skyddsnätet. Uppdraget ska redovisas senast den 3 september 2029."
+        }
+      }
+    }
+  }
 }

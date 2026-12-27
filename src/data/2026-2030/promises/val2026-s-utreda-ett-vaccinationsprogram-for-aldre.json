@@ -40,5 +40,32 @@
       "relevance": "partial",
       "note": "Betänkandet redovisar regeringens uppdrag till Folkhälsomyndigheten att redovisa vilka vaccinationer som bör ingå i ett program för personer som är 65 år eller äldre, och utredningen enligt dir. 2026:23."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "cee526dc4d73ecca",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att ta reda på hur ett vaccinationsprogram för äldre ska se ut. Enligt riksdagens betänkande har regeringen gett Folkhälsomyndigheten i uppdrag att redovisa vilka vaccinationer som bör ingå i nationella program för personer som är 65 år eller äldre. Uppdraget ska slutredovisas senast den 1 december 2027. Från 1 september 2026 gäller dessutom att pneumokockvaccination erbjuds från 65 år i stället för 75 år.",
+      "affected": [
+        {
+          "group": "Personer som är 65 år eller äldre",
+          "text": "Utredningsarbetet gäller vilka vaccinationer som bör ingå i program för dem, och från 1 september 2026 erbjuds de pneumokockvaccination i stället för att åldersgränsen är 75 år.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Folkhälsomyndigheten",
+          "text": "Myndigheten ska ta fram ett kunskapsunderlag, genomföra kommunikationsinsatser och redovisa vilka vaccinationer som bör omfattas av nationella program för personer som är 65 år eller äldre.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Statens beredning för medicinsk och social utvärdering",
+          "text": "Myndigheten fick den 6 juli 2026 i uppdrag att sammanställa kunskapsläget om kombinationsvacciner mot luftvägsvirus och olika influensavacciner, med fokus på personer som är 65 år eller äldre.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["HE01SoU1", "valmanifest-2026-s"]
+    }
+  }
 }

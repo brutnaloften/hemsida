@@ -48,5 +48,53 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "297334a74185d33c",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller den så kallade elefantkyrkogården i Regeringskansliet. Idag nås normalt en överenskommelse där en myndighetschef som slutar i förtid anställs som generaldirektör i Regeringskansliet, med bibehållen anställningsperiod och lön. Regeringen har gett en utredare i uppdrag att föreslå mer ändamålsenliga avgångsvillkor, bland annat om förflyttning inte ska användas när en chef slutar i förtid av skäl som rör myndighetens bästa.",
+      "affected": [
+        {
+          "group": "Myndighetschefer",
+          "text": "Chefer för myndigheter under regeringen med tidsbegränsad anställning omfattas av uppdraget, som gäller villkoren när deras anställning upphör i förtid.",
+          "cites": ["HEB1115"]
+        },
+        {
+          "group": "Regeringen",
+          "text": "Regeringen är arbetsgivare för dessa chefer och beslutar om att anställningen ska upphöra i förtid, vilket idag normalt sker genom en anställning i Regeringskansliet.",
+          "cites": ["HEB1115"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB1115"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Moderaterna skriver i sitt valmanifest att pengar ska användas klokt i hela staten. De ser avskaffandet av elefantkyrkogården, tillsammans med ett fallskärmstak, som en del av att det offentliga ska föregå med gott exempel. Det ingår i partiets plan att frigöra resurser genom omprioriteringar i stället för skattehöjningar.",
+          "quote": {
+            "text": "Det offentliga ska alltid vara ett föredöme i fråga om att hushålla med medborgarnas pengar.",
+            "source": "valmanifest-2026-m",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Dagens ordning för att förflytta en myndighetschef har ett uttalat syfte som kan tala emot en ändring. Regeringen återger i kommittédirektivet vad konstitutionsutskottet har understrukit om varför reglerna finns. Direktivet säger också att nya villkor ska främja myndighetschefers oberoende ställning.",
+          "quote": {
+            "text": "Konstitutionsutskottet har understrukit att den gällande ordningen för att skilja eller förflytta en myndighetschef från anställningen syftar till att säkerställa myndigheternas och deras chefers självständighet.",
+            "source": "HEB1115",
+            "by": "Regeringen i kommittédirektivet, med hänvisning till konstitutionsutskottet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 3 september 2026 ett kommittédirektiv om avgångsvillkor för myndighetschefer. Utredaren ska bland annat föreslå ett avgångsvederlag i högst två år i stället för dagens system med inkomstgaranti. Regeringen anger att det finns skäl att se över om förflyttning ska användas vid avslut i förtid."
+        }
+      }
+    }
+  }
 }

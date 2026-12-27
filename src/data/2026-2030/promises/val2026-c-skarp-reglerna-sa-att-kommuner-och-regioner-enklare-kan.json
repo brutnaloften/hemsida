@@ -48,5 +48,99 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "e6e14830c2aa9e27",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att regioner och kommuner lättare ska kunna ställa krav på privata utförare och välja bort dem som brister i kvalitet. En statlig utredning föreslår för hälso- och sjukvården att privata vårdgivare ska ha tillstånd av IVO, med prövning av ägare och ledning. Regionerna ska också få en ny möjlighet att agera vid konstaterade kvalitetsbrister. Tillståndskravet föreslås gälla från den 1 januari 2030.",
+      "affected": [
+        {
+          "group": "Regioner",
+          "text": "Utredningen föreslår att regionerna får en ny sanktionsmöjlighet vid konstaterade kvalitetsbrister och att privata vårdgivare ska medverka till regionens kontroll och uppföljning.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Privata vårdgivare",
+          "text": "Utredningen föreslår att en privat vårdgivare ska ha tillstånd av IVO för att få bedriva hälso- och sjukvård, och att ägare och ledning prövas när vårdgivaren är en juridisk person.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna är huvudmän för en växande del av hälso- och sjukvården och anlitar fler privata vårdgivare. Utredningen föreslår att kommuner och regioner ska anmäla till IVO när en privat vårdgivare saknar tillstånd eller brister i lämplighet.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "IVO",
+          "text": "Utredningen föreslår att IVO ska pröva tillstånd och kunna återkalla dem, och att myndigheten ska få direktåtkomst till uppgifter i belastningsregistret och misstankeregistret i dessa ärenden.",
+          "cites": ["HEB361"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB361"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i sitt valmanifest att kvalitetskrav ska gälla både offentligt och privat drivna utförare. Partiet vill att valfriheten ska handla om att välja mellan bra alternativ, och att kommuner och regioner enklare ska kunna välja bort dem som brister.",
+          "quote": {
+            "text": "Välfärden ska fungera för patienter, elever och äldre – och valfriheten ska handla om att kunna välja mellan bra alternativ, inte att dåliga aktörer får vara kvar.",
+            "source": "valmanifest-2026-c",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Utredningen om patientsäkerhet skriver att kommuner och regioner redan har stora möjligheter att ställa kvalitetskrav. Den noterar också att upphandlingsreglerna inte ger tydlig ledning om vad kvalitet är, så att varje upphandlande organisation själv avgör det.",
+          "quote": {
+            "text": "Kommuner och regioner har stora möjligheter att ställa kvalitets- krav på den tjänst som en privat utförare ska utföra (17 kap. 1 § LOU och 4 kap. 2 § LOV; se även avsnitt 3.4). Upphandlingsreglerna ger inte någon tydlig ledning beträffande hur begreppet kvalitet ska tolkas inom ramen för offentliga kontrakt.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "I oktober 2026 föreslog en statlig utredning att privata vårdgivare ska behöva tillstånd av IVO, med prövning av ägare och ledning. Utredningen föreslår också en ny möjlighet för regionerna att agera mot konstaterade kvalitetsbrister.",
+          "quote": {
+            "text": "För att regionerna ska ha möjlighet att agera vid konstaterade kvalitetsbrister föreslås en ny sanktionsmöjlighet.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        },
+        "negative": {
+          "text": "Förslagen från oktober 2026 gäller privata vårdgivare inom hälso- och sjukvården. Löftet gäller kommuner och regioner och utförare i välfärden i stort. Tillståndsprövningen läggs dessutom hos IVO, inte hos kommuner och regioner.",
+          "quote": {
+            "text": "Tillstånd ska krävas för att privata vårdgivare ska få bedriva medi- cinskt motiverad hälso- och sjukvård.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB361",
+      "figures": [
+        {
+          "value": "100–500",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens uppskattade årliga besparing hos regionerna om felaktiga utbetalningar till följd av välfärdsbrottslighet minskar med 10–25 procent.",
+          "quote": "Om dessa som en följd av förslagen skulle minska hos regionerna med 10–25 procent, kan besparingarna uppgå till mellan 100–500 miljoner kronor årligen."
+        },
+        {
+          "value": "50,3",
+          "unit": "miljarder kronor",
+          "text": "Det regionerna köpte privat hälso- och sjukvård för under 2025.",
+          "quote": "Under 2025 köpte regionerna privat hälso- och sjukvård för 50,3 miljarder kronor."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att en tillståndsreglering har goda förutsättningar att stänga ute aktörer som inte kan bedriva patientsäker vård av god kvalitet.",
+        "Utredningen bedömer att regionerna får ett tydligare ansvar för vårdens kvalitet och utökade sanktionsmöjligheter när kvaliteten brister, vilket kan gynna patientsäkerheten.",
+        "Utredningen bedömer att förslagen inte kan förhindra alla felaktiga utbetalningar som orsakas av välfärdsbrottslighet."
+      ]
+    }
+  }
 }

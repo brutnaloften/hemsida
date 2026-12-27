@@ -59,5 +59,40 @@
       "outcome": "included",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "682545a616862c30",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att stödet till Ukraina ska vara Sveriges viktigaste utrikespolitiska prioritering och fortsätta även efter en fred, så att Ukraina inte hotas av Ryssland igen. I budgetpropositionen för 2027 föreslår regeringen 40 miljarder kronor på anslaget Stöd till Ukraina. Det ligger inom en ram på 146,5 miljarder kronor för 2024–2027. Enligt propositionen har Sverige gett militärt stöd för cirka 128 miljarder kronor.",
+      "affected": [
+        {
+          "group": "Ukraina",
+          "text": "Ukraina får det militära stödet från Sverige, som hittills uppgår till cirka 128 miljarder kronor, och propositionen föreslår 40 miljarder kronor på anslaget för 2027.",
+          "cites": ["HE031d8"]
+        },
+        {
+          "group": "Svenska myndigheter",
+          "text": "Kustbevakningen och Myndigheten för psykologiskt försvar får enligt propositionen använda sina anslag även för att lämna stöd till Ukraina.",
+          "cites": ["HE031d8"]
+        },
+        {
+          "group": "Samarbetsländer",
+          "text": "Sverige deltar i en koalition av ett trettiotal länder under ledning av Storbritannien och Frankrike. Den förbereder ett fördjupat stöd till Ukraina vid ett eldupphör eller fredsavtal.",
+          "cites": ["HE031d8"]
+        }
+      ],
+      "cites": ["HE031d8", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Regeringen föreslår i budgetpropositionen i november 2026 att anslaget Stöd till Ukraina får 40 miljarder kronor för 2027. Beloppet ligger inom en ram på 146,5 miljarder kronor för 2024–2027 som regeringen beslutade tidigare. Löftet gäller stöd som fortsätter efter en eventuell fred, och propositionen beskriver ramen för just åren 2024–2027."
+        }
+      }
+    }
+  }
 }

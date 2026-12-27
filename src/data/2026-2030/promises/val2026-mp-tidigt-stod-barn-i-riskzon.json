@@ -66,5 +66,88 @@
       "relevance": "full",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c5311c26b73c88db",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet handlar om att barn som riskerar att hamna i kriminalitet ska upptäckas tidigt, genom att skola, socialtjänst, fritidsverksamhet, sjukvård och polis arbetar tillsammans. Departementspromemorian föreslår att regionen vid behov tas med i den samverkansform som redan finns, skola, socialtjänst, polis och fritid. Regeringen har också gett en utredare i uppdrag att analysera hur riskfaktorer tidigt kan identifieras.",
+      "affected": [
+        {
+          "group": "Barn och unga i riskzon",
+          "text": "Promemorian riktar sig till barn och unga som är i eller på väg in i kriminalitet och som visar psykiatriska symtom, och vill att de ska identifieras tidigare.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Socialtjänst och skola",
+          "text": "Skolan och socialtjänsten är med i samverkan kring barn i riskzon, och regeringens utredare ska analysera deras insatser och föreslå bättre samverkan.",
+          "cites": ["HEB418", "HEB1105"]
+        },
+        {
+          "group": "Regioner och barn- och ungdomspsykiatrin",
+          "text": "Promemorian föreslår att regionerna får en konsultationsfunktion och vid behov deltar i samverkan, och att staten ger stimulansmedel till regionerna.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Polisen",
+          "text": "Polisen deltar i samverkansformen tillsammans med skola, socialtjänst och fritid, och ingår bland de aktörer som regeringens utredare ska föra dialog med.",
+          "cites": ["HEB418", "HEB1105"]
+        }
+      ],
+      "cites": ["HEB418", "HEB1105", "valmanifest-2026-mp"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Delegationen i departementspromemorian från september 2026 menar att samverkan mellan socialtjänst, skola och hälso- och sjukvård ger en helhetssyn kring barnet. Då kan en negativ utveckling upptäckas och förebyggas tidigt. Regeringen skriver i ett direktiv att personer i riskzonen ofta är kända av skola, socialtjänst och polis men ändå inte fångas upp i tid.",
+          "quote": {
+            "text": "Ökad kunskap och samverkan mellan berörda verksamheter kan bidra till att målgruppen identifieras tidigare och att insatser bättre anpassas efter deras behov.",
+            "source": "HEB418",
+            "by": "Delegationen i departementspromemorian"
+          }
+        },
+        "negative": {
+          "text": "Samverkan är svår att få att fungera i praktiken. Delegationen i departementspromemorian beskriver att socialtjänst och skola ofta möter hinder i samarbetet med barn- och ungdomspsykiatrin, och att ansvar och informationsdelning ibland är oklara.",
+          "quote": {
+            "text": "Ett genomgående hinder som togs upp var svårigheter i samverkan med BUP. Delegationen har i möten med kommuners socialtjänst i samband med tilläggsuppdraget fått liknande beskrivningarna av svårigheter gällande samverkan med BUP.",
+            "source": "HEB418",
+            "by": "Delegationen i departementspromemorian"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB418",
+      "figures": [
+        {
+          "value": "354",
+          "unit": "miljoner kronor",
+          "text": "Beräknad engångskostnad för staten för utveckling, genomförande och uppföljning åren 2027 till 2029.",
+          "quote": "Om förslagen genomförs beräknas staten få en engångskostnad på 354 miljoner kronor för bl.a. utvecklings-, implementerings- och uppföljningskostnader år 2027–2029."
+        },
+        {
+          "value": "4",
+          "unit": "miljoner kronor per år",
+          "text": "Beräknade ökade löpande kostnader för staten.",
+          "quote": "Vidare beräknas staten få ökade löpande kostnader om 4 miljoner kronor per år."
+        },
+        {
+          "value": "100",
+          "unit": "miljoner kronor",
+          "text": "Beräknad omfattning av stimulansmedlen till regionerna, inklusive Socialstyrelsens uppdrag.",
+          "quote": "Omfattningen av stimulansmedlen bedöms uppgå till totalt 100 miljoner kronor och inkluderar både medel till regionerna samt medel för Socialstyrelsens uppdrag."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att förslagen på sikt kan ge samhällsekonomiska vinster och minska behovet av mer omfattande stöd längre fram.",
+        "Förslaget om att vidareutveckla samverkansformen med regionen bedöms på sikt kunna minska kostnaderna för kommuner, regioner och andra aktörer.",
+        "Utredningen bedömer att förslagen ger positiva konsekvenser ur ett barnrättsligt perspektiv.",
+        "Att kommunerna får det digitala verktyget kostnadsfritt av en myndighet kan enligt utredningen minska kommunernas kostnader."
+      ]
+    }
+  }
 }

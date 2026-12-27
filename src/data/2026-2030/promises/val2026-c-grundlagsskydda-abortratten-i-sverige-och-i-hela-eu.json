@@ -78,5 +78,90 @@
       "relevance": "partial",
       "note": "Rätten att avbryta en graviditet förs in i 2 kap. 13 § regeringsformen, men 2 kap. 25 § tillåter särskilda begränsningar i lag för andra än svenska medborgare. Lagen gäller Sverige och inte EU."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "024abbe855656a8c",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Riksdagen har beslutat att rätten att avbryta en graviditet förs in i regeringsformen från 1 januari 2027. Där står att den som är gravid har rätt att avbryta sin graviditet enligt bestämmelser i lag. Riksdagen kan dock göra särskilda begränsningar i lag för andra än svenska medborgare. Ändringen gäller Sverige och inte EU. Riksdagen har också bett regeringen komma tillbaka med ett förslag om att abortlagen ska säga att rätten gäller alla som vistas i Sverige.",
+      "affected": [
+        {
+          "group": "Gravida",
+          "text": "Den som är gravid får från 1 januari 2027 en rätt att avbryta sin graviditet skriven i regeringsformen, med närmare regler i vanlig lag.",
+          "cites": ["sfs-2026-1894", "HE01KU9"]
+        },
+        {
+          "group": "Andra än svenska medborgare",
+          "text": "För dem får riksdagen göra särskilda begränsningar i lag av rätten att avbryta en graviditet, vilket regeringsformen nu uttryckligen tillåter.",
+          "cites": ["sfs-2026-1894", "HD0378"]
+        },
+        {
+          "group": "Asylsökande och papperslösa",
+          "text": "Regeringen framhåller att varken nuvarande eller föreslagen abortlag har några begränsningar för dem, och riksdagen vill att abortlagen tydligt säger att rätten gäller alla som vistas i Sverige.",
+          "cites": ["HE01SoU3"]
+        },
+        {
+          "group": "Riksdagen",
+          "text": "Riksdagen bestämmer innehållet i rätten genom vanlig lag, men lagstiftningen får inte göra rätten enbart formell eller närmast illusorisk.",
+          "cites": ["HD0378", "sfs-2026-1894"]
+        }
+      ],
+      "cites": ["sfs-2026-1894", "HE01KU9", "HE01SoU3", "HD0378"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att aborträtten har starkt folkligt stöd och att samtliga partier i riksdagen står bakom abortlagstiftningen. Den menar att rättigheten är så viktig att den bör stå i regeringsformen. Regeringen pekar också på att USA och flera europeiska länder har begränsat aborträtten.",
+          "quote": {
+            "text": "Rätten till abort och de intressen som den skyddar är av så stor betydelse att rättigheten bör komma till uttryck i grundlag.",
+            "source": "HD0378",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Flera remissinstanser ifrågasätter hur stort skydd en grundlagsbestämmelse ger. Internationella Juristkommissionen anser att lagtexten inte ger något reellt skydd och vill att en veckogräns skrivs in. Institutet för mänskliga rättigheter vill ha formuleringar som konkretiserar innehållet.",
+          "quote": {
+            "text": "Ett antal remissinstanser, däribland Riksförbundet för sexuell upplysning (RFSU) och Lunds universitet (Juridiska fakulteten), för fram att förslaget i praktiken har begränsad betydelse eftersom detaljer som påverkar gravida personers möjligheter att åtnjuta rätten till abort fortsatt kommer att regleras i lag.",
+            "source": "HD0378",
+            "by": "Remissinstanser enligt propositionen"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Riksdagen antog grundlagsändringen slutligt i november 2026, och lagen utfärdades den 19 november 2026. Den ger den som är gravid rätt att avbryta sin graviditet i regeringsformen och träder i kraft den 1 januari 2027. Riksdagen gav också regeringen i uppdrag att föreslå en tydlig skrivning i abortlagen om att rätten gäller alla som vistas i Sverige.",
+          "quote": {
+            "text": "Utskottet anser därför att regeringen bör återkomma till riksdagen med ett lagförslag enligt vilket det tydliggörs i abortlagen att rätten till abort gäller alla som vistas i Sverige.",
+            "source": "HE01SoU3",
+            "by": "Socialutskottets majoritet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gällde att abort ska gälla lika för alla i Sverige oavsett medborgarskap. Regeringsformen tillåter i stället att rätten begränsas i lag för andra än svenska medborgare, och lagen gäller Sverige, inte hela EU.",
+          "quote": {
+            "text": "För andra än svenska medborgare här i riket får särskilda begräns- ningar göras genom lag i fråga om följande fri- och rättigheter:",
+            "source": "sfs-2026-1894",
+            "by": "Lagtexten i regeringsformen (2 kap. 25 §)"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD0378",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer i propositionen att förslagen inte har några samhällsekonomiska konsekvenser.",
+        "Enligt regeringen påverkar förslagen som sådana inte kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+        "Regeringen bedömer att förslagen inte medför konsekvenser för jämställdheten mellan kvinnor och män eller för offentlig service i olika delar av landet."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter mot staten. Att rätten att avbryta en graviditet förs in i grundlagen kan ses som ett skydd för självbestämmande över den egna kroppen. Att lag får begränsa rätten för andra än svenska medborgare kan ifrågasättas utifrån att rättigheter ska gälla alla individer."
+    }
+  }
 }

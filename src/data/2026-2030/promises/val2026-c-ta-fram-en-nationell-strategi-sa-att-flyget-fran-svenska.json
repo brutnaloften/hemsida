@@ -48,5 +48,71 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "1fd0262cc98889c0",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet står i Centerpartiets valmanifest. Det säger att en nationell strategi ska göra flyget från svenska flygplatser fossilfritt snarast möjligt, utan någon angiven tidpunkt. Manifestet nämner också hållbara flygbränslen, elflyg och regional flyginfrastruktur. Utredningen om flygplatserna beskriver ett mål om fossilfritt flyg 2045 och om fossilfria flygplatsanläggningar till 2030.",
+      "affected": [
+        {
+          "group": "Flygbolag",
+          "text": "Utredningen beskriver att krav på minskade utsläpp, högre kvoter för hållbart flygbränsle och dyrare utsläppshandel ökar flygbolagens driftskostnader.",
+          "cites": ["HEB360"]
+        },
+        {
+          "group": "Flygresenärer",
+          "text": "Utredningen skriver att högre kostnader på kort och medellång sikt kan ge högre biljettpriser, särskilt för det svenska inrikesflyget.",
+          "cites": ["HEB360"]
+        },
+        {
+          "group": "Flygplatser",
+          "text": "Utredningen skriver att kravet på fossilfria flygplatser kombineras med möjlighet till statligt stöd, och att flygplatserna kan bli testmarknad för elflyg på korta sträckor.",
+          "cites": ["HEB360"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB360"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i valmanifestet att Sverige ska bli ledande i omställningen av flyget, med hållbara flygbränslen, elflyg och en nationell strategi. Statens utredare ser också möjligheter: på korta sträckor kan elflyg och hybridlösningar minska utsläppen inom sannolikt en nära framtid.",
+          "quote": {
+            "text": "Teknikutvecklingen av elflyget ger optimism och framtidstro. Här kan vi på relativt korta avstånd med fullt utvecklat elflyg eller hybridlösningar inom sannolikt en nära framtid minska utsläppen.",
+            "source": "HEB360",
+            "by": "Utredaren i SOU 2026:60"
+          }
+        },
+        "negative": {
+          "text": "Utredaren i SOU 2026:60 varnar för att omställningen kan bli dyr. Bristen på biobränsle kan driva upp bränslepriset, och det leder enligt utredaren till dyrare flygresor. Det kan minska efterfrågan, särskilt på det svenska inrikesflyget.",
+          "quote": {
+            "text": "Sker ingen substantiell ökning av biobränslen kommer priset på biobränsle att öka över tid på grund av den ökade efterfrågan från flera sektorer.",
+            "source": "HEB360",
+            "by": "Utredaren i SOU 2026:60"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "En statlig utredning, SOU 2026:60, lämnades den 30 september 2026, efter att löftet getts. Utredaren pekar ut biobränsle och inhemsk produktion som viktiga delar av flygets omställning och nämner målet om fossilfritt flyg 2045.",
+          "quote": {
+            "text": "Särskilt viktigt är omställningen till mer biobränsle, men det kräver också en ökad tillgång till bland annat inhemsk produktion.",
+            "source": "HEB360",
+            "by": "Utredaren i SOU 2026:60"
+          }
+        },
+        "negative": {
+          "text": "Utredningens förslag gäller främst flygplatsernas ägande, det nationella flygplatsutbudet och totalförsvaret, inte en nationell strategi för fossilfritt flyg. Utredaren utgår från målet om fossilfritt flyg 2045, medan löftet gäller fossilfritt flyg snarast möjligt.",
+          "quote": {
+            "text": "Man kan inte bortse från flygets miljöpåverkan. Många av de förslag som jag lämnar berör framför allt inrikesflyget, som står för mindre än 1 procent av utsläppen. Allt flyg så länge det inte är fossilfritt bidrar till klimatutsläppen.",
+            "source": "HEB360",
+            "by": "Utredaren i SOU 2026:60"
+          }
+        }
+      }
+    }
+  }
 }

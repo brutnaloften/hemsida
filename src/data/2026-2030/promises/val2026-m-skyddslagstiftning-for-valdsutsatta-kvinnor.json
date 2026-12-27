@@ -48,5 +48,40 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c24940f671bbccf3",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en lag som ska skydda våldsutsatta kvinnor som inte vågar eller orkar anmäla den som utsätter dem. Regeringen har gett en utredare i uppdrag att se över samhällets skydd mot mäns våld mot kvinnor. Utredaren ska särskilt belysa fall där den utsatta inte vill eller kan medverka till en anmälan och ska överväga en skyldighet för myndigheter och yrkesverksamma att anmäla oro för vuxna till socialtjänsten. Uppdraget ska redovisas senast den 3 september 2029.",
+      "affected": [
+        {
+          "group": "Våldsutsatta kvinnor",
+          "text": "Utredaren ska titta på hur skyddet fungerar för dem som inte vill eller kan medverka till att anmäla och utreda brott.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Myndigheter och yrkesverksamma",
+          "text": "Utredaren ska överväga om de ska få en skyldighet att anmäla oro för vuxna till socialnämnden, liknande den som redan gäller när ett barn far illa.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialtjänsten erbjuder bland annat stödsamtal och skyddat boende och kan få fler anmälningar om en sådan skyldighet införs.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["HEB1113", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav den 3 september 2026 en utredare i uppdrag att se över arbetet mot mäns våld mot kvinnor. Uppdraget tar särskilt upp fall där den våldsutsatta inte vill eller kan medverka till en anmälan. Utredaren ska också överväga en skyldighet för myndigheter och yrkesverksamma att anmäla oro för vuxna."
+        }
+      }
+    }
+  }
 }

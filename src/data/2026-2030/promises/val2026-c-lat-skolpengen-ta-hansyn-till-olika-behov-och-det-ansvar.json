@@ -48,5 +48,93 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "22e756c1a91f4f42",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att skolpengen, alltså ersättningen som följer eleven till skolan, ska ta hänsyn till elevernas olika behov och till det ansvar kommunala skolor har. En statlig utredning har föreslagit att riksprislistan för gymnasieskolan ska vara en vägledande norm som speglar elevernas förutsättningar. Kommuner ska också vid särskilda skäl kunna undanta vissa utbildningar från ersättningen till fristående skolor.",
+      "affected": [
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna kan vid särskilda skäl finansiera merkostnader för sitt utbudsansvar utan att ersätta fristående gymnasieskolor med samma summa.",
+          "cites": ["HEB365"]
+        },
+        {
+          "group": "Fristående skolhuvudmän",
+          "text": "Ersättningen till enskilda huvudmän ska enligt utredningens förslag inte beräknas på de merkostnader som kommunens utbudsansvar ger, när särskilda skäl finns.",
+          "cites": ["HEB365"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB365"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen pekade i direktivet till utredningen på att dagens system inte räknar med den merkostnad som kommunen får av sitt ansvar som huvudman. Kommunen måste kunna erbjuda en plats åt alla elever, och enskilda huvudmän har inte det ansvaret. Därför bör skolpengen enligt direktivet spegla skillnaden.",
+          "quote": {
+            "text": "Ytterligare ett problem med dagens system är att det inte beaktar den merkostnad som kommunen får genom det ansvar den har som kommunal huvudman.",
+            "source": "HEB365",
+            "by": "Regeringen i kommittédirektivet (bilaga till utredningen)"
+          }
+        },
+        "negative": {
+          "text": "Utredningen om resursfördelning i gymnasieskolan återger kritik från ESO mot statlig styrning av skolpengen. Enligt ESO kan ett statligt system inte garantera ökad likvärdighet, eftersom kommuner och skolor skiljer sig åt i organisation, effektivitet, lärarkompetens och ledarskap.",
+          "quote": {
+            "text": "Enligt ESO riskerar därför ett statligt finansieringssystem att bli för ”trubbigt”, när det inte kan ta hänsyn till alla olika lokala förhållanden.",
+            "source": "HEB365",
+            "by": "Utredningen (SOU 2026:65) som återger ESO"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "I oktober 2026, efter att löftet gavs, lämnade en statlig utredning förslag om skolpengen i gymnasieskolan. Utredningen vill att kommuner vid särskilda skäl ska kunna räkna bort merkostnader för sitt utbudsansvar när bidraget till fristående skolor beräknas, och att riksprislistan justeras efter huvudmännens förutsättningar.",
+          "quote": {
+            "text": "Särskilda skäl är en restriktiv undantagsbestämmelse som kommer att få betydelse för de kommuner som måste ta sitt utbudsansvar trots att det leder till en merkostnad. I sådana situationer kommer ersättningen till de fristående skolorna inte att beräknas på dessa merkostnader.",
+            "source": "HEB365",
+            "by": "Utredningen (SOU 2026:65)"
+          }
+        },
+        "negative": {
+          "text": "Utredningens förslag gäller gymnasieskolan och den anpassade gymnasieskolan, inte skolpengen i grundskolan. Utredningen föreslår ingen ny statlig norm och beskriver undantaget för kommunernas ansvar som restriktivt, så det träffar färre fall än löftets bredare formulering.",
+          "quote": {
+            "text": "Utredningen bedömer att riksprislistan bör fortsätta att fungera som en vägledande norm och föreslår därmed inte någon ny statlig norm.",
+            "source": "HEB365",
+            "by": "Utredningen (SOU 2026:65)"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB365",
+      "figures": [
+        {
+          "value": "1,2",
+          "unit": "miljarder kronor",
+          "text": "Kostnadsökning om alla kommuner som ligger under normen skulle följa riksprislistans nivåer, ett scenario utredningen inte bedömer som troligt.",
+          "quote": "skulle det innebära en kostnadsökning om 1,2 miljarder kronor. Detta är dock ett scenario som utredningen inte bedömer är troligt"
+        },
+        {
+          "value": "56",
+          "unit": "miljoner kronor",
+          "text": "Tillskott till enskilda huvudmän läsåret 2025/26 om alla elever omfattades av omfördelningen.",
+          "quote": "skulle enligt analysen för läsåret 2025/26 uppgå till ett tillskott om drygt 56 mil- joner kronor"
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att riksprislistan totalt sett blir högre för kommuner med många elever med låga meritvärden, och omvänt, men att kostnadskonsekvenserna inte går att veta eftersom normen är vägledande.",
+        "Utredningen bedömer att möjligheten att beräkna bidrag med hänsyn till utbudsansvaret ger en mer likvärdig resursfördelning mellan enskilda och kommunala huvudmän.",
+        "Villkorade belopp för resursskolor kan till en början leda till fler överklaganden, men på sikt till färre."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och fördelning efter behov. En skolpeng som varierar efter elevernas förutsättningar och som beaktar kommunens ansvar för att erbjuda utbildning till alla passar den tanken om gemensamma, utjämnande lösningar."
+    }
+  }
 }

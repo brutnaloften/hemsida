@@ -60,5 +60,88 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "0c95cbbe54c4bb68",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en 15-årsgräns för sociala medier som fungerar i praktiken. Utredningen föreslår en ny lag där barn inte får ha inloggad tillgång till sociala medier före det år de fyller 15 år. Plattformarna ska se till att gränsen följs, och det finns inget straff för barn eller föräldrar. Vårdnadshavare ska inte kunna samtycka till tillgång för barn under gränsen. Det är ett förslag från utredningen, och regeringen har gett utredningen tid till den 31 december 2026 för det återstående arbetet.",
+      "affected": [
+        {
+          "group": "Barn under 15 år",
+          "text": "Enligt utredningens förslag får barn inte ha inloggad tillgång till sociala medier före det år de fyller 15 år, och barn som redan har konton omfattas också.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Vårdnadshavare",
+          "text": "Vårdnadshavare ska enligt förslaget inte kunna samtycka till att barn under gränsen får tillgång, och det finns inget straff för föräldrar om barnet använder sociala medier.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Plattformsföretag",
+          "text": "Det är de som äger de sociala medierna som ska se till att åldersgränsen fungerar, bland annat för barn som redan har konton.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Influencers och organisationer som når barn",
+          "text": "Influencers med unga följare kan få lägre räckvidd och lägre värde i samarbeten. Medier, organisationer, kommuner och regioner som når barn via sociala medier kan behöva hitta andra vägar.",
+          "cites": ["HEB335"]
+        }
+      ],
+      "cites": ["HEB335", "HEB1123"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i direktivet från oktober 2025 att barns tid på sociala medier är mycket omfattande. Där står att 91 procent av 13 till 18 åringarna använder dem dagligen och att algoritmer och beroendeframkallande funktioner kan leda till överanvändning. Utredningen drar slutsatsen att en gräns behövs.",
+          "quote": {
+            "text": "Det finns alltså tydligt stöd i forskningen för att det med barns användning av sociala medier följer betydande risker. Utredningens bedömning är också att övervägande skäl talar för att införa en åldersgräns för tillgång till sociala medier.",
+            "source": "HEB335",
+            "by": "Utredningen i delbetänkandet"
+          }
+        },
+        "negative": {
+          "text": "Regeringen skriver i direktivet att en åldersgräns kan begränsa barns yttrande- och informationsfrihet. Den påpekar också att plattformar som Tiktok, Snapchat och Instagram inte är etablerade i Sverige och därför inte lyder under svensk jurisdiktion, vilket gör en gräns svår att få efterlevd. Utredningen varnar själv för överdrivna förväntningar.",
+          "quote": {
+            "text": "Utredningen vill i denna del inledningsvis betona att en åldersgräns för sociala medier aldrig kan vara ett svar på alla de risker som följer med barns internetanvändning.",
+            "source": "HEB335",
+            "by": "Utredningen i delbetänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB335",
+      "figures": [
+        {
+          "value": "3,4",
+          "unit": "miljoner kronor",
+          "text": "Utredningen bedömer att Post- och telestyrelsens anslag bör tillföras detta belopp för år 2028.",
+          "quote": "bedömer utredningen att PTS förvaltningsanslag (utgiftsområde 22, anslag 2:1 Post- och telestyrelsen) bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+        },
+        {
+          "value": "1,7",
+          "unit": "miljoner kronor",
+          "text": "Utredningen bedömer att Post- och telestyrelsen bör få detta belopp från och med 2029.",
+          "quote": "bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+        },
+        {
+          "value": "1,2",
+          "unit": "miljoner kronor",
+          "text": "Utredningen bedömer att Mediemyndighetens anslag bör tillföras detta belopp från och med 2028.",
+          "quote": "bör tillföras 1,2 miljoner kronor från och med år 2028 och framåt för att finansiera de kostnader vid myndigheten"
+        }
+      ],
+      "notes": [
+        "Utredningen räknar med att tillsynen i huvudsak sker i andra medlemsstater eller av EU-kommissionen, och att Post- och telestyrelsen får ta emot ärenden och lämna dem vidare.",
+        "Influencers med många följare under 15 år kan få lägre räckvidd, färre visningar och lägre värde i kommersiella samarbeten, men analysen säger att kostnaden är svår att uppskatta.",
+        "Medier, organisationer, kommuner och regioner som når barn via sociala medier kan behöva alternativa sätt att nå dem, vilket kan kosta något.",
+        "Utredningen skriver att en åldersgräns eventuellt kan påverka flickors hälsa särskilt positivt, eftersom flickor påverkas särskilt negativt av sociala medier."
+      ]
+    }
+  }
 }

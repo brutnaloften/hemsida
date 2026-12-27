@@ -40,5 +40,27 @@
       "relevance": "partial",
       "note": "Riksdagen avvecklar Utbetalningsmyndighetens system med transaktionskonto, vilket regeringen beskriver som en renodling av den myndighetens verksamhet. Beslutet gäller en myndighet och bygger på en proposition från förra mandatperioden."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "9e8ea2ceaedee350",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Sverigedemokraterna vill renodla myndigheternas uppdrag, så att mer av skattepengarna går till kärnverksamheten. Riksdagen har antagit regeringens förslag att upphäva lagen om transaktionskonto vid Utbetalningsmyndigheten, med start den 1 januari 2027. Regeringen beskriver det som en renodling av just den myndigheten till kärnuppgiften att förebygga, förhindra och upptäcka felaktiga utbetalningar.",
+      "affected": [
+        {
+          "group": "Utbetalningsmyndigheten",
+          "text": "Myndighetens system med transaktionskonto avvecklas från den 1 januari 2027, och regeringen beskriver det som en renodling till kärnuppgiften att förebygga, förhindra och upptäcka felaktiga utbetalningar.",
+          "cites": ["HE01FiU7"]
+        },
+        {
+          "group": "Skattebetalare",
+          "text": "Regeringen bedömer att myndigheternas kostnader för att avveckla systemet blir lägre än om systemet med transaktionskonto hade införts.",
+          "cites": ["HE01FiU7"]
+        }
+      ],
+      "cites": ["valmanifest-2026-sd", "HE01FiU7"]
+    }
+  }
 }

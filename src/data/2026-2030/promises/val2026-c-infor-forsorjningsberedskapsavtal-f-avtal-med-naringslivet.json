@@ -48,5 +48,77 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "6ebbb74ec25930c5",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att staten ska teckna särskilda avtal med företag, så kallade F-avtal, så att viktiga varor och tjänster levereras i kris och krig. Små företag ska inte missgynnas. Utredningen beskriver att myndigheter kan teckna sådana avtal, och att 24 beredskapsmyndigheter i december 2025 fick i uppdrag att identifiera behov av avtal och vid behov teckna dem.",
+      "affected": [
+        {
+          "group": "Företag",
+          "text": "Företag som levererar varor och tjänster som samhället behöver i kris kan få särskilda avtal med beredskapsmyndigheter.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Små och medelstora företag",
+          "text": "Utredningen föreslår att små och medelstora företag med samhällsviktig verksamhet kan ansöka om ersättning för att delta i myndigheters utbildningar och övningar.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Beredskapsmyndigheter",
+          "text": "24 centrala beredskapsmyndigheter har i uppdrag att bedöma behovet av avtal med företag och vid behov teckna dem.",
+          "cites": ["HEB368"]
+        }
+      ],
+      "cites": ["HEB368", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Utredningen om privat-offentlig samverkan för totalförsvaret, som kom i december 2026, tar upp avtal med företag som en beredskapsåtgärd för att kunna upprätthålla försörjningen av varor och tjänster vid kris och höjd beredskap. Det går i samma riktning som löftet om avtal med näringslivet.",
+          "quote": {
+            "text": "Samtliga beredskapsmyndigheter ska arbeta systematiskt med försörjningsberedskap. En möjlig beredskapsåtgärd är att teckna särskilda avtal med företag för att kunna upprätthålla försörjningen av varor och tjänster som är nödvändiga vid fredstida kriser och höjd beredskap.",
+            "source": "HEB368",
+            "by": "Utredningen (SOU 2026:68)"
+          }
+        },
+        "negative": {
+          "text": "Utredningen från december 2026 behandlar avtal med företag som en möjlig beredskapsåtgärd och gäller därmed bara en del av löftet om F-avtal med näringslivet. Den skriver att ansvars- och riskdelningen mellan stat och företag behöver fastställas när avtalen utformas.",
+          "quote": {
+            "text": "finansieringsprinciperna kommer att prövas och till del utvecklas i detta arbete med att utforma olika avtal då det behöver fastställas hur ansvars- och riskdelningen ser ut mellan det offentliga och det enskilda företaget.",
+            "source": "HEB368",
+            "by": "Utredningen (SOU 2026:68)"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB368",
+      "figures": [
+        {
+          "value": "11",
+          "unit": "miljoner kronor per år",
+          "text": "Bedömd kostnad för ersättning till små och medelstora företag för deltagande i utbildningar och övningar, inklusive administration.",
+          "quote": "Bedömd kostnad: 11 miljoner kronor per år, varav 10 miljoner kronor är kostnad för ersättningen och 1 miljon kronor är kostnad för administration."
+        },
+        {
+          "value": "20",
+          "unit": "miljoner kronor per år",
+          "text": "Bedömd kostnad för att stärka Upphandlingsmyndighetens stöd till upphandlingar, inköp och avtal inom försörjningsberedskapen.",
+          "quote": "Bedömd kostnad: 20 miljoner kronor per år."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att förslagen kan ge ett mer robust och motståndskraftigt näringsliv, vilket den kallar positiva konsekvenser för företagen.",
+        "Utredningen skriver att åtgärderna bör vidtas skyndsamt, eftersom det är brådskande att involvera näringslivet i totalförsvaret.",
+        "Om förslagen inte genomförs riskerar totalförsvarets förmåga att utvecklas långsammare och med mindre involvering av näringslivet.",
+        "Utredningen bedömer att arbetet med försörjningsanalyser och avtal kan synliggöra nya behov av statliga insatser och medel inom civilt försvar."
+      ]
+    }
+  }
 }

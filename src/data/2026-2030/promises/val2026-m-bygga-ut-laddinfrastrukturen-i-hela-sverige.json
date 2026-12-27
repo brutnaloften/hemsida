@@ -59,5 +59,18 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "24155fdf6ea6e4dd",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Regeringen föreslår i budgetpropositionen för 2027 ett högre anslag för laddinfrastruktur än de 605 miljoner kronor som gäller 2026. Ökningen genomför förändringar som redan var beräknade tidigare, så anslaget ligger på den nivå som var beräknad när löftet gavs. Propositionen innehåller därmed ingen ny utbyggnad av laddinfrastrukturen jämfört med det läget."
+        }
+      }
+    }
+  }
 }

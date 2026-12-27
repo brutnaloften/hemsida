@@ -48,5 +48,81 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "f4bb48fe748f659e",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att staten ska ta ett tydligare ansvar för luftburen sjukvård, så att en ambulanshelikopter finns tillgänglig i hela landet när det är bråttom. Utredningen om flygplatser föreslår att staten får större kontroll över flygplatssystemet, med 19 statliga flygplatser och 27 beredskapsflygplatser. Den bedömer också att 50-60 platser kan behöva landningsprocedurer för helikopter.",
+      "affected": [
+        {
+          "group": "Invånare på landsbygden",
+          "text": "Valmanifestet beskriver att avstånden till akutsjukvård ökar på landsbygden, och löftet gäller att ambulanshelikopter ska finnas tillgänglig i hela landet.",
+          "cites": ["valmanifest-2026-c"]
+        },
+        {
+          "group": "Kommuner och regioner som äger flygplatser",
+          "text": "Utredningen föreslår fortsatt driftstöd till icke-statliga flygplatser, motsvarande 75 procent av driftunderskottet, och en anmälningsplikt för dem.",
+          "cites": ["HEB360"]
+        },
+        {
+          "group": "Statliga flygplatser",
+          "text": "Utredningen föreslår att det statliga flygplatsutbudet utökas med nio nya flygplatser och att statligt stöd kan uppgå till 100 procent av driftunderskottet.",
+          "cites": ["HEB360"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB360"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Utredningen om Sveriges flygplatser, som lämnades den 30 september 2026, tar upp flygplatsernas roll för sjukvårdens flygtransporter. Utredaren beskriver nätverket av flygplatser som en förutsättning för att ambulans- och sjukvårdsflyg ska nå hela landet, och föreslår ökad statlig rådighet över flygplatssystemet.",
+          "quote": {
+            "text": "Flygplatser kan fungera som logistiska nav för sjuktransporter så att sjukvårds- och ambulansflyg når hela lan- det snabbare.",
+            "source": "HEB360",
+            "by": "Utredaren i SOU 2026:60"
+          }
+        },
+        "negative": {
+          "text": "Utredningen från september 2026 gäller i första hand de statliga flygplatserna, deras ägande, organisering och finansiering. Den tar upp sjuktransporter med flyg som en del av flygplatsernas roll, men löftet gäller ett tydligare statligt ansvar för själva den luftburna sjukvården.",
+          "quote": {
+            "text": "utvärdera modeller och principer för ägande, organisering och finansiering av de statliga flygplatserna och utifrån utvärderingen redovisa förslag som bidrar till ökad konkurrenskraft och lång- siktig ekonomisk hållbarhet för de statliga flygplatserna",
+            "source": "HEB360",
+            "by": "Uppdraget till utredningen enligt SOU 2026:60"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB360",
+      "figures": [
+        {
+          "value": "1,5-2,0",
+          "unit": "miljoner kronor per plats",
+          "text": "Utredningens bedömda etablerings- och investeringskostnad för helikopterflygplatser med landningsprocedurer av typen PinS.",
+          "quote": "När det gäller helikopterflygplatser med PinS-procedurer (8.12) så är bedömningen att etablerings- och investeringskostnaden upp- går kring 1,5-2,0 miljoner kronor per plats."
+        },
+        {
+          "value": "50-60",
+          "unit": "platser",
+          "text": "Antalet platser som uppskattningsvis kan behöva få landningsprocedurer för helikopter.",
+          "quote": "Det kan uppskattningsvis handla om 50-60 platser som skulle kunna behöva få en sådan funk- tionalitet."
+        },
+        {
+          "value": "100",
+          "unit": "miljoner kronor",
+          "text": "Utredningens bedömning av de samlade kostnaderna och statsbidraget för helikopterplatserna.",
+          "quote": "kan uppgå till cirka 100 miljoner kronor. Driftkostnaderna uppskattas till cirka 50 tusen kronor per plats och år."
+        }
+      ],
+      "notes": [
+        "Utredningen uppskattar driftkostnaden för helikopterplatserna till cirka 50 tusen kronor per plats och år.",
+        "Utredningen bedömer att fler statliga flygplatser bidrar till redundans och ett robustare flygplatsnät."
+      ]
+    }
+  }
 }

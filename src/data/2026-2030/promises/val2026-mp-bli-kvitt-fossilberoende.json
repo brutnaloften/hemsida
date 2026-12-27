@@ -50,5 +50,27 @@
       "relevance": "partial",
       "note": "Utredaren ska föreslå åtgärder för svensk sjöfarts konkurrenskraft och klimatomställning, men inga konkreta förslag om skatter och socialavgifter, med redovisning senast den 29 oktober 2027."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "720853523bfe2178",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är ett mål för hela energi- och klimatpolitiken. Miljöpartiet vill att Sverige ska sluta vara beroende av fossila bränslen, genom att göra hållbara alternativ billigare och bättre och fossila alternativ dyrare, och att landet ska försörja sig själv med förnybar energi. Löftet anger inga nivåer eller årtal. Regeringen har gett två utredningar i uppdrag att föreslå åtgärder för industrin och för sjöfarten.",
+      "affected": [
+        {
+          "group": "Industrin",
+          "text": "Industriutredningen ska se över stöden för omställning och analysera hur klimatkontrakt kan stödja industrin, med redovisning senast den 15 november 2027.",
+          "cites": ["HEB1112"]
+        },
+        {
+          "group": "Sjöfarten",
+          "text": "Sjöfartsutredningen ska analysera förutsättningarna för sjöfartens klimatomställning och behovet av nya eller ändrade stöd, med redovisning senast den 29 oktober 2027.",
+          "cites": ["HEB1122"]
+        }
+      ],
+      "cites": ["valmanifest-2026-mp", "HEB1112", "HEB1122"]
+    }
+  }
 }

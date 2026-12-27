@@ -48,5 +48,71 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "d174b845058d1017",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att regeringen ska införa ett fallskärmstak i offentlig sektor, alltså en gräns för vad som betalas ut när någon lämnar en hög post. Regeringen har gett en utredare i uppdrag att föreslå ett avgångsvederlag i högst två år för myndighetschefer, i stället för dagens inkomstgaranti och avgångsvederlag. Uppdraget gäller bara myndighetschefer.",
+      "affected": [
+        {
+          "group": "Myndighetschefer",
+          "text": "Utredaren ska föreslå att dagens inkomstgaranti och avgångsvederlag ersätts av ett avgångsvederlag i högst två år när anställningen upphör i förtid.",
+          "cites": ["HEB1115"]
+        },
+        {
+          "group": "Regeringen",
+          "text": "Regeringen är arbetsgivare för myndighetscheferna och beslutar om att entlediga dem. Utredaren ska redovisa hur nya villkor påverkar regeringens handläggning när anställningar avslutas i förtid.",
+          "cites": ["HEB1115"]
+        },
+        {
+          "group": "Statens tjänstepensionsverk",
+          "text": "Utredaren ska utgå från att Statens tjänstepensionsverk fortsatt administrerar och betalar ut avgångsförmåner för myndighetschefer.",
+          "cites": ["HEB1115"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB1115"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Moderaterna skriver i sitt valmanifest att offentlig sektor ska vara ett föredöme när det gäller att hushålla med skattepengar. Ett fallskärmstak lyfts fram som en del av arbetet med att frigöra resurser till andra reformer utan höjd skatt.",
+          "quote": {
+            "text": "Det offentliga ska alltid vara ett föredöme i fråga om att hushålla med medborgarnas pengar. Moderaterna vill därför införa ett fallskärmstak i offentlig sektor samt avskaffa den så kallade elefantkyrkogården i Regeringskansliet.",
+            "source": "valmanifest-2026-m",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Regeringen påminner i ett utredningsdirektiv om att konstitutionsutskottet har sett dagens regler som ett skydd för myndighetschefers självständighet. Direktivet kräver också att förslagen ska beakta effekter på chefernas oberoende och på hur attraktiva jobben är.",
+          "quote": {
+            "text": "Konstitutionsutskottet har understrukit att den gällande ordningen för att skilja eller förflytta en myndighetschef från anställningen syftar till att säkerställa myndigheternas och deras chefers självständighet.",
+            "source": "HEB1115",
+            "by": "Regeringen i direktivet, med hänvisning till konstitutionsutskottet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 3 september 2026 om ett utredningsdirektiv om avgångsvillkor för myndighetschefer. Utredaren ska ta fram en reglering där dagens inkomstgaranti och avgångsvederlag ersätts av ett avgångsvederlag i högst två år.",
+          "quote": {
+            "text": "analysera och föreslå hur en reglering skulle kunna utformas som innebär att nuvarande system med inkomstgaranti respektive avgångsvederlag ersätts av ett avgångsvederlag i högst två år vid anställningens upphörande i förtid och vid anställningstidens utgång",
+            "source": "HEB1115",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller offentlig sektor i stort, men direktivet gäller en avgränsad grupp: chefer för förvaltningsmyndigheter under regeringen. Utredaren ska dessutom utforma förslagen så att regeringens handlingsfrihet inte inskränks jämfört med i dag.",
+          "quote": {
+            "text": "Uppdraget i dessa kommittédirektiv omfattar chefer för förvaltnings-myndigheter som lyder direkt under regeringen, som har en tidsbegränsad anställning och som regeringen anställer och lönesätter.",
+            "source": "HEB1115",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    }
+  }
 }

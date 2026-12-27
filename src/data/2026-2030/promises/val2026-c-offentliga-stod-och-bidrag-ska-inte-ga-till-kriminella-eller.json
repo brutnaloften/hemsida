@@ -58,5 +58,111 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "35e8edfe1c590f87",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att offentliga stöd och bidrag inte ska gå till kriminella eller antidemokratiska aktörer. Regeringen har gett en utredare i uppdrag att föreslå ägar- och ledningsprövning och fler sanktioner i yrkeshögskolan. En statlig utredning föreslår tillstånd och ägar- och ledningsprövning för privata vårdgivare. Förslagen rör alltså två områden: yrkeshögskolan och hälso- och sjukvården.",
+      "affected": [
+        {
+          "group": "Utbildningsanordnare i yrkeshögskolan",
+          "text": "Regeringen vill att utredaren föreslår hur anordnarna och deras ägare och ledning ska kunna kontrolleras ytterligare; enskilda anordnare är ungefär 65 procent av alla anordnare.",
+          "cites": ["HEB1121"]
+        },
+        {
+          "group": "Privata vårdgivare",
+          "text": "Utredningen föreslår att en privat vårdgivare ska ha tillstånd av IVO för att bedriva hälso- och sjukvård och att ägarna och ledningen ska prövas.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Myndigheten för yrkeshögskolan",
+          "text": "Utredaren ska föreslå fler sanktionsmöjligheter och verktyg för myndigheten, som i dag har begränsade möjligheter att kontrollera enskilda anordnare.",
+          "cites": ["HEB1121"]
+        },
+        {
+          "group": "IVO",
+          "text": "Enligt utredningen ska IVO pröva tillstånd och ägar- och ledningskrets och kunna återkalla tillstånd, vilket enligt utredningen kräver resursförstärkning.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Regionerna",
+          "text": "Utredningen föreslår att regionerna ska få en ny möjlighet att sätta ned ersättningen vid kvalitetsbrister hos taxeanslutna verksamheter.",
+          "cites": ["HEB361"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB1121", "HEB361"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i sitt valmanifest att skattepengar ska skyddas från kriminella och att kontrollerna ska skärpas. Partiet kopplar det till att organiserad brottslighet drivs av pengar och att skattepengar missbrukas när kriminella tjänar på bedrägerier och välfärdsbrott.",
+          "quote": {
+            "text": "Offentliga stöd och bidrag ska inte gå till krimi- nella eller antidemokratiska aktörer. Kontroller- na ska skärpas så att pengarna går till rätt ända- mål.",
+            "source": "valmanifest-2026-c",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Strängare kontroll av vilka som får offentliga medel kostar något för enskilda. Utredningen om patientsäkerhet i hälso- och sjukvården medger att en kontroll i misstankeregistret vid ägar- och ledningsprövning är ett ingrepp i den personliga integriteten, även om den anser att ingreppet kan motiveras.",
+          "quote": {
+            "text": "intresset av att motverka att kriminella aktörer bedriver hälso- och sjukvårdsverk- samheter och får tillgång till allmänna medel väger så tungt att det motiverar det intrång i enskildas personliga integritet som en kontroll i misstankeregistret vid en ägar- och ledningsprövning innebär.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav i september 2026 en särskild utredare i uppdrag att föreslå ägar- och ledningsprövning, fler sanktioner och bättre uppföljning av statsbidraget till yrkeshögskolan. I oktober 2026 föreslog en statlig utredning tillstånd och ägar- och ledningsprövning för privata vårdgivare, för att stänga ute oseriösa och kriminella aktörer.",
+          "quote": {
+            "text": "Det behövs en prövning av de enskilda fysiska eller juridiska personer som äger eller driver utbildningarna inom yrkeshögskolan för att förhindra kriminella eller på annat sätt olämpliga aktörer att verka inom yrkeshögskolan.",
+            "source": "HEB1121",
+            "by": "Regeringen i kommittédirektivet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller offentliga stöd och bidrag i allmänhet och nämner även antidemokratiska aktörer. Direktivet gäller statsbidraget till yrkeshögskolan och utredningen hälso- och sjukvården, och utredningen anger själv en gräns för vad tillståndsprövningen når.",
+          "quote": {
+            "text": "Utredningen bedömer emellertid att införande av tillståndskrav för att bedriva estetisk verksamhet utgör en effektiv och ändamåls- enlig åtgärd, även om tillståndsprövningen inte kommer att fånga upp samtliga oseriösa och kriminella aktörer i branschen.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB361",
+      "figures": [
+        {
+          "value": "100–500",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningen uppskattar att besparingarna hos regionerna kan bli så stora om felaktiga utbetalningar minskar med 10–25 procent.",
+          "quote": "Om dessa som en följd av förslagen skulle minska hos regionerna med 10–25 procent, kan besparingarna uppgå till mellan 100–500 miljoner kronor årligen."
+        },
+        {
+          "value": "10 000",
+          "unit": "kronor per person",
+          "text": "Utredningen föreslår denna avgift för varje person som ska träda in i ägar- och ledningskretsen.",
+          "quote": "Tillstånd ska sökas till sådana förändringar och avgiften föreslås uppgå till 10 000 kronor för varje person som ska träda in i kretsen."
+        },
+        {
+          "value": "50,3",
+          "unit": "mdkr",
+          "text": "Så mycket köpte regionerna privat hälso- och sjukvård för under 2025, vilket är det som förslagen avser att skydda mot felaktiga utbetalningar.",
+          "quote": "Under 2025 köpte regionerna privat hälso- och sjukvård för 50,3 miljarder kronor."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att förslagen inte kan förhindra alla felaktiga utbetalningar och beskriver besparingarna som uppskattningar.",
+        "Utredningen bedömer att IVO behöver resursförstärkningar motsvarande ett tjugotal medarbetare, cirka 20 miljoner kronor permanent.",
+        "Utredningen bedömer att tillstånd blir en förutsättning för offentlig finansiering, så att även de mest oseriösa och kriminella aktörerna får små möjligheter att utnyttja systemet.",
+        "Socialstyrelsen kan behöva nya föreskrifter, och utredningen bedömer att kostnaden på 5–7 miljoner kronor kan finansieras inom befintligt anslag."
+      ]
+    }
+  }
 }

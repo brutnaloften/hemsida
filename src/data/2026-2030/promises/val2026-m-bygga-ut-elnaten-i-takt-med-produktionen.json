@@ -59,5 +59,35 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "2ffdc453947c194f",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet betyder att elnäten ska byggas ut så att de följer med när elproduktionen växer. I budgetpropositionen för 2027 föreslår regeringen att riksdagen godkänner Svenska kraftnäts plan för transmissionsnätet 2027–2029. Planen omfattar investeringar på 67 550 miljoner kronor, varav 20 800 miljoner kronor 2027. Investeringarna ökar under perioden och avser både nybyggnation och reinvesteringar av äldre anläggningar.",
+      "affected": [
+        {
+          "group": "Elproducenter och kunder som ansluts",
+          "text": "Ny produktion och ny förbrukning ansluts till transmissionsnätet; 2025 var det 651 MW ny produktion och 343 MW ny förbrukning.",
+          "cites": ["HE031d23"]
+        },
+        {
+          "group": "Svenska kraftnät",
+          "text": "Affärsverket har redovisat investeringsplanen för 2027–2029 som regeringen föreslår att riksdagen godkänner.",
+          "cites": ["HE031d23"]
+        }
+      ],
+      "cites": ["HE031d23", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Planen som regeringen vill ha godkänd gäller transmissionsnätet och utrustning för elektronisk kommunikation, alltså Svenska kraftnäts del av elnäten. Regeringen skriver att investeringsvolymen avser både nybyggnation och reinvesteringar av äldre anläggningar, så inte hela summan går till utbyggnad."
+        }
+      }
+    }
+  }
 }

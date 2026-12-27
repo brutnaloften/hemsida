@@ -50,5 +50,74 @@
       "relevance": "partial",
       "note": "Riksdagen antog slutligt grundlagsändringen, som tillåter att medborgarskapet fråntas i två fall: oriktiga uppgifter vid förvärvet och brott som allvarligt skadar Sveriges vitala intressen."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "62a68d84392cfc0b",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att fler fall ska kunna leda till att en naturaliserad svensk medborgare med medborgarskap i ett annat land förlorar det svenska medborgarskapet. Regeringen föreslog en ändring i regeringsformen, och riksdagen antog den slutligt. Den gör det möjligt att i vanlig lag bestämma att medborgarskapet fråntas den som fått det genom oriktiga eller vilseledande uppgifter, eller som dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen fråntar ingen medborgarskapet i sig, och våldsbrott räcker enligt propositionen inte ensamt.",
+      "affected": [
+        {
+          "group": "Medborgare med dubbelt medborgarskap",
+          "text": "Grundlagsändringen gör det möjligt att i lag föreskriva att svenskt medborgarskap fråntas den som också är medborgare i en annan stat, så att ingen blir statslös.",
+          "cites": ["HD0378", "HE01KU9"]
+        },
+        {
+          "group": "Personer som fått medborgarskap på felaktiga grunder",
+          "text": "Den som fått medborgarskapet genom oriktiga eller vilseledande uppgifter eller annat otillbörligt handlande kan omfattas av en framtida lag, medan beslut om medborgarskap tidigare aldrig gick att ompröva.",
+          "cites": ["HD0378", "HE01KU9"]
+        },
+        {
+          "group": "Personer dömda för allvarliga brott",
+          "text": "Den som dömts för brott som allvarligt skadar Sveriges vitala intressen, till exempel spioneri, terroristbrott eller viss systemhotande brottslighet i kriminella nätverk, kan omfattas av en framtida lag.",
+          "cites": ["HD0378"]
+        },
+        {
+          "group": "Barn",
+          "text": "Propositionen säger att en framtida lag kan få konsekvenser för barn, och Vänsterpartiet ifrågasätter att barn ska kunna förlora medborgarskapet på grund av föräldrarnas uppgifter.",
+          "cites": ["HD0378", "HE01KU9"]
+        }
+      ],
+      "cites": ["valmanifest-2026-sd", "HD0378", "HE01KU9"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att Danmark, Finland och Norge har regler som låter ett medborgarskap fråntas vid viss allvarlig brottslighet. Enhetliga regler i Europa minskar enligt regeringen risken att terrorister eller andra grovt kriminella ser Sverige som en tillflyktsort.",
+          "quote": {
+            "text": "Regeringen kan, med anledning av vissa remissinstansers mer principiella invändningar mot förslaget, konstatera att Sverige vid en internationell jämförelse är ett av få länder där grundlag hindrar fråntagande av medborgarskap på grund av brott.",
+            "source": "HD0378",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Vänsterpartiet skriver i ett särskilt yttrande att olika starka medborgarskap riskerar att dra isär samhället och att regeringen inte har lämnat några tungt vägande skäl för en så omfattande inskränkning. Centerpartiet varnar i sitt yttrande för oklara gränser i regeringens formulering.",
+          "quote": {
+            "text": "Detta uttryck är inte tillräckligt väl avgränsat och öppnar upp för en bredare tillämpning än vad som avses.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (C) i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD0378",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+        "Enligt propositionen medför förslagen inga konsekvenser för brottsligheten eller det brottsförebyggande arbetet.",
+        "Om en vanlig lag om fråntagande av medborgarskap införs kan det enligt regeringen få ekonomiska och andra konsekvenser, till exempel för barn eller utifrån Sveriges internationella åtaganden.",
+        "Regeringen skriver att konsekvenserna av en sådan lag får bedömas när ett förslag till lagstiftning läggs fram."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid individens rättigheter och vid gränser för statens makt. Att grundlagen ändras så att medborgarskapet kan fråntas i vissa fall flyttar en sådan gräns, och det gör frågan om hur snävt de fallen avgränsas i lag central.",
+      "conservatism": "Den som utgår från ordning och gemenskap kan se medborgarskapet som ett förhållande med rättigheter och skyldigheter mellan medborgaren och staten. Då kan grov brottslighet mot samhället ses som ett brott mot den gemenskap som medborgarskapet bygger på."
+    }
+  }
 }

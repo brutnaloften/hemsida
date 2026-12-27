@@ -63,57 +63,57 @@
   ],
   "analysis": {
     "basis": "0ac397613c2ac917",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet är att straffen för sexualbrott och andra brott som allvarligt kränker människor ska vara höga. Grov våldtäkt hade redan fått ett högsta straff på tolv års fängelse den 1 augusti 2026, före löftet. Efter löftet har regeringen gett en utredning i uppdrag att se över skyddet mot våldtäkt och straffskalorna för fridskränkning, olaga förföljelse och hedersförtryck. Regeringen har också föreslagit ett nytt brott, olaga nyttjande av tjänst, med upp till fyra års fängelse.",
+      "text": "Löftet är att straffen för sexualbrott och andra grova kränkningar ska vara höga. Sedan den 1 augusti 2026, före löftet, är maxstraffet för grov våldtäkt tolv år. Regeringen har sedan gett en utredare i uppdrag att se över skyddet mot våldtäkt och sexuella övergrepp och straffskalorna för vissa närliggande brott. Riksdagen har också antagit ett nytt brott, olaga nyttjande av tjänst, med fängelse i högst fyra år. Det gäller den som nyttjar en tjänst utförd av ett offer för människohandel. Ingen straffskala för sexualbrott är ändrad jämfört med läget när löftet gavs.",
       "affected": [
         {
-          "group": "Brottsoffer",
-          "text": "De som utsätts för sexualbrott, våld och människohandel är de som straffen och skyddet ska gälla, och regeringen vill att utredningen ser över skyddet mot våldtäkt och sexuella övergrepp.",
-          "cites": ["valmanifest-2026-mp", "HEB1113"]
+          "group": "Offer för människohandel",
+          "text": "Det nya brottet ska minska efterfrågan på exploaterad arbetskraft, och regeringen bedömer att det kan skydda dem som utsätts för människohandel och människoexploatering.",
+          "cites": ["HD03313"]
         },
         {
           "group": "Kvinnor och flickor",
-          "text": "Av de 7 292 våldtäktsbrott som anmäldes 2025 mot personer över 15 år avsåg 93 procent kvinnor eller flickor.",
+          "text": "Utredningen om skyddet mot våldtäkt gäller en grupp som utsätts mest: 93 procent av de 7 292 våldtäktsbrotten mot personer över 15 år som anmäldes 2025 riktades mot kvinnor eller flickor.",
           "cites": ["HEB1113"]
         },
         {
-          "group": "Den som köper tjänster av utnyttjade personer",
-          "text": "Den som nyttjar en tjänst som utförs av ett offer för människohandel eller människoexploatering kan enligt förslaget straffas med fängelse i högst fyra år, och även försök ska vara straffbart.",
-          "cites": ["HD03313", "HE01JuU9"]
+          "group": "Kommuner",
+          "text": "Regeringen bedömer att kommunerna kan få högre kostnader om fler brottsoffer upptäcks, jämfört med läget utan det nya brottet, men att de inte behöver tillföras medel för det.",
+          "cites": ["HD03313"]
         },
         {
-          "group": "Domstolarna",
-          "text": "Domstolarna får fler mål med det nya brottet, och regeringen bedömer att kostnaden ryms inom deras anslag.",
+          "group": "Domstolar",
+          "text": "Domstolarna får fler mål med det nya brottet, och regeringen bedömer att kostnaden ryms inom deras befintliga anslag.",
           "cites": ["HD03313"]
         },
         {
           "group": "Jämställdhetsmyndigheten",
-          "text": "Myndigheten får en ny uppgift som nationell kontaktpunkt för att slussa brottsoffer för människohandel vidare mellan EU-länder.",
-          "cites": ["HE01JuU9", "HD03313"]
+          "text": "Myndigheten får uppgiften att vara nationell kontaktpunkt för att flytta brottsoffer för människohandel mellan EU-länder, och får behandla personuppgifter för det.",
+          "cites": ["HD03313", "HE01JuU9"]
         }
       ],
-      "cites": ["valmanifest-2026-mp", "HEB1113", "HD03313"]
+      "cites": ["valmanifest-2026-mp", "HEB1113", "HD03313", "HE01JuU9"]
     },
     "perspectives": {
       "by": "ai",
       "promise": {
         "positive": {
-          "text": "Regeringen skriver i direktivet från september 2026 att ett starkt och effektivt straffrättsligt skydd är en förutsättning för att förebygga och bekämpa sexualbrott. Partiet skriver i sitt valmanifest att höga straff ska gå hand i hand med stöd, hjälp och upprättelse för brottsoffer.",
+          "text": "Regeringen skriver i ett direktiv från september 2026 att ett starkt straffrättsligt skydd är en förutsättning för att förebygga sexualbrott. Den anger att 7 292 våldtäktsbrott mot personer över 15 år anmäldes 2025. Miljöpartiet skriver i sitt valmanifest att höga straff ska gå hand i hand med stöd och upprättelse för brottsoffer.",
           "quote": {
-            "text": "Att förebygga och bekämpa sexualbrott förutsätter bl.a. att det straffrättsliga skyddet är starkt och effektivt. Det straffrättsliga skyddet mot sexuella kränkningar är också en viktig del i det större arbetet mot mäns våld mot kvinnor.",
+            "text": "Att förebygga och bekämpa sexualbrott förutsätter bl.a. att det straffrättsliga skyddet är starkt och effektivt.",
             "source": "HEB1113",
             "by": "Regeringen i direktivet"
           }
         },
         "negative": {
-          "text": "Regeringen skriver i direktivet att en tidigare utredning bedömde straffskalan för grov fridskränkning som ändamålsenlig och att regeringen själv ansåg att den inte borde ändras. Den dåvarande regeringen ifrågasatte också om en kommittés förslag om ett nytt, synnerligen grovt våldtäktsbrott med minst sex års fängelse skulle ge mer än marginella effekter.",
+          "text": "Regeringen skriver i ett direktiv att tidigare förslag om strängare straffnivåer har mötts av invändningar. En tidigare regering bedömde att en ny, högre svårighetsgrad för grov våldtäkt knappast skulle ge mer än små effekter. Straffskalan för grov fridskränkning ansågs vara ändamålsenlig som den var.",
           "quote": {
-            "text": "där den nuvarande straffskalan ansågs vara ändamålsenligt utformad. Regeringen instämde i att straffskalan inte borde ändras",
+            "text": "Den dåvarande regeringen ansåg dock att det föreslagna minimistraffet om sex års fängelse, i förening med de kvalifikationsgrunder som föreslogs av kommittén, gjorde att det kunde ifrågasättas om förslaget skulle medföra annat än marginella effekter.",
             "source": "HEB1113",
-            "by": "Regeringen i direktivet"
+            "by": "Regeringen i direktivet, om en tidigare regerings bedömning"
           }
         }
       }
@@ -121,20 +121,26 @@
     "effects": {
       "by": "ai",
       "doc": "HD03313",
-      "figures": [],
+      "figures": [
+        {
+          "value": "2 100 000",
+          "unit": "kr för 2027",
+          "text": "Anslaget Rättsliga biträden m.m. beräknas öka med detta belopp för 2027 på grund av det nya brottet.",
+          "quote": "I budgetpropositionen för 2026 beräknas anslaget öka med 2 100 000 kr för 2027 och 2 200 000 kr från och med 2028."
+        },
+        {
+          "value": "2 200 000",
+          "unit": "kr per år från och med 2028",
+          "text": "Anslaget Rättsliga biträden m.m. beräknas öka med detta belopp från och med 2028.",
+          "quote": "I budgetpropositionen för 2026 beräknas anslaget öka med 2 100 000 kr för 2027 och 2 200 000 kr från och med 2028."
+        }
+      ],
       "notes": [
-        "Propositionen bedömer att förslaget leder till fler förundersökningar, men att antalet åtal och fällande domar kan bli relativt lågt, eftersom det är svårt att bevisa att den som nyttjar tjänsten visste att den utfördes av ett offer.",
-        "Domstolarna får fler mål, som troligen blir mer omfattande än genomsnittet. Regeringen bedömer att kostnadsökningen ryms inom befintliga anslag.",
-        "Regeringen bedömer att brottet kan minska efterfrågan på exploaterad arbetskraft och därmed antalet som utsätts för människohandel. Om fler offer upptäcks kan kommunernas kostnader öka, men det bedöms inte kräva extra medel.",
-        "Förslaget bedöms kunna ge ett sundare företagsklimat, och kostnaderna för företag och myndigheter att ta fram rutiner bedöms bli begränsade."
+        "Regeringen bedömer att få personer kommer att dömas för det nya brottet på grund av bevissvårigheter, men att förslaget leder till fler förundersökningar.",
+        "Kostnadsökningen för domstolarna bedöms rymmas inom deras befintliga anslag.",
+        "Regeringen bedömer att det nya brottet kan minska efterfrågan på exploaterad arbetskraft och minska antalet som utsätts för människohandel.",
+        "Kostnaderna för rättsväsendets övriga myndigheter kan öka till följd av fler förundersökningar, brottsmisstankar och lagföringar."
       ]
-    },
-    "ideology": {
-      "by": "ai",
-      "liberalism": "En liberal läsning lägger vikt vid att straff skyddar människors integritet och frihet från kränkningar, och ett nytt brott kan ses som ett sådant skydd. Spänningen är att varje nytt straffbud griper in i den enskildes frihet och kräver tydlig bevisning.",
-      "conservatism": "Den som utgår från konservativa tankar kan värdera att samhället med straff markerar att vissa kränkningar är oacceptabla, och att straffet står i proportion till brottets allvar. Spänningen är att ett straffbud med få fällande domar kan bli mer symboliskt än verksamt.",
-      "socialism": "En socialistisk läsning kan värdera att straffen riktas mot den som utnyttjar människor i utsatta lägen, till exempel offer för människohandel. Den kan samtidigt fråga om höga straff räcker utan stöd till brottsoffer, stark välfärd och förebyggande insatser.",
-      "ecologism": "En ekologistisk läsning kan värdera att trygghet och värdighet för alla människor är grunden för ett hållbart samhälle, och att ett nytt brott kan minska efterfrågan som driver exploatering. Spänningen är att straff verkar först efter skadan, medan en helhetssyn söker orsakerna."
     }
   }
 }

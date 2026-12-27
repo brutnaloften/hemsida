@@ -40,5 +40,32 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "da9dcecdcd7de830",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att arbetet mot mäns våld mot kvinnor ska få högre prioritet i Regeringskansliet och hos berörda myndigheter. Regeringen har i direktivet gett en särskild utredare i uppdrag att se över myndigheternas arbete med att förebygga och bekämpa sådant våld och identifiera brister i skyddsnätet. Utredaren ska redovisa senast den 3 september 2029.",
+      "affected": [
+        {
+          "group": "Våldsutsatta kvinnor",
+          "text": "Översynen ska bedöma om skyddsnätet och de åtgärder som är avsedda att förhindra våld mot kvinnor och våld i nära relationer fungerar i praktiken.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Socialtjänsten och rättsväsendets myndigheter",
+          "text": "Socialtjänsten och myndigheterna i rättskedjan beskrivs som centrala aktörer, och utredaren ska beskriva konsekvenserna för berörda myndigheter särskilt.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Hälso- och sjukvården",
+          "text": "Hälso- och sjukvården och tandvården nämns som aktörer med en viktig roll för att identifiera utsatta personer och våldsutövare.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["HEB1113", "valmanifest-2026-s"]
+    }
+  }
 }

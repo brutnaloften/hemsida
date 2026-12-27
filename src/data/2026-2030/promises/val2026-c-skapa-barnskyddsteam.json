@@ -58,5 +58,83 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "9ec7c9ea46450763",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att skola, socialtjänst, polis och vård ska samarbeta tätt i barnskyddsteam, kunna dela information och arbeta efter gemensamma arbetssätt. Regeringen har gett en utredare i uppdrag att se över samverkan och informationsutbyte för att förebygga våldsdåd i skolmiljöer. En promemoria föreslår att samverkansformen skola, socialtjänst, polis och fritid vidareutvecklas så att regionen vid behov också deltar.",
+      "affected": [
+        {
+          "group": "Barn och unga",
+          "text": "Promemorian menar att tidigare samordnat stöd kan hjälpa barn och unga som är i eller på väg in i kriminalitet och som har psykisk ohälsa.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Kommuner och regioner",
+          "text": "Promemorian föreslår stimulansmedel och stöd till regionerna, och den säger att förslagen inte ger kommuner och regioner några nya skyldigheter.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Skola, socialtjänst, polis och vård",
+          "text": "Utredaren ska sammanställa hur dessa aktörer samverkar och utbyter information för att förebygga våldsdåd i skolmiljöer.",
+          "cites": ["HEB1105"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB1105", "HEB418"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav den 3 september 2026 en särskild utredare i uppdrag att sammanställa hur myndigheter arbetar med samverkan och informationsutbyte för att förebygga allvarliga våldsdåd i skolmiljöer. Skola, socialtjänst, polis och vård ingår bland de aktörer som uppdraget gäller.",
+          "quote": {
+            "text": "Förmågan att identifiera och analysera riskfaktorer är beroende av en fungerande samverkan och informationsöverföring mellan bl.a. hälso- och sjukvården, socialtjänsten, verksamheter inom skolväsendet och brottsbekämpande myndigheter på såväl nationell, regional som kommunal nivå.",
+            "source": "HEB1105",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet gäller förebyggande av våldsdåd i skolmiljöer, vilket är smalare än löftets barnskyddsteam för barn i riskzon för kriminalitet. Promemorian föreslår att den befintliga samverkansformen skola, socialtjänst, polis och fritid utvecklas och att regionen deltar vid behov, alltså inte ett nytt team.",
+          "quote": {
+            "text": "Samverkansformen skola, socialtjänst, polis och fritid (SSPF) bör vidareutvecklas genom att vid behov inkludera regionen (R). Regeringen föreslås ge Socialstyrelsen och Brottsförebyggande rådet (Brå) i uppdrag att ta fram rekommendationer för när det bedöms lämpligt att regionen deltar i SSPF.",
+            "source": "HEB418",
+            "by": "Utredningen i promemorian"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB418",
+      "figures": [
+        {
+          "value": "354",
+          "unit": "miljoner kronor",
+          "text": "Beräknad engångskostnad för staten 2027–2029 om förslagen genomförs.",
+          "quote": "Om förslagen genomförs beräknas staten få en engångskostnad på 354 miljoner kronor för bl.a. utvecklings-, implementerings- och uppföljningskostnader år 2027–2029."
+        },
+        {
+          "value": "4",
+          "unit": "miljoner kronor per år",
+          "text": "Beräknade ökade löpande kostnader för staten.",
+          "quote": "Vidare beräknas staten få ökade löpande kostnader om 4 miljoner kronor per år."
+        },
+        {
+          "value": "100",
+          "unit": "miljoner kronor",
+          "text": "Bedömd omfattning av stimulansmedlen till regionerna och Socialstyrelsens uppdrag.",
+          "quote": "Omfattningen av stimulansmedlen bedöms uppgå till totalt 100 miljoner kronor och inkluderar både medel till regionerna samt medel för Socialstyrelsens uppdrag."
+        }
+      ],
+      "notes": [
+        "Analysen bedömer att förslagen på sikt kan ge minskade kostnader för kommuner, regioner och andra aktörer genom tidigt samordnat stöd.",
+        "Analysen bedömer att förslagen inte innebär någon ny skyldighet för kommuner och regioner och inte begränsar det kommunala självstyret.",
+        "Analysen bedömer att förslagen kan ge positiva konsekvenser ur ett barnrättsligt perspektiv.",
+        "Analysen bedömer att en konsultationsfunktion kan ge en mer sammanhållen vårdkedja, med besparingar i tid och resurser."
+      ]
+    }
+  }
 }

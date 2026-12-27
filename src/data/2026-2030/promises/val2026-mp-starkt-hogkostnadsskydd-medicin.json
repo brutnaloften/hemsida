@@ -42,32 +42,37 @@
     }
   ],
   "analysis": {
-    "basis": "806fa6a839f7030c",
-    "date": "2026-12-26",
+    "basis": "877f7d6f31225297",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet gäller högkostnadsskyddet för läkemedel, alltså taket för hur mycket en person själv betalar för sina mediciner. Egenavgiften i skyddet höjdes den 1 juli 2025. I budgetmotionen för 2027 föreslår Miljöpartiet 3 miljarder kronor extra till läkemedelsförmånerna för att återställa reglerna till hur de såg ut före den dagen.",
+      "text": "Löftet gäller högkostnadsskyddet för läkemedel, alltså taket för vad en patient betalar själv. Egenavgiften höjdes den 1 juli 2025 och gäller fortfarande. Miljöpartiet föreslog 3 000 miljoner kronor för att gå tillbaka till reglerna före det datumet. Riksdagen avslog det, så skyddet är i budgeten för 2027 detsamma som när löftet gavs.",
       "affected": [
         {
-          "group": "Personer som behöver läkemedel",
-          "text": "Löftet syftar till att människor ska ha råd med sina mediciner, och egenavgiften i högkostnadsskyddet är det som de själva betalar.",
-          "cites": ["valmanifest-2026-mp", "HE01SoU1"]
+          "group": "Regioner",
+          "text": "Miljöpartiets förslag innebar att staten skulle ersätta regionerna för de lägre egenavgifterna. Riksdagen avslog förslaget, så ersättningen följer den nuvarande egenavgiften från den 1 juli 2025.",
+          "cites": ["HE01SoU1"]
         },
         {
-          "group": "Regionerna",
-          "text": "Miljöpartiets motion lägger pengarna på anslaget för att ersätta regionerna för de lägre egenavgifterna.",
-          "cites": ["HE01SoU1"]
+          "group": "Hushåll",
+          "text": "Valmanifestet nämner hushåll som har svårt att klara vardagen och vill att människor ska ha råd med sina mediciner. Egenavgiften är oförändrad jämfört med läget när löftet gavs, eftersom reglerna från den 1 juli 2025 ligger kvar.",
+          "cites": ["valmanifest-2026-mp", "HE01SoU1"]
         }
       ],
-      "cites": ["valmanifest-2026-mp", "HE01SoU1"]
+      "cites": ["HE01SoU1", "valmanifest-2026-mp"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Miljöpartiet föreslog i en motion till budgeten för 2027 att anslaget för läkemedelsförmånerna skulle ökas med 3 000 000 000 kronor jämfört med regeringens förslag, för att återställa högkostnadsskyddet till reglerna före den 1 juli 2025. Riksdagen avslog motionen, så egenavgiften ligger kvar på samma nivå som när löftet gavs."
+        }
+      }
     },
     "ideology": {
       "by": "ai",
-      "liberalism": "En liberal läsning lägger vikt vid att människor ska kunna hämta ut nödvändig medicin utan att kostnaden stoppar dem, och ser värde i en lägre egenavgift. Samtidigt kan den fråga hur stora statliga utgifter för läkemedelsförmånerna bör vara.",
-      "conservatism": "Den som utgår från konservatism kan värdera att samhället ger trygghet åt sjuka och att vardagen blir förutsägbar för hushållen. Samtidigt kan hen peka på försiktighet med statens utgifter och fråga om en så stor satsning går att bära över tid.",
-      "socialism": "En socialistisk läsning lägger vikt vid att tillgången till mediciner inte ska bero på hur mycket pengar någon har, och att gemensamma resurser jämnar ut skillnader. Samtidigt kan den fråga om en lägre egenavgift når dem som har det svårast.",
-      "ecologism": "Den som utgår från ekologism kan värdera en välfärd där människors hälsa och grundläggande behov tryggas som del av ett hållbart samhälle. Samtidigt kan hen fråga hur ökade utgifter vägs mot andra gemensamma mål, till exempel klimatomställningen."
+      "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och gemensamma lösningar i vården. Den kan se ett lägre tak för egenavgiften som ett sätt att fördela kostnaderna så att människor har råd med sina mediciner, oavsett hur mycket pengar de har."
     }
   }
 }

@@ -58,5 +58,93 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "6c56c35d0a1a8272",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att regeringen ska genomföra andra färdigutredda förslag som gör tillståndsprocesser snabbare, utöver miljöbalksreformen och snabbspåren. Ett exempel är en statlig utredning om vattendirektivet från den 16 december 2026. Den föreslår att en kommun eller verksamhetsutövare inför en prövning kan begära uppdaterade uppgifter om vattnets status. Den föreslår också att den nya Miljöprövningsmyndigheten i vissa fall får besluta om ett mindre strängt miljökvalitetsmål för en vattenförekomst.",
+      "affected": [
+        {
+          "group": "Verksamhetsutövare",
+          "text": "Företag och andra som söker tillstånd kan enligt utredningens förslag begära uppdaterade statusuppgifter och en prövning av om ett vattens miljökvalitetsmål kan anpassas inför tillståndsbeslutet.",
+          "cites": ["HEB370"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna får enligt förslaget möjlighet att begära uppdaterade uppgifter inför planläggning och tillstånd, och ett krav på regelbunden översyn av verksamheter med påverkan på vattenmiljön ger dem ökat resursbehov.",
+          "cites": ["HEB370", "HEB370d2"]
+        },
+        {
+          "group": "Havs- och vattenmyndigheten",
+          "text": "Myndigheten tar enligt utredningen över en del av arbetet från länsstyrelserna, bland annat samordningen på nationell nivå, och får ett ökat resursbehov.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Länsstyrelser",
+          "text": "De länsstyrelser som i dag är vattenmyndigheter fortsätter samordna arbetet i vattendistrikten, men en del av deras arbete flyttas enligt förslaget till Havs- och vattenmyndigheten.",
+          "cites": ["HEB370", "HEB370d2"]
+        },
+        {
+          "group": "Mark- och miljödomstolarna",
+          "text": "Domstolarna får enligt utredningen ett minskat resursbehov när omprövningen av vissa vattenkraftsverksamheter flyttas till Miljöprövningsmyndigheten, men nya överklagandemöjligheter ger dem också nya mål.",
+          "cites": ["HEB370d2"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB370", "HEB370d2"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Den 16 december 2026, efter att löftet gavs, lade en statlig utredning fram sitt betänkande om hur vattendirektivet genomförs i Sverige. Utredningen föreslår bland annat att den nya miljöprövningsmyndigheten ska kunna besluta om ett mindre strängt miljökvalitetsmål för en vattenförekomst. Det är ett steg mot enklare tillståndsprövning.",
+          "quote": {
+            "text": "Vi ser att behovet av föreslagna ändringar är stort. Vi noterar också att det finns skäl för att genomföra föreslagna förändringar så fort som möjligt, bland annat med anledning av de tider för uppnående av miljökvalitetsmålen som gäller enligt unionsrätten.",
+            "source": "HEB370",
+            "by": "Utredningen i sammanfattningen"
+          }
+        },
+        "negative": {
+          "text": "Betänkandet gäller bara tillståndsprövning som rör vattendirektivet, alltså en del av det löftet om andra färdigutredda förslag omfattar. Utredningen anger också att den i vissa delar avstått från att lämna skarpa författningsförslag, eftersom det finns andra myndighetsuppdrag.",
+          "quote": {
+            "text": "I syfte att undvika konkurrerande författningsförslag i samma frågor har vår utgångspunkt därutöver varit att inte lämna skarpa författningsförslag i de delar det finns pågående myndighetsuppdrag med tydlig koppling till frågorna i detta betänkande.",
+            "source": "HEB370d2",
+            "by": "Utredningen i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB370d2",
+      "figures": [
+        {
+          "value": "17,5",
+          "unit": "miljoner kronor per år",
+          "text": "Nedre delen av det belopp som utredningen bedömer behöver tillskjutas varje år för förslagen.",
+          "quote": "behöver sammantaget resurser på mellan 17,5 och 21 miljoner kronor per år tillskjutas."
+        },
+        {
+          "value": "21",
+          "unit": "miljoner kronor per år",
+          "text": "Övre delen av samma belopp som utredningen bedömer behöver tillskjutas varje år.",
+          "quote": "behöver sammantaget resurser på mellan 17,5 och 21 miljoner kronor per år tillskjutas."
+        },
+        {
+          "value": "54",
+          "unit": "årsarbetskrafter",
+          "text": "Utredningens bedömda ökade resursbehov för myndigheten som får nya uppgifter.",
+          "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att handläggningen vid den nya miljöprövningsmyndigheten troligen blir effektivare och går på kortare tid än vid mark- och miljödomstolarna, särskilt i granskningsspåret.",
+        "Finansieringen bör i huvudsak ske genom omfördelning av medel mellan länsstyrelserna och Havs- och vattenmyndigheten samt mellan domstolarna och den nya myndigheten.",
+        "Förslaget om regelbunden översyn av verksamheter med påverkan på vattenmiljön ger kommunerna ett ökat resursbehov.",
+        "Förslagen för länsstyrelserna ger enligt utredningen ett sammantaget minskat resursbehov."
+      ]
+    }
+  }
 }

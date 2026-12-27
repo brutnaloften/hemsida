@@ -48,5 +48,68 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "a5e1daf52194a753",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att en ambulanshelikopter ska finnas tillgänglig i hela landet när varje minut räknas. I valmanifestet vill Centerpartiet ge staten ett tydligare ansvar för den luftburna sjukvården. Utredningen om Sveriges flygplatser beskriver också helikopterflygplatser, alltså platser där helikoptrar kan landa. Det är ett förslag från utredningen.",
+      "affected": [
+        {
+          "group": "Boende på landsbygden",
+          "text": "Valmanifestet beskriver att tillgången till vård skiljer sig kraftigt mellan stad och land och att avstånden till akutsjukvård ökar, och löftet riktar sig till dem som bor utanför storstäderna.",
+          "cites": ["valmanifest-2026-c"]
+        },
+        {
+          "group": "Staten",
+          "text": "Valmanifestet vill att staten får ett tydligare ansvar för den luftburna sjukvården.",
+          "cites": ["valmanifest-2026-c"]
+        },
+        {
+          "group": "Ägare till icke-statliga flygplatser",
+          "text": "Utredningen skriver att kommuner och privata bolag i dag kan besluta om nedläggning av flygplatser, och föreslår bland annat driftstöd och en anmälningsplikt för dessa ägare.",
+          "cites": ["HEB360"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB360"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Utredningens lagförslag säger att det statliga flygplatsutbudet ska säkerställa tillgänglighet i hela landet, men det gäller flygplatser och interregional och internationell tillgänglighet. Löftet gäller att ambulanshelikopter ska finnas tillgänglig i hela landet."
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB360",
+      "figures": [
+        {
+          "value": "1,5-2,0",
+          "unit": "miljoner kronor per plats",
+          "text": "Utredningens bedömda kostnad för att etablera och investera i en helikopterflygplats med PinS-procedurer.",
+          "quote": "När det gäller helikopterflygplatser med PinS-procedurer (8.12) så är bedömningen att etablerings- och investeringskostnaden upp- går kring 1,5-2,0 miljoner kronor per plats."
+        },
+        {
+          "value": "50-60",
+          "unit": "platser",
+          "text": "Så många platser uppskattar utredningen kan behöva få funktionen för helikopterflygplatser.",
+          "quote": "Det kan uppskattningsvis handla om 50-60 platser som skulle kunna behöva få en sådan funk- tionalitet."
+        },
+        {
+          "value": "50",
+          "unit": "tusen kronor per plats och år",
+          "text": "Utredningens uppskattade driftkostnad för varje helikopterflygplats.",
+          "quote": "Driftkostnaderna uppskattas till cirka 50 tusen kronor per plats och år."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att de samlade kostnaderna och statsbidraget för helikopterflygplatserna kan uppgå till cirka 100 miljoner kronor.",
+        "Utredningen bedömer att fler statliga flygplatser bidrar till redundans och ett robustare flygplatsnät."
+      ]
+    }
+  }
 }

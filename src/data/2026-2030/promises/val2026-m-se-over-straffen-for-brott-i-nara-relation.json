@@ -48,5 +48,27 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "aea44ba010d0a765",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att straffen för brott i nära relation ska ses över, vilket står i valmanifestet tillsammans med förslaget om dubbla straff för grova kvinnofridsbrott. I september 2026 gav regeringen en särskild utredare i uppdrag att se över arbetet mot mäns våld mot kvinnor och våld i nära relationer. Uppdraget ska redovisas senast den 3 september 2029.",
+      "affected": [
+        {
+          "group": "Våldsutsatta kvinnor",
+          "text": "Direktivet gäller mäns våld mot kvinnor och våld i nära relationer, och utredaren ska se över hur lagstiftningen och myndigheternas åtgärder fungerar för dem som utsätts.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Myndigheter",
+          "text": "Utredaren ska granska socialtjänstens, Polismyndighetens, åklagarnas, domstolarnas och Kriminalvårdens ansvar för att förebygga och förhindra sådant våld.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB1113"]
+    }
+  }
 }

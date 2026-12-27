@@ -40,5 +40,48 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "8e1ba7f5951e0134",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Socialdemokraterna lovar i sitt valprogram att skärpa straffen för samhällsfarliga brott, till exempel rekrytering av barn, synnerligen grova ekonomiska brott och kvinnofridskränkning. Den 3 september 2026 gav regeringen en utredare i uppdrag att överväga om straffskalan för grov kvinnofridskränkning ska ändras. Skalan är lägst ett och högst sex års fängelse, och den nivån gällde också när löftet gavs. Uppdraget ändrar alltså ingen straffnivå. Det gäller dessutom bara kvinnofridskränkning, inte de andra brotten i löftet.",
+      "affected": [
+        {
+          "group": "Våldsutsatta kvinnor",
+          "text": "Utredaren ska redovisa vad en eventuell ändring av straffskalorna betyder för stödet och skyddet till brottsoffer, jämfört med de straffskalor som gäller nu.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Domstolar",
+          "text": "Domstolarna avgör brottmål när åtal väcks och dömer i dag inom straffskalan för grov kvinnofridskränkning, som är lägst ett och högst sex års fängelse.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HEB1113"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Socialdemokraterna skriver i sitt valprogram att straffen för samhällsfarliga brott ska skärpas, och nämner rekrytering av barn, synnerligen grova ekonomiska brott och kvinnofridskränkning. Partiet kopplar skärpningen till mer resurser och fler poliser, och vill att sexual- och våldsbrott ska straffas hårdare än idag.",
+          "quote": {
+            "text": "Polis och rättsväsende ska fortsätta förstärkas med mer resurser, fler poliser och omfattande befogenheter samtidigt som vi skärper straffen för samhällsfarliga brott som tex rekrytering av barn, synnerligen grova ekonomiska brott, samt kvinno- fridskränkning.",
+            "source": "valmanifest-2026-s",
+            "by": "Partiets valprogram"
+          }
+        },
+        "negative": {
+          "text": "Regeringen skriver i ett direktiv att straffskalan för grov kvinnofridskränkning redan är ett till sex års fängelse, efter att minimistraffet höjdes från nio månader till ett år i januari 2022. Regeringen instämde i tidigare propositioner i att straffskalan inte borde ändras.",
+          "quote": {
+            "text": "Maximistraffet för brotten har därefter varit föremål för en översyn såväl i betänkandet En effektivare kontaktförbudslagstiftning - ett utökat skydd för utsatta personer (SOU 2024:13) som i betänkandet En straffreform (SOU 2025:66), där den nuvarande straffskalan ansågs vara ändamålsenligt utformad.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    }
+  }
 }

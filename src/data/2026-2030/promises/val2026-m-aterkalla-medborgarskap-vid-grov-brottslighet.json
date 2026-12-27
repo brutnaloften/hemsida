@@ -58,5 +58,86 @@
       "relevance": "partial",
       "note": "Riksdagen antog slutligt grundlagsändringen, som tillåter att medborgarskapet fråntas i två fall: oriktiga uppgifter vid förvärvet och brott som allvarligt skadar Sveriges vitala intressen."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "1bb8ff4f49b25eb1",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att svenskt medborgarskap ska kunna återkallas för den som också är medborgare i ett annat land och som dömts för grov brottslighet. Riksdagen antog i november 2026 slutligt en ändring i regeringsformen som gör det möjligt att i lag bestämma att medborgarskapet fråntas den som även är medborgare i en annan stat och som fått medborgarskapet genom oriktiga eller vilseledande uppgifter, eller som dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen tar inte själv ifrån någon medborgarskapet. Det krävs en särskild lag.",
+      "affected": [
+        {
+          "group": "Personer med dubbla medborgarskap",
+          "text": "Grundlagsändringen gör det möjligt att i lag föreskriva att medborgarskapet fråntas den som är medborgare i en annan stat och som fått det genom oriktiga uppgifter eller dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+          "cites": ["HE01KU9", "HD0378"]
+        },
+        {
+          "group": "Personer med enbart svenskt medborgarskap",
+          "text": "Regeringen skriver att medborgarskapet endast ska kunna fråntas den som även är medborgare i en annan stat, så att ingen blir statslös.",
+          "cites": ["HD0378"]
+        },
+        {
+          "group": "Barn",
+          "text": "Propositionen nämner att en lag om fråntagande av medborgarskap kan få konsekvenser för barn, och Vänsterpartiets särskilda yttrande tar upp barn som kan bli av med medborgarskapet på grund av uppgifter som föräldrarna lämnat.",
+          "cites": ["HD0378", "HE01KU9"]
+        }
+      ],
+      "cites": ["HD0378", "HE01KU9", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen vill att Sverige ska kunna fråntas medborgarskap från dubbla medborgare som dömts för allvarlig brottslighet mot landet. Den pekar på att Danmark, Finland och Norge redan har sådana regler, och att Sverige annars kan locka grovt kriminella personer.",
+          "quote": {
+            "text": "Det faktum att många länder i Europa numera har regler om återkallelse av medborgarskap talar för att det även i Sverige bör finnas en sådan möjlighet. Det är en klar fördel om reglerna är enhetliga, inte minst därför att det i annat fall finns en risk för att terrorister eller andra grovt kriminella personer ser Sverige som en lämplig tillflyktsort.",
+            "source": "HD0378",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Vänsterpartiet menar att regeringen inte har lämnat tungt vägande skäl för en så stor inskränkning i medborgarskapsskyddet. Partiet varnar för att medborgarskapet inte längre blir lika för alla. Miljöpartiet kallar förslaget alltför långtgående och pekar på risken för en farlig normförskjutning.",
+          "quote": {
+            "text": "Regeringens förslag öppnar dock upp för olika tolkningar och olika starka medborgarskap, vilket riskerar att dra isär samhället ytterligare.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (V) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Riksdagen beslutade slutligt i november 2026 en ändring i regeringsformen. Den gör det möjligt att i lag föreskriva att en person som också är medborgare i ett annat land fråntas sitt svenska medborgarskap efter en dom för brott som allvarligt skadar Sveriges vitala intressen. Ändringen träder i kraft den 1 januari 2027.",
+          "quote": {
+            "text": "Förslaget innebär vidare att det ska bli möjligt att meddela föreskrifter om att det svenska medborgarskapet ska fråntas den som är medborgare i en annan stat och som har förvärvat medborgarskapet genom oriktiga eller vilseledande uppgifter eller genom annat otillbörligt handlande, eller som har dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+            "source": "HE01KU9",
+            "by": "Utskottet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Grundlagsändringen tar inte själv ifrån någon medborgarskapet, utan det krävs en lag som föreskriver det. Den gäller dömda för brott som allvarligt skadar Sveriges vitala intressen och alltså inte dömda för grov brottslighet i allmänhet, som löftet säger.",
+          "quote": {
+            "text": "Andra punkten innebär att det får föreskrivas att medborgarskapet ska fråntas den som har dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+            "source": "HD0378",
+            "by": "Regeringen i propositionens författningskommentar"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD0378",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda och inte har andra samhällsekonomiska konsekvenser.",
+        "Om bestämmelser om fråntagande av medborgarskap införs i vanlig lag kan det enligt propositionen få ekonomiska och andra konsekvenser, till exempel för barn eller utifrån Sveriges internationella åtaganden.",
+        "Propositionen anger att en bedömning av konsekvenserna får göras när ett förslag till sådan lagstiftning lämnas."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid individens rättigheter och vid gränserna för statens makt. Medborgarskapet är i dag skyddat i grundlagen, och ändringen ger staten möjlighet att genom lag ta det ifrån vissa personer med dubbla medborgarskap.",
+      "conservatism": "En konservativ läsning lägger vikt vid medborgarskapet som en gemenskap med ömsesidig lojalitet mellan individ och stat. Den som utgår från det kan se det som rimligt att den som dömts för brott mot Sveriges vitala intressen inte behåller medborgarskapet."
+    }
+  }
 }

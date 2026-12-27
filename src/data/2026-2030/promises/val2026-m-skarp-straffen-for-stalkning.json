@@ -48,5 +48,23 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "2ceb3ebb58059621",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Moderaterna lovar i valmanifestet att skärpa straffen för stalkning, som i lagen heter olaga förföljelse. Regeringen har gett en utredare i uppdrag att ta ställning till om straffskalan för olaga förföljelse ska ändras. Direktivet nämner också en tidigare utredning som föreslog ett nytt grovt brott, grov olaga förföljelse, med fängelse i lägst ett och högst sex år, men ingen ändring av straffskalan för själva grundbrottet.",
+      "cites": ["valmanifest-2026-m", "HEB1113"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Regeringen gav i ett direktiv den 3 september 2026 en utredare i uppdrag att ta ställning till om straffskalan för olaga förföljelse ska ändras. Straffskalan är oförändrad: den har samma nivå som när löftet gavs, och direktivet i sig sänker eller höjer den inte."
+        }
+      }
+    }
+  }
 }

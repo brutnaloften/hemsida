@@ -48,5 +48,69 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "5908875d47678472",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller infrastrukturen bakom public service, främst marknäten för radio och tv, som det statliga bolaget Teracom äger och driver. Utredningen föreslår att det bör övervägas att ändra Teracoms uppdrag, så att det inte längre hänger på att programföretagen efterfrågar sändning. Utredningen vill också att en avveckling av tv-sändningarna i marknätet utreds.",
+      "affected": [
+        {
+          "group": "Teracom",
+          "text": "Utredningen vill att bolagets samhällsuppdrag ändras till att upprätthålla marknätens infrastruktur och serviceorganisation, och att ägandet eller verksamhetsformen undersöks närmare.",
+          "cites": ["HEB364"]
+        },
+        {
+          "group": "Public service-företagen",
+          "text": "SR, SVT och UR använder marknätet för sina sändningar, och utredningen föreslår att frågan om att avveckla tv-sändningarna i marknätet utreds.",
+          "cites": ["HEB364"]
+        },
+        {
+          "group": "Aktörer inom totalförsvaret",
+          "text": "Försvarsmakten, Luftfartsverket och Myndigheten för civilt försvar använder marknätens infrastruktur och serviceorganisation, och utredningen lyfter deras behov i beredskapen.",
+          "cites": ["HEB364"]
+        },
+        {
+          "group": "Tv-tittare som inte är digitalt inkluderade",
+          "text": "Äldre och andra som inte är digitalt inkluderade skulle behöva särskilda insatser för att fortsatt kunna ta emot tv om tv-sändningarna i marknätet avvecklas.",
+          "cites": ["HEB364"]
+        }
+      ],
+      "cites": ["HEB364", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Efter att löftet gavs lämnade en statlig utredning i oktober 2026 sitt betänkande om marknäten för radio och tv. Den föreslår att regeringen överväger att ändra Teracoms samhällsuppdrag, så att uppdraget inte längre beror på efterfrågan från programföretagen.",
+          "quote": {
+            "text": "Utredningen bedömer därför att det bör övervägas att ändra Teracoms samhällsuppdrag till att upprätthålla och tillhandahålla infrastrukturen som byggts upp för marknäten för radio och tv samt den befintliga serviceorganisationen som är utbredd i hela landet.",
+            "source": "HEB364",
+            "by": "Utredningen i SOU 2026:64"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller både marknät och digitalt, men utredningens förslag rör marknäten för radio och tv. Utredningen rekommenderar dessutom inte statligt anslag för att finansiera samhällsuppdraget, vilket är ett av de alternativ som den prövade för att stärka marknätens roll i totalförsvaret.",
+          "quote": {
+            "text": "Av dessa skäl har utredningen valt att inte rekommendera anslag som ett sätt att löpande finansiera kostnader för samhällsuppdraget, varken till public service-företagen eller till Teracom.",
+            "source": "HEB364",
+            "by": "Utredningen i SOU 2026:64"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB364",
+      "figures": [],
+      "notes": [
+        "Enligt konsekvensanalysen ger ägaranvisningar för samhällsuppdraget mer tydlighet och transparens för public service-företagen och andra kunder, och kan ge en grund för prisförhandling.",
+        "Analysen bedömer att ett annat ägande eller en överlåtelse till en myndighet kan ge ökad kostnadseffektivitet, stordriftsfördelar och bättre riskspridning, eller ökad statlig kontroll. Den gör ingen fördjupad analys av konsekvenserna och föreslår närmare undersökning.",
+        "Analysen anger att eventuella besparingar från ett förändrat ägande kan frigöra medel som public service kan fördela om till andra distributionsformer.",
+        "Analysen bedömer att en utredning om avveckling av tv i marknätet är positiv för SVT och Teracom, som får tid att förbereda sig. Den noterar oro bland övriga kunder för att priserna kan påverkas."
+      ]
+    }
+  }
 }

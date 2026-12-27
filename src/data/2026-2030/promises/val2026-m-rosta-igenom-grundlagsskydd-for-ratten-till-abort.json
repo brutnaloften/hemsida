@@ -68,5 +68,84 @@
       "relevance": "full",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "17bb8d8b6bc01a50",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att riksdagen ska anta förslaget om att skriva in rätten till abort i grundlagen. Regeringsformen får en ny bestämmelse: den som är gravid har rätt att avbryta sin graviditet enligt bestämmelser som meddelas i lag. Närmare regler finns alltså kvar i vanlig lag, i dag abortlagen. Riksdagen antog ändringen slutligt, och den träder i kraft den 1 januari 2027.",
+      "affected": [
+        {
+          "group": "Gravida",
+          "text": "Den som är gravid får en grundlagsfäst rätt att avbryta sin graviditet enligt bestämmelser som meddelas i lag.",
+          "cites": ["sfs-2026-1894", "HD0378"]
+        },
+        {
+          "group": "Utländska medborgare",
+          "text": "För andra än svenska medborgare i riket får lag göra särskilda begränsningar i rätten att avbryta en graviditet.",
+          "cites": ["sfs-2026-1894", "HE01KU9"]
+        },
+        {
+          "group": "Riksdagen som lagstiftare",
+          "text": "Riksdagen får inte utforma lagstiftningen så att rätten till abort blir enbart formell eller närmast illusorisk, enligt propositionen.",
+          "cites": ["HD0378"]
+        }
+      ],
+      "cites": ["HD0378", "HE01KU9", "sfs-2026-1894", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att aborträtten har starkt folkligt stöd och att alla riksdagspartier står bakom abortlagstiftningen. Den vill att rätten förs in i regeringsformen som en ny grundläggande fri- och rättighet, så att den får ett starkare skydd än i vanlig lag.",
+          "quote": {
+            "text": "Rätten till abort och de intressen som den skyddar är av så stor betydelse att rättigheten bör komma till uttryck i grundlag.",
+            "source": "HD0378",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Centerpartiet välkomnar grundlagsskyddet men skriver i ett särskilt yttrande att det blir tunt. Bestämmelsen hänvisar till vanlig lag, som riksdagen kan ändra med enkel majoritet, och därför skyddar den enligt partiet inte mot omfattande inskränkningar.",
+          "quote": {
+            "text": "Jag välkomnar ansatsen men anser att den föreslagna bestämmelsen egentligen är otillräcklig. Den föreslagna grundlagsbestämmelsen hänvisar endast till bestämmelser i vanlig lag, dvs. abortlagen.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (C) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Riksdagen beslutade slutligt den 11 november 2026 att föra in rätten till abort i regeringsformen. Lagen utfärdades den 19 november 2026 och ger i 2 kap. 13 § den som är gravid rätt att avbryta sin graviditet. Den börjar gälla den 1 januari 2027.",
+          "quote": {
+            "text": "Förslaget innebär att rätten till abort införs i regeringsformen som en ny grundläggande fri- och rättighet.",
+            "source": "HE01KU9",
+            "by": "Utskottet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Den nya lagen säger att rätten gäller enligt bestämmelser som meddelas i lag, och 2 kap. 25 § tar upp rätten att avbryta en graviditet bland de rättigheter som lagen får begränsa särskilt för andra än svenska medborgare. Skyddet är alltså smalare för den gruppen.",
+          "quote": {
+            "text": "Regeringen har dock valt att föreslå att begränsningar ska få göras genom vanlig lag i fråga om rätten att avbryta en graviditet för andra än svenska medborgare.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (V) i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD0378",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer i propositionen att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+        "Förslagen har enligt propositionen inte heller några andra samhällsekonomiska konsekvenser, till exempel för jämställdheten mellan kvinnor och män."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter gentemot staten. Att rätten att avbryta en graviditet förs in bland de grundläggande fri- och rättigheterna i regeringsformen kan ses som ett skydd för den enskildes rätt att bestämma över sin egen kropp."
+    }
+  }
 }

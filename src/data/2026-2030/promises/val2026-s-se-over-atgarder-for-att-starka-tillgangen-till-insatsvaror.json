@@ -50,5 +50,51 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "966dfc64550b2802",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att se över vilka åtgärder som kan stärka tillgången till insatsvaror, alltså de varor och råvaror som företag och jordbruk behöver i sin produktion. Regeringen föreslår i budgetpropositionen att riksdagen under 2027 ger den rätt att ställa ut kreditgarantier för att säkra tillgången till råvaror, upp till 12 miljarder kronor inklusive tidigare garantier. En statlig utredning har föreslagit bland annat stärkt stöd till offentlig upphandling.",
+      "affected": [
+        {
+          "group": "Företag",
+          "text": "Företag som är beroende av importerade insatsvaror kan, enligt utredningen, få begränsad tillgång till finansiering vid störningar i handeln, och utredningen vill att Exportkreditnämndens mandat i vissa lägen kan utökas.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Kommuner och regioner",
+          "text": "Kommuner och regioner står för runt 80 procent av de offentliga inköpen och berörs därför av förslaget om stärkt stöd till upphandling och inköp.",
+          "cites": ["HEB368"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HE031d26", "HEB368"]
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB368",
+      "figures": [
+        {
+          "value": "20",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens bedömda kostnad för att stärka Upphandlingsmyndighetens roll och det nationella stödet till upphandling, inköp och avtal.",
+          "quote": "Bedömd kostnad: 20 miljoner kronor per år."
+        },
+        {
+          "value": "86",
+          "unit": "miljoner kronor år 3",
+          "text": "Utredningen anger att de bedömda kostnaderna för förslagen med direkta statliga kostnader summerar till detta belopp det tredje året.",
+          "quote": "Ovanstående bedömda kostnader summerar till 49 miljoner kronor år 1, 66 miljoner kronor år 2 och 86 miljoner kronor år 3."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att arbetet med försörjningsanalyser och avtal kommer att synliggöra nya behov av statliga insatser och medel inom civilt försvar.",
+        "Utredningen menar att om förslagen inte genomförs riskerar totalförsvarets förmåga att utvecklas långsammare och med mindre involvering av näringslivet.",
+        "Utredningen anser att åtgärderna bör vidtas skyndsamt och att många förslag kan genomföras omgående.",
+        "Där lagar och förordningar behöver ändras bör konsekvensutredningen göras när skarpa författningsförslag tas fram i eventuella nya utredningar."
+      ]
+    }
+  }
 }

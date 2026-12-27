@@ -58,5 +58,48 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "72efdc4a3c0874a5",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet går ut på att Europa ska minska farliga beroenden inom energi, teknik och livsmedel genom snabbare tillstånd, gemensam upphandling, fler leverantörer och lägre beroende av auktoritära stater. I september 2026 gav regeringen en utredare i uppdrag att se över hur prövningen av gruvkoncessioner enligt minerallagen kan förbättras och hållas samman. I oktober 2026 gav riksdagen regeringen rätt att ingå avtal om beräkningskraft inom en europeisk upphandling av stora beräkningsanläggningar. Sverige kan bidra med upp till 50 miljoner euro under fem år.",
+      "affected": [
+        {
+          "group": "Kommuner och markägare",
+          "text": "Utredaren ska bland annat se över avgifter och ersättningar vid undersökning efter mineral, eftersom många kommuner och markägare berörs av undersökningstillstånd.",
+          "cites": ["HEB1120"]
+        },
+        {
+          "group": "Sökande av gruvtillstånd",
+          "text": "De som ansöker om undersökningstillstånd eller bearbetningskoncession kan få en annan prövningsordning om utredarens förslag leder till ändrade regler, till exempel att prövningen samlas hos Bergsstaten.",
+          "cites": ["HEB1120"]
+        },
+        {
+          "group": "Forskning, näringsliv och offentlig sektor",
+          "text": "Riksdagens beslut syftar till att ge dem tillgång till beräkningskapacitet genom Sveriges deltagande i den europeiska satsningen.",
+          "cites": ["HE01FiU12"]
+        },
+        {
+          "group": "Länsstyrelser",
+          "text": "Bergmästaren har i dag en skyldighet att samråda med länsstyrelsen i koncessionsärenden, och utredaren ska överväga att i stället samla prövningen hos Bergsstaten.",
+          "cites": ["HEB1120"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB1120", "HE01FiU12"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav den 3 september 2026 en utredare i uppdrag att föreslå hur koncessionsprövningen enligt minerallagen kan förbättras och hållas samman, vilket hör till löftet om snabbare tillstånd. Riksdagen bemyndigade i oktober 2026 regeringen att ingå avtal om beräkningskraft i en gemensam europeisk upphandling, med ett svenskt åtagande på upp till 50 miljoner euro under fem år."
+        },
+        "negative": {
+          "text": "Utredarens uppdrag gäller bara prövningen av gruvverksamhet enligt minerallagen, alltså en liten del av tillståndsfrågorna i löftet."
+        }
+      }
+    }
+  }
 }

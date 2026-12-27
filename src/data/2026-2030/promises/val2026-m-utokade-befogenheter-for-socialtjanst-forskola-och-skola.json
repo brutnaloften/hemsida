@@ -58,5 +58,88 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "2cc0c853b3ddd3e0",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att socialtjänst, förskola och skola ska få fler befogenheter och bättre möjligheter att samarbeta kring barn som far illa. I september 2026 gav regeringen en utredare i uppdrag att analysera samverkan mellan bland annat skola, socialtjänst och polis för att förebygga våldsdåd i skolmiljöer. En promemoria föreslår bland annat en konsultationsfunktion för barnpsykiatri i alla regioner. Promemorians förslag ger inga nya skyldigheter för kommuner och regioner.",
+      "affected": [
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialtjänsten är en av de aktörer som utredaren ska föra dialog med, och promemorian föreslår kunskapsstöd och en möjlighet att konsultera barn- och ungdomspsykiatrin.",
+          "cites": ["HEB1105", "HEB418"]
+        },
+        {
+          "group": "Skolan",
+          "text": "Skolan ingår bland de aktörer vars samverkan med socialtjänst och andra utredaren ska analysera, och elevhälsan nämns som en mottagare av konsultativt stöd i promemorian.",
+          "cites": ["HEB1105", "HEB418"]
+        },
+        {
+          "group": "Regionerna",
+          "text": "Promemorian föreslår att regionerna får stimulansmedel för att inrätta eller utveckla konsultativt stöd och att regionen vid behov deltar i samverkansformen mellan skola, socialtjänst, polis och fritid.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Barn och unga",
+          "text": "Promemorian bedömer att förslagen ger barn och unga tidigare insatser och därmed en positiv effekt ur ett barnrättsperspektiv.",
+          "cites": ["HEB418"]
+        }
+      ],
+      "cites": ["HEB1105", "HEB418", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav den 3 september 2026 en utredare i uppdrag att analysera hur skola, socialtjänst, polis och andra aktörer samverkar för att förebygga våldsdåd i skolmiljöer. Samma dag kom en promemoria som föreslår en konsultationsfunktion i samtliga regioner och att samverkansformen skola, socialtjänst, polis och fritid byggs ut med regionen.",
+          "quote": {
+            "text": "Förmågan att identifiera och analysera riskfaktorer är beroende av en fungerande samverkan och informationsöverföring mellan bl.a. hälso- och sjukvården, socialtjänsten, verksamheter inom skolväsendet och brottsbekämpande myndigheter på såväl nationell, regional som kommunal nivå.",
+            "source": "HEB1105",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller också utökade befogenheter för socialtjänst, förskola och skola. Promemorian i september 2026 rör samverkan mellan socialtjänst och barn- och ungdomspsykiatri, och utredningen skriver själv att skolans roll i det brottsförebyggande arbetet låg utanför dess uppdrag.",
+          "quote": {
+            "text": "Delegationen har inte haft i uppdrag att gå närmare in på skolans förutsättningar i det brottsförebyggande arbetet, men genomgående har representanter från både region och kommun lyft skolans viktiga roll.",
+            "source": "HEB418",
+            "by": "Utredningen i promemorian"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB418",
+      "figures": [
+        {
+          "value": "354",
+          "unit": "miljoner kronor",
+          "text": "Statens beräknade engångskostnad för utveckling, implementering och uppföljning åren 2027–2029 om förslagen genomförs.",
+          "quote": "Om förslagen genomförs beräknas staten få en engångskostnad på 354 miljoner kronor för bl.a. utvecklings-, implementerings- och uppföljningskostnader år 2027–2029."
+        },
+        {
+          "value": "4",
+          "unit": "miljoner kronor per år",
+          "text": "Statens beräknade ökade löpande kostnader om förslagen genomförs.",
+          "quote": "Vidare beräknas staten få ökade löpande kostnader om 4 miljoner kronor per år."
+        },
+        {
+          "value": "100",
+          "unit": "miljoner kronor",
+          "text": "Bedömd omfattning av stimulansmedlen till regionerna och Socialstyrelsens uppdrag.",
+          "quote": "Omfattningen av stimulansmedlen bedöms uppgå till totalt 100 miljoner kronor och inkluderar både medel till regionerna samt medel för Socialstyrelsens uppdrag."
+        }
+      ],
+      "notes": [
+        "Analysen säger att ingen av bedömningarna eller förslagen innebär någon ny skyldighet eller bindande krav för kommuner och regioner.",
+        "Förslagen bedöms inte påverka ansvarsfördelningen mellan staten, kommunerna och regionerna och inte inskränka det kommunala självstyret.",
+        "Analysen bedömer att förslagen kan ge samhällsekonomiska vinster genom tidiga och samordnade insatser som minskar behovet av mer omfattande stöd senare.",
+        "Förslagen förväntas ge en positiv effekt för barn och unga, eftersom tidigare insatser kan minska risken för kriminalitet."
+      ]
+    }
+  }
 }

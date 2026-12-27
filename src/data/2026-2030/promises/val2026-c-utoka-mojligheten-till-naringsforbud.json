@@ -48,5 +48,62 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "316bfafff6e1ed3f",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att fler ska kunna få näringsförbud, som en del av arbetet mot välfärdsbrott. I dag kan förbud meddelas främst när någon dömts för brott, eller vid vissa konkurser, obetald skatt och brott mot konkurrenslagen. Regeringen har gett en utredare i uppdrag att ta ställning till om även den som använder illegal arbetskraft i entreprenadkedjor ska kunna få förbud utan brottsdom, och att föreslå det om behovet finns.",
+      "affected": [
+        {
+          "group": "Företag som använder illegal arbetskraft",
+          "text": "Utredaren ska ta ställning till om de kan få näringsförbud utan att ha dömts för brott, vilket inte är möjligt i dag.",
+          "cites": ["HEB1114"]
+        },
+        {
+          "group": "Aktörer i entreprenadkedjor",
+          "text": "Utredaren ska ta ställning till vilka aktörer i kedjan som i så fall ska omfattas av möjligheten till näringsförbud.",
+          "cites": ["HEB1114"]
+        },
+        {
+          "group": "Seriösa företag",
+          "text": "Direktivet beskriver att illegal arbetskraft ger osund konkurrens och försvårar för de seriösa aktörerna.",
+          "cites": ["HEB1114"]
+        },
+        {
+          "group": "Myndigheter",
+          "text": "Utredaren ska ha nära dialog med bland andra Migrationsverket, Arbetsmiljöverket, Skatteverket, Polismyndigheten, Ekobrottsmyndigheten och Åklagarmyndigheten.",
+          "cites": ["HEB1114"]
+        }
+      ],
+      "cites": ["HEB1114", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade i september 2026 ett direktiv till en utredning. Utredaren ska ta ställning till om den som använder illegal arbetskraft i entreprenadförhållanden ska kunna få näringsförbud utan att ha dömts för brott. Idag finns ingen sådan möjlighet, och direktivet pekar på att det skulle utvidga möjligheterna till näringsförbud.",
+          "quote": {
+            "text": "analysera och ta ställning till om den som använder illegal arbetskraft i entreprenörsförhållanden, utan att ha dömts för brott, bör kunna åläggas näringsförbud,",
+            "source": "HEB1114",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller näringsförbud för att motverka välfärdsbrott i stort. Direktivet gäller i stället användning av illegal arbetskraft i entreprenadkedjor, och förslag om utökat näringsförbud ska lämnas bara om utredarens analys visar behov av det.",
+          "quote": {
+            "text": "om analysen visar på behov, lämna förslag som innebär en sådan utvidgning av möjligheterna att meddela näringsförbud, och",
+            "source": "HEB1114",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid näringsfriheten, som direktivet kallar en hörnsten i det ekonomiska systemet. Den som utgår från individens frihet kan se att ett förbud utan brottsdom är ett ingrepp som kräver tydliga gränser och ett angeläget allmänt intresse."
+    }
+  }
 }

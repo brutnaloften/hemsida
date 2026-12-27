@@ -40,5 +40,32 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "5b61b2bf23d08247",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Sverigedemokraterna vill inrätta en kvinnofridskommission. I valmanifestet kopplas den till breda satsningar för kvinnor som lever under ständiga hot från våldsamma män, till exempel ett nationellt centrum för traumabehandling och en genomlysning av lagar för kvinnor som lever gömda. Regeringen har i en direktivtext från 3 september 2026 gett en särskild utredare i uppdrag att se över skyddsnätet mot mäns våld mot kvinnor. Det är en utredare, inte en kommission.",
+      "affected": [
+        {
+          "group": "Våldsutsatta kvinnor",
+          "text": "Kvinnor som lever under ständiga hot från våldsamma män ska enligt manifestet kunna få hjälp, till exempel ekonomiskt stöd eller hjälp att hitta ny bostad.",
+          "cites": ["valmanifest-2026-sd"]
+        },
+        {
+          "group": "Kvinnor som lever gömda",
+          "text": "Manifestet vill genomlysa lagar så att kvinnor som idag lever gömda från sina våldsamma män ska få rätt att leva ett normalt liv.",
+          "cites": ["valmanifest-2026-sd"]
+        },
+        {
+          "group": "Myndigheter och socialtjänst",
+          "text": "Utredarens översyn gäller myndigheternas ansvar, där socialtjänsten och rättsväsendets myndigheter nämns som centrala aktörer.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["valmanifest-2026-sd", "HEB1113"]
+    }
+  }
 }

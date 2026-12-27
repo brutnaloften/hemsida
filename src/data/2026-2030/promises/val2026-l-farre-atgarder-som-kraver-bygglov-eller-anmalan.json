@@ -48,5 +48,35 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c7bad6544d9a8f14",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att färre byggåtgärder ska kräva bygglov eller anmälan. Riksdagen har beslutat om en lagändring som förtydligar ett bygglovskrav som redan gällde sedan den 1 december 2025. Nära flygplatser och övnings- och skjutfält för totalförsvaret krävs bygglov för vissa komplementbyggnader, hästbyggnader och en extra bostad bara där platsen kan antas bli utsatt för buller. Ändringen börjar gälla den 1 mars 2027.",
+      "affected": [
+        {
+          "group": "Fastighetsägare nära totalförsvarets områden",
+          "text": "Bygglov krävs enligt förtydligandet för komplementbostadshus, hästbyggnader och en extra bostad i enbostadshus bara där platsen kan antas bli utsatt för buller från flygplatsen eller fältet.",
+          "cites": ["HE01CU3"]
+        },
+        {
+          "group": "Totalförsvaret",
+          "text": "Kravet på bygglov gäller i anslutning till områden av riksintresse för totalförsvaret, alltså flygplatser och övnings- eller skjutfält.",
+          "cites": ["HE01CU3"]
+        }
+      ],
+      "cites": ["HE01CU3", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Lagändringen gäller bara bygglov kring områden av riksintresse för totalförsvarets flygplatser och övnings- och skjutfält. Regeringen presenterar den som ett förtydligande av regler som redan gäller, och resten av betänkandet är rättelser. Den minskar alltså inte åtgärder som kräver bygglov eller anmälan i bredare mening, som löftet lyder."
+        }
+      }
+    }
+  }
 }

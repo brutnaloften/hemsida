@@ -48,5 +48,58 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "9bb1908374d19f8d",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att gängbrottsligheten ska utrotas och att Sverige inom fem år ska ha gjort upp med skjutningar och sprängningar. Utredningen i SOU 2026:62 gäller ett enskilt verktyg, vistelseförbud. Den föreslår att åklagare och domstol ska kunna besluta om husrannsakan för att delge ett förbudsbeslut, och att straffansvaret för att hindra elektronisk övervakning av förbudet utvidgas. Förslagen föreslås gälla tidigast från 1 oktober 2027.",
+      "affected": [
+        {
+          "group": "Åklagare",
+          "text": "Åklagaren får enligt utredningens förslag besluta om husrannsakan för att kunna delge ett beslut om vistelseförbud.",
+          "cites": ["HEB362"]
+        },
+        {
+          "group": "Domstolar",
+          "text": "Domstolen får enligt förslaget också kunna besluta om husrannsakan för delgivning, till exempel när den meddelar ett nytt beslut om vistelseförbud.",
+          "cites": ["HEB362"]
+        },
+        {
+          "group": "Polismyndigheten",
+          "text": "Polismyndigheten bedöms få en liten ökning av antalet misstankar att utreda när straffansvaret för att försvåra elektronisk övervakning utvidgas.",
+          "cites": ["HEB362"]
+        },
+        {
+          "group": "Kriminalvården",
+          "text": "Utredningen bedömer att Kriminalvårdens kostnader inte ökar nämnvärt, eftersom antalet lagföringar av uppsåtliga brott inte väntas bli stort.",
+          "cites": ["HEB362"]
+        }
+      ],
+      "cites": ["valmanifest-2026-l", "HEB362"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Utredningen om preventiva vistelseförbud, som kom i september 2026, föreslår att åklagare eller domstol ska kunna besluta om husrannsakan för att delge ett beslut om vistelseförbud. Den föreslår också ett utvidgat straffansvar för den som hindrar elektronisk övervakning av förbudet. Förslagen gäller ett verktyg mot gängbrottslighet.",
+          "quote": {
+            "text": "Enligt det tredje stycket, som är nytt, får beslut om husrannsakan för delgivning meddelas av åklagaren eller rätten.",
+            "source": "HEB362",
+            "by": "Utredningen i författningskommentaren"
+          }
+        },
+        "negative": {
+          "text": "Utredningen i september 2026 behandlar enbart lagen om preventiva vistelseförbud, alltså ett enskilt verktyg, medan löftet gäller att göra upp med skjutningar och sprängningar inom fem år. Utredningen bedömer dessutom att förbudens längsta giltighetstid inte bör förlängas, trots att åklagare sett nytta av längre tider i vissa fall.",
+          "quote": {
+            "text": "Dessa fall kan emellertid antas vara relativt få. Till det kommer att det saknas en yttersta gräns för förlängning av ett vistelseförbud, varför det kan förlängas gång på gång om förutsättningarna är uppfyllda.",
+            "source": "HEB362",
+            "by": "Utredningen i delbetänkandet"
+          }
+        }
+      }
+    }
+  }
 }

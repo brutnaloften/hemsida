@@ -48,5 +48,93 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "ad1f80d73eeb0264",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att korta tillståndsprocesserna så att alla förnybara kraftslag kan byggas ut snabbt. Utredningen Miljötillståndsutredningen har lämnat förslag om vattendirektivet och vattenverksamheter, bland annat vattenkraft. Den föreslår krav på prövningstillstånd i Mark- och miljööverdomstolen och en tidsfrist på tre månader för Havs- och vattenmyndighetens besked om en vattenförekomst är kraftigt modifierad. Förslagen gäller vattenkraft och vattenförvaltning, inte alla kraftslag.",
+      "affected": [
+        {
+          "group": "Verksamhetsutövare",
+          "text": "Utredningen bedömer att handläggningen blir effektivare och kan ske på kortare tid, särskilt för verksamheter som prövas i det enklare granskningsspåret, jämfört med hur det fungerar i dag.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Länsstyrelserna",
+          "text": "Utredningen bedömer att förslagen ger länsstyrelserna ett minskat resursbehov, eftersom uppgifter flyttas till Havs- och vattenmyndigheten.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Mark- och miljödomstolarna",
+          "text": "Utredningen bedömer att domstolarna får ett minskat resursbehov, om första prövningen av omprövning av vattenkraft flyttas till den nya miljöprövningsmyndigheten.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Havs- och vattenmyndigheten",
+          "text": "Myndigheten får nya uppgifter och utredningen bedömer att den behöver fler medarbetare, minst cirka 54 årsarbetskrafter.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Kommunerna",
+          "text": "Kommunerna har tillsyn över cirka 7 000 verksamheter. Utredningen bedömer att kravet på regelbunden översyn ger dem ett ökat resursbehov jämfört med i dag.",
+          "cites": ["HEB370d2"]
+        }
+      ],
+      "cites": ["HEB370d2", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Miljötillståndsutredningen lämnade i december 2026 ett delbetänkande om enklare prövning av vattenfrågor. Den föreslår en handläggningstid på tre månader för Havs- och vattenmyndigheten när en verksamhetsutövare begär besked om en vattenförekomst är kraftigt modifierad. Den föreslår också att omprövningar ska gå i ett enklare och snabbare granskningsspår.",
+          "quote": {
+            "text": "Granskningsspåret är en enklare och snabbare process både än dagens miljöprövnings- process och det i det första betänkandet föreslagna miljötillstånds- spåret.",
+            "source": "HEB370d2",
+            "by": "Utredningen i delbetänkandet"
+          }
+        },
+        "negative": {
+          "text": "Delbetänkandet från december 2026 gäller genomförandet av vattendirektivet och prövning av vattenverksamheter. Löftet gäller alla förnybara kraftslag, så förslagen om vattenfrågor täcker bara en del av det som lovades, till exempel inte vindkraft eller solkraft som egna områden.",
+          "quote": {
+            "text": "Vattenfrågor uppges vara en stor del av många miljöprövningar och ger ofta upphov till långa kompletteringar och utredningar som för- senar tillståndsprocessen.",
+            "source": "HEB370d2",
+            "by": "Utredningen i delbetänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB370d2",
+      "figures": [
+        {
+          "value": "43,25–46,75",
+          "unit": "årsarbetskrafter",
+          "text": "Minskat resursbehov hos länsstyrelserna enligt utredningens bedömning.",
+          "quote": "förslagen för länsstyrel- serna medför ett sammantaget minskat resursbehov med omkring 43,25–46,75 årsarbetskrafter eller 43,25–46,75 miljoner kronor"
+        },
+        {
+          "value": "54",
+          "unit": "årsarbetskrafter",
+          "text": "Ökat resursbehov hos Havs- och vattenmyndigheten, som ett minimum.",
+          "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+        },
+        {
+          "value": "13",
+          "unit": "miljoner kronor",
+          "text": "Minskat resursbehov för mark- och miljödomstolarna om omprövningen av vattenkraft flyttas.",
+          "quote": "totalt ett mins- kat resursbehov för mark- och miljödomstolarna på omkring 13 mil- joner kronor eller elva årsarbetskrafter"
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att handläggningen vid den nya miljöprövningsmyndigheten troligen blir effektivare och kortare än vid domstolarna i dag, särskilt i granskningsspåret.",
+        "Tidsfristen på tre månader för Havs- och vattenmyndigheten bedöms förkorta handläggningstiden och öka förutsebarheten, medan handläggningen i dag tar från nio till över 30 veckor.",
+        "Regelbunden översyn av verksamheter som påverkar vattenmiljön ger kommunerna ett ökat resursbehov på cirka 2,8 till 5,6 årsarbetskrafter, beroende på beräkning.",
+        "Målet med förslagen är enklare miljöprövning som främjar investeringsviljan och påskyndar den industriella klimatomställningen."
+      ]
+    }
+  }
 }

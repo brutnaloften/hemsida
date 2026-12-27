@@ -48,5 +48,53 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "8bd612639fb69872",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att regeringen ska kunna godkänna projekt snabbare om de stärker Sveriges försvarsförmåga, ekonomiska styrka eller oberoende. Regeringen har den 3 september 2026 gett en särskild utredare i uppdrag att se över miljöbalkens regler för militärt försvar och försvarsindustri och föreslå åtgärder som ger snabbare prövningar. Uppdraget ska redovisas senast den 28 februari 2028.",
+      "affected": [
+        {
+          "group": "Försvarsmyndigheter",
+          "text": "Försvarsmakten, Fortifikationsverket och Försvarets materielverk kan få enklare prövningar enligt miljöbalken om utredarens förslag genomförs.",
+          "cites": ["HEB1110"]
+        },
+        {
+          "group": "Försvarsindustrin",
+          "text": "Utredningen omfattar även försvarsindustrins verksamheter, och utredaren ska föreslå åtgärder som möjliggör snabbare tillståndsprövningar för dem.",
+          "cites": ["HEB1110"]
+        },
+        {
+          "group": "Miljöorganisationer och samiska organisationer",
+          "text": "Utredaren ska föra dialog med miljöorganisationer och företrädare för samiska organisationer, och ska särskilt belysa konsekvenser för natur, kulturmiljö och rennäring.",
+          "cites": ["HEB1110"]
+        }
+      ],
+      "cites": ["HEB1110", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 3 september 2026, två dagar efter att löftet gavs, ett direktiv till en särskild utredare. Utredaren ska bedöma behovet av undantag från miljöbalkens krav för militärt försvar och försvarsindustri och vid behov föreslå åtgärder som ger snabbare prövningar.",
+          "quote": {
+            "text": "vid behov lämna förslag på åtgärder som möjliggör snabbare prövningar och mer ändamålsenliga tillstånd enligt miljöbalken för militära försvarsverksamheter och försvarsindustrin, och",
+            "source": "HEB1110",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet gäller den del av löftet som rör försvarsförmågan. Löftet nämner också projekt som stärker Sveriges ekonomiska styrka eller oberoende, och dem tar direktivet inte upp. Det handlar dessutom om miljöbalkens prövningar, inte om en ny möjlighet för regeringen att själv godkänna projekt.",
+          "quote": {
+            "text": "Utredningens uppdrag tar därför i första hand sikte på militära försvarsverksamheter.",
+            "source": "HEB1110",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    }
+  }
 }

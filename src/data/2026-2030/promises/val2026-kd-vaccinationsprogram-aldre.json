@@ -48,5 +48,45 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "f355dfa8065363a4",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att staten ska inrätta ett vaccinationsprogram för äldre. Regeringen har gett Statens beredning för medicinsk och social utvärdering och Folkhälsomyndigheten i uppdrag att ta fram underlag om vaccinationer för personer som är 65 år eller äldre, med slutredovisning senast 1 april respektive 1 december 2027. En särskild utredare ska dessutom analysera statens ansvar för läkemedel och vaccin. Enligt regeringen ska arbetet göra det möjligt att införa ett program i framtiden.",
+      "affected": [
+        {
+          "group": "Personer som är 65 år eller äldre",
+          "text": "Uppdragen gäller vilka vaccinationer som bör ingå i nationella program för personer som är 65 år eller äldre. Sedan 1 september 2026 gäller dessutom att åldern i det särskilda pneumokockprogrammet är sänkt från 75 till 65 år.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Medicinska riskgrupper",
+          "text": "Pneumokockprogrammet omfattar sedan tidigare personer i medicinska riskgrupper, och de ingår även i det program där åldersgränsen ändrades från 75 till 65 år.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Folkhälsomyndigheten och SBU",
+          "text": "Myndigheterna har fått i uppdrag av regeringen att sammanställa kunskapsläget om vacciner och redovisa vilka vaccinationer som bör ingå i nationella program för personer som är 65 år eller äldre.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Regionerna",
+          "text": "Regeringen och Sveriges Kommuner och Regioner slöt i juni 2026 en överenskommelse om kostnadsfri ikappvaccination mot pneumokocker för alla ovaccinerade över 65 år.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["HE01SoU1"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Riksdagens budgetbetänkande för hälso- och sjukvård 2027 inrättar inget vaccinationsprogram för äldre. Regeringen redovisar uppdrag till Folkhälsomyndigheten och SBU om personer som är 65 år eller äldre, med slutredovisning senast den 1 april och den 1 december 2027. Uppdragen gäller kunskapsunderlag och förslag på vilka vaccinationer som bör ingå, vilket är något annat än ett inrättat program."
+        }
+      }
+    }
+  }
 }
