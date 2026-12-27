@@ -1,0 +1,124 @@
+name: Invariant checks
+
+# Report only (tools/check-invariants.ts, hemsida-vr32): findings go to the job summary, an artifact
+# and one GitHub issue, and never fail the run. No model and no secret.
+
+on:
+  # Twice a week: GitHub evicts a cache not read for 7 days.
+  schedule:
+    - cron: "0 4 * * 2,5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: invariant-checks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # A run with no cache fetches the whole SFS register for three terms at 1 request/s.
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      # The tools import src/schema/, which resolves zod from the root node_modules.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      # The key carries the month, so every month starts cold: ingest-sfs does not refetch a cached
+      # register page, and a new law of an already covered proposition would otherwise stay unseen.
+      - name: Cache month
+        id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore register caches
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/riksdag-store
+            tools/out/sfsr-cache
+            tools/out/sfs-store
+          key: invariants-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: invariants-${{ steps.month.outputs.month }}-
+
+      # The missing-law rule needs the SFS stores. When a term's build fails, the rule runs on the
+      # cached store if there is one (see the step's warning), else it is reported as not run.
+      - name: Build SFS stores
+        continue-on-error: true
+        timeout-minutes: 200
+        run: |
+          failed=0
+          for dir in src/data/[0-9]*-[0-9]*; do
+            term=$(basename "$dir")
+            if ! node --experimental-strip-types tools/ingest-riksdag.ts --term "$term" ||
+              ! node --experimental-strip-types tools/ingest-sfs.ts --term "$term" --refresh; then
+              echo "::warning::no fresh SFS store for $term; missing-law uses a cached one or is not run"
+              failed=1
+            fi
+          done
+          exit $failed
+
+      - name: Save register caches
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/riksdag-store
+            tools/out/sfsr-cache
+            tools/out/sfs-store
+          key: invariants-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Run checks
+        run: |
+          mkdir -p tools/out
+          node --experimental-strip-types tools/check-invariants.ts \
+            --out tools/out/invariants.md --json tools/out/invariants.json
+
+      - name: Upload report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: invariant-report
+          path: |
+            tools/out/invariants.md
+            tools/out/invariants.json
+
+      # One standing issue, rewritten each run. Its body is capped by GitHub at 65536 characters.
+      - name: Update report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The job summary already has the report from the step above.
+          GITHUB_STEP_SUMMARY='' node --experimental-strip-types tools/check-invariants.ts \
+            --limit 60 --out tools/out/issue.md
+          # Cut at a line end, so no character is split.
+          LC_ALL=C awk '{ n += length($0) + 1; if (n > 60000) exit; print }' \
+            tools/out/issue.md > tools/out/issue-body.md
+          gh label create invariant-report --force --color 5319e7 --description "Weekly invariant checks"
+          number=$(gh issue list --label invariant-report --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file tools/out/issue-body.md
+          else
+            gh issue create --label invariant-report --title "Invariant checks over every promise" \
+              --body-file tools/out/issue-body.md
+          fi

@@ -86,6 +86,11 @@ jobs:
         working-directory: tools
         run: pnpm typecheck
 
+      # Report only (hemsida-vr32): findings go to the job summary and never fail the job. The
+      # missing-law rule needs the SFS stores and runs in invariants.yml only.
+      - name: Invariant report
+        run: node --experimental-strip-types tools/check-invariants.ts --limit 50 > /dev/null
+
       # The web-submission Worker (worker/README.md). Its tests run in the root `pnpm test` above;
       # here: its own dependencies, a type check against the Workers runtime types, and a wrangler
       # dry-run bundle (no Cloudflare account or credential involved).
