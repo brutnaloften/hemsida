@@ -210,7 +210,10 @@ export function facitCardTree(card: FacitShareCard, css: string): Node {
       ),
     ]),
     box({ justifyContent: 'space-between', alignItems: 'center', fontSize: 22, color: SOFT }, [
-      box({}, 'Bedömningarna är gjorda av en AI-modell'),
+      box(
+        {},
+        `Bedömningarna är gjorda av en AI-modell${card.ended ? ' eller efter fasta regler' : ''}`,
+      ),
       card.ended ? box({}) : box({}, `Läget den ${card.dateText}`),
     ]),
   ]);

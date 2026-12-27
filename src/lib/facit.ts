@@ -255,7 +255,8 @@ export function shareText(
   const date = formatDate(f.dataDate);
   const count = `${f.total.toLocaleString('sv-SE')} ${f.total === 1 ? 'vallöfte' : 'vallöften'}`;
   const breakdown = outcomeBreakdownText(f.counts);
-  const ai = 'Bedömningarna är gjorda av en AI-modell och inte granskade av en människa.';
+  const rules = f.ended ? ' eller efter fasta regler' : '';
+  const ai = `Bedömningarna är gjorda av en AI-modell${rules} och inte granskade av en människa.`;
   return f.ended
     ? `${name} hade ${count} under mandatperioden ${f.term}: ${breakdown}. ${ai} Källa: Brutna Löften, ${date}.`
     : `${name} har ${count} under mandatperioden ${f.term}. Läget den ${date}: ${breakdown}. Mandatperioden pågår, så siffrorna kan fortfarande ändras. ${ai} Källa: Brutna Löften.`;
