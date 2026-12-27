@@ -1,6 +1,6 @@
 ---
 import type { RiksdagEvidence } from '@/schema/promise';
-import { EVIDENCE_KIND_LABELS, SPEAKER_ROLE_LABELS, partyName } from '@/lib/promise-labels';
+import { evidenceKindLabel, SPEAKER_ROLE_LABELS, partyName } from '@/lib/promise-labels';
 import { formatFigureAmount } from '@/lib/budget-evidence';
 
 interface Props {
@@ -13,7 +13,7 @@ const figures = e.figures ?? [];
 
 <div>
   <p class="text-sm text-muted-foreground">
-    {e.date} &middot; {EVIDENCE_KIND_LABELS[e.kind]}
+    {e.date} &middot; {evidenceKindLabel(e)}
     {e.kind === "sfs" &&
       (e.in_force_unset
         ? " (utfärdad, datum för ikraftträdande inte bestämt)"

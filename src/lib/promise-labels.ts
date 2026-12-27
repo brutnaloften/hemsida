@@ -45,6 +45,15 @@ export const EVIDENCE_KIND_LABELS: Record<EvidenceKind, string> = {
   skr: 'Skrivelse',
 };
 
+/** A förordning is published in SFS like a law and recorded as kind `sfs`, but is not a law. */
+export function isForordning(e: { kind: EvidenceKind; title: string }): boolean {
+  return e.kind === 'sfs' && e.title.startsWith('Förordning ');
+}
+
+export function evidenceKindLabel(e: { kind: EvidenceKind; title: string }): string {
+  return isForordning(e) ? 'Förordning (SFS)' : EVIDENCE_KIND_LABELS[e.kind];
+}
+
 export function partyName(code: string): string {
   return PARTY_NAMES[code as Party] ?? code;
 }
