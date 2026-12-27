@@ -17,15 +17,21 @@
   "committee": "TU",
   "keywords": ["höghastighetståg", "järnväg", "infrastruktur", "prioritering"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen fattade i december 2022 beslut om att avbryta arbetet med projektet nya stambanor för höghastighetståg och prioriterar i stället upprustning av befintlig järnväg, bättre vägstandard och utbyggd laddinfrastruktur, eftersom en satsning på höghastighetsjärnväg enligt regeringen skulle ha trängt undan andra nödvändiga investeringar (Bet. 2024/25:TU5). Propositionen, som bygger på en överenskommelse mellan regeringen och Sverigedemokraterna, beskriver också att riksdagens tidigare tillkännagivande om att säga nej till höghastighetsjärnväg är slutbehandlat (Prop. 2024/25:28). Stoppet är alltså beslutat. Löftet gäller också att pengar läggs på vägar i stället, och det går inte att läsa ut av anslagen. Anslaget 1:1 Utveckling av statens transportinfrastruktur betalar både väg och järnväg och ökade nominellt från ett utfall på 29 277 mn kr 2022 till 37 836 mn kr 2025 (+29,2 procent, i fasta priser +15,0 procent), och det anvisade beloppet från 31 987 till 41 444 mn kr (+29,6 procent). ESV:s data delar inte upp anslaget på väg och järnväg eller på enskilda projekt, så det går inte att mäta hur mycket som har lagts på vägar eller på upprustning av befintlig järnväg. Därför pågår: stoppet är genomfört i beslut, men omfördelningen av pengarna kan inte följas i budgetdata.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen beslutade i december 2022 att avbryta arbetet med projektet nya stambanor för höghastighetståg och prioriterar i stället upprustning av befintlig järnväg och bättre vägstandard (Bet. 2024/25:TU5, Prop. 2024/25:28). Löftet gäller också en satsning på eftersatta vägar i stället. Anslaget 1:2 Vidmakthållande av statens transportinfrastruktur, som betalar underhållet av både vägar och järnvägar, ökade nominellt från ett utfall på 29 106 mn kr 2022 till 39 478 mn kr 2025, alltså 10 372 mn kr eller 35,6 procent (i fasta priser 20,7 procent). Delen för vägar väntades bli 17 217 mn kr 2023 enligt prognosen och föreslogs bli 22 208 mn kr 2025, en ökning med 29,0 procent i löpande priser (Bet. 2023/24:TU1, Bet. 2024/25:TU1). Regeringen föreslog dessutom extra pengar till underhåll av statliga vägar: 300 mn kr för 2024 och 1 500 mn kr för 2025 (Bet. 2023/24:TU1, Bet. 2024/25:TU1). Höghastighetsbanorna är alltså stoppade och mer pengar går till vägarna. Uppdelningen på väg bygger dock på regeringens preliminära beräkningar, och utfallet visar inte hur mycket som faktiskt har gått till vägar eller i vilket skick de är. Källa: ESV:s årsutfall och betänkandena. Därför delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen fattade i december 2022 beslut om att avbryta arbetet med projektet nya stambanor för höghastighetståg och prioriterar i stället upprustning av befintlig järnväg, bättre vägstandard och utbyggd laddinfrastruktur, eftersom en satsning på höghastighetsjärnväg enligt regeringen skulle ha trängt undan andra nödvändiga investeringar (Bet. 2024/25:TU5). Propositionen, som bygger på en överenskommelse mellan regeringen och Sverigedemokraterna, beskriver också att riksdagens tidigare tillkännagivande om att säga nej till höghastighetsjärnväg är slutbehandlat (Prop. 2024/25:28). Stoppet är alltså beslutat. Löftet gäller också att pengar läggs på vägar i stället, och det går inte att läsa ut av anslagen. Anslaget 1:1 Utveckling av statens transportinfrastruktur betalar både väg och järnväg och ökade nominellt från ett utfall på 29 277 mn kr 2022 till 37 836 mn kr 2025 (+29,2 procent, i fasta priser +15,0 procent), och det anvisade beloppet från 31 987 till 41 444 mn kr (+29,6 procent). ESV:s data delar inte upp anslaget på väg och järnväg eller på enskilda projekt, så det går inte att mäta hur mycket som har lagts på vägar eller på upprustning av befintlig järnväg. Därför pågår: stoppet är genomfört i beslut, men omfördelningen av pengarna kan inte följas i budgetdata.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -39,6 +45,16 @@
       "note": null
     },
     {
+      "kind": "bet",
+      "dok_id": "HB01TU1",
+      "designation": "Bet. 2023/24:TU1",
+      "title": "Utgiftsområde 22 Kommunikationer",
+      "date": "2023-12-07",
+      "url": "https://data.riksdagen.se/dokument/HB01TU1.html",
+      "relevance": "partial",
+      "note": "Regeringens förslag för 2024 innehåller en satsning på 300 mn kr till underhåll av det statliga vägnätet."
+    },
+    {
       "kind": "prop",
       "dok_id": "HC0328",
       "designation": "Prop. 2024/25:28",
@@ -50,6 +66,37 @@
     },
     {
       "kind": "bet",
+      "dok_id": "HC01TU1",
+      "designation": "Bet. 2024/25:TU1",
+      "title": "Utgiftsområde 22 Kommunikationer",
+      "date": "2024-12-04",
+      "url": "https://data.riksdagen.se/dokument/HC01TU1.html",
+      "relevance": "partial",
+      "note": "Regeringens förslag för 2025 innehåller en extra satsning på 1 500 mn kr till vägunderhåll i det statliga vägnätet."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "2201002",
+        "namn": "Vidmakthållande av statens transportinfrastruktur",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 31144.3,
+        "after": 40802.2
+      },
+      "tier": "ceiling",
+      "baselineNote": "Jämförelse mot det anvisade beloppet 2022. Nominellt anvisat belopp (budget plus ändringsbudgetar) 31 144 mn kr 2022 och 40 802 mn kr 2025, ändring 9 658 mn kr (+31,0 %). I fasta priser +16,6 % (sammanhang, avgör inte bedömningen).",
+      "date": "2024-12-04",
+      "relevance": "partial",
+      "note": "I anslaget 1:2 ingår 1 500 mn kr extra till vägunderhåll i det statliga vägnätet 2025 (Bet. 2024/25:TU1)."
+    },
+    {
+      "kind": "bet",
       "dok_id": "HC01TU5",
       "designation": "Bet. 2024/25:TU5",
       "title": "Infrastrukturfrågor",
@@ -57,6 +104,27 @@
       "url": "https://data.riksdagen.se/dokument/HC01TU5.html",
       "relevance": "partial",
       "note": "Regeringen avbröt i december 2022 arbetet med nya stambanor för höghastighetståg och prioriterar upprustning av befintlig järnväg, bättre vägstandard och laddinfrastruktur."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "2201002",
+        "namn": "Vidmakthållande av statens transportinfrastruktur",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 29106.1,
+        "after": 39478.4
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022. Nominellt utfall 29 106 mn kr 2022 och 39 478 mn kr 2025, ändring 10 372 mn kr (+35,6 %). I fasta priser +20,7 % (sammanhang, avgör inte bedömningen).",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Anslaget 1:2 bär både väg och järnväg; ESV delar inte upp utfallet per trafikslag."
     }
   ]
 }
