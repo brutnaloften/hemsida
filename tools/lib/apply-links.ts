@@ -86,6 +86,7 @@ import { findDirOverride, type DirOverride } from './dir-overrides.ts';
 import { withRelevanceOverride, type RelevanceOverrides } from './link-overrides.ts';
 import { isBudgetBill, type PropDoc } from './sfs-law-text.ts';
 import {
+  promiseSchema,
   isAnnualBudgetBillDesignation,
   isRiksdagEvidence,
   type Evidence,
@@ -1021,14 +1022,17 @@ export function applyLinks(promise: PromiseRecord, ...rest: ApplyLinksRest): App
     return null;
   }
   // A verdict resting on a hand-added law cannot be recomputed from the linked propositions, so a
-  // run never lowers it (hemsida-qlbn); it still takes the run's other evidence changes.
+  // run never lowers it (hemsida-qlbn); it still takes the run's other evidence changes. If those
+  // removed something else the old verdict needs (its only planning document), the computed one
+  // stands, and the CLI's downgrade guard sees it.
   const [, , , , sfs, rejected = new Set<string>()] = rest;
   if (
     applied &&
     sfs &&
     promise.type === 'legislative' &&
     verdictProgressRank(applied.verdict.value) < verdictProgressRank(promise.verdict.value) &&
-    handAddedSfs(promise, applied.evidence, sfs, rejected).length > 0
+    handAddedSfs(promise, applied.evidence, sfs, rejected).length > 0 &&
+    promiseSchema.safeParse({ ...promise, evidence: applied.evidence }).success
   ) {
     return sameEvidenceSet(applied.evidence, promise.evidence)
       ? null

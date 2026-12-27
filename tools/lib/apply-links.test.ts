@@ -3763,4 +3763,41 @@ describe('hand-added sfs evidence (hemsida-qlbn)', () => {
     expect(ids(out.evidence)).toEqual(['P1']);
     expect(out.verdict.value).toBe('in_progress');
   });
+
+  it('does not keep a verdict the new evidence no longer backs', () => {
+    const rejected = new Set(['S1', 'sfs-2026-1259']);
+    const out = run(committed('in_progress'), [], sfs, rejected)!;
+    expect(ids(out.evidence)).toEqual(['sfs-2024-238']);
+    expect(out.verdict.value).not.toBe('in_progress');
+    expect(
+      promiseSchema.safeParse({ ...committed('in_progress'), ...out }).error?.issues,
+    ).toBeUndefined();
+  });
+
+  it('drops an entry whose law was decided after the term', () => {
+    const late: SfsInput = {
+      ...sfs,
+      laws: {
+        'sfs-2026-1259': {
+          sfs: '2026:1259',
+          title: 'Lag',
+          ikraft: '2027-01-01',
+          rskr: ['2026/27:1'],
+        },
+      },
+    };
+    const out = run(committed('partially_fulfilled'), [pair('P1')], late)!;
+    expect(ids(out.evidence)).not.toContain('sfs-2026-1259');
+    expect(ids(out.evidence)).toContain('sfs-2024-238');
+  });
+
+  it('leaves a law reached through a proposition the run drops to the judgements', () => {
+    const reached: SfsInput = { ...sfs, byProp: { P1: ['sfs-2026-1259'] } };
+    const promise = promiseSchema.parse({
+      ...committed('partially_fulfilled'),
+      evidence: [evidenceFor(pair('P1'), docs.get('P1')!), initiative, otherProp],
+    });
+    const out = run(promise, [], reached, new Set(['P1']))!;
+    expect(ids(out.evidence)).toEqual(['sfs-2024-238']);
+  });
 });
