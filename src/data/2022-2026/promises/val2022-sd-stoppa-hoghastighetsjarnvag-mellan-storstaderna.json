@@ -17,15 +17,21 @@
   "committee": "TU",
   "keywords": ["höghastighetståg", "järnväg", "storstäder"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen beslutade i december 2022 att avbryta arbetet med projektet nya stambanor för höghastighetståg och prioriterar i stället upprustning av befintlig järnväg, eftersom höghastighetsjärnväg skulle ha trängt undan andra investeringar. Propositionen från oktober 2024 bygger på en överenskommelse mellan regeringen och Sverigedemokraterna och beskriver riksdagens tillkännagivande om att säga nej till höghastighetsjärnväg som slutbehandlat.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen beslutade i december 2022 att avbryta arbetet med projektet nya stambanor för höghastighetståg. Beslutet återges i trafikutskottets betänkande om infrastrukturen 2026–2037, där utskottet välkomnar det. I propositionen från oktober 2024 prioriterar regeringen upprustning av befintlig järnväg framför höghastighetståg.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen beslutade i december 2022 att avbryta arbetet med projektet nya stambanor för höghastighetståg och prioriterar i stället upprustning av befintlig järnväg, eftersom höghastighetsjärnväg skulle ha trängt undan andra investeringar. Propositionen från oktober 2024 bygger på en överenskommelse mellan regeringen och Sverigedemokraterna och beskriver riksdagens tillkännagivande om att säga nej till höghastighetsjärnväg som slutbehandlat.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -47,6 +53,16 @@
       "url": "https://data.riksdagen.se/dokument/HC0328.html",
       "relevance": "full",
       "note": "Regeringen konstaterar att riksdagens tillkännagivande om att säga nej till höghastighetsjärnväg är slutbehandlat och prioriterar upprustning av befintlig järnväg."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01TU5",
+      "designation": "Bet. 2024/25:TU5",
+      "title": "Infrastrukturfrågor",
+      "date": "2024-12-06",
+      "url": "https://data.riksdagen.se/dokument/HC01TU5.html",
+      "relevance": "full",
+      "note": "Betänkandet återger regeringens beslut: ”Regeringen fattade därför i december 2022 beslut om att avbryta arbetet med projektet nya stambanor för höghastighetståg (I2022/02416).” Utskottet välkomnar beslutet."
     }
   ]
 }

@@ -17,15 +17,21 @@
   "committee": "FöU",
   "keywords": ["cyberförsvar", "cybersäkerhet", "cyberattacker"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2024 fram propositionen Totalförsvaret 2025–2030, där regeringen bedömer att det militära försvarets cyberförsvarsförmåga, inklusive förmågan att genomföra defensiva och offensiva cyberoperationer, bör stärkas ytterligare, och att Försvarsmaktens krigsorganisation ska omfatta en cyberförsvarsdivision. Propositionen täcker en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen bedömde i propositionen Totalförsvaret 2025–2030 att det militära cyberförsvaret, inklusive förmågan till defensiva och offensiva cyberoperationer, bör stärkas. Riksdagen godkände i december 2024 inriktningen för Försvarsmaktens krigsorganisation, där en cyberförsvarsdivision ingår. I juni 2025 behandlade riksdagen också regeringens nationella strategi för cybersäkerhet 2025–2029. Besluten täcker en del av löftet.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2024 fram propositionen Totalförsvaret 2025–2030, där regeringen bedömer att det militära försvarets cyberförsvarsförmåga, inklusive förmågan att genomföra defensiva och offensiva cyberoperationer, bör stärkas ytterligare, och att Försvarsmaktens krigsorganisation ska omfatta en cyberförsvarsdivision. Propositionen täcker en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -39,16 +45,6 @@
       "note": null
     },
     {
-      "kind": "bet",
-      "dok_id": "HC01FöU8",
-      "designation": "Bet. 2024/25:FöU8",
-      "title": "Nationell strategi för cybersäkerhet 2025–2029",
-      "date": "2025-06-05",
-      "url": "https://data.riksdagen.se/dokument/HC01FöU8.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
       "kind": "prop",
       "dok_id": "HC0334",
       "designation": "Prop. 2024/25:34",
@@ -57,6 +53,26 @@
       "url": "https://data.riksdagen.se/dokument/HC0334.html",
       "relevance": "partial",
       "note": "Bedömer att det militära försvarets cyberförsvarsförmåga bör stärkas och anger en cyberförsvarsdivision i Försvarsmaktens krigsorganisation."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FöU2",
+      "designation": "Bet. 2024/25:FöU2",
+      "title": "Totalförsvaret 2025–2030",
+      "date": "2024-12-16",
+      "url": "https://data.riksdagen.se/dokument/HC01FöU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FöU8",
+      "designation": "Bet. 2024/25:FöU8",
+      "title": "Nationell strategi för cybersäkerhet 2025–2029",
+      "date": "2025-06-05",
+      "url": "https://data.riksdagen.se/dokument/HC01FöU8.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }
