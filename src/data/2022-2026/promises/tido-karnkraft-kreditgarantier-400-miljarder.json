@@ -28,9 +28,9 @@
     "garantier"
   ],
   "verdict": {
-    "value": "fulfilled",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen bemyndigade i december 2024 regeringen att under 2025 ställa ut kreditgarantier för lån till investeringar i ny kärnkraft på högst 400 miljarder kronor. Enligt regeringens förslag ska garantierna ha mer generösa villkor än de gröna kreditgarantierna. Det motsvarar löftet, både beloppet och vad pengarna är till för.",
+    "reasoning": "Riksdagen bemyndigade i december 2023 regeringen att ställa ut kreditgarantier för lån till investeringar i ny kärnkraft på högst 400 miljarder kronor, och förnyade bemyndigandet i december 2024. Garantierna har mer generösa villkor än de gröna kreditgarantierna. Löftet säger också att gränserna i dagens system med gröna kreditgarantier ska ses över. De här dokumenten visar inte någon sådan översyn, och därför räknas löftet som delvis uppfyllt.",
     "date": "2026-12-27",
     "history": [
       {
@@ -55,7 +55,7 @@
       "date": "2023-12-08",
       "url": "https://data.riksdagen.se/dokument/HB01NU3.html",
       "relevance": "partial",
-      "note": null
+      "note": "Riksdagen bemyndigar regeringen att under 2024 ställa ut kreditgarantier på högst 400 miljarder kronor för lån till ny kärnkraft."
     },
     {
       "kind": "prop",
@@ -74,12 +74,12 @@
       "title": "Utgiftsområde 21 Energi",
       "date": "2024-12-09",
       "url": "https://data.riksdagen.se/dokument/HC01NU3.html",
-      "relevance": "full",
+      "relevance": "partial",
       "note": "Riksdagen bemyndigar regeringen att ställa ut kreditgarantier på högst 400 miljarder kronor för ny kärnkraft, med mer generösa villkor än de gröna garantierna.",
       "budget_decision": {
         "promise_quote": "statliga kreditgarantier på 400 miljarder kronor",
         "decision_quote": "under 2025 ställa ut kreditgarantier för lån till investeringar i ny kärnkraft som inklusive tidigare utfärdade garantier uppgår till högst 400 000 000 000 kronor",
-        "covers": "whole"
+        "covers": "part"
       }
     }
   ]

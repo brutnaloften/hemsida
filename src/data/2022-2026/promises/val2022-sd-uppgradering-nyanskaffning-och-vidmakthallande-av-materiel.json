@@ -78,6 +78,27 @@
       "url": "https://data.riksdagen.se/dokument/HB01FiU36.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "0601003",
+        "namn": "Anskaffning av materiel och anläggningar",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 24345.3,
+        "after": 58829.3
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022, året före den första budgeten under mandatperioden. Nominellt utfall 24 345 mn kr 2022 och 58 829 mn kr 2025, ändring 34 484 mn kr (+141,6 %).",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Anslaget betalar anskaffning av materiel och anläggningar."
     }
   ]
 }
