@@ -1804,7 +1804,7 @@ export type ApplyLinksNoChangeReason = (typeof APPLY_LINKS_NO_CHANGE_REASONS)[nu
  * dropped, as `applyLinks` would drop it (hemsida-7fln); the caller must check the result still
  * validates, since a dropped entry may be what the kept verdict rests on. The kept verdict's
  * reasoning is not rewritten here: the promise lands in `--touched-out`, so the CI write-reasoning
- * step rewrites it from the merged evidence; a `contradicts` document merged under a fulfilled
+ * step rewrites it from the merged evidence (a manual run is told by `keptReasoningRemovals`); a `contradicts` document merged under a fulfilled
  * verdict never counts toward the verdict (docs/data-model.md, "Motverkar"). Null when nothing
  * changes.
  */
@@ -1829,6 +1829,32 @@ export function mergeUnderKeptVerdict(
     applied: { evidence: [...otherEvidence, ...mergedRiksdag], verdict: promise.verdict },
     added: newRiksdag.map((e) => e.dok_id),
     removed,
+  };
+}
+
+/**
+ * A kept reasoning text can describe or cite a document the run took out of the evidence
+ * (hemsida-7tbl): the hand-added-sfs guard, `mergeUnderKeptVerdict` and a hand-written
+ * `no_evidence` text all keep the old words while the evidence changes. Returns the removed
+ * documents, with `named` the ones whose designation the text spells out, or null when the text is
+ * empty, was rewritten or nothing was removed. Most texts describe documents without naming them,
+ * so every removal counts, named or not. Nothing is rewritten here; tools/apply-links.ts warns.
+ */
+export function keptReasoningRemovals(
+  before: Pick<PromiseRecord, 'evidence' | 'verdict'>,
+  after: Pick<PromiseRecord, 'evidence' | 'verdict'>,
+): { removed: string[]; named: string[] } | null {
+  const text = after.verdict.reasoning;
+  if (!text || text !== before.verdict.reasoning) return null;
+  const left = new Set(after.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id));
+  const gone = before.evidence.filter(isRiksdagEvidence).filter((e) => !left.has(e.dok_id));
+  if (gone.length === 0) return null;
+  // No digit may follow: "Prop. 2025/26:23" is not named by a text that cites "...:235".
+  const cites = (designation: string) =>
+    new RegExp(`${designation.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\d)`, 'i').test(text);
+  return {
+    removed: gone.map((e) => e.designation),
+    named: gone.filter((e) => cites(e.designation)).map((e) => e.designation),
   };
 }
 
