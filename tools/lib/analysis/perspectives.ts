@@ -41,7 +41,7 @@ import {
 } from './material.ts';
 
 /** Bump when the instructions or the passage selection change in a way that changes the output. */
-export const PERSPECTIVES_TEMPLATE_VERSION = 'v6';
+export const PERSPECTIVES_TEMPLATE_VERSION = 'v7';
 
 export const PERSPECTIVES_INSTRUCTIONS = `Du skriver vinklade läsningar av ett politiskt löfte för en svensk granskningssajt. Sajten har redan en neutral bedömning av löftet. Dina texter visas för sig, tydligt märkta som skrivna av en AI-modell och medvetet vinklade, så att läsaren ser de bästa argumenten åt båda hållen. Läsaren är en vanlig medborgare utan förkunskaper.
 
@@ -65,7 +65,7 @@ Regler:
 - Ett citat är ordagrant: kopiera exakt, tecken för tecken, en sammanhängande bit på 40–400 tecken ur ett av de utdrag som har en källa (id) nedan, och ange källans id. Ändra inget ord, ingen böjning och inget skiljetecken, och klipp inte ihop bitar. Citatet visas under texten, så upprepa det inte i texten. Lämna citatfälten tomma ("") för en sida utan citat. Ange i fältet för vem som citeras (quote_by) kort vem som säger det, till exempel "Reservation (S, V) i betänkandet", "Regeringen i propositionen", "Partiets valmanifest", "Remissinstanser enligt propositionen".
 - Ett citat ska handla om samma åtgärd som löftet. Handlar det om något bredare eller annat, skriv i texten vad det gällde eller välj ett annat citat.
 - Inom ett par har antingen båda sidor ett citat eller ingen av dem.
-- Hellre en tom sida än en tänjd. Lämna en sida tom ("") om underlaget inte ger något ärligt att säga för den. För ett löfte som har genomförts i sin helhet är det negativa perspektivet om genomförandet oftast tomt. Paret "Om löftet" visas bara när båda sidor finns; har bara den ena sidan något att stå på, lämna båda tomma.
+- Hellre en tom sida än en tänjd. Lämna en sida tom ("") om underlaget inte ger något ärligt att säga för den. Bygg varje sida bara på det underlaget säger för just den sidan: låna inte argument från den andra sidan och lägg inte till allmänna reservationer som "samtidigt kan man se ..." för balansens skull. För ett löfte som har genomförts i sin helhet är det negativa perspektivet om genomförandet oftast tomt. Paret "Om löftet" visas bara när båda sidor finns; har bara den ena sidan något att stå på, lämna båda tomma.
 - Skriv inte om underlaget, utdragen eller anteckningarna och inte "dokumenten visar"; läsaren ser dem inte. Säg vem eller vilket dokument som säger något ("Regeringen skriver i propositionen ...").
 - Ett negativt perspektiv om genomförandet får inte säga att något "är en utredning, inte en lag" eller liknande. Att en åtgärd ännu är på förslags- eller utredningsstadiet är ingen brist under en pågående mandatperiod.
 - Är partiet i opposition handlar "Om genomförandet" bara om vad partiet självt har gjort i riksdagen (egna motioner och reservationer), mätt mot löftet. Regeringens åtgärder är inte partiets genomförande. Underlaget säger om partiet har agerat självt; har det inte det, lämna hela paret tomt.

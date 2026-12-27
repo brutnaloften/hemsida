@@ -4,7 +4,8 @@
  *
  *   node --experimental-strip-types tools/write-analysis.ts --ids <id,id,...> | --ids-file f.json
  *     [--term 2026-2030] [--sections meaning,perspectives,effects,ideology,progress]
- *     [--model claude-sonnet-5-5] [--judge claude|fake] [--concurrency 3] [--force] [--stale-only]
+ *     [--model claude-sonnet-5-5] [--screen-model claude-haiku-5-5] [--judge claude|fake]
+ *     [--concurrency 3] [--force] [--stale-only]
  *     [--dry-run] [--max-cost 10] [--report tools/out/analysis-report.json] [--prompts-dir <dir>]
  *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
  *     [--doc-text-dir tools/out/document-text] [--allow-missing-text]
@@ -26,6 +27,11 @@
  * twice for the overview and the short progress call). Perspectives
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
+ *
+ * Ideology readings that pass the checks go through one more, cheap call (--screen-model, default
+ * Haiku; tools/lib/analysis/ideology-screen.ts) that drops stretched readings: a tradition without a
+ * direct stake in the promise, or a generic argument (often the negative perspective's) dressed in a
+ * tradition's name. It can only drop readings; its cost counts against --max-cost like the others.
  *
  * --max-cost (default 10 USD, SDK-reported) is an overall cap per run: once the promises finished so
  * far have spent it, the rest are reported as skipped_budget. Calls already running finish, so a run
@@ -53,6 +59,15 @@ import {
   type AnalysisContext,
   type DocumentMaterial,
 } from './lib/analysis/material.ts';
+import {
+  applyScreen,
+  DEFAULT_SCREEN_MODEL,
+  IDEOLOGY_SCREEN_INSTRUCTIONS,
+  ideologyScreenJudge,
+  renderScreenPrompt,
+  screenProblems,
+  unflattenScreen,
+} from './lib/analysis/ideology-screen.ts';
 import {
   overviewJudge,
   overviewProblems,
@@ -96,6 +111,7 @@ import {
   agreementName,
   AGREEMENT_OUTCOME_PHRASES,
   analysisSchema,
+  IDEOLOGIES,
   isCurrent,
   isRiksdagEvidence,
   progressCiteId,
@@ -120,6 +136,8 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2026-2030' },
     sections: { type: 'string', default: SECTIONS.join(',') },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
+    /** The cheap model for the ideology screen (a second, independent check). */
+    'screen-model': { type: 'string', default: DEFAULT_SCREEN_MODEL },
     judge: { type: 'string', default: 'claude' },
     concurrency: { type: 'string', default: '3' },
     force: { type: 'boolean', default: false },
@@ -310,7 +328,7 @@ async function buildContext(
 }
 
 interface CallReport {
-  call: 'perspectives' | 'overview' | 'progress';
+  call: 'perspectives' | 'overview' | 'progress' | 'ideology_screen';
   status: 'ok' | 'empty' | 'failed' | 'dry_run';
   attempts: number;
   tokens: number;
@@ -349,6 +367,7 @@ const judges = {
   perspectives: perspectivesJudge.judgeFor(...judgeOpts),
   overview: overviewJudge.judgeFor(...judgeOpts),
   progress: progressJudge.judgeFor(...judgeOpts),
+  screen: ideologyScreenJudge.judgeFor(values.judge!, values['screen-model']!, values['dry-run']!),
 };
 
 /**
@@ -500,7 +519,10 @@ async function run(id: string): Promise<ItemReport> {
         lastProblems = overviewProblems(raw, ctx).filter((x) => sections.has(x.section));
         return lastProblems.map((x) => `${x.section}: ${x.problem}`);
       },
-      (raw) => raw.meaning.text === '' && raw.effects.doc === '' && raw.ideology.liberalism === '',
+      (raw) =>
+        raw.meaning.text === '' &&
+        raw.effects.doc === '' &&
+        Object.values(raw.ideology).every((t) => t === ''),
       // A third attempt: the starting-point rule often needs two rounds of rewording.
       3,
     );
@@ -559,6 +581,38 @@ async function run(id: string): Promise<ItemReport> {
       effects: sections.has('effects') ? fresh.effects : kept('effects'),
       ideology: sections.has('ideology') ? fresh.ideology : kept('ideology'),
     };
+    // The second check on fresh ideology readings, after perspectives so it can spot recycling.
+    if (sections.has('ideology') && candidate.ideology) {
+      const ideology = candidate.ideology;
+      const r = await checkedCall(
+        'ideology_screen',
+        id,
+        judges.screen,
+        IDEOLOGY_SCREEN_INSTRUCTIONS,
+        renderScreenPrompt({
+          title: p.title,
+          description: p.description,
+          meaning: candidate.meaning?.text,
+          perspectives: candidate.perspectives,
+          ideology,
+        }),
+        unflattenScreen,
+        (raw) => screenProblems(raw, ideology),
+        () => false,
+      );
+      if (r.output) {
+        r.report.notes = r.output.notes;
+        r.report.warnings = IDEOLOGIES.filter((k) => r.output![k].verdict === 'drop').map(
+          (k) => `dropped ${k}: ${r.output![k].reason}`,
+        );
+      }
+      calls.push(r.report);
+      report.tokens += r.report.tokens;
+      report.cost_usd += r.report.cost_usd ?? 0;
+      if (r.report.error !== undefined) return report;
+      // An unclear answer after the retry keeps nothing: silence over a stretched reading.
+      candidate.ideology = r.output ? applyScreen(ideology, r.output) : undefined;
+    }
     const present = Object.entries(candidate).filter(([, v]) => v !== undefined);
     if (candidate.meaning || candidate.perspectives) {
       rawJson.analysis = analysisSchema.parse({

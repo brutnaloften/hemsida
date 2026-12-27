@@ -34,6 +34,14 @@ import {
   withoutSourceCites,
   type RawProgress,
 } from './progress.ts';
+import {
+  applyScreen,
+  ideologyScreenJudge,
+  IDEOLOGY_SCREEN_INSTRUCTIONS,
+  renderScreenPrompt,
+  screenProblems,
+  unflattenScreen,
+} from './ideology-screen.ts';
 import type { Paragraph } from '../riksdag-text.ts';
 import { isCurrent, promiseSchema } from '../schema.ts';
 import { UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
@@ -567,7 +575,7 @@ describe('overviewProblems', () => {
     });
     expect(sectionsOf(verdict).length).toBeGreaterThan(0);
     const three = overview({ ideology: { ...overview().ideology, ecologism: '' } });
-    expect(sectionsOf(three).map((p) => p.problem)).toContain('all four traditions or none');
+    expect(sectionsOf(three)).toEqual([]);
     const short = overview({
       ideology: {
         ...overview().ideology,
@@ -580,6 +588,20 @@ describe('overviewProblems', () => {
         .map((p) => p.problem)
         .join(' '),
     ).toMatch(/within 30%/);
+  });
+
+  it('keeps only the readings given, each on its own', () => {
+    const one = overview({
+      ideology: { liberalism: '', conservatism: '', socialism: IDEO('Den som'), ecologism: '' },
+    });
+    // A single reading has nothing to be compared with for length.
+    expect(sectionsOf(one)).toEqual([]);
+    expect(toOverviewSections(one, []).ideology).toEqual({ by: 'ai', socialism: IDEO('Den som') });
+    const none = overview({
+      ideology: { liberalism: '', conservatism: '', socialism: '', ecologism: '' },
+    });
+    expect(toOverviewSections(none, []).ideology).toBeUndefined();
+    expect(OVERVIEW_INSTRUCTIONS).toMatch(/Hellre ingen text än en tänjd/);
   });
 
   it('drops only the failing section, and ideology falls with meaning', () => {
@@ -763,5 +785,77 @@ describe('a directive that only extends an inquiry', () => {
     );
     expect(renderProgressPrompt(c)).toMatch(/ger bara utredningen längre tid: inget genomförande/);
     expect(PROGRESS_INSTRUCTIONS).toMatch(/tilläggsdirektiv som bara ger en utredning längre tid/);
+  });
+});
+
+describe('ideology screen', () => {
+  const text = (lead: string) =>
+    `${lead} kan lägga vikt vid barns hälsa och trygghet i digitala miljöer och vid gemensamma regler.`;
+  const ideology = {
+    by: 'ai' as const,
+    socialism: text('En socialistisk läsning'),
+    ecologism: text('Den som utgår från ekologism'),
+  };
+  const flat = (v: Record<string, string>) => ({
+    liberalism_verdict: '',
+    liberalism_reason: '',
+    conservatism_verdict: '',
+    conservatism_reason: '',
+    socialism_verdict: '',
+    socialism_reason: '',
+    ecologism_verdict: '',
+    ecologism_reason: '',
+    notes: '',
+    ...v,
+  });
+
+  it('lists the readings, the meaning and the perspectives in the prompt', () => {
+    const prompt = renderScreenPrompt({
+      title: 'Inför åldersgräns för sociala medier',
+      meaning: 'Löftet betyder att barn under en viss ålder inte får ha konton.',
+      perspectives: {
+        by: 'ai',
+        promise: {
+          positive: { text: 'Positiv text.' },
+          negative: { text: 'Barn kan kringgå ett förbud.' },
+        },
+      } as never,
+      ideology,
+    });
+    expect(prompt).toContain('- Negativt: Barn kan kringgå ett förbud.');
+    expect(prompt).toContain(`- ecologism: ${ideology.ecologism}`);
+    expect(prompt).not.toContain('- liberalism:');
+    expect(IDEOLOGY_SCREEN_INSTRUCTIONS).toContain(UNTRUSTED_DATA_RULE);
+  });
+
+  it('keeps only clear keeps and leaves the section out when none is left', () => {
+    const raw = unflattenScreen(
+      flat({ socialism_verdict: 'Keep', ecologism_verdict: 'drop', ecologism_reason: 'recycled' }),
+    );
+    expect(screenProblems(raw, ideology)).toEqual([]);
+    expect(applyScreen(ideology, raw)).toEqual({ by: 'ai', socialism: ideology.socialism });
+    const allDropped = unflattenScreen(
+      flat({ socialism_verdict: 'drop', ecologism_verdict: 'drop' }),
+    );
+    expect(applyScreen(ideology, allDropped)).toBeUndefined();
+  });
+
+  it('flags unclear verdicts and verdicts for absent readings, and drops the unclear one', () => {
+    const raw = unflattenScreen(
+      flat({ socialism_verdict: 'maybe', ecologism_verdict: 'keep', liberalism_verdict: 'keep' }),
+    );
+    expect(screenProblems(raw, ideology).join(' ')).toMatch(/socialism: verdict must be/);
+    expect(screenProblems(raw, ideology).join(' ')).toMatch(/liberalism: has no reading/);
+    expect(applyScreen(ideology, raw)).toEqual({ by: 'ai', ecologism: ideology.ecologism });
+  });
+
+  it('keeps every listed reading under the fake judge', async () => {
+    const res = await ideologyScreenJudge.createFakeJudge().judge({
+      instructions: IDEOLOGY_SCREEN_INSTRUCTIONS,
+      context: { prompt: renderScreenPrompt({ title: 'Löfte', ideology }) },
+    });
+    const raw = unflattenScreen(res.output);
+    expect(screenProblems(raw, ideology)).toEqual([]);
+    expect(applyScreen(ideology, raw)).toEqual(ideology);
   });
 });

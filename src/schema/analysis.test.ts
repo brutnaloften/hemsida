@@ -190,9 +190,13 @@ describe('analysis field', () => {
     ).toBe(false);
   });
 
-  it('has all four ideology texts or none', () => {
+  it('takes each ideology reading on its own, but not an empty section', () => {
     const { ecologism: _drop, ...three } = analysis().ideology;
-    expect(parse(analysis({ ideology: three })).success).toBe(false);
+    expect(parse(analysis({ ideology: three })).success).toBe(true);
+    expect(parse(analysis({ ideology: { by: 'ai', socialism: IDEOLOGY_TEXT } })).success).toBe(
+      true,
+    );
+    expect(messages(parse(analysis({ ideology: { by: 'ai' } })))).toMatch(/at least one reading/);
     expect(parse(analysis({ ideology: undefined })).success).toBe(true);
     expect(
       parse(analysis({ ideology: { ...analysis().ideology, feminism: IDEOLOGY_TEXT } })).success,
