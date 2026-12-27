@@ -249,9 +249,11 @@ change with no verdict move) — a file is defensible (kept) or indefensible (wh
   (default 0.5, `--escalate-fraction` override) of this round's reviewed files are flagged;
   reverting every flagged file would leave zero promise changes in the PR; any PR-level finding (a
   changed path outside the pipeline's own allow-list, or a bad `freshness.json`/
-  `reasoning-pending.json` edit); any file has a hard `other_rule_violation` finding (an
-  `unfulfilled`/`abandoned` transition or any verdict downgrade — this pipeline never sets
-  those itself, so seeing one means something is off; a new `broken` is instead an
+  `reasoning-pending.json` edit); any file has a hard `other_rule_violation` finding from the
+  preflight checks (an `unfulfilled`/`abandoned` transition, any verdict downgrade or a new promise
+  file — this pipeline never does those itself, so seeing one means something is off; the judge also
+  files this category, as its catch-all for other rule violations, and that only reverts the file
+  like any other hard finding, `hemsida-5nuj`; a new `broken` is instead an
   `unsupported_broken` finding the reviewer checks strictly, and reverts when confirmed, see
   "Contrary decisions and broken promises"); from round 2 on, this round flags a file an
   earlier round of the SAME loop already called defensible, or a path changed on disk outside this
@@ -312,7 +314,8 @@ against); and every `hard` finding's category is in `RETRYABLE_CATEGORIES` — `
 `false_absence_claim`, `unit_error`, `false_decision_claim`, `date_inconsistency`,
 `planned_not_decided`, `continuing_budget_line`. Never retryable: `outcome_type_rule` (needs
 statistic evidence a retry cannot add), `budget_direction_contradicts` (dropping counter-evidence
-would hide it, the "Motverkar" rule) and `other_rule_violation` (already escalates regardless).
+would hide it, the "Motverkar" rule) and `other_rule_violation` (from preflight it escalates; from
+the judge it is a catch-all with no specific objection a retry is known to fix).
 
 **What is re-run, by which model.** For each eligible file, a separate relabel judge (a different
 model from the reviewer, `--relabel-model`/`DEFAULT_RELABEL_MODEL`, `tools/lib/data-review/retry-judge.ts`)
