@@ -17,15 +17,21 @@
   "committee": "FöU",
   "keywords": ["Norden", "försvarssamarbete", "säkerhet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2026 fram en proposition om att regeringen till och med 2026 får sätta in upp till 1 200 svenska soldater i Natos framskjutna närvaro i Finland. Insatsen fördjupar det nordiska försvarssamarbetet och täcker en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Riksdagen beslutade i juni 2025 att regeringen ska verka för att en nordisk försvars- och säkerhetspolitisk kommission tillsätts. I juni 2026 sa riksdagen ja till att upp till 1 200 svenska soldater får sättas in i Natos framskjutna närvaro i Finland till och med 2026. Besluten fördjupar det nordiska försvarssamarbetet och täcker en del av löftet.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2026 fram en proposition om att regeringen till och med 2026 får sätta in upp till 1 200 svenska soldater i Natos framskjutna närvaro i Finland. Insatsen fördjupar det nordiska försvarssamarbetet och täcker en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -57,6 +63,16 @@
       "url": "https://data.riksdagen.se/dokument/HD03220.html",
       "relevance": "partial",
       "note": "Föreslår att upp till 1 200 svenska soldater får sättas in i Natos framskjutna närvaro i Finland."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UFöU3",
+      "designation": "Bet. 2025/26:UFöU3",
+      "title": "Svenskt bidrag till Natos framskjutna närvaro i Finland",
+      "date": "2026-05-26",
+      "url": "https://data.riksdagen.se/dokument/HD01UFöU3.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }
