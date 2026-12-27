@@ -20,9 +20,9 @@
   "committee": "UbU",
   "keywords": ["läsa-skriva-räkna-garanti", "garanti för tidiga stödinsatser", "lågstadiet"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om elevhälsa och om utbildningen för elever med intellektuell funktionsnedsättning. Riksdagen beslutade om förslaget i juni 2022. Lagändringen utvidgar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, och den delen gäller från den 1 juli 2024. Det är en del av löftet om läsa-skriva-räkna-garantin.",
+    "reasoning": "Riksdagen beslutade våren 2018, före mandatperioden, om en garanti för tidiga stödinsatser i förskoleklassen och lågstadiet, den så kallade läsa-skriva-räkna-garantin. Lagen utfärdades den 31 maj 2018 och trädde i kraft den 1 juli 2019. I juni 2022 beslutade riksdagen att garantin också ska omfatta elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024. Löftet är därmed genomfört.",
     "date": "2026-12-27",
     "history": [
       {
@@ -41,6 +41,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen lade i mars 2022 fram ett förslag om en garanti för tidiga stödinsatser i svenska och matematik för elever i grundsärskolan. Riksdagen biföll i juni 2022 förslaget och utvidgade läsa-skriva-räkna-garantin till elever som följer grundsärskolans läroplaner. Dokumenten täcker bara en del av löftet.",
         "date": "2026-12-26"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om elevhälsa och om utbildningen för elever med intellektuell funktionsnedsättning. Riksdagen beslutade om förslaget i juni 2022. Lagändringen utvidgar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, och den delen gäller från den 1 juli 2024. Det är en del av löftet om läsa-skriva-räkna-garantin.",
+        "date": "2026-12-27"
       }
     ]
   },
@@ -67,13 +73,23 @@
     },
     {
       "kind": "sfs",
+      "dok_id": "sfs-2018-1098",
+      "designation": "SFS 2018:1098",
+      "title": "Lag (2018:1098) om ändring i skollagen (2010:800)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20181098.html",
+      "relevance": "full",
+      "note": "Lagen inför garantin för tidiga stödinsatser i förskoleklassen och lågstadiet, med särskild bedömning och skyndsamt planerat stöd för elever som riskerar att inte nå kunskapskraven. Den utfärdades den 31 maj 2018, före mandatperioden, och trädde i kraft den 1 juli 2019."
+    },
+    {
+      "kind": "sfs",
       "dok_id": "sfs-2022-1315",
       "designation": "SFS 2022:1315",
       "title": "Lag (2022:1315) om ändring i skollagen (2010:800)",
       "date": "2023-01-01",
       "url": "https://svenskforfattningssamling.se/doc/20221315.html",
       "relevance": "partial",
-      "note": "Lagen utökar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024. Den gäller inte övriga elever."
+      "note": "Lagen utökar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024."
     }
   ]
 }
