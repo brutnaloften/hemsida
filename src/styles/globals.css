@@ -372,6 +372,12 @@
   .party-chip:is([data-role="government"], [data-role="support"]) {
     @apply bg-foreground text-background;
   }
+  /* A chip that is itself the link (agreement pages): the default ring hugs the filled chip too
+     closely to be seen. */
+  a.party-chip:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
   .party-chip[data-letters]::before {
     content: attr(data-letters);
   }
