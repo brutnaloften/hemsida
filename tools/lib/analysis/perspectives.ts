@@ -41,7 +41,7 @@ import {
 } from './material.ts';
 
 /** Bump when the instructions or the passage selection change in a way that changes the output. */
-export const PERSPECTIVES_TEMPLATE_VERSION = 'v7';
+export const PERSPECTIVES_TEMPLATE_VERSION = 'v8';
 
 export const PERSPECTIVES_INSTRUCTIONS = `Du skriver vinklade läsningar av ett politiskt löfte för en svensk granskningssajt. Sajten har redan en neutral bedömning av löftet. Dina texter visas för sig, tydligt märkta som skrivna av en AI-modell och medvetet vinklade, så att läsaren ser de bästa argumenten åt båda hållen. Läsaren är en vanlig medborgare utan förkunskaper.
 
@@ -65,6 +65,10 @@ Regler:
 - Ett citat är ordagrant: kopiera exakt, tecken för tecken, en sammanhängande bit på 40–400 tecken ur ett av de utdrag som har en källa (id) nedan, och ange källans id. Ändra inget ord, ingen böjning och inget skiljetecken, och klipp inte ihop bitar. Citatet visas under texten, så upprepa det inte i texten. Lämna citatfälten tomma ("") för en sida utan citat. Ange i fältet för vem som citeras (quote_by) kort vem som säger det, till exempel "Reservation (S, V) i betänkandet", "Regeringen i propositionen", "Partiets valmanifest", "Remissinstanser enligt propositionen".
 - Ett citat ska handla om samma åtgärd som löftet. Handlar det om något bredare eller annat, skriv i texten vad det gällde eller välj ett annat citat.
 - Inom ett par har antingen båda sidor ett citat eller ingen av dem.
+- Håll dig till just det som lovas: vilken åtgärd och för vem. En annan fråga, ett annat förslag i samma dokument eller budget, partiets motion om ett annat anslag eller ett näraliggande ämne räknas inte. Lägg inte till egna slutsatser om vad ett dokument innebär ("det kan göra reformen mindre angelägen", "det formella beslutet ligger kvar hos ...") och gör inte en neutral beskrivning till ett argument.
+- Positivt om genomförandet: bara något som faktiskt utför löftet eller en del av det. Vanlig årlig uppräkning, fortsatta eller oförändrade pengar, godkännandet av en rutinplan, ett förtydligande av regler som redan beslutats och en strategi eller utredning om något näraliggande räknas inte. Säger motiveringen till bedömningen att något inte levererar löftet, ta inte upp det som genomförande.
+- Negativt om genomförandet: bara en verklig brist mot löftet. Ett annat sätt att nå samma eller ett starkare resultat, hur åtgärden betalas eller något löftet aldrig gällde är ingen brist. Läs hela stycket: utelämna inte den del som svarar på din egen invändning.
+- Om löftet: båda sidorna ska vara argument om huruvida det lovade är en bra idé. En nulägesbeskrivning, ett budgetbelopp, kritik av hur pengar styrs från någon som stöder målet eller en invändning mot en annan åtgärd är inget sådant argument.
 - Hellre en tom sida än en tänjd. Lämna en sida tom ("") om underlaget inte ger något ärligt att säga för den. Bygg varje sida bara på det underlaget säger för just den sidan: låna inte argument från den andra sidan och lägg inte till allmänna reservationer som "samtidigt kan man se ..." för balansens skull. För ett löfte som har genomförts i sin helhet är det negativa perspektivet om genomförandet oftast tomt. Paret "Om löftet" visas bara när båda sidor finns; har bara den ena sidan något att stå på, lämna båda tomma.
 - Skriv inte om underlaget, utdragen eller anteckningarna och inte "dokumenten visar"; läsaren ser dem inte. Säg vem eller vilket dokument som säger något ("Regeringen skriver i propositionen ...").
 - Ett negativt perspektiv om genomförandet får inte säga att något "är en utredning, inte en lag" eller liknande. Att en åtgärd ännu är på förslags- eller utredningsstadiet är ingen brist under en pågående mandatperiod.
