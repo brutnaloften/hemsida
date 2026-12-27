@@ -55,6 +55,7 @@ import {
   decidedAfterTerm,
   decidedBetsFor,
   isDowngrade,
+  keptReasoningRemovals,
   mergeRunPairs,
   mergeUnderKeptVerdict,
   orphanedBetCandidates,
@@ -422,6 +423,7 @@ const baseVerdict = (file: string) => {
   }
 };
 const kept: string[] = [];
+const staleReasoning: string[] = [];
 const touched: string[] = [];
 let changed = 0;
 const counts: Record<string, number> = {};
@@ -531,6 +533,13 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const next = promiseSchema.parse({ ...(raw as object), ...written, verdict });
   changed++;
   touched.push(id);
+  const stale = keptReasoningRemovals(parsed, next);
+  if (stale) {
+    const named = stale.named.length > 0 ? `; the text names ${stale.named.join(', ')}` : '';
+    staleReasoning.push(
+      `${id} (${next.verdict.value}): removed ${stale.removed.join(', ')}${named}`,
+    );
+  }
   entries += applied.evidence.length - promise.evidence.length;
   if (values.list) {
     console.log(`${id}: ${next.verdict.value}${later ? ' [later doc]' : ''}`);
@@ -577,6 +586,11 @@ if (kept.length > 0) {
     : 'pass --allow-downgrade to apply';
   console.warn(
     `\nKept ${kept.length} fulfilled / partially_fulfilled verdicts that these runs would lower (${hint}); a line's parenthesis says what still changed:\n${kept.join('\n')}`,
+  );
+}
+if (staleReasoning.length > 0) {
+  console.warn(
+    `\n${staleReasoning.length} verdicts keep their reasoning although evidence was removed, so the text may rest on documents that are gone. Check each: write-reasoning.ts --only <id> rewrites in_progress, fulfilled and partially_fulfilled, others are edited by hand:\n${staleReasoning.join('\n')}`,
   );
 }
 if (fulfilledRows.length > 0) {

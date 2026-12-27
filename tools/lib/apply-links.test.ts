@@ -18,6 +18,7 @@ import {
   mergeSfsJudgementsNeverLower,
   orphanedBetCandidates,
   isDowngrade,
+  keptReasoningRemovals,
   rebaseVerdict,
   selectedId,
   sfsJudgements,
@@ -3691,6 +3692,40 @@ describe('documents that do not qualify give no_evidence in a running term (hems
     ])!;
     expect(r.verdict.value).toBe('no_evidence');
     expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'in_progress']);
+  });
+});
+
+describe('keptReasoningRemovals (hemsida-7tbl)', () => {
+  const entry = (dok_id: string, designation: string) => ({
+    ...evidenceFor(pair('P1'), docs.get('P1')!),
+    dok_id,
+    designation,
+  });
+  const record = (reasoning: string, evidence: PromiseRecord['evidence']) => ({
+    evidence,
+    verdict: { ...base.verdict, reasoning },
+  });
+  const short = entry('X23', 'Prop. 2025/26:23');
+  const long = entry('X235', 'Prop. 2025/26:235');
+  const text = 'Se prop. 2025/26:235.';
+
+  it('lists every removed document and which of them the kept text names', () => {
+    expect(keptReasoningRemovals(record(text, [short, long]), record(text, []))).toEqual({
+      removed: ['Prop. 2025/26:23', 'Prop. 2025/26:235'],
+      named: ['Prop. 2025/26:235'],
+    });
+  });
+
+  it('reports a removal the text describes without naming it', () => {
+    expect(
+      keptReasoningRemovals(record('Lagen gäller.', [short]), record('Lagen gäller.', [])),
+    ).toEqual({ removed: ['Prop. 2025/26:23'], named: [] });
+  });
+
+  it('is null for a rewritten or empty text, and when nothing is removed', () => {
+    expect(keptReasoningRemovals(record(text, [long]), record('Ny text.', []))).toBeNull();
+    expect(keptReasoningRemovals(record('', [long]), record('', []))).toBeNull();
+    expect(keptReasoningRemovals(record(text, [long]), record(text, [long, short]))).toBeNull();
   });
 });
 
