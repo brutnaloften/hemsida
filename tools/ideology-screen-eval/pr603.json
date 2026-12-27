@@ -1,0 +1,2483 @@
+{
+  "from": "PR #603 review comment 8111088158, readings of commit 738af095 (remove/minor = dropped in 1000cc5d)",
+  "cases": [
+    {
+      "id": "val2026-c-forenkla-vapenreglerna-for-laglydiga-jagare-och-sportskyttar",
+      "title": "Förenkla vapenreglerna för laglydiga jägare och sportskyttar",
+      "description": "Vapenreglerna ska förenklas för laglydiga jägare och sportskyttar, som en del av att värna friluftslivet och svensk jaktkultur.",
+      "meaning": "Löftet innebär att reglerna för att äga och använda vapen ska bli enklare för jägare och sportskyttar som följer lagen. Regeringen har gett en särskild utredare i uppdrag att se över bland annat regler för jägare utan svensk jägarexamen, hur man byter vapen och förvaringskrav. Utredaren ska redovisa den första delen senast den 8 februari 2027 och resten senast den 7 mars 2028. Det är ett utredningsuppdrag, inte ett färdigt lagförslag. En ny vapenlag trädde redan i kraft den 1 juni 2026.",
+      "affected": [
+        "Jägare utan svensk jägarexamen: Jägare som hade jaktvapenlicens vid utgången av 1984 saknar ofta jägarexamen och kan i dag bara byta ut ett befintligt vapen mot samma typ. Utredaren ska ta ställning till att jämställa dem med den som har examen.",
+        "Jägare med utländsk jägarexamen: Jägare med utländsk jägarexamen som Polismyndigheten har bedömt som jämförbar med den svenska har i dag begränsningar i vapenregelverket. Utredaren ska ta ställning till om de ska jämställas med den som har svensk examen.",
+        "Vapenägare som vill byta vapen: Den som vill byta vapen måste i dag ansöka om nytt innehavstillstånd och ofta vänta flera veckor. Utredaren ska föreslå hur processen kan förenklas, till exempel genom byte över disk hos en vapenhandlare.",
+        "Polismyndigheten: Polismyndigheten gör i dag en prövning vid varje vapenbyte, och den tar tid och resurser. Ett enklare byte skulle enligt direktivet kunna underlätta även för myndigheterna.",
+        "Hushåll med flera jägare och skyttar: Utredaren får också pröva om förvaringskraven är rimliga när flera jägare och skyttar bor i samma hushåll."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Regeringen beslutade den 3 september 2026 ett utredningsdirektiv om ytterligare förenklingar för legala vapenägare. Utredaren ska bland annat lämna förslag på hur processen vid vapenbyte kan förenklas och ta ställning till en förenklad reglering för vissa jägare som saknar svensk jägarexamen. Den första delen ska redovisas senast den 8 februari 2027.",
+            "quote": {
+              "text": "Det finns därför skäl att se över hur processen kring vapenbyten kan förenklas, t.ex. genom att i vissa fall tillåta att skjutvapen byts \"över disk\" hos en vapenhandlare.",
+              "source": "HEB1106",
+              "by": "Regeringen i direktivet"
+            }
+          },
+          "negative": {
+            "text": "Löftet gäller laglydiga jägare och sportskyttar i allmänhet. Direktivet om jägare riktar sig mot en avgränsad grupp: jägare som hade jaktvapentillstånd vid utgången av 1984, och möjligen jägare med utländsk jägarexamen. Utredaren ska också förenkla samtidigt som illegala vapen fortsatt motverkas.",
+            "quote": {
+              "text": "I dag finns därför en grupp jägare som har vapenlicenser för jaktvapen men som saknar jägarexamen.",
+              "source": "HEB1106",
+              "by": "Regeringen i direktivet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att statens regler inte tynger laglydiga människor mer än nödvändigt. Att den som redan har tillstånd slipper en ny full prövning vid vapenbyte kan ses som ett steg mot mindre myndighetsinblandning i enskildas vardag.",
+        "conservatism": "Den som utgår från tradition och gemenskap kan lägga vikt vid jaktkulturen och vid jägare som jagat länge. Att jägare som fick tillstånd innan kravet på jägarexamen infördes kan jämställas med dem som har examen kan ses som respekt för ett vedertaget bruk."
+      },
+      "labels": {
+        "liberalism": "minor",
+        "conservatism": "keep"
+      }
+    },
+    {
+      "id": "val2026-c-grundlagsskydda-abortratten-i-sverige-och-i-hela-eu",
+      "title": "Grundlagsskydda aborträtten i Sverige och i hela EU",
+      "description": "Aborträtten ska grundlagsskyddas i Sverige och i hela EU, och abort ska gälla lika för alla som befinner sig i Sverige oavsett medborgarskap.",
+      "meaning": "Riksdagen har beslutat att rätten att avbryta en graviditet förs in i regeringsformen från 1 januari 2027. Där står att den som är gravid har rätt att avbryta sin graviditet enligt bestämmelser i lag. Riksdagen kan dock göra särskilda begränsningar i lag för andra än svenska medborgare. Ändringen gäller Sverige och inte EU. Riksdagen har också bett regeringen komma tillbaka med ett förslag om att abortlagen ska säga att rätten gäller alla som vistas i Sverige.",
+      "affected": [
+        "Gravida: Den som är gravid får från 1 januari 2027 en rätt att avbryta sin graviditet skriven i regeringsformen, med närmare regler i vanlig lag.",
+        "Andra än svenska medborgare: För dem får riksdagen göra särskilda begränsningar i lag av rätten att avbryta en graviditet, vilket regeringsformen nu uttryckligen tillåter.",
+        "Asylsökande och papperslösa: Regeringen framhåller att varken nuvarande eller föreslagen abortlag har några begränsningar för dem, och riksdagen vill att abortlagen tydligt säger att rätten gäller alla som vistas i Sverige.",
+        "Riksdagen: Riksdagen bestämmer innehållet i rätten genom vanlig lag, men lagstiftningen får inte göra rätten enbart formell eller närmast illusorisk."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HD0378",
+        "figures": [],
+        "notes": [
+          "Regeringen bedömer i propositionen att förslagen inte har några samhällsekonomiska konsekvenser.",
+          "Enligt regeringen påverkar förslagen som sådana inte kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+          "Regeringen bedömer att förslagen inte medför konsekvenser för jämställdheten mellan kvinnor och män eller för offentlig service i olika delar av landet."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i propositionen att aborträtten har starkt folkligt stöd och att samtliga partier i riksdagen står bakom abortlagstiftningen. Den menar att rättigheten är så viktig att den bör stå i regeringsformen. Regeringen pekar också på att USA och flera europeiska länder har begränsat aborträtten.",
+            "quote": {
+              "text": "Rätten till abort och de intressen som den skyddar är av så stor betydelse att rättigheten bör komma till uttryck i grundlag.",
+              "source": "HD0378",
+              "by": "Regeringen i propositionen"
+            }
+          },
+          "negative": {
+            "text": "Flera remissinstanser ifrågasätter hur stort skydd en grundlagsbestämmelse ger. Internationella Juristkommissionen anser att lagtexten inte ger något reellt skydd och vill att en veckogräns skrivs in. Institutet för mänskliga rättigheter vill ha formuleringar som konkretiserar innehållet.",
+            "quote": {
+              "text": "Ett antal remissinstanser, däribland Riksförbundet för sexuell upplysning (RFSU) och Lunds universitet (Juridiska fakulteten), för fram att förslaget i praktiken har begränsad betydelse eftersom detaljer som påverkar gravida personers möjligheter att åtnjuta rätten till abort fortsatt kommer att regleras i lag.",
+              "source": "HD0378",
+              "by": "Remissinstanser enligt propositionen"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Riksdagen antog grundlagsändringen slutligt i november 2026, och lagen utfärdades den 19 november 2026. Den ger den som är gravid rätt att avbryta sin graviditet i regeringsformen och träder i kraft den 1 januari 2027. Riksdagen gav också regeringen i uppdrag att föreslå en tydlig skrivning i abortlagen om att rätten gäller alla som vistas i Sverige.",
+            "quote": {
+              "text": "Utskottet anser därför att regeringen bör återkomma till riksdagen med ett lagförslag enligt vilket det tydliggörs i abortlagen att rätten till abort gäller alla som vistas i Sverige.",
+              "source": "HE01SoU3",
+              "by": "Socialutskottets majoritet i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Löftet gällde att abort ska gälla lika för alla i Sverige oavsett medborgarskap. Regeringsformen tillåter i stället att rätten begränsas i lag för andra än svenska medborgare, och lagen gäller Sverige, inte hela EU.",
+            "quote": {
+              "text": "För andra än svenska medborgare här i riket får särskilda begräns- ningar göras genom lag i fråga om följande fri- och rättigheter:",
+              "source": "sfs-2026-1894",
+              "by": "Lagtexten i regeringsformen (2 kap. 25 §)"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter mot staten. Att rätten att avbryta en graviditet förs in i grundlagen kan ses som ett skydd för självbestämmande över den egna kroppen. Att lag får begränsa rätten för andra än svenska medborgare kan ifrågasättas utifrån att rättigheter ska gälla alla individer."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-c-ingen-krona-till-vinst-om-valfardsforetag-inte-haller",
+      "title": "Ingen krona till vinst om välfärdsföretag inte håller kvaliteten och uppfyller kraven",
+      "description": "Det ska inte gå en krona till vinst om välfärdsföretag inte håller kvaliteten och uppfyller de krav som ställs.",
+      "meaning": "Löftet innebär att pengar inte ska gå till vinst hos välfärdsföretag som brister i kvalitet eller krav. Valmanifestet vill skärpa reglerna så att kommuner och regioner lättare kan välja bort dåliga utförare, och kräva tillstånd med prövning av ägare och ledning. Utredningen föreslår för vården att privata vårdgivare ska ha tillstånd av IVO och att regionerna ska kunna sätta ned ersättningen vid kvarstående brister som inte är ringa.",
+      "affected": [
+        "Privata vårdgivare: Utredningen föreslår att de ska ha tillstånd av IVO, genomgå prövning av ägare och ledning och medverka i regionens kontroll och uppföljning.",
+        "Regioner: Utredningen föreslår att regionerna ska kontrollera och följa upp kvaliteten hos taxeanslutna verksamheter och få sätta ned läkarvårdsersättningen om brister kvarstår.",
+        "IVO: Utredningen föreslår att myndigheten ska pröva tillstånd och ägare och ledning samt kunna återkalla tillstånd om kraven inte är uppfyllda.",
+        "Patienter: Utredningen bedömer att förslagen kan gynna patientsäkerheten, eftersom vårdgivare utan förmåga att fullgöra sitt ansvar kan förväntas upphöra.",
+        "Kommuner: Kommunerna köper vård och omsorg av privata företag, och utredningen uppskattar att de kan få minskade felaktiga utbetalningar."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB361",
+        "figures": [
+          {
+            "value": "100–500",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningens uppskattade årliga besparing hos regionerna om felaktiga utbetalningar minskar med 10–25 procent.",
+            "quote": "Om dessa som en följd av förslagen skulle minska hos regionerna med 10–25 procent, kan besparingarna uppgå till mellan 100–500 miljoner kronor årligen."
+          },
+          {
+            "value": "10–50",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningens uppskattade potentiella årliga besparing hos kommunerna.",
+            "quote": "Till detta kommer potentiella besparingar hos kommunerna på 10–50 miljoner kronor per år."
+          },
+          {
+            "value": "50,3",
+            "unit": "miljarder kronor",
+            "text": "Vad regionerna köpte privat hälso- och sjukvård för under 2025.",
+            "quote": "Under 2025 köpte regionerna privat hälso- och sjukvård för 50,3 miljarder kronor."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att verksamheter som i dag får ersättning enligt nationella taxan inte kan fortsätta eller få ersättning om vårdgivarna inte uppfyller kraven för tillstånd.",
+          "Utredningen skriver att förslagen inte kan förebygga alla felaktiga utbetalningar och att uppskattningarna inte är empiriskt grundade beräkningar.",
+          "Utredningen föreslår avgifter för tillståndsprövningen, och de beräknade avgiftsintäkterna under de första fyra åren motsvarar i princip de uppskattade kostnaderna.",
+          "Utredningen bedömer att Socialstyrelsens kostnader för nya föreskrifter kan finansieras inom befintligt anslag."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Centerpartiet skriver i sitt valmanifest att kvalitetskraven ska gälla både offentligt och privat drivna utförare. Partiet vill att kommuner och regioner enklare ska kunna välja bort utförare som brister, så att skattepengar inte går till vinst när kraven inte uppfylls.",
+            "quote": {
+              "text": "Reglerna ska skärpas så att kommuner och regioner enklare kan ställa krav och välja bort utförare som brister i kvalitet. Det ska inte gå en krona till vinst om välfärdsföretag inte håller kvaliteten och uppfyller de krav som ställs.",
+              "source": "valmanifest-2026-c",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "Utredningen om patientsäkerhet varnar för att sanktioner från regionerna kan göra ansvarsfördelningen oklar. Den menar att regionerna inte har samma ansvar för privata utförare som är anslutna till den nationella taxan som för vårdavtal, och förordar därför försiktighet.",
+            "quote": {
+              "text": "Ansvaret för taxe- anslutna verksamheters kvalitet kan därför inte fullt ut motiveras på samma sätt. Av det skälet finns det anledning att iaktta försiktighet vid överväganden om att utöka regionernas sanktionsmöjligheter för att inte riskera att det uppstår en otydlig gräns mellan vad som an- kommer på regionerna respektive IVO som tillsynsmyndighet.",
+              "source": "HEB361",
+              "by": "Utredningen i SOU 2026:61"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "En statlig utredning lade i oktober 2026 fram förslag som ligger nära löftet. Regionerna ska kunna sätta ned ersättningen till en verksamhet som inte uppfyller kraven vid en förnyad kontroll, och privata vårdgivare ska behöva tillstånd med prövning av ägare och ledning.",
+            "quote": {
+              "text": "Om regionen vid en förnyad kontroll och uppföljning finner att verksamheten inte uppfyller kraven, får regionen sätta ned den samlade läkarvårdsersättningen som begärs för viss tid med skäligt belopp. Läkarvårdsersättningen får sättas ned endast om bristerna inte är av ringa betydelse.",
+              "source": "HEB361",
+              "by": "Utredningen i författningsförslaget"
+            }
+          },
+          "negative": {
+            "text": "Förslagen gäller bara privata vårdgivare inom hälso- och sjukvården, medan löftet gäller välfärdsföretag i stort. Ersättningen kan dessutom sättas ned bara för läkare och fysioterapeuter och bara när bristerna inte är av ringa betydelse, vilket är smalare än att ingen krona ska gå till vinst.",
+            "quote": {
+              "text": "Tillstånd ska krävas för att privata vårdgivare ska få bedriva medi- cinskt motiverad hälso- och sjukvård. Det innebär att en privat vård- givare inte utan tillstånd av IVO yrkesmässigt ska få bedriva hälso- och sjukvårdsverksamhet.",
+              "source": "HEB361",
+              "by": "Utredningen i sammanfattningen"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid marknadens och statens gränser. Ett tillståndskrav för privata vårdgivare ändrar vem som får driva verksamhet, och den som utgår från näringsfrihet kan väga det mot kravet på kvalitet i skattefinansierad vård."
+      },
+      "labels": {
+        "liberalism": "remove"
+      }
+    },
+    {
+      "id": "val2026-c-korta-tillstandsprocesserna-for-alla-fornybara-kraftslag",
+      "title": "Korta tillståndsprocesserna för alla förnybara kraftslag",
+      "description": "Tillståndsprocesserna ska kortas för att bereda väg för en snabb utbyggnad av alla förnybara kraftslag.",
+      "meaning": "Löftet är att korta tillståndsprocesserna så att alla förnybara kraftslag kan byggas ut snabbt. Utredningen Miljötillståndsutredningen har lämnat förslag om vattendirektivet och vattenverksamheter, bland annat vattenkraft. Den föreslår krav på prövningstillstånd i Mark- och miljööverdomstolen och en tidsfrist på tre månader för Havs- och vattenmyndighetens besked om en vattenförekomst är kraftigt modifierad. Förslagen gäller vattenkraft och vattenförvaltning, inte alla kraftslag.",
+      "affected": [
+        "Verksamhetsutövare: Utredningen bedömer att handläggningen blir effektivare och kan ske på kortare tid, särskilt för verksamheter som prövas i det enklare granskningsspåret, jämfört med hur det fungerar i dag.",
+        "Länsstyrelserna: Utredningen bedömer att förslagen ger länsstyrelserna ett minskat resursbehov, eftersom uppgifter flyttas till Havs- och vattenmyndigheten.",
+        "Mark- och miljödomstolarna: Utredningen bedömer att domstolarna får ett minskat resursbehov, om första prövningen av omprövning av vattenkraft flyttas till den nya miljöprövningsmyndigheten.",
+        "Havs- och vattenmyndigheten: Myndigheten får nya uppgifter och utredningen bedömer att den behöver fler medarbetare, minst cirka 54 årsarbetskrafter.",
+        "Kommunerna: Kommunerna har tillsyn över cirka 7 000 verksamheter. Utredningen bedömer att kravet på regelbunden översyn ger dem ett ökat resursbehov jämfört med i dag."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB370d2",
+        "figures": [
+          {
+            "value": "43,25–46,75",
+            "unit": "årsarbetskrafter",
+            "text": "Minskat resursbehov hos länsstyrelserna enligt utredningens bedömning.",
+            "quote": "förslagen för länsstyrel- serna medför ett sammantaget minskat resursbehov med omkring 43,25–46,75 årsarbetskrafter eller 43,25–46,75 miljoner kronor"
+          },
+          {
+            "value": "54",
+            "unit": "årsarbetskrafter",
+            "text": "Ökat resursbehov hos Havs- och vattenmyndigheten, som ett minimum.",
+            "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+          },
+          {
+            "value": "13",
+            "unit": "miljoner kronor",
+            "text": "Minskat resursbehov för mark- och miljödomstolarna om omprövningen av vattenkraft flyttas.",
+            "quote": "totalt ett mins- kat resursbehov för mark- och miljödomstolarna på omkring 13 mil- joner kronor eller elva årsarbetskrafter"
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att handläggningen vid den nya miljöprövningsmyndigheten troligen blir effektivare och kortare än vid domstolarna i dag, särskilt i granskningsspåret.",
+          "Tidsfristen på tre månader för Havs- och vattenmyndigheten bedöms förkorta handläggningstiden och öka förutsebarheten, medan handläggningen i dag tar från nio till över 30 veckor.",
+          "Regelbunden översyn av verksamheter som påverkar vattenmiljön ger kommunerna ett ökat resursbehov på cirka 2,8 till 5,6 årsarbetskrafter, beroende på beräkning.",
+          "Målet med förslagen är enklare miljöprövning som främjar investeringsviljan och påskyndar den industriella klimatomställningen."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Miljötillståndsutredningen lämnade i december 2026 ett delbetänkande om enklare prövning av vattenfrågor. Den föreslår en handläggningstid på tre månader för Havs- och vattenmyndigheten när en verksamhetsutövare begär besked om en vattenförekomst är kraftigt modifierad. Den föreslår också att omprövningar ska gå i ett enklare och snabbare granskningsspår.",
+            "quote": {
+              "text": "Granskningsspåret är en enklare och snabbare process både än dagens miljöprövnings- process och det i det första betänkandet föreslagna miljötillstånds- spåret.",
+              "source": "HEB370d2",
+              "by": "Utredningen i delbetänkandet"
+            }
+          },
+          "negative": {
+            "text": "Delbetänkandet från december 2026 gäller genomförandet av vattendirektivet och prövning av vattenverksamheter. Löftet gäller alla förnybara kraftslag, så förslagen om vattenfrågor täcker bara en del av det som lovades, till exempel inte vindkraft eller solkraft som egna områden.",
+            "quote": {
+              "text": "Vattenfrågor uppges vara en stor del av många miljöprövningar och ger ofta upphov till långa kompletteringar och utredningar som för- senar tillståndsprocessen.",
+              "source": "HEB370d2",
+              "by": "Utredningen i delbetänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att företag och verksamhetsutövare får snabbare och mer förutsägbara besked från staten. Tidsfrister för myndigheternas handläggning kan ses som ett sätt att begränsa statens makt över enskildas verksamhet.",
+        "ecologism": "Den som utgår från ekologiska gränser kan lägga vikt vid att kortare processer inte får urholka skyddet av vattenmiljön. Utredningen föreslår regelbunden översyn av verksamheter som påverkar vattenmiljön minst vart tolfte år, och en ekologisk läsning kan se det som ett sätt att hålla vattenresursen under uppsikt."
+      },
+      "labels": {
+        "liberalism": "minor",
+        "ecologism": "remove"
+      }
+    },
+    {
+      "id": "val2026-c-lat-arbetsgivare-som-fuskar-kunna-nekas-arbetstillstand-och",
+      "title": "Låt arbetsgivare som fuskar kunna nekas arbetstillstånd och uteslutas från upphandlingar och stöd",
+      "description": "Arbetsgivare som fuskar ska kunna nekas arbetstillstånd och uteslutas från upphandlingar och stöd, vilket enligt Centerpartiet skapar sund konkurrens och skyddar arbetstagare.",
+      "meaning": "Löftet gäller arbetsgivare som fuskar: de ska kunna nekas arbetstillstånd och stängas ute från upphandlingar och stöd. Regeringen föreslår ett nytt brott, olaga nyttjande av tjänst, för den som använder en tjänst utförd av någon som utsatts för människohandel eller människoexploatering. Straffet är fängelse i högst fyra år. Propositionen ändrar också upphandlingslagarna, där en leverantör som dömts för människohandel redan ska uteslutas, så att hänvisningen följer EU:s ändrade människohandelsdirektiv.",
+      "affected": [
+        "Leverantörer: Företag som enligt en dom som fått laga kraft är dömda för brott som innefattar människohandel ska uteslutas från upphandlingar.",
+        "Upphandlande myndigheter: Myndigheterna ska utesluta en leverantör när de får kännedom om en sådan dom, genom kontroll eller på annat sätt.",
+        "Seriösa företag: Regeringen bedömer att det nya brottet kan ge ett sundare företagsklimat, eftersom användning av exploaterad arbetskraft snedvrider konkurrensen.",
+        "Kommuner: Om fler personer i behov av stöd upptäcks kan kommunernas kostnader öka indirekt, men regeringen anser inte att kommunerna behöver tillföras medel för det.",
+        "Personer utsatta för människohandel: Regeringen bedömer att brottet kan minska efterfrågan på exploaterad arbetskraft och därmed antalet som utsätts."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HD03313",
+        "figures": [
+          {
+            "value": "1 750 000",
+            "unit": "kr per år",
+            "text": "Utredningens bedömda ökning av anslaget Rättsliga biträden m.m. till följd av brottet olaga nyttjande av tjänst.",
+            "quote": "Utredningen bedömer att kostnaden för anslaget Rättsliga biträden m.m. kommer att öka med 1 750 000 kr per år"
+          },
+          {
+            "value": "2 100 000",
+            "unit": "kr för 2027",
+            "text": "Beräknad ökning av anslaget Rättsliga biträden m.m. i budgetpropositionen för 2026.",
+            "quote": "I budgetpropositionen för 2026 beräknas anslaget öka med 2 100 000 kr för 2027 och 2 200 000 kr från och med 2028."
+          },
+          {
+            "value": "2 200 000",
+            "unit": "kr från och med 2028",
+            "text": "Beräknad ökning av samma anslag från 2028.",
+            "quote": "I budgetpropositionen för 2026 beräknas anslaget öka med 2 100 000 kr för 2027 och 2 200 000 kr från och med 2028."
+          }
+        ],
+        "notes": [
+          "Regeringen bedömer att övriga kostnader för rättsväsendets myndigheter är marginella och ryms inom befintliga anslag.",
+          "Domstolsverket anser att kostnaden för domstolarna är högre än utredningen kommit fram till och för stor för att rymmas inom ordinarie anslag.",
+          "Regeringen bedömer att brottet kan ge ett sundare företagsklimat, och att företags och myndigheters kostnader för utbildning och rutiner blir begränsade.",
+          "Fler upptäckta brottsoffer kan indirekt öka kommunernas kostnader, men regeringen anser inte att kommunerna behöver tillföras medel enligt finansieringsprincipen."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Regeringen föreslog i propositionen i september 2026 ett nytt brott, olaga nyttjande av tjänst, och ändringar i de tre upphandlingslagarna. Justitieutskottet tillstyrkte förslagen i betänkandet i november 2026. Det ger en grund för att utesluta leverantörer från upphandlingar vid vissa brott.",
+            "quote": {
+              "text": "Förslagen bygger på ett EU-direktiv och innebär att det införs ett nytt brott i brottsbalken, olaga nyttjande av tjänst, som gör det straffbart att nyttja en tjänst som utförs av en person som en följd av att han eller hon är utsatt för människohandel eller människoexploatering.",
+              "source": "HE01JuU9",
+              "by": "Utskottet i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Löftet gäller arbetsgivare som fuskar i allmänhet, och uteslutning från både upphandlingar och stöd samt nekat arbetstillstånd. Ändringarna i upphandlingslagarna gäller leverantörer som dömts för brott kopplade till människohandel och människoexploatering, och förslagen rör inte stöd eller arbetstillstånd.",
+            "quote": {
+              "text": "Genom ändringsdirektivet till människohandelsdirektivet ändras artikel 2 i människohandelsdirektivet på så sätt att den även omfattar exploateringsformerna utnyttjande i surrogatmoderskap, illegal adoption och tvångsäktenskap.",
+              "source": "HD03313",
+              "by": "Regeringen i propositionen"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "Den som utgår från arbetstagares skydd och jämlika villkor kan lägga vikt vid att brottet ska minska efterfrågan på exploaterad arbetskraft och att företag som nyttjar sådan arbetskraft kan uteslutas från upphandlingar."
+      },
+      "labels": {
+        "socialism": "remove"
+      }
+    },
+    {
+      "id": "val2026-c-lat-skolpengen-ta-hansyn-till-olika-behov-och-det-ansvar",
+      "title": "Låt skolpengen ta hänsyn till olika behov och det ansvar kommunala skolor har",
+      "description": "Skolpengen ska ta hänsyn till olika behov och det ansvar som kommunala skolor har, i punkten om rättvis skolpeng och rättvist skolval.",
+      "meaning": "Löftet innebär att skolpengen, alltså ersättningen som följer eleven till skolan, ska ta hänsyn till elevernas olika behov och till det ansvar kommunala skolor har. En statlig utredning har föreslagit att riksprislistan för gymnasieskolan ska vara en vägledande norm som speglar elevernas förutsättningar. Kommuner ska också vid särskilda skäl kunna undanta vissa utbildningar från ersättningen till fristående skolor.",
+      "affected": [
+        "Kommuner: Kommunerna kan vid särskilda skäl finansiera merkostnader för sitt utbudsansvar utan att ersätta fristående gymnasieskolor med samma summa.",
+        "Fristående skolhuvudmän: Ersättningen till enskilda huvudmän ska enligt utredningens förslag inte beräknas på de merkostnader som kommunens utbudsansvar ger, när särskilda skäl finns."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB365",
+        "figures": [
+          {
+            "value": "1,2",
+            "unit": "miljarder kronor",
+            "text": "Kostnadsökning om alla kommuner som ligger under normen skulle följa riksprislistans nivåer, ett scenario utredningen inte bedömer som troligt.",
+            "quote": "skulle det innebära en kostnadsökning om 1,2 miljarder kronor. Detta är dock ett scenario som utredningen inte bedömer är troligt"
+          },
+          {
+            "value": "56",
+            "unit": "miljoner kronor",
+            "text": "Tillskott till enskilda huvudmän läsåret 2025/26 om alla elever omfattades av omfördelningen.",
+            "quote": "skulle enligt analysen för läsåret 2025/26 uppgå till ett tillskott om drygt 56 mil- joner kronor"
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att riksprislistan totalt sett blir högre för kommuner med många elever med låga meritvärden, och omvänt, men att kostnadskonsekvenserna inte går att veta eftersom normen är vägledande.",
+          "Utredningen bedömer att möjligheten att beräkna bidrag med hänsyn till utbudsansvaret ger en mer likvärdig resursfördelning mellan enskilda och kommunala huvudmän.",
+          "Villkorade belopp för resursskolor kan till en början leda till fler överklaganden, men på sikt till färre."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen pekade i direktivet till utredningen på att dagens system inte räknar med den merkostnad som kommunen får av sitt ansvar som huvudman. Kommunen måste kunna erbjuda en plats åt alla elever, och enskilda huvudmän har inte det ansvaret. Därför bör skolpengen enligt direktivet spegla skillnaden.",
+            "quote": {
+              "text": "Ytterligare ett problem med dagens system är att det inte beaktar den merkostnad som kommunen får genom det ansvar den har som kommunal huvudman.",
+              "source": "HEB365",
+              "by": "Regeringen i kommittédirektivet (bilaga till utredningen)"
+            }
+          },
+          "negative": {
+            "text": "Utredningen om resursfördelning i gymnasieskolan återger kritik från ESO mot statlig styrning av skolpengen. Enligt ESO kan ett statligt system inte garantera ökad likvärdighet, eftersom kommuner och skolor skiljer sig åt i organisation, effektivitet, lärarkompetens och ledarskap.",
+            "quote": {
+              "text": "Enligt ESO riskerar därför ett statligt finansieringssystem att bli för ”trubbigt”, när det inte kan ta hänsyn till alla olika lokala förhållanden.",
+              "source": "HEB365",
+              "by": "Utredningen (SOU 2026:65) som återger ESO"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "I oktober 2026, efter att löftet gavs, lämnade en statlig utredning förslag om skolpengen i gymnasieskolan. Utredningen vill att kommuner vid särskilda skäl ska kunna räkna bort merkostnader för sitt utbudsansvar när bidraget till fristående skolor beräknas, och att riksprislistan justeras efter huvudmännens förutsättningar.",
+            "quote": {
+              "text": "Särskilda skäl är en restriktiv undantagsbestämmelse som kommer att få betydelse för de kommuner som måste ta sitt utbudsansvar trots att det leder till en merkostnad. I sådana situationer kommer ersättningen till de fristående skolorna inte att beräknas på dessa merkostnader.",
+              "source": "HEB365",
+              "by": "Utredningen (SOU 2026:65)"
+            }
+          },
+          "negative": {
+            "text": "Utredningens förslag gäller gymnasieskolan och den anpassade gymnasieskolan, inte skolpengen i grundskolan. Utredningen föreslår ingen ny statlig norm och beskriver undantaget för kommunernas ansvar som restriktivt, så det träffar färre fall än löftets bredare formulering.",
+            "quote": {
+              "text": "Utredningen bedömer att riksprislistan bör fortsätta att fungera som en vägledande norm och föreslår därmed inte någon ny statlig norm.",
+              "source": "HEB365",
+              "by": "Utredningen (SOU 2026:65)"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och fördelning efter behov. En skolpeng som varierar efter elevernas förutsättningar och som beaktar kommunens ansvar för att erbjuda utbildning till alla passar den tanken om gemensamma, utjämnande lösningar."
+      },
+      "labels": {
+        "socialism": "keep"
+      }
+    },
+    {
+      "id": "val2026-c-mojliggor-och-uppmuntra-kommuner-att-inratta-foretagslotsar",
+      "title": "Möjliggör och uppmuntra kommuner att inrätta företagslotsar",
+      "description": "Kommuner ska möjliggöras och uppmuntras att inrätta företagslotsar som vägleder, samordnar och följer ärenden över myndighetsgränser.",
+      "meaning": "Löftet gäller företagslotsar i kommunerna: en kontaktväg som vägleder företag, samordnar och följer ärenden över myndighetsgränser. Utredningen \"Kommunerna och företagen\" föreslår att Tillväxtverket får ett nytt uppdrag att vägleda kommunerna och rekommenderar kommunerna att stärka företagsperspektivet. Utredningen konstaterar att kommunerna redan i dag kan organisera en samlad ingång för företag, till exempel en funktion för lotsning. Den lägger inte fram något krav på kommunerna att inrätta lotsar, och den ser ett stort värde i en statlig företagslots.",
+      "affected": [
+        "Företag: Företag som har kontakt med kommunen kan få en mer förutsägbar och lättillgänglig handläggning, men utredningen skriver att omfattningen beror på hur mycket kommunernas arbetssätt förändras.",
+        "Kommuner: Kommunerna får rekommendationer om att stärka företagsperspektivet och kan om de vill organisera en samlad ingång för företag, till exempel en funktion för lotsning.",
+        "Statliga myndigheter: Tillväxtverket föreslås få ett nytt vägledningsuppdrag till kommunerna, och sektorsmyndigheter och länsstyrelser föreslås utöka sin vägledning till att omfatta företagsperspektivet."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB374",
+        "figures": [
+          {
+            "value": "3,2",
+            "unit": "miljoner kronor",
+            "text": "Samlad engångskostnad för förslag 1, Tillväxtverkets nya vägledningsuppdrag till kommunerna, inklusive Länsstyrelsen i Kronobergs län.",
+            "quote": "Den samlade kostnaden för förslaget uppgår till 3,2 miljoner kronor."
+          },
+          {
+            "value": "25 550 000",
+            "unit": "kronor",
+            "text": "Utredningens sammanlagda kostnad för staten för förslag 1 till 5 år 2028.",
+            "quote": "De sammanlagda kostnaderna för staten rörande förslag 1–5 uppgår till 25 550 000 kronor totalt år 2028"
+          },
+          {
+            "value": "2,25",
+            "unit": "miljarder kronor",
+            "text": "Ett av tre räkneexempel på företagens möjliga besparing per år om varje företag sparar 10 timmar.",
+            "quote": "Ger en besparing på 10 000 kronor per företag, och totalt 2,25 miljarder kronor."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att förslagen kan leda till lägre kostnader för företagen genom en mer förutsägbar och lättillgänglig handläggning, och att omfattningen beror på hur mycket kommunernas arbetssätt förändras.",
+          "Tillsynstaxor kan enligt utredningen inte användas för att finansiera lotsfunktioner, så kommunfullmäktige måste avsätta medel i budgeten som belastar kommunala skattemedel.",
+          "Utredningen bedömer att förslagen och rekommendationerna har betydande positiva konsekvenser för digitaliseringen i den offentliga förvaltningen.",
+          "Utredningen har prövat ändringar i kommunallagen och förvaltningslagen men bedömer att de inte bör genomföras."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Centerpartiet skriver i sitt valmanifest att en företagslots ger företag en enda kontaktväg in i det offentliga. Partiet menar att lotsen sparar tid för företagaren och gör handläggningen mer förutsägbar och rättvis, eftersom ärenden följs även när flera myndigheter är inblandade.",
+            "quote": {
+              "text": "Företag får en kontaktväg in i det offentliga som vägleder, samordnar och följer ärenden över myndig- hetsgränser. Det sparar tid, skapar förutsägbarhet och gör företagsklimatet mer rättvist.",
+              "source": "valmanifest-2026-c",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "Utredningen om kommunerna och företagen pekar på att kommunerna redan har verktyg att samordna handläggningen om de vill, bland annat genom förvaltningslagen och kommunallagen. Den menar också att en kommun har svårt att styra andra myndigheter, vilket är kärnan i en lots över myndighetsgränser.",
+            "quote": {
+              "text": "Vad gäller samordning utanför den egna orga- nisationen är kommunernas möjligheter att agera dock begränsade, och resultatet hänger på de andra myndigheternas inställning.",
+              "source": "HEB374",
+              "by": "Utredningen i betänkandet"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "En statlig utredning lade i december 2026 fram betänkandet Kommunerna och företagen. Den föreslår ett nytt vägledningsuppdrag till Tillväxtverket för att stötta kommunerna och ger kommunerna rekommendationer om hur de kan stärka företagsperspektivet i kontakterna med företag.",
+            "quote": {
+              "text": "Förslag 1: Tillväxtverket föreslås få ett nytt vägledningsuppdrag att stötta kommunerna, vilket ytterst ska bidra till att förenkla för företagen på lokal nivå.",
+              "source": "HEB374",
+              "by": "Utredningen i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Löftet gäller kommunala företagslotsar som följer ärenden över myndighetsgränser. Utredningen rekommenderar i stället kommunerna enkla hänvisningar till statliga myndigheter och för fram en statlig företagslots som ett område med stort värde.",
+            "quote": {
+              "text": "För att underlätta för företagen rekommenderas kommunerna att genom enkla medel hänvisa även utanför den egna organisatio- nen.",
+              "source": "HEB374",
+              "by": "Utredningen i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att företagare ska möta staten med tydliga besked och mindre krångel, och vid att kommunerna själva väljer hur de organiserar sig. Löftet uppmuntrar kommuner men tvingar dem inte."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-c-offentliga-stod-och-bidrag-ska-inte-ga-till-kriminella-eller",
+      "title": "Offentliga stöd och bidrag ska inte gå till kriminella eller antidemokratiska aktörer",
+      "description": "Under rubriken om att skydda skattepengar från kriminella vill Centerpartiet att offentliga stöd och bidrag inte ska kunna gå till kriminella eller antidemokratiska aktörer.",
+      "meaning": "Löftet innebär att offentliga stöd och bidrag inte ska gå till kriminella eller antidemokratiska aktörer. Regeringen har gett en utredare i uppdrag att föreslå ägar- och ledningsprövning och fler sanktioner i yrkeshögskolan. En statlig utredning föreslår tillstånd och ägar- och ledningsprövning för privata vårdgivare. Förslagen rör alltså två områden: yrkeshögskolan och hälso- och sjukvården.",
+      "affected": [
+        "Utbildningsanordnare i yrkeshögskolan: Regeringen vill att utredaren föreslår hur anordnarna och deras ägare och ledning ska kunna kontrolleras ytterligare; enskilda anordnare är ungefär 65 procent av alla anordnare.",
+        "Privata vårdgivare: Utredningen föreslår att en privat vårdgivare ska ha tillstånd av IVO för att bedriva hälso- och sjukvård och att ägarna och ledningen ska prövas.",
+        "Myndigheten för yrkeshögskolan: Utredaren ska föreslå fler sanktionsmöjligheter och verktyg för myndigheten, som i dag har begränsade möjligheter att kontrollera enskilda anordnare.",
+        "IVO: Enligt utredningen ska IVO pröva tillstånd och ägar- och ledningskrets och kunna återkalla tillstånd, vilket enligt utredningen kräver resursförstärkning.",
+        "Regionerna: Utredningen föreslår att regionerna ska få en ny möjlighet att sätta ned ersättningen vid kvalitetsbrister hos taxeanslutna verksamheter."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB361",
+        "figures": [
+          {
+            "value": "100–500",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningen uppskattar att besparingarna hos regionerna kan bli så stora om felaktiga utbetalningar minskar med 10–25 procent.",
+            "quote": "Om dessa som en följd av förslagen skulle minska hos regionerna med 10–25 procent, kan besparingarna uppgå till mellan 100–500 miljoner kronor årligen."
+          },
+          {
+            "value": "10 000",
+            "unit": "kronor per person",
+            "text": "Utredningen föreslår denna avgift för varje person som ska träda in i ägar- och ledningskretsen.",
+            "quote": "Tillstånd ska sökas till sådana förändringar och avgiften föreslås uppgå till 10 000 kronor för varje person som ska träda in i kretsen."
+          },
+          {
+            "value": "50,3",
+            "unit": "mdkr",
+            "text": "Så mycket köpte regionerna privat hälso- och sjukvård för under 2025, vilket är det som förslagen avser att skydda mot felaktiga utbetalningar.",
+            "quote": "Under 2025 köpte regionerna privat hälso- och sjukvård för 50,3 miljarder kronor."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att förslagen inte kan förhindra alla felaktiga utbetalningar och beskriver besparingarna som uppskattningar.",
+          "Utredningen bedömer att IVO behöver resursförstärkningar motsvarande ett tjugotal medarbetare, cirka 20 miljoner kronor permanent.",
+          "Utredningen bedömer att tillstånd blir en förutsättning för offentlig finansiering, så att även de mest oseriösa och kriminella aktörerna får små möjligheter att utnyttja systemet.",
+          "Socialstyrelsen kan behöva nya föreskrifter, och utredningen bedömer att kostnaden på 5–7 miljoner kronor kan finansieras inom befintligt anslag."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Centerpartiet skriver i sitt valmanifest att skattepengar ska skyddas från kriminella och att kontrollerna ska skärpas. Partiet kopplar det till att organiserad brottslighet drivs av pengar och att skattepengar missbrukas när kriminella tjänar på bedrägerier och välfärdsbrott.",
+            "quote": {
+              "text": "Offentliga stöd och bidrag ska inte gå till krimi- nella eller antidemokratiska aktörer. Kontroller- na ska skärpas så att pengarna går till rätt ända- mål.",
+              "source": "valmanifest-2026-c",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "Strängare kontroll av vilka som får offentliga medel kostar något för enskilda. Utredningen om patientsäkerhet i hälso- och sjukvården medger att en kontroll i misstankeregistret vid ägar- och ledningsprövning är ett ingrepp i den personliga integriteten, även om den anser att ingreppet kan motiveras.",
+            "quote": {
+              "text": "intresset av att motverka att kriminella aktörer bedriver hälso- och sjukvårdsverk- samheter och får tillgång till allmänna medel väger så tungt att det motiverar det intrång i enskildas personliga integritet som en kontroll i misstankeregistret vid en ägar- och ledningsprövning innebär.",
+              "source": "HEB361",
+              "by": "Utredningen i SOU 2026:61"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Regeringen gav i september 2026 en särskild utredare i uppdrag att föreslå ägar- och ledningsprövning, fler sanktioner och bättre uppföljning av statsbidraget till yrkeshögskolan. I oktober 2026 föreslog en statlig utredning tillstånd och ägar- och ledningsprövning för privata vårdgivare, för att stänga ute oseriösa och kriminella aktörer.",
+            "quote": {
+              "text": "Det behövs en prövning av de enskilda fysiska eller juridiska personer som äger eller driver utbildningarna inom yrkeshögskolan för att förhindra kriminella eller på annat sätt olämpliga aktörer att verka inom yrkeshögskolan.",
+              "source": "HEB1121",
+              "by": "Regeringen i kommittédirektivet"
+            }
+          },
+          "negative": {
+            "text": "Löftet gäller offentliga stöd och bidrag i allmänhet och nämner även antidemokratiska aktörer. Direktivet gäller statsbidraget till yrkeshögskolan och utredningen hälso- och sjukvården, och utredningen anger själv en gräns för vad tillståndsprövningen når.",
+            "quote": {
+              "text": "Utredningen bedömer emellertid att införande av tillståndskrav för att bedriva estetisk verksamhet utgör en effektiv och ändamåls- enlig åtgärd, även om tillståndsprövningen inte kommer att fånga upp samtliga oseriösa och kriminella aktörer i branschen.",
+              "source": "HEB361",
+              "by": "Utredningen i SOU 2026:61"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att staten bara ska ingripa mot enskilda med tydliga skäl. Förslagen om ägar- och ledningsprövning och kontroll i misstankeregistret är intrång i enskildas integritet, och utredningen väger det mot intresset av att hålla kriminella borta från allmänna medel."
+      },
+      "labels": {
+        "liberalism": "remove"
+      }
+    },
+    {
+      "id": "val2026-c-reformera-miljobalken-sa-att-tiden-for-tillstandsprocesser",
+      "title": "Reformera miljöbalken så att tiden för tillståndsprocesser halveras",
+      "description": "Miljöbalken ska reformeras så att tiden för tillståndsprocesser halveras, omfattningen begränsas och målkonflikter mellan lokal miljöpåverkan och stor klimatnytta kan hanteras bättre.",
+      "meaning": "Löftet innebär att miljöbalken ska ändras så att tillståndsprocesserna tar hälften så lång tid, omfattar mindre och bättre kan avväga lokal miljöpåverkan mot stor klimatnytta. Regeringen har i september 2026 gett en utredare i uppdrag att se över mark- och miljödomstolarnas roll. Miljötillståndsutredningen har lagt fram förslag om vattenverksamheter och om omprövning av industriutsläpp.",
+      "affected": [
+        "Mark- och miljödomstolarna: Domstolarnas roll förändras när en ny miljöprövningsmyndighet tar över prövningen i första instans, och en utredare ska se över vilka processregler som passar den nya rollen.",
+        "Verksamhetsutövare: Företag och andra som söker tillstånd berörs av förslag om enklare omprövning av villkor, och utredningen bedömer att tydligare regler om vattenkrav kan gynna allt från vattenkraft till jordbruk.",
+        "Länsstyrelserna: Länsstyrelserna får enligt utredningens förslag ett minskat resursbehov när vissa uppgifter inom vattenförvaltningen flyttas till Havs- och vattenmyndigheten.",
+        "Kommunerna: Kommunerna har tillsyn över många verksamheter, och utredningen bedömer att förslaget om regelbunden översyn av tillstånd ger dem ett ökat resursbehov."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB370d2",
+        "figures": [
+          {
+            "value": "18,45",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningen räknar med att omprövning av anmälda vattenkraftverk i mark- och miljödomstolarna kostar så mycket per år i handläggning.",
+            "quote": "Om man utgår ifrån de bedömningar som gjordes i förarbetena enligt ovan om att dessa prövningar skulle kosta i genomsnitt cirka 123 000 kronor per mål innebär det en kostnad på 18,45 miljoner kronor per år för mark- och miljödomstolarnas handläggning."
+          },
+          {
+            "value": "54",
+            "unit": "årsarbetskrafter",
+            "text": "Utredningen bedömer att förslagen ger Havs- och vattenmyndigheten ett ökat resursbehov på minst så många årsarbetskrafter.",
+            "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+          },
+          {
+            "value": "10",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningen anger att ungefär så mycket av det tillskjutna beloppet bör gå till den nya miljöprövningsmyndigheten.",
+            "quote": "Av dessa bör cirka 10 miljoner kronor fördelas till den nya miljöprövningsmyndigheten och cirka 8–10 miljoner kronor till Havs- och vattenmyndigheten."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att förslagen ger länsstyrelserna ett minskat resursbehov, eftersom uppgifter flyttas till Havs- och vattenmyndigheten.",
+          "Förslaget att flytta vissa mål till den nya miljöprövningsmyndigheten minskar mark- och miljödomstolarnas resursbehov, medan nya överklagandemöjligheter och mål om översyn av tillstånd ökar det.",
+          "Utredningen anser att ett tydligare genomförande av vattendirektivet kan ge en effektivare process vid tillståndsprövning.",
+          "Förslaget om regelbunden översyn av tillstånd ger kommunerna ett ökat resursbehov enligt utredningen."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Regeringen gav i september 2026 en särskild utredare i uppdrag att analysera mark- och miljödomstolarnas roll i den reformerade miljöprövningen, så att prövningen blir effektiv och rättssäker. I december 2026 lade Miljötillståndsutredningen fram delbetänkanden om enklare prövning kopplad till vattendirektivet och om enkel omprövning av industriutsläpp."
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid statens gränser mot enskilda och företag. Enklare omprövning av tillstånd och en tydligare prövning kan ses som ett sätt att minska statens inblandning i verksamhetsutövares vardag och göra reglerna förutsägbara.",
+        "ecologism": "Den som utgår från ekologiska gränser kan se målkonflikten mellan lokal miljöpåverkan och stor klimatnytta som central. Frågan blir då hur vattenmiljöns normer och tillståndens villkor ska skyddas när prövningen förenklas."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "ecologism": "remove"
+      }
+    },
+    {
+      "id": "val2026-c-riv-upp-tidoregeringens-oppning-att-kunna-begransa",
+      "title": "Riv upp Tidöregeringens öppning att kunna begränsa aborträtten för utländska medborgare",
+      "description": "Tidöregeringens öppning att kunna begränsa aborträtten för utländska medborgare ska rivas upp, eftersom abort enligt Centerpartiet ska gälla lika för alla som befinner sig i Sverige.",
+      "meaning": "Löftet gäller en möjlighet som riksdagen har skrivit in i regeringsformen. Enligt 2 kap. 25 § får riksdagen genom vanlig lag göra särskilda begränsningar i rätten att avbryta en graviditet för andra än svenska medborgare. Lagen träder i kraft den 1 januari 2027. Samtidigt införs rätten till abort som en grundläggande rättighet i grundlagen. Löftet innebär att möjligheten till begränsning ska tas bort, så att abort gäller lika för alla som befinner sig i Sverige.",
+      "affected": [
+        "Utländska medborgare i Sverige: Grundlagen gör det möjligt att i vanlig lag begränsa deras rätt att avbryta en graviditet, medan svenska medborgare inte kan begränsas på det sättet.",
+        "Asylsökande och papperslösa: Enligt regeringen finns det inga begränsningar för dem i den nuvarande eller den föreslagna abortlagen, och riksdagen vill att det tydliggörs att rätten gäller alla som vistas i Sverige.",
+        "Riksdagen och regeringen: Riksdagen har gett regeringen i uppdrag att återkomma med ett lagförslag som tydliggör i abortlagen att rätten gäller alla som vistas i Sverige."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Centerpartiets ledamot i konstitutionsutskottet menar att det saknas skäl att undanta utländska kvinnor från grundlagsskyddet. Partiet skriver i sitt valmanifest att abort ska gälla lika för alla som befinner sig i Sverige. Enligt ledamoten ska skyddet inte bero på medborgarskap.",
+            "quote": {
+              "text": "Enligt min mening saknas det skäl att göra ett sådant undantag, och jag kommer därför att verka för att alla i Sverige oavsett medborgarskap ska omfattas av aborträtten.",
+              "source": "HE01KU9",
+              "by": "Särskilt yttrande (C) i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Regeringen skriver i propositionen att det inte kan uteslutas att utländska medborgares aborträtt behöver begränsas i lag. Kravet på svenskt medborgarskap eller bosättning avskaffades först 2008, och regeringen ville inte att grundlagen ska hindra en sådan ordning, även om den inte är aktuell nu.",
+            "quote": {
+              "text": "Samtidigt instämde regeringen i kommitténs bedömning att det inte kan uteslutas att det kan finnas anledning att genom bestämmelser i lag begränsa utländska medborgares rätt att avbryta en graviditet.",
+              "source": "HE01SoU3",
+              "by": "Regeringen enligt betänkandet"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "I november 2026 ställde sig riksdagen bakom ett tillkännagivande efter en motion från två C-ledamöter. Regeringen ska återkomma med ett förslag som tydliggör i abortlagen att rätten till abort gäller alla som vistas i Sverige.",
+            "quote": {
+              "text": "Utskottet anser därför att regeringen bör återkomma till riksdagen med ett lagförslag enligt vilket det tydliggörs i abortlagen att rätten till abort gäller alla som vistas i Sverige.",
+              "source": "HE01SoU3",
+              "by": "Utskottets majoritet i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Riksdagen antog slutligt ändringen i regeringsformen i november 2026, och Centerpartiet röstade ja. I 2 kap. 25 § står kvar att särskilda begränsningar får göras i lag av rätten att avbryta en graviditet för andra än svenska medborgare. Möjligheten som löftet gällde är alltså inte riven.",
+            "quote": {
+              "text": "Förslaget innebär vidare att kvinnor med utländska medborgarskap ska kunna undantas från det föreslagna grundlagsskyddet för rätten till abort.",
+              "source": "HE01KU9",
+              "by": "Särskilt yttrande (C) i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens rättigheter och vid att staten inte ska behandla människor olika efter medborgarskap. Den kan se en möjlighet att särskilt begränsa utländska medborgares rätt att avbryta en graviditet som en gräns för individens frihet över den egna kroppen."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-c-se-over-vattenforvaltningen",
+      "title": "Se över vattenförvaltningen",
+      "description": "Vattenförvaltningen ska ses över i samband med att vattenkraftens miljöanpassning stärks.",
+      "meaning": "Löftet är att vattenförvaltningen ska ses över medan vattenkraftens miljöanpassning stärks. Vattenförvaltningen är det system där staten sätter kvalitetskrav för sjöar, vattendrag och grundvatten. Två statliga utredningar har lämnat förslag i december 2026. Den ena föreslår att Havs- och vattenmyndigheten tar över samordningen och att prövningen blir enklare. Den andra gäller kraven på vattenmiljön i Natura 2000-områden.",
+      "affected": [
+        "Havs- och vattenmyndigheten: Utredningen föreslår att myndigheten tar över samordningsansvaret för vattenmiljön från vattenmyndigheterna, för både ytvatten och grundvatten.",
+        "Länsstyrelser: De fem länsstyrelser som i dag är vattenmyndigheter får enligt utredningen en ändrad ansvarsfördelning, och utredningen bedömer att deras kanslier behöver färre årsarbetskrafter.",
+        "Kommuner: Utredningen vill förtydliga kommunernas roll så att de blir mer delaktiga i det statliga vattenförvaltningsarbetet.",
+        "Vattenkraftsägare: Utredningen om Natura 2000 räknar med cirka 600 vattenkraftverk i sådana områden, ägda av företag, kommuner och privatpersoner, och att små företag kan behöva mer rådgivning.",
+        "Mark- och miljödomstolar: Utredningen föreslår att första prövningen av vissa vattenkraftsmål flyttas till en ny miljöprövningsmyndighet, vilket enligt utredningen minskar domstolarnas resursbehov."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB370d2",
+        "figures": [
+          {
+            "value": "54",
+            "unit": "årsarbetskrafter",
+            "text": "Utredningens bedömda ökade resursbehov för Havs- och vattenmyndigheten.",
+            "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+          },
+          {
+            "value": "40",
+            "unit": "årsarbetskrafter",
+            "text": "Permanent förstärkning av Havs- och vattenmyndigheten för uppgifter som flyttas från länsstyrelserna.",
+            "quote": "Sammantaget gör vi bedömningen att de nya arbetsuppgifterna enligt vattenförvaltningsförordningen i denna del som flyttas från länsstyrelserna till Havs- och vattenmyndigheten skulle innebära ett behov av permanent förstärkning med cirka 40 årsarbetskrafter"
+          },
+          {
+            "value": "sju",
+            "unit": "årsarbetskrafter",
+            "text": "Minskat resursbehov för mark- och miljödomstolarna enligt utredningens förslag.",
+            "quote": "Sammantaget innebär förslagen ett minskat resursbehov för mark- och miljödomstolarna på omkring sju årsarbetskrafter."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att antalet budgeterade årsarbetskrafter för de fem vattenkanslierna bör kunna minska, eftersom en majoritet av arbetstiden avser nationell samordning.",
+          "Förslaget om regelbunden översyn av verksamheter med påverkan på vattenmiljön ger enligt utredningen ett ökat resursbehov hos kommunerna.",
+          "Utredningen anger att uppskattningen för domstolarna inte tar hänsyn till ett eventuellt ökat resursbehov av förslaget om regelbunden översyn.",
+          "Utredningen bedömer att antalet begäranden om anpassade miljökvalitetsmål kan öka när vattenkraftverken lämnar in ansökningar om omprövning."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Efter löftet i juli 2026 har två statliga utredningar lagt fram förslag i december. Utredningen om vattendirektivet föreslår att Havs- och vattenmyndigheten tar över samordningsansvaret för vattenmiljön från vattenmyndigheterna och att regeringen beslutar en nationell handlingsplan inför varje förvaltningscykel. Det är en översyn av själva vattenförvaltningen, som löftet gäller.",
+            "quote": {
+              "text": "Vi föreslår vidare att Havs- och vattenmyndigheten tar över sam- ordningsansvaret för förvaltningen av kvaliteten på vattenmiljön i Sverige från vattenmyndigheterna. Samordningsansvaret bör avse både yt- och grundvattenfrågor.",
+              "source": "HEB370",
+              "by": "Utredningen i SOU 2026:70"
+            }
+          },
+          "negative": {
+            "text": "Utredningen från 8 december gäller vattenmiljökrav för Natura 2000-områden, alltså en avgränsad del av vattenförvaltningen. Löftet gällde vattenförvaltningen i sin helhet, i samband med att vattenkraftens miljöanpassning stärks. Den utredningen tar därför upp en smalare fråga än löftet.",
+            "quote": {
+              "text": "Utredningens huvudförslag är att de krav på ytvattenmiljöns kvalitet som ett Natura 2000-område kan behöva inte ska fastställas i en miljökvalitetsnorm.",
+              "source": "HEB371",
+              "by": "Utredningen i SOU 2026:71"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "ecologism": "Den som utgår från ekologiska gränser kan fästa vikt vid att miljökvalitetsmålet för vattenförekomster som utgångspunkt ska vara god status. Hur kraven på vattenmiljön i skyddade områden formuleras och bedöms kan då vara central."
+      },
+      "labels": {
+        "ecologism": "remove"
+      }
+    },
+    {
+      "id": "val2026-c-ta-fram-en-nationell-strategi-sa-att-flyget-fran-svenska",
+      "title": "Ta fram en nationell strategi så att flyget från svenska flygplatser blir fossilfritt snarast möjligt",
+      "description": "Med en nationell strategi ska flyget från svenska flygplatser bli fossilfritt snarast möjligt. Ingen tidpunkt anges i texten.",
+      "meaning": "Löftet står i Centerpartiets valmanifest. Det säger att en nationell strategi ska göra flyget från svenska flygplatser fossilfritt snarast möjligt, utan någon angiven tidpunkt. Manifestet nämner också hållbara flygbränslen, elflyg och regional flyginfrastruktur. Utredningen om flygplatserna beskriver ett mål om fossilfritt flyg 2045 och om fossilfria flygplatsanläggningar till 2030.",
+      "affected": [
+        "Flygbolag: Utredningen beskriver att krav på minskade utsläpp, högre kvoter för hållbart flygbränsle och dyrare utsläppshandel ökar flygbolagens driftskostnader.",
+        "Flygresenärer: Utredningen skriver att högre kostnader på kort och medellång sikt kan ge högre biljettpriser, särskilt för det svenska inrikesflyget.",
+        "Flygplatser: Utredningen skriver att kravet på fossilfria flygplatser kombineras med möjlighet till statligt stöd, och att flygplatserna kan bli testmarknad för elflyg på korta sträckor."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Centerpartiet skriver i valmanifestet att Sverige ska bli ledande i omställningen av flyget, med hållbara flygbränslen, elflyg och en nationell strategi. Statens utredare ser också möjligheter: på korta sträckor kan elflyg och hybridlösningar minska utsläppen inom sannolikt en nära framtid.",
+            "quote": {
+              "text": "Teknikutvecklingen av elflyget ger optimism och framtidstro. Här kan vi på relativt korta avstånd med fullt utvecklat elflyg eller hybridlösningar inom sannolikt en nära framtid minska utsläppen.",
+              "source": "HEB360",
+              "by": "Utredaren i SOU 2026:60"
+            }
+          },
+          "negative": {
+            "text": "Utredaren i SOU 2026:60 varnar för att omställningen kan bli dyr. Bristen på biobränsle kan driva upp bränslepriset, och det leder enligt utredaren till dyrare flygresor. Det kan minska efterfrågan, särskilt på det svenska inrikesflyget.",
+            "quote": {
+              "text": "Sker ingen substantiell ökning av biobränslen kommer priset på biobränsle att öka över tid på grund av den ökade efterfrågan från flera sektorer.",
+              "source": "HEB360",
+              "by": "Utredaren i SOU 2026:60"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "En statlig utredning, SOU 2026:60, lämnades den 30 september 2026, efter att löftet getts. Utredaren pekar ut biobränsle och inhemsk produktion som viktiga delar av flygets omställning och nämner målet om fossilfritt flyg 2045.",
+            "quote": {
+              "text": "Särskilt viktigt är omställningen till mer biobränsle, men det kräver också en ökad tillgång till bland annat inhemsk produktion.",
+              "source": "HEB360",
+              "by": "Utredaren i SOU 2026:60"
+            }
+          },
+          "negative": {
+            "text": "Utredningens förslag gäller främst flygplatsernas ägande, det nationella flygplatsutbudet och totalförsvaret, inte en nationell strategi för fossilfritt flyg. Utredaren utgår från målet om fossilfritt flyg 2045, medan löftet gäller fossilfritt flyg snarast möjligt.",
+            "quote": {
+              "text": "Man kan inte bortse från flygets miljöpåverkan. Många av de förslag som jag lämnar berör framför allt inrikesflyget, som står för mindre än 1 procent av utsläppen. Allt flyg så länge det inte är fossilfritt bidrar till klimatutsläppen.",
+              "source": "HEB360",
+              "by": "Utredaren i SOU 2026:60"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "ecologism": "En ekologisk läsning lägger vikt vid att utsläppen från flyget måste minska och att allt flyg som inte är fossilfritt belastar klimatet. Den kan se en nationell strategi med målet fossilfritt flyg som ett sätt att hålla flygets resursanvändning inom klimatets gränser."
+      },
+      "labels": {
+        "ecologism": "minor"
+      }
+    },
+    {
+      "id": "val2026-c-utoka-mojligheten-till-naringsforbud",
+      "title": "Utöka möjligheten till näringsförbud",
+      "description": "Möjligheten till näringsförbud ska utökas för att motverka välfärdsbrott.",
+      "meaning": "Löftet är att fler ska kunna få näringsförbud, som en del av arbetet mot välfärdsbrott. I dag kan förbud meddelas främst när någon dömts för brott, eller vid vissa konkurser, obetald skatt och brott mot konkurrenslagen. Regeringen har gett en utredare i uppdrag att ta ställning till om även den som använder illegal arbetskraft i entreprenadkedjor ska kunna få förbud utan brottsdom, och att föreslå det om behovet finns.",
+      "affected": [
+        "Företag som använder illegal arbetskraft: Utredaren ska ta ställning till om de kan få näringsförbud utan att ha dömts för brott, vilket inte är möjligt i dag.",
+        "Aktörer i entreprenadkedjor: Utredaren ska ta ställning till vilka aktörer i kedjan som i så fall ska omfattas av möjligheten till näringsförbud.",
+        "Seriösa företag: Direktivet beskriver att illegal arbetskraft ger osund konkurrens och försvårar för de seriösa aktörerna.",
+        "Myndigheter: Utredaren ska ha nära dialog med bland andra Migrationsverket, Arbetsmiljöverket, Skatteverket, Polismyndigheten, Ekobrottsmyndigheten och Åklagarmyndigheten."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Regeringen beslutade i september 2026 ett direktiv till en utredning. Utredaren ska ta ställning till om den som använder illegal arbetskraft i entreprenadförhållanden ska kunna få näringsförbud utan att ha dömts för brott. Idag finns ingen sådan möjlighet, och direktivet pekar på att det skulle utvidga möjligheterna till näringsförbud.",
+            "quote": {
+              "text": "analysera och ta ställning till om den som använder illegal arbetskraft i entreprenörsförhållanden, utan att ha dömts för brott, bör kunna åläggas näringsförbud,",
+              "source": "HEB1114",
+              "by": "Regeringen i direktivet"
+            }
+          },
+          "negative": {
+            "text": "Löftet gäller näringsförbud för att motverka välfärdsbrott i stort. Direktivet gäller i stället användning av illegal arbetskraft i entreprenadkedjor, och förslag om utökat näringsförbud ska lämnas bara om utredarens analys visar behov av det.",
+            "quote": {
+              "text": "om analysen visar på behov, lämna förslag som innebär en sådan utvidgning av möjligheterna att meddela näringsförbud, och",
+              "source": "HEB1114",
+              "by": "Regeringen i direktivet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid näringsfriheten, som direktivet kallar en hörnsten i det ekonomiska systemet. Den som utgår från individens frihet kan se att ett förbud utan brottsdom är ett ingrepp som kräver tydliga gränser och ett angeläget allmänt intresse."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-kd-aldersgrans-sociala-medier",
+      "title": "Inför åldersgräns för sociala medier",
+      "description": "Inför en åldersgräns för sociala medier.",
+      "meaning": "Löftet är att Sverige ska få en åldersgräns för sociala medier. Utredningen föreslår en ny lag där barn inte får ha tillgång till omfattade plattformar före det år de fyller 15. Vårdnadshavare kan inte samtycka till tillgång under gränsen. Plattformarna ansvarar för att gränsen följs, och barn eller föräldrar straffas inte. Syftet är att stärka barns hälsa och trygghet i digitala miljöer. Utredningen ska redovisa resten av uppdraget senast den 31 december 2026.",
+      "affected": [
+        "Barn: Enligt utredningens förslag får barn inte ha tillgång till omfattade sociala medier före det år de fyller 15, och straff för barnen finns inte.",
+        "Vårdnadshavare: Enligt förslaget kan vårdnadshavare inte samtycka till att barn under gränsen får tillgång, och de straffas inte om barnet använder sociala medier.",
+        "Plattformsägare: De som äger de sociala medierna ska se till att åldersgränsen fungerar. Små företag med färre än 50 anställda och begränsad omsättning föreslås undantas.",
+        "Influencers: Utredningen skriver att influencers med många följare under 15 år kan få lägre räckvidd och lägre värde i kommersiella samarbeten.",
+        "Myndigheter: Post- och telestyrelsen och Mediemyndigheten får enligt utredningen nya uppgifter kring tillsyn och klagomål, och utredningen föreslår mer pengar till båda."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB335",
+        "figures": [
+          {
+            "value": "3,4",
+            "unit": "miljoner kronor",
+            "text": "Utredningen föreslår att Post- och telestyrelsens anslag tillförs detta belopp för år 2028, därefter 1,7 miljoner kronor från och med år 2029.",
+            "quote": "bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+          },
+          {
+            "value": "1,2",
+            "unit": "miljoner kronor",
+            "text": "Utredningen föreslår att Mediemyndighetens anslag tillförs detta belopp från och med år 2028.",
+            "quote": "bör tillföras 1,2 miljoner kronor från och med år 2028 och framåt för att finansiera de kostnader vid myndigheten"
+          },
+          {
+            "value": "869 932",
+            "unit": "personer",
+            "text": "Antal barn i åldern 8 till 14 år i Sverige år 2025, som utredningen använder som målgrupp i sina räkneexempel.",
+            "quote": "samtliga barn i åldrarna 8 till 14 år, vilken enligt data från Statistiska centralbyrån uppgick till 869 932 personer år 2025"
+          }
+        ],
+        "notes": [
+          "Utredningen skriver att influencers med ung publik kan få lägre räckvidd och svagare engagemang, men att det är svårt att uppskatta kostnaden.",
+          "Medier, organisationer, kommuner och regioner som når barn via sociala medier kan behöva hitta andra sätt att nå dem, vilket kan kosta något.",
+          "Utredningen kallar uppskattningen av Post- och telestyrelsens ärendemängd osäker, eftersom tillsynen mest sker i andra länder eller hos EU-kommissionen.",
+          "Utredningen föreslår att effekterna av åldersgränsen följs upp och utvärderas."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen beskriver i direktivet från oktober 2025 att 91 procent av barn och unga mellan 13 och 18 år använder sociala medier dagligen, och att tjänsterna är utformade för att hålla kvar användaren. Syftet med en åldersgräns är att stärka barns hälsa och trygghet i digitala miljöer.",
+            "quote": {
+              "text": "Sociala medier använder tekniker för att hålla kvar användaren så länge som möjligt, såsom endless scroll, notiser, gillamarkeringar och belöningssystem.",
+              "source": "HDB191",
+              "by": "Regeringen i kommittédirektivet"
+            }
+          },
+          "negative": {
+            "text": "Utredningen om en åldersgräns, som kom med sitt delbetänkande i juni 2026, redovisar invändningar den mötte. Enligt dem borde samhället hellre kräva att plattformarna anpassas än att stänga ute barn, eftersom sociala medier också ger gemenskap och möjlighet att organisera sig.",
+            "quote": {
+              "text": "En återkommande invändning under utredningen handlar annars om att det allmänna snarare borde kräva anpassning av de sociala plattformarna än att utestänga barn från dessa.",
+              "source": "HEB335",
+              "by": "Utredningen i delbetänkandet, om invändningar den fått"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter. Utredningen beskriver att åldersgränsen begränsar barns möjlighet att söka information och kommunicera, och att även användare över gränsen kan behöva verifiera sin ålder.",
+        "conservatism": "Den som utgår från familj och ansvar kan notera att utredningen utgår från att föräldrarna har huvudansvaret för barnet. Förslaget ger ändå inte vårdnadshavare rätt att samtycka till att barnet får tillgång före gränsen."
+      },
+      "labels": {
+        "liberalism": "remove",
+        "conservatism": "keep"
+      }
+    },
+    {
+      "id": "val2026-l-30-timmar-i-forskolan-per-vecka-for-foraldralediga-och",
+      "title": "30 timmar i förskolan per vecka för föräldralediga och jobbsökande, oavsett kommun",
+      "description": "Den som är föräldraledig eller söker jobb ska kunna ha sina barn i förskolan 30 timmar per vecka, oavsett vilken kommun man bor i.",
+      "meaning": "Löftet gäller att föräldralediga och jobbsökande ska kunna ha barnen i förskolan 30 timmar i veckan i alla kommuner. Idag ska kommunerna erbjuda barn till arbetslösa och föräldralediga minst 15 timmar i veckan. I en departementspromemoria föreslås att barn till föräldrar med aktivitetskrav ska erbjudas förskola i den omfattning som behövs. För förälder med barn under åtta år motsvarar det 30 timmar. Ändringarna föreslås börja gälla 1 juli 2027.",
+      "affected": [
+        "Barn till föräldrar med aktivitetskrav: Enligt promemorian ska de erbjudas förskola i den omfattning som behövs, vilket för många motsvarar 30 timmar i veckan, jämfört med de 15 timmar kommunerna ska erbjuda idag.",
+        "Kommuner: Kommunerna får en lagstadgad skyldighet att erbjuda mer tid, medan de idag bara är skyldiga att erbjuda cirka 15 timmar per vecka för dessa barn.",
+        "Fristående förskolor: Promemorian beskriver att reformen kan ge dem ett utökat underlag av barn, eftersom fler barn går från 15 timmar till längre tid."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB419",
+        "figures": [
+          {
+            "value": "260",
+            "unit": "miljoner kronor per år",
+            "text": "Summa som enligt uppdragsbeskrivningen tillförs kommunerna årligen för den utökade tiden.",
+            "quote": "kommer kommunerna att tillföras en betydligt lägre årlig summa än den av SKR uppskattade summan, nämligen 260 miljoner kronor årligen."
+          },
+          {
+            "value": "700",
+            "unit": "miljoner kronor per år",
+            "text": "SKR:s uppskattade årliga kostnad för en rätt till förskola och fritidshem för dessa barn.",
+            "quote": "Den beräknade årliga kostnaden uppskattade SKR till cirka 700 miljoner kronor."
+          }
+        ],
+        "notes": [
+          "Promemorian bedömer att summan som tillförs kommunerna kan framstå som i underkant, men att de organisatoriska konsekvenserna för kommunerna blir små eftersom de flesta barn redan går i förskola.",
+          "Föräldrar till barn i behov av tillsyn väntas kunna delta i aktiviteter i större utsträckning, vilket på sikt kan ge positiva effekter på sysselsättning och självförsörjning.",
+          "Utökad tid från 15 till 30 timmar kan antas ge en positiv utveckling av språket för de berörda barnen.",
+          "Skolverket föreslås följa upp om barnen erbjuds mer tid, med redovisning senast den 1 oktober 2028."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "En departementspromemoria i september 2026 föreslår att kommunerna ska bli skyldiga att erbjuda förskola i den omfattning som behövs för föräldrar med aktivitetskrav. För föräldrar med barn under åtta år motsvarar heltid 30 timmar i veckan. Dagens skyldighet gäller 15 timmar för barn till arbetslösa och föräldralediga, och en frivillig lösning skulle ge olika resultat i olika kommuner.",
+            "quote": {
+              "text": "Det föreslås att ett barn, vars förälder omfattas av ett aktivitetskrav, ska erbjudas förskola och fritidshem omsorg i den omfattning det behövs med hänsyn till att föräldern fullt ut ska kunna delta i anvisade aktiviteter.",
+              "source": "HEB419",
+              "by": "Promemorian (Ds 2026:19)"
+            }
+          },
+          "negative": {
+            "text": "Förslaget gäller bara barn till föräldrar som omfattas av aktivitetskrav enligt socialtjänstlagen, inte alla föräldralediga och jobbsökande som löftet nämner. Tiden knyts dessutom till hur mycket föräldern deltar i aktivitet, så 30 timmar är en utgångspunkt och inte en rätt för alla.",
+            "quote": {
+              "text": "Hur mycket tid som ska erbjudas beror på i vilken omfattning föräldern deltar i anvisad aktivitet. Detta beror i sin tur bland annat på barnets ålder.",
+              "source": "HEB419",
+              "by": "Promemorian (Ds 2026:19), författningskommentaren"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "En socialistisk läsning lägger vikt vid att tillgången till förskola ska vara lika i hela landet och inte bero på vilken kommun man bor i. Den kan också se förskoletid som ett gemensamt stöd som gör det möjligt för föräldrar att delta i aktiviteter och komma närmare arbete."
+      },
+      "labels": {
+        "socialism": "keep"
+      }
+    },
+    {
+      "id": "val2026-l-aterreglera-skolan-sa-att-villkoren-blir-likvardiga-i-hela",
+      "title": "Återreglera skolan så att villkoren blir likvärdiga i hela landet",
+      "description": "Skolan ska återregleras så att villkoren blir likvärdiga i hela landet.",
+      "meaning": "Löftet är att skolan ska regleras om från staten så att villkoren blir likvärdiga i hela landet. Valmanifestet nämner också en nationell skolpeng och att staten tar över ansvaret från kommunerna. En statlig utredning har lagt förslag för gymnasieskolan: en riksprislista som tar hänsyn till elevernas meritvärden och som kommunerna ska använda som vägledning, samt obligatoriskt samråd mellan kommuner. Utredningen föreslår inte en bindande skolpengsnorm i nuläget.",
+      "affected": [
+        "Kommuner: Kommunerna i de primära samverkansområdena ska enligt utredningens förslag samråda om hur mycket resurser gymnasieskolan får, men samrådet ska inte leda till någon bestämd ersättningsmodell.",
+        "Enskilda huvudmän: Fristående gymnasieskolor får enligt förslaget ersättning som följer elevernas meritvärden, och kommunerna kan undanta vissa merkostnader när de ersätter dem.",
+        "Elever: Utredningen bedömer att en mer likvärdig resursfördelning kan bidra till en mer likvärdig utbildning för gymnasieeleverna."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB365",
+        "figures": [
+          {
+            "value": "1,2",
+            "unit": "miljarder kronor",
+            "text": "Kostnadsökning om alla kommuner som ligger under normen skulle följa riksprislistans nivåer, ett scenario utredningen inte bedömer som troligt.",
+            "quote": "om alla kommuner som ligger under normen skulle följa riksprislistans nivåer (utan hänsyn tagen till omfördelningen), skulle det innebära en kostnadsökning om 1,2 miljarder kronor."
+          },
+          {
+            "value": "56",
+            "unit": "miljoner kronor",
+            "text": "Omfördelningen enligt meritvärden till enskilda huvudmän för läsåret 2025/26, som utredningen anger som ett resultat för ett enskilt år.",
+            "quote": "på 56 miljoner kronor motsvarar därmed 0,4 procent av de totala resurserna från hemkommuner till enskilda huvudmän."
+          }
+        ],
+        "notes": [
+          "Utredningen skriver att det inte går att veta vilka kostnadskonsekvenser den vägledande normen totalt får, eftersom den är vägledande.",
+          "Förslaget om samråd i samverkansområdena bedöms ha begränsade konsekvenser för kommunerna och ge endast ett begränsat ingrepp i den kommunala självstyrelsen.",
+          "Utredningen bedömer att förslagen inte påverkar konkurrensen mellan företag negativt, eftersom ersättningen bättre speglar kostnader och förutsättningar.",
+          "Villkorade belopp kan enligt utredningen ge enskilda huvudmän tydligare villkor och mer förutsägbar finansiering."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Liberalerna skriver i sitt valmanifest att likvärdighet handlar om rätten till en bra utbildning var man än bor. Partiet vill att staten tar över ansvaret från kommunerna och ser en återreglering och en nationell skolpeng som ett första steg.",
+            "quote": {
+              "text": "Alla elever har rätt till en bra utbildning, oavsett var de bor. Därför vill vi att staten tar över ansvaret för skolan från kommunerna.",
+              "source": "valmanifest-2026-l",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "Utredningen om resursfördelning i gymnasieskolan återger kritik från Expertgruppen för studier i offentlig ekonomi (ESO). Den menar att statlig styrning av finansieringen inte säkert ger en mer likvärdig skola, eftersom kommuner och skolor skiljer sig åt på många sätt.",
+            "quote": {
+              "text": "ESO har tidigare påpekat att ett statligt finansieringssystem inte kan garantera att likvärdigheten ökar. Kommuner och skolor skiljer sig åt i många olika avseenden, till exempel vad gäller måluppfyllelse, organisation, effektivitet, lärarkompetens och ledarskap.",
+              "source": "HEB365",
+              "by": "Utredningen (SOU 2026:65) som återger ESO"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Utredningen om resursfördelning i gymnasieskolan lämnade i oktober 2026 förslag för en mer likvärdig fördelning. Den föreslår att kommunerna i samverkansområdena ska samråda om resurstilldelningen och använda riksprislistan som vägledning.",
+            "quote": {
+              "text": "Den vägledande normen som riksprislistan utgör bör användas av kommunerna i de primära samverkansområdena när de analyserar sin resurstilldelning till gymnasieskolans nationella program.",
+              "source": "HEB365",
+              "by": "Utredningen (SOU 2026:65)"
+            }
+          },
+          "negative": {
+            "text": "Utredningen gäller bara resursfördelningen i gymnasieskolan, medan löftet gäller skolan i hela landet. Den förordar inte heller en nationell bindande skolpeng, som valmanifestet nämner som ett första steg, utan stannar vid en vägledande norm.",
+            "quote": {
+              "text": "Utredningen bedömer att riksprislistan bör fortsätta att fungera som en vägledande norm och föreslår därmed inte någon ny statlig norm.",
+              "source": "HEB365",
+              "by": "Utredningen (SOU 2026:65)"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och fördelning, och kan se en differentierad riksprislista som ett sätt att ge mer resurser till elever med svagare studieförutsättningar. Då styr gemensamma regler fördelningen mellan kommuner och huvudmän."
+      },
+      "labels": {
+        "socialism": "keep"
+      }
+    },
+    {
+      "id": "val2026-l-infor-aldersgranser-for-sociala-medier",
+      "title": "Inför åldersgränser för sociala medier",
+      "description": "Åldersgränser för sociala medier ska införas för att underlätta för föräldrar att sätta gränser för barns skärmanvändning.",
+      "meaning": "Löftet är att införa åldersgränser för sociala medier så att det blir lättare för föräldrar att sätta gränser för barns skärmanvändning. Utredningen föreslår en ny lag med åldersgräns för tillgång till sociala medier till det år barnet fyller 15 år. Föräldrar föreslås inte kunna samtycka till att yngre barn får tillgång. Lagen föreslås gälla från den 1 januari 2028. Utredningen arbetar vidare till den 31 december 2026.",
+      "affected": [
+        "Barn under 15 år: Enligt utredningens förslag får barn före det år de fyller 15 inte ha tillgång till de onlineplattformar som lagen omfattar.",
+        "Föräldrar: Vårdnadshavare föreslås inte kunna samtycka till att barn under åldersgränsen får tillgång, vilket utredningen menar ger ett mer likvärdigt skydd för barn.",
+        "Influencers: Utredningen skriver att influencers som har många följare under 15 år kan få lägre räckvidd och lägre värde i kommersiella samarbeten.",
+        "Myndigheter: Post- och telestyrelsen och Mediemyndigheten föreslås få mer resurser för uppgifter som följer av förslaget."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB335",
+        "figures": [
+          {
+            "value": "3,4",
+            "unit": "miljoner kronor",
+            "text": "Utredningen bedömer att Post- och telestyrelsens anslag bör tillföras detta belopp för år 2028.",
+            "quote": "PTS förvaltningsanslag (utgiftsområde 22, anslag 2:1 Post- och telestyrelsen) bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+          },
+          {
+            "value": "1,7",
+            "unit": "miljoner kronor per år",
+            "text": "Post- och telestyrelsens föreslagna tillskott från och med år 2029.",
+            "quote": "PTS förvaltningsanslag (utgiftsområde 22, anslag 2:1 Post- och telestyrelsen) bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+          },
+          {
+            "value": "1,2",
+            "unit": "miljoner kronor per år",
+            "text": "Mediemyndighetens föreslagna tillskott från och med år 2028.",
+            "quote": "Mediemyndighetens förvaltningsanslag (utgiftsområde 1, anslag 8:1 Mediemyndigheten) bör tillföras 1,2 miljoner kronor från och med år 2028 och framåt"
+          }
+        ],
+        "notes": [
+          "Utredningen skriver att influencers med ung publik kan få lägre räckvidd och lägre värde i kommersiella samarbeten, men att kostnaden är svår att uppskatta.",
+          "Aktörer som i dag når barn via sociala medier, till exempel medier, organisationer, kommuner och regioner, kan behöva hitta andra sätt att nå dem, vilket kan kosta något.",
+          "Utredningen skriver att en åldersgräns eventuellt kan påverka flickors hälsa särskilt positivt, eftersom flickor påverkas särskilt negativt av sociala medier.",
+          "Utredningen föreslår att effekterna av åldersgränsen följs upp och utvärderas."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Liberalerna skriver i sitt valmanifest att många barn växer upp i en oreglerad digital värld där sömn, lek och kompisliv trängs undan. Partiet ser åldersgränser som ett sätt att göra det lättare för föräldrar att sätta gränser, tillsammans med barnläge som standard och mer stöd till barn med nätberoende.",
+            "quote": {
+              "text": "Vi vill underlätta för dig som förälder att sätta gränser för skärmanvändningen. Därför vill vi införa åldersgränser för sociala medier, göra barnläge till standard på alla mobiler och surfplattor",
+              "source": "valmanifest-2026-l",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "Utredningen som förberedde en lag redovisar att barn och ungdomsrörelser pekar på risker med en åldersgräns. Enligt utredningen menar barnen att gränsen är lätt att kringgå, och att barn då kan flytta till andra plattformar. Utredningen skriver också att förväntningarna måste vara realistiska.",
+            "quote": {
+              "text": "Barnen menar att en åldersgräns är lätt att kringgå och inte kommer efterlevas. Om det införs en åldersgräns på vissa sociala medier kommer barn enbart att flytta sin digitala närvaro till andra, troligen mindre reglerade plattformar.",
+              "source": "HEB335",
+              "by": "Barn i utredningens diskussionsgrupper, enligt delbetänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter. Den kan väga barnets yttrande- och informationsfrihet mot skyddet av barnet. Den kan också fästa avseende vid att staten tar över en avvägning som vårdnadshavare annars gör, eftersom de inte får samtycka.",
+        "conservatism": "Den som utgår från familj och ansvar kan se föräldrarna som de som är bäst lämpade att ta hand om barnet. Förslaget syftar till att stödja föräldrar att sätta gränser. En sådan läsning kan samtidigt fråga om lagen tar över föräldrarnas rätt att besluta."
+      },
+      "labels": {
+        "liberalism": "remove",
+        "conservatism": "remove"
+      }
+    },
+    {
+      "id": "val2026-l-obligatorisk-screening-pa-bvc-av-barns-kunskaper-i-svenska",
+      "title": "Obligatorisk screening på BVC av barns kunskaper i svenska språket",
+      "description": "Obligatorisk screening av barns kunskaper i svenska språket ska införas på barnavårdscentralen (BVC), så att stöd kan sättas in tidigt.",
+      "meaning": "Löftet gäller att barns kunskaper i svenska ska kontrolleras på barnavårdscentralen så att stöd kan sättas in tidigt. Regeringen har i en promemoria föreslagit en ny lag. Regionerna ska inom barnhälsovården identifiera vilka barn som inför skolgång behöver stöd i svenska. Kommunerna har huvudansvaret för det stöd som följer. Förslaget bygger på den uppföljning av språkutvecklingen som redan sker på BVC.",
+      "affected": [
+        "Regioner: Regionerna får enligt förslaget en ny skyldighet att inom barnhälsovården identifiera barn som inför skolgång behöver stöd i svenska.",
+        "Kommuner: Kommunerna har det huvudsakliga ansvaret för att främja barns språkutveckling, främst genom förskola, skola, öppen förskola och bibliotek, och barnhälsovården ska samverka med dem.",
+        "Vårdnadshavare: Föräldrar till barn som bedöms behöva stöd i svenska erbjuds information, vissa föräldrastödjande insatser och ibland ett uppföljande samtal."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB417",
+        "figures": [
+          {
+            "value": "25,4",
+            "unit": "miljoner kronor per år",
+            "text": "Uppskattad sammanlagd årlig kostnad för regionerna med förslaget.",
+            "quote": "De sammanlagda årliga kostnaderna för regionerna uppskattas till 25,4 miljoner kronor."
+          },
+          {
+            "value": "8",
+            "unit": "miljoner kronor",
+            "text": "Beräknad kostnad för Socialstyrelsens personalresurser för uppdragen.",
+            "quote": "Utredningen bedömer att kostnaderna för detta beräknas uppgå till cirka 8 miljoner kronor."
+          },
+          {
+            "value": "17 000",
+            "unit": "barn",
+            "text": "Antal barn med annat modersmål än svenska som antas kunna behöva återbesök.",
+            "quote": "Det motsvarar knappt 17 000 barn och tidsbehovet per återbesök uppskattas till cirka en timme."
+          }
+        ],
+        "notes": [
+          "Besöken vid 2,5–3 och 4 års ålder behöver utökas med tid för att identifiera barn som behöver stöd, och regionerna föreslås få ekonomisk kompensation för det.",
+          "Utredningen bedömer att antalet barnsjuksköterskor kan behöva utökas något och att personalen behöver kompetensutveckling.",
+          "Utredningen avstår från ett obligatorium för vårdnadshavare, eftersom det kan skada förtroendet för barnhälsovården och till exempel vaccinationstäckningen.",
+          "Utredningen bedömer att informationsinsatser behövs vid ikraftträdandet för att undvika desinformation och behålla förtroendet och deltagandet."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Utredaren i en departementspromemoria menar att barnhälsovården är rätt plats för en screening, eftersom barn och föräldrar redan har en etablerad relation till personalen. Genom att bygga på befintlig verksamhet kan kostnaderna begränsas, skriver utredningen.",
+            "quote": {
+              "text": "Barnhälsovården bedöms vara en lämplig aktör eftersom verksamheten träffar nästan alla barn och har ett ansvar för att följa upp barns tal- och språkutveckling.",
+              "source": "HEB417",
+              "by": "Utredningen i promemorian Ds 2026:17"
+            }
+          },
+          "negative": {
+            "text": "Företrädare för barnhälsovården, forskare och myndigheter har enligt promemorian invänt mot idén. De anser att en god grund i modersmålet gör det lättare att lära sig svenska, och att ett test vid ett enskilt tillfälle bara fångar ett tvärsnitt av inlärningen.",
+            "quote": {
+              "text": "De menar därför att en tidig bedömning av barnets färdigheter i svenska språket kan vara missvisande vad gäller den långsiktiga språkutvecklingen.",
+              "source": "HEB417",
+              "by": "Utredningen om vad barnhälsovårdens företrädare och forskare framfört"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Regeringen presenterade i september 2026 en promemoria med förslag till en ny lag om identifiering av barn som behöver stöd i svenska språket. Lagen skulle ge regionerna en skyldighet inom barnhälsovården före skolstart.",
+            "quote": {
+              "text": "Regionen ska inom barnhälsovårdens verksamhet identifiera vilka barn i regionen som inför skolgång är i behov av stöd i utvecklingen av sina färdigheter i svenska språket.",
+              "source": "HEB417",
+              "by": "Lagförslaget i promemorian Ds 2026:17"
+            }
+          },
+          "negative": {
+            "text": "Förslaget är utformat som en skyldighet att identifiera barn i behov av stöd, inte som en egen obligatorisk screening. Arbetet ska läggas in i den språkuppföljning som barnhälsovården redan gör, och Socialstyrelsen föreslås ta fram metoden.",
+            "quote": {
+              "text": "Enligt utredningens förslag ska arbetet med att identifiera barn som är i behov av stöd för att utveckla sina färdigheter i svenska språket integreras i den uppföljning av barnets språkutveckling som redan i dag sker inom barnhälsovården.",
+              "source": "HEB417",
+              "by": "Utredningen i promemorian Ds 2026:17"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och statens gränser. Den kan därför uppmärksamma att förslaget inte lägger någon skyldighet på vårdnadshavare, utan på regionerna, och att familjens förtroende för barnhälsovården bygger på frivillig medverkan.",
+        "socialism": "Den som utgår från jämlikhet och gemensamma lösningar kan se tidig identifiering inom en offentlig verksamhet som träffar nästan alla barn som ett sätt att ge barn likvärdiga förutsättningar inför skolstart, oavsett vilket språk de har med sig hemifrån."
+      },
+      "labels": {
+        "liberalism": "remove",
+        "socialism": "keep"
+      }
+    },
+    {
+      "id": "val2026-l-skydda-den-akademiska-friheten-i-grundlagen",
+      "title": "Skydda den akademiska friheten i grundlagen",
+      "description": "Den akademiska friheten ska skyddas i grundlagen.",
+      "meaning": "Löftet gäller att den akademiska friheten ska skyddas i grundlagen. Idag skyddas forskningens frihet i regeringsformen, men principen om akademisk frihet finns bara i högskolelagen. Utredningen föreslår ändringar i högskolelagen och högskoleförordningen samt att en parlamentarisk utredning tillsätts för att grundlagsfästa friheten.",
+      "affected": [
+        "Forskare och lärare: Utredningen bedömer att forskare och lärare får ett tydligare stöd, eftersom de kan hänvisa till bestämmelser i lag när någon vill styra utbildningens innehåll, men att deras dagliga arbete inte påverkas.",
+        "Universitet och högskolor: Utredningen bedömer att lärosätena kan få något ökad administration av förslagen, och att de ska samordna en nationell stödfunktion för akademisk frihet.",
+        "Offentliganställda: Utredningen föreslår en utbildning om akademisk frihet för offentliganställda i stat, kommun och region som samverkar med lärosäten.",
+        "Studenter: Utredningen föreslår en ny grund för disciplinära åtgärder mot studenter som utsätter en anställd vid lärosätet för otillåten påverkan."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB357",
+        "figures": [],
+        "notes": [
+          "Utredningen bedömer att utbildningen för offentliganställda inte ger ökade kostnader för lärosätena, eftersom regeringen ger uppdraget med resurser till ett lärosäte.",
+          "Utredningen bedömer att kravet att beakta akademisk frihet i konsekvensutredningar ger positiva konsekvenser, eftersom möjliga inskränkningar måste redovisas innan beslut fattas.",
+          "Utredningen bedömer att lärosätena kan få något ökad administration av den nya disciplingrunden, och att den är motiverad av skyddet för forskare och lärare."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Utredningen SOU 2026:57 menar att akademisk frihet inte är fullt ut skyddad i grundlagen. Principen skyddas bara i högskolelagen, och utbildningens frihet saknar grundlagsskydd. Utredningen anser att ett grundlagsskydd gör friheten mindre beroende av politiska svängningar.",
+            "quote": {
+              "text": "Det som skyddas i grundlag står alltså mer stabilt över tid. Grund- lagsskyddade rättigheter blir på så sätt mindre sårbara för politiska svängningar.",
+              "source": "HEB357",
+              "by": "Utredningen SOU 2026:57"
+            }
+          },
+          "negative": {
+            "text": "Samma utredning konstaterar att det redan finns ett omfattande regelverk för akademisk frihet. Flera delar skyddas redan i grundlagen, bland annat yttrandefriheten och forskningens frihet.",
+            "quote": {
+              "text": "Vår genomgång visar att det finns ett omfattande regelverk som sammantaget ger forskare och lärare ett starkt skydd i situationer som kan utmana deras akademiska frihet.",
+              "source": "HEB357",
+              "by": "Utredningen SOU 2026:57"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Efter att löftet gavs presenterade en statlig utredning i september 2026 sitt betänkande om akademisk frihet. Den föreslår att en parlamentarisk utredning tillsätts för att grundlagsfästa den akademiska friheten, vilket är löftets riktning.",
+            "quote": {
+              "text": "För det första föreslår vi att det tillsätts en parlamentarisk utred- ning i syfte att grundlagsfästa den akademiska friheten.",
+              "source": "HEB357",
+              "by": "Utredningen SOU 2026:57"
+            }
+          },
+          "negative": {
+            "text": "Utredningens egna förslag till regeländringar gäller högskolelagen, högskoleförordningen och förordningen om konsekvensutredningar. Ingen av dem är en ändring av grundlagen, som löftet gällde.",
+            "quote": {
+              "text": "Vi föreslår ändringar i högskolelagen, högskoleförordningen och förordningen om konsekvensutredningar.",
+              "source": "HEB357",
+              "by": "Utredningen SOU 2026:57"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet att söka och sprida kunskap och vid att staten inte ska styra forskning och undervisning. Ett skydd i grundlagen står stabilare över tid mot politiska svängningar, vilket passar tanken om statens gränser."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort",
+      "title": "Utrota gängbrottsligheten: inom fem år ska Sverige ha gjort upp med att det skjuts och sprängs",
+      "description": "Gängbrottsligheten ska utrotas: inom fem år ska Sverige ha gjort upp med det Sverige som präglats av att det skjuts och sprängs.",
+      "meaning": "Löftet är att gängbrottsligheten ska utrotas och att Sverige inom fem år ska ha gjort upp med skjutningar och sprängningar. Utredningen i SOU 2026:62 gäller ett enskilt verktyg, vistelseförbud. Den föreslår att åklagare och domstol ska kunna besluta om husrannsakan för att delge ett förbudsbeslut, och att straffansvaret för att hindra elektronisk övervakning av förbudet utvidgas. Förslagen föreslås gälla tidigast från 1 oktober 2027.",
+      "affected": [
+        "Åklagare: Åklagaren får enligt utredningens förslag besluta om husrannsakan för att kunna delge ett beslut om vistelseförbud.",
+        "Domstolar: Domstolen får enligt förslaget också kunna besluta om husrannsakan för delgivning, till exempel när den meddelar ett nytt beslut om vistelseförbud.",
+        "Polismyndigheten: Polismyndigheten bedöms få en liten ökning av antalet misstankar att utreda när straffansvaret för att försvåra elektronisk övervakning utvidgas.",
+        "Kriminalvården: Utredningen bedömer att Kriminalvårdens kostnader inte ökar nämnvärt, eftersom antalet lagföringar av uppsåtliga brott inte väntas bli stort."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Utredningen om preventiva vistelseförbud, som kom i september 2026, föreslår att åklagare eller domstol ska kunna besluta om husrannsakan för att delge ett beslut om vistelseförbud. Den föreslår också ett utvidgat straffansvar för den som hindrar elektronisk övervakning av förbudet. Förslagen gäller ett verktyg mot gängbrottslighet.",
+            "quote": {
+              "text": "Enligt det tredje stycket, som är nytt, får beslut om husrannsakan för delgivning meddelas av åklagaren eller rätten.",
+              "source": "HEB362",
+              "by": "Utredningen i författningskommentaren"
+            }
+          },
+          "negative": {
+            "text": "Utredningen i september 2026 behandlar enbart lagen om preventiva vistelseförbud, alltså ett enskilt verktyg, medan löftet gäller att göra upp med skjutningar och sprängningar inom fem år. Utredningen bedömer dessutom att förbudens längsta giltighetstid inte bör förlängas, trots att åklagare sett nytta av längre tider i vissa fall.",
+            "quote": {
+              "text": "Dessa fall kan emellertid antas vara relativt få. Till det kommer att det saknas en yttersta gräns för förlängning av ett vistelseförbud, varför det kan förlängas gång på gång om förutsättningarna är uppfyllda.",
+              "source": "HEB362",
+              "by": "Utredningen i delbetänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter och vid att statens tvångsmedel hålls inom tydliga gränser. Husrannsakan för delgivning och ett vidare straffansvar är sådana maktmedel mot enskilda, och utredningen bedömer att de inte får några större konsekvenser för fri- och rättigheter."
+      },
+      "labels": {
+        "liberalism": "remove"
+      }
+    },
+    {
+      "id": "val2026-l-utveckla-natos-europeiska-del-for-att-forsvara-var-del-av",
+      "title": "Utveckla Natos europeiska del för att försvara vår del av världen",
+      "description": "Natos europeiska del ska utvecklas för att försvara Europa, både militärt och mot hybridangrepp och cyberkrigföring.",
+      "meaning": "Löftet gäller att stärka Natos europeiska del så att Europa kan försvaras, militärt och mot hybridangrepp och cyberkrigföring. Riksdagen beslutade i december 2026 att svenska förband under 2027 får bidra till Natos avskräckning och försvar: högst 3 900 personer på marken, 850 till sjöss och 600 i luften. Jämfört med 2026 års ram (1 700, 700 och 600) är taket högre för mark och sjö och lika för luft. Beslutet gäller militär närvaro, inte hybrid- eller cyberhot.",
+      "affected": [
+        "Försvarsmakten: Försvarsmakten ska enligt propositionen delta i Natos framskjutna närvaro i Lettland och Finland, i marina styrkor och i luft- och robotförsvar, och kostnaden ska rymmas i den ordinarie verksamheten.",
+        "Finland och Lettland: Svenska markförband föreslås bidra till Natos framskjutna närvaro i Lettland och i Finland, där Sverige är ramverksnation och förbandet avses vara baserat i Boden.",
+        "Riksdagen: Riksdagen beslutar om ramarna för insatsen, och utskottet förordar att regeringen rapporterar till utskotten en gång per kvartal så att riksdagen får insyn.",
+        "Nato: Nato får under 2027, inom FLF Finland, vidta militära försvarsåtgärder på svenskt territorium, och det svenska bidragets befäl överlämnas till Natos högsta militära befälhavare i Europa."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HE036",
+        "figures": [],
+        "notes": [
+          "Regeringen bedömer att kostnaderna för de svenska bidragen under 2027 ryms inom de befintliga ekonomiska ramarna för utgiftsområde 6 Försvar och samhällets krisberedskap.",
+          "Deltagandet prioriteras som en del av Försvarsmaktens ordinarie verksamhet, eftersom Natomedlemskapet gör att aktiviteter med andra allierade blir en del av försvaret av Sverige.",
+          "Överlåtelsen av vissa förvaltningsuppgifter till Nato medför enligt propositionen i sig inte några kostnader."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Liberalerna skriver i sitt valmanifest att Nato är grunden för försvaret av Europa och att den europeiska delen behöver utvecklas. Partiet vill att försvaret ska täcka både militära hot och hybridangrepp och cyberkrigföring, och kopplar det till ett starkare totalförsvar inom Nato.",
+            "quote": {
+              "text": "Nato utgör grunden för försvaret av Europa, och vi behöver utveckla Natos europeiska del för att försvara vår del av världen, både militärt och mot hybridangrepp och cyberkrigföring.",
+              "source": "valmanifest-2026-l",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "Vänsterpartiet och Miljöpartiet välkomnar ett närområdesfokus i det svenska bidraget till Natos försvar. De invänder ändå mot hur Natos verksamhet utformas: svenska förband ska enligt dem inte delta i övningar med kärnvapenmoment.",
+            "quote": {
+              "text": "Vår uppfattning är dock att svenska förband inte ska delta i övningsverksamhet som inkluderar moment med kärnvapen. Vi beklagar att regeringen inte verkar för ett förbud mot kärnvapen på svensk mark.",
+              "source": "HE01UFöU1",
+              "by": "Särskilt yttrande (V, MP) i betänkandet"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Regeringen gav den 5 juni 2026 Försvarsmakten i uppdrag att delta med cirka 600 personer i Natos framskjutna närvaro i Finland. I oktober 2026 föreslog regeringen att svenska förband om upp till 3 900 personer på mark, 850 till sjöss och 600 i luften ska bidra till Natos försvar under 2027, bland annat i Lettland och Finland."
+          },
+          "negative": {
+            "text": "Förslaget gäller svenska förband inom mark-, sjö- och luftdomänen. Löftet nämner dessutom att Natos europeiska del ska utvecklas mot hybridangrepp och cyberkrigföring, och det är inte det förslaget handlar om."
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "conservatism": "Den som utgår från ordning, nationell trygghet och försiktighet i förändring kan lägga vikt vid att Sverige som allierad bidrar till ett avskräckande försvar och tar ansvar för Nordeuropas säkerhet inom en etablerad allians."
+      },
+      "labels": {
+        "conservatism": "minor"
+      }
+    },
+    {
+      "id": "val2026-l-utvisa-fler-gangkriminella-utan-svenskt-medborgarskap",
+      "title": "Utvisa fler gängkriminella utan svenskt medborgarskap",
+      "description": "Fler gängkriminella som saknar svenskt medborgarskap ska utvisas.",
+      "meaning": "Riksdagen har beslutat om skärpta regler om utvisning på grund av brott, och de började gälla den 1 september 2026. Före reformen krävde utvisning dessutom en risk för återfall eller ett straffvärde på minst sex månader. Nu ska en utlänning som döms till en strängare påföljd än böter som huvudregel utvisas, om övriga villkor är uppfyllda. Åklagaren ska yrka på utvisning. Reglerna gäller alla utlänningar som döms för brott, alltså också gängkriminella utan svenskt medborgarskap.",
+      "affected": [
+        "Utlänningar som döms för brott: De riskerar utvisning oftare än före den 1 september 2026, eftersom brott som huvudregel är utvisningsgrundande redan när påföljden är strängare än böter.",
+        "Åklagare: Åklagaren ska yrka på utvisning när en utlänning åtalas för ett brott som är utvisningsgrundande, vilket är en skyldighet som inte fanns tidigare.",
+        "Domstolar: Tingsrätterna förväntas pröva fler utvisningsfrågor, och regeringen har tillfört Sveriges Domstolar medel för det.",
+        "Barn och familjer: Fler barn kan skiljas från en förälder som utvisas, och en förälders utvisning kan i vissa fall påverka barnets eget uppehållstillstånd.",
+        "Personer med funktionsnedsättning: Utlänningar med funktionsnedsättning som begår brott kan utvisas i högre utsträckning, medan gruppen i stort bedöms få positiva följder eftersom den är mer utsatt för våld."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HD03235",
+        "figures": [
+          {
+            "value": "2 500",
+            "unit": "brottsutvisade per år",
+            "text": "Utredningens grova uppskattning av hur många ytterligare personer som utvisas på grund av brott varje år efter lagändringarna.",
+            "quote": "Enligt utredningens grova uppskattning kan förslagen förväntas leda till i genomsnitt ytterligare 2 500 brottsutvisade per år under de närmaste åren efter det att lagändringarna har trätt i kraft."
+          },
+          {
+            "value": "16",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningens grova uppskattning av den ökade kostnaden för åklagarmyndigheterna.",
+            "quote": "Vid en grov uppskattning bedömer utredningen att förslagen kan medföra en ökad kostnad för åklagarmyndigheterna med ungefär 16 miljoner kronor årligen"
+          },
+          {
+            "value": "15,5",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningens grova uppskattning av den tillkommande kostnaden för tingsrätterna.",
+            "quote": "förslagen kommer att innebära en tillkommande kostnad om ungefär 15,5 miljoner kronor per år för tingsrätterna"
+          }
+        ],
+        "notes": [
+          "Propositionen förväntar sig en betydande ökning av både antalet yrkanden om utvisning och antalet utvisade, och betonar att uppskattningen är osäker.",
+          "Kostnaderna för att verkställa utvisningar bedöms öka, bland annat för utrikestransporter och häktesplaceringar.",
+          "På sikt förväntas besparingar för brottsutredande myndigheter, domstolar och Kriminalvården, eftersom de som utvisas inte kan begå nya brott i Sverige.",
+          "Reglerna kan verka brottsförebyggande genom signalen att den som begår brott och saknar svenskt medborgarskap riskerar utvisning."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Riksdagens utskottsmajoritet anser att dagens regler från 2022 inte har gett den effekt som var tänkt. Majoriteten vill ha bättre möjligheter att utvisa utlänningar som begår brott, bland annat inom kriminella nätverk, och beskriver den grova brottsligheten som systemhotande.",
+            "quote": {
+              "text": "Även om 2022 års regelverk i allmänhet har tillämpats av domstolarna på det sätt som lagstiftaren avsett, har det inte fått det kvantitativa genomslag som lagstiftaren avsåg. Vidare är andelen domslut mot utlänningar med utvisningsbeslut historiskt sett anmärkningsvärt låg.",
+              "source": "HD01SfU33",
+              "by": "Utskottsmajoriteten i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Lagrådet invänder mot att åklagaren enligt förslaget alltid ska yrka på utvisning. V och MP ville att riksdagen skulle avslå propositionen helt eller delvis, och C ville ta bort kravet på att åklagaren ska yrka på utvisning.",
+            "quote": {
+              "text": "Detta betyder att åklagaren alltid ska yrka på utvisning om de formella förutsättningarna för utvisning är uppfyllda. Någon bedömning av om skälen för utvisning i det enskilda fallet är tillräckligt starka ska åklagaren inte göra;",
+              "source": "HD03235",
+              "by": "Lagrådet i yttrandet till propositionen"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Riksdagen beslutade den 16 juni 2026 om skärpta regler om utvisning på grund av brott, och lagen (2026:1259) trädde i kraft den 1 september 2026. Brott leder nu som huvudregel till utvisning redan vid en strängare påföljd än böter, och åklagaren ska yrka på utvisning. Budgeten för 2027 ökar polisens anslag med 120 miljoner kronor för fler verkställighetsärenden.",
+            "quote": {
+              "text": "En utlänning ska utvisas ur Sverige om 1. utlänningen döms för brott till en strängare påföljd än böter eller om en domstol undanröjer en påföljd som utlänningen har dömts till och dömer till en strängare påföljd än böter,",
+              "source": "sfs-2026-1259",
+              "by": "Lagtexten i lag (2026:1259)"
+            }
+          },
+          "negative": {
+            "text": "Löftet gällde gängkriminella utan svenskt medborgarskap. Lagen gäller i stället alla utlänningar som döms för brott till en strängare påföljd än böter, och för bland annat flyktingar och varaktigt bosatta finns kvar särskilda förutsättningar för utvisning.",
+            "quote": {
+              "text": "Som ett led i att bekämpa brottslighet inom ramen för kriminella nätverk, men även brottslighet som begås i andra sammanhang, behöver det finnas bättre möjligheter än i dag att utvisa utlänningar som begår brott i Sverige.",
+              "source": "HD01SfU33",
+              "by": "Utskottsmajoriteten i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid statens gränser och individens rättigheter. Den kan se att utvisning av fler ökar statens makt över enskilda och att prövningen av varje persons anknytning och familj därför är viktig för rättssäkerheten.",
+        "conservatism": "Den som utgår från ordning och gemenskap kan se att fler utvisningar stärker tilliten till lagarna och rättsstaten. Samtidigt kan hänsyn till familjen väga tungt, eftersom utvisning av en förälder kan skilja barn från sin familj."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "conservatism": "remove"
+      }
+    },
+    {
+      "id": "val2026-m-andra-regeringsformen-mot-politisk-styrning-av-domstolarna",
+      "title": "Ändra regeringsformen för att minska risken för politisk styrning av domstolarna",
+      "description": "Regeringsformen ska ändras för att minska risken för politisk styrning av domstolarna. Texten säger att det finns goda skäl att stärka det institutionella skyddet för Sverige som demokratisk rättsstat.",
+      "meaning": "Riksdagen har ändrat regeringsformen så att det står tydligt att rättskipning utövs av oberoende domstolar. Myndigheten som administrerar domstolarna ska ledas av en styrelse där de flesta ledamöter är domare. Myndigheter under regeringen får inte längre utöva tillsyn över domstolarnas rättskipande verksamhet. Reglerna om antalet justitieråd och om avgångsålder för domare skrivs in eller ändras. Ändringarna träder i kraft den 1 april 2027.",
+      "affected": [
+        "Domare: Ordinarie domare får ett skydd i regeringsformen: en föreskrift som sänker åldern för avgångsskyldighet får inte avse pågående anställningar, och disciplinfrågor prövas av ett organ med domarmajoritet.",
+        "Regeringen: Regeringens möjligheter att styra den centrala domstolsadministrationen genom föreskrifter i förordning och uppdrag begränsas, och myndigheter under regeringen får inte utöva tillsyn över domstolarnas rättskipande verksamhet.",
+        "Domstolsadministrationen: Myndigheten som administrerar domstolarna ska byta från enrådighet till en styrelse där en majoritet av ledamöterna är domare."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HC03165",
+        "figures": [],
+        "notes": [
+          "Propositionen bedömer att ändringarna i regeringsformen om organisationen av den centrala domstolsadministrationen kan medföra marginellt ökade kostnader för staten, som bedöms rymmas inom befintliga anslagsramar.",
+          "Propositionen bedömer att förslagen i övrigt inte medför ökade kostnader eller minskade intäkter för staten, och att de inte får konsekvenser för brottsligheten, sysselsättningen eller den kommunala självstyrelsen.",
+          "Propositionen bedömer att skyddet för folkstyrelsen och domstolarnas och domarnas oberoende stärks långsiktigt.",
+          "Propositionen nämner att kontrollen av utgifterna för rättsliga biträden kan bli mindre effektiv när Justitiekanslern inte längre granskar domstolarnas rättskipande verksamhet."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen menar i propositionen att utvecklingen i delar av omvärlden visar hur politiska krafter kan undergräva rättsstaten på kort tid. Den vill därför skydda domstolarna och domarna bättre i grundlagen, bland annat mot att en framtida riksdag eller regering ändrar domarnas avgångsålder för att påverka domstolarnas sammansättning.",
+            "quote": {
+              "text": "Regeringen anser att denna utveckling visar att det finns skäl att genomföra ändringar i regeringsformen i syfte att stärka det institutionella skyddet för Sverige som demokratisk rättsstat.",
+              "source": "HC03165",
+              "by": "Regeringen i propositionen"
+            }
+          },
+          "negative": {
+            "text": "Enligt propositionen understryker den kommitté som låg till grund för förslaget att domstolarnas oberoende redan skyddas i väsentliga delar. SD yrkade i en reservation att hela det vilande förslaget skulle förkastas, eftersom det bara kunde antas eller förkastas i sin helhet.",
+            "quote": {
+              "text": "domstolarnas och domarnas oberoende skyddas i väsentliga delar av den nuvarande regleringen och skyddet fungerar väl i dag",
+              "source": "HC03165",
+              "by": "Kommittén, återgiven av regeringen i propositionen"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Riksdagen antog efter valet slutligt ändringarna i regeringsformen, och lagen utfärdades i november 2026. Domstolsadministrationen ska ledas av en styrelse med domarmajoritet, myndigheter under regeringen får inte längre utöva tillsyn över rättskipningen, och avgångsåldern för domare får inte sänkas för pågående anställningar."
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att begränsa statens makt och skydda enskilda mot övertramp. Att domstolarna blir mindre styrbara av den verkställande makten kan ses som ett skydd för rättssäkerheten och individens rättigheter.",
+        "conservatism": "Den som utgår från ordning och försiktig förändring kan värdera att grundlagen och domstolarnas självständighet görs mer beständiga. Ett oberoende domstolsväsende kan ses som en bärande institution som ska skyddas mot hastiga politiska svängningar."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "conservatism": "keep"
+      }
+    },
+    {
+      "id": "val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet",
+      "title": "Återkalla medborgarskap för personer med dubbla medborgarskap som dömts för grov brottslighet",
+      "description": "Svenskt medborgarskap ska kunna återkallas för personer med dubbla medborgarskap som dömts för grov brottslighet. Punkten står under rubriken om att ställa tydligare krav för integration och gäller dömd grov brottslighet i allmänhet, inte bara gängtoppar.",
+      "meaning": "Löftet gäller att svenskt medborgarskap ska kunna återkallas för den som också är medborgare i ett annat land och som dömts för grov brottslighet. Riksdagen antog i november 2026 slutligt en ändring i regeringsformen som gör det möjligt att i lag bestämma att medborgarskapet fråntas den som även är medborgare i en annan stat och som fått medborgarskapet genom oriktiga eller vilseledande uppgifter, eller som dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen tar inte själv ifrån någon medborgarskapet. Det krävs en särskild lag.",
+      "affected": [
+        "Personer med dubbla medborgarskap: Grundlagsändringen gör det möjligt att i lag föreskriva att medborgarskapet fråntas den som är medborgare i en annan stat och som fått det genom oriktiga uppgifter eller dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+        "Personer med enbart svenskt medborgarskap: Regeringen skriver att medborgarskapet endast ska kunna fråntas den som även är medborgare i en annan stat, så att ingen blir statslös.",
+        "Barn: Propositionen nämner att en lag om fråntagande av medborgarskap kan få konsekvenser för barn, och Vänsterpartiets särskilda yttrande tar upp barn som kan bli av med medborgarskapet på grund av uppgifter som föräldrarna lämnat."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HD0378",
+        "figures": [],
+        "notes": [
+          "Regeringen bedömer att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda och inte har andra samhällsekonomiska konsekvenser.",
+          "Om bestämmelser om fråntagande av medborgarskap införs i vanlig lag kan det enligt propositionen få ekonomiska och andra konsekvenser, till exempel för barn eller utifrån Sveriges internationella åtaganden.",
+          "Propositionen anger att en bedömning av konsekvenserna får göras när ett förslag till sådan lagstiftning lämnas."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen vill att Sverige ska kunna fråntas medborgarskap från dubbla medborgare som dömts för allvarlig brottslighet mot landet. Den pekar på att Danmark, Finland och Norge redan har sådana regler, och att Sverige annars kan locka grovt kriminella personer.",
+            "quote": {
+              "text": "Det faktum att många länder i Europa numera har regler om återkallelse av medborgarskap talar för att det även i Sverige bör finnas en sådan möjlighet. Det är en klar fördel om reglerna är enhetliga, inte minst därför att det i annat fall finns en risk för att terrorister eller andra grovt kriminella personer ser Sverige som en lämplig tillflyktsort.",
+              "source": "HD0378",
+              "by": "Regeringen i propositionen"
+            }
+          },
+          "negative": {
+            "text": "Vänsterpartiet menar att regeringen inte har lämnat tungt vägande skäl för en så stor inskränkning i medborgarskapsskyddet. Partiet varnar för att medborgarskapet inte längre blir lika för alla. Miljöpartiet kallar förslaget alltför långtgående och pekar på risken för en farlig normförskjutning.",
+            "quote": {
+              "text": "Regeringens förslag öppnar dock upp för olika tolkningar och olika starka medborgarskap, vilket riskerar att dra isär samhället ytterligare.",
+              "source": "HE01KU9",
+              "by": "Särskilt yttrande (V) i betänkandet"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Riksdagen beslutade slutligt i november 2026 en ändring i regeringsformen. Den gör det möjligt att i lag föreskriva att en person som också är medborgare i ett annat land fråntas sitt svenska medborgarskap efter en dom för brott som allvarligt skadar Sveriges vitala intressen. Ändringen träder i kraft den 1 januari 2027.",
+            "quote": {
+              "text": "Förslaget innebär vidare att det ska bli möjligt att meddela föreskrifter om att det svenska medborgarskapet ska fråntas den som är medborgare i en annan stat och som har förvärvat medborgarskapet genom oriktiga eller vilseledande uppgifter eller genom annat otillbörligt handlande, eller som har dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+              "source": "HE01KU9",
+              "by": "Utskottet i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Grundlagsändringen tar inte själv ifrån någon medborgarskapet, utan det krävs en lag som föreskriver det. Den gäller dömda för brott som allvarligt skadar Sveriges vitala intressen och alltså inte dömda för grov brottslighet i allmänhet, som löftet säger.",
+            "quote": {
+              "text": "Andra punkten innebär att det får föreskrivas att medborgarskapet ska fråntas den som har dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+              "source": "HD0378",
+              "by": "Regeringen i propositionens författningskommentar"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens rättigheter och vid gränserna för statens makt. Medborgarskapet är i dag skyddat i grundlagen, och ändringen ger staten möjlighet att genom lag ta det ifrån vissa personer med dubbla medborgarskap.",
+        "conservatism": "En konservativ läsning lägger vikt vid medborgarskapet som en gemenskap med ömsesidig lojalitet mellan individ och stat. Den som utgår från det kan se det som rimligt att den som dömts för brott mot Sveriges vitala intressen inte behåller medborgarskapet."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "conservatism": "keep"
+      }
+    },
+    {
+      "id": "val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige",
+      "title": "Bygg ut laddinfrastrukturen i hela Sverige så att fler väljer elbil",
+      "description": "Laddinfrastrukturen ska byggas ut i hela Sverige så att fler väljer elbil. Texten säger att det är bråttom att få på plats tillräcklig laddinfrastruktur för att omställningen inte ska straffa den som är beroende av bensin- eller dieselbil.",
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "negative": {
+            "text": "Regeringen föreslår i budgetpropositionen för 2027 ett högre anslag för laddinfrastruktur än de 605 miljoner kronor som gäller 2026. Ökningen genomför förändringar som redan var beräknade tidigare, så anslaget ligger på den nivå som var beräknad när löftet gavs. Propositionen innehåller därmed ingen ny utbyggnad av laddinfrastrukturen jämfört med det läget."
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "ecologism": "Den som utgår från klimatet och utsläppsminskningar kan se laddning som en förutsättning för att fordonsflottan ska kunna ställas om till el, eftersom omkring en tredjedel av utsläppen kommer från inrikes transporter."
+      },
+      "labels": {
+        "ecologism": "remove"
+      }
+    },
+    {
+      "id": "val2026-m-gora-det-svarare-att-andra-grundlag",
+      "title": "Göra det svårare att ändra grundlag",
+      "description": "Det ska bli svårare att ändra grundlag. Texten motiverar det med att utvecklingen i omvärlden visar att politiska krafter kan undergräva demokratin och rättsstaten på kort tid.",
+      "meaning": "Riksdagen har beslutat att det ska bli svårare att ändra grundlag. Dagens ordning med två likalydande beslut och ett riksdagsval emellan ligger kvar. Nytt är att minst hälften av ledamöterna ska rösta för det första, vilande beslutet och minst två tredjedelar för det andra beslutet efter valet. Det vilande beslutet ska som huvudregel fattas senast fyra månader före valdagen. Ändringen i regeringsformen träder i kraft 1 april 2027.",
+      "affected": [
+        "Riksdagens ledamöter: Vid det andra beslutet efter valet krävs röster från minst två tredjedelar av ledamöterna för att en grundlagsändring ska antas, och det första beslutet kräver minst hälften av ledamöterna.",
+        "Minoriteten i riksdagen: Propositionen anger att det finns starka skäl att beakta minoritetens intressen och uppfattningar i grundlagsfrågor, och kravet på kvalificerad majoritet ger en minoritet större möjlighet att stoppa en ändring.",
+        "Domare och domstolar: Samma lag stärker domstolarnas och domarnas oberoende, bland annat genom regler om utnämning av ordinarie domare och om avgångsåldern."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HC03165",
+        "figures": [],
+        "notes": [
+          "Regeringen bedömer att förslagen stärker det institutionella och regelbaserade skyddet för folkstyrelsen och domstolarnas oberoende långsiktigt.",
+          "Ändringarna om den centrala domstolsadministrationen bedöms kunna ge marginellt ökade kostnader för staten, som ska rymmas inom befintliga anslagsramar.",
+          "Förslagen i övrigt bedöms inte ge ökade kostnader eller minskade intäkter för staten, och inte påverka brottsligheten, sysselsättningen eller den kommunala självstyrelsen.",
+          "Förslaget att undanta domstolarnas rättskipande verksamhet från Justitiekanslerns tillsyn kan göra kontrollen av utgifterna för rättsliga biträden mindre effektiv."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i propositionen att grundlagarna ger uttryck för grundläggande värden och att en ändring inte bör kunna ske alltför snabbt och enkelt. Den menar att en kvalificerad majoritet skyddar demokratin när opinionen svänger hastigt.",
+            "quote": {
+              "text": "På det sättet kan den demokratiska styrelseformen skyddas även i en situation där en hastigt uppblossad folkopinion ifrågasätter annars vedertagna grundprinciper.",
+              "source": "HC03165",
+              "by": "Regeringen i propositionen"
+            }
+          },
+          "negative": {
+            "text": "SD reserverade sig mot förslaget i konstitutionsutskottets betänkande. Partiet anser att dagens ordning med två likalydande beslut och ett val redan ger ett starkt skydd, och att ett generellt krav på två tredjedelars majoritet går för långt.",
+            "quote": {
+              "text": "Ett generellt krav på kvalificerad majoritet för alla grundlagsändringar kan innebära ett hinder för en stabil, långsiktig och nödvändig grundlagsutveckling.",
+              "source": "HE01KU4",
+              "by": "Reservation (SD) i betänkandet"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Riksdagen antog hösten 2026 slutligt ändringen i regeringsformen, som har utfärdats som lag 2026:1895. Det första, vilande beslutet kräver minst hälften av ledamöterna och det andra beslutet efter ett val minst två tredjedelar. Ändringen träder i kraft 1 april 2027."
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att skyddet för enskildas fri- och rättigheter och för oberoende domstolar gentemot statens makt blir svårare att rubba. Då kan ett högre krav för att ändra grundlag ses som en gräns för vad en tillfällig majoritet får göra."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-m-halvera-bidragsfusket-under-nasta-mandatperiod",
+      "title": "Skapa förutsättningar att åtminstone halvera bidragsfusket under nästa mandatperiod",
+      "description": "Genom en generell bidragsspärr och effektivare informationsdelning mellan myndigheterna finns enligt Moderaterna goda förutsättningar att åtminstone kunna halvera bidragsfusket under nästa mandatperiod.",
+      "meaning": "Löftet är att Moderaterna vill skapa förutsättningar för att minst halvera bidragsfusket under nästa mandatperiod. Valmanifestet nämner två medel: en generell bidragsspärr och effektivare informationsdelning mellan myndigheterna. Regeringen har gett en utredare i uppdrag att pröva om sekretessen mellan myndigheter ska avskaffas, bland annat för att fusk och felaktiga utbetalningar ska kunna motverkas.",
+      "affected": [
+        "Myndigheter: Utredaren ska pröva om sekretessen till skydd för enskildas personliga och ekonomiska förhållanden ska avskaffas mellan myndigheter, så att de kan dela uppgifter lättare.",
+        "Enskilda aktörer: Utredaren ska också se över om sekretessbelagda uppgifter ska kunna delas till enskilda aktörer i vissa situationer, för att brott och felaktiga utbetalningar ska kunna upptäckas."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Regeringen utfärdade den 3 september 2026, två dagar efter löftet, ett direktiv som ger en särskild utredare i uppdrag att ta ställning till om sekretessen till skydd för enskilds personliga och ekonomiska förhållanden ska avskaffas mellan myndigheter. Det motsvarar löftets del om effektivare informationsdelning, och regeringen kopplar det till arbetet mot fusk och felaktiga utbetalningar.",
+            "quote": {
+              "text": "Samarbete mellan myndigheter är dessutom nödvändigt för att exempelvis fusk och felaktiga utbetalningar, regelöverträdelser, oegentligheter och brottslig verksamhet ska kunna motverkas.",
+              "source": "HEB1104",
+              "by": "Regeringen i direktivet"
+            }
+          },
+          "negative": {
+            "text": "Direktivet rör en av löftets två åtgärder, informationsdelningen, och gäller sekretessreglerna mellan myndigheter. Det sätter inget mål för hur mycket bidragsfusket ska minska. Regeringen skriver dessutom i direktivet att ett avskaffande av sekretessen kan lämna dataskyddsrättsliga hinder för att lämna uppgifter.",
+            "quote": {
+              "text": "Det kan medföra att det saknas dataskyddsrättsliga förutsättningar att lämna uppgifter trots att sekretessen upphör.",
+              "source": "HEB1104",
+              "by": "Regeringen i direktivet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens skydd mot staten och kan därför se att uppgifter om personliga och ekonomiska förhållanden ska kunna delas mellan myndigheter bara om enskildas integritet värnas. Direktivet nämner själv integritetsskyddet som något utredaren ska säkerställa."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort",
+      "title": "Rösta igenom förslaget om att grundlagsskydda rätten till abort",
+      "description": "Moderaterna vill rösta igenom förslaget om att grundlagsskydda rätten till abort. Texten anger att första steget är taget och att grundlagsändringen ska fastställas nästa mandatperiod.",
+      "meaning": "Löftet gäller att riksdagen ska anta förslaget om att skriva in rätten till abort i grundlagen. Regeringsformen får en ny bestämmelse: den som är gravid har rätt att avbryta sin graviditet enligt bestämmelser som meddelas i lag. Närmare regler finns alltså kvar i vanlig lag, i dag abortlagen. Riksdagen antog ändringen slutligt, och den träder i kraft den 1 januari 2027.",
+      "affected": [
+        "Gravida: Den som är gravid får en grundlagsfäst rätt att avbryta sin graviditet enligt bestämmelser som meddelas i lag.",
+        "Utländska medborgare: För andra än svenska medborgare i riket får lag göra särskilda begränsningar i rätten att avbryta en graviditet.",
+        "Riksdagen som lagstiftare: Riksdagen får inte utforma lagstiftningen så att rätten till abort blir enbart formell eller närmast illusorisk, enligt propositionen."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HD0378",
+        "figures": [],
+        "notes": [
+          "Regeringen bedömer i propositionen att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+          "Förslagen har enligt propositionen inte heller några andra samhällsekonomiska konsekvenser, till exempel för jämställdheten mellan kvinnor och män."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i propositionen att aborträtten har starkt folkligt stöd och att alla riksdagspartier står bakom abortlagstiftningen. Den vill att rätten förs in i regeringsformen som en ny grundläggande fri- och rättighet, så att den får ett starkare skydd än i vanlig lag.",
+            "quote": {
+              "text": "Rätten till abort och de intressen som den skyddar är av så stor betydelse att rättigheten bör komma till uttryck i grundlag.",
+              "source": "HD0378",
+              "by": "Regeringen i propositionen"
+            }
+          },
+          "negative": {
+            "text": "Centerpartiet välkomnar grundlagsskyddet men skriver i ett särskilt yttrande att det blir tunt. Bestämmelsen hänvisar till vanlig lag, som riksdagen kan ändra med enkel majoritet, och därför skyddar den enligt partiet inte mot omfattande inskränkningar.",
+            "quote": {
+              "text": "Jag välkomnar ansatsen men anser att den föreslagna bestämmelsen egentligen är otillräcklig. Den föreslagna grundlagsbestämmelsen hänvisar endast till bestämmelser i vanlig lag, dvs. abortlagen.",
+              "source": "HE01KU9",
+              "by": "Särskilt yttrande (C) i betänkandet"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "Riksdagen beslutade slutligt den 11 november 2026 att föra in rätten till abort i regeringsformen. Lagen utfärdades den 19 november 2026 och ger i 2 kap. 13 § den som är gravid rätt att avbryta sin graviditet. Den börjar gälla den 1 januari 2027.",
+            "quote": {
+              "text": "Förslaget innebär att rätten till abort införs i regeringsformen som en ny grundläggande fri- och rättighet.",
+              "source": "HE01KU9",
+              "by": "Utskottet i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Den nya lagen säger att rätten gäller enligt bestämmelser som meddelas i lag, och 2 kap. 25 § tar upp rätten att avbryta en graviditet bland de rättigheter som lagen får begränsa särskilt för andra än svenska medborgare. Skyddet är alltså smalare för den gruppen.",
+            "quote": {
+              "text": "Regeringen har dock valt att föreslå att begränsningar ska få göras genom vanlig lag i fråga om rätten att avbryta en graviditet för andra än svenska medborgare.",
+              "source": "HE01KU9",
+              "by": "Särskilt yttrande (V) i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter gentemot staten. Att rätten att avbryta en graviditet förs in bland de grundläggande fri- och rättigheterna i regeringsformen kan ses som ett skydd för den enskildes rätt att bestämma över sin egen kropp."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-m-sarskild-skattsedel-for-uf-foretag",
+      "title": "Inför en särskild skattsedel för UF-företag",
+      "description": "En särskild skattsedel ska införas för UF-företag, det vill säga elevers Ung Företagsamhet-företag.",
+      "meaning": "Regeringen har i en promemoria föreslagit ett nytt skatteförfarande för UF-företag och andra övningsföretag, kallat ÖA-skatt. Det liknar F-skatt: eleven själv betalar preliminärskatt och socialavgifter på ersättning för tjänster. Skatteverket godkänner eleven efter ansökan, och reglerna är frivilliga. De föreslås gälla första gången för beskattningsåret 2028. Vinster ska fortsatt beskattas, och eleverna befrias inte från skatt.",
+      "affected": [
+        "UF-elever: Elever som driver övningsföretag och säljer tjänster kan ansöka om ÖA-skatt och då själva sköta sin preliminärskatt och sina socialavgifter, i stället för att kunden gör det.",
+        "Kunder: Privatpersoner och företag som köper tjänster av övningsföretag får enligt promemorian lättare administration, eftersom eleverna tar över redovisning och inbetalning av sin skatt.",
+        "Skatteverket: Skatteverket ska pröva ansökningar om godkännande för ÖA-skatt och kontrollera de elever som godkänns.",
+        "Gymnasieskolor: Vissa gymnasieskolor har avstått från att låta elever sälja tjänster i UF-företag, och förslaget syftar till att göra det enklare för dem."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB421",
+        "figures": [
+          {
+            "value": "41 000",
+            "unit": "elever",
+            "text": "Så många UF-företagare fanns enligt statistik från UF läsåret 2024/2025.",
+            "quote": "Enligt statistik från UF var det drygt 41 000 UF-företagare läsåret 2024/2025."
+          },
+          {
+            "value": "14 000",
+            "unit": "elever per år",
+            "text": "Utredningen antar att så många elever om året kan ansöka om det förenklade förfarandet.",
+            "quote": "Ovan har utredningen antagit att 14 000 elever om året kan komma att ansöka om att tillämpa det förenklade förfarandet."
+          },
+          {
+            "value": "2 400",
+            "unit": "kronor",
+            "text": "Gränsen för beräknad skatt för beskattningsåret där Skatteverket beslutar om månatlig debitering.",
+            "quote": "om skatten beräknas uppgå till minst 2 400 kronor för beskattningsåret kommer Skatteverket besluta om en månatlig debitering."
+          }
+        ],
+        "notes": [
+          "Analysen bedömer att antalet UF-företagare inte ökar markant, men att andelen övningsföretag som säljer tjänster troligen ökar.",
+          "Kundernas administration underlättas eftersom eleverna tar över redovisning och inbetalning av sin preliminära skatt.",
+          "Analysen bedömer att företag som säljer liknande tjänster kan få något ökad konkurrens, men att effekten blir helt marginell.",
+          "Vissa elever kan föredra det vanliga förfarandet, eftersom det förenklade förfarandet ger eleven ett större eget personligt ansvar."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i uppdraget till utredningen att dagens skatteregler försvårar UF-företag inom tjänstesektorn. Om eleverna själva sköter skatten minskar bördan för kunderna, och efterfrågan på UF-företag förväntas öka. Elever på yrkesprogram ska få chansen att pröva företagande.",
+            "quote": {
+              "text": "Detta leder till att elever på dessa program går miste om möjligheten att utveckla sitt entreprenörskap och företagande, trots att de yrken som de utbildar sig till ofta lämpar sig för företagande.",
+              "source": "HEB421",
+              "by": "Regeringen i utredningens uppdrag"
+            }
+          },
+          "negative": {
+            "text": "Utredningen räknar med att effekten blir begränsad. Den bedömer att antalet UF-företagare inte ökar markant och att reglerna är frivilliga. Vissa elever kan välja bort dem, eftersom de ger eleven ett större eget ansvar för skatten.",
+            "quote": {
+              "text": "Det är rimligt att anta att antalet UF-företagare inte kommer att öka markant, i synnerhet inte som ett resultat av att man inför nya regler som ska underlätta för övningsföretag som vill sälja tjänster.",
+              "source": "HEB421",
+              "by": "Utredningen i promemorian"
+            }
+          }
+        },
+        "execution": {
+          "positive": {
+            "text": "I november 2026 lade regeringen fram en promemoria med förslag om ett nytt skatteförfarande för övningsföretag, kallat ÖA-skatt. UF-företag och sommarlovsföretag omfattas, och eleverna ska själva kunna betala sin preliminärskatt och sina socialavgifter, vilket ligger nära det som lovades.",
+            "quote": {
+              "text": "Utredningen föreslår ett nytt förfarande liknande det för F-skatt som innebär att övningsföretagaren själv ska betala preliminärskatt och socialavgifter.",
+              "source": "HEB421",
+              "by": "Utredningen i promemorian"
+            }
+          },
+          "negative": {
+            "text": "Förslaget är utformat som ett förfarande liknande F-skatt, där Skatteverket prövar varje ansökan, och inte som en allmän skattsedel för alla UF-företag. Det är valfritt för eleven, och den som inte ansöker eller nekas omfattas av vanliga regler. Vinster ska normalt beskattas som tjänst.",
+            "quote": {
+              "text": "De nya reglerna ska inte vara obligatoriska utan valbara för den enskilde. Om den unge inte ansöker om att få tillämpa det särskilda regelverket, eller ansökan inte blir godkänd, gäller alltså vanliga skatteförfaranderegler.",
+              "source": "HEB421",
+              "by": "Utredningen i promemorian"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att unga får större frihet att starta och driva företag med mindre krångel. Att reglerna är frivilliga och att eleven själv tar ansvar för sin skatt följer av synen på individens eget ansvar."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-m-snabbare-godkannande-av-projekt-for-forsvar-och-oberoende",
+      "title": "Ge regeringen möjlighet att snabbare godkänna projekt som stärker Sveriges försvarsförmåga, ekonomiska styrka eller oberoende",
+      "description": "Regeringen ska få möjlighet att snabbare godkänna projekt som stärker Sveriges försvarsförmåga, ekonomiska styrka eller oberoende.",
+      "meaning": "Löftet gäller att regeringen ska kunna godkänna projekt snabbare om de stärker Sveriges försvarsförmåga, ekonomiska styrka eller oberoende. Regeringen har den 3 september 2026 gett en särskild utredare i uppdrag att se över miljöbalkens regler för militärt försvar och försvarsindustri och föreslå åtgärder som ger snabbare prövningar. Uppdraget ska redovisas senast den 28 februari 2028.",
+      "affected": [
+        "Försvarsmyndigheter: Försvarsmakten, Fortifikationsverket och Försvarets materielverk kan få enklare prövningar enligt miljöbalken om utredarens förslag genomförs.",
+        "Försvarsindustrin: Utredningen omfattar även försvarsindustrins verksamheter, och utredaren ska föreslå åtgärder som möjliggör snabbare tillståndsprövningar för dem.",
+        "Miljöorganisationer och samiska organisationer: Utredaren ska föra dialog med miljöorganisationer och företrädare för samiska organisationer, och ska särskilt belysa konsekvenser för natur, kulturmiljö och rennäring."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Regeringen beslutade den 3 september 2026, två dagar efter att löftet gavs, ett direktiv till en särskild utredare. Utredaren ska bedöma behovet av undantag från miljöbalkens krav för militärt försvar och försvarsindustri och vid behov föreslå åtgärder som ger snabbare prövningar.",
+            "quote": {
+              "text": "vid behov lämna förslag på åtgärder som möjliggör snabbare prövningar och mer ändamålsenliga tillstånd enligt miljöbalken för militära försvarsverksamheter och försvarsindustrin, och",
+              "source": "HEB1110",
+              "by": "Regeringen i direktivet"
+            }
+          },
+          "negative": {
+            "text": "Direktivet gäller den del av löftet som rör försvarsförmågan. Löftet nämner också projekt som stärker Sveriges ekonomiska styrka eller oberoende, och dem tar direktivet inte upp. Det handlar dessutom om miljöbalkens prövningar, inte om en ny möjlighet för regeringen att själv godkänna projekt.",
+            "quote": {
+              "text": "Utredningens uppdrag tar därför i första hand sikte på militära försvarsverksamheter.",
+              "source": "HEB1110",
+              "by": "Regeringen i direktivet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "ecologism": "Den som utgår från naturens och miljöns gränser kan lägga vikt vid att utredaren ska säkerställa ett gott skydd för människors hälsa och miljön, och kan följa hur undantag från miljöbalkens krav för försvarsverksamhet utformas och vad de betyder för natur- och kulturmiljön."
+      },
+      "labels": {
+        "ecologism": "remove"
+      }
+    },
+    {
+      "id": "val2026-m-supermyndighet-for-miljoprovning",
+      "title": "Inför en ny supermyndighet för miljöprövning",
+      "description": "En ny supermyndighet för miljöprövning ska samla ansvaret och framför allt korta processerna. Moderaterna anser att dagens system lägger för stor tyngd vid miljöskydd och att viktiga projekt försenas eller stoppas.",
+      "meaning": "Löftet är att en ny myndighet för miljöprövning ska samla ansvaret för tillståndsprövning enligt miljöbalken och korta processerna. Riksdagen beslutade den 15 juni 2026 om ändringar i miljöbalken som gör det möjligt att inrätta den, och regeringen planerar att myndigheten startar den 1 juli 2027. Den tar först över det länsstyrelsernas miljöprövningsdelegationer prövar i dag. Senare flyttas vissa uppgifter från mark- och miljödomstolarna dit.",
+      "affected": [
+        "Verksamhetsutövare: Företag som söker eller omprövar miljötillstånd ska enligt utredningen få prövningen hos den nya myndigheten, som utredningen bedömer troligen blir effektivare och kortare än i dag vid mark- och miljödomstolarna.",
+        "Länsstyrelserna: Länsstyrelsernas miljöprövningsdelegationer lämnar över sin tillståndsprövning till den nya myndigheten när den startar.",
+        "Mark- och miljödomstolarna: Vissa uppgifter flyttas senare från domstolarna till den nya myndigheten, och domstolarnas roll blir enligt utredningen mer att pröva överklaganden.",
+        "Havs- och vattenmyndigheten: Utredningen föreslår att myndigheten får fler uppgifter inom vattenförvaltningen och att den samarbetar med den nya miljöprövningsmyndigheten i frågor om vattenförekomsters status."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB370d2",
+        "figures": [
+          {
+            "value": "17,5",
+            "unit": "miljoner kronor per år",
+            "text": "Utredningens förslag om vattenförvaltning och omprövning kräver enligt analysen tillskott av resurser, där 17,5 är den lägre gränsen i ett spann som slutar på 21.",
+            "quote": "behöver sammantaget resurser på mellan 17,5 och 21 miljoner kronor per år tillskjutas."
+          },
+          {
+            "value": "10",
+            "unit": "miljoner kronor",
+            "text": "Ungefär så mycket av tillskottet bör enligt utredningen fördelas till den nya miljöprövningsmyndigheten.",
+            "quote": "Av dessa bör cirka 10 miljoner kronor fördelas till den nya miljöprövningsmyndigheten och cirka 8–10 miljoner kronor till Havs- och vattenmyndigheten."
+          },
+          {
+            "value": "54",
+            "unit": "årsarbetskrafter",
+            "text": "Utredningen bedömer att förslagen ger Havs- och vattenmyndigheten ett ökat resursbehov på minst så många årsarbetskrafter.",
+            "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att handläggningen vid den nya miljöprövningsmyndigheten troligen blir effektivare och går på kortare tid än i dag vid mark- och miljödomstolarna.",
+          "Utredningen räknar med att resursbehovet minskar hos länsstyrelserna och mark- och miljödomstolarna, och att finansieringen i huvudsak sker genom omfördelning av medel.",
+          "Ett enklare system för miljökvalitetsnormer bedöms gynna verksamhetsutövare, från stora vattenkraftsanläggningar till mindre jordbruksverksamheter.",
+          "Analysen gäller utredningens förslag om vattenförvaltning och omprövning, inte kostnaden för att inrätta själva myndigheten."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "I december 2026 lade två statliga utredningar fram förslag som bygger på den nya miljöprövningsmyndigheten. Den ena föreslår att myndigheten tar över prövningen av vissa vattenmål från 1 januari 2029. Den andra föreslår att myndigheten ansvarar för omprövning av villkor för industriutsläpp.",
+            "quote": {
+              "text": "Att ansvaret för hela miljöbedömnings- och tillståndsprövningsprocessen samlas på en myndighet bör enligt vår bedömning undanröja flera av dagens utmaningar och också medföra att den framtida processen blir mer effektiv, enhetlig och förutsebar.",
+              "source": "HEB372",
+              "by": "Utredningen i SOU 2026:72"
+            }
+          },
+          "negative": {
+            "text": "De två utredningarna från december 2026 gäller vattenförvaltning och omprövning av industriutsläpp. Själva myndigheten inrättas inte i dem. Utredningen om vattendirektivet föreslår dessutom att Havs- och vattenmyndigheten som huvudregel avgör frågor om vattenstatus först, alltså inte den nya myndigheten.",
+            "quote": {
+              "text": "Vi gör bedömningen att det är mest lämpligt att Havs- och vattenmyndigheten, med sitt ansvar för upp- gifterna i databasen och som en följd av de relativt komplicerade tekniska bedömningar som behöver göras inför fastställandet av statusen, som huvudregel bör vara den instans som avgör frågan som första instans.",
+              "source": "HEB370d2",
+              "by": "Utredningen i SOU 2026:70"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid tydliga och förutsebara regler och en stat som inte hindrar enskilda och företag längre än nödvändigt. En samlad myndighet med kortare processer kan då ses som ett sätt att ge sökande snabbare besked.",
+        "ecologism": "Den som utgår från naturens och klimatets gränser kan lägga vikt vid att miljöskyddet inte vägs ned mot tillväxt och byggande. Ur det synsättet är frågan hur en snabbare prövning påverkar skyddet av vatten och natur."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "ecologism": "minor"
+      }
+    },
+    {
+      "id": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "title": "Fortsätt utveckla civilplikten inom fler områden",
+      "description": "Civilplikten ska utvecklas inom fler områden så att den blir ett naturligt komplement till värnplikten.",
+      "meaning": "Löftet är att civilplikten ska användas inom fler områden så att den fungerar som ett komplement till värnplikten. Riksdagen har antagit lagändringar som ska säkra personal till det civila försvaret. De träder i kraft den 1 januari 2027 och gäller krigsplacering, uppgifter om utbildning och kompetens samt säkerhetsprövning av civilpliktiga.",
+      "affected": [
+        "Totalförsvarspliktiga: Deras utbildning och kompetens kan efterfrågas av Totalförsvarets plikt- och prövningsverk, så att lämpliga personer kan identifieras för civilplikt och värnplikt.",
+        "Bemanningsansvariga: Statliga myndigheter, kommuner, regioner och vissa enskilda aktörer ska registrera totalförsvarspliktiga som placerats i deras krigsorganisation hos Totalförsvarets plikt- och prövningsverk.",
+        "Riksbanken och betalningsföretag: Sveriges riksbank och företag med särskild betydelse för betalningar får tydligare krav på att ha en planerad och bemannad krigsorganisation.",
+        "Kommuner och regioner: De får nya uppgifter genom reformen. Socialdemokraterna understryker i ett särskilt yttrande att staten bör ersätta kostnaderna för dem."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Riksdagen beslutade i november 2026 om regeringens lagändringar för personalförsörjningen av det civila försvaret. Bland annat ändras reglerna om säkerhetsprövning av civilpliktiga, och Totalförsvarets plikt- och prövningsverk får bättre möjligheter att hitta lämpliga personer för civilplikt.",
+            "quote": {
+              "text": "Även reglerna om säkerhetsprövning av civilpliktiga ändras i syfte att säkerställa det civila försvarets behov av säkerhetsprövad civilpliktig personal.",
+              "source": "HE01FöU3",
+              "by": "Utskottet i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "Lagändringarna gäller hur civilpliktiga placeras, identifieras och säkerhetsprövas. Löftet gäller att utveckla civilplikten inom fler områden, och i de beslutade lagändringarna anges inga nya områden för civilplikt.",
+            "quote": {
+              "text": "Det införs en utökad möjlighet för Totalförsvarets plikt- och prövningsverk att begära in uppgifter om totalförsvarspliktigas utbildning och kompetens från bl.a. myndigheter, kommuner, regioner och näringsidkare.",
+              "source": "HE01FöU3",
+              "by": "Utskottet i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och statens gränser. Att Totalförsvarets plikt- och prövningsverk får begära in uppgifter om utbildning och kompetens från myndigheter, kommuner, regioner och näringsidkare kan då granskas utifrån hur långt staten får gå i att kartlägga enskilda."
+      },
+      "labels": {
+        "liberalism": "keep"
+      }
+    },
+    {
+      "id": "val2026-mp-bli-kvitt-fossilberoende",
+      "title": "Bli kvitt beroendet av fossila bränslen och bli självförsörjande på förnybar energi",
+      "description": "Göra de hållbara alternativen billigare och bättre och det fossila dyrare, och bli självförsörjande på förnybar energi.",
+      "meaning": "Löftet är ett mål för hela energi- och klimatpolitiken. Miljöpartiet vill att Sverige ska sluta vara beroende av fossila bränslen, genom att göra hållbara alternativ billigare och bättre och fossila alternativ dyrare, och att landet ska försörja sig själv med förnybar energi. Löftet anger inga nivåer eller årtal. Regeringen har gett två utredningar i uppdrag att föreslå åtgärder för industrin och för sjöfarten.",
+      "affected": [
+        "Industrin: Industriutredningen ska se över stöden för omställning och analysera hur klimatkontrakt kan stödja industrin, med redovisning senast den 15 november 2027.",
+        "Sjöfarten: Sjöfartsutredningen ska analysera förutsättningarna för sjöfartens klimatomställning och behovet av nya eller ändrade stöd, med redovisning senast den 29 oktober 2027."
+      ],
+      "ideology": {
+        "by": "ai",
+        "ecologism": "Den som utgår från ekologismens fokus på klimat och resursanvändning kan se löftet om att fasa ut fossila bränslen och göra det fossila dyrare som en fråga om ekologiska gränser. Ett mål om självförsörjning på förnybar energi hör också till den läsningen."
+      },
+      "labels": {
+        "ecologism": "remove"
+      }
+    },
+    {
+      "id": "val2026-mp-starkt-hogkostnadsskydd-medicin",
+      "title": "Stärk högkostnadsskyddet för mediciner",
+      "description": "Stärka högkostnadsskyddet så att människor har råd med sina mediciner.",
+      "meaning": "Löftet gäller högkostnadsskyddet för läkemedel, alltså taket för vad en patient betalar själv. Egenavgiften höjdes den 1 juli 2025 och gäller fortfarande. Miljöpartiet föreslog 3 000 miljoner kronor för att gå tillbaka till reglerna före det datumet. Riksdagen avslog det, så skyddet är i budgeten för 2027 detsamma som när löftet gavs.",
+      "affected": [
+        "Regioner: Miljöpartiets förslag innebar att staten skulle ersätta regionerna för de lägre egenavgifterna. Riksdagen avslog förslaget, så ersättningen följer den nuvarande egenavgiften från den 1 juli 2025.",
+        "Hushåll: Valmanifestet nämner hushåll som har svårt att klara vardagen och vill att människor ska ha råd med sina mediciner. Egenavgiften är oförändrad jämfört med läget när löftet gavs, eftersom reglerna från den 1 juli 2025 ligger kvar."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "negative": {
+            "text": "Miljöpartiet föreslog i en motion till budgeten för 2027 att anslaget för läkemedelsförmånerna skulle ökas med 3 000 000 000 kronor jämfört med regeringens förslag, för att återställa högkostnadsskyddet till reglerna före den 1 juli 2025. Riksdagen avslog motionen, så egenavgiften ligger kvar på samma nivå som när löftet gavs."
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och gemensamma lösningar i vården. Den kan se ett lägre tak för egenavgiften som ett sätt att fördela kostnaderna så att människor har råd med sina mediciner, oavsett hur mycket pengar de har."
+      },
+      "labels": {
+        "socialism": "keep"
+      }
+    },
+    {
+      "id": "val2026-mp-stotta-ukraina",
+      "title": "Stötta Ukraina i kampen för frihet och demokrati",
+      "description": "Stötta Ukraina i kampen för frihet och demokrati.",
+      "meaning": "Löftet är en allmän viljeyttring i valmanifestet: Sverige ska stötta Ukraina i kampen för frihet och demokrati. Det anger inget belopp eller någon åtgärd. I budgetpropositionen för 2027 föreslår regeringen 40 000 miljoner kronor på anslaget Stöd till Ukraina och en ram för kreditgarantier för export till Ukraina på 1 miljard kronor.",
+      "affected": [
+        "Svenska exportföretag: Företag som vill exportera till Ukraina kan få särskilda exportkreditgarantier inom en ram på 1 miljard kronor, eftersom risken annars är mycket stor och svårbedömd.",
+        "Ukrainas befolkning: Stöd från utgiftsområdena för försvar och bistånd har enligt propositionen bidragit till att minska konsekvenserna av kriget för befolkningen och öka samhällets uthållighet."
+      ],
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid att ett land ska kunna värna sin frihet och sitt demokratiska styre mot yttre angrepp. Den som utgår från individens frihet och rättigheter kan se stöd till Ukraina som ett sätt att försvara just dessa värden."
+      },
+      "labels": {
+        "liberalism": "minor"
+      }
+    },
+    {
+      "id": "val2026-s-en-effektiv-15-arsgrans-for-sociala-medier",
+      "title": "En effektiv 15-årsgräns för sociala medier",
+      "description": "En effektiv 15-årsgräns för sociala medier.",
+      "meaning": "Löftet gäller en 15-årsgräns för sociala medier som fungerar i praktiken. Utredningen föreslår en ny lag där barn inte får ha inloggad tillgång till sociala medier före det år de fyller 15 år. Plattformarna ska se till att gränsen följs, och det finns inget straff för barn eller föräldrar. Vårdnadshavare ska inte kunna samtycka till tillgång för barn under gränsen. Det är ett förslag från utredningen, och regeringen har gett utredningen tid till den 31 december 2026 för det återstående arbetet.",
+      "affected": [
+        "Barn under 15 år: Enligt utredningens förslag får barn inte ha inloggad tillgång till sociala medier före det år de fyller 15 år, och barn som redan har konton omfattas också.",
+        "Vårdnadshavare: Vårdnadshavare ska enligt förslaget inte kunna samtycka till att barn under gränsen får tillgång, och det finns inget straff för föräldrar om barnet använder sociala medier.",
+        "Plattformsföretag: Det är de som äger de sociala medierna som ska se till att åldersgränsen fungerar, bland annat för barn som redan har konton.",
+        "Influencers och organisationer som når barn: Influencers med unga följare kan få lägre räckvidd och lägre värde i samarbeten. Medier, organisationer, kommuner och regioner som når barn via sociala medier kan behöva hitta andra vägar."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB335",
+        "figures": [
+          {
+            "value": "3,4",
+            "unit": "miljoner kronor",
+            "text": "Utredningen bedömer att Post- och telestyrelsens anslag bör tillföras detta belopp för år 2028.",
+            "quote": "bedömer utredningen att PTS förvaltningsanslag (utgiftsområde 22, anslag 2:1 Post- och telestyrelsen) bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+          },
+          {
+            "value": "1,7",
+            "unit": "miljoner kronor",
+            "text": "Utredningen bedömer att Post- och telestyrelsen bör få detta belopp från och med 2029.",
+            "quote": "bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+          },
+          {
+            "value": "1,2",
+            "unit": "miljoner kronor",
+            "text": "Utredningen bedömer att Mediemyndighetens anslag bör tillföras detta belopp från och med 2028.",
+            "quote": "bör tillföras 1,2 miljoner kronor från och med år 2028 och framåt för att finansiera de kostnader vid myndigheten"
+          }
+        ],
+        "notes": [
+          "Utredningen räknar med att tillsynen i huvudsak sker i andra medlemsstater eller av EU-kommissionen, och att Post- och telestyrelsen får ta emot ärenden och lämna dem vidare.",
+          "Influencers med många följare under 15 år kan få lägre räckvidd, färre visningar och lägre värde i kommersiella samarbeten, men analysen säger att kostnaden är svår att uppskatta.",
+          "Medier, organisationer, kommuner och regioner som når barn via sociala medier kan behöva alternativa sätt att nå dem, vilket kan kosta något.",
+          "Utredningen skriver att en åldersgräns eventuellt kan påverka flickors hälsa särskilt positivt, eftersom flickor påverkas särskilt negativt av sociala medier."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i direktivet från oktober 2025 att barns tid på sociala medier är mycket omfattande. Där står att 91 procent av 13 till 18 åringarna använder dem dagligen och att algoritmer och beroendeframkallande funktioner kan leda till överanvändning. Utredningen drar slutsatsen att en gräns behövs.",
+            "quote": {
+              "text": "Det finns alltså tydligt stöd i forskningen för att det med barns användning av sociala medier följer betydande risker. Utredningens bedömning är också att övervägande skäl talar för att införa en åldersgräns för tillgång till sociala medier.",
+              "source": "HEB335",
+              "by": "Utredningen i delbetänkandet"
+            }
+          },
+          "negative": {
+            "text": "Regeringen skriver i direktivet att en åldersgräns kan begränsa barns yttrande- och informationsfrihet. Den påpekar också att plattformar som Tiktok, Snapchat och Instagram inte är etablerade i Sverige och därför inte lyder under svensk jurisdiktion, vilket gör en gräns svår att få efterlevd. Utredningen varnar själv för överdrivna förväntningar.",
+            "quote": {
+              "text": "Utredningen vill i denna del inledningsvis betona att en åldersgräns för sociala medier aldrig kan vara ett svar på alla de risker som följer med barns internetanvändning.",
+              "source": "HEB335",
+              "by": "Utredningen i delbetänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter. Utredningen skriver att en åldersgräns begränsar barns möjlighet att söka information, kommunicera och organisera sig, och att den kan påverka användare som måste verifiera sin ålder. Den som utgår från detta kan se statens gräns mot föräldrars ansvar som en central fråga.",
+        "conservatism": "Den som utgår från familj och ansvar kan lägga vikt på att utredningen utgår från att föräldrarna har huvudansvaret för barnet. Förslaget tar bort vårdnadshavares möjlighet att samtycka till tillgång. Det kan tolkas som skydd för barns uppväxt men också som ett ingrepp i familjens ansvar."
+      },
+      "labels": {
+        "liberalism": "remove",
+        "conservatism": "remove"
+      }
+    },
+    {
+      "id": "val2026-s-ratt-till-fritids-for-alla-barn-i-lagstadiet-som-behover-det",
+      "title": "Rätt till fritids för alla barn i lågstadiet som behöver det",
+      "description": "Rätt till fritids för alla barn i lågstadiet som behöver det.",
+      "meaning": "Löftet gäller rätt till fritids för alla lågstadiebarn som behöver det. Enligt skollagen ska fritidshem i dag erbjudas efter föräldrarnas förvärvsarbete eller studier eller barnets eget behov. En promemoria från september 2026 föreslår att det också ska gälla när föräldern har aktivitetskrav enligt socialtjänstlagen, från 1 juli 2027. Förslaget gäller alltså en avgränsad grupp barn.",
+      "affected": [
+        "Barn till föräldrar med aktivitetskrav: Barn upp till 13 år vars förälder har aktivitetskrav ska enligt promemorians förslag erbjudas fritidshem i den omfattning som behövs, så att föräldern fullt ut kan delta i aktiviteterna.",
+        "Kommunerna: Kommunerna blir enligt förslaget skyldiga att erbjuda förskola och fritidshem i dessa fall. I dag är de inte skyldiga att erbjuda mer tid än till barn vars föräldrar inte förvärvsarbetar eller studerar.",
+        "Föräldrar med aktivitetskrav: Föräldrar som fått försörjningsstöd i minst tre sammanhängande månader ska delta i heltidsaktivitet. Förslaget ska ge dem barntillsyn så att de kan delta.",
+        "Socialtjänsten: Socialnämnden ska tillhandahålla aktiviteterna. Enligt promemorian kommer socialtjänsten i många fall att behöva begära att fler vuxna i hushållet deltar i aktivitet."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB419",
+        "figures": [
+          {
+            "value": "260",
+            "unit": "miljoner kronor per år",
+            "text": "Så mycket kommunerna tillförs årligen för utökad tid i förskola och fritidshem för barn till föräldrar med aktivitetskrav.",
+            "quote": "Som anförs i uppdragsbeskrivningen kommer kommunerna att tillföras en betydligt lägre årlig summa än den av SKR uppskattade summan, nämligen 260 miljoner kronor årligen."
+          },
+          {
+            "value": "700",
+            "unit": "miljoner kronor per år",
+            "text": "Kommunernas organisation SKR uppskattade den årliga kostnaden för en sådan rätt till detta belopp.",
+            "quote": "Den beräknade årliga kostnaden uppskattade SKR till cirka 700 miljoner kronor."
+          },
+          {
+            "value": "1,1",
+            "unit": "miljarder kronor",
+            "text": "Totalt tillfört kommunerna för aktivitetskravet år 2026.",
+            "quote": "Totalt har cirka 1,1 miljarder tillförts kommunerna för aktivitetskravet år 2026."
+          }
+        ],
+        "notes": [
+          "Promemorian bedömer att summan som tillförs kommunerna kan framstå som i underkant jämfört med SKR:s uppskattning.",
+          "Att de som deltar i arbetsmarknadspolitiska program på heltid undantas från aktivitetskravet dämpar förslagets effekt för arbetslösa föräldrar som grupp.",
+          "Undantaget för vuxna som delar hushåll med barnet upphör i många fall, så socialtjänsten blir skyldig att begära att fler vuxna deltar i aktivitet.",
+          "Promemorian bedömer att ett frivilligt åtagande för kommunerna inte är genomförbart, eftersom kommunerna då skulle hantera frågan olika."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Partiet skriver i sitt valmanifest att fritids ska ge barnen läxläsning och fritidsaktiviteter. Genom bättre samverkan mellan fritids och föreningsliv ska barn dessutom få ökad tillgång till idrott och friluftsliv, och föräldrarnas vardag ska bli enklare.",
+            "quote": {
+              "text": "Alla barn i lågstadiet som behöver det ska få rätt till fritids med tillgång till läxläsning och fritidsaktiviteter",
+              "source": "valmanifest-2026-s",
+              "by": "Partiets valmanifest"
+            }
+          },
+          "negative": {
+            "text": "En utökad rätt till fritids kostar kommunerna pengar. Sveriges Kommuner och Regioner räknade i ett remissvar på en snävare rätt, för barn till föräldrar med aktivitetskrav, och uppskattade kostnaden per år enligt promemorian från september 2026.",
+            "quote": {
+              "text": "Vidare har SKR utgått från att varje barn till föräldrar som omfattas av aktivitetskravet ökar sin tid med utbildning i fritidshem till samma nivå som för övriga elever i motsvarande ålder. Den beräknade årliga kostnaden uppskattade SKR till cirka 700 miljoner kronor.",
+              "source": "HEB419",
+              "by": "Departementspromemorian om SKR:s kostnadsuppskattning"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "Den som utgår från jämlikhet och gemensamma lösningar kan lägga vikt vid att barn till föräldrar med aktivitetskrav får samma villkor i fritidshemmet som barn till föräldrar som förvärvsarbetar eller studerar, oavsett vilken kommun de bor i."
+      },
+      "labels": {
+        "socialism": "keep"
+      }
+    },
+    {
+      "id": "val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden",
+      "title": "Sverige ska inte ha några utsatta områden",
+      "description": "Sverige ska inte ha några utsatta områden.",
+      "meaning": "Löftet är att Sverige inte ska ha några utsatta områden. Valprogrammet talar om att gå från 65 utsatta områden till noll och om en bred Sverigeförhandling vid ett regeringsskifte. Utredningen om parallella samhällsstrukturer är ett kunskapsunderlag. Den föreslår bland annat indikatorer för uppföljning, en nationell samordnare och stöd till länsstyrelserna.",
+      "affected": [
+        "Boende i utsatta områden: Utredningens direktiv beskriver att boende i vissa bostadsområden i högre grad upplever otrygghet och oro för att utsättas för brott.",
+        "Boverket och SCB: Utredningen föreslår att de två myndigheterna får vardera 1 000 000 kronor under 2027 och 500 000 kronor under 2028 för att ta fram indikatorer.",
+        "Länsstyrelserna: Utredningen bedömer att länsstyrelserna bör få 15 miljoner kronor per år för att kunna ge kommunerna praktiknära stöd.",
+        "Kvinnor, barn och hbtqi-personer: Utredningen bedömer att parallell rättsskipning kan få särskilt allvarliga konsekvenser för dem, bland annat vid våld i nära relationer och familjerättsliga konflikter.",
+        "Polismyndigheten: Polismyndigheten gör en egen indelning av utsatta områden, och utredningen bedömer att Boverket bör redovisa hur de statistiska områdena förhåller sig till den."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB353",
+        "figures": [
+          {
+            "value": "1 000 000",
+            "unit": "kronor per myndighet, 2027",
+            "text": "Summan som utredningen föreslår att Boverket och SCB får vardera under 2027 för att börja föreslå indikatorer.",
+            "quote": "Utredningen föreslår att Boverket och SCB ska tilldelas vardera 1 000 000 kronor för att under 2027 påbörja arbetet med att föreslå indikatorer."
+          },
+          {
+            "value": "15",
+            "unit": "miljoner kronor per år",
+            "text": "Summan som utredningen bedömer att länsstyrelserna bör tillföras för sitt uppdrag.",
+            "quote": "Utredningen bedömer att länsstyrelserna bör tillföras 15 miljoner kronor per år för uppdraget."
+          },
+          {
+            "value": "28",
+            "unit": "miljoner kronor",
+            "text": "Den samlade kostnaden för en nationell samordnare under perioden 2027–2030.",
+            "quote": "Den samlade kostnaden uppgår därmed till 28 miljoner kronor."
+          }
+        ],
+        "notes": [
+          "Förslaget om indikatorer antas inte medföra några kostnader för myndigheter. Det ska ge ökad tydlighet för myndigheter med uppdrag inom området.",
+          "Utan indikatorer blir det enligt utredningen inte möjligt att följa utvecklingen i områden eller utvärdera åtgärder mot parallella samhällsstrukturer.",
+          "Förslaget om en nationell samordnare medför inte i sig direkta rättsliga eller ekonomiska konsekvenser för enskilda och inga nya skyldigheter för dem.",
+          "Utredningen varnar för att ett nationellt arbete som utformas slarvigt kan peka ut bostadsområden eller grupper på ett sätt som förstärker stigmatisering och misstro."
+        ]
+      },
+      "ideology": {
+        "by": "ai",
+        "conservatism": "Den som utgår från ordning och gemenskap kan lägga vikt vid att otrygghet och en lokal ordning som avviker från det demokratiska samhället bryter den gemensamma ordningen. Valprogrammet knyter löftet till plikt och rätt och till svenska språket som gemensamt.",
+        "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och gemensamma lösningar. Utredningen beskriver segregation och utanförskap som något som kräver åtgärder i områden med socioekonomiska utmaningar, och löftet är en gemensam uppgift för samhället."
+      },
+      "labels": {
+        "conservatism": "remove",
+        "socialism": "remove"
+      }
+    },
+    {
+      "id": "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim",
+      "title": "Utvidga möjligheterna till begränsningsåtgärder mot gängkriminella",
+      "description": "Utvidga möjligheterna till begränsningsåtgärder mot gängkriminella.",
+      "meaning": "Löftet gäller fler möjligheter att begränsa gängkriminella. Riksdagen har beslutat om en grundlagsändring som börjar gälla 1 januari 2027. Den gör det möjligt att i lag begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Riksdagen har också antagit regler om att förverka en bostadsrätt vid brott. En statlig utredning föreslår husrannsakan för att kunna delge vistelseförbud och bredare straffansvar för den som hindrar elektronisk övervakning.",
+      "affected": [
+        "Kriminella sammanslutningar: Från 1 januari 2027 får lag begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel.",
+        "Bostadsrättshavare: Den som begår brott i sin bostadsrätt, eller låter den användas för allvarliga brott, kan enligt de nya reglerna förlora bostadsrätten genom förverkande.",
+        "Bostadsrättsföreningar: Föreningarna får utökade möjligheter att neka medlemskap på grund av brott och bättre möjligheter att kontrollera hur lägenheter används.",
+        "Polis och åklagare: Utredningen föreslår att husrannsakan får användas för att delge beslut om vistelseförbud, och att fler handlingar som försvårar elektronisk övervakning blir straffbara."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HEB362",
+        "figures": [
+          {
+            "value": "fem",
+            "unit": "procent",
+            "text": "Utredningen antar att antalet misstänkta överträdelser av straffbestämmelsen ökar marginellt när det straffbara området utvidgas.",
+            "quote": "Vi antar att den marginella ökningen kommer att vara fem procent."
+          },
+          {
+            "value": "31",
+            "unit": "beslut om brottsmisstanke",
+            "text": "Så många beslut om brottsmisstanke om överträdelse av vistelseförbud med elektronisk övervakning fattade Åklagarmyndigheten år 2025.",
+            "quote": "Med utgångspunkt i antalet Åklagarmyndighetens beslut rörande brottsmisstankar om överträdelse av vistelseförbud med villkor om elektronisk övervakning för år 2025, som var 31,"
+          },
+          {
+            "value": "33",
+            "unit": "överträdelser per år",
+            "text": "Utredningens uppskattning av antalet misstänkta överträdelser per helår när lagändringarna gäller.",
+            "quote": "från och med år 2028, kommer att uppgå till cirka 33."
+          }
+        ],
+        "notes": [
+          "Utredningen bedömer att förslagen medför ringa kostnader för rättsväsendets myndigheter, som kan rymmas inom befintliga anslag.",
+          "Utredningen bedömer att husrannsakan för delgivning sannolikt inte påverkar brottsligheten eller det brottsförebyggande arbetet i någon större utsträckning.",
+          "Utredningen menar att straffnivån höjs för uppsåtliga gärningar, eftersom böter tas bort ur straffskalan, men att antalet lagföringar inte väntas bli stort.",
+          "Utredningen bedömer att förslagen inte får några större konsekvenser för den enskildes fri- och rättigheter."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i propositionen från december 2025 att starka skäl talar för att utöka möjligheterna att begränsa föreningsfriheten när det gäller kriminella sammanslutningar. Enligt propositionen delar en majoritet av remissinstanserna den bedömningen, bland dem flera brottsbekämpande myndigheter.",
+            "quote": {
+              "text": "En majoritet av remissinstanserna, däribland Ekobrottsmyndigheten, Polismyndigheten, Timbro och Åklagarmyndigheten, instämmer i eller har inga invändningar mot att det införs utökade möjligheter att begränsa föreningsfriheten när det gäller kriminella sammanslutningar.",
+              "source": "HD0378",
+              "by": "Regeringen om remissinstanserna i propositionen"
+            }
+          },
+          "negative": {
+            "text": "Flera remissinstanser ifrågasätter i propositionen att föreningsfriheten ska kunna begränsas för kriminella sammanslutningar. Forum – idéburna organisationer med social inriktning kallar det ett principiellt skifte med långtgående konsekvenser för demokratin och rättssäkerheten.",
+            "quote": {
+              "text": "Flera remissinstanser, däribland Civil Rights Defenders, Svenska Avdelningen av Internationella Juristkommissionen, Svenska kyrkan, Sveriges advokatsamfund, Saco, Tjänstemännens centralorganisation (TCO) och Uppsala universitet anser att de redovisade skälen för att utöka möjligheterna att begränsa föreningsfriheten inte är tillräckliga.",
+              "source": "HD0378",
+              "by": "Regeringen om remissinstanserna i propositionen"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid föreningsfriheten som en grundläggande frihet och vid att staten ska ha snäva gränser för när den får begränsa den. Grundlagens krav på allvarlig brottslighet för vinning kan ses som en sådan gräns.",
+        "conservatism": "Den som utgår från ordning och trygghet i gemenskapen kan värdera att brottslighet som försämrar närmiljön kan mötas med förverkande av bostadsrätt och med möjlighet att begränsa föreningsfriheten för kriminella sammanslutningar."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "conservatism": "keep"
+      }
+    },
+    {
+      "id": "val2026-sd-aterkalla-medborgarskap-i-fler-fall",
+      "title": "Verka för att medborgarskap kan återkallas i fler fall för naturaliserade medborgare med annat medborgarskap",
+      "description": "Medborgarskap för naturaliserade medborgare med medborgarskap i ett annat land ska kunna återkallas i fler fall, till exempel vid upprepad grov brottslighet, sexualbrott och andra våldsbrott.",
+      "meaning": "Löftet gäller att fler fall ska kunna leda till att en naturaliserad svensk medborgare med medborgarskap i ett annat land förlorar det svenska medborgarskapet. Regeringen föreslog en ändring i regeringsformen, och riksdagen antog den slutligt. Den gör det möjligt att i vanlig lag bestämma att medborgarskapet fråntas den som fått det genom oriktiga eller vilseledande uppgifter, eller som dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen fråntar ingen medborgarskapet i sig, och våldsbrott räcker enligt propositionen inte ensamt.",
+      "affected": [
+        "Medborgare med dubbelt medborgarskap: Grundlagsändringen gör det möjligt att i lag föreskriva att svenskt medborgarskap fråntas den som också är medborgare i en annan stat, så att ingen blir statslös.",
+        "Personer som fått medborgarskap på felaktiga grunder: Den som fått medborgarskapet genom oriktiga eller vilseledande uppgifter eller annat otillbörligt handlande kan omfattas av en framtida lag, medan beslut om medborgarskap tidigare aldrig gick att ompröva.",
+        "Personer dömda för allvarliga brott: Den som dömts för brott som allvarligt skadar Sveriges vitala intressen, till exempel spioneri, terroristbrott eller viss systemhotande brottslighet i kriminella nätverk, kan omfattas av en framtida lag.",
+        "Barn: Propositionen säger att en framtida lag kan få konsekvenser för barn, och Vänsterpartiet ifrågasätter att barn ska kunna förlora medborgarskapet på grund av föräldrarnas uppgifter."
+      ],
+      "effects": {
+        "by": "ai",
+        "doc": "HD0378",
+        "figures": [],
+        "notes": [
+          "Regeringen bedömer att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+          "Enligt propositionen medför förslagen inga konsekvenser för brottsligheten eller det brottsförebyggande arbetet.",
+          "Om en vanlig lag om fråntagande av medborgarskap införs kan det enligt regeringen få ekonomiska och andra konsekvenser, till exempel för barn eller utifrån Sveriges internationella åtaganden.",
+          "Regeringen skriver att konsekvenserna av en sådan lag får bedömas när ett förslag till lagstiftning läggs fram."
+        ]
+      },
+      "perspectives": {
+        "by": "ai",
+        "promise": {
+          "positive": {
+            "text": "Regeringen skriver i propositionen att Danmark, Finland och Norge har regler som låter ett medborgarskap fråntas vid viss allvarlig brottslighet. Enhetliga regler i Europa minskar enligt regeringen risken att terrorister eller andra grovt kriminella ser Sverige som en tillflyktsort.",
+            "quote": {
+              "text": "Regeringen kan, med anledning av vissa remissinstansers mer principiella invändningar mot förslaget, konstatera att Sverige vid en internationell jämförelse är ett av få länder där grundlag hindrar fråntagande av medborgarskap på grund av brott.",
+              "source": "HD0378",
+              "by": "Regeringen i propositionen"
+            }
+          },
+          "negative": {
+            "text": "Vänsterpartiet skriver i ett särskilt yttrande att olika starka medborgarskap riskerar att dra isär samhället och att regeringen inte har lämnat några tungt vägande skäl för en så omfattande inskränkning. Centerpartiet varnar i sitt yttrande för oklara gränser i regeringens formulering.",
+            "quote": {
+              "text": "Detta uttryck är inte tillräckligt väl avgränsat och öppnar upp för en bredare tillämpning än vad som avses.",
+              "source": "HE01KU9",
+              "by": "Särskilt yttrande (C) i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "liberalism": "En liberal läsning lägger vikt vid individens rättigheter och vid gränser för statens makt. Att grundlagen ändras så att medborgarskapet kan fråntas i vissa fall flyttar en sådan gräns, och det gör frågan om hur snävt de fallen avgränsas i lag central.",
+        "conservatism": "Den som utgår från ordning och gemenskap kan se medborgarskapet som ett förhållande med rättigheter och skyldigheter mellan medborgaren och staten. Då kan grov brottslighet mot samhället ses som ett brott mot den gemenskap som medborgarskapet bygger på."
+      },
+      "labels": {
+        "liberalism": "keep",
+        "conservatism": "keep"
+      }
+    },
+    {
+      "id": "val2026-v-sjukvard-utan-langa-vantetider",
+      "title": "Tillgänglig sjukvård utan långa väntetider",
+      "description": "En tillgänglig sjukvård utan långa väntetider.",
+      "meaning": "Löftet gäller ett resultat: att man ska kunna få sjukvård utan långa väntetider. Riksdagen har beslutat om anslag för 2027 på ca 128,9 miljarder kronor inom utgiftsområdet för hälso- och sjukvård. Där finns ett anslag med prestationsbundna statsbidrag till regionerna för att korta köer och väntetider. Vänsterpartiet föreslog i stället 5 miljarder kronor mer i generellt stöd till sjukvården.",
+      "affected": [
+        "Regionerna: Regionerna kan få prestationsbundna statsbidrag för att arbeta kontinuerligt med att korta köer och väntetider och förbättra tillgängligheten i vården.",
+        "Sjukvårdens personal: Ett anslag får användas till bidrag som ska förbättra förutsättningarna för ökad bemanning inom vården och för personalen att utföra sitt arbete."
+      ],
+      "perspectives": {
+        "by": "ai",
+        "execution": {
+          "positive": {
+            "text": "Vänsterpartiet har lagt en partimotion om budgeten för 2027 som ökar anslaget 1:6 Bidrag till folkhälsa och sjukvård med 5 miljarder kronor. Riksdagen avslog motionen. Partiet skriver i ett särskilt yttrande att sjukvården har störst behov av tillskott och vill rikta det statliga stödet dit behoven är störst.",
+            "quote": {
+              "text": "Anslaget 1:6 ökas med 5 000 000 000 kronor för att förstärka sektorsbidraget till hälso- och sjukvården.",
+              "source": "HE01SoU1",
+              "by": "Motion (V) i betänkandet"
+            }
+          },
+          "negative": {
+            "text": "I samma budgetmotion avvisar Vänsterpartiet regeringens hela förslag till prestationsbundna statsbidrag för att korta vårdköerna, anslaget 1:11. Partiets egen satsning är ett generellt sektorsbidrag till vården, inte en insats som i anslaget är knuten till kortare väntetider.",
+            "quote": {
+              "text": "Samtidigt avvisar vi hela regeringens förslag till prestationsbundna insatser för att korta vårdköer (anslaget 1:11). Riktade, prestationsbundna statsbidrag ger osäkra planeringsförutsättningar och riskerar att öka ojämlikheten i vården mellan regionerna.",
+              "source": "HE01SoU1",
+              "by": "Särskilt yttrande (V) i betänkandet"
+            }
+          }
+        }
+      },
+      "ideology": {
+        "by": "ai",
+        "socialism": "En socialistisk läsning lägger vikt vid att sjukvården är en gemensam välfärd som ska fördelas efter behov. Den kan se generella resurser till vården som ett sätt att göra tillgången jämlik mellan regioner, medan riktade bidrag kan upplevas ge ojämlik vård."
+      },
+      "labels": {
+        "socialism": "remove"
+      }
+    }
+  ]
+}
