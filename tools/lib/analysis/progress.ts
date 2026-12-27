@@ -262,6 +262,13 @@ export function renderProgressPrompt(ctx: AnalysisContext): string {
       'Löftet är på väg: done tar bara upp det som är beslutat (lag, riksdagsbeslut, anslag), remaining har minst en rad.',
     );
   }
+  // The list rules bar any other cite under against, and a law that delivers part of the promise
+  // may also hold what the promise opposes, which invites such a line (hemsida-pglt).
+  if (!ctx.promise.evidence.some((e) => 'relevance' in e && e.relevance === 'contradicts')) {
+    extra.push(
+      'Inget dokument nedan motverkar löftet: lämna against tom. En begränsning eller ett undantag i ett dokument som täcker en del av löftet är inget against.',
+    );
+  }
   const laws = deliveringLaws(ctx);
   if (laws.length > 0 && (v === 'fulfilled' || v === 'partially_fulfilled')) {
     extra.push(
