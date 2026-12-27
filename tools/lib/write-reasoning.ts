@@ -766,10 +766,15 @@ export function absenceSentences(text: string): string[] {
   // Only as a whole statement: "visar ingen författning om <topic>" is an absence claim.
   const noLinkedLaw =
     /(?<=\bvisar\s+)ingen\s+(?:(?:kopplad|antagen|ändrad)(?:\s+eller\s+(?:kopplad|antagen|ändrad))?\s+)?(?:författning|lag)(?:\s+(?:som\s+är\s+)?kopplad\s+till\s+löftet)?(?=\s*(?:[.,;!?]|$|eller\s+(?:något|ett)\s+beslut\b))/gi;
+  // The start date of a law issued without one, which the text must state on an ended term
+  // (hemsida-29jr, `LAW_INSTRUCTIONS.*_unset`): a fact about the law, not about the documents.
+  const unsetStart =
+    /,?\s*(?:men\s+)?(?:regeringen\s+har\s+(?:ännu\s+)?inte\s+bestämt|det\s+är\s+(?:ännu\s+)?inte\s+bestämt)\s+när\s+(?:den|de|lagen|lagarna)\s+ska\s+träda\s+i\s+kraft/gi;
   return text
     .split(/(?<=[.!?])\s+/)
     .map((x) => x.replace(noDecision, ''))
     .map((x) => x.replace(noLinkedLaw, ''))
+    .map((x) => x.replace(unsetStart, ''))
     .filter((x) => ABSENCE_CLAIM.test(x) || TIDO_ABSENCE_EXTRA.test(x));
 }
 

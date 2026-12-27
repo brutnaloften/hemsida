@@ -6,6 +6,7 @@ import {
   isCancelledAct,
   issuedDatesOfUndated,
   issuedOn,
+  startLeftToGovernment,
   isRepealOnly,
   keywordHits,
   lawCandidates,
@@ -375,6 +376,14 @@ describe('issue dates of undated laws (hemsida-29jr)', () => {
     expect(issuedOn('ingen sådan rad')).toBeUndefined();
   });
 
+  it('knows a law whose start the government decides', () => {
+    expect(
+      startLeftToGovernment('1. Denna lag träder i kraft den dag som regeringen bestämmer.'),
+    ).toBe(true);
+    expect(startLeftToGovernment('ska upphöra att gälla den dag regeringen bestämmer')).toBe(true);
+    expect(startLeftToGovernment('Denna lag träder i kraft den 1 juli 2023.')).toBe(false);
+  });
+
   it('knows a cancelled act from its Omfattning', () => {
     expect(isCancelledAct('utgår genom 2021:1245')).toBe(true);
     expect(isCancelledAct('ändr. 1 kap. 3 §')).toBe(false);
@@ -382,10 +391,13 @@ describe('issue dates of undated laws (hemsida-29jr)', () => {
   });
 
   it('dates only undated laws whose text has an issue date', () => {
+    const gov = 'Denna lag träder i kraft den dag som rege- ringen bestämmer.';
     const texts: Record<string, string> = {
-      a: 'Utfärdad den 1 december 2022',
-      b: 'Utfärdad den 2 december 2022',
-      c: 'ingen rad',
+      a: `Utfärdad den 1 december 2022 ${gov}`,
+      b: `Utfärdad den 2 december 2022 ${gov}`,
+      c: `ingen rad ${gov}`,
+      // An amendment of an amending act follows that act: not a law whose start is unset.
+      d: 'Utfärdad den 3 december 2022 i stället för lydelsen enligt lagen (2022:887)',
     };
     expect(
       issuedDatesOfUndated(

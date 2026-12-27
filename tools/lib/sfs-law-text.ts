@@ -413,10 +413,24 @@ export function isCancelledAct(omfattning: string | null | undefined): boolean {
 }
 
 /**
- * The issue dates of the undated laws in `laws` (no Ikraft in the register), read from their cached
- * text (`readText(key)`, null when not cached), keyed by store key. On an ended term such a law
- * counts for the verdict from its issue date (docs/data-model.md, "Term-end finalisation", hemsida-29jr),
- * so the date has to be known; a law with no cached text, or no "Utfärdad den" in it, is left out.
+ * Whether a law's own text leaves its start to the government: "Denna lag träder i kraft den dag som
+ * regeringen bestämmer" (or, for a repeal, "ska upphöra att gälla den dag som regeringen bestämmer").
+ * An undated law without it is something else: usually an amendment of a not yet applying amending
+ * act ("i stället för lydelsen enligt lagen (2022:887)"), which applies with that act, or a date the
+ * register missed; those are not laws whose in-force date is unset.
+ */
+export function startLeftToGovernment(text: string): boolean {
+  const t = text.replace(/(\p{L})- (\p{L})/gu, '$1$2').replace(/\s+/g, ' ');
+  return /(?:träder i kraft|upphöra att gälla) den dag (?:som )?regeringen bestämmer/i.test(t);
+}
+
+/**
+ * The issue dates of the undated laws in `laws` (no Ikraft in the register) whose start the
+ * government decides (`startLeftToGovernment`), read from their cached text (`readText(key)`, null
+ * when not cached), keyed by store key. On an ended term such a law counts for the verdict from its
+ * issue date (docs/data-model.md, "Term-end finalisation", hemsida-29jr), so the date has to be
+ * known; a law with no cached text, no "Utfärdad den" in it, or another reason for having no date is
+ * left out.
  */
 export function issuedDatesOfUndated(
   laws: Readonly<Record<string, Pick<SfsLaw, 'ikraft'>>>,
@@ -426,7 +440,7 @@ export function issuedDatesOfUndated(
   for (const [key, law] of Object.entries(laws)) {
     if (law.ikraft) continue;
     const text = readText(key);
-    const date = text ? issuedOn(text) : undefined;
+    const date = text && startLeftToGovernment(text) ? issuedOn(text) : undefined;
     if (date) out[key] = date;
   }
   return out;

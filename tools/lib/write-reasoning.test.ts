@@ -504,6 +504,13 @@ describe('write-reasoning', () => {
       );
     });
 
+    it('accepts the sentence that a law has no start date yet (hemsida-29jr)', () => {
+      const text =
+        'Riksdagen beslutade om ett nytt påföljdssystem. Lagen utfärdades den 20 augusti 2026, men regeringen har inte bestämt när den ska träda i kraft.';
+      expect(absenceSentences(text)).toEqual([]);
+      expect(absenceSentences('Lagen gäller inte unga.')).not.toEqual([]);
+    });
+
     it('only accepts in-force phrasing when a law is in force', () => {
       const text = 'Lagen som genomför löftet trädde i kraft den 1 juli 2026.';
       expect(hasLawInForce([law], today)).toBe(true);
