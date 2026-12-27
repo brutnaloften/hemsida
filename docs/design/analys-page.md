@@ -27,6 +27,12 @@ code, not from a rendered screenshot.
   acted itself.
 - **Klart / Återstår is backwards compatible:** an optional field, no backfill of the database. A
   promise without it looks exactly as it does today.
+- **Lists only when part is decided and part is not (owner, 2026-12-26, `hemsida-144y`):** the
+  box shows the lists only for a `partially_fulfilled` promise, or an `in_progress` one with a
+  decided part, and always with something under Återstår. Klart means a part that is actually
+  decided or delivered: an issued law, a Riksdag decision (betänkande) or a decided appropriation.
+  A directive, an inquiry, a proposal or a motion is never Klart. Every other verdict gets no
+  lists, `fulfilled` and `broken` included; the verdict and its reasoning say it all there.
 - **Starting-point rule (`hemsida-k75u`):** a change is measured from where things stood when the
   promise was made. Zero net change is not delivery, and the text says so first. Exceptions:
   promises to stop or cancel an increase (measured against what would otherwise have happened)
@@ -122,8 +128,9 @@ Shared link to an analys page whose analysis has gone stale
 
 ### Promise page: the verdict box with Klart / Återstår
 
-Rendered only when the promise has a current `progress` field. Without it, the box is exactly as
-today, line for line.
+Rendered only when the promise has a current `progress` field that the page shows
+(`shownProgressLists`, see "What the lists show" below). Without it, the box is exactly as today,
+line for line.
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
@@ -166,21 +173,26 @@ Vad har hänt?                                                     mt-10, unchan
 same list is headed **Inte genomfört**. The stored lines never contain time words ("ännu", "än så
 länge", "inte hunnit"); the heading carries the time, so a line stays true when the term ends.
 
-| Verdict                                       | Klart                                  | Återstår / Inte genomfört                                    | Motverkar           |
-| --------------------------------------------- | -------------------------------------- | ------------------------------------------------------------ | ------------------- |
-| `unassessed`, `no_evidence`, `not_assessable` | No `progress` allowed. Box as today.   |                                                              |                     |
-| `in_progress`                                 | 0–4 lines. Empty: the empty line below | 1–4 lines                                                    | If evidence has it  |
-| `partially_fulfilled`                         | 1–4 lines                              | 1–4 lines (required: what the law does not deliver)          | If evidence has it  |
-| `fulfilled`                                   | 1–4 lines                              | Must be empty; shows "Inget." plus an optional in-force line | Must be empty       |
-| `broken`                                      | 0–4 lines; hidden when empty           | Hidden                                                       | 1–4 lines, required |
-| `unfulfilled`, `abandoned`, `expired`         | 0–4 lines. Empty: the empty line below | 1–4 lines, headed "Inte genomfört"                           | If evidence has it  |
+The lists show only when part of the promise is decided and part is not (`hemsida-144y`,
+`shownProgressLists` in `src/schema/progress.ts`):
 
-Empty Klart, running term: "Dokumenten visar inget som är genomfört ännu." Ended term:
-"Dokumenten visar inget som genomfördes." Fulfilled Återstår: "Inget." followed by the in-force
-sentence when the law's date is ahead, e.g. "Lagen börjar gälla den 1 april 2027."
+| Verdict                                                                                                     | Lists shown                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `partially_fulfilled`, `in_progress`                                                                        | Only with at least one decided Klart line (`isDecidedLine`: cites a law, a betänkande that decided a linked proposition, or a tiered budget entry, relevance `full`/`partial`; no motion; no proposal text) and at least one Återstår line. Motverkar under them if it has lines. |
+| `fulfilled`, `broken`, `unfulfilled`, `abandoned`, `expired`, `unassessed`, `no_evidence`, `not_assessable` | Never.                                                                                                                                                                                                                                                                            |
 
-**Opposition promises** (every party in opposition): Klart lists only what the party itself did
-in the Riksdag (its own motion, a reservation it signed) and any Riksdag decision on the matter.
+Klart lines that are not decided (resting on an inquiry, a directive, a proposal, a motion or a
+vilande decision, or worded as a proposal) are not shown. So Klart is never empty and there is no empty line for it, and a fulfilled promise
+has no "Inget." or in-force line: the box shows the verdict and its reasoning only. A `progress`
+record written under the earlier, wider rules (lists on `fulfilled`, `broken` and the rest, or a
+Klart line citing a proposal) stays valid data; the page simply does not show it, and
+`tools/write-analysis.ts` removes it on its next run over the promise. Before this rule, 14
+current records showed lists; after it, 1 does (the two that still passed the first version of
+the rule were rewritten under v6: one now has a decided Klart line, the other is `omitted`).
+
+**Opposition promises** (every party in opposition): Klart lists only what is decided on the
+matter (a law, or a Riksdag decision on a linked proposition), never the party's own motion or a
+reservation it signed: those are proposals (`hemsida-144y`).
 Återstår lists only gaps in the party's own steps measured against its promise. It never lists
 steps that only a government can take ("Regeringen har inte lagt fram något förslag"), because the
 party is not judged by them. An opposition promise where the party has not acted gets no
@@ -188,9 +200,12 @@ party is not judged by them. An opposition promise where the party has not acted
 
 #### Rules for a line (enforced by the schema where possible, the rest by the generator)
 
-1. **Klart** lines state something a cited document shows was done, measured with the
-   starting-point rule. Every line cites at least one evidence entry with relevance `full` or
-   `partial`. A `contradicts` document is never cited under Klart. A proposal that changes
+1. **Klart** lines state a part that is decided, measured with the starting-point rule. Every
+   line cites at least one decided document (an issued law, a betänkande that decided a linked
+   proposition and is not vilande, a tiered budget appropriation) with relevance `full` or
+   `partial` (`hemsida-144y`), cites no motion and does not describe a proposal ("föreslår"); a
+   line resting only on a directive, an inquiry, a proposal or a motion is rejected and the step
+   goes under Återstår. A `contradicts` document is never cited under Klart. A proposal that changes
    nothing from the starting point goes under Återstår, not Klart.
 2. **Återstår** lines state a concrete step or result still missing for the promise to be met
    ("Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs.",
@@ -216,6 +231,10 @@ party is not judged by them. An opposition promise where the party has not acted
    during a running term. A figure in a line must appear in the cited document's text.
 
 #### The electricity tax example under the starting-point rule
+
+Under the `hemsida-144y` rule this promise shows **no lists** at all: nothing is decided, so
+the box is the verdict and its reasoning only. The sketch below is the earlier design, kept for
+the starting-point wording of the Återstår lines.
 
 ```
 VÅR BEDÖMNING  [Pågår]  [AI]
@@ -421,7 +440,9 @@ unchanged and no backfill is needed.
 
 Schema checks:
 
-- `progress`: allowed only for the verdicts in the table above; `fulfilled` needs `done` ≥ 1 and
+- `progress` (schema, unchanged by `hemsida-144y` so older records stay valid; which records the
+  page shows is the stricter display rule in "What the lists show"): not allowed on `unassessed`,
+  `no_evidence` or `not_assessable`; `fulfilled` needs `done` ≥ 1 and
   `remaining` and `against` empty; `partially_fulfilled` needs `done` ≥ 1 and `remaining` ≥ 1;
   `broken` needs `against` ≥ 1; at most 4 lines per list; every `cites` entry is a `dok_id` (or
   budget/statistic reference) of the promise's own evidence; `done` cites only `full`/`partial`,

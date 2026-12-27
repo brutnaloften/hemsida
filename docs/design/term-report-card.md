@@ -92,7 +92,7 @@ The verdict values and labels are unchanged. The report card orders them into fi
 | Inte avgjort        | Pågår; Löpt ut with its two sub-rows                | Pågår always; Löpt ut when > 0 or ended |
 | Inte hållet         | Brutet always; Ej uppfyllt, Övergivet only when > 0 | Brutet always (0 shown)                 |
 | Går inte att bedöma | Ej bedömbart                                        | always (0 shown)                        |
-| Återstår            | Inte bedömt, Inga belägg funna                      | only when > 0                           |
+| Återstår            | Inte bedömt, Inga framsteg                          | only when > 0                           |
 
 Always showing "Brutet" at 0 is deliberate: it is the question in the site's name, and hiding the row would look like evasion. The explanation sits directly under it.
 

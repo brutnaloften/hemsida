@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["kemikalier", "EU", "kemikalielagstiftning", "gifter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2026 om ändringar i miljöbalken som kompletterar redan antagna EU-förordningar om kemikalier, avfall och förpackningar, Bet. 2026/27:MJU3, vilket inte skärper EU:s kemikalielagar. Ändringarna gör bland annat överträdelser av nya krav i den ändrade CLP-förordningen straffbara i Sverige. Förslaget kom från regeringen i Prop. 2025/26:270, och inga motioner lämnades med anledning av det.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-11-06",
       "url": "https://data.riksdagen.se/dokument/HE01MJU3.html",
       "relevance": "partial",
-      "note": null
+      "note": "Lagändringarna kompletterar EU-förordningar som redan är antagna, bland annat genom straff för överträdelser av nya krav i CLP-förordningen. De ändrar inte EU:s regler."
     }
   ]
 }

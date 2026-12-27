@@ -41,7 +41,7 @@ export interface PreflightInput {
 }
 
 const PROMOTABLE_VERDICTS = new Set(['in_progress', 'partially_fulfilled', 'fulfilled']);
-const REGRESSED_VERDICTS = new Set(['broken', 'unfulfilled', 'abandoned']);
+const REGRESSED_VERDICTS = new Set(['unfulfilled', 'abandoned']);
 
 /** True when `head`'s verdict is a NEW promotion into one of the three progress values. */
 function isNewPromotion(base: PromiseRecord | undefined, head: PromiseRecord): boolean {
@@ -335,12 +335,43 @@ function isProgressDowngrade(prev: string, next: string): boolean {
 }
 
 /**
- * Transition flags [hard, `other_rule_violation`]: the pipeline never auto-sets `broken`,
- * `unfulfilled` or `abandoned`, and never lowers a progress verdict (`isProgressDowngrade` above).
- * Either happening means something is off (design D-7).
+ * Transition flags [hard, `other_rule_violation`]: the pipeline never auto-sets `unfulfilled` or
+ * `abandoned`, and never lowers a progress verdict (`isProgressDowngrade` above). Either happening
+ * means something is off (design D-7).
+ *
+ * `broken` is different (hemsida-fu6g): the contrary-decision check (`tools/judge-contrary.ts`) may
+ * set it, so a move to `broken` is an `unsupported_broken` [attention] finding the billed reviewer
+ * must confirm or clear against the decision text, strictly. A `broken` with no `contradicts`
+ * Riksdag entry at all is not what that check writes: [hard] right away.
  */
 function checkTransition(base: PromiseRecord | undefined, head: PromiseRecord): Finding[] {
   const prev = base?.verdict.value;
+  if (head.verdict.value === 'broken' && prev !== 'broken') {
+    const against = head.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => e.relevance === 'contradicts');
+    if (against.length === 0) {
+      return [
+        {
+          category: 'unsupported_broken',
+          severity: 'hard',
+          detail: `verdict moved ${prev !== undefined ? `from '${prev}' ` : ''}to 'broken' with no contradicts Riksdag evidence entry for the contrary act`,
+        },
+      ];
+    }
+    return [
+      {
+        category: 'unsupported_broken',
+        severity: 'attention',
+        detail:
+          `verdict moved ${prev !== undefined ? `from '${prev}' ` : ''}to 'broken' on ` +
+          `${against.map((e) => e.designation).join(', ')}: check strictly that the decision text shows ` +
+          "an explicit contrary act of the promise's own party (its recorded vote on the cited point, or, " +
+          'for a government or support party, a law that does the opposite), taken after the promise was made',
+        designation: against[0]!.designation,
+      },
+    ];
+  }
   const regressed =
     REGRESSED_VERDICTS.has(head.verdict.value) ||
     (prev !== undefined && isProgressDowngrade(prev, head.verdict.value));

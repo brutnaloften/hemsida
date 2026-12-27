@@ -478,9 +478,14 @@ describe('buildCandidate property-style: exhaustive kept subsets of a 3-document
       if (outcome.kind !== 'candidate') return;
       const ids = riksdagIds(outcome.record);
       for (const id of ids) expect(allIds).toContain(id);
-      expect(['unassessed', 'in_progress', 'partially_fulfilled', 'fulfilled']).toContain(
-        outcome.record.verdict.value,
-      );
+      // A lone betänkande left over is `no_evidence` in a running term (hemsida-chul).
+      expect([
+        'unassessed',
+        'no_evidence',
+        'in_progress',
+        'partially_fulfilled',
+        'fulfilled',
+      ]).toContain(outcome.record.verdict.value);
       // promiseSchema.parse (inside buildCandidate) already throws -> failed on a schema violation,
       // so reaching `candidate` here already proves the record parses; re-parsing is a cheap extra check.
       expect(() => promiseSchema.parse(outcome.record)).not.toThrow();

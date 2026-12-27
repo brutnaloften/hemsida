@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["fossila bränslen", "fossilfritt", "förnybar energi", "omställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen har gett utredare i uppdrag att föreslå åtgärder för industrins klimatomställning (Dir. 2026:112) och för sjöfartens (Dir. 2026:122), men direktiven gäller två branscher och inte målet att Sverige ska bli kvitt beroendet av fossila bränslen och bli självförsörjande på förnybar energi. Industriutredningen ska bland annat föreslå hur klimatkontrakt kan stödja omställningen och redovisa senast den 15 november 2027. Sjöfartsutredningen ska redovisa senast den 29 oktober 2027 och får inte lämna konkreta förslag om skatter och socialavgifter.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-09-03",
       "url": "https://data.riksdagen.se/dokument/HEB1112.html",
       "relevance": "partial",
-      "note": null
+      "note": "Utredaren ska bland annat se över stöden för industrins klimatomställning och föreslå hur ett svenskt system med klimatkontrakt kan utformas, med redovisning senast den 15 november 2027."
     },
     {
       "kind": "dir",
@@ -41,7 +48,7 @@
       "date": "2026-09-03",
       "url": "https://data.riksdagen.se/dokument/HEB1122.html",
       "relevance": "partial",
-      "note": null
+      "note": "Utredaren ska föreslå åtgärder för svensk sjöfarts konkurrenskraft och klimatomställning, men inga konkreta förslag om skatter och socialavgifter, med redovisning senast den 29 oktober 2027."
     }
   ]
 }

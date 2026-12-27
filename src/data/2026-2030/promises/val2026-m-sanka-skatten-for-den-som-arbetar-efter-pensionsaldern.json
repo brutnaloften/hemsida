@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["pensionsålder", "arbeta efter 65", "skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "I rambeslutet för budgeten 2027, Bet. 2026/27:FiU1, beslutade riksdagen att åldersgränsen för jobbskatteavdraget för seniorer höjs från 66 till 67 år, men det sänker inte skatten för den som arbetar efter pensionsåldern. Ändringen följer den högre åldersgränsen för det förhöjda grundavdraget. Enligt budgetpropositionen innebär den att arbetsinkomster beskattas enligt samma regler 2027 som 2026.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-12-08",
       "url": "https://data.riksdagen.se/dokument/HE01FiU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Beslutet höjer åldersgränsen för jobbskatteavdraget för seniorer från 66 till 67 år. Enligt budgetpropositionen beskattas arbetsinkomster då enligt samma regler 2027 som 2026."
     },
     {
       "kind": "agreement",

@@ -17,12 +17,57 @@
   "committee": "JuU",
   "keywords": ["utvisning", "gängkriminella", "medborgarskap", "brottsbekämpning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2026 skärpta regler om utvisning på grund av brott, SFS 2026:1259, som gör det möjligt att utvisa fler utlänningar som döms för brott. Lagen trädde i kraft den 1 september 2026, före mandatperiodens början, och riksdagen antog den två veckor efter att Liberalerna gav löftet. Regeringen lade fram förslaget i Prop. 2025/26:235. Brott blir som huvudregel utvisningsgrundande redan när påföljden är strängare än böter, och åklagaren ska yrka på utvisning när en utlänning åtalas för ett sådant brott. Reglerna gäller alla utlänningar som döms för sådana brott, också gängkriminella.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "agreement",
+      "source": "samarbetsregeringen-2026",
+      "date": "2026-11-27",
+      "promises": [],
+      "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03235",
+      "designation": "Prop. 2025/26:235",
+      "title": "Skärpta regler om utvisning på grund av brott",
+      "date": "2026-04-01",
+      "url": "https://data.riksdagen.se/dokument/HD03235.html",
+      "relevance": "full",
+      "note": "Regeringen föreslog att brott som huvudregel ska vara utvisningsgrundande när påföljden är strängare än böter och att åklagaren ska yrka på utvisning."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU33",
+      "designation": "Bet. 2025/26:SfU33",
+      "title": "Skärpta regler om utvisning på grund av brott",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU33.html",
+      "relevance": "full",
+      "note": "Riksdagen sa ja till förslaget den 16 juni 2026."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1259",
+      "designation": "SFS 2026:1259",
+      "title": "Lag (2026:1259) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261259.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HE01JuU1",
@@ -31,15 +76,7 @@
       "date": "2026-12-09",
       "url": "https://data.riksdagen.se/dokument/HE01JuU1.html",
       "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "agreement",
-      "source": "samarbetsregeringen-2026",
-      "date": "2026-11-27",
-      "promises": [],
-      "outcome": "not_addressed",
-      "note": null
+      "note": "Betänkandet gäller budgeten för rättsväsendet 2027 och ökar bland annat polisens anslag med 120 miljoner kronor, eftersom de skärpta reglerna om utvisning väntas ge fler verkställighetsärenden."
     }
   ]
 }

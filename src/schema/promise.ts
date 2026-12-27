@@ -47,7 +47,7 @@ export const VERDICTS = [
 /** Swedish display labels for verdict values. */
 export const VERDICT_LABELS: Record<(typeof VERDICTS)[number], string> = {
   unassessed: 'Inte bedömt',
-  no_evidence: 'Inga belägg funna',
+  no_evidence: 'Inga framsteg',
   in_progress: 'Pågår',
   fulfilled: 'Uppfyllt',
   partially_fulfilled: 'Delvis uppfyllt',
@@ -604,15 +604,34 @@ function checkVerdictEvidence(
   // very act the promise ruled out, which is naturally tagged `contradicts` whatever its kind: a
   // directive, a proposition or a law. For an opposition-only negative promise only the party's own
   // motion counts, since government acts never break an opposition promise.
-  const contraryActs = p.negative
-    ? hasGoverningParty
-      ? contradicting
-      : oppositionOnly
-        ? contradicting.filter((e) => e.kind === 'mot')
-        : []
-    : hasGoverningParty
-      ? contradicting.filter((e) => e.kind === 'sfs')
-      : [];
+  // A decision (`bet`) that goes against the promise, with the promise party's own recorded vote on
+  // it (yes or no, `vote_point` naming the point), is that party's own act whatever its role
+  // (hemsida-fu6g): the vote, not the government's act, is what breaks the promise. Which way the
+  // vote cuts is read from the document text by the judge and the review; the schema only checks
+  // that the party did vote. A joint promise needs a recorded yes or no of every one of its parties:
+  // one party's vote never breaks the others' promise.
+  const ownVote = contradicting.filter(
+    (e) =>
+      e.kind === 'bet' &&
+      e.vote_point !== undefined &&
+      p.parties.length > 0 &&
+      p.parties.every((x) => {
+        const v = e.votes?.[x as keyof typeof e.votes];
+        return v === 'yes' || v === 'no';
+      }),
+  );
+  const contraryActs = [
+    ...(p.negative
+      ? hasGoverningParty
+        ? contradicting
+        : oppositionOnly
+          ? contradicting.filter((e) => e.kind === 'mot')
+          : []
+      : hasGoverningParty
+        ? contradicting.filter((e) => e.kind === 'sfs')
+        : []),
+    ...ownVote,
+  ];
 
   if (
     value === 'in_progress' &&
@@ -721,11 +740,17 @@ function checkVerdictEvidence(
     // The reasoning has to name the document, a vote's betänkande included.
     if (![...riksdag, ...contraryActs].some((e) => citesDesignation(reasoning, e.designation))) {
       fail(
-        "verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party, or if the promise is negative: any kind with a government or support party, the party's own mot if opposition-only)",
+        "verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party, a bet with a recorded yes or no of every promise party (votes and vote_point), or if the promise is negative: any kind with a government or support party, the party's own mot if opposition-only)",
       );
     }
   }
-  if (value === 'no_evidence') {
+  // `no_evidence` on a promise with Riksdag documents means "documents read, none moves the promise
+  // forward" (hemsida-chul): naming one of those documents is the record of what was read, so no
+  // search note is needed then. Without such a citation the reasoning records a search as before.
+  const citesOwnDocument = p.evidence
+    .filter(isRiksdagEvidence)
+    .some((e) => citesDesignation(reasoning, e.designation));
+  if (value === 'no_evidence' && !citesOwnDocument) {
     const text = reasoning.toLowerCase();
     const committee = p.committee?.trim() || undefined;
     const keywords = p.keywords.map((t) => t.trim()).filter((t) => t !== '');

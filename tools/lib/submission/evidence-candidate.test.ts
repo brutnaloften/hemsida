@@ -142,7 +142,7 @@ describe('buildSubmissionEvidenceCandidate', () => {
     expect(entry && isRiksdagEvidence(entry) ? entry.relevance : undefined).toBe('partial');
   });
 
-  it('a contradicts label adds a contradicts entry and leaves the verdict at unassessed', async () => {
+  it('a contradicts label adds a contradicts entry and sets no_evidence, not a progress verdict', async () => {
     const contradictsLabel: DroppedRelabelDocument = {
       dok_id: 'P1',
       reason: 'Drar tillbaka det utlovade stödet.',
@@ -154,8 +154,10 @@ describe('buildSubmissionEvidenceCandidate', () => {
     if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
     const entry = outcome.record.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'P1');
     expect(entry && isRiksdagEvidence(entry) ? entry.relevance : undefined).toBe('contradicts');
-    // A contradicts-only entry never counts toward a verdict (docs/data-model.md, "Motverkar").
-    expect(outcome.record.verdict.value).toBe('unassessed');
+    // A contradicts-only entry never counts toward a verdict (docs/data-model.md, "Motverkar"); in a
+    // running term the promise gets no_evidence with apply-links' own reasoning (hemsida-chul).
+    expect(outcome.record.verdict.value).toBe('no_evidence');
+    expect(outcome.record.verdict.reasoning).toContain('går emot löftet');
   });
 
   it('an already-present dok_id yields no_change', async () => {
@@ -235,13 +237,14 @@ describe('buildSubmissionEvidenceCandidate', () => {
   });
 
   it('an individually assessed verdict yields no_change with reason "unreproducible_verdict"', async () => {
-    // Not through promiseSchema: a valid `broken` needs contrary-vote evidence this test does not need.
+    // `unfulfilled` stays individual; a model-set `broken` is recomputed toward a delivered verdict
+    // (hemsida-fu6g), which apply-links' own tests cover.
     const existing = {
       ...basePromise(),
       verdict: {
-        value: 'broken',
+        value: 'unfulfilled',
         assessedBy: 'ai',
-        reasoning: 'Regeringen har gått emot löftet.',
+        reasoning: 'Regeringen har inte genomfört löftet.',
         date: TODAY,
         history: [],
       },

@@ -147,6 +147,31 @@ describe('buildTimelineSteps', () => {
     expect(missing(true, 'opposition')).toContain('dir');
   });
 
+  it("lets a contrary decision with the party's own vote fill its stage on a broken promise", () => {
+    const point = { punkt: '1', rubrik: 'Vilande förslag', votering_id: 'V1' };
+    const against = (votes: Record<string, string>) =>
+      ({
+        ...doc('bet', '2026-11-05'),
+        relevance: 'contradicts',
+        votes,
+        vote_point: point,
+      }) as Evidence;
+    const missing = (votes: Record<string, string>, value: 'broken' | 'unassessed') =>
+      buildTimelineSteps(
+        {
+          source: { id: 'm-2022' },
+          evidence: [against(votes)],
+          parties: ['C'],
+          roles: { C: 'opposition' },
+          verdict: { value },
+        },
+        manifesto,
+      ).flatMap((s) => (s.type === 'missing' ? [s.stage] : []));
+    expect(missing({ C: 'yes' }, 'broken')).not.toContain('bet');
+    expect(missing({ C: 'yes' }, 'unassessed')).toContain('bet');
+    expect(missing({ M: 'yes' }, 'broken')).toContain('bet');
+  });
+
   it('has no agreement step without agreement evidence', () => {
     expect(types([])).not.toContain('agreement');
   });

@@ -12,6 +12,7 @@ import {
   mergeRunPairs,
   mergeUnderKeptVerdict,
   applyLinksIneligibility,
+  HELD_PROMISES,
   applySfsPropCaps,
   sfsPropCapsSchema,
   mergeSfsJudgementsNeverLower,
@@ -26,6 +27,7 @@ import {
   type SfsInput,
   type SfsLabel,
   type StoreDocument,
+  noEvidenceReasoning,
 } from './apply-links.ts';
 
 const base = promiseSchema.parse({
@@ -145,7 +147,9 @@ describe('applyLinks', () => {
     expect(applyLinks(expired, [pair('P1')], docs, '2026-11-26')).toBeNull();
   });
 
-  it.each(['unfulfilled', 'abandoned', 'broken'] as const)(
+  // An AI `broken` (the contrary check, hemsida-fu6g) is recomputed only toward a delivered verdict:
+  // see "a broken verdict set by the contrary check" below. Here a prop alone keeps it.
+  it.each(['unfulfilled', 'abandoned'] as const)(
     'never recomputes an individually assessed %s verdict, even an AI one',
     (value) => {
       const assessed = {
@@ -963,6 +967,57 @@ describe('applyLinks with SFS', () => {
     expect(r.verdict.value).toBe('in_progress');
     expect(r.later?.map((e) => e.dok_id)).toEqual(['D9']);
     expect(run(sfs)!.later).toBeUndefined();
+  });
+
+  describe('a broken verdict set by the contrary check (hemsida-fu6g)', () => {
+    const against = {
+      kind: 'sfs',
+      dok_id: 'sfs-2026-101',
+      designation: 'SFS 2026:101',
+      title: 'Lag (2026:101) om Y',
+      date: '2026-07-01',
+      url: 'https://svenskforfattningssamling.se/doc/2026101.html',
+      relevance: 'contradicts',
+      note: null,
+    };
+    const brokenBy = (assessedBy?: 'ai') =>
+      promiseSchema.parse({
+        ...base,
+        verdict: {
+          value: 'broken',
+          ...(assessedBy ? { assessedBy } : {}),
+          reasoning: 'Partiet gick emot löftet genom SFS 2026:101.',
+          date: '2026-08-01',
+          history: [{ value: 'unassessed', reasoning: '', date: '2022-10-14' }],
+        },
+        evidence: [against],
+      });
+
+    it('moves on when a later law delivers the promise, keeping the break in history and evidence', () => {
+      const promise = brokenBy('ai');
+      expect(applyLinksIneligibility(promise, undefined, new Set())).toBeNull();
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+      const r = run(sfs, [pair('P1')], promise)!;
+      expect(r.verdict.value).toBe('fulfilled');
+      expect(r.verdict.history.at(-1)).toMatchObject({ value: 'broken', assessedBy: 'ai' });
+      expect(r.evidence.map((e) => (e as { dok_id: string }).dok_id)).toContain('sfs-2026-101');
+      valid(r, promise);
+    });
+
+    it('stays broken when a rerun would only reach in_progress or unassessed', () => {
+      const promise = brokenBy('ai');
+      const pending = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      expect(run(pending, [pair('P1')], promise)).toBeNull();
+      expect(run(pending, [], promise)).toBeNull();
+      expect(applyLinks(promise, [pair('P1')], sdocs, today)).toBeNull();
+    });
+
+    it('never touches a broken verdict that was not set by a model run', () => {
+      const promise = brokenBy();
+      expect(applyLinksIneligibility(promise, undefined, new Set())).toBe('unreproducible_verdict');
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+      expect(run(sfs, [pair('P1')], promise)).toBeNull();
+    });
   });
 
   it('sets fulfilled for a law judged full at high confidence that is in force', () => {
@@ -3264,7 +3319,7 @@ describe('applyLinksIneligibility (shared with explainApplyLinksNoChange, hemsid
     const cases: [typeof base, string | null][] = [
       [{ ...base, type: 'budget' } as typeof base, 'unmanaged_type'],
       [ai('expired'), 'expired'],
-      [ai('broken'), 'unreproducible_verdict'],
+      [ai('abandoned'), 'unreproducible_verdict'],
       [
         { ...base, verdict: { ...base.verdict, value: 'in_progress' } } as typeof base,
         'not_ai_assessed',
@@ -3482,5 +3537,159 @@ describe('a no_evidence verdict (hemsida-z90k)', () => {
     )!;
     expect(r.verdict.value).toBe('partially_fulfilled');
     expect(r.verdict.history.at(-1)?.value).toBe('no_evidence');
+  });
+});
+
+describe('documents that do not qualify give no_evidence in a running term (hemsida-chul)', () => {
+  const running = promiseSchema.parse({
+    ...base,
+    id: 'val2026-x',
+    term: '2026-2030',
+    verdict: { value: 'unassessed', reasoning: '', date: '2026-11-25' },
+  });
+  const p = (id: string, over: Partial<JudgedPair> = {}) =>
+    pair(id, { promise_id: 'val2026-x', label: 'partial', ...over });
+  const termDocs = new Map([
+    ...docs,
+    ['B7', { ...doc('B7', 'bet', '2026-12-10', 'SoU1'), rm: '2026/27' }],
+    ['B8', { ...doc('B8', 'bet', '2026-12-12', 'SoU3'), rm: '2026/27' }],
+    ['S7', { ...doc('S7', 'sou', '2026-12-01', '60'), rm: '2026/27' }],
+    ['P7', { ...doc('P7', 'prop', '2026-12-05', '30'), rm: '2026/27' }],
+  ]);
+  const run = (promise: typeof running, pairs: JudgedPair[], today = '2026-12-26') =>
+    applyLinks(promise, pairs, termDocs, today);
+  const parsed = (promise: typeof running, r: NonNullable<ReturnType<typeof run>>) =>
+    promiseSchema.parse({ ...promise, ...r });
+
+  it('sets no_evidence with a reasoning that names the betänkande and says why it is not enough', () => {
+    const r = run(running, [p('B7', { stage: 'definitive' })])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.assessedBy).toBe('ai');
+    expect(r.verdict.reasoning).toMatch(
+      /^Bet\. 2026\/27:SoU1 \(Titel B7\) räcker inte för att visa att arbetet med löftet har kommit i gång\. Ett betänkande /,
+    );
+    expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed']);
+    // The schema accepts it: it cites its own document instead of recording a search.
+    expect(() => parsed(running, r)).not.toThrow();
+  });
+
+  it('gives an outcome promise the outcome reason, even for a planning document', () => {
+    const outcome = promiseSchema.parse({ ...running, type: 'outcome' });
+    const r = run(outcome, [p('S7')])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.reasoning).toContain('räcker inte för att visa att löftet uppfylls');
+    expect(r.verdict.reasoning).toContain(
+      'Löftet gäller ett resultat. Om det uppfylls avgör statistiken, inte riksdagens dokument ensamma.',
+    );
+    expect(() => parsed(outcome, r)).not.toThrow();
+  });
+
+  it('names a budget chapter once and joins several documents against the promise', () => {
+    type Docs = Parameters<typeof noEvidenceReasoning>[1];
+    const text = (items: object[]) => noEvidenceReasoning('legislative', items as unknown as Docs);
+    const chapter = {
+      kind: 'prop',
+      designation: 'Prop. 2026/27:1',
+      title: 'Budgetpropositionen för 2027 - Utgiftsområde 21 Energi',
+      relevance: 'partial',
+    };
+    const against = (designation: string) => ({
+      kind: 'bet',
+      designation,
+      title: 'T',
+      relevance: 'contradicts',
+    });
+    expect(text([chapter])).toMatch(/^Prop\. 2026\/27:1 \(Budgetpropositionen /);
+    expect(text([against('Bet. A'), against('Bet. B'), against('Bet. C')])).toContain(
+      'Bet. A, Bet. B och Bet. C går emot löftet',
+    );
+    expect(text([{ ...against('SFS 2026:1'), kind: 'sfs' }])).toMatch(/^SFS 2026:1 \(T\) räcker/);
+  });
+
+  it('says a document that works against the promise does not count', () => {
+    const r = run(running, [p('B7', { label: 'contradicts', handSet: { note: null } })])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.reasoning).toContain('går emot löftet');
+  });
+
+  it('keeps a promise without documents, and one of an ended term, unassessed', () => {
+    expect(run(running, [])).toBeNull();
+    const ended = promiseSchema.parse({ ...base, verdict: running.verdict });
+    const r = applyLinks(ended, [pair('B1', { stage: 'definitive' })], docs, '2026-12-26')!;
+    expect(r.verdict.value).toBe('unassessed');
+  });
+
+  it('is stable on a rerun and rewrites its own text when the evidence grows', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    expect(run(first, [p('B7', { stage: 'definitive' })])).toBeNull();
+    const grown = run(first, [p('B7', { stage: 'definitive' }), p('B8', { stage: 'definitive' })])!;
+    expect(grown.verdict.value).toBe('no_evidence');
+    expect(grown.verdict.reasoning).toMatch(
+      /^Dokumenten Bet\. 2026\/27:SoU1 \(Titel B7\) och Bet\. 2026\/27:SoU3 \(Titel B8\) räcker inte/,
+    );
+    expect(grown.verdict.history.map((h) => h.value)).toEqual(['unassessed']);
+  });
+
+  it('keeps a hand-written no_evidence reasoning when only the evidence grows', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    const hand = promiseSchema.parse({
+      ...first,
+      verdict: { ...first.verdict, reasoning: 'Bet. 2026/27:SoU1 höjer bara anslaget med index.' },
+    });
+    const r = run(hand, [p('B7', { stage: 'definitive' }), p('B8', { stage: 'definitive' })])!;
+    expect(r.verdict.reasoning).toBe('Bet. 2026/27:SoU1 höjer bara anslaget med index.');
+    expect(r.evidence).toHaveLength(2);
+  });
+
+  it('sends a hand-written outcome no_evidence text to history when the template replaces it', () => {
+    const outcome = promiseSchema.parse({ ...running, type: 'outcome' });
+    const first = parsed(outcome, run(outcome, [p('B7', { stage: 'definitive' })])!);
+    const text = 'Bet. 2026/27:SoU1 fortsätter bara anslaget.';
+    const hand = promiseSchema.parse({ ...first, verdict: { ...first.verdict, reasoning: text } });
+    const r = run(hand, [p('B7', { stage: 'definitive' }), p('S7')])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.reasoning).not.toBe(text);
+    expect(r.verdict.history.at(-1)).toMatchObject({ value: 'no_evidence', reasoning: text });
+    // Its own template text is replaced without a history entry.
+    const again = run(parsed(hand, r), [
+      p('B7', { stage: 'definitive' }),
+      p('S7'),
+      p('B8', { stage: 'definitive' }),
+    ])!;
+    expect(again.verdict.history).toEqual(r.verdict.history);
+  });
+
+  it('does not keep a hand-written no_evidence text whose cited documents were all rejected', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    const text = 'Bet. 2026/27:SoU1 höjer bara anslaget med index.';
+    const hand = promiseSchema.parse({ ...first, verdict: { ...first.verdict, reasoning: text } });
+    const r = applyLinks(hand, [], termDocs, '2026-12-26', new Map(), undefined, new Set(['B7']))!;
+    expect(r.verdict.value).toBe('unassessed');
+    expect(r.verdict.history.at(-1)).toMatchObject({ value: 'no_evidence', reasoning: text });
+  });
+
+  it('leaves a promise held for an owner decision alone', () => {
+    const [id] = [...HELD_PROMISES.keys()];
+    const held = promiseSchema.parse({ ...running, id: id! });
+    expect(run(held, [p('B7', { stage: 'definitive', promise_id: id! })])).toBeNull();
+    expect(applyLinksIneligibility(held, undefined, new Set())).toBe('held_for_decision');
+  });
+
+  it('moves to in_progress once a proposition arrives', () => {
+    const first = parsed(running, run(running, [p('B7', { stage: 'definitive' })])!);
+    const r = run(first, [p('B7', { stage: 'definitive' }), p('P7')])!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'no_evidence']);
+  });
+
+  it('turns an AI in_progress whose planning document is dropped into no_evidence', () => {
+    const inProgress = parsed(running, run(running, [p('B7', { stage: 'definitive' }), p('P7')])!);
+    expect(inProgress.verdict.value).toBe('in_progress');
+    const r = run(inProgress, [
+      p('B7', { stage: 'definitive' }),
+      p('P7', { label: 'no_match', proposed: false }),
+    ])!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'in_progress']);
   });
 });

@@ -106,17 +106,17 @@ All text/background pairs must reach 4.5:1 in both themes (acceptance criterion 
 
 Rounded (pill), 26 px in lists, 32-34 px in the assessment box. Neutral states have a **dashed border** so they never read as a finding; shape and border carry meaning, not only colour.
 
-| Verdict          | Label             | Light (bg / text)     | Dark (bg / text)      | Notes         |
-| ---------------- | ----------------- | --------------------- | --------------------- | ------------- |
-| `unassessed`     | Inte bedömt       | none / `#3A3E45`      | none / `#C9CCD1`      | dashed border |
-| `no_evidence`    | Inga belägg funna | `#F5F5F2` / `#3A3E45` | `#1B1E23` / `#C9CCD1` | dashed border |
-| `not_assessable` | Ej bedömbart      | `#ECECE8` / `#3A3E45` | `#2C2F35` / `#D4D6DA` | solid         |
-| `in_progress`    | Pågår             | `#DBEAFE` / `#1E3A8A` | `#172554` / `#BFDBFE` | solid         |
-| `fulfilled`      | Uppfyllt          | `#166534` / `#FFFFFF` | `#052E16` / `#BBF7D0` | solid         |
-| `partial`        | Delvis uppfyllt   | `#D9F99D` / `#365314` | `#1A2E05` / `#D9F99D` | solid         |
-| `not_fulfilled`  | Ej uppfyllt       | `#FFEDD5` / `#7C2D12` | `#431407` / `#FED7AA` | solid         |
-| `abandoned`      | Övergivet         | `#FEF3C7` / `#78350F` | `#451A03` / `#FDE68A` | solid         |
-| `broken`         | Brutet            | `#991B1B` / `#FFFFFF` | `#450A0A` / `#FECACA` | solid         |
+| Verdict          | Label           | Light (bg / text)     | Dark (bg / text)      | Notes         |
+| ---------------- | --------------- | --------------------- | --------------------- | ------------- |
+| `unassessed`     | Inte bedömt     | none / `#3A3E45`      | none / `#C9CCD1`      | dashed border |
+| `no_evidence`    | Inga framsteg   | `#F5F5F2` / `#3A3E45` | `#1B1E23` / `#C9CCD1` | dashed border |
+| `not_assessable` | Ej bedömbart    | `#ECECE8` / `#3A3E45` | `#2C2F35` / `#D4D6DA` | solid         |
+| `in_progress`    | Pågår           | `#DBEAFE` / `#1E3A8A` | `#172554` / `#BFDBFE` | solid         |
+| `fulfilled`      | Uppfyllt        | `#166534` / `#FFFFFF` | `#052E16` / `#BBF7D0` | solid         |
+| `partial`        | Delvis uppfyllt | `#D9F99D` / `#365314` | `#1A2E05` / `#D9F99D` | solid         |
+| `not_fulfilled`  | Ej uppfyllt     | `#FFEDD5` / `#7C2D12` | `#431407` / `#FED7AA` | solid         |
+| `abandoned`      | Övergivet       | `#FEF3C7` / `#78350F` | `#451A03` / `#FDE68A` | solid         |
+| `broken`         | Brutet          | `#991B1B` / `#FFFFFF` | `#450A0A` / `#FECACA` | solid         |
 
 The enum keys above are indicative: map to the real verdict values in `src/schema/promise.ts` and replace `VERDICT_STYLES` in `src/lib/promise-labels.ts`. The canvas does not show a "not_assessable" pill beyond the table above; the same grey solid pill is used wherever it appears (162 promises today).
 

@@ -321,8 +321,10 @@ export async function buildSubmissionEvidenceCandidateBatch(
     }
     const designations = applied.evidence.filter(isRiksdagEvidence).map((e) => e.designation);
 
+    // `no_evidence` carries apply-links' own final text (`noEvidenceReasoning`, hemsida-chul), which
+    // the reasoning writer does not handle; like `unassessed` it is kept as it is.
     let reasoning = applied.verdict.reasoning;
-    if (applied.verdict.value !== 'unassessed') {
+    if (applied.verdict.value !== 'unassessed' && applied.verdict.value !== 'no_evidence') {
       const reasoningItems = reasoningItemsFor(applied.evidence, noteByDokId);
       const job = reasoningJobFor(
         base,
