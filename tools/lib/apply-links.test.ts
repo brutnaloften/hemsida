@@ -136,6 +136,19 @@ describe('mergeRunPairs', () => {
 });
 
 describe('applyLinks', () => {
+  it('keeps the stored date of a committed betänkande when it rebuilds it (hemsida-x5vz)', () => {
+    const promise = promiseSchema.parse({
+      ...base,
+      evidence: [{ ...evidenceFor(pair('B1'), docs.get('B1')!), date: '2026-05-20' }],
+    });
+    const after = applyLinks(promise, [pair('P1'), pair('B1')], docs, '2026-11-12')!;
+    const dates = after.evidence.filter(isRiksdagEvidence).map((e) => [e.dok_id, e.date]);
+    expect(dates).toEqual([
+      ['P1', '2026-03-17'],
+      ['B1', '2026-05-20'],
+    ]);
+  });
+
   it('never recomputes an expired verdict, even an AI one', () => {
     const expired = {
       ...base,

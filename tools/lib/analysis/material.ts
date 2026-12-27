@@ -83,6 +83,9 @@ export interface DocumentMaterial {
   id: string;
   kind: string;
   label: string;
+  /** A `bet` only: the day the Riksdag decided it (`betDecisionDate`); its evidence `date` is
+   * normally the publication date. */
+  decided?: string | undefined;
   /** Full plain text, for quote and figure verification. */
   fullText: string;
   /** The passages the model sees. */
@@ -440,6 +443,14 @@ const VERDICT_SV: Record<string, string> = {
   not_assessable: 'går inte att bedöma',
 };
 
+/** A betänkande's publication date is not when the Riksdag decided it (hemsida-ycuf). */
+function dateLabel(e: { kind: string; date: string }, doc: DocumentMaterial | undefined): string {
+  if (e.kind !== 'bet') return e.date;
+  return doc?.decided
+    ? `publicerat ${e.date}, riksdagen beslutade ${doc.decided}`
+    : `publicerat ${e.date}, beslutsdatum okänt: nämn inte när riksdagen beslutade`;
+}
+
 /**
  * The promise header and its material, shared by every writer's prompt. `brief` (the progress
  * call, hemsida-agri) gives each document's `brief` passages and leaves out the source page: the
@@ -484,7 +495,7 @@ export function renderMaterial(
       : '';
     lines.push(
       '',
-      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}${beforePromise(ctx, e.date) ? ', före löftet: bakgrund, inget genomförande' : ''}${deadlineOnly}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
+      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${dateLabel(e, doc)}${beforePromise(ctx, e.date) ? ', före löftet: bakgrund, inget genomförande' : ''}${deadlineOnly}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
       doc && doc.passages
         ? renderUntrusted(
             `${e.designation}, id ${e.dok_id}`,

@@ -1229,7 +1229,19 @@ function applyLinksComputed(
     .sort(
       (a, b) => a.doc.datum.localeCompare(b.doc.datum) || a.doc.dok_id.localeCompare(b.doc.dok_id),
     );
-  const fresh = [...entries, ...contradicting].map((e) => evidenceFor(e.pair, e.doc));
+  // A committed betänkande keeps its date: some store the decision date, which the store document
+  // (publication date) cannot give back (hemsida-x5vz).
+  const committedBetDates = new Map(
+    promise.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => e.kind === 'bet')
+      .map((e) => [e.dok_id, e.date]),
+  );
+  const fresh = [...entries, ...contradicting].map((e) => {
+    const built = evidenceFor(e.pair, e.doc);
+    const committed = committedBetDates.get(built.dok_id);
+    return committed ? { ...built, date: committed } : built;
+  });
   // An AI verdict's evidence is exactly what the judgements support now; for an unassessed promise
   // the evidence already there stays and new documents are added.
   // Evidence no judgement in this run mentions came from elsewhere (an earlier run, a hand edit):

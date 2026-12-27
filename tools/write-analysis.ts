@@ -164,7 +164,12 @@ import {
   withoutSourceCites,
   type RawProgress,
 } from './lib/analysis/progress.ts';
-import { hasVilandeDecision, isBetDecided, propsHandledBy } from './lib/decided-by.ts';
+import {
+  hasVilandeDecision,
+  isBetDecided,
+  propsHandledBy,
+  betDecisionDate,
+} from './lib/decided-by.ts';
 import {
   annotateParagraphs,
   createTextFetcher,
@@ -351,12 +356,18 @@ async function buildContext(
     });
     const impact =
       e.kind === 'prop' || e.kind === 'sou' || e.kind === 'ds' ? impactPassages(paras, terms) : '';
+    const xml = e.kind === 'bet' ? await fetchText(e.dok_id) : null;
+    const decided = xml ? betDecisionDate(xml) : undefined;
     documents.push({
       id: e.dok_id,
       kind: e.kind,
       label: e.designation,
-      // The header line too, so a text may give the law's or document's own designation and date.
-      fullText: [`${e.designation} ${e.title} ${e.date}`, ...paras.map((x) => x.text)].join('\n'),
+      ...(decided ? { decided } : {}),
+      // The header line too, so a text may give the law's or document's own designation and dates.
+      fullText: [
+        [e.designation, e.title, e.date, decided].filter(Boolean).join(' '),
+        ...paras.map((x) => x.text),
+      ].join('\n'),
       passages: selectPassages(paras, terms, perDoc),
       brief: selectPassages(paras, terms, perDocBrief),
       ...(impact ? { impact } : {}),
