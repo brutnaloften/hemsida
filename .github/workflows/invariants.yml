@@ -58,9 +58,11 @@ jobs:
           failed=0
           for dir in src/data/[0-9]*-[0-9]*; do
             term=$(basename "$dir")
-            node --experimental-strip-types tools/ingest-riksdag.ts --term "$term" \
-              && node --experimental-strip-types tools/ingest-sfs.ts --term "$term" --refresh \
-              || { echo "::warning::no fresh SFS store for $term"; failed=1; }
+            if ! node --experimental-strip-types tools/ingest-riksdag.ts --term "$term" ||
+              ! node --experimental-strip-types tools/ingest-sfs.ts --term "$term" --refresh; then
+              echo "::warning::no fresh SFS store for $term"
+              failed=1
+            fi
           done
           exit $failed
 
