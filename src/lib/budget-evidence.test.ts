@@ -26,7 +26,7 @@ describe('formatBudgetChange', () => {
     // val2022-sd Energiforskning: a nominal rise that is a fall after inflation.
     const c = formatBudgetChange({ ...base, amounts: { before: 1469.7, after: 1590.6 } });
     expect(c.realContext).toBe(
-      'Justerat för inflation (KPI) är förändringen −3,7 procent, jämfört med +8,2 procent nominellt. Inflationsjusteringen påverkar inte bedömningen.',
+      'Justerat för inflation (KPI) är förändringen −3,7 procent, jämfört med +8,2 procent nominellt.',
     );
   });
   it('gives no KPI-adjusted change from a zero baseline or for a year without KPI', () => {

@@ -16,6 +16,7 @@ import { agreementName, VERDICT_LABELS } from '@/schema/promise';
 import RiksdagEntry from '@/components/RiksdagEntry.astro';
 import ReviewBlock from '@/components/ReviewBlock.astro';
 import BudgetEntry from '@/components/BudgetEntry.astro';
+import { formatBudgetChange } from '@/lib/budget-evidence';
 import StatisticEntry from '@/components/StatisticEntry.astro';
 import ProgressLists from '@/components/ProgressLists.astro';
 import { evidenceAnchor, progressView } from '@/lib/progress-view';
@@ -104,6 +105,7 @@ const source = sources.get(promise.source.id);
 const links = source ? sourceLinks(source) : undefined;
 const { verdict } = promise;
 const steps = buildTimelineSteps(promise, source);
+const hasRealContext = steps.some((s) => s.type === 'budget' && formatBudgetChange(s.evidence).realContext);
 const link = 'underline underline-offset-2';
 const base = siteBase();
 const mainParty = promise.parties[0];
@@ -463,6 +465,11 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
               ))
             }
           </ol>
+          {hasRealContext && (
+            <p class="mt-4 text-sm text-muted-foreground">
+              För budgetanslagen bygger bedömningen på de nominella beloppen. Inflationsjusteringen (KPI) påverkar den inte.
+            </p>
+          )}
         </section>
 
         {

@@ -28,7 +28,7 @@ function formatRealContext({ years, amounts }: BudgetEvidence): string | null {
   if (before === 0 || !(years.from in kpi) || !(years.to in kpi)) return null;
   const pct = (x: number) => ((x - before) / Math.abs(before)) * 100;
   const real = signedPercent(pct(after / kpiFactor(kpi, years.from, years.to)));
-  return `Justerat för inflation (KPI) är förändringen ${real}, jämfört med ${signedPercent(pct(after))} nominellt. Inflationsjusteringen påverkar inte bedömningen.`;
+  return `Justerat för inflation (KPI) är förändringen ${real}, jämfört med ${signedPercent(pct(after))} nominellt.`;
 }
 
 /** Swedish display strings for a budget evidence entry; amounts are mnkr, nominal. */
