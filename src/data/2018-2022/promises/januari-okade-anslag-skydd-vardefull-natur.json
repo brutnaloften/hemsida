@@ -20,17 +20,39 @@
   "committee": "MJU",
   "keywords": ["skydd av värdefull natur", "naturreservat", "anslag"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2019 att öka anslaget för skydd av värdefull natur med 200 miljoner kronor från 2020 till 2022 (Bet. 2019/20:MJU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU1",
+      "designation": "Bet. 2019/20:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2019-12-16",
+      "url": "https://data.riksdagen.se/dokument/H701MJU1.html",
+      "relevance": "full",
+      "note": "Anslaget 1:14 Skydd av värdefull natur ökas med 200 miljoner kronor.",
+      "budget_decision": {
+        "promise_quote": "Anslagen för skydd av värdefull natur förstärks",
+        "decision_quote": "anslaget 1:14 Skydd av värdefull natur bör ökas med 200 000 000 kronor fr.o.m. 2020 t.o.m. 2022",
+        "covers": "whole"
+      }
+    }
+  ]
 }

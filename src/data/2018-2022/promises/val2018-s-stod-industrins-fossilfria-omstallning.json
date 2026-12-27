@@ -17,15 +17,21 @@
   "committee": "MJU",
   "keywords": ["industriklivet", "fossilfri produktion", "industrins omställning"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2020 att förstärka och bredda Industriklivet, stödet till industrins klimatomställning, med cirka 750 miljoner kronor för 2021 (Bet. 2020/21:MJU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU1",
+      "designation": "Bet. 2020/21:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2020-12-04",
+      "url": "https://data.riksdagen.se/dokument/H801MJU1.html",
+      "relevance": "full",
+      "note": "Industriklivet förstärks och breddas; cirka 750 miljoner kronor 2021.",
+      "budget_decision": {
+        "promise_quote": "stödja industrins omställning till fossilfri produktion",
+        "decision_quote": "ca 750 miljoner kronor satsas under 2021",
+        "covers": "whole"
+      }
     }
   ]
 }

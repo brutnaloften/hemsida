@@ -20,17 +20,49 @@
   "committee": "UbU",
   "keywords": ["lärarassistenter", "statsbidrag"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2019 om 475 miljoner kronor till ett nytt statsbidrag så att skolor kan anställa lärarassistenter (Bet. 2018/19:FiU21), och i december 2019 om 500 miljoner kronor mer per år från 2020 (Bet. 2019/20:UbU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601FiU21",
+      "designation": "Bet. 2018/19:FiU21",
+      "title": "Vårändringsbudget för 2019",
+      "date": "2019-06-18",
+      "url": "https://data.riksdagen.se/dokument/H601FiU21.html",
+      "relevance": "full",
+      "note": "Vårändringsbudgeten ger 475 miljoner kronor till ett nytt statsbidrag för lärarassistenter.",
+      "budget_decision": {
+        "promise_quote": "Resurser tillförs för att anställa fler lärarassistenter",
+        "decision_quote": "Anslaget bör ökas med 475 miljoner kronor för att skolhuvudmännen, inom ramen för ett nytt riktat statsbidrag, ska kunna anställa lärarassistenter.",
+        "covers": "whole"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701UbU1",
+      "designation": "Bet. 2019/20:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H701UbU1.html",
+      "relevance": "partial",
+      "note": "Budgeten för 2020 förstärker bidraget för lärarassistenter med 500 miljoner kronor per år."
+    }
+  ]
 }

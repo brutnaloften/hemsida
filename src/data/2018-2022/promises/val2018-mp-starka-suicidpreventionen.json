@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["suicidprevention", "självmord", "psykisk hälsa", "ideella organisationer"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2019 om budgeten för 2020, där 35 miljoner kronor mer går till civilsamhällets suicidförebyggande arbete och medlen till suicidprevention delas mellan statliga myndigheter och civilsamhället (Bet. 2019/20:SoU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": ["januari-starkt-suicidprevention"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "full",
+      "note": "Nya pengar till suicidprevention, både till myndigheter och till civilsamhället.",
+      "budget_decision": {
+        "promise_quote": "stärka suicidpreventionen genom ökade resurser till nationell kunskapsspridning",
+        "decision_quote": "Anslaget föreslås öka med 35 000 000 kronor 2020 för bidrag till civilsamhället i syfte att stärka det suicidpreventiva arbetet.",
+        "covers": "whole"
+      }
     }
   ]
 }

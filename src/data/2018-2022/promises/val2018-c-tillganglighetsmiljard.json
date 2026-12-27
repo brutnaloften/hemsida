@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["tillgänglighetsmiljard", "kömiljard", "vårdgaranti", "vårdköer", "regioner"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2018 om ett nytt anslag på 1,62 miljarder kronor för 2019 till en kömiljard som är kopplad till vårdgarantin och ska korta vårdköerna (Bet. 2018/19:SoU1). För 2020 höjdes anslaget till 2,9 miljarder kronor i prestationsbundna bidrag till regionerna (Bet. 2019/20:SoU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,31 @@
       "promises": ["januari-uppdaterad-komiljard"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SoU1",
+      "designation": "Bet. 2018/19:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2018-12-18",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "relevance": "full",
+      "note": "Ett nytt anslag för en kömiljard kopplad till vårdgarantin.",
+      "budget_decision": {
+        "promise_quote": "belönar de landsting och regioner som ser till att köerna till behandling kortas",
+        "decision_quote": "Utskottet föreslår att ett nytt anslag införs som omfattar 1 620 000 000 kronor 2019.",
+        "covers": "whole"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "partial",
+      "note": "Anslaget höjs till 2,9 miljarder kronor 2020, som prestationsbundna bidrag till regionerna."
     }
   ]
 }

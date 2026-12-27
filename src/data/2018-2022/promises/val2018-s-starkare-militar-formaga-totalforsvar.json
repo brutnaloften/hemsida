@@ -17,15 +17,21 @@
   "committee": "FöU",
   "keywords": ["totalförsvar", "försvarsbeslut", "Försvarsmakten", "civilt försvar"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2020 att tillföra det militära försvaret 5 miljarder kronor och det civila försvaret 1 miljard kronor för 2021 (Bet. 2020/21:FöU1). Beslutet visar inte att ledningen och samordningen mellan militärt och civilt försvar utvecklas, och därför räknas löftet som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -41,6 +47,21 @@
       ],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FöU1",
+      "designation": "Bet. 2020/21:FöU1",
+      "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2020-12-01",
+      "url": "https://data.riksdagen.se/dokument/H801FöU1.html",
+      "relevance": "partial",
+      "note": "5 miljarder kronor till det militära och 1 miljard kronor till det civila försvaret 2021.",
+      "budget_decision": {
+        "promise_quote": "Förstärka Sveriges militära förmåga och bygga ett modernt totalförsvar",
+        "decision_quote": "Regeringen föreslår att 5 miljarder kronor tillförs det militära försvaret och 1 miljard kronor tillförs det civila försvaret 2021.",
+        "covers": "part"
+      }
     }
   ]
 }
