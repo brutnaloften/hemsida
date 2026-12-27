@@ -20,14 +20,20 @@
   "committee": "MJU",
   "keywords": ["avfall", "återvinning", "cirkulär ekonomi", "restprodukter"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav 2019–2021 flera utredningar uppdrag att se över delar av avfallsreglerna: producentansvar för textil, pantsystem för småelektronik och undantag från avfallsskatt. Riksdagen beslutade i juni 2020 om genomförande av EU-direktiv på avfallsområdet. En utredning om ägande av avfall kom i april 2021, och riksdagen beslutade i juni 2022 om propositionen \"Ordning och reda på avfallet\". Dokumenten täcker bara delar av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen gav 2019–2021 utredningar i uppdrag att se över delar av reglerna för återvinning och avfall: producentansvar för textil (december 2019), pantsystem för småelektronik (juni 2020) och undantag från avfallsskatt (februari 2021). Uppdragen gäller avgränsade delar, medan löftet gäller en bred översyn.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav 2019–2021 flera utredningar uppdrag att se över delar av avfallsreglerna: producentansvar för textil, pantsystem för småelektronik och undantag från avfallsskatt. Riksdagen beslutade i juni 2020 om genomförande av EU-direktiv på avfallsområdet. En utredning om ägande av avfall kom i april 2021, och riksdagen beslutade i juni 2022 om propositionen \"Ordning och reda på avfallet\". Dokumenten täcker bara delar av löftet.",
         "date": "2026-12-23"
       }
     ]

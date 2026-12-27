@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["vistelseförbud", "kontaktförbud", "dömda", "utsatta områden", "kriminella"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv att föreslå en ny påföljd med förbud att vistas på vissa platser, med danska opholdsforbud som förebild. Regeringen lade i december 2023 fram ett förslag om preventiva vistelseförbud, och riksdagen beslutade om det i januari 2024. Senare uppdrag från september 2025 och juli 2026 gäller ändringar i vistelseförbuden och begränsningar för gängkriminellas rörelser.",
-    "date": "2026-11-12",
+    "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv om en ny påföljd som ska kunna förbjuda den dömde att vistas på vissa platser, och om hur överträdelser ska hanteras. Därmed har frågan om vistelseförbud för dömda prövats i en statlig utredning.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv att föreslå en ny påföljd med förbud att vistas på vissa platser, med danska opholdsforbud som förebild. Regeringen lade i december 2023 fram ett förslag om preventiva vistelseförbud, och riksdagen beslutade om det i januari 2024. Senare uppdrag från september 2025 och juli 2026 gäller ändringar i vistelseförbuden och begränsningar för gängkriminellas rörelser.",
+        "date": "2026-11-12"
       }
     ]
   },
@@ -45,7 +51,7 @@
       "title": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
       "date": "2023-06-01",
       "url": "https://data.riksdagen.se/dokument/HBB174.html",
-      "relevance": "partial",
+      "relevance": "full",
       "note": null
     },
     {
