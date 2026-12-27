@@ -2041,7 +2041,8 @@
   },
   "val2018-sd-flexibel-sjukskrivning::sfs-2021-1240": {
     "label": "full",
-    "reason": "Read in the law text: 27 kap. 46 § SFB lets working time be arranged differently during part-time sick leave (Prop. 2021/22:1: förläggningen av arbetstiden vid deltidssjukskrivning ska bli mer flexibel). Confirms the judge's medium full."
+    "reason": "Read in the law text: 27 kap. 46 § SFB lets working time be arranged differently during part-time sick leave (Prop. 2021/22:1: förläggningen av arbetstiden vid deltidssjukskrivning ska bli mer flexibel). Confirms the judge's medium full.",
+    "ikraft": "2022-02-01"
   },
   "val2018-sd-hojt-tak-bostadstillagg-sjukersattning::sfs-2021-1244": {
     "label": "full",
@@ -3353,7 +3354,8 @@
   },
   "val2022-m-flexiblare-foraldraforsakring::sfs-2023-905": {
     "label": "full",
-    "reason": "Read in SFS 2023:905: 12 kap. 4 a § SFB now allows föräldrapenning to both parents at once for up to 60 days within 15 months (previous text, 2011:1082: 30 days within the child's first year), so more days are dubbeldagar; 17 a-17 c §§ add transfer of up to 90 days to another insured person and the right to take back transfers. Both halves of the promise. The judge misread 60 as unchanged. \"Föräldrapenning får för samma barn och tid lämnas till båda för- äldrarna samtidigt i högst 60 dagar under 15 månader, räknat från barnets födelse eller därmed likställd tidpunkt.\" (hemsida-5vr5)"
+    "reason": "Read in SFS 2023:905: 12 kap. 4 a § SFB now allows föräldrapenning to both parents at once for up to 60 days within 15 months (previous text, 2011:1082: 30 days within the child's first year), so more days are dubbeldagar; 17 a-17 c §§ add transfer of up to 90 days to another insured person and the right to take back transfers. Both halves of the promise. The judge misread 60 as unchanged. \"Föräldrapenning får för samma barn och tid lämnas till båda för- äldrarna samtidigt i högst 60 dagar under 15 månader, räknat från barnets födelse eller därmed likställd tidpunkt.\" (hemsida-5vr5) In force in stages: 1 January 2024 is only 64 kap. 34 §; the parental benefit provisions took effect 1 July 2024 (hemsida-3fh4).",
+    "ikraft": "2024-07-01"
   },
   "val2022-m-flexiblare-foraldraforsakring::sfs-2025-1477": {
     "label": "none",
@@ -4445,8 +4447,9 @@
   },
   "januari-lasa-skriva-rakna-garanti::sfs-2022-1315": {
     "label": "partial",
-    "reason": "The law extends the guarantee of early support in Swedish and mathematics to pupils following the grundsärskola curricula, which is one part of realising the läsa-skriva-räkna guarantee. The same law was judged partial for the identical MP promise (val2018-mp-lasa-skriva-rakna-garanti); the januari run judged it none at low confidence (hemsida-9r6k).",
-    "missing_sv": "Lagen utökar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024."
+    "reason": "The law extends the guarantee of early support in Swedish and mathematics to pupils following the grundsärskola curricula, which is one part of realising the läsa-skriva-räkna guarantee. The same law was judged partial for the identical MP promise (val2018-mp-lasa-skriva-rakna-garanti); the januari run judged it none at low confidence (hemsida-9r6k). SFS 2022:1315 enters into force in stages: 3 kap. 4 and 4 b §§ take effect 1 July 2024 (hemsida-3fh4).",
+    "missing_sv": "Lagen utökar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024.",
+    "ikraft": "2024-07-01"
   },
   "val2018-mp-ratificera-ilo-169::sfs-2022-68": {
     "label": "none",
@@ -4473,5 +4476,34 @@
     "label": "full",
     "reason": "Added by hand (hemsida-fmpb): a law issued 31 May 2018, before the term, in force 1 July 2019, that introduced the guarantee of early support in förskoleklass and lågstadiet (3 kap. 4-4 b §§ skollagen). No proposition of the 2018-2022 term reaches it; counted under 'Delivered before the term started' (docs/data-model.md). Read in full from the official SFS PDF.",
     "missing_sv": ""
+  },
+  "januari-lagstaniva-for-elevhalsa::sfs-2022-1315": {
+    "label": "partial",
+    "reason": "SFS 2022:1315 enters into force in stages: 2 kap. 25 § (the elevhälsa requirement) takes effect 2 July 2023; 1 January 2023 is only 7 kap. 11 c § and 28 kap. 16 § (hemsida-3fh4).",
+    "missing_sv": "Någon uttrycklig definition av en acceptabel lägstanivå för tillgång till elevhälsa (till exempel för skolläkare, skolsköterska, psykolog och kurator) framgår inte av texten.",
+    "ikraft": "2023-07-02"
+  },
+  "val2018-mp-lasa-skriva-rakna-garanti::sfs-2022-1315": {
+    "label": "partial",
+    "reason": "SFS 2022:1315 enters into force in stages: 3 kap. 4 and 4 b §§ (the guarantee) take effect 1 July 2024 (hemsida-3fh4).",
+    "missing_sv": "Lagen utökar garantin för tidiga stödinsatser till elever som läser enligt grundsärskolans kursplaner, från den 1 juli 2024.",
+    "ikraft": "2024-07-01"
+  },
+  "val2018-mp-gruvor-betalar-aterstallning::sfs-2022-1100": {
+    "label": "partial",
+    "reason": "SFS 2022:1100 enters into force in stages: the security provisions (15 kap. 36 a-36 c §§, 16 kap. 3 §) take effect 1 July 2023, not 1 January 2023 (hemsida-3fh4).",
+    "missing_sv": "Texten visar inte att gruvnäringen i övrigt säkert betalar för all markåterställning, till exempel full kostnadstäckning eller ansvar efter nedläggning. Lagen gäller säkerhetsregler och inte någon särskild gruvspecifik återställningsavgift.",
+    "ikraft": "2023-07-01"
+  },
+  "val2018-mp-institution-for-manskliga-rattigheter::sfs-2021-642": {
+    "label": "full",
+    "reason": "SFS 2021:642 enters into force in stages: only 5, 7 and 8 §§ (the board) applied from 1 October 2021; the institute and its tasks from 1 January 2022 (hemsida-3fh4).",
+    "ikraft": "2022-01-01"
+  },
+  "val2022-sd-flexibel-och-familjevanlig-foraldraforsakring::sfs-2023-905": {
+    "label": "partial",
+    "reason": "SFS 2023:905 enters into force in stages: only 64 kap. 34 § (pension savings) took effect 1 January 2024; the parental benefit provisions on 1 July 2024 (hemsida-3fh4).",
+    "missing_sv": "Löftet om en bred, flexibel och familjevänlig föräldraförsäkring är mycket allmänt formulerat, och lagen innehåller bara vissa delar (överlåtelse och samtidigt uttag). Övriga reformer av föräldraförsäkringen, till exempel andra regler om ersättning och uttag, ingår inte.",
+    "ikraft": "2024-07-01"
   }
 }
