@@ -4,12 +4,15 @@
  *
  *   node --experimental-strip-types tools/write-analysis.ts --ids <id,id,...> | --ids-file f.json
  *     [--term 2026-2030] [--sections meaning,perspectives,effects,ideology,progress]
- *     [--model claude-sonnet-5-5] [--judge claude|fake] [--concurrency 3] [--force] [--stale-only]
- *     [--dry-run] [--max-cost 10] [--report tools/out/analysis-report.json] [--prompts-dir <dir>]
+ *     [--model claude-sonnet-5-5] [--judge claude|api|fake] [--ci-api-billing] [--concurrency 3]
+ *     [--force] [--stale-only] [--dry-run] [--max-cost 10] [--report tools/out/analysis-report.json]
+ *     [--summary-out <file>] [--prompts-dir <dir>] [--root <dir>] [--offline]
  *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
  *     [--doc-text-dir tools/out/document-text] [--allow-missing-text]
  *
- * Runs on the local Claude login only (the `claude` judge refuses an API key). Input per promise:
+ * Runs on the local Claude login by default (the `claude` judge refuses an API key). The `api`
+ * judge (with `--ci-api-billing`) is for the incremental CI pipeline (tools/riksdag-incremental.ts),
+ * which calls this for the promises a run touched. Input per promise:
  * its source page (`<source-dir>/<source-id>.txt`, form-feed separated pages from
  * tools/extract-pdf-text.ts), its verdict and reasoning, its agreement entries, its budget and
  * statistic evidence and passages from each Riksdag evidence document (cached text, fetched at
@@ -33,9 +36,20 @@
  * still has is removed. An `in_progress` answer with nothing decided under done is stored as
  * omitted.
  *
- * --max-cost (default 10 USD, SDK-reported) is an overall cap per run: once the promises finished so
- * far have spent it, the rest are reported as skipped_budget. Calls already running finish, so a run
- * can end up to one promise per worker above the cap.
+ * --max-cost (default 10 USD, SDK- or API-reported) is an overall cap per run. Before every model
+ * call the run checks that what it has spent plus a conservative estimate of that call (the prompt
+ * at 3 characters a token plus the call's full output allowance) stays within the cap; if not, the
+ * promise is reported as skipped_budget and nothing is written for it. With --concurrency 1 the cap
+ * is never exceeded; with more workers, calls already in flight may finish above it.
+ *
+ * --summary-out writes { status, cost_usd, sent, cached, skipped, total, remaining }
+ * (tools/lib/run-budget.ts) for the pipeline: `failed` when the run itself threw, `incomplete` when a
+ * promise failed its checks or its call or was skipped as skipped_missing_text, `budget_exceeded`
+ * when one was skipped for the cap, otherwise `complete`. The process exits 1 for any status but `complete`.
+ *
+ * --root (default: this repo) is where promises, sources, caches and the report are read and
+ * written. --offline never fetches document text: a document with no cached text gets no passages
+ * (the pipeline's --fake mode).
  *
  * A field whose `basis` matches the promise is skipped unless --force; --stale-only rewrites only
  * fields that exist and are stale (for the incremental pipeline). --dry-run builds the prompts
@@ -47,6 +61,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJson } from './lib/json.ts';
+import { writeStepSummary, type StepSummary } from './lib/run-budget.ts';
 import { mergeNetChange, retryPrompt } from './lib/analysis/checks.ts';
 import {
   executionAllowed,
@@ -119,9 +134,13 @@ import { termDateRange } from './lib/submission/sources.ts';
 const SECTIONS = ['meaning', 'perspectives', 'effects', 'ideology', 'progress'] as const;
 type Section = (typeof SECTIONS)[number];
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
+    root: { type: 'string' },
+    offline: { type: 'boolean', default: false },
+    'ci-api-billing': { type: 'boolean', default: false },
+    'summary-out': { type: 'string' },
     ids: { type: 'string' },
     'ids-file': { type: 'string' },
     term: { type: 'string', default: '2026-2030' },
@@ -148,6 +167,7 @@ const { values } = parseArgs({
   },
 });
 
+const root = values.root ? resolve(values.root) : scriptRoot;
 const sections = new Set(values.sections!.split(',').map((s) => s.trim()) as Section[]);
 for (const s of sections) {
   if (!SECTIONS.includes(s)) {
@@ -175,8 +195,16 @@ if (ids.length === 0) {
 }
 const now = new Date();
 const today = values.date ?? now.toISOString().slice(0, 10);
-const termRunning = termDateRange(values.term!).end.getTime() > now.getTime();
-const fetchText = createTextFetcher({ cacheDir: resolve(root, values['text-dir']!) });
+// From --date when given, so a run pinned to a date (the pipeline, a test) agrees with it.
+const termRunning =
+  termDateRange(values.term!).end.getTime() > new Date(`${today}T00:00:00Z`).getTime();
+const textDir = resolve(root, values['text-dir']!);
+const fetchText = values.offline
+  ? async (dokId: string): Promise<string | null> => {
+      const file = resolve(textDir, `${dokId}.xml`);
+      return existsSync(file) ? readFileSync(file, 'utf8') || null : null;
+    }
+  : createTextFetcher({ cacheDir: textDir });
 
 function loadSource(id: string) {
   const file = resolve(root, 'src/data/sources', `${id}.json`);
@@ -368,12 +396,41 @@ interface ItemReport {
   missing_text?: string[];
 }
 
-const judgeOpts = [values.judge!, values.model!, values['dry-run']!] as const;
+const judgeOpts = [
+  values.judge!,
+  values.model!,
+  values['dry-run']!,
+  process.env,
+  { ciApiBilling: values['ci-api-billing']! },
+] as const;
+const factories = {
+  perspectives: perspectivesJudge,
+  overview: overviewJudge,
+  progress: progressJudge,
+};
 const judges = {
   perspectives: perspectivesJudge.judgeFor(...judgeOpts),
   overview: overviewJudge.judgeFor(...judgeOpts),
   progress: progressJudge.judgeFor(...judgeOpts),
 };
+
+/** Thrown before a model call that the run's --max-cost cannot afford; the promise is skipped. */
+class BudgetStop extends Error {}
+/** Spent so far in this run, and per promise, from the cost each call reports. */
+let spentUsd = 0;
+const spentById = new Map<string, number>();
+
+/**
+ * Conservative cost of one call: the prompt at 3 characters a token plus the call's full output
+ * allowance, at the model's price. An unpriced model (none of the defaults) counts as free.
+ */
+function estimateCallUsd(call: CallReport['call'], instructions: string, prompt: string): number {
+  try {
+    return factories[call].estimateCostUsd(instructions, { prompt }, values.model!);
+  } catch {
+    return 0;
+  }
+}
 
 /**
  * One checked model call, retried once with the problems listed. `problemsOf` returns readable
@@ -410,12 +467,14 @@ async function checkedCall<T>(
   let problems: string[] = [];
   try {
     for (report.attempts = 1; report.attempts <= maxAttempts; report.attempts++) {
+      const sent = report.attempts === 1 ? prompt : retryPrompt(prompt, problems);
+      if (spentUsd + estimateCallUsd(call, instructions, sent) > maxCost) throw new BudgetStop();
       const res = await judge.judge({
         instructions,
-        context: {
-          prompt: report.attempts === 1 ? prompt : retryPrompt(prompt, problems),
-        },
+        context: { prompt: sent },
       });
+      spentUsd += res.cost_usd ?? 0;
+      spentById.set(id, (spentById.get(id) ?? 0) + (res.cost_usd ?? 0));
       report.tokens += res.tokens;
       report.cost_usd =
         report.cost_usd === undefined || res.cost_usd === undefined
@@ -431,6 +490,14 @@ async function checkedCall<T>(
       console.error(`${id}: ${call} attempt ${report.attempts}: ${problems.join('; ')}`);
     }
   } catch (err) {
+    if (err instanceof BudgetStop) throw err;
+    // A response that broke the output schema is still billed (StructuredJudgeError.cost_usd).
+    const billed = (err as { cost_usd?: unknown }).cost_usd;
+    if (typeof billed === 'number' && Number.isFinite(billed) && billed > 0) {
+      spentUsd += billed;
+      spentById.set(id, (spentById.get(id) ?? 0) + billed);
+      report.cost_usd = (report.cost_usd ?? 0) + billed;
+    }
     report.error = err instanceof Error ? err.message : String(err);
     return { report };
   }
@@ -649,25 +716,34 @@ const queue = [...ids];
 const workers = Array.from({ length: Math.max(1, Number(values.concurrency)) }, async () => {
   for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
     let r: ItemReport;
-    const spent = reports.reduce((s, x) => s + x.cost_usd, 0);
-    if (spent >= maxCost) {
-      reports.push({
-        id,
-        status: 'skipped_budget',
-        analysis: 'none',
-        progress: 'none',
-        sections: [],
-        tokens: 0,
-        cost_usd: 0,
-        duration_ms: 0,
-        calls: [],
-      });
-      console.log(`${'skipped_budget'.padEnd(20)} ${id} (spent ${spent.toFixed(2)} of ${maxCost})`);
+    const skippedBudget = (): ItemReport => ({
+      id,
+      status: 'skipped_budget',
+      analysis: 'none',
+      progress: 'none',
+      sections: [],
+      tokens: 0,
+      cost_usd: spentById.get(id) ?? 0,
+      duration_ms: 0,
+      calls: [],
+    });
+    if (spentUsd >= maxCost) {
+      reports.push(skippedBudget());
+      console.log(
+        `${'skipped_budget'.padEnd(20)} ${id} (spent ${spentUsd.toFixed(2)} of ${maxCost})`,
+      );
       continue;
     }
     try {
       r = await run(id);
     } catch (err) {
+      if (err instanceof BudgetStop) {
+        reports.push(skippedBudget());
+        console.log(
+          `${'skipped_budget'.padEnd(20)} ${id} (spent ${spentUsd.toFixed(2)} of ${maxCost})`,
+        );
+        continue;
+      }
       r = {
         id,
         status: 'failed',
@@ -675,7 +751,7 @@ const workers = Array.from({ length: Math.max(1, Number(values.concurrency)) }, 
         progress: 'none',
         sections: [],
         tokens: 0,
-        cost_usd: 0,
+        cost_usd: spentById.get(id) ?? 0,
         duration_ms: 0,
         calls: [],
       };
@@ -687,35 +763,69 @@ const workers = Array.from({ length: Math.max(1, Number(values.concurrency)) }, 
     );
   }
 });
-const t0 = Date.now();
-await Promise.all(workers);
-const summary = {
-  run: {
-    date: today,
-    model: values.model,
-    judge: values.judge,
-    term: values.term,
-    termRunning,
-    sections: [...sections],
-  },
-  wall_ms: Date.now() - t0,
-  totals: {
-    promises: reports.length,
-    written: reports.filter((r) => r.status === 'written').length,
-    failed: reports.filter((r) => r.status === 'failed').length,
-    nothing_to_say: reports.filter((r) => r.status === 'nothing_to_say').length,
-    skipped: reports.filter((r) => r.status.startsWith('skipped')).length,
-    skipped_missing_text: reports.filter((r) => r.status === 'skipped_missing_text').length,
-    tokens: reports.reduce((s, r) => s + r.tokens, 0),
-    cost_usd: reports.reduce((s, r) => s + r.cost_usd, 0),
-  },
-  items: reports.sort((a, b) => a.id.localeCompare(b.id)),
-};
-writeJson(resolve(root, values.report!), summary);
-console.log(JSON.stringify(summary.totals));
-const missing = reports.filter((r) => r.status === 'skipped_missing_text');
-if (missing.length > 0) {
-  console.error(
-    `${missing.length} promise(s) skipped for evidence without text: ${missing.map((r) => `${r.id} [${r.missing_text?.join(', ')}]`).join('; ')}`,
-  );
+/** The --summary-out status (tools/lib/run-budget.ts): see the header comment. */
+function stepStatus(items: readonly ItemReport[]): StepSummary['status'] {
+  // A promise skipped for evidence without text is left undone, not done: `incomplete`, so a CI run
+  // reports it instead of passing it off as complete.
+  if (items.some((r) => r.status === 'failed' || r.status === 'skipped_missing_text'))
+    return 'incomplete';
+  if (items.some((r) => r.status === 'skipped_budget')) return 'budget_exceeded';
+  return 'complete';
 }
+
+function stepSummary(status: StepSummary['status']): StepSummary {
+  const left = reports.filter(
+    (r) =>
+      r.status === 'failed' || r.status === 'skipped_budget' || r.status === 'skipped_missing_text',
+  );
+  return {
+    status,
+    cost_usd: spentUsd,
+    sent: reports.filter((r) => r.calls.some((c) => c.status !== 'dry_run' && c.attempts > 0))
+      .length,
+    cached: 0,
+    skipped: reports.filter((r) => r.status.startsWith('skipped')).length,
+    total: ids.length,
+    remaining: status === 'failed' ? ids.length - (reports.length - left.length) : left.length,
+  };
+}
+
+const t0 = Date.now();
+let status: StepSummary['status'] = 'failed';
+try {
+  await Promise.all(workers);
+  const summary = {
+    run: {
+      date: today,
+      model: values.model,
+      judge: values.judge,
+      term: values.term,
+      termRunning,
+      sections: [...sections],
+    },
+    wall_ms: Date.now() - t0,
+    totals: {
+      promises: reports.length,
+      written: reports.filter((r) => r.status === 'written').length,
+      failed: reports.filter((r) => r.status === 'failed').length,
+      nothing_to_say: reports.filter((r) => r.status === 'nothing_to_say').length,
+      skipped: reports.filter((r) => r.status.startsWith('skipped')).length,
+      skipped_missing_text: reports.filter((r) => r.status === 'skipped_missing_text').length,
+      tokens: reports.reduce((s, r) => s + r.tokens, 0),
+      cost_usd: spentUsd,
+    },
+    items: reports.sort((a, b) => a.id.localeCompare(b.id)),
+  };
+  writeJson(resolve(root, values.report!), summary);
+  console.log(JSON.stringify(summary.totals));
+  const missing = reports.filter((r) => r.status === 'skipped_missing_text');
+  if (missing.length > 0) {
+    console.error(
+      `${missing.length} promise(s) skipped for evidence without text: ${missing.map((r) => `${r.id} [${r.missing_text?.join(', ')}]`).join('; ')}`,
+    );
+  }
+  status = stepStatus(reports);
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']), stepSummary(status));
+}
+if (status !== 'complete') process.exit(1);

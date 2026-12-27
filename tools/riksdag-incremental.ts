@@ -8,8 +8,8 @@
  * `tools/lib/run-budget.ts` ledger across all three billed steps.
  *
  *   node --experimental-strip-types tools/riksdag-incremental.ts [--term 2026-2030]
- *     [--max-cost <usd>] [--ci-api-billing] [--dry-run] [--skip-cache-restore] [--fake] [--root <dir>]
- *     [--bead <id>]
+ *     [--max-cost <usd>] [--analysis-max-cost <usd>] [--ci-api-billing] [--dry-run]
+ *     [--skip-cache-restore] [--fake] [--root <dir>] [--bead <id>]
  *
  * `--max-cost` is REQUIRED unless `--dry-run` is given — this script never falls back to a
  * hardcoded cap. The workflow resolves the cap (dispatch input > `vars.JUDGE_MAX_COST_USD` > 20,
@@ -71,6 +71,18 @@
  *      finish keeps being retried on later runs — `apply-links --touched-out` only lists promises IT
  *      changed, so relying on that alone would mean it is never retried once its evidence stops
  *      changing (the bead's motivating case: 2 of 45 promises, every later run since).
+ *  9b. (hemsida-jpgr, docs/design/analys-page.md) Only while the term runs: `write-analysis.ts
+ *      --sections progress` on the promises this run changed or wrote reasoning for, less those still
+ *      on placeholder reasoning (`analysisStepIds`), under `budget.remaining()`: it writes the Klart /
+ *      Återstår lists where they are missing-but-eligible or stale and skips promises whose lists are
+ *      current. Then `write-analysis.ts --stale-only` on the same promises rewrites an `analysis` that
+ *      exists and went stale, under its OWN cap `--analysis-max-cost` (default 0: off; the workflow
+ *      resolves it with `resolveAnalysisMaxCostUsd`), never more than the shared budget has left. When a
+ *      cap stops either, the field stays stale, which the site treats as absent; neither step holds
+ *      the watermark back. Any error in either (write-analysis crashing, a `failed` summary) is
+ *      recorded as `incomplete` and never loses the run. A promise whose evidence has no text in CI
+ *      (`--doc-text-dir`, no `--allow-missing-text`) gets no list and makes the step `incomplete`.
+ *      No promise nobody touched ever gets a list (no backfill). Then `pnpm fmt`.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -138,7 +150,11 @@ import {
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
 import {
   aggregateStatus,
+  analysisStepIds,
+  ANALYSIS_STEP,
   assertStagingGuard,
+  isTermRunning,
+  PROGRESS_STEP,
   buildPrBody,
   buildPrTitle,
   githubOutputLines,
@@ -169,6 +185,7 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2026-2030' },
     bead: { type: 'string', default: 'hemsida-4np.21' },
     'max-cost': { type: 'string' },
+    'analysis-max-cost': { type: 'string', default: '0' },
     'ci-api-billing': { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
     'skip-cache-restore': { type: 'boolean', default: false },
@@ -249,7 +266,17 @@ if (dryRun) {
       '8b. judge-contrary: the bet/sfs entries this run linked, tested against the same parties’ ' +
         'other promises on the topic; may set broken (strictly reviewed).',
     );
-    console.log('9. write-reasoning on the touched promises, then pnpm fmt.');
+    console.log('9. write-reasoning on the touched promises.');
+    const analysisCapText = values['analysis-max-cost']!;
+    console.log(
+      isTermRunning(term, today)
+        ? '9b. write-analysis --sections progress on the touched promises (Klart / Återstår lists, ' +
+            'where missing-but-eligible or stale) under the shared cap, then write-analysis ' +
+            `--stale-only on their stale analyses under --analysis-max-cost $${analysisCapText}` +
+            (Number(analysisCapText) > 0 ? '' : ' (off: stale analyses stay stale)') +
+            '; then pnpm fmt.'
+        : `9b. Skipped: term ${term} has ended, so no progress lists or analyses are written; then pnpm fmt.`,
+    );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
     console.log(`11. One PR labelled "${PR_LABEL}", only if a promise or freshness.json changed.`);
   }
@@ -266,6 +293,10 @@ if (values['max-cost'] === undefined) {
 const capUsd = Number(values['max-cost']);
 if (!Number.isFinite(capUsd) || capUsd <= 0) {
   throw new Error('--max-cost must be a positive number');
+}
+const analysisCapUsd = Number(values['analysis-max-cost']);
+if (!Number.isFinite(analysisCapUsd) || analysisCapUsd < 0) {
+  throw new Error('--analysis-max-cost must be a non-negative number');
 }
 
 function run(cmd: string, args: string[], cwd = scriptRoot): void {
@@ -957,8 +988,155 @@ try {
   // `--root` has no package.json/node_modules of its own for `pnpm fmt` to run against: real runs
   // still need it (this run's output is not pre-formatted), --fake runs don't (nothing from a
   // scratch root is ever pushed or opened as a PR).
+
+  // --- 9b. Klart / Återstår lists, then stale analyses (hemsida-jpgr). -----------------------------
+  // After write-reasoning on purpose: the reasoning is part of the fingerprint (`evidenceBasis`), so a
+  // list written before it would be stale at once. See the header comment, step 9b.
+  const stillPending: string[] = existsSync(pendingPath)
+    ? idArraySchema.parse(JSON.parse(readFileSync(pendingPath, 'utf8')))
+    : [];
+  const analysisIds = analysisStepIds(touchedIds, reasoningIds, stillPending);
+  let analysisRan = false;
+  if (!isTermRunning(term, today)) {
+    console.error(`Term ${term} has ended; no progress lists or analyses are written.`);
+  } else if (analysisIds.length === 0) {
+    console.error('No touched promise for the progress lists; skipping write-analysis.');
+  } else {
+    const analysisIdsPath = resolve(scoreOutDir, `${linkRunName}-analysis-ids.json`);
+    writeFileSync(analysisIdsPath, JSON.stringify(analysisIds));
+    // Optional text about promises this run already changed: any error in it (a crash before the
+    // summary is written, a `failed` summary, a bad judge setup) is recorded as `incomplete` and
+    // never loses the run's evidence, verdicts and reasoning. Every promise file write in
+    // write-analysis is a whole-file write, so a run cut short leaves valid files.
+    const writeAnalysis = (step: string, cap: number, args: string[]): StepSummary => {
+      const summaryPath = resolve(scoreOutDir, `${linkRunName}-${step}-summary.json`);
+      analysisRan = true;
+      try {
+        // A summary left by an earlier run must never stand in for this one's.
+        rmSync(summaryPath, { force: true });
+        return runWriteAnalysis(step, cap, args, summaryPath);
+      } catch (err) {
+        const known =
+          err instanceof BilledStepInterrupted
+            ? err.summary
+            : existsSync(summaryPath)
+              ? safeReadSummary(summaryPath, step)
+              : undefined;
+        const summary: StepSummary = {
+          status: 'incomplete',
+          cost_usd: known?.cost_usd ?? 0,
+          sent: known?.sent ?? 0,
+          cached: known?.cached ?? 0,
+          skipped: known?.skipped ?? 0,
+          total: analysisIds.length,
+          remaining: known?.remaining ?? analysisIds.length,
+        };
+        // runBilled already pushed a `failed` report for a BilledStepInterrupted: replace it.
+        const last = stepReports.at(-1);
+        if (last && last.step === step && last.run_name === linkRunName) stepReports.pop();
+        stepReports.push(reportOf(step, linkRunName, summary));
+        console.error(
+          `::warning::riksdag-incremental: ${step} failed (${err instanceof Error ? err.message : String(err)}); ` +
+            'recorded as incomplete, the rest of the run is committed as usual.',
+        );
+        return summary;
+      }
+    };
+    const safeReadSummary = (path: string, step: string): StepSummary | undefined => {
+      try {
+        return readSummary(path, step);
+      } catch {
+        return undefined;
+      }
+    };
+    const runWriteAnalysis = (
+      step: string,
+      cap: number,
+      args: string[],
+      summaryPath: string,
+    ): StepSummary => {
+      return runBilled(
+        [
+          '--experimental-strip-types',
+          resolve(scriptRoot, 'tools/write-analysis.ts'),
+          '--term',
+          term,
+          '--ids-file',
+          analysisIdsPath,
+          '--judge',
+          fake ? 'fake' : 'api',
+          ...(fake ? ['--offline'] : ciApiBilling ? ['--ci-api-billing'] : []),
+          // One at a time: the pre-call budget check then never lets the step spend over its cap.
+          '--concurrency',
+          '1',
+          '--date',
+          today,
+          '--max-cost',
+          String(cap),
+          '--summary-out',
+          summaryPath,
+          '--report',
+          resolve(scoreOutDir, `${linkRunName}-${step}-report.json`),
+          '--root',
+          root,
+          // Imported text for documents the open data has none for (tools/import-document-text.ts).
+          // No --allow-missing-text: a promise whose evidence has no text gets no list (the model
+          // would read "(ingen text)" as absence), and write-analysis reports the step as
+          // `incomplete` and names the documents on stderr, so the PR shows the step as partial.
+          '--doc-text-dir',
+          resolve(root, 'tools/out/document-text'),
+          ...args,
+        ],
+        summaryPath,
+        step,
+        linkRunName,
+      );
+    };
+    const skippedForBudget = (step: string): void => {
+      stepReports.push(
+        reportOf(step, linkRunName, {
+          status: 'budget_exceeded',
+          cost_usd: 0,
+          sent: 0,
+          cached: 0,
+          skipped: analysisIds.length,
+          total: analysisIds.length,
+          remaining: analysisIds.length,
+        }),
+      );
+    };
+
+    if (budget.remaining() <= 0) {
+      console.error(
+        `No budget remaining; skipping the progress lists for ${analysisIds.length} promise(s) ` +
+          '(a missing or stale list is not shown).',
+      );
+      skippedForBudget(PROGRESS_STEP);
+    } else {
+      const progressSummary = writeAnalysis(PROGRESS_STEP, budget.remaining(), [
+        '--sections',
+        'progress',
+      ]);
+      budget.record(PROGRESS_STEP, progressSummary.cost_usd);
+    }
+
+    if (analysisCapUsd <= 0) {
+      console.error('--analysis-max-cost is 0: stale analyses stay stale (the site handles that).');
+    } else if (budget.remaining() <= 0) {
+      console.error('No budget remaining; stale analyses stay stale.');
+      skippedForBudget(ANALYSIS_STEP);
+    } else {
+      const analysisSummary = writeAnalysis(
+        ANALYSIS_STEP,
+        Math.min(analysisCapUsd, budget.remaining()),
+        ['--sections', 'meaning,perspectives,effects,ideology', '--stale-only'],
+      );
+      budget.record(ANALYSIS_STEP, analysisSummary.cost_usd);
+    }
+  }
   // A short ledger is not oxfmt-clean as written (hemsida-nrj6), so it needs the pass too.
-  if (!fake && (reasoningIds.length > 0 || ledgerWritten)) run('pnpm', ['fmt'], root);
+  if (!fake && (reasoningIds.length > 0 || ledgerWritten || analysisRan))
+    run('pnpm', ['fmt'], root);
 
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw

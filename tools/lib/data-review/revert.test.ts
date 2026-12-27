@@ -16,7 +16,7 @@ import {
 } from './revert.ts';
 import { loadVerdictHistory, verdictHistoryFileSchema } from './history.ts';
 import type { RevertPlanItem } from './policy.ts';
-import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
+import { evidenceBasis, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 
 const tmpDirs: string[] = [];
 afterEach(() => {
@@ -1029,5 +1029,67 @@ describe('fixUpReasoningPending — regroundedIds (design: "drop the id, its rea
     git(root, 'branch', 'base');
 
     expect(fixUpReasoningPending(root, 'base', '2026-2030', ['val2026-retry'], [])).toBe(false);
+  });
+});
+
+describe('revertFiles: Klart / Återstår lists go with the file (hemsida-jpgr)', () => {
+  it('a reverted promotion keeps none of the lists the pipeline wrote for it', () => {
+    const root = initRepo();
+    const rel = 'src/data/2026-2030/promises/val2026-a.json';
+    write(root, rel, promise({ id: 'val2026-a' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    const promoted = promise({
+      id: 'val2026-a',
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Regeringen har lagt fram ett förslag.',
+        date: '2026-11-01',
+      },
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2026/27:42',
+          title: 'En proposition',
+          date: '2026-11-01',
+          url: 'https://data.riksdagen.se/dokument/P1.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+    });
+    const progress = {
+      basis: evidenceBasis(promiseSchema.parse(promoted)),
+      date: '2026-12-26',
+      by: 'ai',
+      model: 'claude-sonnet-5-5',
+      done: [
+        { text: 'Regeringen har lagt fram ett förslag om saken i en proposition.', cites: ['P1'] },
+      ],
+      remaining: [
+        { text: 'Riksdagen har inte beslutat om förslaget i propositionen.', cites: ['P1'] },
+      ],
+      against: [],
+    };
+    write(root, rel, { ...promoted, progress });
+    expect(
+      promiseSchema.parse(JSON.parse(readFileSync(join(root, rel), 'utf8'))).progress,
+    ).toBeDefined();
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+
+    revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: rel, categories: ['progress_line'] })],
+    });
+    const after = JSON.parse(readFileSync(join(root, rel), 'utf8')) as { progress?: unknown };
+    expect(after.progress).toBeUndefined();
   });
 });

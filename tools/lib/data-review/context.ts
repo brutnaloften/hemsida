@@ -19,8 +19,11 @@ import { renderEvidence } from '../link/inputs.ts';
 import { parseRiksdagText } from '../riksdag-text.ts';
 import { absenceSentences } from '../write-reasoning.ts';
 import {
+  isCurrent,
   isRiksdagEvidence,
+  shownProgressLists,
   type Evidence,
+  type Progress,
   type PromiseRecord,
   type RiksdagEvidence,
 } from '../schema.ts';
@@ -399,6 +402,45 @@ export interface ReviewContext {
   evidenceDiff: EvidenceDiff;
   documents: ReviewDocument[];
   preflightFindings: readonly Finding[];
+  /**
+   * The head's Klart / Återstår / Motverkar lists (hemsida-jpgr), only when they are current (their
+   * `basis` matches the head promise), not `omitted` and shown under the list rule
+   * (`shownProgressLists`): a list the site does not show has nothing to judge. `changed` is false when base has the same, current lists.
+   */
+  progress?: {
+    changed: boolean;
+    done: ProgressLines;
+    remaining: ProgressLines;
+    against: ProgressLines;
+  };
+}
+
+type ProgressLines = Progress['done'];
+
+/** The head's progress lists as the promise page shows them, or undefined when it shows none. */
+export function reviewProgress(
+  base: PromiseRecord | undefined,
+  head: PromiseRecord,
+): ReviewContext['progress'] {
+  // Only what the promise page shows (src/lib/progress-view.ts): a current, not `omitted` record,
+  // filtered by the owner's list rule (`shownProgressLists`: a list verdict, a decided Klart line and
+  // an Återstår line). Without the promise date here, a Klart line on a document from before the
+  // promise is still shown to the reviewer, which only errs towards judging more.
+  const shown = (x: PromiseRecord | undefined) =>
+    x?.progress && !x.progress.omitted && isCurrent(x, x.progress)
+      ? shownProgressLists({ ...x, progress: x.progress })
+      : undefined;
+  const p = shown(head);
+  if (!p) return undefined;
+  const lists = (x: Pick<Progress, 'done' | 'remaining' | 'against'>) =>
+    JSON.stringify([x.done, x.remaining, x.against]);
+  const before = shown(base);
+  return {
+    changed: before === undefined || lists(before) !== lists(p),
+    done: p.done,
+    remaining: p.remaining,
+    against: p.against,
+  };
 }
 
 /** A stable identity for one evidence entry, so the diff can tell "same entry, changed" from
@@ -480,6 +522,7 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
   } = input;
 
   const evidenceDiff = diffEvidence(base?.evidence, head.evidence);
+  const progress = reviewProgress(base, head);
   const newDocs = newRiksdagEvidence(evidenceDiff);
   // Every stem is run through `toSearchStem` (digit normalization for a number, a bounded suffix
   // trim for a word) before matching; a result shorter than 3 characters (e.g. "1,5" -> "15") is
@@ -568,6 +611,7 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
     evidenceDiff,
     documents,
     preflightFindings,
+    ...(progress ? { progress } : {}),
   };
 }
 
@@ -644,6 +688,27 @@ export function renderReviewContext(ctx: ReviewContext): string {
         ].join('\n\n'),
       );
     }
+  }
+
+  if (ctx.progress) {
+    const list = (name: string, lines: ProgressLines) =>
+      `${name}:\n${
+        lines.length
+          ? lines
+              .map((l) => `- ${l.text}${l.cites.length ? ` [cites: ${l.cites.join(', ')}]` : ''}`)
+              .join('\n')
+          : '(empty)'
+      }`;
+    parts.push(
+      [
+        `Progress lists shown on the promise page (Klart / Återstår / Motverkar), ${
+          ctx.progress.changed ? 'new or changed in this PR' : 'unchanged from base'
+        }:`,
+        list('done (Klart)', ctx.progress.done),
+        list('remaining (Återstår)', ctx.progress.remaining),
+        list('against (Motverkar)', ctx.progress.against),
+      ].join('\n\n'),
+    );
   }
 
   if (ctx.preflightFindings.length) {

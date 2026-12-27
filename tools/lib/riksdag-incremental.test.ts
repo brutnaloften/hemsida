@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   aggregateStatus,
+  analysisStepIds,
+  ANALYSIS_STEP,
   assertStagingGuard,
+  isTermRunning,
+  PROGRESS_STEP,
+  resolveAnalysisMaxCostUsd,
   buildPrBody,
   buildPrTitle,
   disallowedStagingPaths,
@@ -409,6 +414,24 @@ describe('interruptedOutcome', () => {
       expect(outcome.annotation).not.toMatch(/no commit, no PR/);
     });
 
+    it('only claims the watermark was held back for a step inside the scored window', () => {
+      expect(
+        interruptedOutcome('judge-sfs', 'r', 'incomplete', { committed: true }).annotation,
+      ).toContain('held the freshness watermark back');
+      for (const step of ['write-reasoning', 'write-progress', 'rewrite-analysis']) {
+        const { annotation } = interruptedOutcome(step, 'r', 'incomplete', { committed: true });
+        expect(annotation).toContain('does not hold the freshness watermark back');
+        expect(annotation).not.toMatch(/never advanced|held the freshness watermark back/);
+      }
+      expect(
+        interruptedOutcome('rewrite-analysis', 'r', 'budget_exceeded', { committed: true })
+          .annotation,
+      ).toContain('vars.ANALYSIS_MAX_COST_USD');
+      expect(
+        interruptedOutcome('write-reasoning', 'r', 'incomplete', { committed: true }).annotation,
+      ).toContain('reasoning-pending.json');
+    });
+
     it("turns incomplete into a warning (exit 0) instead of the uncommitted case's error (exit 1)", () => {
       const outcome = interruptedOutcome('judge-sfs', 'run-2', 'incomplete', { committed: true });
       expect(outcome.exitCode).toBe(0);
@@ -464,6 +487,21 @@ describe('jobSummaryLines(..., { committed: true }) (hemsida-hmf2)', () => {
   it('defaults to committed: false (the old wording), so existing callers are unaffected', () => {
     const lines = jobSummaryLines([report()], 'budget_exceeded').join('\n');
     expect(lines).toMatch(/No commit and no PR/);
+  });
+
+  it('says the watermark advanced when only steps outside the scored window are partial', () => {
+    const lines = jobSummaryLines(
+      [report({ status: 'complete' }), report({ step: 'write-progress', status: 'incomplete' })],
+      'incomplete',
+      { committed: true },
+    ).join('\n');
+    expect(lines).toMatch(/watermark advanced as usual/);
+    expect(lines).not.toMatch(/held back/);
+  });
+
+  it('says the watermark was held back when a scored-window step is partial', () => {
+    const lines = jobSummaryLines([report()], 'budget_exceeded', { committed: true }).join('\n');
+    expect(lines).toMatch(/watermark was held back/);
   });
 });
 
@@ -569,6 +607,55 @@ describe('shouldHoldBackWatermark', () => {
 
   it('is false for an empty report list', () => {
     expect(shouldHoldBackWatermark([])).toBe(false);
+  });
+  it('is false when only the write-analysis steps did not complete (hemsida-jpgr)', () => {
+    expect(
+      shouldHoldBackWatermark([
+        report({ step: 'link-pairs' }),
+        report({ step: PROGRESS_STEP, status: 'incomplete' }),
+        report({ step: ANALYSIS_STEP, status: 'budget_exceeded' }),
+      ]),
+    ).toBe(false);
+  });
+});
+
+describe('analysisStepIds (hemsida-jpgr)', () => {
+  it('unions touched and reasoning ids, drops promises still on placeholder reasoning, sorts', () => {
+    expect(analysisStepIds(['b', 'a'], ['a', 'c', 'd'], ['d'])).toEqual(['a', 'b', 'c']);
+  });
+
+  it('is empty when nothing was touched', () => {
+    expect(analysisStepIds([], [], ['x'])).toEqual([]);
+  });
+});
+
+describe('isTermRunning (hemsida-jpgr)', () => {
+  it('runs until 1 September of the last year', () => {
+    expect(isTermRunning('2026-2030', '2026-12-26')).toBe(true);
+    expect(isTermRunning('2022-2026', '2026-08-31')).toBe(true);
+    expect(isTermRunning('2022-2026', '2026-09-01')).toBe(false);
+    expect(isTermRunning('2022-2026', '2026-12-26')).toBe(false);
+  });
+
+  it('rejects a malformed term', () => {
+    expect(() => isTermRunning('2026', '2026-12-26')).toThrow(/not a term id/);
+  });
+});
+
+describe('resolveAnalysisMaxCostUsd (hemsida-jpgr)', () => {
+  it('prefers the dispatch input, then the repo variable, then the fallback', () => {
+    expect(resolveAnalysisMaxCostUsd({ dispatchInput: '0.5', repoVar: '3' })).toBe(0.5);
+    expect(resolveAnalysisMaxCostUsd({ dispatchInput: ' ', repoVar: '3' })).toBe(3);
+    expect(resolveAnalysisMaxCostUsd({})).toBe(1);
+  });
+
+  it('allows 0, which turns the rewrite off', () => {
+    expect(resolveAnalysisMaxCostUsd({ repoVar: '0' })).toBe(0);
+  });
+
+  it('rejects a negative or non-numeric value', () => {
+    expect(() => resolveAnalysisMaxCostUsd({ repoVar: '-1' })).toThrow(/ANALYSIS_MAX_COST_USD/);
+    expect(() => resolveAnalysisMaxCostUsd({ dispatchInput: 'x' })).toThrow(/analysis_max_cost/);
   });
 });
 

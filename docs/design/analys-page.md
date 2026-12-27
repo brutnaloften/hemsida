@@ -591,4 +591,7 @@ section-level basis if whole-analysis staleness hides too much after weekly runs
 4. **Kostnad och effekter:** only the government's or inquiry's own impact assessment (proposed),
    or also figures from reservations and motions, attributed?
 5. **Going forward:** may the weekly pipeline spend on rewriting stale analyses (proposed: a
-   separate small cap), or only on the progress lists?
+   separate small cap), or only on the progress lists? Current state: the pipeline ships with the
+   proposed separate cap, 1 USD when neither the dispatch input nor `vars.ANALYSIS_MAX_COST_USD` is
+   set (`resolveAnalysisMaxCostUsd`); setting the variable to 0 turns the rewrite off. Rewritten
+   analyses are not judged by the data review yet (`hemsida-rwlq`).

@@ -45,6 +45,10 @@ on:
         description: "Override the shared Anthropic budget for this run (USD). Leave empty to use the vars.JUDGE_MAX_COST_USD repo variable, or 20 if that is also unset."
         type: string
         default: ""
+      analysis_max_cost_usd:
+        description: "Override the separate cap for rewriting stale analyses (USD, 0 turns it off). Leave empty to use the vars.ANALYSIS_MAX_COST_USD repo variable, or 1 if that is also unset."
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -161,6 +165,10 @@ jobs:
         env:
           DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
           REPO_MAX_COST_USD: ${{ vars.JUDGE_MAX_COST_USD }}
+          # hemsida-jpgr: the stale-analysis rewrite's own, separate cap (resolveAnalysisMaxCostUsd;
+          # 0 is allowed and turns it off). It never spends more than the shared cap has left either.
+          DISPATCH_ANALYSIS_MAX_COST_USD: ${{ inputs.analysis_max_cost_usd }}
+          REPO_ANALYSIS_MAX_COST_USD: ${{ vars.ANALYSIS_MAX_COST_USD }}
         run: |
           MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
             import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
@@ -170,6 +178,14 @@ jobs:
             }));
           ")
           echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
+          ANALYSIS_MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveAnalysisMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveAnalysisMaxCostUsd({
+              dispatchInput: process.env.DISPATCH_ANALYSIS_MAX_COST_USD,
+              repoVar: process.env.REPO_ANALYSIS_MAX_COST_USD,
+            }));
+          ")
+          echo "analysis_max_cost_usd=$ANALYSIS_MAX_COST_USD" >> "$GITHUB_OUTPUT"
 
       - name: Run incremental Riksdag pipeline
         id: pipeline
@@ -191,6 +207,7 @@ jobs:
           node --experimental-strip-types tools/riksdag-incremental.ts \
             --term "$TERM_INPUT" \
             --max-cost "${{ steps.cost.outputs.max_cost_usd }}" \
+            --analysis-max-cost "${{ steps.cost.outputs.analysis_max_cost_usd }}" \
             --ci-api-billing \
             ${{ inputs.dry_run && '--dry-run' || '' }}
 
