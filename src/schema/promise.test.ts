@@ -57,6 +57,16 @@ describe('promiseSchema', () => {
     expect(promiseSchema.safeParse({ ...valid, area: '' }).success).toBe(false);
   });
 
+  it('accepts in_force_unset only on an sfs entry (hemsida-29jr)', () => {
+    const [prop, law] = valid.evidence;
+    const withFlag = (e: object) => ({
+      ...valid,
+      evidence: [prop, { ...e, in_force_unset: true }],
+    });
+    expect(promiseSchema.safeParse(withFlag(law!)).success).toBe(true);
+    expect(promiseSchema.safeParse(withFlag({ ...prop!, dok_id: 'HA03yyy' })).success).toBe(false);
+  });
+
   it('accepts a valid promise and applies defaults', () => {
     const p = promiseSchema.parse(valid);
     expect(p.keywords).toEqual([]);

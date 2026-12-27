@@ -10,7 +10,9 @@
  *     [--sfs-store tools/out/sfs-store/<term>.json --sfs-run <name | path to results.json>[,<...>]
  *      (several judge runs, comma separated, earliest first: a later run's judgement of the same
  *       promise/law replaces the earlier one)
- *      [--sfs-overrides tools/sfs-overrides.json]]
+ *      [--sfs-overrides tools/sfs-overrides.json]
+ *      [--sfs-text tools/out/sfs-text]   (law texts from fetch-sfs-text: the issue date of a law
+ *                                         with no in-force date, which counts on an ended term)]
  *     [--incremental [--touched-out <file>] [--refresh-sfs-notes]]
  *                                   (--refresh-sfs-notes, only with --ids: an sfs entry whose
  *                                    relevance is unchanged takes the new gap text from a corrected
@@ -75,6 +77,7 @@ import {
   type StoreDocument,
 } from './lib/apply-links.ts';
 import { dirOverridesSchema } from './lib/dir-overrides.ts';
+import { issuedDatesOfUndated } from './lib/sfs-law-text.ts';
 import {
   documentDateOverridesSchema,
   linkLabelOverridesSchema,
@@ -126,6 +129,7 @@ const { values } = parseArgs({
     'reopen-expired': { type: 'boolean', default: false },
     'outside-props-out': { type: 'string' },
     'refresh-sfs-notes': { type: 'boolean', default: false },
+    'sfs-text': { type: 'string' },
   },
 });
 const root = resolve(values.root!);
@@ -316,8 +320,20 @@ if (values['sfs-store']) {
   // A ceiling on the laws of a hand-read proposition whose law is not issued yet (hemsida-7mch).
   const capsFile = resolve(root, 'tools/sfs-prop-caps.json');
   const caps = existsSync(capsFile) ? sfsPropCapsSchema.parse(loadJson(capsFile)) : {};
+  // Issue dates of undated laws, from their cached text: on an ended term such a law counts from
+  // the day it was issued (hemsida-29jr). Without the text it stays undated.
+  const sfsTextDir = resolve(values['sfs-text'] ?? resolve(root, 'tools/out/sfs-text'));
+  const issued = issuedDatesOfUndated(sfsStore.laws, (key) => {
+    const file = resolve(sfsTextDir, `${key}.txt`);
+    return existsSync(file) ? readFileSync(file, 'utf8') : null;
+  });
   sfs = {
-    laws: sfsStore.laws,
+    laws: Object.fromEntries(
+      Object.entries(sfsStore.laws).map(([key, law]) => [
+        key,
+        issued[key] ? { ...law, issued: issued[key] } : law,
+      ]),
+    ),
     byProp,
     judgements: applySfsPropCaps(
       sfsJudgements(sfsResults, overrides),

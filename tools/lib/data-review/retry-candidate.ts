@@ -377,6 +377,7 @@ function reasoningItemsFor(
   return evidence.filter(isRiksdagEvidence).map((e) => ({
     kind: e.kind,
     date: e.date,
+    ...(e.in_force_unset ? { inForceUnset: true } : {}),
     title: e.title,
     relevance: e.relevance,
     ...(e.kind === 'bet' ? { stage: 'definitive' as const } : {}),

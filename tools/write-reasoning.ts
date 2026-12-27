@@ -227,6 +227,7 @@ async function run(): Promise<void> {
     const items: ReasoningItem[] = riksdag.map((e) => ({
       kind: e.kind,
       date: e.date,
+      ...(e.in_force_unset ? { inForceUnset: true } : {}),
       title: e.title,
       relevance: e.relevance,
       // A betänkande without a judgement was added because it decides a linked proposition.

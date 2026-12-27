@@ -3,6 +3,9 @@ import {
   CUT_MARKER,
   excerptLawText,
   isBudgetBill,
+  isCancelledAct,
+  issuedDatesOfUndated,
+  issuedOn,
   isRepealOnly,
   keywordHits,
   lawCandidates,
@@ -361,5 +364,39 @@ describe('repeal-only acts (hemsida-8xp4)', () => {
       ),
     ).toBeNull();
     expect(repealDateFromText('Denna lag träder i kraft den 1 januari 2024.')).toBeNull();
+  });
+});
+
+describe('issue dates of undated laws (hemsida-29jr)', () => {
+  it('reads "Utfärdad den" from the law text', () => {
+    expect(issuedOn('Lag om ändring i brottsbalken Utfärdad den 20 augusti 2026 Enligt')).toBe(
+      '2026-08-20',
+    );
+    expect(issuedOn('ingen sådan rad')).toBeUndefined();
+  });
+
+  it('knows a cancelled act from its Omfattning', () => {
+    expect(isCancelledAct('utgår genom 2021:1245')).toBe(true);
+    expect(isCancelledAct('ändr. 1 kap. 3 §')).toBe(false);
+    expect(isCancelledAct(null)).toBe(false);
+  });
+
+  it('dates only undated laws whose text has an issue date', () => {
+    const texts: Record<string, string> = {
+      a: 'Utfärdad den 1 december 2022',
+      b: 'Utfärdad den 2 december 2022',
+      c: 'ingen rad',
+    };
+    expect(
+      issuedDatesOfUndated(
+        {
+          a: { ikraft: null },
+          b: { ikraft: '2023-01-01' },
+          c: { ikraft: null },
+          d: { ikraft: null },
+        },
+        (k) => texts[k] ?? null,
+      ),
+    ).toEqual({ a: '2022-12-01' });
   });
 });

@@ -20,6 +20,7 @@
  * Pure logic. The CLI (tools/term-end-sweep.ts) loads the files and writes the report.
  */
 
+import { countsUndated, decidedAfterTerm } from './apply-links.ts';
 import { isAnnualBudgetBillDesignation, isRiksdagEvidence, promiseSchema } from './schema.ts';
 import type { PromiseRecord } from './schema.ts';
 import type { LawCheck } from './term-end-law-check.ts';
@@ -42,9 +43,10 @@ export function isExpiring(action: SweepAction): boolean {
 
 /**
  * What became of a linked proposition, from the SFS register (`propStatusFrom`):
- * - `enacted`: at least one of its laws has an in-force date and was decided within the term;
- * - `late`: it has laws, but none decided within the term with an in-force date (decided after the
- *   term, adopted as vilande, or no in-force date yet);
+ * - `enacted`: at least one of its laws was decided within the term and has an in-force date, or
+ *   was issued within the term without one (`countsUndated`);
+ * - `late`: it has laws, but none of those (decided after the term, adopted as vilande, cancelled,
+ *   or no in-force date and no issue date in the term);
  * - `no_law`: no law in the register cites it (a bill that changes no law, or one never decided).
  */
 export type PropStatus = 'enacted' | 'late' | 'no_law';
@@ -66,22 +68,36 @@ export interface SweepContext {
   betDecision: (dokId: string) => BetDecision | undefined;
 }
 
-/** `PropStatus` of every proposition in an SFS store (`byProp` with the prop corrections applied). */
+/**
+ * `PropStatus` of every proposition in an SFS store (`byProp` with the prop corrections applied).
+ * A law with no in-force date that the term decided and issued counts as enacted, as in apply-links
+ * on an ended term (`countsUndated`, hemsida-29jr); it needs its issue date (`issued`).
+ */
 export function propStatusFrom(
   sfs: {
-    laws: Readonly<Record<string, { ikraft?: string | null; rskr?: string[]; bets?: string[] }>>;
+    laws: Readonly<
+      Record<
+        string,
+        {
+          ikraft?: string | null;
+          rskr?: string[];
+          bets?: string[];
+          omfattning?: string | null;
+          issued?: string;
+        }
+      >
+    >;
     byProp: Readonly<Record<string, readonly string[]>>;
   },
   term: string,
 ): (dokId: string) => PropStatus {
-  const end = Number(term.split('-')[1]);
-  // Same boundary as apply-links' decidedAfterTerm: the last decision, by rskr, else betänkande.
-  const late = (law: { rskr?: string[]; bets?: string[] }) =>
-    (law.rskr?.length ? law.rskr : (law.bets ?? [])).some((r) => Number(r.slice(0, 4)) >= end);
+  const t = term as PromiseRecord['term'];
   return (dokId) => {
     const laws = (sfs.byProp[dokId] ?? []).map((k) => sfs.laws[k]).filter((l) => l !== undefined);
     if (laws.length === 0) return 'no_law';
-    return laws.some((l) => l.ikraft && !late(l)) ? 'enacted' : 'late';
+    return laws.some((l) => (l.ikraft && !decidedAfterTerm(l, t)) || countsUndated(l, t))
+      ? 'enacted'
+      : 'late';
   };
 }
 

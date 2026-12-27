@@ -392,3 +392,42 @@ export function repealDateFromText(text: string): string | null {
   }
   return dates.sort()[0] ?? null;
 }
+
+/** The issue date of a law from its text ("Utfärdad den 19 november 2026"), ISO, or undefined. */
+export function issuedOn(text: string): string | undefined {
+  const m = /Utfärdad\s+den\s+(\d{1,2})\s+(\p{L}+)\s+(\d{4})/iu.exec(text);
+  if (!m) return undefined;
+  const month = MONTHS.indexOf(m[2]!.toLocaleLowerCase('sv'));
+  const day = Number(m[1]);
+  if (month < 0 || day < 1 || day > 31) return undefined;
+  return iso(Number(m[3]), month + 1, day);
+}
+
+/**
+ * Whether the register says the act was cancelled before it entered into force: its Omfattning is
+ * replaced by "utgår genom 2021:1245" (SFS 2020:1241). Such an act never applies, so it never
+ * delivers a promise, dated or not (hemsida-29jr).
+ */
+export function isCancelledAct(omfattning: string | null | undefined): boolean {
+  return /(?<!\p{L})utgår genom(?!\p{L})/iu.test(omfattning ?? '');
+}
+
+/**
+ * The issue dates of the undated laws in `laws` (no Ikraft in the register), read from their cached
+ * text (`readText(key)`, null when not cached), keyed by store key. On an ended term such a law
+ * counts for the verdict from its issue date (docs/data-model.md, "Term-end finalisation", hemsida-29jr),
+ * so the date has to be known; a law with no cached text, or no "Utfärdad den" in it, is left out.
+ */
+export function issuedDatesOfUndated(
+  laws: Readonly<Record<string, Pick<SfsLaw, 'ikraft'>>>,
+  readText: (key: string) => string | null,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, law] of Object.entries(laws)) {
+    if (law.ikraft) continue;
+    const text = readText(key);
+    const date = text ? issuedOn(text) : undefined;
+    if (date) out[key] = date;
+  }
+  return out;
+}

@@ -482,6 +482,28 @@ describe('write-reasoning', () => {
       expect(medium).toContain('obekräftat');
     });
 
+    it('treats a law with no in-force date as neither in force nor ahead (hemsida-29jr)', () => {
+      const unset = { ...law, date: '2026-08-20', inForceUnset: true };
+      expect(hasLawInForce([unset], today)).toBe(false);
+      for (const v of ['fulfilled', 'partially_fulfilled']) {
+        const ins = reasoningInstructions([item, unset], v, today);
+        expect(ins).toContain('inte bestämt när lagen ska träda i kraft');
+        expect(ins).not.toContain('trädde i kraft på det angivna datumet');
+        // Next to a dated law, the dated wording plus a note on the other one.
+        expect(reasoningInstructions([item, law, unset], v, today)).toContain(
+          'En annan lag är beslutad och utfärdad',
+        );
+        // Without such a law the instructions are unchanged.
+        expect(reasoningInstructions([item, law], v, today)).not.toContain('utfärdad');
+      }
+      expect(reasoningInstructions([item, unset], 'in_progress', today)).toContain(
+        'utfärdades på det angivna datumet',
+      );
+      expect(buildReasoningPrompt({ title: 't', description: 'd' }, [unset], today)).toContain(
+        'utfärdad 2026-08-20, datum för ikraftträdande inte bestämt',
+      );
+    });
+
     it('only accepts in-force phrasing when a law is in force', () => {
       const text = 'Lagen som genomför löftet trädde i kraft den 1 juli 2026.';
       expect(hasLawInForce([law], today)).toBe(true);

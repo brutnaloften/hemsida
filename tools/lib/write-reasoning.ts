@@ -95,6 +95,17 @@ Bedömningen är i det här fallet satt till delvis uppfyllt: en lag (SFS) har b
   in_progress_law_in_force: `
 
 En lag (SFS) som hör till löftet har trätt i kraft på det angivna datumet. Beskriv vad den lagen täcker. Beskriv bara vad dokumenten visar och påstå inte att något fortfarande bereds eller pågår. Använd inte orden "anteckning" eller "lagtextutdrag". Nämn inget lagnummer.`,
+  // Every law behind the verdict is issued but has no in-force date: on an ended term it still
+  // counts (hemsida-29jr); the text must say the date is not set.
+  fulfilled_unset: `
+
+Bedömningen är i det här fallet satt till uppfyllt: en lag (SFS) har beslutats av riksdagen och utfärdats av regeringen och genomför löftet i sin helhet, men regeringen har inte bestämt när lagen ska träda i kraft. Mandatperioden är slut, och då räknas en utfärdad lag även utan datum för ikraftträdande. Beskriv vad lagen innebär och skriv att den utfärdades på det angivna datumet men att regeringen inte har bestämt när den ska träda i kraft ("Lagen som genomför löftet utfärdades den <datum>, men regeringen har inte bestämt när den ska träda i kraft"). Skriv aldrig att lagen har trätt i kraft, gäller eller träder i kraft ett visst datum. Nämn inget lagnummer.`,
+  partially_fulfilled_unset: `
+
+Bedömningen är i det här fallet satt till delvis uppfyllt: en lag (SFS) har beslutats av riksdagen och utfärdats av regeringen men genomför bara en del av löftet eller en svagare variant av det, och regeringen har inte bestämt när lagen ska träda i kraft. Mandatperioden är slut, och då räknas en utfärdad lag även utan datum för ikraftträdande. Beskriv vad lagen innebär, att den utfärdades på det angivna datumet men att regeringen inte har bestämt när den ska träda i kraft, och med hjälp av anteckningen vad lagen täcker av det som löftet gäller. Skriv aldrig att lagen har trätt i kraft, gäller eller träder i kraft ett visst datum. Påstå inte att något fortfarande bereds eller pågår. Säg aldrig att något täcker hela löftet eller löftet i sin helhet. Använd inte orden "anteckning" eller "lagtextutdrag". Nämn inget lagnummer.`,
+  in_progress_unset: `
+
+En lag (SFS) som hör till löftet är beslutad och utfärdades på det angivna datumet, men regeringen har inte bestämt när den ska träda i kraft. Skriv det. Skriv inte att den gäller, har trätt i kraft eller träder i kraft ett visst datum. Nämn inget lagnummer.`,
   in_progress: `
 
 En lag (SFS) som hör till löftet är beslutad och träder i kraft ett senare datum. Skriv att lagen är beslutad och att den träder i kraft på det angivna datumet. Skriv inte att den gäller eller har trätt i kraft. Nämn inget lagnummer.`,
@@ -143,6 +154,10 @@ Skriv inte vad dokumenten lämnar utanför eller inte tar upp ("nämns inte", "s
 /** A law judged to cover the promise fully, but below high confidence: the verdict stays in_progress. */
 const UNCONFIRMED_FULL_NOTE =
   ' Lagen verkar enligt dokumenten täcka löftet, men det är obekräftat, och därför står bedömningen kvar som pågående. Skriv att lagen verkar täcka löftet men att det är obekräftat. Skriv aldrig att den täcker hela löftet.';
+
+/** Another law behind the verdict has no in-force date (an ended term, hemsida-29jr). */
+const UNSET_LAW_NOTE =
+  ' En annan lag är beslutad och utfärdad, men regeringen har inte bestämt när den ska träda i kraft. Skriv det om den lagen, och skriv inte att den gäller, har trätt i kraft eller träder i kraft ett visst datum.';
 
 const FUTURE_LAW_NOTE =
   ' En annan lag är beslutad och träder i kraft senare; formuleringen "träder i kraft" gäller bara den lagen och du får inte skriva att den gäller.';
@@ -286,7 +301,11 @@ function reasoningInstructionsCore(
       NON_LEGISLATIVE_INSTRUCTIONS
     );
   }
-  const inForce = laws.some((i) => i.date <= today);
+  // A law with no in-force date (an ended term, hemsida-29jr) is neither in force nor ahead; with
+  // none such, `dated` is every law and the instructions are as before.
+  const unset = laws.filter((i) => i.inForceUnset);
+  const dated = laws.filter((i) => !i.inForceUnset);
+  const inForce = dated.some((i) => i.date <= today);
   // With a law in force, "ingen författning är kopplad till löftet" would contradict the evidence.
   let out =
     laws.length > 0
@@ -297,17 +316,23 @@ function reasoningInstructionsCore(
       : BASE_INSTRUCTIONS;
   if (items.some((i) => i.relevance === 'contradicts')) out += AGAINST_INSTRUCTIONS;
   if (verdict === 'fulfilled' || verdict === 'partially_fulfilled') {
+    if (dated.length === 0 && unset.length > 0) return out + LAW_INSTRUCTIONS[`${verdict}_unset`];
     // Only laws still ahead: the in-force wording is future tense. Otherwise the original text.
     out += LAW_INSTRUCTIONS[inForce ? verdict : `${verdict}_future`];
-    if (inForce && laws.some((i) => i.date > today)) out += FUTURE_LAW_NOTE;
+    if (inForce && dated.some((i) => i.date > today)) out += FUTURE_LAW_NOTE;
   } else if (inForce) {
     out += LAW_INSTRUCTIONS.in_progress_law_in_force;
-    if (laws.some((i) => i.date <= today && i.relevance === 'full')) out += UNCONFIRMED_FULL_NOTE;
-    if (laws.some((i) => i.date > today)) out += FUTURE_LAW_NOTE;
-  } else if (laws.length > 0) {
+    if (dated.some((i) => i.date <= today && i.relevance === 'full')) out += UNCONFIRMED_FULL_NOTE;
+    if (dated.some((i) => i.date > today)) out += FUTURE_LAW_NOTE;
+  } else if (dated.length > 0) {
     out += LAW_INSTRUCTIONS.in_progress;
-    if (laws.some((i) => i.relevance === 'full')) out += UNCONFIRMED_FULL_NOTE;
+    if (dated.some((i) => i.relevance === 'full')) out += UNCONFIRMED_FULL_NOTE;
+  } else if (unset.length > 0) {
+    out += LAW_INSTRUCTIONS.in_progress_unset;
+    if (unset.some((i) => i.relevance === 'full')) out += UNCONFIRMED_FULL_NOTE;
+    return out;
   }
+  if (unset.length > 0) out += UNSET_LAW_NOTE;
   return out;
 }
 
@@ -362,6 +387,11 @@ export interface ReasoningItem {
   stage?: 'definitive' | 'preparatory' | 'background';
   /** The judge's English note on what the document says (may be empty). */
   note: string;
+  /**
+   * An `sfs` item whose in-force date the government has not set (`in_force_unset`, counted only on
+   * an ended term, hemsida-29jr): `date` is the day it was issued, not an in-force date.
+   */
+  inForceUnset?: boolean;
 }
 
 const SOURCES_DIR = new URL('../../src/data/sources/', import.meta.url);
@@ -463,6 +493,7 @@ function dateLabel(i: ReasoningItem, today: string, unknownJan1 = false): string
   // The register dates some SOUs 1 January (a placeholder); an inquiry text must not repeat it.
   if (unknownJan1 && i.kind === 'sou' && /-01-01$/.test(i.date)) return 'okänt';
   if (i.kind !== 'sfs') return i.date;
+  if (i.inForceUnset) return `utfärdad ${i.date}, datum för ikraftträdande inte bestämt`;
   return `${i.date <= today ? 'trädde i kraft' : 'träder i kraft'} ${i.date}`;
 }
 
@@ -471,7 +502,7 @@ export function hasLawInForce(
   items: readonly ReasoningItem[],
   today: string = todayIso(),
 ): boolean {
-  return items.some((i) => i.kind === 'sfs' && i.date <= today);
+  return items.some((i) => i.kind === 'sfs' && !i.inForceUnset && i.date <= today);
 }
 
 /**

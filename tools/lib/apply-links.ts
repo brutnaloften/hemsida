@@ -23,7 +23,8 @@
  *    propositions in the evidence (`sfs.byProp`) become `sfs` evidence when the judge (or an override)
  *    gave them coverage full, partial or weaker (relevance `full` for full, otherwise `partial`, with
  *    the gap in `note`); a law with no judgement is not added, and neither is one without an in-force
- *    date (the schema needs a date). A law counts once it is issued (utfärdad): a law whose in-force
+ *    date (the schema needs a date), except on an ended term, where a law decided and issued in the
+ *    term counts from its issue date with `in_force_unset` (`countsUndated`, hemsida-29jr). A law counts once it is issued (utfärdad): a law whose in-force
  *    date is still in the future counts as fulfilling the promise, with the in-force date in the
  *    reasoning (future tense); the date does not gate the verdict. No law at all: `in_progress`.
  *    Pending work keeps `in_progress` too: another linked proposition (budget excluded) with no dated
@@ -84,7 +85,7 @@ import { z } from 'zod/v4';
 import type { EvalFile } from '../../src/schema/eval.ts';
 import { findDirOverride, type DirOverride } from './dir-overrides.ts';
 import { withRelevanceOverride, type RelevanceOverrides } from './link-overrides.ts';
-import { isBudgetBill, type PropDoc } from './sfs-law-text.ts';
+import { isBudgetBill, isCancelledAct, type PropDoc } from './sfs-law-text.ts';
 import {
   promiseSchema,
   isAnnualBudgetBillDesignation,
@@ -321,6 +322,13 @@ export interface SfsLawInfo {
   rskr?: readonly string[];
   /** Betänkanden (`2022/23:CU2`), read only when there is no rskr. */
   bets?: readonly string[];
+  /** The register's Omfattning; "utgår genom ..." marks an act cancelled before it took effect. */
+  omfattning?: string | null;
+  /**
+   * Issue date (utfärdad, YYYY-MM-DD) from the law's own text, for a law with no in-force date
+   * (`issuedDatesOfUndated`): on an ended term such a law counts from it (`countsUndated`).
+   */
+  issued?: string;
 }
 
 /**
@@ -346,7 +354,33 @@ export function decidedAfterTerm(
  * (docs/data-model.md, "Term-end finalisation").
  */
 export function termHasEnded(term: PromiseRecord['term'], today: string): boolean {
-  return today >= `${term.split('-')[1]}-10-01`;
+  return today >= termEndDate(term);
+}
+
+/** The first day after `term` (`2018-2022` -> `2022-10-01`), the boundary of `termHasEnded`. */
+export function termEndDate(term: PromiseRecord['term']): string {
+  return `${term.split('-')[1]}-10-01`;
+}
+
+/**
+ * Whether a law with no in-force date counts for a promise of an ended `term` (decision by Andreas
+ * 2026-12-27, hemsida-29jr): once the term is over, a law the Riksdag decided and the government
+ * issued within it counts even when the government has not set its in-force date, since nothing
+ * more is pending in that term. It needs a known issue date (`issued`) before the term's end, a
+ * decision within the term, and no cancellation in the register ("utgår genom", `isCancelledAct`).
+ * A running term keeps the rule that an undated law does not count.
+ */
+export function countsUndated(
+  law: Pick<SfsLawInfo, 'rskr' | 'bets' | 'omfattning' | 'issued'> & { ikraft?: string | null },
+  term: PromiseRecord['term'],
+): boolean {
+  return (
+    !law.ikraft &&
+    law.issued !== undefined &&
+    law.issued < termEndDate(term) &&
+    !decidedAfterTerm(law, term) &&
+    !isCancelledAct(law.omfattning)
+  );
 }
 
 /** Inputs for the SFS rules; `judgements` is keyed `<promise_id>::<law key>` (see `sfsJudgements`). */
@@ -604,8 +638,11 @@ export function mergeSfsResults<T extends { id: string }>(runs: readonly (readon
 
 interface SfsLinked {
   key: string;
+  /** `ikraft` is the in-force date, or the issue date when `inForceUnset`. */
   law: SfsLawInfo & { ikraft: string };
   judgement: SfsJudgement;
+  /** Counted on an ended term with no in-force date set (`countsUndated`); `ikraft` is the issue date. */
+  inForceUnset?: true;
 }
 
 interface SfsOutcome {
@@ -654,6 +691,18 @@ function sfsOutcome(
       // A per-promise date from an override wins over the register's (hemsida-g0xf).
       const ikraft = judgement.ikraft ?? law.ikraft;
       if (!ikraft) {
+        // On an ended term an issued law counts without an in-force date (hemsida-29jr).
+        if (ended && countsUndated(law, term)) {
+          if (!seen.has(key)) {
+            seen.set(key, {
+              key,
+              law: { ...law, ikraft: law.issued! },
+              judgement,
+              inForceUnset: true,
+            });
+          }
+          continue;
+        }
         undated++;
         continue;
       }
@@ -695,6 +744,7 @@ function sfsEvidence(l: SfsLinked): RiksdagEvidence {
     url: `https://svenskforfattningssamling.se/doc/${yyyy}${n}.html`,
     relevance: l.judgement.label === 'full' ? 'full' : 'partial',
     note: l.judgement.label === 'full' ? null : l.judgement.missing_sv || null,
+    ...(l.inForceUnset ? { in_force_unset: true as const } : {}),
   };
 }
 
@@ -814,9 +864,16 @@ function isMechanicalNoEvidence(promise: PromiseRecord, riksdag: readonly Riksda
 
 /** Placeholder sentences about the laws; write-reasoning replaces them with prose later. */
 function sfsReasoning(o: SfsOutcome, today: string): string {
-  const inForce = o.laws.filter((l) => l.law.ikraft <= today);
-  const future = o.laws.filter((l) => l.law.ikraft > today);
+  const dated = o.laws.filter((l) => !l.inForceUnset);
+  const unset = o.laws.filter((l) => l.inForceUnset);
+  const inForce = dated.filter((l) => l.law.ikraft <= today);
+  const future = dated.filter((l) => l.law.ikraft > today);
   const out: string[] = [];
+  if (unset.length > 0) {
+    out.push(
+      `${unset.length === 1 ? 'Lagen' : 'Lagarna'} ${sfsList(unset)} utfärdades ${[...new Set(unset.map((l) => l.law.ikraft))].join(', ')}, men regeringen har inte bestämt när ${unset.length === 1 ? 'den' : 'de'} ska träda i kraft.`,
+    );
+  }
   if (inForce.length > 0) {
     out.push(
       `${inForce.length === 1 ? 'Lagen' : 'Lagarna'} ${sfsList(inForce)} trädde i kraft ${[...new Set(inForce.map((l) => l.law.ikraft))].join(', ')}.`,

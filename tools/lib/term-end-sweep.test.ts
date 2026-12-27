@@ -264,6 +264,28 @@ describe('term-end finalisation (hemsida-7lus)', () => {
     expect(status('P9')).toBe('no_law');
   });
 
+  it('propStatusFrom counts an undated law issued within the term as enacted (hemsida-29jr)', () => {
+    const status = propStatusFrom(
+      {
+        laws: {
+          a: { ikraft: null, rskr: ['2025/26:437'], issued: '2026-08-20' },
+          b: { ikraft: null, rskr: ['2025/26:437'] },
+          c: {
+            ikraft: null,
+            rskr: ['2025/26:437'],
+            issued: '2026-08-20',
+            omfattning: 'utgår genom 2027:1',
+          },
+        },
+        byProp: { P1: ['a'], P2: ['b'], P3: ['c'] },
+      },
+      '2022-2026',
+    );
+    expect(status('P1')).toBe('enacted');
+    expect(status('P2')).toBe('late');
+    expect(status('P3')).toBe('late');
+  });
+
   it('applyVerdict writes expired for the new action', () => {
     const p = promise('in_progress', [bet(), ev('dir')], {}, 'Ett direktiv finns.');
     const item = classify(p, ctx({}))!;
