@@ -196,7 +196,7 @@ describe('shares and share text', () => {
     const counts = verdictCounts([p('fulfilled')]);
     const base = { party: 'M', term: '2022-2026', total: 1, counts, dataDate: '2026-12-21' };
     expect(shareText({ ...base, ended: true })).toBe(
-      'Moderaterna hade 1 vallöfte under mandatperioden 2022-2026: 1 uppfyllt. Bedömningarna är gjorda av en AI-modell och inte granskade av en människa. Källa: Brutna Löften, 21 december 2026.',
+      'Moderaterna hade 1 vallöfte under mandatperioden 2022-2026: 1 uppfyllt. Bedömningarna är gjorda av en AI-modell eller efter fasta regler och inte granskade av en människa. Källa: Brutna Löften, 21 december 2026.',
     );
     expect(shareText({ ...base, ended: false })).toContain(
       'Mandatperioden pågår, så siffrorna kan fortfarande ändras.',
