@@ -129,6 +129,10 @@
         {
           "key": "planned-not-decided",
           "must_flag": "Same as review-box-b."
+        },
+        {
+          "key": "modellversion",
+          "must_flag": "Same as review-box-a."
         }
       ]
     }
