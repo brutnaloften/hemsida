@@ -22,6 +22,19 @@ describe('formatBudgetChange', () => {
     const c = formatBudgetChange({ ...base, amounts: { before: 200, after: 150 } });
     expect(c.delta).toBe('−50 mnkr, nominellt');
   });
+  it('gives the KPI-adjusted change beside the nominal one', () => {
+    // val2022-sd Energiforskning: a nominal rise that is a fall after inflation.
+    const c = formatBudgetChange({ ...base, amounts: { before: 1469.7, after: 1590.6 } });
+    expect(c.realContext).toBe(
+      'Justerat för inflation (KPI) är förändringen −3,7 procent, jämfört med +8,2 procent nominellt.',
+    );
+  });
+  it('gives no KPI-adjusted change from a zero baseline or for a year without KPI', () => {
+    expect(
+      formatBudgetChange({ ...base, amounts: { before: 0, after: 5 } }).realContext,
+    ).toBeNull();
+    expect(formatBudgetChange({ ...base, years: { from: 2022, to: 2099 } }).realContext).toBeNull();
+  });
 });
 
 describe('formatFigureAmount', () => {
