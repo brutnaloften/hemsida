@@ -34,6 +34,7 @@ import {
 } from './lib/sfs-bet-check.ts';
 import {
   applySfsSupplements,
+  applyStartOrdinances,
   collectSearchHits,
   matchingLaws,
   mergeLaw,
@@ -46,6 +47,7 @@ import {
   sfsStoreSchema,
   sfsPropCorrectionsSchema,
   sfsSupplementsSchema,
+  startOrdinances,
   unsourcedNeighbours,
   type BasedEntry,
   type RegisterPage,
@@ -279,6 +281,23 @@ for (const [key, law] of Object.entries(laws)) {
   const date = existsSync(file) ? repealDateFromText(readFileSync(file, 'utf8')) : null;
   if (date) laws[key] = { ...law, ikraft: date };
   else undatedRepeals.push(`${law.sfs}${existsSync(file) ? ' (no date in text)' : ''}`);
+}
+
+// The government sets the start of a law that "träder i kraft den dag som regeringen bestämmer" by a
+// separate ikraftträdandeförordning, which the register lists as its own entry on the base act's page
+// and never copies into the law's Ikraft (hemsida-29jr). Record it, and take its date when it covers
+// the whole law, so no law is shown as having an unset start that the government has in fact set.
+{
+  const before = Object.values(laws).filter((l) => !l.ikraft).length;
+  Object.assign(laws, applyStartOrdinances(laws, startOrdinances(registerEntries)));
+  const set = Object.values(laws).filter((l) => l.start_set_by?.length);
+  console.log(
+    `${set.length} of ${before} laws without Ikraft have an ikraftträdandeförordning ` +
+      `(${set.filter((l) => l.ikraft).length} dated from it)` +
+      (set.length
+        ? ': ' + set.map((l) => `${l.sfs} <- ${l.start_set_by!.join(', ')}`).join('; ')
+        : ''),
+  );
 }
 
 // A law that cites several store propositions is reachable from each of them.

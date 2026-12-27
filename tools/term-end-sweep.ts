@@ -43,6 +43,7 @@ import { termHasEnded, type SfsOverride } from './lib/apply-links.ts';
 import { hasVilandeDecision, isBetDecided, propsHandledBy } from './lib/decided-by.ts';
 import { writeJsonAtomic } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
+import { issuedDatesOfUndated } from './lib/sfs-law-text.ts';
 import type { PromiseRecord } from './lib/schema.ts';
 import { loadJson } from './lib/json.ts';
 import {
@@ -136,10 +137,24 @@ function sweepContext(): SweepContext | undefined {
     }
     return decisions.get(dokId);
   };
+  // An undated law issued within the term counts as enacted (hemsida-29jr): its issue date comes
+  // from its cached text (fetch-sfs-text).
+  const sfsTextDir = resolve(outDir, 'sfs-text');
+  const issued = issuedDatesOfUndated(store.laws, (key) => {
+    const file = resolve(sfsTextDir, `${key}.txt`);
+    return existsSync(file) ? readFileSync(file, 'utf-8') : null;
+  });
+  const laws = Object.fromEntries(
+    Object.entries(store.laws).map(([key, law]) => [
+      key,
+      issued[key] ? { ...law, issued: issued[key] } : law,
+    ]),
+  );
   return {
     propStatus: propStatusFrom(
-      { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
+      { laws, byProp: applySfsPropCorrections(store, corrections) },
       term,
+      termHasEnded(term as PromiseRecord['term'], date),
     ),
     betDecision,
   };

@@ -186,6 +186,12 @@ const riksdagEvidenceSchema = z
       .strict()
       .optional(),
     figures: z.array(evidenceFigureSchema).optional(),
+    /**
+     * Only on `sfs`: the government has not set the law's in-force date, and `date` is the day the
+     * law was issued (utfärdad) instead. Counted only on an ended term (docs/data-model.md,
+     * "Term-end finalisation", hemsida-29jr).
+     */
+    in_force_unset: z.literal(true).optional(),
   })
   // Strict like the other evidence kinds: a field of another kind (an agreement `outcome`, a budget
   // `amounts`) is rejected rather than silently dropped.
@@ -203,6 +209,13 @@ const riksdagEvidenceSchema = z
         code: 'custom',
         path: ['figures'],
         message: 'figures are only allowed on kind bet or prop',
+      });
+    }
+    if (e.in_force_unset !== undefined && e.kind !== 'sfs') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['in_force_unset'],
+        message: 'in_force_unset is only allowed on kind sfs',
       });
     }
     if (e.votes !== undefined && e.kind !== 'bet') {

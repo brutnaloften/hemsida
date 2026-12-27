@@ -3,6 +3,10 @@ import {
   CUT_MARKER,
   excerptLawText,
   isBudgetBill,
+  isCancelledAct,
+  issuedDatesOfUndated,
+  issuedOn,
+  startLeftToGovernment,
   isRepealOnly,
   keywordHits,
   lawCandidates,
@@ -361,5 +365,56 @@ describe('repeal-only acts (hemsida-8xp4)', () => {
       ),
     ).toBeNull();
     expect(repealDateFromText('Denna lag träder i kraft den 1 januari 2024.')).toBeNull();
+  });
+});
+
+describe('issue dates of undated laws (hemsida-29jr)', () => {
+  it('reads "Utfärdad den" from the law text', () => {
+    expect(issuedOn('Lag om ändring i brottsbalken Utfärdad den 20 augusti 2026 Enligt')).toBe(
+      '2026-08-20',
+    );
+    expect(issuedOn('ingen sådan rad')).toBeUndefined();
+  });
+
+  it('knows a law whose start the government decides', () => {
+    expect(
+      startLeftToGovernment('1. Denna lag träder i kraft den dag som regeringen bestämmer.'),
+    ).toBe(true);
+    expect(startLeftToGovernment('ska upphöra att gälla den dag regeringen bestämmer')).toBe(true);
+    expect(startLeftToGovernment('Denna lag träder i kraft den 1 juli 2023.')).toBe(false);
+  });
+
+  it('knows a cancelled act from its Omfattning', () => {
+    expect(isCancelledAct('utgår genom 2021:1245')).toBe(true);
+    expect(isCancelledAct('ändr. 1 kap. 3 §')).toBe(false);
+    expect(isCancelledAct(null)).toBe(false);
+  });
+
+  it('dates only undated laws whose text has an issue date', () => {
+    const gov = 'Denna lag träder i kraft den dag som rege- ringen bestämmer.';
+    const texts: Record<string, string> = {
+      a: `Utfärdad den 1 december 2022 ${gov}`,
+      b: `Utfärdad den 2 december 2022 ${gov}`,
+      c: `ingen rad ${gov}`,
+      // An amendment of an amending act follows that act: not a law whose start is unset.
+      d: 'Utfärdad den 3 december 2022 i stället för lydelsen enligt lagen (2022:887)',
+      e: `Utfärdad den 4 december 2022 ${gov}`,
+      f: `Utfärdad den 5 december 2022 ${gov}`,
+    };
+    expect(
+      issuedDatesOfUndated(
+        {
+          a: { ikraft: null, omfattning: 'ändr. 2 §' },
+          b: { ikraft: '2023-01-01', omfattning: null },
+          c: { ikraft: null, omfattning: null },
+          d: { ikraft: null, omfattning: null },
+          // The government has set its start by an ikraftträdandeförordning.
+          e: { ikraft: null, omfattning: 'upph.', start_set_by: ['2023:5'] },
+          // It rewrites another act's in-force provision and quotes that act's start rule.
+          f: { ikraft: null, omfattning: 'ändr. p 1 ikrafttr. till 2022:394' },
+        },
+        (k) => texts[k] ?? null,
+      ),
+    ).toEqual({ a: '2022-12-01' });
   });
 });

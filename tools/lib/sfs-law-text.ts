@@ -392,3 +392,60 @@ export function repealDateFromText(text: string): string | null {
   }
   return dates.sort()[0] ?? null;
 }
+
+/** The issue date of a law from its text ("Utfärdad den 19 november 2026"), ISO, or undefined. */
+export function issuedOn(text: string): string | undefined {
+  const m = /Utfärdad\s+den\s+(\d{1,2})\s+(\p{L}+)\s+(\d{4})/iu.exec(text);
+  if (!m) return undefined;
+  const month = MONTHS.indexOf(m[2]!.toLocaleLowerCase('sv'));
+  const day = Number(m[1]);
+  if (month < 0 || day < 1 || day > 31) return undefined;
+  return iso(Number(m[3]), month + 1, day);
+}
+
+/**
+ * Whether the register says the act was cancelled before it entered into force: its Omfattning is
+ * replaced by "utgår genom 2021:1245" (SFS 2020:1241). Such an act never applies, so it never
+ * delivers a promise, dated or not (hemsida-29jr).
+ */
+export function isCancelledAct(omfattning: string | null | undefined): boolean {
+  return /(?<!\p{L})utgår genom(?!\p{L})/iu.test(omfattning ?? '');
+}
+
+/**
+ * Whether a law's own text leaves its start to the government: "Denna lag träder i kraft den dag som
+ * regeringen bestämmer" (or, for a repeal, "ska upphöra att gälla den dag som regeringen bestämmer").
+ * An undated law without it is something else: usually an amendment of a not yet applying amending
+ * act ("i stället för lydelsen enligt lagen (2022:887)"), which applies with that act, or a date the
+ * register missed; those are not laws whose in-force date is unset.
+ */
+export function startLeftToGovernment(text: string): boolean {
+  const t = text.replace(/(\p{L})- (\p{L})/gu, '$1$2').replace(/\s+/g, ' ');
+  return /(?:träder i kraft|upphöra att gälla) den dag (?:som )?regeringen bestämmer/i.test(t);
+}
+
+/**
+ * The issue dates of the undated laws in `laws` (no Ikraft in the register) whose start the
+ * government decides (`startLeftToGovernment`), read from their cached text (`readText(key)`, null
+ * when not cached), keyed by store key. On an ended term such a law counts for the verdict from its
+ * issue date (docs/data-model.md, "Term-end finalisation", hemsida-29jr), so the date has to be
+ * known; a law with no cached text, no "Utfärdad den" in it, or another reason for having no date is
+ * left out, and so is a law whose start an ikraftträdandeförordning has set (`start_set_by`), or one
+ * that only rewrites another act's in-force provision.
+ */
+export function issuedDatesOfUndated(
+  laws: Readonly<Record<string, Pick<SfsLaw, 'ikraft' | 'omfattning' | 'start_set_by'>>>,
+  readText: (key: string) => string | null,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, law] of Object.entries(laws)) {
+    if (law.ikraft || law.start_set_by?.length) continue;
+    // An act that rewrites another act's in-force provision ("ändr. p 1 ikrafttr. till 2022:394")
+    // quotes that act's "träder i kraft den dag som regeringen bestämmer", not its own start.
+    if (/ikraf+t*r\S*\s+till\b/i.test(law.omfattning ?? '')) continue;
+    const text = readText(key);
+    const date = text && startLeftToGovernment(text) ? issuedOn(text) : undefined;
+    if (date) out[key] = date;
+  }
+  return out;
+}

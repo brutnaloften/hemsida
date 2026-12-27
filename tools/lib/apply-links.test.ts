@@ -6,6 +6,8 @@ import {
   applyLinksIncremental,
   decidedAfterTerm,
   termHasEnded,
+  countsUndated,
+  type SfsLawInfo,
   designationOf,
   evidenceFor,
   explainApplyLinksNoChange,
@@ -1153,6 +1155,70 @@ describe('applyLinks with SFS', () => {
 
     it('a proposition with no law at all still gives in_progress, not a law verdict', () => {
       expect(run(sfsFor({}, {}), [pair('P2')], base, ended)!.verdict.value).toBe('in_progress');
+    });
+
+    describe('a law with no in-force date (hemsida-29jr)', () => {
+      const issuedLaw = (extra: Partial<SfsLawInfo> = {}): SfsInput => {
+        const sfs = sfsFor({ P1: ['sfs-2026-200'] }, { 'sfs-2026-200': ['full', 'high'] });
+        return {
+          ...sfs,
+          laws: {
+            ...sfs.laws,
+            'sfs-2026-200': {
+              ...laws['sfs-2026-200'],
+              rskr: ['2025/26:437'],
+              issued: '2026-08-20',
+              ...extra,
+            },
+          },
+        };
+      };
+
+      it('counts from its issue date on an ended term, marked in_force_unset', () => {
+        const r = run(issuedLaw(), [pair('P1')], base, ended)!;
+        expect(r.verdict.value).toBe('fulfilled');
+        const [law] = r.evidence.filter((e) => e.kind === 'sfs');
+        expect(law).toMatchObject({ date: '2026-08-20', in_force_unset: true });
+        expect(r.verdict.reasoning).toContain('utfärdades 2026-08-20');
+        expect(r.verdict.reasoning).toContain('inte bestämt när den ska träda i kraft');
+        expect(r.verdict.reasoning).not.toContain('trädde i kraft');
+        valid(r);
+      });
+
+      it('does not count while the term runs', () => {
+        const r = run(issuedLaw(), [pair('P1')], base, today)!;
+        expect(r.verdict.value).toBe('in_progress');
+        expect(sfsOf(r)).toHaveLength(0);
+      });
+
+      it('does not count without an issue date, when issued after the term, decided after it, or cancelled', () => {
+        for (const extra of [
+          { issued: undefined },
+          { issued: '2026-10-02' },
+          { rskr: ['2026/27:12'] },
+          { omfattning: 'utgår genom 2027:10' },
+        ]) {
+          const r = run(issuedLaw(extra), [pair('P1')], base, ended)!;
+          expect(r.verdict.value).toBe('in_progress');
+          expect(sfsOf(r)).toHaveLength(0);
+        }
+      });
+
+      it('countsUndated never applies to a dated law', () => {
+        expect(countsUndated({ ikraft: '2026-07-01', issued: '2026-06-01' }, '2022-2026')).toBe(
+          false,
+        );
+        expect(countsUndated({ ikraft: null, issued: '2026-06-01' }, '2022-2026')).toBe(true);
+      });
+
+      it('countsUndated refuses a law whose start an ikraftträdandeförordning has set', () => {
+        expect(
+          countsUndated(
+            { ikraft: null, issued: '2026-06-01', start_set_by: ['2026:2000'] },
+            '2022-2026',
+          ),
+        ).toBe(false);
+      });
     });
   });
 

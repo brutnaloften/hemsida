@@ -252,6 +252,12 @@ export const sfsLawSchema = z.object({
   bets: z.array(z.string()),
   rskr: z.array(z.string()),
   url: z.string(),
+  /**
+   * Ikraftträdandeförordningar that set this law's start (`startOrdinances`): the register lists
+   * such an ordinance as its own entry and never fills in the law's Ikraft. Recorded only for a law
+   * with no Ikraft of its own; `ikraft` then holds the ordinance's date when it covers the whole law.
+   */
+  start_set_by: z.array(z.string()).optional(),
 });
 export type SfsLaw = z.infer<typeof sfsLawSchema>;
 
@@ -428,5 +434,81 @@ export function mergeLaw(a: SfsLaw, b: SfsLaw): SfsLaw {
     props: union(main.props, other.props),
     bets: union(main.bets, other.bets),
     rskr: union(main.rskr, other.rskr),
+    ...(main.start_set_by || other.start_set_by
+      ? { start_set_by: union(main.start_set_by ?? [], other.start_set_by ?? []) }
+      : {}),
   };
+}
+
+/** An ikraftträdandeförordning: the act that sets another act's start, and the date it gives. */
+export interface StartOrdinance {
+  sfs: string;
+  ikraft: string | null;
+  /** False when it starts only part of the law, or only towards some states ("såvitt avser ..."). */
+  whole: boolean;
+}
+
+const ORDINANCE_OMFATTNING = /^ikraf+t*r/i;
+
+/**
+ * The laws whose start the government has set by an ikraftträdandeförordning, from register
+ * entries (`Förordning (2025:54) om ikraftträdande av lagen (2024:1313) ...`, Omfattning
+ * `ikrafttr.` or `ikrafttr. av 2024:1313`; the register's spelling varies, `ikraftr.`, `ikrafftr.`).
+ * The target is every SFS number in the Omfattning, else the first in the title after
+ * "ikraftträdande", else the page's base act. An ordinance amending another ordinance ("ändr. av")
+ * or cancelled ("utgår") sets nothing. Keyed by the target's SFS number.
+ */
+export function startOrdinances(entries: readonly BasedEntry[]): Map<string, StartOrdinance[]> {
+  const out = new Map<string, StartOrdinance[]>();
+  for (const e of entries) {
+    const om = e.omfattning ?? '';
+    const byTitle = /^Förordning \(\d{4}:\d+\) om ikraf+t?trädande/i.test(e.title);
+    if (!ORDINANCE_OMFATTNING.test(om) && !(byTitle && !om)) continue;
+    if (/utgår/i.test(om)) continue;
+    let targets = [...om.matchAll(/\d{4}:\d+/g)].map((m) => m[0]);
+    if (targets.length === 0) {
+      const after = e.title.slice(e.title.search(/ikraf+t?trädande/i));
+      const first = /\((\d{4}:\d+)\)/.exec(after)?.[1];
+      targets = [first ?? e.base_sfs];
+    }
+    const rest = om.replace(ORDINANCE_OMFATTNING, '').replace(/^\S*/, '').trim();
+    const whole =
+      /^(?:av\s+)?(?:\d{4}:\d+(?:\s*(?:,|och)\s*)?)*$/i.test(rest) &&
+      !/i förhållande till|såvitt avser/i.test(e.title);
+    for (const t of targets) {
+      if (t === e.sfs) continue;
+      const list = out.get(t) ?? [];
+      if (!list.some((o) => o.sfs === e.sfs)) list.push({ sfs: e.sfs, ikraft: e.ikraft, whole });
+      out.set(t, list);
+    }
+  }
+  return out;
+}
+
+/**
+ * Record the ikraftträdandeförordningar on the laws with no Ikraft (`start_set_by`), and date such a
+ * law from the earliest dated ordinance that covers all of it. A law whose start is set only in part,
+ * or by an ordinance the register gives no date, keeps `ikraft: null` but has `start_set_by`, so
+ * nothing calls its in-force date unset (hemsida-29jr). Returns new laws.
+ */
+export function applyStartOrdinances(
+  laws: Readonly<Record<string, SfsLaw>>,
+  ordinances: ReadonlyMap<string, readonly StartOrdinance[]>,
+): Record<string, SfsLaw> {
+  const out: Record<string, SfsLaw> = { ...laws };
+  for (const [key, law] of Object.entries(laws)) {
+    if (law.ikraft) continue;
+    const found = ordinances.get(law.sfs);
+    if (!found?.length) continue;
+    const dated = found
+      .filter((o) => o.whole && o.ikraft)
+      .map((o) => o.ikraft!)
+      .sort();
+    out[key] = {
+      ...law,
+      ikraft: dated[0] ?? null,
+      start_set_by: [...new Set([...(law.start_set_by ?? []), ...found.map((o) => o.sfs)])],
+    };
+  }
+  return out;
 }
