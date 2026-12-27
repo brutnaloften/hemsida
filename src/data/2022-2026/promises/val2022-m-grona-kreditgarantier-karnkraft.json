@@ -17,15 +17,21 @@
   "committee": "NU",
   "keywords": ["kreditgarantier", "kärnkraft", "finansiering", "gröna garantier"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen biföll i december 2023 budgeten för energi, som tillstyrker kreditgarantier för ny kärnkraft med generösare villkor än dagens gröna garantier. Regeringen lade i mars 2025 fram ett förslag om statligt stöd till ny kärnkraft genom statliga lån och dubbelriktade differenskontrakt. Riksdagen biföll det i maj 2025. Stödet ska underlätta finansieringen.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen bemyndigade i december 2023 regeringen att ställa ut kreditgarantier för lån till investeringar i ny kärnkraft på högst 400 miljarder kronor, och förnyade bemyndigandet i december 2024. Garantierna är särskilda för kärnkraft och har mer generösa villkor än de gröna kreditgarantierna. Staten underlättar därmed finansieringen på det sätt löftet gäller. Riksdagen beslutade dessutom i maj 2025 om statliga lån till ny kärnkraft.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen biföll i december 2023 budgeten för energi, som tillstyrker kreditgarantier för ny kärnkraft med generösare villkor än dagens gröna garantier. Regeringen lade i mars 2025 fram ett förslag om statligt stöd till ny kärnkraft genom statliga lån och dubbelriktade differenskontrakt. Riksdagen biföll det i maj 2025. Stödet ska underlätta finansieringen.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -46,7 +52,22 @@
       "date": "2023-12-08",
       "url": "https://data.riksdagen.se/dokument/HB01NU3.html",
       "relevance": "full",
-      "note": null
+      "note": "Riksdagen bemyndigar regeringen att ställa ut kreditgarantier på högst 400 miljarder kronor för lån till ny kärnkraft.",
+      "budget_decision": {
+        "promise_quote": "Gröna kreditgarantier ska införas för ny kärnkraft så att staten underlättar finansieringen",
+        "decision_quote": "under 2024 ställa ut kreditgarantier för lån till investeringar i ny kärnkraft som uppgår till högst 400 000 000 000 kronor",
+        "covers": "whole"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01NU3",
+      "designation": "Bet. 2024/25:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2024-12-09",
+      "url": "https://data.riksdagen.se/dokument/HC01NU3.html",
+      "relevance": "full",
+      "note": "Riksdagen förnyar bemyndigandet för 2025, på högst 400 miljarder kronor."
     },
     {
       "kind": "prop",

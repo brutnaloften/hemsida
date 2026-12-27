@@ -164,6 +164,29 @@ export const evidenceFigureSchema = z
   })
   .strict();
 
+/**
+ * A Riksdag budget decision that demonstrably delivers a `budget` promise, or part of it
+ * (docs/data-model.md, "Budget decisions"). Set by hand on the `bet` entry after reading the
+ * betänkande.
+ */
+export const budgetDecisionSchema = z
+  .object({
+    /** Verbatim words of the promise (title, description or source quote) the money is for. */
+    promise_quote: z.string().min(1),
+    /** Verbatim words of the betänkande that state the money and what it is for. */
+    decision_quote: z.string().regex(/\d/, 'the decision quote must state an amount or a year'),
+    /**
+     * `whole`: the decision delivers every commitment in the promise. `money`: it delivers the
+     * money part and the laws in `rest` deliver the others. `part`: something is not shown.
+     */
+    covers: z.enum(['whole', 'money', 'part']),
+    rest: z
+      .array(z.string().regex(/^SFS \d{4}:\d+$/))
+      .min(1)
+      .optional(),
+  })
+  .strict();
+
 const riksdagEvidenceSchema = z
   .object({
     kind: z.enum(EVIDENCE_KINDS),
@@ -186,6 +209,8 @@ const riksdagEvidenceSchema = z
       .strict()
       .optional(),
     figures: z.array(evidenceFigureSchema).optional(),
+    /** Only on `bet`: this budget decision delivers (part of) a `budget` promise. */
+    budget_decision: budgetDecisionSchema.optional(),
     /**
      * Only on `sfs`: the government has not set the law's in-force date, and `date` is the day the
      * law was issued (utfärdad) instead. Counted only on an ended term (docs/data-model.md,
@@ -210,6 +235,18 @@ const riksdagEvidenceSchema = z
         path: ['figures'],
         message: 'figures are only allowed on kind bet or prop',
       });
+    }
+    if (e.budget_decision !== undefined) {
+      const d = e.budget_decision;
+      const issue = (message: string) =>
+        ctx.addIssue({ code: 'custom', path: ['budget_decision'], message });
+      if (e.kind !== 'bet') issue('budget_decision is only allowed on kind bet');
+      if (e.relevance === 'contradicts') {
+        issue('budget_decision is not allowed on a contradicts entry');
+      }
+      if ((d.covers === 'money') !== (d.rest !== undefined)) {
+        issue('budget_decision lists rest if and only if covers is money');
+      }
     }
     if (e.in_force_unset !== undefined && e.kind !== 'sfs') {
       ctx.addIssue({
@@ -535,6 +572,8 @@ function citesDesignation(text: string, designation: string): boolean {
  * `agreement` evidence never qualifies; `budget` evidence only through the budget verdict rule;
  * `statistic` evidence only through the statistic verdict rule. An opposition-only inquiry promise
  * may also be judged on the party's own motion (`mot`), as an opposition-only budget promise is.
+ * `fulfilled` through a law needs an `sfs` entry judged `full`; a `budget` promise may instead rest on
+ * a `budget_decision`, alone or with the laws it names.
  * See "Verdict" in docs/data-model.md.
  */
 function checkVerdictEvidence(
@@ -548,6 +587,9 @@ function checkVerdictEvidence(
     committee?: string | undefined;
     keywords: string[];
     negative?: true | undefined;
+    title: string;
+    description: string;
+    source: { quote?: string | undefined };
   },
   ctx: z.core.$RefinementCtx,
 ): void {
@@ -600,6 +642,16 @@ function checkVerdictEvidence(
         ),
     );
   const budgetOutcome = anchored && tiered.some((e) => e.tier === 'outcome');
+  // Budget decision rule (hemsida-frhr, hemsida-j7be): a budget betänkande marked as delivering the
+  // promise qualifies it, alone or together with the laws that deliver the rest of it.
+  const decisions = budgetJudgeable
+    ? riksdag.flatMap((e) => (e.budget_decision ? [e.budget_decision] : []))
+    : [];
+  const laws = new Set(riksdag.filter((e) => e.kind === 'sfs').map((e) => e.designation));
+  const decisionWhole = decisions.some(
+    (d) =>
+      d.covers === 'whole' || (d.covers === 'money' && d.rest?.every((r) => laws.has(r)) === true),
+  );
   // An opposition-only budget promise is judged on the party's own act: a motion (its budget
   // alternative) that proposes the money. `fulfilled` needs a motion judged to cover all of it.
   // The same holds for an opposition-only inquiry promise (hemsida-89cr): the party cannot appoint
@@ -656,6 +708,7 @@ function checkVerdictEvidence(
     value === 'in_progress' &&
     !riksdag.some((e) => PLANNING_KINDS.includes(e.kind)) &&
     !(anchored && tiered.length > 0) &&
+    decisions.length === 0 &&
     ownAct.length === 0
   ) {
     fail(
@@ -711,7 +764,11 @@ function checkVerdictEvidence(
         );
       }
     } else if (
-      !riksdag.some((e) => e.kind === 'sfs') &&
+      // A law judged `partial` can show part of a promise is delivered, never all of it.
+      !riksdag.some(
+        (e) => e.kind === 'sfs' && (value === 'partially_fulfilled' || e.relevance === 'full'),
+      ) &&
+      !(value === 'partially_fulfilled' ? decisions.length > 0 : decisionWhole) &&
       // An other_action promise asks for an act that is not a law: a treaty accession approved by a
       // Riksdag betänkande, or a national strategy delivered as a regeringsskrivelse. When that
       // document is the act promised, a bet or skr entry judged `full` makes it fulfilled. Never
@@ -734,7 +791,7 @@ function checkVerdictEvidence(
       // An issued law is enough, including one whose in-force date (the sfs date) is still ahead:
       // the government's part is done once the law is adopted. Agreement and budget evidence do not count.
       fail(
-        `verdict ${value} requires Riksdag evidence of kind sfs (an issued law, in force or not yet; agreement and budget evidence do not count), or, for an other_action promise, a bet or skr entry with relevance full that is the act promised (fulfilled only), or, for a budget promise by a government or support party, an outcome-tier budget entry plus a prop or bet, or, for an opposition-only budget promise, a mot entry (the party's own motion)${value === 'fulfilled' ? ' (fulfilled: the outcome or mot entry must have relevance full)' : ''}`,
+        `verdict ${value} requires Riksdag evidence of kind sfs (an issued law, in force or not yet, with relevance full for fulfilled; agreement and budget evidence do not count), or, for a budget promise by a government or support party, a bet with a budget_decision (fulfilled: covers whole, or covers money with every law in rest among the sfs evidence), or, for an other_action promise, a bet or skr entry with relevance full that is the act promised (fulfilled only), or, for a budget promise by a government or support party, an outcome-tier budget entry plus a prop or bet, or, for an opposition-only budget promise, a mot entry (the party's own motion)${value === 'fulfilled' ? ' (fulfilled: the outcome or mot entry must have relevance full)' : ''}`,
       );
     }
   }
@@ -860,6 +917,17 @@ export const promiseSchema = z
           path: ['evidence', i, 'kind'],
           message: 'statistic evidence is only allowed on an outcome promise',
         });
+      }
+    });
+    p.evidence.forEach((e, i) => {
+      if (!('budget_decision' in e) || !e.budget_decision) return;
+      const issue = (message: string) =>
+        ctx.addIssue({ code: 'custom', path: ['evidence', i, 'budget_decision'], message });
+      if (p.type !== 'budget') issue('budget_decision is only allowed on a budget promise');
+      const quote = e.budget_decision.promise_quote.toLowerCase();
+      const texts = [p.title, p.description, p.source.quote ?? ''];
+      if (!texts.some((t) => t.toLowerCase().includes(quote))) {
+        issue('promise_quote must be quoted from the title, description or source quote');
       }
     });
     checkVerdictEvidence(p, ctx);

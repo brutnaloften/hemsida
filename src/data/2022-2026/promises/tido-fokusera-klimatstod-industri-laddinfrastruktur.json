@@ -26,15 +26,21 @@
     "klimatinvesteringar"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för miljö- och naturvård, med mer pengar till Industriklivet och Klimatklivet (laddinfrastruktur). Ett beslut i december 2023 pekade ut Industriklivet och laddning för tunga fordon. Regeringen föreslog i april 2025 att drygt 2,1 miljarder kronor flyttas till Industriklivet, och riksdagen beslutade om vårändringsbudgeten i juni 2025. De två sista dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "I budgeten för 2023 skrev regeringen att den hade sett över budgeten för att rikta statens insatser mot industrins omställning och laddinfrastrukturen. Riksdagen biföll förslaget i december 2022. Beslutet ger mer pengar till Industriklivet, ökar Klimatklivet med 400 miljoner kronor och satsar på laddinfrastruktur.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2022 om budgeten för miljö- och naturvård, med mer pengar till Industriklivet och Klimatklivet (laddinfrastruktur). Ett beslut i december 2023 pekade ut Industriklivet och laddning för tunga fordon. Regeringen föreslog i april 2025 att drygt 2,1 miljarder kronor flyttas till Industriklivet, och riksdagen beslutade om vårändringsbudgeten i juni 2025. De två sista dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -47,7 +53,12 @@
       "date": "2022-12-15",
       "url": "https://data.riksdagen.se/dokument/HA01MJU1.html",
       "relevance": "full",
-      "note": null
+      "note": "Regeringen redovisar att budgeten har setts över för att rikta insatserna mot industrins omställning och laddinfrastrukturen. Utskottet välkomnar översynen.",
+      "budget_decision": {
+        "promise_quote": "Budgeten ses över i relevanta delar för att fokusera medlen på de stöd som har störst påverkan på utsläppsminskningen: industrins omställning och laddinfrastrukturen",
+        "decision_quote": "Regeringen ökar Klimatklivet med 400 miljoner kronor (anslaget 1:16)",
+        "covers": "whole"
+      }
     },
     {
       "kind": "bet",

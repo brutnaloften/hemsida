@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["sociala team", "utsatta skolor", "elevhälsa", "förebyggande", "unga på glid"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog inom anslaget 1:5 Utveckling av skolväsendet 75 mn kr för 2023 och 250 mn kr per år 2024 och 2025 till sociala team, och riksdagen anvisade beloppen (Bet. 2022/23:UbU1). Från 2024 flyttades 125 mn kr per år till socialtjänsten (anslaget 4:7), och statsbidraget för skolsociala team förlängdes och förstärktes i budgeten för 2025. Utfallet redovisas för hela anslaget 1:5, som rymmer många satsningar: nominellt 4 513 mn kr 2022 och 5 237 mn kr 2025. Hur mycket som gick till sociala team på utsatta skolor mäts i andra uppgifter, därför bedöms löftet som pågående.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i december 2022 om 75 miljoner kronor för 2023 till sociala team i skolan. Beloppen för 2024 och 2025 delades senare mellan skolan och socialtjänsten, och i december 2024 förlängde och förstärkte riksdagen statsbidraget för skolsociala team. Besluten ger pengar till sociala team. Löftet gäller utsatta skolor, och dokumenten pekar inte ut dem, därför räknas det som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog inom anslaget 1:5 Utveckling av skolväsendet 75 mn kr för 2023 och 250 mn kr per år 2024 och 2025 till sociala team, och riksdagen anvisade beloppen (Bet. 2022/23:UbU1). Från 2024 flyttades 125 mn kr per år till socialtjänsten (anslaget 4:7), och statsbidraget för skolsociala team förlängdes och förstärktes i budgeten för 2025. Utfallet redovisas för hela anslaget 1:5, som rymmer många satsningar: nominellt 4 513 mn kr 2022 och 5 237 mn kr 2025. Hur mycket som gick till sociala team på utsatta skolor mäts i andra uppgifter, därför bedöms löftet som pågående.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -46,7 +52,12 @@
       "date": "2022-12-14",
       "url": "https://data.riksdagen.se/dokument/HA01UbU1.html",
       "relevance": "partial",
-      "note": null
+      "note": null,
+      "budget_decision": {
+        "promise_quote": "Utsatta skolor ska få sociala team",
+        "decision_quote": "För arbete med s.k. sociala team för ökad trygghet och studiero ökas anslaget med 75 miljoner kronor 2023",
+        "covers": "part"
+      }
     },
     {
       "kind": "bet",

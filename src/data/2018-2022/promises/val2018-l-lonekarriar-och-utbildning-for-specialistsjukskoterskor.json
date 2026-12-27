@@ -12,7 +12,7 @@
   "roles": {
     "L": "support"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": [
@@ -22,14 +22,20 @@
     "vårdpersonal"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lämnade i november 2018 förslag om karriärvägar och bättre löneskillnader för specialistsjuksköterskor, med fler fristående kurser och stöd till kombinationstjänster. Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 100 miljoner kronor till 2020 för specialistutbildning av sjuksköterskor och 100 miljoner kronor till karriärtjänster.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 100 miljoner kronor mer 2020 till karriärtjänster för specialistsjuksköterskor och 100 miljoner kronor mer till specialistutbildning av sjuksköterskor. Pengarna till karriärtjänster gäller lönekarriären. Löftet gäller också utbildning inom anställningen, och det pekar beslutet inte ut, därför räknas det som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i november 2018 förslag om karriärvägar och bättre löneskillnader för specialistsjuksköterskor, med fler fristående kurser och stöd till kombinationstjänster. Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 100 miljoner kronor till 2020 för specialistutbildning av sjuksköterskor och 100 miljoner kronor till karriärtjänster.",
         "date": "2026-12-23"
       }
     ]
@@ -60,8 +66,13 @@
       "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
       "date": "2019-12-13",
       "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
-      "relevance": "full",
-      "note": null
+      "relevance": "partial",
+      "note": "Budgeten för 2020 ger 100 miljoner kronor till karriärtjänster för specialistsjuksköterskor och 100 miljoner till specialistutbildning.",
+      "budget_decision": {
+        "promise_quote": "bättre lönekarriär",
+        "decision_quote": "Därutöver föreslås anslaget öka med ytterligare 100 000 000 kronor 2020 och beräknas öka med motsvarande nivå fr.o.m. 2021 med anledning av en satsning på karriärtjänster för specialistsjuksköterskor",
+        "covers": "part"
+      }
     }
   ]
 }

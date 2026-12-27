@@ -2018,7 +2018,11 @@ describe('synthesizeBaselineSfs', () => {
     // wrongly recompute the promise down to partially_fulfilled.
     const fulfilledWithNonFullLaw = promiseSchema.parse({
       ...base,
-      evidence: [sfsEvidence('partial', 'En annan lag täcker resten.')],
+      evidence: [
+        sfsEvidence('partial', 'En annan lag täcker resten.'),
+        // fulfilled needs a law judged full next to it (docs/data-model.md, "Budget decisions")
+        { ...sfsEvidence('full'), dok_id: 'sfs-2026-101', designation: 'SFS 2026:101' },
+      ],
       verdict: {
         value: 'fulfilled',
         assessedBy: 'ai',

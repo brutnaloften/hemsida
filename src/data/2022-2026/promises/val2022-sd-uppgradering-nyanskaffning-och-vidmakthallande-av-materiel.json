@@ -17,15 +17,21 @@
   "committee": "FöU",
   "keywords": ["försvarsmateriel", "anskaffning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i maj 2024 fram en extra ändringsbudget som höjer anslaget för anskaffning av materiel och anläggningar och ger större beställningsbemyndiganden. Riksdagen biföll förslaget i juni 2024. Dessa steg gäller materielanskaffning, främst gåvor av materiel till Ukraina och ersättning av den, alltså bara en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för försvaret för 2023. Anslaget för anskaffning av materiel och anläggningar höjdes till 27,9 miljarder kronor, från 19,8 miljarder i budgeten för 2022, och riksdagen godkände planer för att skaffa och underhålla försvarsmateriel 2023–2034. År 2025 betalades 58,8 miljarder kronor ut från anslaget, mot 24,3 miljarder 2022. Satsningen på materiel har alltså beslutats och genomförts.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2024 fram en extra ändringsbudget som höjer anslaget för anskaffning av materiel och anläggningar och ger större beställningsbemyndiganden. Riksdagen biföll förslaget i juni 2024. Dessa steg gäller materielanskaffning, främst gåvor av materiel till Ukraina och ersättning av den, alltså bara en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01FöU1",
+      "designation": "Bet. 2022/23:FöU1",
+      "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2022-12-15",
+      "url": "https://data.riksdagen.se/dokument/HA01FöU1.html",
+      "relevance": "full",
+      "note": "Budgeten för 2023 höjer anslaget för materiel och anläggningar och godkänner investeringsplaner för anskaffning och vidmakthållande av försvarsmateriel.",
+      "budget_decision": {
+        "promise_quote": "satsning på uppgradering, nyanskaffning och vidmakthållande av materiel",
+        "decision_quote": "1:3 Anskaffning av materiel och anläggningar Regeringen föreslår ett anslag på 27 949 405 000 kronor",
+        "covers": "whole"
+      }
     },
     {
       "kind": "prop",
@@ -57,6 +78,27 @@
       "url": "https://data.riksdagen.se/dokument/HB01FiU36.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "0601003",
+        "namn": "Anskaffning av materiel och anläggningar",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 24345.3,
+        "after": 58829.3
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022, året före den första budgeten under mandatperioden. Nominellt utfall 24 345 mn kr 2022 och 58 829 mn kr 2025, ändring 34 484 mn kr (+141,6 %).",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Anslaget betalar anskaffning av materiel och anläggningar."
     }
   ]
 }

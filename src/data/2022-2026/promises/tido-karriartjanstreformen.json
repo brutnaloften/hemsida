@@ -20,15 +20,21 @@
   "committee": "UbU",
   "keywords": ["karriärtjänster", "förstelärare", "lektorer", "fortbildning", "lärarrollen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2022 om en budget som återställer 1–2 miljarder kronor till bidraget till lärarlöner, som kan användas till karriärstegsreformen. Regeringen lade i januari 2023 fram ett förslag om ett nationellt professionsprogram med meriteringssystem, och riksdagen biföll det i maj 2023. Budgeten täcker en del av löftet, och beslutet om programmet likaså.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i maj 2023 om ett nationellt professionsprogram med ett meriteringssystem för lärare. Regeringens förslag säger att karriärtjänsterna förstelärare och lektor ska kopplas till systemet. Lagen (SFS 2023:393) trädde i kraft den 1 januari 2025. Den utvecklar en del av karriärtjänstreformen.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2022 om en budget som återställer 1–2 miljarder kronor till bidraget till lärarlöner, som kan användas till karriärstegsreformen. Regeringen lade i januari 2023 fram ett förslag om ett nationellt professionsprogram med meriteringssystem, och riksdagen biföll det i maj 2023. Budgeten täcker en del av löftet, och beslutet om programmet likaså.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -62,6 +68,16 @@
       "url": "https://data.riksdagen.se/dokument/HA01UbU13.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-393",
+      "designation": "SFS 2023:393",
+      "title": "Lag (2023:393) om ändring i skollagen (2010:800)",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023393.html",
+      "relevance": "partial",
+      "note": "Inför ett meriteringssystem för lärare som karriärtjänsterna ska kopplas till."
     }
   ]
 }
