@@ -140,7 +140,11 @@
     },
     "ideology": {
       "by": "ai",
-      "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och fördelning, och kan se en differentierad riksprislista som ett sätt att ge mer resurser till elever med svagare studieförutsättningar. Då styr gemensamma regler fördelningen mellan kommuner och huvudmän."
+      "socialism": "En socialistisk läsning lägger vikt vid jämlikhet och fördelning, och kan se en differentierad riksprislista som ett sätt att ge mer resurser till elever med svagare studieförutsättningar. Då styr gemensamma regler fördelningen mellan kommuner och huvudmän.",
+      "divided": {
+        "liberalism": "Liberalismen ger inget entydigt svar här. Den värnar elevers lika möjligheter och valfrihet, men en statlig riksprislista och nationell styrning kan hota fristående skolors och kommuners självständighet.",
+        "conservatism": "Konservatismen ger inget entydigt svar här. Den värnar lokalt självstyre och försiktiga förändringar, men också en sammanhållen skola med gemensamma nationella ramar och lika kvalitet."
+      }
     }
   }
 }
