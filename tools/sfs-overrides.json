@@ -238,7 +238,7 @@
   },
   "val2022-sd-skarp-reglerna-om-tvangsgifte-manggifte-och-barngifte::sfs-2026-952": {
     "label": "full",
-    "reason": "Hand-added: SFS 2026:952 (amends lagen 1904:26 s. 1; in force 2026-07-02 per Prop. 2025/26:213 section 2.4) is not in the SFS store because the 1904 register page is not parsed. It makes the ban on recognising unauthorised foreign marriages apply without exception, which covers the månggifte part."
+    "reason": "Hand-added: SFS 2026:952 (amends lagen 1904:26 s. 1; in force 2026-07-02 per Prop. 2025/26:213 section 2.4) is not in the SFS store because the 1904 register page is not parsed. It removes the exception from the ban on recognising foreign child marriages, forced marriages and polygamous marriages (Prop. 2025/26:213 section 7), so it tightens the rules on all three."
   },
   "val2022-sd-skarp-reglerna-om-tvangsgifte-manggifte-och-barngifte::sfs-2026-951": {
     "label": "partial",
@@ -4060,8 +4060,8 @@
   },
   "tido-starkt-beroendevard-langsiktig-plan::sfs-2026-1306": {
     "label": "partial",
-    "reason": "Read in the law text: municipalities and regions must jointly run coordinated care for people with a psychiatric disability; Prop. 2025/26:251 says the group includes disability caused by harmful use or dependence. That is part of coherent addiction care, not all of it, the responsibility is shared and there is no long-term plan. The missing_sv is the committed note, which names the group more broadly than the law does (hemsida-tz7p).",
-    "missing_sv": "Inför samordnad vård- och stödverksamhet för personer med skadligt bruk eller beroende och psykiatriska tillstånd. Ingen nationell plan ingår."
+    "reason": "Read in the law text: municipalities and regions must jointly run coordinated care for people with a psychiatric disability; Prop. 2025/26:251 says the group includes disability caused by harmful use or dependence. That is part of coherent addiction care, not all of it, the responsibility is shared and there is no long-term plan.",
+    "missing_sv": "Inför samordnad vård- och stödverksamhet för personer som på grund av en psykisk funktionsnedsättning under längre tid har särskilda behov av insatser. Enligt propositionen kan funktionsnedsättningen bero på skadligt bruk eller beroende. Ingen nationell plan ingår."
   },
   "val2022-c-avskaffa-forstarkta-amorteringskravet::sfs-2026-226": {
     "label": "full",
@@ -4094,8 +4094,8 @@
   },
   "val2022-l-fler-i-forvar-i-vantan-pa-utvisning-och-avvisning::sfs-2026-1425": {
     "label": "partial",
-    "reason": "Read in the law text: new 10 kap. utlänningslagen on supervision and detention, including 5 § for people expected to be refused entry or expelled, with widened grounds and time limits; how many more are detained depends on its use, so part of the promise. (5 § covers both avvisning and utvisning, so the second sentence of the committed note only means that the law has no rule for that group as such.)",
-    "missing_sv": "Utvidgar förutsättningarna för uppsikt och förvar av utlänningar. Texten pekar inte ut gruppen med både utvisnings- och avvisningsbeslut."
+    "reason": "Read in the law text: new 10 kap. utlänningslagen on supervision and detention, including 5 § for people expected to be refused entry or expelled, with a lower threshold and longer time limits (Prop. 2025/26:265); how many more are detained depends on its use, so part of the promise.",
+    "missing_sv": "Ersätter reglerna om uppsikt och förvar i utlänningslagen och utvidgar förutsättningarna för förvar, även för den som väntar på avvisning eller utvisning. Hur många fler som hålls i förvar beror på hur reglerna tillämpas."
   },
   "val2022-l-forsta-300000-kronorna-pa-isk-skattefria::sfs-2024-1131": {
     "label": "partial",
@@ -4288,8 +4288,9 @@
     "missing_sv": "Gör hemliga tvångsmedel möjliga vid utredning av äktenskapstvång och barnäktenskapsbrott."
   },
   "val2022-sd-skarp-reglerna-om-tvangsgifte-manggifte-och-barngifte::sfs-2026-950": {
-    "label": "full",
-    "reason": "Read in the law text: 4 kap. 4 c-4 d §§ raise penalties and widen forced marriage, child marriage and marriage travel offences. Polygamy is not in this law but in SFS 2026:952 from the same proposition (no exception from the ban on recognising foreign marriages); together they deliver the whole promise."
+    "label": "partial",
+    "reason": "Read in the law text: 4 kap. 4 c-4 d §§ raise penalties and widen forced marriage, child marriage and marriage travel offences. It has no provision on polygamy, so it is part of the promise.",
+    "missing_sv": "Skärper straffen och utvidgar det straffbara området för äktenskapstvång, barnäktenskapsbrott och äktenskapsresebrott."
   },
   "val2022-sd-stoppa-statligt-stod-till-extremistiska-organisationer::sfs-2024-487": {
     "label": "partial",
@@ -4300,5 +4301,21 @@
     "label": "partial",
     "reason": "Read in the law text: new 2 kap. 4 a § in lagen om Allmänna arvsfonden bars support to organisations that violate rights, discriminate or work against democracy; it covers only that fund, not all public money.",
     "missing_sv": "Inför ett demokrativillkor för stöd ur Allmänna arvsfonden."
+  },
+  "val2022-m-vald-mot-skolpersonal-brottsrubricering::sfs-2025-579": {
+    "label": "none",
+    "reason": "Read in the law text: changes the penalty scales of the offences against tjänsteman and adds förolämpning mot tjänsteman. The changed 17 kap. 1-2 §§ also apply to education staff through 5 §, which already covered them since SFS 2023:494, but no new offence designation for violence against school staff is created."
+  },
+  "val2022-l-fler-i-forvar-i-vantan-pa-utvisning-och-avvisning::sfs-2026-1426": {
+    "label": "none",
+    "reason": "Read in the law text: adds a detention ground for asylum seekers who do not follow a housing decision and may abscond, with matching time limits and review rules; it does not concern people awaiting refusal of entry or expulsion."
+  },
+  "val2022-l-fler-i-forvar-i-vantan-pa-utvisning-och-avvisning::sfs-2026-1427": {
+    "label": "none",
+    "reason": "Read in the law text: adds electronic monitoring as a condition of supervision (an alternative to detention) and renumbers the paragraphs of SFS 2026:1425 and 2026:1426; the grounds and time limits for detaining people awaiting expulsion are unchanged."
+  },
+  "val2022-m-sankt-skatt-isk::sfs-2024-1131": {
+    "label": "full",
+    "reason": "Read in the law text: 42 kap. 45-49 §§ add a tax-free base level for ISK from 2025, which lowers the tax on ISK; the promise names no size, so this delivers it."
   }
 }
