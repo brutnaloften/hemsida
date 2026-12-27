@@ -40,6 +40,7 @@ import {
   ideologyScreenJudge,
   IDEOLOGY_SCREEN_INSTRUCTIONS,
   renderScreenPrompt,
+  SCREEN_FAULTS,
   screenProblems,
   unflattenScreen,
 } from './ideology-screen.ts';
@@ -921,15 +922,15 @@ describe('ideology screen', () => {
     socialism: text('En socialistisk läsning'),
     ecologism: text('Den som utgår från ekologism'),
   };
+  // Every listed reading answered "no" on each fault; a case overrides what it tests.
   const flat = (v: Record<string, string>) => ({
-    liberalism_verdict: '',
-    liberalism_reason: '',
-    conservatism_verdict: '',
-    conservatism_reason: '',
-    socialism_verdict: '',
-    socialism_reason: '',
-    ecologism_verdict: '',
-    ecologism_reason: '',
+    ...Object.fromEntries(
+      ['liberalism', 'conservatism', 'socialism', 'ecologism'].flatMap((k) => [
+        [`${k}_reason`, ''],
+        [`${k}_verdict`, ''],
+        ...SCREEN_FAULTS.map((f) => [`${k}_${f}`, 'no']),
+      ]),
+    ),
     notes: '',
     ...v,
   });
@@ -971,6 +972,25 @@ describe('ideology screen', () => {
     );
     expect(screenProblems(raw, ideology)).toEqual([
       'socialism: verdict must be "keep" or "drop", not "maybe"',
+    ]);
+    expect(applyScreen(ideology, raw)).toEqual({ by: 'ai', ecologism: ideology.ecologism });
+  });
+
+  it('drops a reading with a fault or a hedge even when the verdict says keep', () => {
+    const faulted = unflattenScreen(
+      flat({ socialism_verdict: 'keep', socialism_borrowed: 'yes', ecologism_verdict: 'keep' }),
+    );
+    expect(applyScreen(ideology, faulted)).toEqual({ by: 'ai', ecologism: ideology.ecologism });
+    const hedged = { ...ideology, ecologism: `${ideology.ecologism} Samtidigt kostar det.` };
+    expect(applyScreen(hedged, faulted)).toBeUndefined();
+  });
+
+  it('asks again for a missing yes or no, and drops the reading if it stays unclear', () => {
+    const raw = unflattenScreen(
+      flat({ socialism_verdict: 'keep', socialism_generic: '', ecologism_verdict: 'keep' }),
+    );
+    expect(screenProblems(raw, ideology)).toEqual([
+      'socialism: generic must be "yes" or "no", not ""',
     ]);
     expect(applyScreen(ideology, raw)).toEqual({ by: 'ai', ecologism: ideology.ecologism });
   });

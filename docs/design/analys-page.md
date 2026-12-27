@@ -391,9 +391,11 @@ and harmless, but not grounded. That is the bar this section can meet:
   dresses a generic argument for or against the promise (often the negative perspective's) in a
   tradition's name, or adds a "samtidigt kan ..." hedge for balance, is left out. With none left
   the section is dropped. Forcing all four made the weak ones stretch; an empty slot is better.
-  After the deterministic checks, a cheap second model call (`tools/lib/analysis/ideology-screen.ts`,
-  Haiku by default) reads each reading against the promise, the meaning text and the perspectives
-  and can only drop readings, never add or rewrite one.
+  After the deterministic checks, a second model call (`tools/lib/analysis/ideology-screen.ts`,
+  Sonnet by default) reads each reading against the promise, the meaning, effects and perspective
+  texts, and can only drop readings, never add or rewrite one. It names four faults (borrowed from a
+  document or party, balanced, restates the promise, generic) and keeps a reading only without any.
+  Silence over stretching.
 - **No facts of its own.** Every factual claim in it must already be on the page in "Vad betyder
   det?" or "Kostnad och effekter"; the generator checks figures and named measures against those
   two sections. No party names, no politicians, no "partiet".

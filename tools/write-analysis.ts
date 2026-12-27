@@ -31,8 +31,8 @@
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
  *
- * Ideology readings that pass the checks go through one more, cheap call (--screen-model, default
- * Haiku; tools/lib/analysis/ideology-screen.ts) that drops stretched readings: a tradition without a
+ * Ideology readings that pass the checks go through one more call (--screen-model, default
+ * Sonnet; tools/lib/analysis/ideology-screen.ts) that drops stretched readings: a tradition without a
  * direct stake in the promise, or a generic argument (often the negative perspective's) dressed in a
  * tradition's name. It can only drop readings; its cost counts against --max-cost like the others.
  *
@@ -82,6 +82,7 @@ import {
 } from './lib/analysis/material.ts';
 import {
   applyScreen,
+  dropReason,
   DEFAULT_SCREEN_MODEL,
   IDEOLOGY_SCREEN_INSTRUCTIONS,
   ideologyScreenJudge,
@@ -162,7 +163,7 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2026-2030' },
     sections: { type: 'string', default: SECTIONS.join(',') },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
-    /** The cheap model for the ideology screen (a second, independent check). */
+    /** The model for the ideology screen (a second, independent check). */
     'screen-model': { type: 'string', default: DEFAULT_SCREEN_MODEL },
     judge: { type: 'string', default: 'claude' },
     concurrency: { type: 'string', default: '3' },
@@ -699,6 +700,8 @@ async function run(id: string): Promise<ItemReport> {
           title: p.title,
           description: p.description,
           meaning: candidate.meaning?.text,
+          affected: candidate.meaning?.affected?.map((a) => `${a.group}: ${a.text}`),
+          effects: candidate.effects,
           perspectives: candidate.perspectives,
           ideology,
         }),
@@ -708,9 +711,11 @@ async function run(id: string): Promise<ItemReport> {
       );
       if (r.output) {
         r.report.notes = r.output.notes;
-        r.report.warnings = IDEOLOGIES.filter((k) => r.output![k].verdict === 'drop').map(
-          (k) => `dropped ${k}: ${r.output![k].reason}`,
-        );
+        r.report.warnings = IDEOLOGIES.flatMap((k) => {
+          const text = ideology[k];
+          const why = text === undefined ? undefined : dropReason(text, r.output![k]);
+          return why === undefined ? [] : [`dropped ${k}: ${why}`];
+        });
       }
       calls.push(r.report);
       report.tokens += r.report.tokens;
