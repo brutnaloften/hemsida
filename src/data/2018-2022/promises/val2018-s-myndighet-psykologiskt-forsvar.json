@@ -17,10 +17,10 @@
   "committee": "FöU",
   "keywords": ["psykologiskt försvar", "påverkanskampanjer", "ny myndighet"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning presenterade i maj 2020 ett förslag om en ny myndighet som ska leda och samordna det psykologiska försvaret. Utredningen gäller försvarsvilja, motståndskraft och skydd mot otillbörlig informationspåverkan för att värna de demokratiska processerna. Dokumentet visar ett förslag, inget beslut.",
-    "date": "2026-12-24",
+    "reasoning": "Regeringen utfärdade i oktober 2021 en förordning med instruktion för Myndigheten för psykologiskt försvar (SFS 2021:936). Den trädde i kraft den 1 januari 2022, och den nya myndigheten fick då i uppdrag att bland annat leda arbetet med att samordna och utveckla det psykologiska försvaret.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning presenterade i maj 2020 ett förslag om en ny myndighet som ska leda och samordna det psykologiska försvaret. Utredningen gäller försvarsvilja, motståndskraft och skydd mot otillbörlig informationspåverkan för att värna de demokratiska processerna. Dokumentet visar ett förslag, inget beslut.",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning presenterade i maj 2020 ett förslag om en ny myndighet som ska leda och samordna det psykologiska försvaret. Utredningen gäller försvarsvilja, motståndskraft och skydd mot otillbörlig informationspåverkan för att värna de demokratiska processerna. Dokumentet visar ett förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -51,6 +57,16 @@
       "title": "En ny myndighet för att stärka det psykologiska försvaret",
       "date": "2020-05-26",
       "url": "https://data.riksdagen.se/dokument/H8B329.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-936",
+      "designation": "SFS 2021:936",
+      "title": "Förordning (2021:936) med instruktion för Myndigheten för psykologiskt försvar",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021936.html",
       "relevance": "full",
       "note": null
     }

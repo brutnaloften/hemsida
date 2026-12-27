@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tido-forbered-folkrakning-samordningsnummer",
+    "reason": "The agreement's section lists separate commitments (census preparation by assignment; revoking unconfirmed coordination numbers, a reporting duty and Skatteverket powers by law), each deliverable on its own (hemsida-tv4r).",
+    "parts": [
+      {
+        "slug": "forbered-folkrakning",
+        "title": "Förbered en nationell folkräkning",
+        "description": "Ett arbete genomförs för att förbereda en storskalig nationell folkräkning.",
+        "page": 42,
+        "quote": "Ett arbete ska genomföras för att förbereda en storskalig nationell folkräkning.",
+        "type": "other_action"
+      },
+      {
+        "slug": "aterkalla-samordningsnummer",
+        "title": "Återkalla samordningsnummer som inte bekräftas",
+        "description": "Samordningsnummer som inte bekräftas på ett betryggande sätt av innehavaren återkallas på sikt.",
+        "page": 42,
+        "quote": "Samordningsnummer, som inte bekräftas på ett betryggande sätt av innehavaren, ska på sikt återkallas.",
+        "type": "legislative"
+      },
+      {
+        "slug": "anmala-folkbokforingsfusk",
+        "title": "Ålägg myndigheter att anmäla misstänkt folkbokföringsfusk",
+        "description": "Myndigheter åläggs att anmäla misstänkt folkbokföringsfusk.",
+        "page": 42,
+        "quote": "Myndigheter ska åläggas att anmäla misstänkt folkbokföringsfusk.",
+        "type": "legislative"
+      },
+      {
+        "slug": "skatteverket-andra-folkbokforingsadress",
+        "title": "Ge Skatteverket skärpta befogenheter att ändra folkbokföringsadress",
+        "description": "Skatteverket får skärpta befogenheter att på eget initiativ ändra folkbokföringsadress när den registrerade adressen är uppenbart osannolik.",
+        "page": 42,
+        "quote": "Skatteverket ska få skärpta befogenheter att på eget initiativ ändra folkbokföringsadress då den som registrerats är uppenbart osannolik.",
+        "type": "legislative"
+      }
+    ],
+    "links": {
+      "val2022-m-nationell-folkrakning": ["forbered-folkrakning"],
+      "val2022-m-personlig-installelse-samordningsnummer": ["aterkalla-samordningsnummer"]
+    }
+  }
+]

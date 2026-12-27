@@ -444,6 +444,11 @@ describe('whyFulfilled', () => {
   it('names the rule for the promise type', () => {
     expect(why('inquiry', [doc('dir', '2023-01-01')])).toContain('direktiv');
     expect(why('legislative', [doc('sfs', '2023-01-01')])).toContain('Lagen är utfärdad');
+    expect(
+      why('other_action', [
+        { ...doc('sfs', '2022-01-01'), title: 'Förordning (2021:936) med x' } as Evidence,
+      ]),
+    ).toContain('förordningen är utfärdad');
     expect(why('budget', [doc('mot', '2023-01-01')], 'fulfilled', 'opposition')).toContain(
       'budgetmotion',
     );

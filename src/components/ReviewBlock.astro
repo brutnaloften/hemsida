@@ -5,7 +5,7 @@
  */
 import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
 import { inPageHref } from '@/lib/in-page-link';
-import { EVIDENCE_KIND_LABELS, isSweptVerdict } from '@/lib/promise-labels';
+import { evidenceKindLabel, isSweptVerdict } from '@/lib/promise-labels';
 import { uniqueDocuments, type ReviewRecord } from '@/lib/promise-page';
 
 interface Props {
@@ -63,7 +63,7 @@ const heading = 'mt-4 font-semibold';
                   {d.designation}
                 </a>{' '}
                 <span class="text-muted-foreground">
-                  {EVIDENCE_KIND_LABELS[d.kind]}
+                  {evidenceKindLabel(d)}
                   {d.relevance === 'partial' && ', delvis relevant'}
                   {d.relevance === 'contradicts' && ', motverkar löftet'}
                 </span>

@@ -20,6 +20,7 @@ import {
   type Source,
   type VoteValue,
 } from '@/schema/promise';
+import { isForordning } from '@/lib/promise-labels';
 import { REPO_URL, SUBMISSION_TYPE_OPTIONS, submissionUrl } from '@/lib/repo';
 
 /**
@@ -320,6 +321,8 @@ export function whyFulfilled(
   if (promise.type === 'outcome')
     return 'Löftet gäller ett resultat. Statistiken visar att målet har nåtts, och det finns också dokument om åtgärder.';
   const laws = docs.filter((e) => e.kind === 'sfs');
+  if (laws.length > 0 && laws.every(isForordning))
+    return 'Regeringen kan själv besluta om det som lovades, och förordningen är utfärdad.';
   // On an ended term a law counts without an in-force date (hemsida-29jr, `in_force_unset`).
   if (laws.length > 0 && laws.every((e) => e.kind === 'sfs' && e.in_force_unset))
     return 'Lagen är utfärdad. Mandatperioden är slut, så lagen räknas även om regeringen inte har bestämt när den ska träda i kraft.';
