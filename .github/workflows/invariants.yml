@@ -4,8 +4,9 @@ name: Invariant checks
 # and one GitHub issue, and never fail the run. No model and no secret.
 
 on:
+  # Twice a week: GitHub evicts a cache not read for 7 days.
   schedule:
-    - cron: "0 4 * * 2"
+    - cron: "0 4 * * 2,5"
   workflow_dispatch:
 
 permissions:
@@ -33,11 +34,23 @@ jobs:
         with:
           node-version: "24"
           cache: pnpm
-          cache-dependency-path: tools/pnpm-lock.yaml
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      # The tools import src/schema/, which resolves zod from the root node_modules.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Install tools dependencies
         working-directory: tools
         run: pnpm install --frozen-lockfile
+
+      # The key carries the month, so every month starts cold: ingest-sfs does not refetch a cached
+      # register page, and a new law of an already covered proposition would otherwise stay unseen.
+      - name: Cache month
+        id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
       - name: Restore register caches
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
@@ -46,11 +59,11 @@ jobs:
             tools/out/riksdag-store
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: invariants-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: invariants-
+          key: invariants-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: invariants-${{ steps.month.outputs.month }}-
 
-      # The missing-law rule needs the SFS stores. A failed build leaves that term's rule reported
-      # as not run; the other rules still report.
+      # The missing-law rule needs the SFS stores. When a term's build fails, the rule runs on the
+      # cached store if there is one (see the step's warning), else it is reported as not run.
       - name: Build SFS stores
         continue-on-error: true
         timeout-minutes: 200
@@ -60,7 +73,7 @@ jobs:
             term=$(basename "$dir")
             if ! node --experimental-strip-types tools/ingest-riksdag.ts --term "$term" ||
               ! node --experimental-strip-types tools/ingest-sfs.ts --term "$term" --refresh; then
-              echo "::warning::no fresh SFS store for $term"
+              echo "::warning::no fresh SFS store for $term; missing-law uses a cached one or is not run"
               failed=1
             fi
           done
@@ -74,7 +87,7 @@ jobs:
             tools/out/riksdag-store
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: invariants-${{ github.run_id }}-${{ github.run_attempt }}
+          key: invariants-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Run checks
         run: |
@@ -95,8 +108,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node --experimental-strip-types tools/check-invariants.ts --limit 60 --out tools/out/issue.md
-          head -c 60000 tools/out/issue.md > tools/out/issue-body.md
+          # The job summary already has the report from the step above.
+          GITHUB_STEP_SUMMARY='' node --experimental-strip-types tools/check-invariants.ts \
+            --limit 60 --out tools/out/issue.md
+          # Cut at a line end, so no character is split.
+          LC_ALL=C awk '{ n += length($0) + 1; if (n > 60000) exit; print }' \
+            tools/out/issue.md > tools/out/issue-body.md
           gh label create invariant-report --force --color 5319e7 --description "Weekly invariant checks"
           number=$(gh issue list --label invariant-report --state open --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then
