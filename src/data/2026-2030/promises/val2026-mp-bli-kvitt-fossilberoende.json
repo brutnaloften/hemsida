@@ -57,7 +57,7 @@
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet är ett mål för hela energi- och klimatpolitiken. Miljöpartiet vill att Sverige ska sluta vara beroende av fossila bränslen, genom att göra hållbara alternativ billigare och bättre och fossila alternativ dyrare, och att landet ska försörja sig själv med förnybar energi. Löftet anger inga nivåer eller årtal. Regeringen har hittills gett två utredningar i uppdrag att föreslå åtgärder för industrin och för sjöfarten.",
+      "text": "Löftet är ett mål för hela energi- och klimatpolitiken. Miljöpartiet vill att Sverige ska sluta vara beroende av fossila bränslen, genom att göra hållbara alternativ billigare och bättre och fossila alternativ dyrare, och att landet ska försörja sig själv med förnybar energi. Löftet anger inga nivåer eller årtal. Regeringen har gett två utredningar i uppdrag att föreslå åtgärder för industrin och för sjöfarten.",
       "affected": [
         {
           "group": "Industrin",
@@ -71,27 +71,6 @@
         }
       ],
       "cites": ["valmanifest-2026-mp", "HEB1112", "HEB1122"]
-    },
-    "perspectives": {
-      "by": "ai",
-      "promise": {
-        "positive": {
-          "text": "Partiet skriver i sitt valmanifest att Sverige blir sårbart av sitt beroende av olja och gas och att omställningen är både bättre för plånboken och säkerhetspolitiskt smart. Att göra de hållbara alternativen billigare och det fossila dyrare ska enligt partiet ge ett mer självförsörjande Sverige.",
-          "quote": {
-            "text": "Idag är Sverige beroende av olja och gas som gör oss sårbara för kriser och leder till höga priser på mat, bensin och el.",
-            "source": "valmanifest-2026-mp",
-            "by": "Partiets valmanifest"
-          }
-        },
-        "negative": {
-          "text": "Regeringen skriver i direktivet om industrins klimatomställning att statens uppgift i huvudsak är att skapa goda förutsättningar och att omställningen ofta ger ökade produktionskostnader jämfört med konventionella alternativ. Den pekar på att risker med mer långtgående statliga insatser måste vägas in.",
-          "quote": {
-            "text": "Samtidigt måste risken för regleringsmisslyckanden och privilegiejakt beaktas.",
-            "source": "HEB1112",
-            "by": "Regeringen i direktivet om industrins klimatomställning"
-          }
-        }
-      }
     }
   }
 }

@@ -78,36 +78,10 @@
     "perspectives": {
       "by": "ai",
       "execution": {
-        "positive": {
-          "text": "I december 2026 lämnade den nationella rådgivaren betänkandet om privat-offentlig samverkan för ett starkare totalförsvar. Utredningen föreslår att regeringen stärker stödet till upphandlingar, inköp och avtal som verktyg för försörjningsberedskap, med en bedömd kostnad på 20 miljoner kronor per år. Den tar också upp behovet av att kunna ställa om produktion under höjd beredskap."
-        },
         "negative": {
           "text": "Förslagen i utredningen från december 2026 gäller samverkan med näringslivet, stöd till upphandling och avtal, en nationell hamnstrategi och ersättning till små och medelstora företag för deltagande i övningar. De handlar om andra delar av försörjningsberedskapen än den uppbyggnad av reserver av insatsvaror, drivmedel och reservdelar som löftet gäller."
         }
       }
-    },
-    "effects": {
-      "by": "ai",
-      "doc": "HEB368",
-      "figures": [
-        {
-          "value": "20",
-          "unit": "miljoner kronor per år",
-          "text": "Bedömd kostnad för att stärka det nationella stödet till upphandlingar, inköp och avtal som verktyg för försörjningsberedskap.",
-          "quote": "handlar i huvudsak om en kraftfull förstärkning av Upphandlingsmyndighetens roll och verksamhet. Bedömd kostnad: 20 miljoner kronor per år."
-        },
-        {
-          "value": "86",
-          "unit": "miljoner kronor år 3",
-          "text": "Utredningens sammanlagda bedömda kostnader för alla sina förslag under det tredje året.",
-          "quote": "Ovanstående bedömda kostnader summerar till 49 miljoner kronor år 1, 66 miljoner kronor år 2 och 86 miljoner kronor år 3."
-        }
-      ],
-      "notes": [
-        "Utredningen bedömer att totalförsvarets förmåga riskerar att utvecklas långsammare och med mindre involvering av näringslivet om förslagen inte genomförs.",
-        "Utredningen bedömer att åtgärderna bör vidtas skyndsamt och att många förslag kan genomföras omgående.",
-        "Hamnstrategin kan i förlängningen förändra balansen mellan stat och kommun när det gäller hamnar, och den öppnar för mer statlig finansiering."
-      ]
     }
   }
 }

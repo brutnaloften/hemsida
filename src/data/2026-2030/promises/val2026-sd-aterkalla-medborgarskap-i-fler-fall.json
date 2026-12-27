@@ -57,17 +57,27 @@
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Sverigedemokraterna vill att svenskt medborgarskap ska kunna återkallas i fler fall för den som fått det genom ansökan och också har ett annat medborgarskap, till exempel vid upprepad grov brottslighet, sexualbrott och andra våldsbrott. Regeringens förslag, som riksdagen antog som vilande i maj 2026, gör det möjligt att i vanlig lag föreskriva att medborgarskapet fråntas den som också är medborgare i en annan stat och fått det genom oriktiga uppgifter eller dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen fråntar ingen medborgarskapet själv. Det kräver en lag.",
+      "text": "Löftet gäller att fler fall ska kunna leda till att en naturaliserad svensk medborgare med medborgarskap i ett annat land förlorar det svenska medborgarskapet. Regeringen föreslog en ändring i regeringsformen, och riksdagen antog den slutligt. Den gör det möjligt att i vanlig lag bestämma att medborgarskapet fråntas den som fått det genom oriktiga eller vilseledande uppgifter, eller som dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen fråntar ingen medborgarskapet i sig, och våldsbrott räcker enligt propositionen inte ensamt.",
       "affected": [
         {
-          "group": "Personer med två medborgarskap",
-          "text": "Förslaget gäller bara den som även är medborgare i en annan stat, och regeringen anger att ingen då riskerar att bli statslös.",
+          "group": "Medborgare med dubbelt medborgarskap",
+          "text": "Grundlagsändringen gör det möjligt att i lag föreskriva att svenskt medborgarskap fråntas den som också är medborgare i en annan stat, så att ingen blir statslös.",
+          "cites": ["HD0378", "HE01KU9"]
+        },
+        {
+          "group": "Personer som fått medborgarskap på felaktiga grunder",
+          "text": "Den som fått medborgarskapet genom oriktiga eller vilseledande uppgifter eller annat otillbörligt handlande kan omfattas av en framtida lag, medan beslut om medborgarskap tidigare aldrig gick att ompröva.",
+          "cites": ["HD0378", "HE01KU9"]
+        },
+        {
+          "group": "Personer dömda för allvarliga brott",
+          "text": "Den som dömts för brott som allvarligt skadar Sveriges vitala intressen, till exempel spioneri, terroristbrott eller viss systemhotande brottslighet i kriminella nätverk, kan omfattas av en framtida lag.",
           "cites": ["HD0378"]
         },
         {
           "group": "Barn",
-          "text": "Regeringen skriver att en kommande lag om fråntagande av medborgarskap kan få konsekvenser för barn, och att dessa får bedömas när ett lagförslag läggs fram.",
-          "cites": ["HD0378"]
+          "text": "Propositionen säger att en framtida lag kan få konsekvenser för barn, och Vänsterpartiet ifrågasätter att barn ska kunna förlora medborgarskapet på grund av föräldrarnas uppgifter.",
+          "cites": ["HD0378", "HE01KU9"]
         }
       ],
       "cites": ["valmanifest-2026-sd", "HD0378", "HE01KU9"]

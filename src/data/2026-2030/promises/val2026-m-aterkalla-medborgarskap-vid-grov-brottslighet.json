@@ -65,22 +65,22 @@
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet gäller att den som har dubbla medborgarskap och dömts för grov brottslighet ska kunna förlora sitt svenska medborgarskap. Regeringen har lagt fram en grundlagsändring som gör det möjligt att i lag föreskriva att medborgarskapet fråntas den som också är medborgare i en annan stat och som har fått medborgarskapet genom oriktiga eller vilseledande uppgifter, eller som har dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen tar inte själv medborgarskapet från någon, det krävs en lag. Den gäller brott mot Sveriges vitala intressen, inte grov brottslighet i allmänhet.",
+      "text": "Löftet gäller att svenskt medborgarskap ska kunna återkallas för den som också är medborgare i ett annat land och som dömts för grov brottslighet. Riksdagen antog i november 2026 slutligt en ändring i regeringsformen som gör det möjligt att i lag bestämma att medborgarskapet fråntas den som även är medborgare i en annan stat och som fått medborgarskapet genom oriktiga eller vilseledande uppgifter, eller som dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen tar inte själv ifrån någon medborgarskapet. Det krävs en särskild lag.",
       "affected": [
         {
           "group": "Personer med dubbla medborgarskap",
-          "text": "Medborgarskapet kan i en kommande lag fråntas den som också är medborgare i en annan stat, jämfört med i dag då grundlagen hindrar det.",
-          "cites": ["HD0378", "HE01KU9"]
+          "text": "Grundlagsändringen gör det möjligt att i lag föreskriva att medborgarskapet fråntas den som är medborgare i en annan stat och som fått det genom oriktiga uppgifter eller dömts för brott som allvarligt skadar Sveriges vitala intressen.",
+          "cites": ["HE01KU9", "HD0378"]
         },
         {
-          "group": "Personer som dömts för brott mot Sveriges vitala intressen",
-          "text": "Den som dömts för brott som allvarligt skadar Sveriges vitala intressen kan enligt en kommande lag fråntas medborgarskapet.",
-          "cites": ["HD0378", "HE01KU9"]
+          "group": "Personer med enbart svenskt medborgarskap",
+          "text": "Regeringen skriver att medborgarskapet endast ska kunna fråntas den som även är medborgare i en annan stat, så att ingen blir statslös.",
+          "cites": ["HD0378"]
         },
         {
           "group": "Barn",
-          "text": "Vänsterpartiet ifrågasätter om det är förenligt med barnkonventionen att barn kan förlora medborgarskapet på grund av uppgifter som föräldrar lämnat, och propositionen nämner konsekvenser för barn som något att bedöma i en kommande lag.",
-          "cites": ["HE01KU9", "HD0378"]
+          "text": "Propositionen nämner att en lag om fråntagande av medborgarskap kan få konsekvenser för barn, och Vänsterpartiets särskilda yttrande tar upp barn som kan bli av med medborgarskapet på grund av uppgifter som föräldrarna lämnat.",
+          "cites": ["HD0378", "HE01KU9"]
         }
       ],
       "cites": ["HD0378", "HE01KU9", "valmanifest-2026-m"]

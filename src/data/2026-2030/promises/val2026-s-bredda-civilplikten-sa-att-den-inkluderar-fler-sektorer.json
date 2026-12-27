@@ -57,30 +57,30 @@
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet gäller att civilplikten, alltså plikten att tjänstgöra i det civila försvaret, ska gälla fler samhällsområden. Riksdagens försvarsutskott ställde sig i november 2026 bakom ändringar i bland annat lagen om totalförsvarsplikt. Bemanningsansvariga ska registrera krigsplacerade, Riksbanken och betalningsföretag får tydligare krav på en bemannad krigsorganisation, och Totalförsvarets plikt- och prövningsverk får begära in uppgifter om utbildning och kompetens. Ändringarna föreslås gälla från 1 januari 2027.",
+      "text": "Löftet gäller att fler sektorer ska omfattas av civilplikten. Riksdagen beslutade i november 2026 om ändringar i bland annat lagen om totalförsvarsplikt, som ska gälla från 1 januari 2027. Riksbanken och företag som är viktiga för betalningar får tydligare krav på en planerad och bemannad krigsorganisation. Totalförsvarets plikt- och prövningsverk får också större möjlighet att begära in uppgifter om utbildning och kompetens för att hitta personer som passar för civilplikt och värnplikt.",
       "affected": [
         {
-          "group": "Bemanningsansvariga",
-          "text": "Statliga myndigheter, kommuner, regioner och vissa enskilda aktörer ska registrera totalförsvarspliktiga som placerats i deras krigsorganisation hos Totalförsvarets plikt- och prövningsverk.",
+          "group": "Riksbanken och betalningsföretag",
+          "text": "De får tydligare krav på att ha en planerad och bemannad krigsorganisation enligt de lagändringar som riksdagen beslutade i november 2026.",
           "cites": ["HE01FöU3"]
         },
         {
-          "group": "Riksbanken och betalningsföretag",
-          "text": "Sveriges riksbank och företag med verksamhet av särskild betydelse för betalningar får tydligare krav på att ha en planerad och bemannad krigsorganisation.",
+          "group": "Myndigheter, kommuner och regioner",
+          "text": "Som bemanningsansvariga ska de registrera totalförsvarspliktiga som placerats i deras krigsorganisation hos Totalförsvarets plikt- och prövningsverk.",
           "cites": ["HE01FöU3"]
         },
         {
           "group": "Totalförsvarspliktiga",
-          "text": "Uppgifter om deras utbildning och kompetens kan begäras in för att hitta personer som passar för civilplikt och värnplikt, och reglerna om säkerhetsprövning av civilpliktiga ändras.",
+          "text": "Uppgifter om deras utbildning och kompetens kan begäras in för att identifiera vilka som är lämpliga att fullgöra civilplikt och värnplikt, och reglerna om säkerhetsprövning av civilpliktiga ändras.",
           "cites": ["HE01FöU3"]
         },
         {
-          "group": "Kommuner och regioner",
-          "text": "De får nya åtaganden, och i ett särskilt yttrande betonade ledamöter från S att staten ska ge full ersättning för kostnaderna.",
+          "group": "Näringsidkare",
+          "text": "Totalförsvarets plikt- och prövningsverk får utökad möjlighet att begära in uppgifter om totalförsvarspliktigas utbildning och kompetens från bland andra näringsidkare.",
           "cites": ["HE01FöU3"]
         }
       ],
-      "cites": ["HE01FöU3"]
+      "cites": ["HE01FöU3", "valmanifest-2026-s"]
     },
     "ideology": {
       "by": "ai",

@@ -107,24 +107,6 @@
     },
     "perspectives": {
       "by": "ai",
-      "promise": {
-        "positive": {
-          "text": "Moderaterna skriver i valmanifestet att Sverige behöver både miljöskydd och en stark ekonomi, men att dagens system tynger miljöskyddet för hårt. Partiet vill därför väga samhällsintressena bättre mot varandra och korta processerna, så att viktiga projekt inte försenas eller stoppas.",
-          "quote": {
-            "text": "Sverige behöver både ett starkt miljöskydd och en stark ekonomi. Men dagens system sätter för stor tyngdpunkt vid miljöskydd och leder till att viktiga projekt försenas eller stoppas.",
-            "source": "valmanifest-2026-m",
-            "by": "Partiets valmanifest"
-          }
-        },
-        "negative": {
-          "text": "Regeringen beskriver i ett tidigare kommittédirektiv tillståndsprövningen som ett verktyg för att motverka skador på hälsa och miljö och för att avgöra hur mark och vatten ska användas. Ändras miljöbalken för att väga miljöskyddet lägre mot andra intressen berörs just den funktionen.",
-          "quote": {
-            "text": "Tillståndsprövningen av miljöfarliga verksamheter spelar en viktig roll för att kunna bedöma för vilka ändamål mark- och vattenområden bör användas och för att motverka negativ påverkan på hälsa och miljö.",
-            "source": "HEB372",
-            "by": "Regeringen i kommittédirektiv 2023:78"
-          }
-        }
-      },
       "execution": {
         "positive": {
           "text": "I december 2026 lades tre statliga utredningar fram som rör miljöbalken: om vattenmiljökrav i Natura 2000-områden, om enklare prövning enligt vattendirektivet och om omprövning av industriutsläppsverksamheter. De föreslår bland annat möjlighet till mindre stränga miljökvalitetsmål i en tillståndsprövning och en ny process för omprövning av villkor.",
@@ -147,14 +129,7 @@
     "effects": {
       "by": "ai",
       "doc": "HEB371",
-      "figures": [
-        {
-          "value": "912 000",
-          "unit": "kronor",
-          "text": "Genomsnittlig budgeterad kostnad för de 19 vattenkraftsobjekt där omprövning ansökts tillsammans med Natura 2000-tillstånd; utredningen säger att denna kostnad inte påverkas av förslaget.",
-          "quote": "om 912 000 kronor. Utredningen konstaterar att det av statistiken framgår att kostnaderna skiljer sig åt beroende på storleken på verksamheten"
-        }
-      ],
+      "figures": [],
       "notes": [
         "Utredningen bedömer att förslaget inte får några konsekvenser för miljön, eftersom de materiella kraven på ytvattenmiljön inte ändras.",
         "Vissa processkostnader kan minska till viss del, men utredningen saknar underlag för hur mycket.",

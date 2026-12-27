@@ -65,26 +65,26 @@
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet gäller att Natos europeiska del ska stärkas så att Europa kan försvaras, både militärt och mot hybridangrepp och cyberkrigföring. Regeringen föreslog i oktober 2026 att svenska styrkor under 2027 ska få bidra till Natos avskräckning och försvar, med högst 3 900 personer på marken, 850 till sjöss och 600 i luften. För 2026 var taken 1 700, 700 och 600. Förslaget gäller den militära delen av löftet.",
+      "text": "Löftet gäller att stärka Natos europeiska del så att Europa kan försvaras, militärt och mot hybridangrepp och cyberkrigföring. Riksdagen beslutade i december 2026 att svenska förband under 2027 får bidra till Natos avskräckning och försvar: högst 3 900 personer på marken, 850 till sjöss och 600 i luften. Jämfört med 2026 års ram (1 700, 700 och 600) är taket högre för mark och sjö och lika för luft. Beslutet gäller militär närvaro, inte hybrid- eller cyberhot.",
       "affected": [
         {
           "group": "Försvarsmakten",
-          "text": "Försvarsmakten ska delta i Natos framskjutna närvaro i Finland och Lettland och bidra med marina förband och luftförsvar, inom taken för 2027.",
+          "text": "Försvarsmakten ska enligt propositionen delta i Natos framskjutna närvaro i Lettland och Finland, i marina styrkor och i luft- och robotförsvar, och kostnaden ska rymmas i den ordinarie verksamheten.",
           "cites": ["HE036"]
         },
         {
           "group": "Finland och Lettland",
-          "text": "Svenska markförband ska bidra till Natos framskjutna närvaro i dessa länder, och Sverige är ramverksnation för den i Finland.",
+          "text": "Svenska markförband föreslås bidra till Natos framskjutna närvaro i Lettland och i Finland, där Sverige är ramverksnation och förbandet avses vara baserat i Boden.",
           "cites": ["HE036", "HE01UFöU1"]
         },
         {
           "group": "Riksdagen",
-          "text": "Riksdagen sätter ramarna för bidraget, och utskottet vill att regeringen rapporterar till utskotten en gång per kvartal om genomförandet.",
+          "text": "Riksdagen beslutar om ramarna för insatsen, och utskottet förordar att regeringen rapporterar till utskotten en gång per kvartal så att riksdagen får insyn.",
           "cites": ["HE01UFöU1"]
         },
         {
-          "group": "Natos styrkor i Sverige",
-          "text": "Nato får under 2027 vidta militära försvarsåtgärder på svenskt territorium inom den framskjutna närvaron i Finland, som ska vara baserad i Boden.",
+          "group": "Nato",
+          "text": "Nato får under 2027, inom FLF Finland, vidta militära försvarsåtgärder på svenskt territorium, och det svenska bidragets befäl överlämnas till Natos högsta militära befälhavare i Europa.",
           "cites": ["HE036", "HE01UFöU1"]
         }
       ],
@@ -112,20 +112,10 @@
       },
       "execution": {
         "positive": {
-          "text": "Regeringen gav den 5 juni 2026 Försvarsmakten i uppdrag att delta med cirka 600 personer i Natos framskjutna närvaro i Finland. I oktober 2026 föreslog regeringen att svenska förband om upp till 3 900 personer på mark, 850 till sjöss och 600 i luften ska bidra till Natos försvar under 2027, bland annat i Lettland och Finland.",
-          "quote": {
-            "text": "Riksdagen beslutar att regeringen till och med den 31 december 2027 får sätta in svenska väpnade styrkor bestående av förband om högst 3 900 personer inom markdomänen, högst 850 personer inom sjödomänen och högst 600 personer inom luftdomänen för att i enlighet med internationell rätt bidra till Natos samlade avskräckning och försvar av det nordatlantiska området.",
-            "source": "HE036",
-            "by": "Regeringen i propositionen"
-          }
+          "text": "Regeringen gav den 5 juni 2026 Försvarsmakten i uppdrag att delta med cirka 600 personer i Natos framskjutna närvaro i Finland. I oktober 2026 föreslog regeringen att svenska förband om upp till 3 900 personer på mark, 850 till sjöss och 600 i luften ska bidra till Natos försvar under 2027, bland annat i Lettland och Finland."
         },
         "negative": {
-          "text": "Förslaget gäller svenska förband inom mark-, sjö- och luftdomänen. Löftet nämner dessutom att Natos europeiska del ska utvecklas mot hybridangrepp och cyberkrigföring, och det är inte det förslaget handlar om. Utskottet beskriver bidraget som fredstida avskräckning.",
-          "quote": {
-            "text": "De svenska väpnade styrkorna kommer som utgångspunkt att vara bidrag till Natos samlade fredstida verksamhet för avskräckning, vilket också är huvudsyftet.",
-            "source": "HE01UFöU1",
-            "by": "Utskottets majoritet i betänkandet"
-          }
+          "text": "Förslaget gäller svenska förband inom mark-, sjö- och luftdomänen. Löftet nämner dessutom att Natos europeiska del ska utvecklas mot hybridangrepp och cyberkrigföring, och det är inte det förslaget handlar om."
         }
       }
     },
