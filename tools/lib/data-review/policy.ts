@@ -20,9 +20,12 @@
  *     still auto-revert-to-empty;
  *   - there is any PR-level finding (the allow-list, `freshness.json`, `reasoning-pending.json`
  *     checks in `./checks.ts`'s `runPrChecks`);
- *   - any file has a `hard` `other_rule_violation` finding (an `unfulfilled`/`abandoned`
- *     transition or a verdict downgrade — this pipeline never sets either automatically, so seeing
- *     one means something is off, regardless of what the revert plan would otherwise do with it);
+ *   - any file the billed judge did not decide has a `hard` `other_rule_violation` finding: one
+ *     from the preflight checks (an `unfulfilled`/`abandoned` transition, a verdict downgrade or a
+ *     new promise file — this pipeline never does any of these automatically, so seeing one means
+ *     something is off, regardless of what the revert plan would otherwise do with it). The judge's
+ *     own prompt uses the same category as a catch-all for "any other rule violation", so its
+ *     findings are handled like any other hard finding: the file is reverted (hemsida-5nuj);
  *   - round > 1 and this round flags a file that an earlier round of the SAME `--apply` loop already
  *     confirmed defensible (`previouslyDefensibleIds`), or a path changed on disk since the previous
  *     round outside this tool's own revert commits (`changedSincePreviousRound`) — both are signs of
@@ -219,15 +222,18 @@ export function decideOutcome(
     );
   }
 
-  const hardOtherRuleViolations = report.files.flatMap((f) =>
-    hasHardCategory(f.findings, 'other_rule_violation').map(
-      (finding) => `${f.id}: ${finding.detail}`,
-    ),
-  );
+  // Not the judge's own: a file with a hard preflight finding is never sent to the judge.
+  const hardOtherRuleViolations = report.files
+    .filter((f) => f.decided_by !== 'judge')
+    .flatMap((f) =>
+      hasHardCategory(f.findings, 'other_rule_violation').map(
+        (finding) => `${f.id}: ${finding.detail}`,
+      ),
+    );
   if (hardOtherRuleViolations.length > 0) {
     reasons.push(
       `hard other_rule_violation finding(s) (a transition this pipeline never sets automatically, ` +
-        `or a downgrade): ${hardOtherRuleViolations.join('; ')}`,
+        `a downgrade or a new promise file): ${hardOtherRuleViolations.join('; ')}`,
     );
   }
 
@@ -266,8 +272,9 @@ export function decideOutcome(
  * all about evidence the relabel/apply-links steps can re-ground or reasoning text write-reasoning
  * can rewrite. Deliberately excludes `outcome_type_rule` (needs statistic evidence a retry cannot
  * add), `budget_direction_contradicts` (dropping counter-evidence would hide it, the "Motverkar"
- * rule) and `other_rule_violation`/`minor` (the former already escalates via `decideOutcome`
- * regardless, the latter never reverts in the first place). Overridable via
+ * rule) and `other_rule_violation`/`minor` (the former is either a preflight finding, which
+ * `decideOutcome` escalates, or the judge's catch-all, with no specific objection a retry is known
+ * to fix; the latter never reverts in the first place). Overridable via
  * `PlanRetriesOptions.retryableCategories` ("the decision bead may change the list").
  */
 export const RETRYABLE_CATEGORIES: ReadonlySet<FindingCategory> = new Set([
