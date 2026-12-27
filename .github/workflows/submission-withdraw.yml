@@ -1,0 +1,64 @@
+name: Submission withdraw
+
+# Closes the open PR of a web submission the submitter has withdrawn (bead hemsida-3oja). The
+# Worker's GitHub App can only write issues: it replaces the issue body with the fixed withdrawal
+# notice, and this reacts to that edit. `submission-process.yml` and `submission-review.yml` check
+# the same notice before they open or merge a PR, which covers a withdrawal that happens while one
+# of them is running. Not in the `user-submission` concurrency group: it spends nothing, and a
+# withdrawal should not wait behind a review.
+#
+# Inert while `vars.SUBMISSION_WEB_BOT_LOGIN` is unset.
+
+on:
+  issues:
+    types: [edited]
+
+permissions:
+  contents: write # to delete the PR branch
+  pull-requests: write
+  issues: read
+
+jobs:
+  close:
+    if: >
+      vars.SUBMISSION_WEB_BOT_LOGIN != '' &&
+      github.event.issue.user.type == 'Bot' &&
+      github.event.issue.user.login == vars.SUBMISSION_WEB_BOT_LOGIN &&
+      contains(github.event.issue.labels.*.name, 'user-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+
+      - name: Close the PR of a withdrawn submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/issue.json"
+          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts --issue-file "$RUNNER_TEMP/issue.json")
+          if [ "$WANTED" = "true" ]; then
+            exit 0
+          fi
+          BRANCH="data/user-submission-$ISSUE_NUMBER"
+          # Same-repo PRs only: a fork's branch may carry the same name.
+          PR_NUMBERS=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .number')
+          for PR_NUMBER in $PR_NUMBERS; do
+            gh pr close "$PR_NUMBER" --comment "Inskicket har dragits tillbaka. Förslaget stängs utan att publiceras."
+          done
+          if [ -n "$PR_NUMBERS" ]; then
+            gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH" || true
+          fi

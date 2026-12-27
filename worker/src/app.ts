@@ -32,6 +32,7 @@ import {
   isPipelineBotAuthor,
   parseOutcomeMarker,
 } from '../../tools/lib/submission/outcome-marker.ts';
+import { WITHDRAWN_BODY } from '../../tools/lib/submission/withdrawal.ts';
 import type { Submission } from '../../tools/lib/submission/types.ts';
 import { WEB_SUBMISSION_LABEL } from '../../tools/lib/submission/web-author.ts';
 import { ipHash, quotaSubject, replyTokenKey, sha256Hex } from './crypto.ts';
@@ -103,8 +104,7 @@ export const STATUS_CACHE_SECONDS = 60;
  * is a rolling 24 hours, so an immediate retry would only be deferred again). */
 export const RETRY_AFTER_MS = 12 * 3_600_000;
 
-/** Body of a withdrawn issue. Replaces everything the submitter wrote. */
-export const WITHDRAWN_BODY = 'Den som skickade in det här har dragit tillbaka inskicket.';
+export { WITHDRAWN_BODY };
 
 const SUBMISSION_LABEL = 'user-submission';
 

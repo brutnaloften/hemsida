@@ -363,6 +363,32 @@ jobs:
           restore-keys: |
             submission-review-${{ steps.pr_number.outputs.value }}-
 
+      # A web submitter may withdraw while the PR waits for review (hemsida-3oja). Then there is
+      # nothing to review: close the PR before any model spend.
+      - name: Check for withdrawal
+        id: withdrawal
+        if: success() && steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr_number.outputs.value }}
+          ISSUE_NUMBER: ${{ steps.pr.outputs.issue_number }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+        run: |
+          set -euo pipefail
+          # The checkout is the PR's head. A check that blocks a merge runs main's copy instead, in
+          # this and the later withdrawal checks.
+          mkdir -p "$RUNNER_TEMP/main-checks"
+          git archive origin/main tools/package.json tools/submission-wanted.ts \
+            tools/lib/submission/withdrawal.ts tools/lib/submission/web-author.ts \
+            tools/lib/submission/outcome-marker.ts | tar -x -C "$RUNNER_TEMP/main-checks"
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/wanted-issue.json"
+          WANTED=$(node --experimental-strip-types "$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file "$RUNNER_TEMP/wanted-issue.json")
+          echo "wanted=$WANTED" >> "$GITHUB_OUTPUT"
+          if [ "$WANTED" != "true" ]; then
+            gh pr close "$PR_NUMBER" --comment "Inskicket har dragits tillbaka. Förslaget stängs utan att publiceras."
+          fi
+
       # Cap resolution order: dispatch input > vars.SUBMISSION_MAX_COST_USD > 2 (decision
       # hemsida-fngu.2 Q3, same resolver as every other billed workflow in this repo).
       - name: Resolve per-run cost cap
@@ -409,7 +435,7 @@ jobs:
       # `github.token` (no push, no PR creation, same as submission-process.yml's own equivalent).
       - name: Fetch recent submission activity
         id: ledger_fetch
-        if: success() && steps.pr.outcome == 'success'
+        if: success() && steps.withdrawal.outputs.wanted == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -536,8 +562,9 @@ jobs:
         env:
           DAILY_BUDGET_EXCEEDED: ${{ steps.daily_cap.outputs.exceeded }}
           REVIEW_CAP_EXCEEDED: ${{ steps.review_cap.outputs.exceeded }}
+          WANTED: ${{ steps.withdrawal.outputs.wanted }}
         run: |
-          if [ "$DAILY_BUDGET_EXCEEDED" = "true" ] || [ "$REVIEW_CAP_EXCEEDED" = "true" ]; then
+          if [ "$WANTED" = "false" ] || [ "$DAILY_BUDGET_EXCEEDED" = "true" ] || [ "$REVIEW_CAP_EXCEEDED" = "true" ]; then
             echo "proceed=false" >> "$GITHUB_OUTPUT"
           else
             echo "proceed=true" >> "$GITHUB_OUTPUT"
@@ -890,13 +917,34 @@ jobs:
           gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE"
           cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
 
+      # The last check before a merge: the review takes minutes, and the merge must not publish a
+      # submission withdrawn meanwhile (hemsida-3oja).
+      - name: Check for withdrawal before merging
+        id: withdrawal_before_merge
+        if: steps.decide.outputs.mergeable == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr_number.outputs.value }}
+          ISSUE_NUMBER: ${{ steps.pr.outputs.issue_number }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/wanted-issue.json"
+          WANTED=$(node --experimental-strip-types "$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file "$RUNNER_TEMP/wanted-issue.json")
+          echo "wanted=$WANTED" >> "$GITHUB_OUTPUT"
+          if [ "$WANTED" != "true" ]; then
+            # submission-withdraw.yml may have closed it already.
+            gh pr close "$PR_NUMBER" --comment "Inskicket har dragits tillbaka. Förslaget stängs utan att publiceras." || true
+          fi
+
       # --- 10. Merge: only when "Decide" above said so (which already implies gates passed, the
       # review was defensible and AUTO_MERGE is literally 'true'). `RIKSDAG_PR_TOKEN` is the other
       # deliberate exception to "plain github.token" (blocking finding #6): a real squash-merge
       # needs elevated permissions `github.token` alone may not have. ----------------------------
       - name: Merge
         id: merge
-        if: steps.decide.outputs.mergeable == 'true'
+        if: steps.decide.outputs.mergeable == 'true' && steps.withdrawal_before_merge.outputs.wanted == 'true'
         env:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
@@ -945,8 +993,15 @@ jobs:
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
           ISSUE_NUMBER: ${{ steps.pr.outputs.issue_number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
         run: |
           set -euo pipefail
+          # A withdrawal closes the PR under this run's feet; then there is nothing to escalate.
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/wanted-issue.json"
+          WANTED=$(node --experimental-strip-types "$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file "$RUNNER_TEMP/wanted-issue.json")
+          if [ "$WANTED" != "true" ]; then
+            exit 0
+          fi
           gh label create needs-human-review --color B60205 --force || true
           gh pr edit "$PR_NUMBER" --add-label needs-human-review
           printf '%s\n\n%s\n' \

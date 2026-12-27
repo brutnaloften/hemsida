@@ -575,14 +575,31 @@ retry is a new App-authored issue on the existing `issues: opened` path, not a c
 pipeline needed no change: the caps, daily ledger, 90-day memory and blind review all apply as for
 any submission, and App comments still trigger nothing. A follow-up issue starts with one line above
 the first `###` heading that links the earlier issue; `parseSubmissionIssue` ignores text before
-the first heading. No reply-link action is allowed once the pipeline has ever posted a `proposal`
-marker on the issue (an escalated review posts `needs_human` while the PR is still open). Withdrawal
+the first heading. No reply or retry is allowed once the pipeline has ever posted a `proposal`
+marker on the issue (an escalated review posts `needs_human` while the PR is still open);
+withdrawal is allowed until the change is published (below). Withdrawal
 replaces the body of every issue of the submission with a fixed notice and closes them; the
 `edited` events this causes are refused by both `submission-intake.yml` and
 `submission-process.yml`, which skip App-authored issues. It hides the text, it does not erase it:
 GitHub's edit history (the owner can delete it on request), notification emails already sent and
 public event mirrors keep the original (`worker/README.md`, "Privacy"). `GET /status` answers only
 for issues the Worker filed (an index in its store), so unknown numbers never reach GitHub.
+
+**Withdrawing a proposal** (`hemsida-3oja`). The App can only write issues, so the workflows act
+on the notice it puts in the body (`tools/lib/submission/withdrawal.ts`; safe to read from
+App-authored data because it can only block). `submission-withdraw.yml` closes the open PR and
+deletes its branch on the `edited` event. `submission-process.yml` checks before it runs, before it
+pushes and after it has created the PR; `submission-review.yml` checks before any model spend and
+again right before merging. So a withdrawal during a run is caught, except in the seconds between
+the last check and the merge.
+
+**Automatic retry** (`hemsida-5g7r`). `submission-retry.yml` runs once a day
+(`tools/retry-deferred.ts`) and dispatches `submission-process.yml` with `auto_retry=true` for open
+web issues whose latest outcome is `deferred`/`daily_budget`, longest waiting first. It is the same
+issue, so the reply link and status keep working, and every check applies again. An issue gets at
+most 3 automatic retries and only after 12 hours; together they reserve at most half the daily cap
+(one is always allowed when nothing has been spent). The run skips an issue that meanwhile was
+withdrawn, closed or no longer deferred.
 
 **Övrigt and the quote** (`hemsida-aco0`): besides `#`, `@`, `<` and `>`, the renderer now swaps
 `[`, `]` and `&` for their fullwidth forms and breaks `://`, `www.` and `GH-<digits>`, so a web
