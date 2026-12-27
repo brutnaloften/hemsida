@@ -183,10 +183,10 @@ export interface SectionProblem {
 }
 
 /** Parties, politicians' roles and "partiet": the ideology texts describe traditions, not parties. */
-const PARTY_WORDS = words([
+export const PARTY_WORDS = words([
   String.raw`socialdemokrat\p{L}*|moderaterna\p{L}*|centerpartiet|liberalerna|kristdemokrat\p{L}*|sverigedemokrat\p{L}*|vänsterpartiet|miljöpartiet|partiet|partiets|regeringspartie\p{L}*|oppositionen`,
 ]);
-const PARTY_ABBREVIATIONS = words(['S|M|C|L|KD|SD|V|MP'], 'u');
+export const PARTY_ABBREVIATIONS = words(['S|M|C|L|KD|SD|V|MP'], 'u');
 /**
  * How far the work has got, which "Vad betyder det?" does not say while the term runs
  * (hemsida-lhcx): "Hittills har regeringen ...", "än så länge gäller det två delar".

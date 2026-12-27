@@ -125,7 +125,13 @@
     },
     "ideology": {
       "by": "ai",
-      "socialism": "Den som utgår från jämlikhet och gemensamma lösningar kan lägga vikt vid att barn till föräldrar med aktivitetskrav får samma villkor i fritidshemmet som barn till föräldrar som förvärvsarbetar eller studerar, oavsett vilken kommun de bor i."
+      "socialism": "Den som utgår från jämlikhet och gemensamma lösningar kan lägga vikt vid att barn till föräldrar med aktivitetskrav får samma villkor i fritidshemmet som barn till föräldrar som förvärvsarbetar eller studerar, oavsett vilken kommun de bor i.",
+      "silent": {
+        "ecologism": {
+          "why": "outside",
+          "text": "Löftet handlar om barnomsorg för barn till föräldrar med aktivitetskrav. Det rör inte natur, klimat eller resursanvändning, som ekologismen främst utgår från."
+        }
+      }
     }
   }
 }

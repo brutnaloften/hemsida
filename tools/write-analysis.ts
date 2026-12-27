@@ -7,7 +7,7 @@
  *     [--model claude-sonnet-5-5] [--screen-model claude-haiku-5-5] [--judge claude|api|fake]
  *     [--ci-api-billing] [--concurrency 3] [--force] [--stale-only] [--dry-run] [--max-cost 10]
  *     [--report tools/out/analysis-report.json] [--summary-out <file>] [--prompts-dir <dir>]
- *     [--root <dir>] [--offline]
+ *     [--root <dir>] [--offline] [--notes-only]
  *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
  *     [--doc-text-dir tools/out/document-text] [--allow-missing-text]
  *
@@ -47,6 +47,11 @@
  * appropriation) among its evidence. Any other promise gets no call, and a `progress` record it
  * still has is removed. An `in_progress` answer with nothing decided under done is stored as
  * omitted.
+ *
+ * A tradition left without a reading may get a short note saying why (bead hemsida-mu5g;
+ * tools/lib/analysis/silence.ts): one call writes the notes (--model), one screens them
+ * (--screen-model), and a note the screen drops is written and screened once more. Both are part of the ideology section. --notes-only adds the notes to the
+ * current `analysis` a promise already has and changes nothing else.
  *
  * --max-cost (default 10 USD, SDK- or API-reported) is an overall cap per run. Before every model
  * call the run checks that what it has spent plus a conservative estimate of that call (the prompt
@@ -97,6 +102,25 @@ import {
   screenProblems,
   unflattenScreen,
 } from './lib/analysis/ideology-screen.ts';
+import {
+  applySilenceScreen,
+  askedTraditions,
+  renderSilencePrompt,
+  renderSilenceScreenPrompt,
+  SILENCE_INSTRUCTIONS,
+  SILENCE_SCREEN_INSTRUCTIONS,
+  silenceDropReason,
+  silenceJudge,
+  silenceProblems,
+  silenceScreenJudge,
+  silenceScreenProblems,
+  silentTraditions,
+  toSilentNotes,
+  unflattenSilence,
+  unflattenSilenceScreen,
+  withSilentNotes,
+  type SilenceInput,
+} from './lib/analysis/silence.ts';
 import {
   applyStretchScreen,
   renderStretchPrompt,
@@ -161,6 +185,7 @@ import {
   type Analysis,
   type PromiseRecord,
   type RiksdagEvidence,
+  type SilentNotes,
 } from './lib/schema.ts';
 import type { StructuredJudge } from './lib/submission/structured-judge.ts';
 import { termDateRange } from './lib/submission/sources.ts';
@@ -186,6 +211,8 @@ const { values } = parseArgs({
     concurrency: { type: 'string', default: '3' },
     force: { type: 'boolean', default: false },
     'stale-only': { type: 'boolean', default: false },
+    /** Only add the notes on traditions without a reading to a current analysis. */
+    'notes-only': { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
     report: { type: 'string', default: 'tools/out/analysis-report.json' },
     'text-dir': { type: 'string', default: 'tools/out/riksdag-text' },
@@ -398,7 +425,14 @@ async function buildContext(
 }
 
 interface CallReport {
-  call: 'perspectives' | 'overview' | 'progress' | 'stretch_screen' | 'ideology_screen';
+  call:
+    | 'perspectives'
+    | 'overview'
+    | 'progress'
+    | 'stretch_screen'
+    | 'ideology_screen'
+    | 'silence'
+    | 'silence_screen';
   status: 'ok' | 'empty' | 'failed' | 'dry_run';
   attempts: number;
   tokens: number;
@@ -445,12 +479,22 @@ const factories = {
   progress: progressJudge,
   stretch_screen: stretchScreenJudge,
   ideology_screen: ideologyScreenJudge,
+  silence: silenceJudge,
+  silence_screen: silenceScreenJudge,
 };
 const judges = {
   perspectives: perspectivesJudge.judgeFor(...judgeOpts),
   overview: overviewJudge.judgeFor(...judgeOpts),
   progress: progressJudge.judgeFor(...judgeOpts),
   screen: ideologyScreenJudge.judgeFor(
+    values.judge!,
+    values['screen-model']!,
+    values['dry-run']!,
+    process.env,
+    { ciApiBilling: values['ci-api-billing']! },
+  ),
+  silence: silenceJudge.judgeFor(...judgeOpts),
+  silenceScreen: silenceScreenJudge.judgeFor(
     values.judge!,
     values['screen-model']!,
     values['dry-run']!,
@@ -584,6 +628,118 @@ function withFiguresOnPage(
   return { by: ideology.by, ...Object.fromEntries(kept.map((k) => [k, ideology[k]])) };
 }
 
+/** One round: the notes written for `askedTraditions(input)`, then screened. */
+async function silenceRound(id: string, input: SilenceInput, calls: CallReport[]) {
+  const none = { notes: {} as SilentNotes, dropped: {} as NonNullable<SilenceInput['dropped']> };
+  const asked = askedTraditions(input);
+  if (asked.length === 0) return none;
+  const written = await checkedCall(
+    'silence',
+    id,
+    judges.silence,
+    SILENCE_INSTRUCTIONS,
+    renderSilencePrompt(input),
+    unflattenSilence,
+    (raw) => silenceProblems(raw, asked).map((x) => `${x.tradition}: ${x.problem}`),
+    () => false,
+  );
+  calls.push(written.report);
+  if (!written.output || written.report.error !== undefined) return none;
+  written.report.notes = written.output.notes;
+  written.report.warnings = asked.flatMap((k) =>
+    written.output!.why[k] === 'direct' ? [`no note on ${k}: direct stake`] : [],
+  );
+  // A note that still fails its checks is left out; the others stand.
+  if (written.report.status === 'failed') written.report.status = 'ok';
+  const notes = toSilentNotes(written.output, asked);
+  if (Object.keys(notes).length === 0) return none;
+  const screened = await checkedCall(
+    'silence_screen',
+    id,
+    judges.silenceScreen,
+    SILENCE_SCREEN_INSTRUCTIONS,
+    renderSilenceScreenPrompt(input, notes),
+    unflattenSilenceScreen,
+    (raw) => silenceScreenProblems(raw, notes),
+    () => false,
+  );
+  calls.push(screened.report);
+  if (!screened.output || screened.report.error !== undefined) return none;
+  const dropped: NonNullable<SilenceInput['dropped']> = {};
+  for (const k of IDEOLOGIES) {
+    const note = notes[k];
+    const reason = note ? silenceDropReason(screened.output[k]) : undefined;
+    if (reason !== undefined) dropped[k] = { text: note!.text, reason };
+  }
+  screened.report.warnings = Object.entries(dropped).map(
+    ([k, d]) => `dropped ${k} ("${d.text}"): ${d.reason}`,
+  );
+  return { notes: applySilenceScreen(notes, screened.output), dropped };
+}
+
+/**
+ * The notes on the traditions `input.ideology` has no reading for (hemsida-mu5g). A dropped note
+ * gets one rewrite; a tradition still without an accepted note has none. Empty when a call fails:
+ * silence over an unscreened claim.
+ */
+async function silentNotes(id: string, input: SilenceInput, calls: CallReport[]) {
+  const first = await silenceRound(id, input, calls);
+  if (Object.keys(first.dropped).length === 0) return first.notes;
+  const second = await silenceRound(id, { ...input, dropped: first.dropped }, calls);
+  return { ...first.notes, ...second.notes };
+}
+
+const silenceInput = (
+  p: PromiseRecord,
+  analysis: Partial<Analysis>,
+  rejected: SilenceInput['rejected'],
+): SilenceInput => ({
+  title: p.title,
+  description: p.description,
+  meaning: analysis.meaning?.text,
+  affected: analysis.meaning?.affected?.map((a) => `${a.group}: ${a.text}`),
+  ideology: analysis.ideology,
+  rejected,
+});
+
+/** --notes-only: the notes on a current analysis, everything else left as it is. */
+async function runNotesOnly(
+  file: string,
+  rawJson: Record<string, unknown>,
+  p: PromiseRecord,
+  base: ItemReport,
+): Promise<ItemReport> {
+  const analysis = p.analysis;
+  if (!analysis?.meaning || !isCurrent(p, analysis)) {
+    return { ...base, status: 'skipped_no_material' };
+  }
+  if (analysis.ideology?.silent && !values.force) return { ...base, status: 'skipped_current' };
+  const started = Date.now();
+  const calls: CallReport[] = [];
+  const notes = await silentNotes(p.id, silenceInput(p, analysis, []), calls);
+  const report: ItemReport = {
+    ...base,
+    calls,
+    analysis: 'kept',
+    tokens: calls.reduce((s, c) => s + c.tokens, 0),
+    cost_usd: calls.reduce((s, c) => s + (c.cost_usd ?? 0), 0),
+    duration_ms: Date.now() - started,
+  };
+  if (values['dry-run']) return { ...report, status: 'dry_run' };
+  if (calls.some((c) => c.error !== undefined)) return report;
+  const ideology = withSilentNotes(analysis.ideology, notes);
+  if (ideology === undefined || Object.keys(notes).length === 0) {
+    return { ...report, status: 'nothing_to_say' };
+  }
+  rawJson.analysis = analysisSchema.parse({
+    ...analysis,
+    model: analysis.model ?? values.model,
+    ideology,
+  });
+  writeFile(file, rawJson);
+  return { ...report, status: 'written', analysis: 'written', sections: ['ideology'] };
+}
+
 async function run(id: string): Promise<ItemReport> {
   const file = resolve(promiseDir, `${id}.json`);
   const rawJson = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
@@ -600,6 +756,7 @@ async function run(id: string): Promise<ItemReport> {
     calls: [],
   };
   if (!p.evidence.some(isRiksdagEvidence)) return { ...base, status: 'skipped_no_material' };
+  if (values['notes-only']) return runNotesOnly(file, rawJson, p, base);
   const want = (field: 'analysis' | 'progress') => {
     const existing = p[field];
     if (values['stale-only']) return existing !== undefined && !isCurrent(p, existing);
@@ -812,6 +969,18 @@ async function run(id: string): Promise<ItemReport> {
       } else {
         candidate.ideology = r.output ? applyScreen(ideology, r.output) : undefined;
       }
+    }
+    // Notes on the traditions left without a reading (hemsida-mu5g).
+    if (!unscreened && sections.has('ideology') && overviewOut && candidate.meaning) {
+      const attempted = overviewOut.raw.ideology;
+      const rejected = silentTraditions(candidate.ideology).filter((k) => attempted[k] !== '');
+      const before = calls.length;
+      const notes = await silentNotes(id, silenceInput(p, candidate, rejected), calls);
+      for (const c of calls.slice(before)) {
+        report.tokens += c.tokens;
+        report.cost_usd += c.cost_usd ?? 0;
+      }
+      candidate.ideology = withSilentNotes(candidate.ideology, notes);
     }
     const present = Object.entries(candidate).filter(([, v]) => v !== undefined);
     if (unscreened) {

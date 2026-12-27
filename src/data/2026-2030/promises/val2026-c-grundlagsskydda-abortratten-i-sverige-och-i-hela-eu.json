@@ -161,7 +161,17 @@
     },
     "ideology": {
       "by": "ai",
-      "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter mot staten. Att rätten att avbryta en graviditet förs in i grundlagen kan ses som ett skydd för självbestämmande över den egna kroppen. Att lag får begränsa rätten för andra än svenska medborgare kan ifrågasättas utifrån att rättigheter ska gälla alla individer."
+      "liberalism": "En liberal läsning lägger vikt vid individens frihet och rättigheter mot staten. Att rätten att avbryta en graviditet förs in i grundlagen kan ses som ett skydd för självbestämmande över den egna kroppen. Att lag får begränsa rätten för andra än svenska medborgare kan ifrågasättas utifrån att rättigheter ska gälla alla individer.",
+      "silent": {
+        "conservatism": {
+          "why": "divided",
+          "text": "Konservatismen ger inget entydigt svar här. Den värnar nedärvda institutioner och försiktig förändring, vilket kan tala emot en ny grundlagsregel, men också ofta livets skydd och familjen, vilket drar mot begränsningar."
+        },
+        "ecologism": {
+          "why": "outside",
+          "text": "Löftet handlar om rätten att avbryta en graviditet och om hur den skyddas i grundlagen. Det rör inte natur, klimat eller ekologiska gränser, som ekologismen främst utgår från."
+        }
+      }
     }
   },
   "progress": {

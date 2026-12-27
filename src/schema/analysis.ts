@@ -66,9 +66,20 @@ export const IDEOLOGIES = ['liberalism', 'conservatism', 'socialism', 'ecologism
 
 const ideologyText = z.string().min(80).max(450).optional();
 /**
- * Each reading is optional on its own (hemsida-7gt3): a tradition is only included when it has a
- * direct stake in the promise from its own concerns. At least one is required; with none the
- * section is left out.
+ * Why a tradition has no reading (hemsida-mu5g): it is divided on the matter, or the promise falls
+ * outside what it mainly cares about. There is no third kind: a tradition that does have a stake
+ * gets a reading or nothing.
+ */
+export const SILENCE_KINDS = ['divided', 'outside'] as const;
+export const silentNoteSchema = z
+  .object({ why: z.enum(SILENCE_KINDS), text: z.string().min(40).max(250) })
+  .strict();
+
+/**
+ * Each reading is optional on its own (hemsida-7gt3): a tradition only has one when it has a
+ * direct stake in the promise from its own concerns. A tradition without a reading may instead
+ * have a short note in `silent` saying why (hemsida-mu5g). At least one reading or note is
+ * required; with none the section is left out.
  */
 export const ideologySchema = z
   .object({
@@ -77,10 +88,23 @@ export const ideologySchema = z
     conservatism: ideologyText,
     socialism: ideologyText,
     ecologism: ideologyText,
+    silent: z
+      .object({
+        liberalism: silentNoteSchema.optional(),
+        conservatism: silentNoteSchema.optional(),
+        socialism: silentNoteSchema.optional(),
+        ecologism: silentNoteSchema.optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict()
-  .refine((i) => IDEOLOGIES.some((k) => i[k] !== undefined), {
-    message: 'ideology needs at least one reading (leave the section out otherwise)',
+  .refine((i) => IDEOLOGIES.some((k) => i[k] !== undefined || i.silent?.[k] !== undefined), {
+    message: 'ideology needs at least one reading or note (leave the section out otherwise)',
+  })
+  .refine((i) => IDEOLOGIES.every((k) => i[k] === undefined || i.silent?.[k] === undefined), {
+    path: ['silent'],
+    message: 'a tradition has a reading or a note, not both',
   });
 
 export const analysisSchema = z
@@ -108,6 +132,8 @@ export const analysisSchema = z
 export type Meaning = z.infer<typeof meaningSchema>;
 export type Effects = z.infer<typeof effectsSchema>;
 export type Ideology = z.infer<typeof ideologySchema>;
+export type SilentNotes = NonNullable<Ideology['silent']>;
+export type SilentNote = z.infer<typeof silentNoteSchema>;
 export type Analysis = z.infer<typeof analysisSchema>;
 
 /** The evidence fields `analysisIssues` reads; structural, to avoid importing promise.ts. */

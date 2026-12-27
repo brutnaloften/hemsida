@@ -158,7 +158,17 @@
     },
     "ideology": {
       "by": "ai",
-      "conservatism": "Den som utgår från familj och ansvar kan notera att utredningen utgår från att föräldrarna har huvudansvaret för barnet. Förslaget ger ändå inte vårdnadshavare rätt att samtycka till att barnet får tillgång före gränsen."
+      "conservatism": "Den som utgår från familj och ansvar kan notera att utredningen utgår från att föräldrarna har huvudansvaret för barnet. Förslaget ger ändå inte vårdnadshavare rätt att samtycka till att barnet får tillgång före gränsen.",
+      "silent": {
+        "liberalism": {
+          "why": "divided",
+          "text": "Liberalismen ger inget entydigt svar här. Den värnar barns skydd och plattformars ansvar, men också yttrandefrihet, informationsfrihet och föräldrars rätt att själva avgöra, som en lagstadgad gräns inskränker."
+        },
+        "ecologism": {
+          "why": "outside",
+          "text": "Löftet handlar om barns hälsa och trygghet på digitala plattformar. Det rör inte natur, klimat eller resursanvändning, som ekologismen främst utgår från."
+        }
+      }
     }
   }
 }

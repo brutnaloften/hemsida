@@ -158,13 +158,19 @@ export const IDEOLOGY_LABELS: Record<(typeof IDEOLOGIES)[number], string> = {
   ecologism: 'Ekologism',
 };
 
-/** The readings to show, in the fixed order; a tradition without a reading is left out. */
+/**
+ * What to show per tradition, in the fixed order: its reading, or the quieter note on why it has
+ * none (`silent`). A tradition with neither is left out.
+ */
 export function ideologyReadings(
   ideology: Ideology,
-): { key: (typeof IDEOLOGIES)[number]; label: string; text: string }[] {
+): { key: (typeof IDEOLOGIES)[number]; label: string; text: string; silent: boolean }[] {
   return IDEOLOGIES.flatMap((key) => {
-    const text = ideology[key];
-    return text === undefined ? [] : [{ key, label: IDEOLOGY_LABELS[key], text }];
+    const reading = ideology[key];
+    const text = reading ?? ideology.silent?.[key]?.text;
+    return text === undefined
+      ? []
+      : [{ key, label: IDEOLOGY_LABELS[key], text, silent: reading === undefined }];
   });
 }
 

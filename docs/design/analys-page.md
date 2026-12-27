@@ -374,6 +374,16 @@ net change from when the promise was made first.
 | **Kostnad och effekter**   | Up to 3 figures (value, unit, one sentence) and up to 4 effect sentences.                                                                                    | Only from the impact assessment (konsekvensanalys) of an attached `prop`, `sou` or `ds` with relevance `full` or `partial`. Every figure carries a verbatim quote containing that number from the cited document. The lead line names who made the estimate: "Ur regeringens konsekvensanalys i prop. …" / "Ur utredningens konsekvensanalys i SOU …". The model may not compute, add or convert figures. | Section hidden: no such document, or the document's assessment says nothing about this promise. Never "Inga uppgifter".                                              |
 | **Ideologiska perspektiv** | One or two sentences each for up to four traditions.                                                                                                         | See below. Has no document source.                                                                                                                                                                                                                                                                                                                                                                        | Each reading on its own (hemsida-7gt3). Section hidden when none.                                                                                                    |
 
+#### Notes on a tradition without a reading (hemsida-mu5g, prototype)
+
+A tradition with no reading may have a note in `ideology.silent.<tradition>` (`why`, `text`),
+shown quieter in the tradition's place. There are two kinds: `divided` (the tradition has no
+single answer) and `outside` (the promise falls outside what it mainly cares about). A tradition
+that does have a stake, including one whose reading was rejected as weak, gets no note. The notes
+are written and screened by `tools/lib/analysis/silence.ts` as part of the ideology section; a
+dropped note is rewritten once. `write-analysis --notes-only` adds them to a current analysis
+without touching anything else.
+
 #### Can "Ideologiska perspektiv" be kept honest?
 
 Not in the sense the other sections are. Every other text on the site can be checked against a

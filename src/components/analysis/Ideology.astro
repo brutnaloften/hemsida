@@ -1,5 +1,8 @@
 ---
-/** "Ideologiska perspektiv": the traditions that have a reading, in a fixed order (hemsida-7gt3). */
+/**
+ * "Ideologiska perspektiv", in a fixed order (hemsida-7gt3): a tradition's reading, or a quieter
+ * note on why it has none (hemsida-mu5g).
+ */
 import type { Ideology } from '@/schema/analysis';
 import { ideologyReadings } from '@/lib/analysis-view';
 import SectionHeading from './SectionHeading.astro';
@@ -9,20 +12,27 @@ interface Props {
   class?: string;
 }
 const { ideology, class: className } = Astro.props;
+const readings = ideologyReadings(ideology);
+// With notes all traditions with a text are listed, so the line about leaving some out is dropped.
+const hasNotes = readings.some((r) => r.silent);
+const intro = [
+  'Så kan politiska idétraditioner se på löftet.',
+  ...(hasNotes ? [] : ['Bara traditioner med en tydlig koppling till löftet tas med.']),
+  'Texterna beskriver tankesätt, inte vad partierna tycker.',
+].join(' ');
 ---
 
 <section class={className} aria-labelledby="ideologiska-perspektiv">
   <SectionHeading id="ideologiska-perspektiv" ai={ideology.by === 'ai'}>Ideologiska perspektiv</SectionHeading>
-  <p class="mt-3 text-sm text-muted-foreground">
-    Så kan politiska idétraditioner se på löftet. Bara traditioner med en tydlig koppling till
-    löftet tas med. Texterna beskriver tankesätt, inte vad partierna tycker.
-  </p>
+  <p class="mt-3 text-sm text-muted-foreground">{intro}</p>
   <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
     {
-      ideologyReadings(ideology).map((r) => (
+      readings.map((r) => (
         <>
-          <dt class="font-semibold">{r.label}</dt>
-          <dd class="-mt-3 sm:mt-0">{r.text}</dd>
+          <dt class:list={['font-semibold', r.silent && 'text-muted-foreground']}>{r.label}</dt>
+          <dd class:list={['-mt-3 sm:mt-0', r.silent && 'text-sm text-muted-foreground']}>
+            {r.text}
+          </dd>
         </>
       ))
     }

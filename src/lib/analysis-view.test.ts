@@ -99,4 +99,18 @@ describe('ideologyReadings', () => {
       ideologyReadings({ by: 'ai', ecologism: text, liberalism: text }).map((r) => r.label),
     ).toEqual(['Liberalism', 'Ekologism']);
   });
+
+  it('marks a note on a tradition without a reading, in the same fixed order', () => {
+    const text = 'En läsning som är tillräckligt lång för att klara schemat och visas på sidan.';
+    const note = { why: 'outside' as const, text: 'Löftet rör inte natur, klimat eller resurser.' };
+    expect(
+      ideologyReadings({ by: 'ai', ecologism: text, silent: { liberalism: note } }).map((r) => [
+        r.label,
+        r.silent,
+      ]),
+    ).toEqual([
+      ['Liberalism', true],
+      ['Ekologism', false],
+    ]);
+  });
 });
