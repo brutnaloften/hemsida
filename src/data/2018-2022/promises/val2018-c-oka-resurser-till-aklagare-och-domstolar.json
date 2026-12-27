@@ -22,15 +22,21 @@
     "rättsväsendet"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen höjde anslagen för 2020 med 280 miljoner kronor till domstolarna och 61 miljoner till Åklagarmyndigheten och höjde dem igen för 2021 (Bet. 2019/20:JuU1 och 2020/21:JuU1). Besluten visar inte någon särskild förstärkning av den tekniska utredningsverksamheten, och därför räknas löftet som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -42,6 +48,31 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU1",
+      "designation": "Bet. 2019/20:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2019-11-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU1.html",
+      "relevance": "partial",
+      "note": "Mer pengar 2020 till bland annat Sveriges Domstolar (280 miljoner kronor) och Åklagarmyndigheten (61 miljoner kronor).",
+      "budget_decision": {
+        "promise_quote": "Öka resurser till åklagare, domstolar",
+        "decision_quote": "Regeringen föreslår därför att anslaget ökas med 280 000 000 kronor 2020.",
+        "covers": "part"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU1",
+      "designation": "Bet. 2020/21:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2020-12-03",
+      "url": "https://data.riksdagen.se/dokument/H801JuU1.html",
+      "relevance": "full",
+      "note": "Anslagen 2021 höjs för bland annat Kriminalvården (från 9,5 till 10,4 miljarder kronor), Sveriges Domstolar och Åklagarmyndigheten."
     }
   ]
 }

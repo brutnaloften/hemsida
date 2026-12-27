@@ -20,17 +20,39 @@
   "committee": "UbU",
   "keywords": ["likvärdighetsbidrag", "statsbidrag", "likvärdig skola"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2019 att förstärka det statliga stödet för stärkt likvärdighet och kunskapsutveckling, till nära 4,9 miljarder kronor 2020 och beräknat 6,2 miljarder 2021 (Bet. 2019/20:UbU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701UbU1",
+      "designation": "Bet. 2019/20:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H701UbU1.html",
+      "relevance": "full",
+      "note": "Stödet för stärkt likvärdighet och kunskapsutveckling förstärks till nära 4,9 miljarder kronor 2020.",
+      "budget_decision": {
+        "promise_quote": "statliga stödet för stärkt likvärdighet och kunskapsutveckling förstärks",
+        "decision_quote": "Bidraget kommer därmed att uppgå till nära 4,9 miljarder kronor 2020.",
+        "covers": "whole"
+      }
+    }
+  ]
 }

@@ -20,16 +20,22 @@
   "committee": "SoU",
   "keywords": ["cancervård", "barncancer", "rehabilitering", "eftervård", "cancerrehabilitering"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen ökade anslaget 1:6 med 500 mn kr 2024 och 2025 för en ambitionshöjning inom cancervården och barncancervården, utöver 500 mn kr per år sedan tidigare, och tillför ytterligare 500 mn kr 2026 så att 1 500 mn kr anvisas för en bättre cancervård. Anslaget 1:6 Bidrag till folkhälsa och sjukvård gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent), bland annat för att vårdplatsmedlen flyttades till anslaget 1:11, så summan återspeglar fler förändringar än cancersatsningen.",
-    "date": "2026-11-25",
+    "reasoning": "Riksdagen beslutade i december 2023 om 500 miljoner kronor mer per år från 2024 för en ambitionshöjning inom cancervården och barncancervården (Bet. 2023/24:SoU1). Beslutet visar inte någon särskild satsning på eftervård och rehabilitering, och därför räknas löftet som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Regeringen ökade anslaget 1:6 med 500 mn kr 2024 och 2025 för en ambitionshöjning inom cancervården och barncancervården, utöver 500 mn kr per år sedan tidigare, och tillför ytterligare 500 mn kr 2026 så att 1 500 mn kr anvisas för en bättre cancervård. Anslaget 1:6 Bidrag till folkhälsa och sjukvård gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent), bland annat för att vårdplatsmedlen flyttades till anslaget 1:11, så summan kan inte läsas som cancersatsningen. Löftet lämnas obedömt.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen ökade anslaget 1:6 med 500 mn kr 2024 och 2025 för en ambitionshöjning inom cancervården och barncancervården, utöver 500 mn kr per år sedan tidigare, och tillför ytterligare 500 mn kr 2026 så att 1 500 mn kr anvisas för en bättre cancervård. Anslaget 1:6 Bidrag till folkhälsa och sjukvård gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent), bland annat för att vårdplatsmedlen flyttades till anslaget 1:11, så summan återspeglar fler förändringar än cancersatsningen.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -55,6 +61,21 @@
           "quote": "För 2026 tillförs ytterligare 500 000 000 kronor så att det sammantaget anvisas 1 500 000 000 kronor för en bättre cancervård."
         }
       ]
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SoU1",
+      "designation": "Bet. 2023/24:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2023-12-06",
+      "url": "https://data.riksdagen.se/dokument/HB01SoU1.html",
+      "relevance": "partial",
+      "note": "500 miljoner kronor mer 2024 till cancervården och barncancervården.",
+      "budget_decision": {
+        "promise_quote": "satsningar på cancer- och barncancervården",
+        "decision_quote": "Anslaget föreslås öka med 500 000 000 kronor 2024 för att genomföra en ambitionshöjning inom cancervården och barncancervården",
+        "covers": "part"
+      }
     }
   ]
 }

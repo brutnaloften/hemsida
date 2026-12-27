@@ -20,17 +20,49 @@
   "committee": "FöU",
   "keywords": ["försvarsanslag", "Försvarsmakten", "försvarsbeslut"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen följde upp budgetbeslutet 2018 med höjningen för 2020, cirka 4,7 miljarder kronor mer än 2019 (Bet. 2019/20:FöU1), och tillförde det militära försvaret ytterligare 5 miljarder kronor för 2021 (Bet. 2020/21:FöU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701FöU1",
+      "designation": "Bet. 2019/20:FöU1",
+      "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2019-11-29",
+      "url": "https://data.riksdagen.se/dokument/H701FöU1.html",
+      "relevance": "full",
+      "note": "Budgeten för 2020 fullföljer de anslagsökningar som aviserades i budgetbeslutet 2018.",
+      "budget_decision": {
+        "promise_quote": "Försvarsmaktens anslag höjs i en trappa",
+        "decision_quote": "I jämförelse med 2019 anför regeringen att anslagen ökar med ca 4,7 miljarder kronor 2020",
+        "covers": "whole"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FöU1",
+      "designation": "Bet. 2020/21:FöU1",
+      "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2020-12-01",
+      "url": "https://data.riksdagen.se/dokument/H801FöU1.html",
+      "relevance": "partial",
+      "note": "Ytterligare 5 miljarder kronor till det militära försvaret 2021."
+    }
+  ]
 }

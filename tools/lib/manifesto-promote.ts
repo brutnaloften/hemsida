@@ -118,6 +118,11 @@ export const TYPE_FIXES: Readonly<Record<string, { type: PromiseRecord['type']; 
       reason:
         'Typed `other_action` by the proposal; retyped `outcome` (hemsida-600, docs/other-action-promises.md).',
     },
+    'statliga-lanegarantier-omfattar-karnkraft': {
+      type: 'budget',
+      reason:
+        'Typed `legislative` by the proposal; retyped `budget`: guarantees are a frame the Riksdag decides in the budget (hemsida-eyo6, docs/data-model.md, "Budget decisions").',
+    },
     'flexibla-former-for-sfi': {
       type: 'budget',
       reason:

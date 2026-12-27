@@ -20,17 +20,49 @@
   "committee": "SoU",
   "keywords": ["specialistsjuksköterska", "utbildning", "bibehållen lön", "karriärtjänster"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2020 om 500 miljoner kronor för 2021 till bättre villkor för sjuksköterskor som vidareutbildar sig till specialistsjuksköterskor, en betald vidareutbildning. Det är 100 miljoner kronor mer än den nivå som gällde när löftet gavs (Bet. 2019/20:SoU1 och 2020/21:SoU1). Därmed finns pengarna för att läsa till specialistsjuksköterska med bibehållen lön.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "partial",
+      "note": "Budgeten för 2020 ger 100 miljoner kronor mer för att möjliggöra specialistutbildning av sjuksköterskor."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU1",
+      "designation": "Bet. 2020/21:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2020-12-11",
+      "url": "https://data.riksdagen.se/dokument/H801SoU1.html",
+      "relevance": "full",
+      "note": "Budgeten för 2021 avsätter 500 miljoner kronor till bättre villkor för sjuksköterskor som vidareutbildar sig till specialistsjuksköterskor. Utskottet kallar satsningen betald vidareutbildning.",
+      "budget_decision": {
+        "promise_quote": "läsa till specialistsjuksköterska med bibehållen lön",
+        "decision_quote": "I budgetpropositionen för 2020 tillfördes ytterligare 100 000 000 kronor 2020–2022 för samma ändamål. Regeringen föreslår därför att 500 000 000 kronor avsätts 2021",
+        "covers": "whole"
+      }
+    }
+  ]
 }

@@ -17,15 +17,21 @@
   "committee": "FiU",
   "keywords": ["generella statsbidrag", "kommuner", "landsting", "välfärdsmiljarder"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2020 om 153,5 miljarder kronor i allmänna bidrag till kommuner och regioner för 2021, mot omkring 120 miljarder för 2019 (Bet. 2018/19:FiU3 och 2020/21:FiU3). En del av höjningen var tillfällig.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": ["januari-okade-generella-statsbidrag-kommuner-landsting"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU3",
+      "designation": "Bet. 2020/21:FiU3",
+      "title": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801FiU3.html",
+      "relevance": "full",
+      "note": "Allmänna bidrag till kommuner och regioner om cirka 153,5 miljarder kronor för 2021.",
+      "budget_decision": {
+        "promise_quote": "höjda generella statsbidrag till kommuner och landsting",
+        "decision_quote": "anslag för 2021 inom utgiftsområde 25, som uppgår till ca 153,5 miljarder kronor",
+        "covers": "whole"
+      }
     }
   ]
 }

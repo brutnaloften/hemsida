@@ -20,17 +20,39 @@
   "committee": "SoU",
   "keywords": ["suicidprevention", "självmord", "organisationsbidrag"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade om 10 miljoner kronor till suicidprevention för 2019 och i december 2019 om budgeten för 2020, med 40 miljoner kronor per år dels till statliga myndigheter, dels till civilsamhället, varav 35 miljoner till civilsamhällets förebyggande arbete (Bet. 2019/20:SoU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "full",
+      "note": "Nya pengar till suicidprevention, både till myndigheter och till civilsamhället.",
+      "budget_decision": {
+        "promise_quote": "ökade resurser till nationell kunskapsspridning och ekonomiskt stöd till organisationer",
+        "decision_quote": "För 2020 och framåt beräknades 40 000 000 kronor per år. Medlen ska dels användas till arbete inom statliga myndigheter, dels utbetalas till civilsamhället.",
+        "covers": "whole"
+      }
+    }
+  ]
 }

@@ -12,15 +12,15 @@
   "roles": {
     "L": "government"
   },
-  "type": "legislative",
+  "type": "budget",
   "area": "Energi",
   "committee": "NU",
   "keywords": ["lånegarantier", "kärnkraft", "statliga garantier", "finansiering", "nyinvestering"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2025 fram ett förslag om statligt stöd till ny kärnkraft i form av statliga lån och dubbelriktade differenskontrakt. Riksdagen biföll det i maj 2025, och lagen om statligt stöd för investeringar i ny kärnkraft trädde i kraft den 1 augusti 2025. Lagen ger statligt finansieringsstöd till kärnkraften genom lån för uppförande och provdrift, en annan form av stöd än de lånegarantier som löftet nämner.",
-    "date": "2026-11-25",
+    "reasoning": "Riksdagen bemyndigade i december 2023 regeringen att ställa ut statliga kreditgarantier för lån till investeringar i ny kärnkraft på högst 400 miljarder kronor och förnyade bemyndigandet i december 2024 (Bet. 2023/24:NU3 och 2024/25:NU3). Det är de statliga lånegarantier för kärnkraften som löftet gäller.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen lade i mars 2025 fram ett förslag om statligt stöd till ny kärnkraft i form av statliga lån. Riksdagen biföll förslaget i maj 2025, med lån och differenskontrakt. En lag om statligt stöd för investeringar i ny kärnkraft trädde i kraft den 1 augusti 2025. Lagen verkar täcka löftet, men det är obekräftat.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2025 fram ett förslag om statligt stöd till ny kärnkraft i form av statliga lån och dubbelriktade differenskontrakt. Riksdagen biföll det i maj 2025, och lagen om statligt stöd för investeringar i ny kärnkraft trädde i kraft den 1 augusti 2025. Lagen ger statligt finansieringsstöd till kärnkraften genom lån för uppförande och provdrift, en annan form av stöd än de lånegarantier som löftet nämner.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -88,6 +94,31 @@
       "url": "https://svenskforfattningssamling.se/doc/2025587.html",
       "relevance": "partial",
       "note": "Stödet ges som statliga lån och differenskontrakt, inte som lånegarantier."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU3",
+      "designation": "Bet. 2023/24:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2023-12-08",
+      "url": "https://data.riksdagen.se/dokument/HB01NU3.html",
+      "relevance": "partial",
+      "note": "Riksdagen bemyndigar regeringen att under 2024 ställa ut kreditgarantier på högst 400 miljarder kronor för lån till ny kärnkraft."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01NU3",
+      "designation": "Bet. 2024/25:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2024-12-09",
+      "url": "https://data.riksdagen.se/dokument/HC01NU3.html",
+      "relevance": "full",
+      "note": "Bemyndigandet för kreditgarantier till ny kärnkraft, högst 400 miljarder kronor, förnyas för 2025.",
+      "budget_decision": {
+        "promise_quote": "statliga lånegarantier omfattar kärnkraften",
+        "decision_quote": "under 2025 ställa ut kreditgarantier för lån till investeringar i ny kärnkraft som inklusive tidigare utfärdade garantier uppgår till högst 400 000 000 000 kronor",
+        "covers": "whole"
+      }
     }
   ]
 }

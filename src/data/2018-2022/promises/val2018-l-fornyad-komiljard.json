@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["kömiljard", "vårdköer", "vårdgaranti", "tillgänglighet"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2019 om 2,9 miljarder kronor för 2020 till prestationsbundna bidrag som ska korta vårdköerna, en kömiljard (Bet. 2019/20:SoU1). Beslutet visar inte att den omfattar hela vårdkedjan eller tar särskild hänsyn till kroniskt sjuka, och därför räknas löftet som delvis uppfyllt.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": ["januari-uppdaterad-komiljard"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "partial",
+      "note": "Budgeten för 2020 ger 2,9 miljarder kronor till kömiljarden.",
+      "budget_decision": {
+        "promise_quote": "förnyad kömiljard",
+        "decision_quote": "Regeringen föreslår att riksdagen anvisar 2 900 000 000 kronor för 2020 till anslaget 1:11. Anslaget får användas för utgifter för prestationsbundna statsbidrag till regionerna för att kontinuerligt arbeta för att korta köer och väntetider",
+        "covers": "part"
+      }
     }
   ]
 }
