@@ -156,6 +156,33 @@ const ctx = (over: Partial<AnalysisContext> = {}): AnalysisContext => ({
   ...over,
 });
 
+describe('the date of a betänkande (hemsida-ycuf)', () => {
+  const render = (decided?: string) =>
+    renderProgressPrompt(
+      ctx({
+        promise: withDecided,
+        documents: [
+          {
+            id: 'HE01SkU1',
+            kind: 'bet',
+            label: 'Bet. 2026/27:SkU1',
+            ...(decided ? { decided } : {}),
+            fullText: 'Sänkt skatt.',
+            passages: 'Sänkt skatt.',
+          },
+        ],
+      }),
+    );
+
+  it('gives the writer the decision date next to the publication date', () => {
+    expect(render('2027-01-13')).toContain('publicerat 2026-12-23, riksdagen beslutade 2027-01-13');
+  });
+
+  it('says the decision date is unknown when there is none', () => {
+    expect(render()).toContain('publicerat 2026-12-23, beslutsdatum okänt');
+  });
+});
+
 describe('number checks', () => {
   it('finds figures, folds thousands spaces and ignores ids', () => {
     expect(numbersIn('Skatten är 36,0 öre, 1 000 000 kr, se HE0334.')).toEqual(['36,0', '1000000']);
