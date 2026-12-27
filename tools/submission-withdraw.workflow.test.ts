@@ -113,6 +113,16 @@ describe('a withdrawn submission is never published', () => {
       "steps.decide.outputs.mergeable == 'true' && steps.withdrawal_before_merge.outputs.wanted == 'true'",
     );
   });
+
+  it("submission-review runs main's copy of the check, not the PR head's", () => {
+    const list = steps(review, 'review');
+    const runs = list.map((s) => s.run ?? '').filter((run) => run.includes('submission-wanted.ts'));
+    expect(runs).toHaveLength(3);
+    expect(runs[0]).toContain('git archive origin/main');
+    for (const run of runs) {
+      expect(run).toContain('"$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file');
+    }
+  });
 });
 
 describe('submission-retry.yml', () => {

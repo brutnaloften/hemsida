@@ -376,8 +376,14 @@ jobs:
           WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
         run: |
           set -euo pipefail
+          # The checkout is the PR's head. A check that blocks a merge runs main's copy instead, in
+          # this and the later withdrawal checks.
+          mkdir -p "$RUNNER_TEMP/main-checks"
+          git archive origin/main tools/package.json tools/submission-wanted.ts \
+            tools/lib/submission/withdrawal.ts tools/lib/submission/web-author.ts \
+            tools/lib/submission/outcome-marker.ts | tar -x -C "$RUNNER_TEMP/main-checks"
           gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/wanted-issue.json"
-          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts --issue-file "$RUNNER_TEMP/wanted-issue.json")
+          WANTED=$(node --experimental-strip-types "$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file "$RUNNER_TEMP/wanted-issue.json")
           echo "wanted=$WANTED" >> "$GITHUB_OUTPUT"
           if [ "$WANTED" != "true" ]; then
             gh pr close "$PR_NUMBER" --comment "Inskicket har dragits tillbaka. Förslaget stängs utan att publiceras."
@@ -925,7 +931,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/wanted-issue.json"
-          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts --issue-file "$RUNNER_TEMP/wanted-issue.json")
+          WANTED=$(node --experimental-strip-types "$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file "$RUNNER_TEMP/wanted-issue.json")
           echo "wanted=$WANTED" >> "$GITHUB_OUTPUT"
           if [ "$WANTED" != "true" ]; then
             # submission-withdraw.yml may have closed it already.
@@ -992,7 +998,7 @@ jobs:
           set -euo pipefail
           # A withdrawal closes the PR under this run's feet; then there is nothing to escalate.
           gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/wanted-issue.json"
-          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts --issue-file "$RUNNER_TEMP/wanted-issue.json")
+          WANTED=$(node --experimental-strip-types "$RUNNER_TEMP/main-checks/tools/submission-wanted.ts" --issue-file "$RUNNER_TEMP/wanted-issue.json")
           if [ "$WANTED" != "true" ]; then
             exit 0
           fi
