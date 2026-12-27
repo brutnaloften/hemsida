@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["Polismyndigheten", "polislöner", "polisutbildning", "fler poliser"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen höjde i december 2018 polisens anslag för 2019 med bland annat 500 miljoner kronor för fler anställda och 360 miljoner kronor för högre löner (Bet. 2018/19:JuU1). Beslutet anger inga pengar särskilt för fler utbildningsplatser eller bättre utrustning.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -40,6 +46,21 @@
       ],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU1",
+      "designation": "Bet. 2018/19:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2018-12-17",
+      "url": "https://data.riksdagen.se/dokument/H601JuU1.html",
+      "relevance": "partial",
+      "note": "Mer pengar till fler polisanställda och högre polislöner; utbildningsplatser och utrustning nämns inte särskilt.",
+      "budget_decision": {
+        "promise_quote": "Öka resurserna till polisen kraftigt",
+        "decision_quote": "Utskottet föreslår därför att Polismyndighetens anslag ökas med 360 miljoner kronor 2019, 720 miljoner kronor 2020 och 1,1 miljarder kronor 2021 för att möjliggöra en höjning av polisernas löner.",
+        "covers": "part"
+      }
     }
   ]
 }

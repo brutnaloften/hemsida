@@ -20,17 +20,39 @@
   "committee": "TU",
   "keywords": ["vägunderhåll", "bärighet", "tjälsäkring"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2020 om 500 miljoner kronor mer till vägunderhåll för 2021, och pengarna till bärighet och tjälsäkring ökade från omkring 1,25 miljarder kronor 2020 till 1,48 miljarder 2021 (Bet. 2020/21:TU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-23"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801TU1",
+      "designation": "Bet. 2020/21:TU1",
+      "title": "Utgiftsområde 22 Kommunikationer",
+      "date": "2020-12-15",
+      "url": "https://data.riksdagen.se/dokument/H801TU1.html",
+      "relevance": "full",
+      "note": "500 miljoner kronor mer till vägunderhåll 2021; posten för bärighet och tjälsäkring ökar från omkring 1,25 till 1,48 miljarder kronor.",
+      "budget_decision": {
+        "promise_quote": "Vägunderhållet, med särskilt fokus på bärighet och tjälsäkring",
+        "decision_quote": "anslaget 1:2 Vidmakthållande av statens transportinfrastruktur därför ökas med 500 miljoner kronor till vägunderhåll",
+        "covers": "whole"
+      }
+    }
+  ]
 }

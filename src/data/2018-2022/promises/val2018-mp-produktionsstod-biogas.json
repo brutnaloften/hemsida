@@ -17,15 +17,21 @@
   "committee": "NU",
   "keywords": ["biogas", "produktionsstöd", "gödselgas", "biogasstöd"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i december 2021 om ett nytt anslag, Biogasstöd, på 500 miljoner kronor för att stimulera biogasproduktionen (Bet. 2021/22:MJU1).",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,21 @@
       "promises": ["januari-investera-i-biogas"],
       "outcome": "weakened",
       "note": "Avtalet investerar i produktion och distribution av biogas, men nämner inget produktionsstöd."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU1",
+      "designation": "Bet. 2021/22:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2021-12-15",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "relevance": "full",
+      "note": "Nytt anslag för biogasproduktion på 500 miljoner kronor 2022.",
+      "budget_decision": {
+        "promise_quote": "produktionsstöd till biogas",
+        "decision_quote": "Vidare föreslår utskottet ett nytt anslag inom utgiftsområdet kallat Biogasstöd. Anslaget tillförs 500 000 000 kronor.",
+        "covers": "whole"
+      }
     }
   ]
 }
