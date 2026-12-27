@@ -140,6 +140,13 @@ describe('applyLinks', () => {
     const promise = promiseSchema.parse({
       ...base,
       evidence: [{ ...evidenceFor(pair('B1'), docs.get('B1')!), date: '2026-05-20' }],
+      // Only an AI verdict has its evidence rebuilt; otherwise the committed entry is kept anyway.
+      verdict: {
+        value: 'no_evidence',
+        reasoning: 'Sökt 2026-10-01 i riksdagens dokument, propositioner och betänkanden.',
+        date: '2026-10-01',
+        assessedBy: 'ai',
+      },
     });
     const after = applyLinks(promise, [pair('P1'), pair('B1')], docs, '2026-11-12')!;
     const dates = after.evidence.filter(isRiksdagEvidence).map((e) => [e.dok_id, e.date]);
