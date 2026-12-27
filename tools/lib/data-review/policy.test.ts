@@ -157,13 +157,12 @@ describe('decideOutcome', () => {
     expect(result.reasons.join(' ')).toMatch(/PR-level finding/);
   });
 
-  it('escalates on a hard preflight other_rule_violation, even if it is the only flagged file', () => {
+  it('escalates on any hard other_rule_violation finding, even if it is the only flagged file', () => {
     const r = report({
       files: [
         fileResult({
           id: 'a',
           decision: 'indefensible',
-          decided_by: 'preflight',
           findings: [
             finding({
               category: 'other_rule_violation',
@@ -181,23 +180,6 @@ describe('decideOutcome', () => {
     expect(result.action).toBe('escalate');
     expect(result.reasons.join(' ')).toMatch(/hard other_rule_violation/);
     expect(result.reasons.join(' ')).toMatch(/moved to unfulfilled/);
-  });
-
-  it("reverts, never escalates, on the judge's own catch-all other_rule_violation", () => {
-    const r = report({
-      files: [
-        fileResult({
-          id: 'a',
-          decision: 'indefensible',
-          findings: [finding({ category: 'other_rule_violation', severity: 'hard' })],
-        }),
-        fileResult({ id: 'b' }),
-        fileResult({ id: 'c' }),
-      ],
-    });
-    const result = decideOutcome(r, { round: 1 });
-    expect(result.action).toBe('revert_and_continue');
-    expect(result.revert?.map((f) => f.id)).toEqual(['a']);
   });
 
   it('reverts, never escalates, a broken the strict review rejects (hemsida-fu6g)', () => {
