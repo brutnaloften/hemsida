@@ -48,5 +48,71 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "145ac71acf8a0faa",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att regeringen ska kunna förordna fram beslut som brådskar. Riksdagen har i betänkandet slutligt antagit grundlagsändringar om allvarliga kriser i fredstid. Riksdagen kan med kvalificerad majoritet ge regeringen särskilda befogenheter att meddela föreskrifter när det behövs för att hantera krisen. Riksdagen kan när som helst återkalla befogenheterna. Ändringarna gäller från den 1 januari 2027.",
+      "affected": [
+        {
+          "group": "Regeringen",
+          "text": "Regeringen kan få särskilda befogenheter att meddela föreskrifter i en allvarlig kris i fredstid, om riksdagen med kvalificerad majoritet ger dem.",
+          "cites": ["HE01KU6"]
+        },
+        {
+          "group": "Riksdagen",
+          "text": "Riksdagen avgör med kvalificerad majoritet om regeringen får befogenheterna och kan när som helst återkalla dem.",
+          "cites": ["HE01KU6"]
+        },
+        {
+          "group": "Enskilda och företag",
+          "text": "En reservant i utskottet varnar för att regeringens nya bestämmelser kan vara i kraft i upp till en månad och få allvarliga konsekvenser för enskilda individer och företag.",
+          "cites": ["HE01KU6"]
+        }
+      ],
+      "cites": ["HE01KU6"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Partiet skriver i sitt valmanifest att omvärlden, med krig och hybridkrig i närområdet och handelskrig, kräver att Sverige kan stå starkt. Kristdemokraterna vill därför att regeringen ska kunna förordna fram brådskande beslut för omställningen, oberoendet och beredskapen.",
+          "quote": {
+            "text": "Den internationella turbulensen med regionala fullskaliga krig, hybridkrig i vårt närområde och globala handelskrig visar tydligt på behovet av att Sverige måste kunna stå starkt, liksom behovet av att öka vårt oberoende och vår motståndskraft.",
+            "source": "valmanifest-2026-kd",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller regeringens möjlighet att besluta själv. En ledamot i konstitutionsutskottet varnar i ett ställningstagande för en liknande ordning i beredskapsreformen, där regeringen kan besluta om regler utan förhandsgodkännande från riksdagen. Ledamoten pekar på flera stora risker.",
+          "quote": {
+            "text": "Det kan komma att innebära flera stora risker. Förslaget innebär att regeringen, i vissa fall, kommer att kunna fatta det aktiveringsbeslut som öppnar för beredskapslagstiftning och samtidigt besluta om ny lagstiftning som inte sedan tidigare förberetts.",
+            "source": "HE01KU6",
+            "by": "Ledamot i ställningstagande i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Riksdagen har i november 2026 slutligt antagit grundlagsändringar om normgivning i allvarliga kriser i fredstid. Regeringen kan då få särskilda befogenheter att meddela föreskrifter, vilket är en väg för regeringen att besluta snabbt när det behövs.",
+          "quote": {
+            "text": "Det införs nya bestämmelser om normgivning i allvarliga fredstida krissituationer. Regleringen innebär att riksdagen med kvalificerad majoritet ska kunna ge regeringen särskilda befogenheter att meddela föreskrifter om det behövs för att hantera krissituationen.",
+            "source": "HE01KU6",
+            "by": "Utskottet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Ändringarna gäller allvarliga kriser och krig, inte brådskande beslut för omställningen i allmänhet. Regeringen får befogenheterna först när riksdagen med kvalificerad majoritet ger dem, och riksdagen kan återkalla dem när som helst.",
+          "quote": {
+            "text": "Förslagen innebär att riksdagen och regeringen ges bättre förutsättningar att i krig och andra svåra kriser fullgöra sina uppgifter och fatta nödvändiga beslut på legal grund.",
+            "source": "HE01KU6",
+            "by": "Utskottet i betänkandet"
+          }
+        }
+      }
+    }
+  }
 }

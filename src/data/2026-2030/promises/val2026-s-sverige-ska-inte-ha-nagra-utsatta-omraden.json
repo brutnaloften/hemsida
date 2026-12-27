@@ -40,5 +40,72 @@
       "relevance": "partial",
       "note": "Utredningen föreslår ett nytt mål för arbetet mot utanförskap, indikatorer för uppföljning och bättre jämförbarhet mellan områdesindelningarna, men lämnar bara i något fall konkreta åtgärdsförslag."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "0cbefb5156963579",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att Sverige inte ska ha några utsatta områden. Valprogrammet talar om att gå från 65 utsatta områden till noll och om en bred Sverigeförhandling vid ett regeringsskifte. Utredningen om parallella samhällsstrukturer är ett kunskapsunderlag. Den föreslår bland annat indikatorer för uppföljning, en nationell samordnare och stöd till länsstyrelserna.",
+      "affected": [
+        {
+          "group": "Boende i utsatta områden",
+          "text": "Utredningens direktiv beskriver att boende i vissa bostadsområden i högre grad upplever otrygghet och oro för att utsättas för brott.",
+          "cites": ["HEB353"]
+        },
+        {
+          "group": "Boverket och SCB",
+          "text": "Utredningen föreslår att de två myndigheterna får vardera 1 000 000 kronor under 2027 och 500 000 kronor under 2028 för att ta fram indikatorer.",
+          "cites": ["HEB353"]
+        },
+        {
+          "group": "Länsstyrelserna",
+          "text": "Utredningen bedömer att länsstyrelserna bör få 15 miljoner kronor per år för att kunna ge kommunerna praktiknära stöd.",
+          "cites": ["HEB353"]
+        },
+        {
+          "group": "Kvinnor, barn och hbtqi-personer",
+          "text": "Utredningen bedömer att parallell rättsskipning kan få särskilt allvarliga konsekvenser för dem, bland annat vid våld i nära relationer och familjerättsliga konflikter.",
+          "cites": ["HEB353"]
+        },
+        {
+          "group": "Polismyndigheten",
+          "text": "Polismyndigheten gör en egen indelning av utsatta områden, och utredningen bedömer att Boverket bör redovisa hur de statistiska områdena förhåller sig till den.",
+          "cites": ["HEB353"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HEB353"]
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB353",
+      "figures": [
+        {
+          "value": "1 000 000",
+          "unit": "kronor per myndighet, 2027",
+          "text": "Summan som utredningen föreslår att Boverket och SCB får vardera under 2027 för att börja föreslå indikatorer.",
+          "quote": "Utredningen föreslår att Boverket och SCB ska tilldelas vardera 1 000 000 kronor för att under 2027 påbörja arbetet med att föreslå indikatorer."
+        },
+        {
+          "value": "15",
+          "unit": "miljoner kronor per år",
+          "text": "Summan som utredningen bedömer att länsstyrelserna bör tillföras för sitt uppdrag.",
+          "quote": "Utredningen bedömer att länsstyrelserna bör tillföras 15 miljoner kronor per år för uppdraget."
+        },
+        {
+          "value": "28",
+          "unit": "miljoner kronor",
+          "text": "Den samlade kostnaden för en nationell samordnare under perioden 2027–2030.",
+          "quote": "Den samlade kostnaden uppgår därmed till 28 miljoner kronor."
+        }
+      ],
+      "notes": [
+        "Förslaget om indikatorer antas inte medföra några kostnader för myndigheter. Det ska ge ökad tydlighet för myndigheter med uppdrag inom området.",
+        "Utan indikatorer blir det enligt utredningen inte möjligt att följa utvecklingen i områden eller utvärdera åtgärder mot parallella samhällsstrukturer.",
+        "Förslaget om en nationell samordnare medför inte i sig direkta rättsliga eller ekonomiska konsekvenser för enskilda och inga nya skyldigheter för dem.",
+        "Utredningen varnar för att ett nationellt arbete som utformas slarvigt kan peka ut bostadsområden eller grupper på ett sätt som förstärker stigmatisering och misstro."
+      ]
+    }
+  }
 }

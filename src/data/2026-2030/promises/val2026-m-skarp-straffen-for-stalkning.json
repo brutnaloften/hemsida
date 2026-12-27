@@ -48,5 +48,41 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "2ceb3ebb58059621",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Moderaterna lovar i valmanifestet att skärpa straffen för stalkning, som i lagen heter olaga förföljelse. Regeringen har gett en utredare i uppdrag att ta ställning till om straffskalan för olaga förföljelse ska ändras. Direktivet nämner också en tidigare utredning som föreslog ett nytt grovt brott, grov olaga förföljelse, med fängelse i lägst ett och högst sex år, men ingen ändring av straffskalan för själva grundbrottet.",
+      "cites": ["valmanifest-2026-m", "HEB1113"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i direktivet från september 2026 att den vill flytta fokus i kriminalpolitiken till brottsoffrens och samhällets behov av skydd. En utredning om nya nätbrott pekar dessutom på att straffskalorna för sammansatta brott, som olaga förföljelse, kan behöva skärpas på sikt.",
+          "quote": {
+            "text": "Utredningen anför däremot att det kan finnas skäl att på sikt överväga en skärpning av straffskalorna för samtliga sammansatta brott i 4 kap. brottsbalken.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet, om utredningen SOU 2026:34"
+          }
+        },
+        "negative": {
+          "text": "Utredningen om nya nätbrott (SOU 2026:34) tog upp straffskalan för olaga förföljelse, alltså stalkning, men ansåg inte att den borde ändras. Det är ett argument mot att en skärpning av just detta straff behövs, enligt hur regeringen återger utredningen i sitt direktiv.",
+          "quote": {
+            "text": "Utredningen behandlar också frågan om straffskalan för olaga förföljelse, men föreslår inte någon ändring av straffskalan.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet, om utredningen SOU 2026:34"
+          }
+        }
+      },
+      "execution": {
+        "negative": {
+          "text": "Regeringen gav i ett direktiv den 3 september 2026 en utredare i uppdrag att ta ställning till om straffskalan för olaga förföljelse ska ändras. Straffskalan är oförändrad: den har samma nivå som när löftet gavs, och direktivet i sig sänker eller höjer den inte."
+        }
+      }
+    }
+  }
 }

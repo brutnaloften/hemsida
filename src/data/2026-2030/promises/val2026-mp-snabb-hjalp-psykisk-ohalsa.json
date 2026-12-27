@@ -40,5 +40,67 @@
       "relevance": "partial",
       "note": "Delegationen föreslår en konsultationsfunktion i varje region, ett nationellt kunskapsstöd och att regionen vid behov deltar i samverkan mellan skola, socialtjänst, polis och fritid."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "0975b3ba9436aff8",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att fler ska få snabb hjälp vid psykisk ohälsa och att barn och unga ska fångas upp tidigt. Utredningen i Ds 2026:18 gäller bara en avgränsad grupp: barn och unga som är i eller riskerar att hamna i kriminalitet och som har psykiska symtom. Den föreslår en konsultationsfunktion i varje region som bedömer barn och unga och remitterar dem till rätt vårdnivå, och ett nationellt kunskapsstöd. Det är förslag som regeringen ännu inte har beslutat om.",
+      "affected": [
+        {
+          "group": "Barn och unga i riskzonen",
+          "text": "Förslagen gäller barn och unga som är i eller löper risk att hamna i kriminalitet och som har psykiska symtom, och som ska kunna bedömas och få vård på rätt nivå.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialtjänsten har i flera kommuner efterfrågat möjlighet att konsultera barn- och ungdomspsykiatrin, och skulle få enklare kontaktvägar in till regionerna.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Regionerna",
+          "text": "Regionerna föreslås inrätta en konsultationsfunktion och kan få stimulansmedel från staten för det, till exempel genom den befintliga verksamheten EVI som finns i 17 regioner.",
+          "cites": ["HEB418"]
+        },
+        {
+          "group": "Primärvård och elevhälsa",
+          "text": "Det konsultativa stödet föreslås riktas bland annat till primärvården och elevhälsan, som ofta är första kontakten för barn med psykisk ohälsa.",
+          "cites": ["HEB418"]
+        }
+      ],
+      "cites": ["HEB418", "valmanifest-2026-mp"]
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB418",
+      "figures": [
+        {
+          "value": "354",
+          "unit": "miljoner kronor",
+          "text": "Beräknad engångskostnad för staten under 2027–2029 om förslagen genomförs.",
+          "quote": "Om förslagen genomförs beräknas staten få en engångskostnad på 354 miljoner kronor för bl.a. utvecklings-, implementerings- och uppföljningskostnader år 2027–2029."
+        },
+        {
+          "value": "100",
+          "unit": "miljoner kronor",
+          "text": "Bedömd omfattning av stimulansmedlen till regionerna och Socialstyrelsens uppdrag.",
+          "quote": "Omfattningen av stimulansmedlen bedöms uppgå till totalt 100 miljoner kronor och inkluderar både medel till regionerna samt medel för Socialstyrelsens uppdrag."
+        },
+        {
+          "value": "4–5",
+          "unit": "miljoner kronor per region",
+          "text": "Beräknad kostnad för kompetensutveckling och nytt arbetssätt i konsultationsfunktionen.",
+          "quote": "Kostnad för kompetensutveckling, vidareutveckla ett arbetssätt med konsultation och möjlighet till gemensamma lärandedagar tillsammans med samverkansaktörer beräknas till 4–5 miljoner kronor per region."
+        }
+      ],
+      "notes": [
+        "Delegationen bedömer att förslagen kan ge samhällsekonomiska vinster genom tidiga och samordnade insatser som minskar behovet av mer omfattande stöd längre fram.",
+        "Ökad kunskap och samverkan kan göra att målgruppen identifieras tidigare och att insatserna passar bättre.",
+        "Förslagen bedöms på sikt kunna ge minskade kostnader för kommuner och regioner.",
+        "Ur ett barnrättsperspektiv förväntas förslagen ge positiv effekt för barn och unga."
+      ]
+    }
+  }
 }

@@ -53,30 +53,30 @@
   ],
   "analysis": {
     "basis": "61890999e966dc0f",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet gäller att regeringen ska slå samman myndigheter. Regeringen föreslog att Bokföringsnämndens uppgifter förs över till Revisorsinspektionen, som byter namn till Myndigheten för redovisning och revision. Två myndigheter blir alltså en. Riksdagen antog lagändringarna, som föreslås gälla från den 1 januari 2027. Myndighetens befintliga uppgifter ska vara oförändrade.",
+      "text": "Löftet är att slå samman myndigheter. Regeringen föreslog i propositionen att Bokföringsnämndens uppgifter förs över till Revisorsinspektionen, som byter namn till Myndigheten för redovisning och revision. Två myndigheter blir alltså en, från den 1 januari 2027. Riksdagen har antagit lagändringarna. Uppgifterna ska vara oförändrade och ryms inom befintliga ekonomiska ramar.",
       "affected": [
         {
           "group": "Revisorsinspektionen",
-          "text": "Revisorsinspektionen tar över Bokföringsnämndens uppgifter och byter namn till Myndigheten för redovisning och revision.",
-          "cites": ["HE0317", "HE01NU7"]
+          "text": "Myndigheten tar över Bokföringsnämndens uppgifter och byter namn till Myndigheten för redovisning och revision, vilket ger den engångskostnader för bland annat omskyltning.",
+          "cites": ["HE0317"]
         },
         {
           "group": "Bokföringsnämnden",
-          "text": "Bokföringsnämndens uppgifter förs över till och inordnas i Revisorsinspektionen.",
+          "text": "Nämndens uppgifter förs över till och inordnas i Revisorsinspektionen, så två myndigheter blir en.",
           "cites": ["HE0317", "HE01NU7"]
         },
         {
           "group": "Revisorer och revisionsbolag",
-          "text": "Auktoriserade och godkända revisorer samt registrerade revisionsbolag berörs av namnbytet, som enligt regeringen inte bör ge dem några kostnader.",
+          "text": "Auktoriserade och godkända revisorer och registrerade revisionsbolag berörs av namnbytet, men propositionen bedömer att det inte leder till några kostnader för dem.",
           "cites": ["HE0317"]
         },
         {
           "group": "Bokföringsskyldiga företag",
-          "text": "Bokföringsskyldiga företag och organisationer berörs av namnbytet, som enligt regeringen inte bör ge dem några kostnader.",
+          "text": "Bokföringsskyldiga företag och organisationer berörs av namnbytet, och propositionen bedömer att det inte leder till några kostnader för dem.",
           "cites": ["HE0317"]
         }
       ],
@@ -87,10 +87,10 @@
       "doc": "HE0317",
       "figures": [],
       "notes": [
-        "Namnbytet bedöms ge Myndigheten för redovisning och revision engångskostnader, till exempel för omskyltning och ändring av informations- och kommunikationsmaterial.",
-        "Regeringen bedömer att kostnaderna är begränsade och ryms inom befintliga ekonomiska ramar.",
-        "Namnbytet bedöms inte medföra några kostnader för andra aktörer, som revisorer, revisionsbolag, bokföringsskyldiga företag och organisationer.",
-        "Remissinstanserna tillstyrker bedömningen eller har inget att invända mot den."
+        "Konsekvensanalysen bedömer att namnbytet ger Myndigheten för redovisning och revision engångskostnader, till exempel för omskyltning och ändrat informationsmaterial.",
+        "Kostnaderna bedöms vara begränsade och rymmas inom befintliga ekonomiska ramar.",
+        "Namnbytet bedöms inte medföra några kostnader för privata aktörer som revisorer, revisionsbolag och bokföringsskyldiga företag.",
+        "Analysen tar inte upp konsekvenserna av själva organisationsförändringen, bara av namnbytet."
       ]
     },
     "ideology": {

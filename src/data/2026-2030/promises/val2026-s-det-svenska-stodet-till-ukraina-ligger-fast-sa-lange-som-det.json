@@ -61,5 +61,32 @@
       "relevance": "partial",
       "note": "Anslaget 1:14 Stöd till Ukraina föreslås till 40 miljarder kronor 2027. Det är regeringens förslag, inte Socialdemokraternas."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "feff3d1560b68eeb",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "I valprogrammet skriver Socialdemokraterna att det svenska stödet till Ukraina ska ligga fast så länge som det krävs. Partiet är i opposition, så löftet är en inriktning och inte ett beslut. Regeringens budgetproposition för 2027 föreslår 40 miljarder kronor på anslaget Stöd till Ukraina. Sverige har sedan 2022 gett militärt stöd till ett totalt värde av cirka 128 miljarder kronor.",
+      "affected": [
+        {
+          "group": "Ukraina",
+          "text": "Ukraina får det svenska militära stödet, bland annat vapensystem, sensorer och ledningssystem som Sverige har anskaffat och skänkt.",
+          "cites": ["HE031d8"]
+        },
+        {
+          "group": "Försvarsföretag",
+          "text": "Företag som exporterar försvarsmateriel till den ukrainska staten får tryggare möjligheter till export genom en ram för kreditgarantier.",
+          "cites": ["HE031d26"]
+        },
+        {
+          "group": "Myndigheter",
+          "text": "Svenska myndigheter, som Myndigheten för psykologiskt försvar, har utbildat och stöttat ukrainska motparter och har fått erfarenheter tillbaka.",
+          "cites": ["HE031d8"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HE031d8"]
+    }
+  }
 }

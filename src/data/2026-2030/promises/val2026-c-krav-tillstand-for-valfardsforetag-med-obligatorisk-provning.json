@@ -63,5 +63,67 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "fd4dea91448cbf52",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att företag inom välfärden ska behöva tillstånd, och att ägare och ledning alltid prövas innan de får driva verksamhet. Hittills gäller det två delar. Regeringen har gett en utredare i uppdrag att föreslå en prövning av ägare och ledning för privata utbildningsanordnare i yrkeshögskolan. En statlig utredning föreslår tillstånd med ägar- och ledningsprövning för privata vårdgivare, från den 1 januari 2030.",
+      "affected": [
+        {
+          "group": "Privata vårdgivare",
+          "text": "Utredningen föreslår att privata vårdgivare ska ha tillstånd av IVO för att bedriva hälso- och sjukvård, och att ägare och ledning prövas när sökanden är en juridisk person.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Privata utbildningsanordnare i yrkeshögskolan",
+          "text": "Utredaren ska föreslå en modell för hur enskilda utbildningsanordnare och deras ägar- och ledningskrets ska kontrolleras. Enskilda anordnare utgör ungefär 65 procent av alla anordnare i yrkeshögskolan.",
+          "cites": ["HEB1121"]
+        },
+        {
+          "group": "Myndigheter",
+          "text": "IVO ska pröva tillstånd och ägare och ledning för vårdgivare enligt utredningens förslag. Myndigheten för yrkeshögskolan har i dag begränsade möjligheter att kontrollera enskilda utbildningsanordnare.",
+          "cites": ["HEB361", "HEB1121"]
+        },
+        {
+          "group": "Regioner och kommuner",
+          "text": "Utredningen uppskattar att tillståndskravet kan minska felaktiga utbetalningar till privata vårdgivare från regioner och kommuner.",
+          "cites": ["HEB361"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB1121", "HEB361"]
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB361",
+      "figures": [
+        {
+          "value": "125 000",
+          "unit": "kronor per ansökan",
+          "text": "Föreslagen avgift för varje ansökan om tillstånd att bedriva hälso- och sjukvårdsverksamhet.",
+          "quote": "Storleken på avgiften föreslås uppgå till 125 000 kronor. För privata vårdgivare vars ägar- och ledningskrets består av högst två fysiska personer, ska dock en lägre avgift på 50 000 kronor tas ut."
+        },
+        {
+          "value": "52",
+          "unit": "miljoner kronor per år",
+          "text": "Högsta uppskattade årliga totalkostnad för den föreslagna tillståndsprövningen hos IVO.",
+          "quote": "årligen antas uppgå till högst 52 miljoner kronor, från och med tidpunkten när samtliga befintliga vårdgivare har varit föremål för tillståndsprövning."
+        },
+        {
+          "value": "10 000",
+          "unit": "kronor per person",
+          "text": "Föreslagen avgift för tillstånd när en ny person ska träda in i ägar- och ledningskretsen.",
+          "quote": "Tillstånd ska sökas till sådana förändringar och avgiften föreslås uppgå till 10 000 kronor för varje person som ska träda in i kretsen."
+        }
+      ],
+      "notes": [
+        "Utredningen skriver att tillståndskravet ska utestänga oseriösa och kriminella aktörer från hälso- och sjukvårdsmarknaden och göra den mindre attraktiv för dem.",
+        "Utredningen uppskattar att tillståndsregleringen kan ge besparingar för regioner och kommuner genom minskade felaktiga utbetalningar.",
+        "Utredningen konstaterar att tillståndsförfarandet inte har haft full avsedd effekt på omsorgsområdet mot välfärdsbrottslighet och oseriösa aktörer.",
+        "Socialstyrelsen kan behöva utfärda nya föreskrifter, och utredningen bedömer att kostnaden bör kunna finansieras inom befintligt anslag."
+      ]
+    }
+  }
 }

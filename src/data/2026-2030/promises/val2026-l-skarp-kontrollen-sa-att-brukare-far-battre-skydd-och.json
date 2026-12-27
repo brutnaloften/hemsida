@@ -48,5 +48,15 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "843b6c88c36e8650",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller personlig assistans, stöd till personer med funktionsnedsättning. Kontrollen ska skärpas så att brukarna får bättre skydd och så att brott mot välfärden kan stoppas. Regeringen har gett en utredning i uppdrag att se över åtgärder mot välfärdsbrott inom assistansen. I september 2026 flyttade regeringen redovisningen från den 8 januari 2027 till den 5 mars 2027. Beslutet ger utredningen mer tid och ändrar inga regler.",
+      "cites": ["valmanifest-2026-l", "HEB1108"]
+    }
+  }
 }

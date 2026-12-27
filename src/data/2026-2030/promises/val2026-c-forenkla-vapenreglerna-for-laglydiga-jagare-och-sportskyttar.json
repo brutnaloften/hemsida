@@ -48,5 +48,63 @@
       "outcome": "included",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "5af8c44ffc2bf0c0",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att reglerna för att äga och använda vapen ska bli enklare för jägare och sportskyttar som följer lagen. Regeringen har gett en särskild utredare i uppdrag att se över bland annat regler för jägare utan svensk jägarexamen, hur man byter vapen och förvaringskrav. Utredaren ska redovisa den första delen senast den 8 februari 2027 och resten senast den 7 mars 2028. Det är ett utredningsuppdrag, inte ett färdigt lagförslag. En ny vapenlag trädde redan i kraft den 1 juni 2026.",
+      "affected": [
+        {
+          "group": "Jägare utan svensk jägarexamen",
+          "text": "Jägare som hade jaktvapenlicens vid utgången av 1984 saknar ofta jägarexamen och kan i dag bara byta ut ett befintligt vapen mot samma typ. Utredaren ska ta ställning till att jämställa dem med den som har examen.",
+          "cites": ["HEB1106"]
+        },
+        {
+          "group": "Jägare med utländsk jägarexamen",
+          "text": "Jägare med utländsk jägarexamen som Polismyndigheten har bedömt som jämförbar med den svenska har i dag begränsningar i vapenregelverket. Utredaren ska ta ställning till om de ska jämställas med den som har svensk examen.",
+          "cites": ["HEB1106"]
+        },
+        {
+          "group": "Vapenägare som vill byta vapen",
+          "text": "Den som vill byta vapen måste i dag ansöka om nytt innehavstillstånd och ofta vänta flera veckor. Utredaren ska föreslå hur processen kan förenklas, till exempel genom byte över disk hos en vapenhandlare.",
+          "cites": ["HEB1106"]
+        },
+        {
+          "group": "Polismyndigheten",
+          "text": "Polismyndigheten gör i dag en prövning vid varje vapenbyte, och den tar tid och resurser. Ett enklare byte skulle enligt direktivet kunna underlätta även för myndigheterna.",
+          "cites": ["HEB1106"]
+        },
+        {
+          "group": "Hushåll med flera jägare och skyttar",
+          "text": "Utredaren får också pröva om förvaringskraven är rimliga när flera jägare och skyttar bor i samma hushåll.",
+          "cites": ["HEB1106"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB1106"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 3 september 2026 ett utredningsdirektiv om ytterligare förenklingar för legala vapenägare. Utredaren ska bland annat lämna förslag på hur processen vid vapenbyte kan förenklas och ta ställning till en förenklad reglering för vissa jägare som saknar svensk jägarexamen. Den första delen ska redovisas senast den 8 februari 2027.",
+          "quote": {
+            "text": "Det finns därför skäl att se över hur processen kring vapenbyten kan förenklas, t.ex. genom att i vissa fall tillåta att skjutvapen byts \"över disk\" hos en vapenhandlare.",
+            "source": "HEB1106",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller laglydiga jägare och sportskyttar i allmänhet. Direktivet om jägare riktar sig mot en avgränsad grupp: jägare som hade jaktvapentillstånd vid utgången av 1984, och möjligen jägare med utländsk jägarexamen. Utredaren ska också förenkla samtidigt som illegala vapen fortsatt motverkas.",
+          "quote": {
+            "text": "I dag finns därför en grupp jägare som har vapenlicenser för jaktvapen men som saknar jägarexamen.",
+            "source": "HEB1106",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    }
+  }
 }

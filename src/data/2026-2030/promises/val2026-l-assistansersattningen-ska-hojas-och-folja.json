@@ -53,5 +53,53 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "b0ebe9f5363a175b",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Liberalerna lovade att assistansersättningen ska höjas och följa kostnadsutvecklingen. I budgeten för 2027 räknas schablonbeloppet för assistansersättning upp med 1,5 procent, samma uppräkning som 2026. Beloppet blir 352,90 kronor i timmen, en höjning med 5 kronor och 20 öre jämfört med 2026. Utskottet redovisar också ett förslag om 3 procent, som inte blev beslutet.",
+      "affected": [
+        {
+          "group": "Personer med personlig assistans",
+          "text": "Timersättningen för deras assistans blir 352,90 kronor 2027, en höjning med 5 kronor och 20 öre jämfört med 2026, och uppräkningen är densamma 1,5 procent som 2026.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Assistenter",
+          "text": "Utskottsminoriteten skriver att timersättningen behöver täcka kostnaderna för att anställa och behålla personal, så att erfarna assistenter finns kvar.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Staten",
+          "text": "Regeringen föreslår att 28 814 756 000 kronor anvisas till statlig assistansersättning för 2027, och schablonbeloppet räknas upp med 1,5 procent, lika mycket som 2026.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["HE01SoU1", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen föreslår i budgeten för 2027 och riksdagen har beslutat att schablonbeloppet för assistansersättning höjs med 1,5 procent till 352,90 kronor i timmen. Det är en höjning med 5 kronor och 20 öre jämfört med 2026.",
+          "quote": {
+            "text": "– Uppräkningen av schablonbeloppet för 2027 bör vara densamma som för 2026, dvs. 1,5 procent. Schablonbeloppet för assistansersättningen blir därmed 352,90 kronor, en höjning med 5 kronor och 20 öre.",
+            "source": "HE01SoU1",
+            "by": "Regeringen i budgetpropositionen, enligt betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Uppräkningen för 2027 är 1,5 procent, samma som för 2026. Löftet var att ersättningen ska följa kostnadsutvecklingen, och i betänkandet föreslår S, V och MP i ett särskilt yttrande en höjning till 3 procent, eftersom timersättningen enligt dem inte täcker kostnaderna tillräckligt.",
+          "quote": {
+            "text": "Timersättningen behöver i högre utsträckning täcka kostnaderna för att anställa och behålla personal. Schablonbeloppet för assistansersättning ska höjas till 3 procent.",
+            "source": "HE01SoU1",
+            "by": "Särskilt yttrande (S, V, MP) i betänkandet"
+          }
+        }
+      }
+    }
+  }
 }

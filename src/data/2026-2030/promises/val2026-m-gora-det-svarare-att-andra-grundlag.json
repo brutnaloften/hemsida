@@ -71,35 +71,35 @@
   ],
   "analysis": {
     "basis": "c2781f546a8fbbd2",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Regeringen lade fram ett förslag om att ändra regeringsformen så att det blir svårare att ändra grundlag. Idag krävs två likalydande beslut med ett riksdagsval emellan. Enligt förslaget ska minst hälften av riksdagens ledamöter rösta för det första, vilande beslutet. Minst två tredjedelar ska rösta för det andra beslutet efter valet. Lagändringarna börjar gälla 1 april 2027.",
+      "text": "Riksdagen har beslutat att det ska bli svårare att ändra grundlag. Dagens ordning med två likalydande beslut och ett riksdagsval emellan ligger kvar. Nytt är att minst hälften av ledamöterna ska rösta för det första, vilande beslutet och minst två tredjedelar för det andra beslutet efter valet. Det vilande beslutet ska som huvudregel fattas senast fyra månader före valdagen. Ändringen i regeringsformen träder i kraft 1 april 2027.",
       "affected": [
         {
           "group": "Riksdagens ledamöter",
-          "text": "Ledamöterna behöver rösta för ändringar i två steg, och det andra beslutet kräver minst två tredjedelar av ledamöterna.",
+          "text": "Vid det andra beslutet efter valet krävs röster från minst två tredjedelar av ledamöterna för att en grundlagsändring ska antas, och det första beslutet kräver minst hälften av ledamöterna.",
           "cites": ["HE01KU4"]
+        },
+        {
+          "group": "Minoriteten i riksdagen",
+          "text": "Propositionen anger att det finns starka skäl att beakta minoritetens intressen och uppfattningar i grundlagsfrågor, och kravet på kvalificerad majoritet ger en minoritet större möjlighet att stoppa en ändring.",
+          "cites": ["HC03165"]
         },
         {
           "group": "Domare och domstolar",
-          "text": "Förslaget tydliggör att rättskipande verksamhet utövas av oberoende domstolar och ändrar regler om bland annat avgångsskyldighet på grund av ålder för ordinarie domare.",
-          "cites": ["HE01KU4"]
-        },
-        {
-          "group": "Lagrådet",
-          "text": "Förslag till grundlag om grundläggande fri- och rättigheter ska omfattas av Lagrådets granskningsområde.",
-          "cites": ["HE01KU4"]
+          "text": "Samma lag stärker domstolarnas och domarnas oberoende, bland annat genom regler om utnämning av ordinarie domare och om avgångsåldern.",
+          "cites": ["HE01KU4", "sfs-2026-1895"]
         }
       ],
-      "cites": ["HC03165", "HE01KU4", "valmanifest-2026-m"]
+      "cites": ["HE01KU4", "sfs-2026-1895", "HC03165"]
     },
     "perspectives": {
       "by": "ai",
       "promise": {
         "positive": {
-          "text": "Regeringen skriver i propositionen att grundlagarna uttrycker värden som samhället bygger på och att de inte bör kunna ändras alltför snabbt och enkelt. Den menar att högre krav ger skydd om demokratin kommer under tryck, som i flera andra länder.",
+          "text": "Regeringen skriver i propositionen att grundlagarna ger uttryck för grundläggande värden och att en ändring inte bör kunna ske alltför snabbt och enkelt. Den menar att en kvalificerad majoritet skyddar demokratin när opinionen svänger hastigt.",
           "quote": {
             "text": "På det sättet kan den demokratiska styrelseformen skyddas även i en situation där en hastigt uppblossad folkopinion ifrågasätter annars vedertagna grundprinciper.",
             "source": "HC03165",
@@ -107,9 +107,9 @@
           }
         },
         "negative": {
-          "text": "SD reserverade sig mot förslaget i konstitutionsutskottets betänkande. Partiet välkomnar ett starkare skydd för vissa fundamentala delar men anser att ett generellt krav på kvalificerad majoritet för alla grundlagsändringar är alltför långtgående.",
+          "text": "SD reserverade sig mot förslaget i konstitutionsutskottets betänkande. Partiet anser att dagens ordning med två likalydande beslut och ett val redan ger ett starkt skydd, och att ett generellt krav på två tredjedelars majoritet går för långt.",
           "quote": {
-            "text": "Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
+            "text": "Ett generellt krav på kvalificerad majoritet för alla grundlagsändringar kan innebära ett hinder för en stabil, långsiktig och nödvändig grundlagsutveckling.",
             "source": "HE01KU4",
             "by": "Reservation (SD) i betänkandet"
           }
@@ -117,7 +117,7 @@
       },
       "execution": {
         "positive": {
-          "text": "Efter att löftet gavs föreslog konstitutionsutskottet i oktober 2026 att riksdagen slutligt antar ändringen, och beslutet ledde till lag 2026:1895 om ändring i regeringsformen. Kravet på kvalificerad majoritet i det andra beslutet gäller även huvudbestämmelser i riksdagsordningen, och det vilande beslutet ska som huvudregel fattas senast fyra månader före valdagen."
+          "text": "Riksdagen antog hösten 2026 slutligt ändringen i regeringsformen, som har utfärdats som lag 2026:1895. Det första, vilande beslutet kräver minst hälften av ledamöterna och det andra beslutet efter ett val minst två tredjedelar. Ändringen träder i kraft 1 april 2027."
         }
       }
     },
@@ -126,9 +126,10 @@
       "doc": "HC03165",
       "figures": [],
       "notes": [
-        "Regeringen bedömer att ändringarna, bland annat beslutsreglerna vid grundlagsändring, inte får någon inverkan på statens budget eller några andra samhällsekonomiska konsekvenser för det allmänna eller enskilda.",
-        "Förslagen bedöms inte få konsekvenser för brottsligheten, offentlig service i olika delar av landet eller villkoren för små företag, och de har ingen påverkan på den kommunala självstyrelsen.",
-        "Ändrad ledningsform för domstolsadministrationen bedöms ge marginella kostnader som ryms inom befintliga anslagsramar."
+        "Regeringen bedömer att förslagen stärker det institutionella och regelbaserade skyddet för folkstyrelsen och domstolarnas oberoende långsiktigt.",
+        "Ändringarna om den centrala domstolsadministrationen bedöms kunna ge marginellt ökade kostnader för staten, som ska rymmas inom befintliga anslagsramar.",
+        "Förslagen i övrigt bedöms inte ge ökade kostnader eller minskade intäkter för staten, och inte påverka brottsligheten, sysselsättningen eller den kommunala självstyrelsen.",
+        "Förslaget att undanta domstolarnas rättskipande verksamhet från Justitiekanslerns tillsyn kan göra kontrollen av utgifterna för rättsliga biträden mindre effektiv."
       ]
     },
     "ideology": {
@@ -138,27 +139,5 @@
       "socialism": "En socialistisk läsning kan värdera att ett starkare skydd för demokratin och för domstolarnas oberoende gör det svårare att rubba folkstyrets grunder. Spänningen är att kravet på kvalificerad majoritet kan begränsa en folkmajoritets möjlighet att genomföra reformer.",
       "ecologism": "Ur ett ekologiskt perspektiv kan beständiga grundlagar ge långsiktighet och stabilitet i en demokratisk ordning. Spänningen är att ett högre krav kan göra det svårare att på kort tid ändra grundlag, om samhällsutmaningar kräver snabba förändringar."
     }
-  },
-  "progress": {
-    "basis": "c2781f546a8fbbd2",
-    "date": "2026-12-26",
-    "by": "ai",
-    "model": "claude-sonnet-5-5",
-    "done": [
-      {
-        "text": "Lag (2026:1895) om ändring i regeringsformen är beslutad. Ändringen gör det svårare att ändra grundlag och träder i kraft den 1 april 2027.",
-        "cites": ["sfs-2026-1895", "HE01KU4"]
-      },
-      {
-        "text": "Riksdagen har antagit ändringen slutligt. Den kräver minst hälften av ledamöterna för ett vilande beslut och minst två tredjedelar för det andra beslutet efter ett val.",
-        "cites": ["sfs-2026-1895", "HE01KU4"]
-      },
-      {
-        "text": "Kraven gäller också när huvudbestämmelser i riksdagsordningen ändras som grundlag. Ett vilande beslut måste som huvudregel fattas senast fyra månader före valdagen.",
-        "cites": ["HE01KU4"]
-      }
-    ],
-    "remaining": [],
-    "against": []
   }
 }

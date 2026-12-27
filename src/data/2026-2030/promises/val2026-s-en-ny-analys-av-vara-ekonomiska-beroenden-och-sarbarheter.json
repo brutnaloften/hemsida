@@ -40,5 +40,32 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "908e2316995c89dd",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att Sverige ska få en ny analys av hur landets ekonomi är beroende av andra länder och var den är sårbar. I valprogrammet står det som en del av arbetet för att Sverige ska stå starkare i en orolig omvärld. Löftet beskriver inte hur analysen ska göras. En utredning från december 2026 om samverkan mellan staten och näringslivet i totalförsvaret behandlar närliggande arbete. Där startade myndigheterna arbetet med försörjningsanalyser under 2025, och utredningen föreslår en nationell hamnstrategi som ska ta hänsyn till sårbarheter.",
+      "affected": [
+        {
+          "group": "Beredskapsmyndigheter",
+          "text": "Myndigheterna gör försörjningsanalyser, och 24 centrala beredskapsmyndigheter fick i regleringsbreven för 2026 i uppdrag att bedöma behovet av beredskapsavtal.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Företag",
+          "text": "Företag kan behöva lämna information till myndigheterna om produktionskapacitet, leveranskedjor och lagerhållning, så att beroenden och sårbarheter kan kartläggas.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Länsstyrelserna",
+          "text": "Länsstyrelserna samordnar beredskapsplaneringen och identifierar beroenden och sårbarheter på regional nivå.",
+          "cites": ["HEB368"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HEB368"]
+    }
+  }
 }

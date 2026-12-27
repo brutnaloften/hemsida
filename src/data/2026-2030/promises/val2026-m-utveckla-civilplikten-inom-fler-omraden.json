@@ -58,5 +58,76 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "288d35cc47bf58d9",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att civilplikten ska användas inom fler områden så att den fungerar som ett komplement till värnplikten. Riksdagen har antagit lagändringar som ska säkra personal till det civila försvaret. De träder i kraft den 1 januari 2027 och gäller krigsplacering, uppgifter om utbildning och kompetens samt säkerhetsprövning av civilpliktiga.",
+      "affected": [
+        {
+          "group": "Totalförsvarspliktiga",
+          "text": "Deras utbildning och kompetens kan efterfrågas av Totalförsvarets plikt- och prövningsverk, så att lämpliga personer kan identifieras för civilplikt och värnplikt.",
+          "cites": ["HE01FöU3"]
+        },
+        {
+          "group": "Bemanningsansvariga",
+          "text": "Statliga myndigheter, kommuner, regioner och vissa enskilda aktörer ska registrera totalförsvarspliktiga som placerats i deras krigsorganisation hos Totalförsvarets plikt- och prövningsverk.",
+          "cites": ["HE01FöU3"]
+        },
+        {
+          "group": "Riksbanken och betalningsföretag",
+          "text": "Sveriges riksbank och företag med särskild betydelse för betalningar får tydligare krav på att ha en planerad och bemannad krigsorganisation.",
+          "cites": ["HE01FöU3"]
+        },
+        {
+          "group": "Kommuner och regioner",
+          "text": "De får nya uppgifter genom reformen. Socialdemokraterna understryker i ett särskilt yttrande att staten bör ersätta kostnaderna för dem.",
+          "cites": ["HE01FöU3"]
+        }
+      ],
+      "cites": ["HE01FöU3"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Moderaterna skriver i sitt valmanifest att civilplikten ska bli ett naturligt komplement till värnplikten. Regeringen motiverar i propositionen om det civila försvaret att personalen behöver säkras, och utredningen om privat-offentlig samverkan betonar behovet av personal inom bygg, anläggning och reparation.",
+          "quote": {
+            "text": "Lagändringarna syftar enligt regeringen till att säkra personalförsörjningen av det civila försvaret.",
+            "source": "HE01FöU3",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Socialdemokraterna lyfter i ett särskilt yttrande att nya krav på personal i totalförsvaret kostar kommuner och regioner pengar. Yttrandet gäller regeringens förslag om personalförsörjning av det civila försvaret, och partiet vill att staten ersätter kostnaderna fullt ut.",
+          "quote": {
+            "text": "Staten har ett grundläggande ansvar att säkerställa att kommuner och regioner får kostnadstäckning för de uppgifter som tillförs genom reformen.",
+            "source": "HE01FöU3",
+            "by": "Särskilt yttrande (S) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Riksdagen beslutade i november 2026 om regeringens lagändringar för personalförsörjningen av det civila försvaret. Bland annat ändras reglerna om säkerhetsprövning av civilpliktiga, och Totalförsvarets plikt- och prövningsverk får bättre möjligheter att hitta lämpliga personer för civilplikt.",
+          "quote": {
+            "text": "Även reglerna om säkerhetsprövning av civilpliktiga ändras i syfte att säkerställa det civila försvarets behov av säkerhetsprövad civilpliktig personal.",
+            "source": "HE01FöU3",
+            "by": "Utskottet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Lagändringarna gäller hur civilpliktiga placeras, identifieras och säkerhetsprövas. Löftet gäller att utveckla civilplikten inom fler områden, och i de beslutade lagändringarna anges inga nya områden för civilplikt.",
+          "quote": {
+            "text": "Det införs en utökad möjlighet för Totalförsvarets plikt- och prövningsverk att begära in uppgifter om totalförsvarspliktigas utbildning och kompetens från bl.a. myndigheter, kommuner, regioner och näringsidkare.",
+            "source": "HE01FöU3",
+            "by": "Regeringen i propositionen"
+          }
+        }
+      }
+    }
+  }
 }

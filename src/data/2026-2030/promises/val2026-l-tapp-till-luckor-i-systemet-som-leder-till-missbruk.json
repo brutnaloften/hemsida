@@ -48,5 +48,53 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "f3b4e2f363faff90",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller regler för arbetskraftsinvandring som utnyttjas på fel sätt. Regeringen har i ett utredningsdirektiv gett en särskild utredare i uppdrag att analysera och föreslå åtgärder mot illegal arbetskraft genom hela entreprenadkedjan. Utredaren ska bland annat pröva om fler led, också beställaren, ska kunna straffas, och om näringsförbud, företagsbot och särskilda avgifter ska användas mer.",
+      "affected": [
+        {
+          "group": "Företag i entreprenadkedjor",
+          "text": "Huvudentreprenörer och beställare kan få ett större ansvar, eftersom utredaren ska pröva om fler aktörer i kedjan ska kunna straffas eller få särskild avgift.",
+          "cites": ["HEB1114"]
+        },
+        {
+          "group": "Anställda med illegal arbetskraft",
+          "text": "Utlänningar som arbetar i Sverige utan rätt till det arbetar enligt direktivet ofta under mycket dåliga förhållanden, och åtgärderna ska minska användandet av dem.",
+          "cites": ["HEB1114"]
+        },
+        {
+          "group": "Seriösa företag",
+          "text": "Direktivet beskriver att illegal arbetskraft ger osund konkurrens som försvårar för seriösa aktörer, och åtgärderna syftar till att motverka det.",
+          "cites": ["HEB1114"]
+        }
+      ],
+      "cites": ["HEB1114", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav den 3 september 2026 en särskild utredare i uppdrag att föreslå straffrättsliga och andra åtgärder mot illegal arbetskraft i hela entreprenadkedjan. Utredaren ska också ta ställning till högre sanktionsavgifter och näringsförbud. Den 1 september 2026 höjdes dessutom straffet för den som anställer någon utan rätt att arbeta till fängelse i högst två år.",
+          "quote": {
+            "text": "analysera och ta ställning till om straffansvaret för användandet av illegal arbetskraft i entreprenadförhållanden bör utvidgas till att omfatta fler aktörer i entreprenadkedjan, inklusive beställaren i huvudentreprenadavtalet",
+            "source": "HEB1114",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet gäller användning av illegal arbetskraft i branscher med långa kedjor av underentreprenörer. Löftet handlar om luckor i systemet för arbetskraftsinvandring i stort, så direktivet täcker bara en del av det. Regeringen beskriver också att EU-rätten sätter gränser för vad Sverige kan kräva.",
+          "quote": {
+            "text": "EU-rätten, särskilt reglerna om fri rörlighet för tjänster och utstationering samt EU-domstolens praxis, begränsar medlemsstaternas möjligheter att kräva arbetstillstånd för tredjelandsmedborgare som är lagligen bosatta och anställda i en annan medlemsstat och som utstationeras till Sverige.",
+            "source": "HEB1114",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    }
+  }
 }

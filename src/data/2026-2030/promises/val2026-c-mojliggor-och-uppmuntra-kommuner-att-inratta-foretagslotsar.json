@@ -48,5 +48,101 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "6ef5421951b05577",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller företagslotsar i kommunerna: en kontaktväg som vägleder företag, samordnar och följer ärenden över myndighetsgränser. Utredningen \"Kommunerna och företagen\" föreslår att Tillväxtverket får ett nytt uppdrag att vägleda kommunerna och rekommenderar kommunerna att stärka företagsperspektivet. Utredningen konstaterar att kommunerna redan i dag kan organisera en samlad ingång för företag, till exempel en funktion för lotsning. Den lägger inte fram något krav på kommunerna att inrätta lotsar, och den ser ett stort värde i en statlig företagslots.",
+      "affected": [
+        {
+          "group": "Företag",
+          "text": "Företag som har kontakt med kommunen kan få en mer förutsägbar och lättillgänglig handläggning, men utredningen skriver att omfattningen beror på hur mycket kommunernas arbetssätt förändras.",
+          "cites": ["HEB374"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna får rekommendationer om att stärka företagsperspektivet och kan om de vill organisera en samlad ingång för företag, till exempel en funktion för lotsning.",
+          "cites": ["HEB374"]
+        },
+        {
+          "group": "Statliga myndigheter",
+          "text": "Tillväxtverket föreslås få ett nytt vägledningsuppdrag till kommunerna, och sektorsmyndigheter och länsstyrelser föreslås utöka sin vägledning till att omfatta företagsperspektivet.",
+          "cites": ["HEB374"]
+        }
+      ],
+      "cites": ["HEB374", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i sitt valmanifest att en företagslots ger företag en enda kontaktväg in i det offentliga. Partiet menar att lotsen sparar tid för företagaren och gör handläggningen mer förutsägbar och rättvis, eftersom ärenden följs även när flera myndigheter är inblandade.",
+          "quote": {
+            "text": "Företag får en kontaktväg in i det offentliga som vägleder, samordnar och följer ärenden över myndig- hetsgränser. Det sparar tid, skapar förutsägbarhet och gör företagsklimatet mer rättvist.",
+            "source": "valmanifest-2026-c",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Utredningen om kommunerna och företagen pekar på att kommunerna redan har verktyg att samordna handläggningen om de vill, bland annat genom förvaltningslagen och kommunallagen. Den menar också att en kommun har svårt att styra andra myndigheter, vilket är kärnan i en lots över myndighetsgränser.",
+          "quote": {
+            "text": "Vad gäller samordning utanför den egna orga- nisationen är kommunernas möjligheter att agera dock begränsade, och resultatet hänger på de andra myndigheternas inställning.",
+            "source": "HEB374",
+            "by": "Utredningen i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "En statlig utredning lade i december 2026 fram betänkandet Kommunerna och företagen. Den föreslår ett nytt vägledningsuppdrag till Tillväxtverket för att stötta kommunerna och ger kommunerna rekommendationer om hur de kan stärka företagsperspektivet i kontakterna med företag.",
+          "quote": {
+            "text": "Förslag 1: Tillväxtverket föreslås få ett nytt vägledningsuppdrag att stötta kommunerna, vilket ytterst ska bidra till att förenkla för företagen på lokal nivå.",
+            "source": "HEB374",
+            "by": "Utredningen i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller kommunala företagslotsar som följer ärenden över myndighetsgränser. Utredningen rekommenderar i stället kommunerna enkla hänvisningar till statliga myndigheter och för fram en statlig företagslots som ett område med stort värde.",
+          "quote": {
+            "text": "För att underlätta för företagen rekommenderas kommunerna att genom enkla medel hänvisa även utanför den egna organisatio- nen.",
+            "source": "HEB374",
+            "by": "Utredningen i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB374",
+      "figures": [
+        {
+          "value": "3,2",
+          "unit": "miljoner kronor",
+          "text": "Samlad engångskostnad för förslag 1, Tillväxtverkets nya vägledningsuppdrag till kommunerna, inklusive Länsstyrelsen i Kronobergs län.",
+          "quote": "Den samlade kostnaden för förslaget uppgår till 3,2 miljoner kronor."
+        },
+        {
+          "value": "25 550 000",
+          "unit": "kronor",
+          "text": "Utredningens sammanlagda kostnad för staten för förslag 1 till 5 år 2028.",
+          "quote": "De sammanlagda kostnaderna för staten rörande förslag 1–5 uppgår till 25 550 000 kronor totalt år 2028"
+        },
+        {
+          "value": "2,25",
+          "unit": "miljarder kronor",
+          "text": "Ett av tre räkneexempel på företagens möjliga besparing per år om varje företag sparar 10 timmar.",
+          "quote": "Ger en besparing på 10 000 kronor per företag, och totalt 2,25 miljarder kronor."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att förslagen kan leda till lägre kostnader för företagen genom en mer förutsägbar och lättillgänglig handläggning, och att omfattningen beror på hur mycket kommunernas arbetssätt förändras.",
+        "Tillsynstaxor kan enligt utredningen inte användas för att finansiera lotsfunktioner, så kommunfullmäktige måste avsätta medel i budgeten som belastar kommunala skattemedel.",
+        "Utredningen bedömer att förslagen och rekommendationerna har betydande positiva konsekvenser för digitaliseringen i den offentliga förvaltningen.",
+        "Utredningen har prövat ändringar i kommunallagen och förvaltningslagen men bedömer att de inte bör genomföras."
+      ]
+    }
+  }
 }

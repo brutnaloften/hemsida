@@ -48,5 +48,77 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "597c46aa10e209e4",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att föräldralediga och jobbsökande ska kunna ha barnen i förskolan 30 timmar i veckan i alla kommuner. Idag ska kommunerna erbjuda barn till arbetslösa och föräldralediga minst 15 timmar i veckan. I en departementspromemoria föreslås att barn till föräldrar med aktivitetskrav ska erbjudas förskola i den omfattning som behövs. För förälder med barn under åtta år motsvarar det 30 timmar. Ändringarna föreslås börja gälla 1 juli 2027.",
+      "affected": [
+        {
+          "group": "Barn till föräldrar med aktivitetskrav",
+          "text": "Enligt promemorian ska de erbjudas förskola i den omfattning som behövs, vilket för många motsvarar 30 timmar i veckan, jämfört med de 15 timmar kommunerna ska erbjuda idag.",
+          "cites": ["HEB419"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna får en lagstadgad skyldighet att erbjuda mer tid, medan de idag bara är skyldiga att erbjuda cirka 15 timmar per vecka för dessa barn.",
+          "cites": ["HEB419"]
+        },
+        {
+          "group": "Fristående förskolor",
+          "text": "Promemorian beskriver att reformen kan ge dem ett utökat underlag av barn, eftersom fler barn går från 15 timmar till längre tid.",
+          "cites": ["HEB419"]
+        }
+      ],
+      "cites": ["HEB419", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "En departementspromemoria i september 2026 föreslår att kommunerna ska bli skyldiga att erbjuda förskola i den omfattning som behövs för föräldrar med aktivitetskrav. För föräldrar med barn under åtta år motsvarar heltid 30 timmar i veckan. Dagens skyldighet gäller 15 timmar för barn till arbetslösa och föräldralediga, och en frivillig lösning skulle ge olika resultat i olika kommuner.",
+          "quote": {
+            "text": "Det föreslås att ett barn, vars förälder omfattas av ett aktivitetskrav, ska erbjudas förskola och fritidshem omsorg i den omfattning det behövs med hänsyn till att föräldern fullt ut ska kunna delta i anvisade aktiviteter.",
+            "source": "HEB419",
+            "by": "Promemorian (Ds 2026:19)"
+          }
+        },
+        "negative": {
+          "text": "Förslaget gäller bara barn till föräldrar som omfattar av aktivitetskrav enligt socialtjänstlagen, inte alla föräldralediga och jobbsökande som löftet nämner. Tiden knyts dessutom till hur mycket föräldern deltar i aktivitet, så 30 timmar är en utgångspunkt och inte en rätt för alla.",
+          "quote": {
+            "text": "Hur mycket tid som ska erbjudas beror på i vilken omfattning föräldern deltar i anvisad aktivitet. Detta beror i sin tur bland annat på barnets ålder.",
+            "source": "HEB419",
+            "by": "Promemorian (Ds 2026:19), författningskommentaren"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB419",
+      "figures": [
+        {
+          "value": "260",
+          "unit": "miljoner kronor per år",
+          "text": "Summa som enligt uppdragsbeskrivningen tillförs kommunerna årligen för den utökade tiden.",
+          "quote": "kommer kommunerna att tillföras en betydligt lägre årlig summa än den av SKR uppskattade summan, nämligen 260 miljoner kronor årligen."
+        },
+        {
+          "value": "700",
+          "unit": "miljoner kronor per år",
+          "text": "SKR:s uppskattade årliga kostnad för en rätt till förskola och fritidshem för dessa barn.",
+          "quote": "Den beräknade årliga kostnaden uppskattade SKR till cirka 700 miljoner kronor."
+        }
+      ],
+      "notes": [
+        "Promemorian bedömer att summan som tillförs kommunerna kan framstå som i underkant, men att de organisatoriska konsekvenserna för kommunerna blir små eftersom de flesta barn redan går i förskola.",
+        "Föräldrar till barn i behov av tillsyn väntas kunna delta i aktiviteter i större utsträckning, vilket på sikt kan ge positiva effekter på sysselsättning och självförsörjning.",
+        "Utökad tid från 15 till 30 timmar kan antas ge en positiv utveckling av språket för de berörda barnen.",
+        "Skolverket föreslås följa upp om barnen erbjuds mer tid, med redovisning senast den 1 oktober 2028."
+      ]
+    }
+  }
 }

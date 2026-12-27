@@ -48,5 +48,94 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "e0ba15a55d9e2a94",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att staten ska teckna långsiktiga avtal med försvarsindustrin, så att Sverige får leveranser i första hand, kan öka produktionen och är förberett om det blir krig. Utredningen om privat-offentlig samverkan föreslår att myndigheter tecknar beredskapsavtal med företag där det behövs, och att Försvarsmakten med stöd av Försvarets materielverk får i uppdrag att beredskapsplanera tillsammans med försvarsföretag.",
+      "affected": [
+        {
+          "group": "Försvarsföretag",
+          "text": "Utredningen föreslår att Försvarsmakten tillsammans med dem ska beredskapsplanera, och att myndigheter tecknar beredskapsavtal där det är nödvändigt.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Myndigheter",
+          "text": "Försvarsmakten och Försvarets materielverk föreslås få uppdraget att beredskapsplanera med försvarsföretagen, och myndigheter förväntas teckna avtal när det behövs.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Små och medelstora företag",
+          "text": "Utredningen föreslår att små och medelstora företag med samhällsviktig verksamhet ska kunna ansöka om ersättning för att delta i utbildningar och övningar.",
+          "cites": ["HEB368"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB368"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Partiet skriver i sitt valmanifest att Sverige behöver säkra tillgången till kritisk försvarsmateriel genom långsiktiga avtal med försvarsindustrin. Den statliga utredningen om privat-offentlig samverkan ger stöd åt tanken: regeringen bör enligt utredaren verka för att långsiktiga avtal tydliggörs.",
+          "quote": {
+            "text": "Regeringen bör även verka för att nödvändiga investeringar och beredskapsåtgärder kommer till stånd samt att förutsättningar för finansiering och långsiktiga avtal tydliggörs, i syfte att säkerställa den kapacitet och robusthet som krävs för försörjningsberedskapens och totalförsvarets behov.",
+            "source": "HEB368",
+            "by": "Nationella rådgivaren i SOU 2026:68"
+          }
+        },
+        "negative": {
+          "text": "Utredaren skriver att Försvarsmakten och FMV redan arbetar med försörjningsberedskap inom de avtal som tecknas med företag. Utredaren räknar också med att avtalen kommer att kräva statlig finansiering, vilket innebär en kostnad för staten.",
+          "quote": {
+            "text": "Med det sagt kan man ändå utgå ifrån att ökad medverkan från näringslivet över tid kommer att kräva viss statlig finansiering – bland annat genom de olika typer av beredskapsavtal som tecknas.",
+            "source": "HEB368",
+            "by": "Nationella rådgivaren i SOU 2026:68"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Efter att löftet gavs har en statlig utredning i december 2026 lagt fram förslag om beredskapsavtal mellan myndigheter och företag. Utredaren föreslår bland annat ett uppdrag till Försvarsmakten att beredskapsplanera tillsammans med försvarsföretag.",
+          "quote": {
+            "text": "I ovan nämnda promemoria föreslog därför rådgivaren att Försvarsmakten, med stöd av FMV, ska få i uppdrag att beredskapsplanera tillsammans med försvarsföretag. Bedömningen är fortsatt att ett sådant uppdrag behövs.",
+            "source": "HEB368",
+            "by": "Nationella rådgivaren i SOU 2026:68"
+          }
+        },
+        "negative": {
+          "text": "Utredningen gäller samhällets försörjningsberedskap och näringslivet brett, inte bara försvarsindustrin som löftet nämner. Förslaget om Försvarsmakten gäller beredskapsplanering med försvarsföretag, och utredaren skriver att förslagen främst rör hur planeringen bedrivs.",
+          "quote": {
+            "text": "Förslagen i detta betänkande handlar i huvudsak om hur totalförsvarsplaneringen ska bedrivas, och inte om helt nya saker som ska göras och som därför kräver finansiering.",
+            "source": "HEB368",
+            "by": "Nationella rådgivaren i SOU 2026:68"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB368",
+      "figures": [
+        {
+          "value": "20",
+          "unit": "miljoner kronor per år",
+          "text": "Bedömd kostnad för att stärka stödet till upphandlingar, inköp och avtal genom Upphandlingsmyndigheten.",
+          "quote": "Bedömd kostnad: 20 miljoner kronor per år."
+        },
+        {
+          "value": "86",
+          "unit": "miljoner kronor år 3",
+          "text": "Utredningens sammanlagda bedömda kostnader för alla sina förslag under det tredje året.",
+          "quote": "Ovanstående bedömda kostnader summerar till 49 miljoner kronor år 1, 66 miljoner kronor år 2 och 86 miljoner kronor år 3."
+        }
+      ],
+      "notes": [
+        "Utredningen skriver att förslagen mest handlar om hur totalförsvarsplaneringen ska bedrivas, men att ökad medverkan från näringslivet över tid kräver viss statlig finansiering, bland annat genom beredskapsavtal.",
+        "Utredningen bedömer att förslagen kan bidra till ett mer robust näringsliv som får bättre förutsättningar att upprätthålla verksamheten vid störningar och kriser.",
+        "Utredningen skriver att totalförsvarets förmåga riskerar att utvecklas långsammare och med mindre involvering av näringslivet om förslagen inte genomförs."
+      ]
+    }
+  }
 }

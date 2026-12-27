@@ -61,5 +61,27 @@
       "relevance": "partial",
       "note": "Anslaget 1:14 Stöd till Ukraina föreslås till 40 miljarder kronor 2027. Det är regeringens förslag, inte Miljöpartiets."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "51c86ea01b0d9310",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är en allmän viljeyttring i valmanifestet: Sverige ska stötta Ukraina i kampen för frihet och demokrati. Det anger inget belopp eller någon åtgärd. I budgetpropositionen för 2027 föreslår regeringen 40 000 miljoner kronor på anslaget Stöd till Ukraina och en ram för kreditgarantier för export till Ukraina på 1 miljard kronor.",
+      "affected": [
+        {
+          "group": "Svenska exportföretag",
+          "text": "Företag som vill exportera till Ukraina kan få särskilda exportkreditgarantier inom en ram på 1 miljard kronor, eftersom risken annars är mycket stor och svårbedömd.",
+          "cites": ["HE031d26"]
+        },
+        {
+          "group": "Ukrainas befolkning",
+          "text": "Stöd från utgiftsområdena för försvar och bistånd har enligt propositionen bidragit till att minska konsekvenserna av kriget för befolkningen och öka samhällets uthållighet.",
+          "cites": ["HE031d8"]
+        }
+      ],
+      "cites": ["valmanifest-2026-mp", "HE031d8", "HE031d26"]
+    }
+  }
 }

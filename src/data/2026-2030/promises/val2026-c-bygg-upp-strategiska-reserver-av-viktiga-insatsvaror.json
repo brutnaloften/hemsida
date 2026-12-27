@@ -48,5 +48,66 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "dddcfd5f8c2b11d4",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att staten ska bygga upp lager, så kallade strategiska reserver, av viktiga insatsvaror, drivmedel (även förnybart bränsle) och reservdelar, så att Sverige fungerar i kris och krig. Utredningen från december 2026 handlar om samverkan mellan myndigheter och företag för försörjningsberedskap, bland annat ett starkare statligt stöd till upphandlingar, inköp och avtal.",
+      "affected": [
+        {
+          "group": "Näringslivet",
+          "text": "Utredningen utgår från att företag levererar de varor och tjänster som samhället behöver i kris och vill att näringslivet involveras mer i totalförsvaret.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Små och medelstora företag",
+          "text": "Utredningen föreslår att små och medelstora företag med samhällsviktig verksamhet ska kunna ansöka om ersättning för att delta i myndigheters utbildningar och övningar.",
+          "cites": ["HEB368"]
+        },
+        {
+          "group": "Länsstyrelser och kommuner",
+          "text": "En länsstyrelse föreslås få i uppdrag att ta fram metodstöd för samverkan på regional nivå, och kommuner och regioner behöver involveras i en föreslagen hamnstrategi.",
+          "cites": ["HEB368"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB368"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "I december 2026 lämnade den nationella rådgivaren betänkandet om privat-offentlig samverkan för ett starkare totalförsvar. Utredningen föreslår att regeringen stärker stödet till upphandlingar, inköp och avtal som verktyg för försörjningsberedskap, med en bedömd kostnad på 20 miljoner kronor per år. Den tar också upp behovet av att kunna ställa om produktion under höjd beredskap."
+        },
+        "negative": {
+          "text": "Förslagen i utredningen från december 2026 gäller samverkan med näringslivet, stöd till upphandling och avtal, en nationell hamnstrategi och ersättning till små och medelstora företag för deltagande i övningar. De handlar om andra delar av försörjningsberedskapen än den uppbyggnad av reserver av insatsvaror, drivmedel och reservdelar som löftet gäller."
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB368",
+      "figures": [
+        {
+          "value": "20",
+          "unit": "miljoner kronor per år",
+          "text": "Bedömd kostnad för att stärka det nationella stödet till upphandlingar, inköp och avtal som verktyg för försörjningsberedskap.",
+          "quote": "handlar i huvudsak om en kraftfull förstärkning av Upphandlingsmyndighetens roll och verksamhet. Bedömd kostnad: 20 miljoner kronor per år."
+        },
+        {
+          "value": "86",
+          "unit": "miljoner kronor år 3",
+          "text": "Utredningens sammanlagda bedömda kostnader för alla sina förslag under det tredje året.",
+          "quote": "Ovanstående bedömda kostnader summerar till 49 miljoner kronor år 1, 66 miljoner kronor år 2 och 86 miljoner kronor år 3."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att totalförsvarets förmåga riskerar att utvecklas långsammare och med mindre involvering av näringslivet om förslagen inte genomförs.",
+        "Utredningen bedömer att åtgärderna bör vidtas skyndsamt och att många förslag kan genomföras omgående.",
+        "Hamnstrategin kan i förlängningen förändra balansen mellan stat och kommun när det gäller hamnar, och den öppnar för mer statlig finansiering."
+      ]
+    }
+  }
 }

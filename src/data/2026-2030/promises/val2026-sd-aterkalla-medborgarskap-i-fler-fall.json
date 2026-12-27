@@ -50,5 +50,59 @@
       "relevance": "partial",
       "note": "Riksdagen antog slutligt grundlagsändringen, som tillåter att medborgarskapet fråntas i två fall: oriktiga uppgifter vid förvärvet och brott som allvarligt skadar Sveriges vitala intressen."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "62a68d84392cfc0b",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Sverigedemokraterna vill att svenskt medborgarskap ska kunna återkallas i fler fall för den som fått det genom ansökan och också har ett annat medborgarskap, till exempel vid upprepad grov brottslighet, sexualbrott och andra våldsbrott. Regeringens förslag, som riksdagen antog som vilande i maj 2026, gör det möjligt att i vanlig lag föreskriva att medborgarskapet fråntas den som också är medborgare i en annan stat och fått det genom oriktiga uppgifter eller dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen fråntar ingen medborgarskapet själv. Det kräver en lag.",
+      "affected": [
+        {
+          "group": "Personer med två medborgarskap",
+          "text": "Förslaget gäller bara den som även är medborgare i en annan stat, och regeringen anger att ingen då riskerar att bli statslös.",
+          "cites": ["HD0378"]
+        },
+        {
+          "group": "Barn",
+          "text": "Regeringen skriver att en kommande lag om fråntagande av medborgarskap kan få konsekvenser för barn, och att dessa får bedömas när ett lagförslag läggs fram.",
+          "cites": ["HD0378"]
+        }
+      ],
+      "cites": ["valmanifest-2026-sd", "HD0378", "HE01KU9"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att Danmark, Finland och Norge har regler som låter ett medborgarskap fråntas vid viss allvarlig brottslighet. Enhetliga regler i Europa minskar enligt regeringen risken att terrorister eller andra grovt kriminella ser Sverige som en tillflyktsort.",
+          "quote": {
+            "text": "Regeringen kan, med anledning av vissa remissinstansers mer principiella invändningar mot förslaget, konstatera att Sverige vid en internationell jämförelse är ett av få länder där grundlag hindrar fråntagande av medborgarskap på grund av brott.",
+            "source": "HD0378",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Vänsterpartiet skriver i ett särskilt yttrande att olika starka medborgarskap riskerar att dra isär samhället och att regeringen inte har lämnat några tungt vägande skäl för en så omfattande inskränkning. Centerpartiet varnar i sitt yttrande för oklara gränser i regeringens formulering.",
+          "quote": {
+            "text": "Detta uttryck är inte tillräckligt väl avgränsat och öppnar upp för en bredare tillämpning än vad som avses.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (C) i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD0378",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att förslagen som sådana inte påverkar kostnaderna eller intäkterna för staten, kommuner, regioner, företag eller andra enskilda.",
+        "Enligt propositionen medför förslagen inga konsekvenser för brottsligheten eller det brottsförebyggande arbetet.",
+        "Om en vanlig lag om fråntagande av medborgarskap införs kan det enligt regeringen få ekonomiska och andra konsekvenser, till exempel för barn eller utifrån Sveriges internationella åtaganden.",
+        "Regeringen skriver att konsekvenserna av en sådan lag får bedömas när ett förslag till lagstiftning läggs fram."
+      ]
+    }
+  }
 }

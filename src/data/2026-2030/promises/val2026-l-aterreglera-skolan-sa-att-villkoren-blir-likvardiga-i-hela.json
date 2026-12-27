@@ -48,5 +48,95 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "3e19024ae68a9e58",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att skolan ska regleras om från staten så att villkoren blir likvärdiga i hela landet. Valmanifestet nämner också en nationell skolpeng och att staten tar över ansvaret från kommunerna. En statlig utredning har lagt förslag för gymnasieskolan: en riksprislista som tar hänsyn till elevernas meritvärden och som kommunerna ska använda som vägledning, samt obligatoriskt samråd mellan kommuner. Utredningen föreslår inte en bindande skolpengsnorm i nuläget.",
+      "affected": [
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna i de primära samverkansområdena ska enligt utredningens förslag samråda om hur mycket resurser gymnasieskolan får, men samrådet ska inte leda till någon bestämd ersättningsmodell.",
+          "cites": ["HEB365"]
+        },
+        {
+          "group": "Enskilda huvudmän",
+          "text": "Fristående gymnasieskolor får enligt förslaget ersättning som följer elevernas meritvärden, och kommunerna kan undanta vissa merkostnader när de ersätter dem.",
+          "cites": ["HEB365"]
+        },
+        {
+          "group": "Elever",
+          "text": "Utredningen bedömer att en mer likvärdig resursfördelning kan bidra till en mer likvärdig utbildning för gymnasieeleverna.",
+          "cites": ["HEB365"]
+        }
+      ],
+      "cites": ["valmanifest-2026-l", "HEB365"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Liberalerna skriver i sitt valmanifest att likvärdighet handlar om rätten till en bra utbildning var man än bor. Partiet vill att staten tar över ansvaret från kommunerna och ser en återreglering och en nationell skolpeng som ett första steg.",
+          "quote": {
+            "text": "Alla elever har rätt till en bra utbildning, oavsett var de bor. Därför vill vi att staten tar över ansvaret för skolan från kommunerna.",
+            "source": "valmanifest-2026-l",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Utredningen om resursfördelning i gymnasieskolan återger kritik från Expertgruppen för studier i offentlig ekonomi (ESO). Den menar att statlig styrning av finansieringen inte säkert ger en mer likvärdig skola, eftersom kommuner och skolor skiljer sig åt på många sätt.",
+          "quote": {
+            "text": "ESO har tidigare påpekat att ett statligt finansieringssystem inte kan garantera att likvärdigheten ökar. Kommuner och skolor skiljer sig åt i många olika avseenden, till exempel vad gäller måluppfyllelse, organisation, effektivitet, lärarkompetens och ledarskap.",
+            "source": "HEB365",
+            "by": "Utredningen (SOU 2026:65) som återger ESO"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Utredningen om resursfördelning i gymnasieskolan lämnade i oktober 2026 förslag för en mer likvärdig fördelning. Den föreslår att kommunerna i samverkansområdena ska samråda om resurstilldelningen och använda riksprislistan som vägledning.",
+          "quote": {
+            "text": "Den vägledande normen som riksprislistan utgör bör användas av kommunerna i de primära samverkansområdena när de analyserar sin resurstilldelning till gymnasieskolans nationella program.",
+            "source": "HEB365",
+            "by": "Utredningen (SOU 2026:65)"
+          }
+        },
+        "negative": {
+          "text": "Utredningen gäller bara resursfördelningen i gymnasieskolan, medan löftet gäller skolan i hela landet. Den förordar inte heller en nationell bindande skolpeng, som valmanifestet nämner som ett första steg, utan stannar vid en vägledande norm.",
+          "quote": {
+            "text": "Utredningen bedömer att riksprislistan bör fortsätta att fungera som en vägledande norm och föreslår därmed inte någon ny statlig norm.",
+            "source": "HEB365",
+            "by": "Utredningen (SOU 2026:65)"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB365",
+      "figures": [
+        {
+          "value": "1,2",
+          "unit": "miljarder kronor",
+          "text": "Kostnadsökning om alla kommuner som ligger under normen skulle följa riksprislistans nivåer, ett scenario utredningen inte bedömer som troligt.",
+          "quote": "om alla kommuner som ligger under normen skulle följa riksprislistans nivåer (utan hänsyn tagen till omfördelningen), skulle det innebära en kostnadsökning om 1,2 miljarder kronor."
+        },
+        {
+          "value": "56",
+          "unit": "miljoner kronor",
+          "text": "Omfördelningen enligt meritvärden till enskilda huvudmän för läsåret 2025/26, som utredningen anger som ett resultat för ett enskilt år.",
+          "quote": "på 56 miljoner kronor motsvarar därmed 0,4 procent av de totala resurserna från hemkommuner till enskilda huvudmän."
+        }
+      ],
+      "notes": [
+        "Utredningen skriver att det inte går att veta vilka kostnadskonsekvenser den vägledande normen totalt får, eftersom den är vägledande.",
+        "Förslaget om samråd i samverkansområdena bedöms ha begränsade konsekvenser för kommunerna och ge endast ett begränsat ingrepp i den kommunala självstyrelsen.",
+        "Utredningen bedömer att förslagen inte påverkar konkurrensen mellan företag negativt, eftersom ersättningen bättre speglar kostnader och förutsättningar.",
+        "Villkorade belopp kan enligt utredningen ge enskilda huvudmän tydligare villkor och mer förutsägbar finansiering."
+      ]
+    }
+  }
 }

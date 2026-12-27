@@ -40,5 +40,38 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "afb796fc210168b9",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att bygga upp en stark svensk biodrivmedelsindustri. Socialdemokraterna vill göra det genom långa upphandlingskontrakt och genom att fler drivmedel i tanken ska vara svenska. Valprogrammet anger inga belopp eller datum. Utredningen om flygplatser tar upp samma fråga för flyget: den vill öka den svenska produktionen av biobränsle.",
+      "affected": [
+        {
+          "group": "Resenärer",
+          "text": "Utredningen om flygplatser skriver att resenärer behöver köpa inblandat biobränsle på sina resor för att svensk produktion ska kunna öka.",
+          "cites": ["HEB360"]
+        },
+        {
+          "group": "Flygmarknadens parter",
+          "text": "Utredningen om flygplatser förespråkar en stärkt samverkan mellan olika parter på flygmarknaden i frågan om bränsle, vid sidan av ökad svensk biobränsleproduktion.",
+          "cites": ["HEB360"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HEB360"]
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB360",
+      "figures": [],
+      "notes": [
+        "Utredningen bedömer att ökad svensk biobränsleproduktion och stärkt samverkan på flygmarknaden i bränslefrågan bidrar till ekologisk hållbarhet.",
+        "Utredningen skriver att behovet av inhemskt producerat biobränsle ger möjligheter att stärka svensk självförsörjning och export.",
+        "Utredningen skriver att detta kräver att takten i den egna produktionen ökar och att resenärer köper inblandat biobränsle på sina resor.",
+        "Utredningen skriver att bristen på biobränsle påverkar prisbilden och möjligheterna att klara flygets klimatomställning."
+      ]
+    }
+  }
 }

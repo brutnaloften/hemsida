@@ -48,5 +48,82 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "48773a6d986aad66",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att fler elever ska kunna starta företag i skolan genom Ung Företagsamhet, i fler klassrum och på alla nationella gymnasieprogram. Departementspromemorian föreslår en ny skatteregel från den 1 januari 2028. Elever som driver övningsföretag och säljer tjänster ska själva kunna betala sin preliminärskatt och sina socialavgifter, så att kunderna slipper avdrag och uppgiftslämnande.",
+      "affected": [
+        {
+          "group": "Gymnasieelever",
+          "text": "Främst elever på Ekonomiprogrammet och vissa yrkesprogram som driver övningsföretag inom sin utbildning i entreprenörskap kan få lättare att sälja tjänster, jämfört med reglerna som gäller i dag.",
+          "cites": ["HEB421"]
+        },
+        {
+          "group": "Kunder till övningsföretag",
+          "text": "Privatpersoner och företag som köper tjänster av övningsföretag får enligt promemorian mindre administration, eftersom eleverna själva tar över redovisningen och inbetalningen av sin preliminära skatt.",
+          "cites": ["HEB421"]
+        },
+        {
+          "group": "Gymnasieskolor",
+          "text": "Vissa gymnasieskolor avstår i dag från att låta eleverna sälja tjänster i UF-företag på grund av de nuvarande skattereglerna. Förslaget syftar till att ändra det.",
+          "cites": ["HEB421"]
+        },
+        {
+          "group": "Skatteverket",
+          "text": "Skatteverket ska enligt förslaget pröva ansökningar om godkännande för det nya förfarandet, och promemorian bedömer att kostnaderna ryms inom befintliga anslag.",
+          "cites": ["HEB421"]
+        }
+      ],
+      "cites": ["HEB421", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Departementspromemorian i november 2026 föreslår ett nytt förenklat förfarande, ÖA-skatt, där övningsföretagaren själv betalar preliminärskatt och socialavgifter. Syftet är att skolor inte längre ska avstå från UF-företag som säljer tjänster, till exempel på yrkesprogram som VVS, bygg och el.",
+          "quote": {
+            "text": "Svårigheterna leder enligt UF till att vissa gymnasieskolor avstår från UF-företagande och att UF-företagande är mer sällsynt på flera yrkesförberedande gymnasieutbildningar där tjänsteinriktning är vanligt, t.ex. VVS, bygg och el.",
+            "source": "HEB421",
+            "by": "Utredningen i promemorian"
+          }
+        },
+        "negative": {
+          "text": "Promemorian i november 2026 gäller ett skatteförfarande för övningsföretag som säljer tjänster, alltså en del av löftet om fler klassrum och samtliga nationella program. Utredningen bedömer att det troligaste utfallet är att fler övningsföretag säljer tjänster, snarare än att antalet företag ökar totalt.",
+          "quote": {
+            "text": "Det är rimligt att anta att antalet UF-företagare inte kommer att öka markant, i synnerhet inte som ett resultat av att man inför nya regler som ska underlätta för övningsföretag som vill sälja tjänster.",
+            "source": "HEB421",
+            "by": "Utredningen i promemorian"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB421",
+      "figures": [
+        {
+          "value": "14 000",
+          "unit": "elever per år",
+          "text": "Så många elever per år antar utredningen kan komma att ansöka om att använda det förenklade förfarandet.",
+          "quote": "Ovan har utredningen antagit att 14 000 elever om året kan komma att ansöka om att tillämpa det förenklade förfarandet."
+        },
+        {
+          "value": "1 400",
+          "unit": "fall per år",
+          "text": "Så många ansökningar per år kan enligt utredningen kräva viss manuell handläggning hos Skatteverket, om det gäller en tiondel.",
+          "quote": "Om man antar att det kan gälla en tiondel av ansökningarna blir det cirka 1 400 fall per år."
+        }
+      ],
+      "notes": [
+        "Förslagen bedöms inte ge kostnader för myndigheterna som inte kan hanteras inom befintliga anslag.",
+        "Utredningen bedömer att det troligaste utfallet är att andelen övningsföretag som säljer tjänster ökar, snarare än att antalet övningsföretag ökar totalt.",
+        "På vissa yrkesprogram, till exempel el och energi, bygg och anläggning samt fordon och transport, kan UF-företagandet öka något.",
+        "Utredningen föreslår ikraftträdande den 1 januari 2028 och bedömer att effekten på konkurrensen för företag som säljer liknande tjänster blir helt marginell."
+      ]
+    }
+  }
 }

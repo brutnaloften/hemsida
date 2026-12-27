@@ -48,5 +48,23 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "a3830ca585ebf35d",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en nationell strategi för att förebygga och bekämpa våld mot barn, i hemmet, i skolan och på nätet. Regeringen beslutade den 30 juli 2026 om strategin En uppväxt fri från våld. En utredning med samma namn hade tidigare lämnat förslag till en sådan strategi.",
+      "cites": ["valmanifest-2026-c", "HE01SoU1"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 30 juli 2026 om en nationell strategi, En uppväxt fri från våld, för att förebygga och bekämpa våld mot barn. Socialutskottet återger beslutet i betänkandet om utgiftsområde 9 i december 2026. Beslutet är en nationell strategi, precis som löftet anger."
+        }
+      }
+    }
+  }
 }

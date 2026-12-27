@@ -53,34 +53,34 @@
   ],
   "analysis": {
     "basis": "701821be177a66fa",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet innebär att civilplikten, alltså skyldigheten att tjänstgöra i det civila försvaret, ska gälla fler samhällsområden. Valprogrammet nämner bland annat infrastruktur, sjukvård, dricksvatten och el- och livsmedelsförsörjning och vill att näringslivet engageras i totalförsvaret. Riksdagen har antagit lagändringar som ställer tydligare krav på bland andra Riksbanken och betalningsföretag att ha en bemannad krigsorganisation. Totalförsvarets plikt- och prövningsverk får också begära in uppgifter om utbildning och kompetens för att hitta lämpliga personer. Lagändringarna föreslås börja gälla den 1 januari 2027.",
+      "text": "Löftet gäller att civilplikten, alltså plikten att tjänstgöra i det civila försvaret, ska gälla fler samhällsområden. Riksdagens försvarsutskott ställde sig i november 2026 bakom ändringar i bland annat lagen om totalförsvarsplikt. Bemanningsansvariga ska registrera krigsplacerade, Riksbanken och betalningsföretag får tydligare krav på en bemannad krigsorganisation, och Totalförsvarets plikt- och prövningsverk får begära in uppgifter om utbildning och kompetens. Ändringarna föreslås gälla från 1 januari 2027.",
       "affected": [
         {
           "group": "Bemanningsansvariga",
-          "text": "Statliga myndigheter, kommuner, regioner och vissa enskilda aktörer ska registrera de totalförsvarspliktiga som placerats i deras krigsorganisation.",
+          "text": "Statliga myndigheter, kommuner, regioner och vissa enskilda aktörer ska registrera totalförsvarspliktiga som placerats i deras krigsorganisation hos Totalförsvarets plikt- och prövningsverk.",
           "cites": ["HE01FöU3"]
         },
         {
           "group": "Riksbanken och betalningsföretag",
-          "text": "De får tydligare krav på att ha en planerad och bemannad krigsorganisation.",
+          "text": "Sveriges riksbank och företag med verksamhet av särskild betydelse för betalningar får tydligare krav på att ha en planerad och bemannad krigsorganisation.",
           "cites": ["HE01FöU3"]
         },
         {
           "group": "Totalförsvarspliktiga",
-          "text": "Uppgifter om deras utbildning och kompetens kan begäras in för att identifiera vem som passar för civilplikt och värnplikt, och säkerhetsprövningen av civilpliktiga ändras.",
+          "text": "Uppgifter om deras utbildning och kompetens kan begäras in för att hitta personer som passar för civilplikt och värnplikt, och reglerna om säkerhetsprövning av civilpliktiga ändras.",
           "cites": ["HE01FöU3"]
         },
         {
-          "group": "Näringslivet",
-          "text": "Valprogrammet ser det som en huvuduppgift att engagera näringslivet i totalförsvaret, och näringsidkare kan bli ombedda att lämna uppgifter om personalens kompetens.",
-          "cites": ["valmanifest-2026-s", "HE01FöU3"]
+          "group": "Kommuner och regioner",
+          "text": "De får nya åtaganden, och i ett särskilt yttrande betonade ledamöter från S att staten ska ge full ersättning för kostnaderna.",
+          "cites": ["HE01FöU3"]
         }
       ],
-      "cites": ["valmanifest-2026-s", "HE01FöU3"]
+      "cites": ["HE01FöU3"]
     },
     "ideology": {
       "by": "ai",

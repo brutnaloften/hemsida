@@ -40,5 +40,53 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "a367f899e820d09f",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att läkares möjligheter att skriva intyg som ger rätt till offentliga förmåner ska ses över. En statlig utredning har lämnat ett betänkande om oriktiga läkarintyg. Den föreslår att kraven på noggrannhet och omsorg vid intygsutfärdande ska gälla all hälso- och sjukvårdspersonal som utfärdar intyg i sin yrkesroll.",
+      "affected": [
+        {
+          "group": "Läkare och annan vårdpersonal",
+          "text": "Utredningen föreslår att kraven på noggrannhet och omsorg vid intygsutfärdande ska gälla all hälso- och sjukvårdspersonal när de utfärdar intyg i sin yrkesroll.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Utbetalande myndigheter",
+          "text": "Myndigheter som betalar ut ersättning är beroende av intyg, men har enligt utredningen begränsade möjligheter att var för sig agera mot dem som utfärdar oriktiga intyg.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Regioner",
+          "text": "Utredningen föreslår en uttrycklig uppgiftsskyldighet i lag, som ska ge regionerna bättre förutsättningar att fullgöra sitt ansvar som huvudmän.",
+          "cites": ["HEB361"]
+        }
+      ],
+      "cites": ["valmanifest-2026-s", "HEB361"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Partiet skriver i sitt valprogram att läkares möjligheter att skriva intyg som berättigar till offentliga förmåner ska ses över. Utredningen i SOU 2026:61 beskriver att välfärdssystemen i hög grad är beroende av läkarintyg och att oriktiga intyg kan ge felaktiga utbetalningar och urholka förtroendet.",
+          "quote": {
+            "text": "Samtidigt finns indikationer på att vissa läkare medvetet utfärdar oriktiga intyg som kan användas för att möjliggöra välfärdsbrott. Oriktiga intyg förekommer när det gäller sjukpenning, assistansersättning och andra förmåner. Sådana intyg riskerar att leda till felaktiga utbetalningar och att undergräva förtroendet för välfärdssystemen och hälso- och sjukvården.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        },
+        "negative": {
+          "text": "Utredningen i SOU 2026:61 skriver att kunskapen om hur omfattande problemet är begränsad och att det finns få lagförda fall. Den ser därför ett behov av mer kunskap innan hårdare åtgärder, till exempel en särskild behörighet att utfärda läkarintyg, övervägs vidare.",
+          "quote": {
+            "text": "Innan sådana åtgärder övervägs vidare, behövs dock bättre kunskap om problemets omfattning samt erfarenheter från det pågående arbetet med nationell digital intygshantering och för- stärkt myndighetssamverkan.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        }
+      }
+    }
+  }
 }

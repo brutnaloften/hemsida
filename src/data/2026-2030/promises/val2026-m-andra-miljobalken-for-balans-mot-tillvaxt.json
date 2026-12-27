@@ -68,5 +68,99 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c4438b933ddf905a",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att miljöbalken ändras så att hänsyn till miljön vägs mot tillväxt, bostäder, energi och infrastruktur på ett annat sätt än i dag. I december 2026 lade tre utredningar fram förslag som rör delar av detta: vattenmiljökrav i Natura 2000-områden, enklare prövning enligt vattendirektivet och enklare omprövning av industriutsläpp. Utredningen om Natura 2000 föreslår att vattenkraven inte längre skrivs in i en miljökvalitetsnorm och bedömer att kraven inte ändras i sak. Förslaget ska enligt utredningen börja gälla 1 juli 2027 respektive 1 april 2028.",
+      "affected": [
+        {
+          "group": "Verksamhetsutövare",
+          "text": "Företag som söker tillstånd eller får sina villkor omprövade berörs av förslagen om enklare prövning, och utredningen om Natura 2000 pekar på att kraven kan bli mindre långtgående än vad som är motiverat.",
+          "cites": ["HEB371", "HEB370"]
+        },
+        {
+          "group": "Vattenmyndigheterna",
+          "text": "De länsstyrelser som är vattenmyndigheter slipper formulera särskilda Natura 2000-krav i miljökvalitetsnormen, men rapporteringen till EU kan bli mer resurskrävande.",
+          "cites": ["HEB371"]
+        },
+        {
+          "group": "Havs- och vattenmyndigheten",
+          "text": "Myndigheten ska enligt utredningen ge vägledning om de ändrade reglerna, särskilt så att små och medelstora företag kan sätta sig in i kraven.",
+          "cites": ["HEB371"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommuner föreslås kunna begära uppdaterade statusuppgifter om vatten inför planläggning, och de kan också begära att en vattenförekomst prövas för anpassade krav.",
+          "cites": ["HEB370"]
+        },
+        {
+          "group": "Miljöprövningsmyndigheten",
+          "text": "Den nya miljöprövningsmyndigheten föreslås få ansvar för en ny process där villkor i industriers tillstånd ses över när nya BAT-slutsatser har publicerats.",
+          "cites": ["HEB372"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB371", "HEB370", "HEB372"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Moderaterna skriver i valmanifestet att Sverige behöver både miljöskydd och en stark ekonomi, men att dagens system tynger miljöskyddet för hårt. Partiet vill därför väga samhällsintressena bättre mot varandra och korta processerna, så att viktiga projekt inte försenas eller stoppas.",
+          "quote": {
+            "text": "Sverige behöver både ett starkt miljöskydd och en stark ekonomi. Men dagens system sätter för stor tyngdpunkt vid miljöskydd och leder till att viktiga projekt försenas eller stoppas.",
+            "source": "valmanifest-2026-m",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Regeringen beskriver i ett tidigare kommittédirektiv tillståndsprövningen som ett verktyg för att motverka skador på hälsa och miljö och för att avgöra hur mark och vatten ska användas. Ändras miljöbalken för att väga miljöskyddet lägre mot andra intressen berörs just den funktionen.",
+          "quote": {
+            "text": "Tillståndsprövningen av miljöfarliga verksamheter spelar en viktig roll för att kunna bedöma för vilka ändamål mark- och vattenområden bör användas och för att motverka negativ påverkan på hälsa och miljö.",
+            "source": "HEB372",
+            "by": "Regeringen i kommittédirektiv 2023:78"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "I december 2026 lades tre statliga utredningar fram som rör miljöbalken: om vattenmiljökrav i Natura 2000-områden, om enklare prövning enligt vattendirektivet och om omprövning av industriutsläppsverksamheter. De föreslår bland annat möjlighet till mindre stränga miljökvalitetsmål i en tillståndsprövning och en ny process för omprövning av villkor.",
+          "quote": {
+            "text": "Vi gör bedömningen att nuvarande system med generella föreskrifter för genomförande av BAT-slutsatser (BAT-AEL) i huvudsak bör ersättas av en ny process med individuell översyn och omprövning av villkor i verksamheters tillstånd enligt miljöbalken",
+            "source": "HEB372",
+            "by": "Utredningen om industriutsläpp (SOU 2026:72)"
+          }
+        },
+        "negative": {
+          "text": "Förslagen gäller vattenmiljökrav och industriutsläpp, medan löftet gäller balansen mot tillväxt, bostadsbyggande, energiförsörjning och infrastruktur. Utredningen om Natura 2000 skriver dessutom att dess förslag flyttar kraven till en annan form men inte ändrar dem i sak.",
+          "quote": {
+            "text": "De krav på ytvattenmiljöns kvalitet som följer av naturvårdsdirektiven kommer redan i dag till uttryck genom befintlig lagstiftning. Förslaget innebär inte att dessa krav ändras i sak.",
+            "source": "HEB371",
+            "by": "Utredningen om Natura 2000 (SOU 2026:71)"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB371",
+      "figures": [
+        {
+          "value": "912 000",
+          "unit": "kronor",
+          "text": "Genomsnittlig budgeterad kostnad för de 19 vattenkraftsobjekt där omprövning ansökts tillsammans med Natura 2000-tillstånd; utredningen säger att denna kostnad inte påverkas av förslaget.",
+          "quote": "om 912 000 kronor. Utredningen konstaterar att det av statistiken framgår att kostnaderna skiljer sig åt beroende på storleken på verksamheten"
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att förslaget inte får några konsekvenser för miljön, eftersom de materiella kraven på ytvattenmiljön inte ändras.",
+        "Vissa processkostnader kan minska till viss del, men utredningen saknar underlag för hur mycket.",
+        "Förslaget förväntas till viss del ge enklare och effektivare domstolsprocesser.",
+        "Vattenmyndigheternas rapportering till EU kan bli mer resurskrävande när den ska anpassas till det nya regelverket."
+      ]
+    }
+  }
 }

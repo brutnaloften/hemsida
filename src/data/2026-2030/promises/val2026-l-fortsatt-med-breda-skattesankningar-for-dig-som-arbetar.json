@@ -48,5 +48,53 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "356e3229b220cf8e",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att Liberalerna vill att skatten för människor som arbetar eller har arbetat ska fortsätta sänkas i breda steg. Det är en inriktning i valmanifestet och inte ett konkret förslag med belopp. Riksdagens rambeslut för 2027 höjer åldersgränsen för jobbskatteavdraget för seniorer och förlänger den utökade nedsättningen av skatten på jordbruksdiesel under 2027.",
+      "affected": [
+        {
+          "group": "Seniorer som arbetar",
+          "text": "Riksdagen höjer åldersgränsen för jobbskatteavdraget för seniorer, vilket gäller äldre som fortsätter arbeta.",
+          "cites": ["HE01FiU1"]
+        },
+        {
+          "group": "Jordbruk",
+          "text": "Den utökade nedsättningen av skatten på jordbruksdiesel förlängs under 2027.",
+          "cites": ["HE01FiU1"]
+        }
+      ],
+      "cites": ["valmanifest-2026-l", "HE01FiU1"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Liberalerna skriver i sitt valmanifest att skatten ska sänkas så att det lönar sig att arbeta, utbilda sig och ta ansvar. Partiet vill både sänka den statliga inkomstskatten på högre inkomster och fortsätta med breda skattesänkningar för den som arbetar eller har arbetat.",
+          "quote": {
+            "text": "Det måste löna sig bättre att utbilda sig och ta ansvar.",
+            "source": "valmanifest-2026-l",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Socialdemokraterna, Vänsterpartiet och Miljöpartiet vill i sina budgetmotioner för 2027 i stället trappa av jobbskatteavdraget för höga inkomster. Socialdemokraterna räknar med 4,7 miljarder kronor högre skatteinkomster på arbete än regeringen, och de vill använda pengarna till andra satsningar.",
+          "quote": {
+            "text": "Det beror på att motionärerna föreslår att avtrappningen av jobbskatteavdraget återinförs för inkomster över 70 000 kronor per månad.",
+            "source": "HE01FiU1",
+            "by": "Motion (S) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "negative": {
+          "text": "Skatteändringarna i rambeslutet för 2027 gäller åldersgränsen för jobbskatteavdraget för seniorer och en förlängd nedsättning av skatten på jordbruksdiesel. Det är smalare än löftet om breda skattesänkningar för alla som arbetar eller har arbetat."
+        }
+      }
+    }
+  }
 }

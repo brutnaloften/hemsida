@@ -68,5 +68,71 @@
       "relevance": "contradicts",
       "note": "2 kap. 25 § tillåter särskilda begränsningar i lag av rätten att avbryta en graviditet för andra än svenska medborgare."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "09f594ea0af1c2c3",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en möjlighet som regeringen har skrivit in i regeringsformen. Enligt 2 kap. 25 § får riksdagen genom vanlig lag göra särskilda begränsningar i rätten att avbryta en graviditet för andra än svenska medborgare. Lagen träder i kraft den 1 januari 2027. Samtidigt införs rätten till abort som en grundläggande rättighet i grundlagen. Löftet innebär att möjligheten till begränsning ska tas bort, så att abort gäller lika för alla som befinner sig i Sverige.",
+      "affected": [
+        {
+          "group": "Utländska medborgare i Sverige",
+          "text": "Grundlagen gör det möjligt att i vanlig lag begränsa deras rätt att avbryta en graviditet, medan svenska medborgare inte kan begränsas på det sättet.",
+          "cites": ["sfs-2026-1894", "HE01KU9"]
+        },
+        {
+          "group": "Asylsökande och papperslösa",
+          "text": "Enligt regeringen finns det inga begränsningar för dem i den nuvarande eller den föreslagna abortlagen, och riksdagen vill att det tydliggörs att rätten gäller alla som vistas i Sverige.",
+          "cites": ["HE01SoU3"]
+        },
+        {
+          "group": "Riksdagen och regeringen",
+          "text": "Riksdagen har gett regeringen i uppdrag att återkomma med ett lagförslag som tydliggör i abortlagen att rätten gäller alla som vistas i Sverige.",
+          "cites": ["HE01SoU3"]
+        }
+      ],
+      "cites": ["HE01KU9", "sfs-2026-1894", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiets ledamot i konstitutionsutskottet menar att det saknas skäl att undanta utländska kvinnor från grundlagsskyddet. Partiet skriver i sitt valmanifest att abort ska gälla lika för alla som befinner sig i Sverige. Enligt ledamoten ska skyddet inte bero på medborgarskap.",
+          "quote": {
+            "text": "Enligt min mening saknas det skäl att göra ett sådant undantag, och jag kommer därför att verka för att alla i Sverige oavsett medborgarskap ska omfattas av aborträtten.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (C) i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Regeringen skriver i propositionen att det inte kan uteslutas att utländska medborgares aborträtt behöver begränsas i lag. Kravet på svenskt medborgarskap eller bosättning avskaffades först 2008, och regeringen ville inte att grundlagen ska hindra en sådan ordning, även om den inte är aktuell nu.",
+          "quote": {
+            "text": "Samtidigt instämde regeringen i kommitténs bedömning att det inte kan uteslutas att det kan finnas anledning att genom bestämmelser i lag begränsa utländska medborgares rätt att avbryta en graviditet.",
+            "source": "HE01SoU3",
+            "by": "Regeringen enligt betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "I november 2026 ställde sig riksdagen bakom ett tillkännagivande efter en motion från två C-ledamöter. Regeringen ska återkomma med ett förslag som tydliggör i abortlagen att rätten till abort gäller alla som vistas i Sverige.",
+          "quote": {
+            "text": "Utskottet anser därför att regeringen bör återkomma till riksdagen med ett lagförslag enligt vilket det tydliggörs i abortlagen att rätten till abort gäller alla som vistas i Sverige.",
+            "source": "HE01SoU3",
+            "by": "Utskottets majoritet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Riksdagen antog slutligt ändringen i regeringsformen i november 2026, och Centerpartiet röstade ja. I 2 kap. 25 § står kvar att särskilda begränsningar får göras i lag av rätten att avbryta en graviditet för andra än svenska medborgare. Möjligheten som löftet gällde är alltså inte riven.",
+          "quote": {
+            "text": "Förslaget innebär vidare att kvinnor med utländska medborgarskap ska kunna undantas från det föreslagna grundlagsskyddet för rätten till abort.",
+            "source": "HE01KU9",
+            "by": "Särskilt yttrande (C) i betänkandet"
+          }
+        }
+      }
+    }
+  }
 }

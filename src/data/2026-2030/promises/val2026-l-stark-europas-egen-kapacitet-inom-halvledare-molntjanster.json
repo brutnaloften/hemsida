@@ -41,5 +41,32 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c8c5ab72c8270ed4",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att Europa ska stärka sin egen kapacitet inom halvledare, molntjänster, artificiell intelligens och betalningssystem, eftersom Europa är beroende av digital teknik från andra delar av världen. Finansutskottet föreslår att riksdagen låter regeringen ingå avtal om beräkningskraft i en europeisk upphandling av gigafabriker för artificiell intelligens. Sveriges åtagande är upp till 50 miljoner euro under fem år.",
+      "affected": [
+        {
+          "group": "Staten",
+          "text": "Staten kan genom regeringen eller en myndighet ingå avtal om att bidra med upp till 50 miljoner euro under fem år och får i utbyte tillgång till framtida beräkningskraft.",
+          "cites": ["HE01FiU12"]
+        },
+        {
+          "group": "Forskning och näringsliv",
+          "text": "Satsningen syftar till att säkra tillgång till viktig beräkningskapacitet för forskning, innovation och näringsliv.",
+          "cites": ["HE01FiU12"]
+        },
+        {
+          "group": "Offentlig sektor",
+          "text": "Bemyndigandet ska även ge den offentliga sektorn tillgång till beräkningskapacitet.",
+          "cites": ["HE01FiU12"]
+        }
+      ],
+      "cites": ["valmanifest-2026-l", "HE01FiU12"]
+    }
+  }
 }

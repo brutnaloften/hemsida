@@ -40,5 +40,88 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "a5be4067005fc7ae",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller rätt till fritids för alla lågstadiebarn som behöver det. Enligt skollagen ska fritidshem i dag erbjudas efter föräldrarnas förvärvsarbete eller studier eller barnets eget behov. En promemoria från september 2026 föreslår att det också ska gälla när föräldern har aktivitetskrav enligt socialtjänstlagen, från 1 juli 2027. Förslaget gäller alltså en avgränsad grupp barn.",
+      "affected": [
+        {
+          "group": "Barn till föräldrar med aktivitetskrav",
+          "text": "Barn upp till 13 år vars förälder har aktivitetskrav ska enligt promemorians förslag erbjudas fritidshem i den omfattning som behövs, så att föräldern fullt ut kan delta i aktiviteterna.",
+          "cites": ["HEB419"]
+        },
+        {
+          "group": "Kommunerna",
+          "text": "Kommunerna blir enligt förslaget skyldiga att erbjuda förskola och fritidshem i dessa fall. I dag är de inte skyldiga att erbjuda mer tid än till barn vars föräldrar inte förvärvsarbetar eller studerar.",
+          "cites": ["HEB419"]
+        },
+        {
+          "group": "Föräldrar med aktivitetskrav",
+          "text": "Föräldrar som fått försörjningsstöd i minst tre sammanhängande månader ska delta i heltidsaktivitet. Förslaget ska ge dem barntillsyn så att de kan delta.",
+          "cites": ["HEB419"]
+        },
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialnämnden ska tillhandahålla aktiviteterna. Enligt promemorian kommer socialtjänsten i många fall att behöva begära att fler vuxna i hushållet deltar i aktivitet.",
+          "cites": ["HEB419"]
+        }
+      ],
+      "cites": ["HEB419", "valmanifest-2026-s"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Partiet skriver i sitt valmanifest att fritids ska ge barnen läxläsning och fritidsaktiviteter. Genom bättre samverkan mellan fritids och föreningsliv ska barn dessutom få ökad tillgång till idrott och friluftsliv, och föräldrarnas vardag ska bli enklare.",
+          "quote": {
+            "text": "Alla barn i lågstadiet som behöver det ska få rätt till fritids med tillgång till läxläsning och fritidsaktiviteter",
+            "source": "valmanifest-2026-s",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "En utökad rätt till fritids kostar kommunerna pengar. Sveriges Kommuner och Regioner räknade i ett remissvar på en snävare rätt, för barn till föräldrar med aktivitetskrav, och uppskattade kostnaden per år enligt promemorian från september 2026.",
+          "quote": {
+            "text": "Vidare har SKR utgått från att varje barn till föräldrar som omfattas av aktivitetskravet ökar sin tid med utbildning i fritidshem till samma nivå som för övriga elever i motsvarande ålder. Den beräknade årliga kostnaden uppskattade SKR till cirka 700 miljoner kronor.",
+            "source": "HEB419",
+            "by": "Departementspromemorian om SKR:s kostnadsuppskattning"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB419",
+      "figures": [
+        {
+          "value": "260",
+          "unit": "miljoner kronor per år",
+          "text": "Så mycket kommunerna tillförs årligen för utökad tid i förskola och fritidshem för barn till föräldrar med aktivitetskrav.",
+          "quote": "Som anförs i uppdragsbeskrivningen kommer kommunerna att tillföras en betydligt lägre årlig summa än den av SKR uppskattade summan, nämligen 260 miljoner kronor årligen."
+        },
+        {
+          "value": "700",
+          "unit": "miljoner kronor per år",
+          "text": "Kommunernas organisation SKR uppskattade den årliga kostnaden för en sådan rätt till detta belopp.",
+          "quote": "Den beräknade årliga kostnaden uppskattade SKR till cirka 700 miljoner kronor."
+        },
+        {
+          "value": "1,1",
+          "unit": "miljarder kronor",
+          "text": "Totalt tillfört kommunerna för aktivitetskravet år 2026.",
+          "quote": "Totalt har cirka 1,1 miljarder tillförts kommunerna för aktivitetskravet år 2026."
+        }
+      ],
+      "notes": [
+        "Promemorian bedömer att summan som tillförs kommunerna kan framstå som i underkant jämfört med SKR:s uppskattning.",
+        "Att de som deltar i arbetsmarknadspolitiska program på heltid undantas från aktivitetskravet dämpar förslagets effekt för arbetslösa föräldrar som grupp.",
+        "Undantaget för vuxna som delar hushåll med barnet upphör i många fall, så socialtjänsten blir skyldig att begära att fler vuxna deltar i aktivitet.",
+        "Promemorian bedömer att ett frivilligt åtagande för kommunerna inte är genomförbart, eftersom kommunerna då skulle hantera frågan olika."
+      ]
+    }
+  }
 }

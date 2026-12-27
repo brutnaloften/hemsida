@@ -48,5 +48,93 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "976bcfc816512eed",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att den akademiska friheten ska skyddas i grundlagen. Idag skyddas forskningens frihet i regeringsformen, men principen om akademisk frihet finns bara i högskolelagen. Utredningen föreslår ändringar i högskolelagen och högskoleförordningen samt att en parlamentarisk utredning tillsätts för att grundlagsfästa friheten.",
+      "affected": [
+        {
+          "group": "Forskare och lärare",
+          "text": "Utredningen bedömer att forskare och lärare får ett tydligare stöd, eftersom de kan hänvisa till bestämmelser i lag när någon vill styra utbildningens innehåll, men att deras dagliga arbete inte påverkas.",
+          "cites": ["HEB357"]
+        },
+        {
+          "group": "Universitet och högskolor",
+          "text": "Utredningen bedömer att lärosätena kan få något ökad administration av förslagen, och att de ska samordna en nationell stödfunktion för akademisk frihet.",
+          "cites": ["HEB357"]
+        },
+        {
+          "group": "Offentliganställda",
+          "text": "Utredningen föreslår en utbildning om akademisk frihet för offentliganställda i stat, kommun och region som samverkar med lärosäten.",
+          "cites": ["HEB357"]
+        },
+        {
+          "group": "Studenter",
+          "text": "Utredningen föreslår en ny grund för disciplinära åtgärder mot studenter som utsätter en anställd vid lärosätet för otillåten påverkan.",
+          "cites": ["HEB357"]
+        }
+      ],
+      "cites": ["HEB357", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Utredningen SOU 2026:57 menar att akademisk frihet inte är fullt ut skyddad i grundlagen. Principen skyddas bara i högskolelagen, och utbildningens frihet saknar grundlagsskydd. Utredningen anser att ett grundlagsskydd gör friheten mindre beroende av politiska svängningar.",
+          "quote": {
+            "text": "Det som skyddas i grundlag står alltså mer stabilt över tid. Grund- lagsskyddade rättigheter blir på så sätt mindre sårbara för politiska svängningar.",
+            "source": "HEB357",
+            "by": "Utredningen SOU 2026:57"
+          }
+        },
+        "negative": {
+          "text": "Samma utredning konstaterar att det redan finns ett omfattande regelverk för akademisk frihet. Flera delar skyddas redan i grundlagen, bland annat yttrandefriheten och forskningens frihet. Det kan göra ett särskilt grundlagsskydd mindre angeläget.",
+          "quote": {
+            "text": "Vår genomgång visar att det finns ett omfattande regelverk som sammantaget ger forskare och lärare ett starkt skydd i situationer som kan utmana deras akademiska frihet.",
+            "source": "HEB357",
+            "by": "Utredningen SOU 2026:57"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Efter att löftet gavs presenterade en statlig utredning i september 2026 sitt betänkande om akademisk frihet. Den föreslår att en parlamentarisk utredning tillsätts för att grundlagsfästa den akademiska friheten, vilket är löftets riktning.",
+          "quote": {
+            "text": "För det första föreslår vi att det tillsätts en parlamentarisk utred- ning i syfte att grundlagsfästa den akademiska friheten.",
+            "source": "HEB357",
+            "by": "Utredningen SOU 2026:57"
+          }
+        },
+        "negative": {
+          "text": "Utredningens egna förslag till regeländringar gäller högskolelagen, högskoleförordningen och förordningen om konsekvensutredningar. Ingen av dem är en ändring av grundlagen, som löftet gällde.",
+          "quote": {
+            "text": "Vi föreslår ändringar i högskolelagen, högskoleförordningen och förordningen om konsekvensutredningar.",
+            "source": "HEB357",
+            "by": "Utredningen SOU 2026:57"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB357",
+      "figures": [
+        {
+          "value": "7,5",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningen nämner som jämförelse vad MR-forum vid Uppsala universitet har för hela sin utbildningsverksamhet till offentlig sektor.",
+          "quote": "MR-forum vid Uppsala universitet har 7,5 miljoner kronor per år för hela sin verksamhet att erbjuda utbild- ning till offentlig sektor i mänskliga rättigheter och barns rättigheter."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att utbildningen för offentliganställda inte ger ökade kostnader för lärosätena, eftersom regeringen ger uppdraget med resurser till ett lärosäte.",
+        "Utredningen bedömer att kravet att beakta akademisk frihet i konsekvensutredningar ger positiva konsekvenser, eftersom möjliga inskränkningar måste redovisas innan beslut fattas.",
+        "Utredningen bedömer att lärosätena kan få något ökad administration av den nya disciplingrunden, och att den är motiverad av skyddet för forskare och lärare."
+      ]
+    }
+  }
 }

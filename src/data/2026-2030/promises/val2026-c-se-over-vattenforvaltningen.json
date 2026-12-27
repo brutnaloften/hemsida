@@ -71,31 +71,36 @@
   ],
   "analysis": {
     "basis": "4b70d5e48475e6a3",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet säger att vattenförvaltningen, alltså det system där staten sätter och följer upp krav på kvaliteten i sjöar, vattendrag och kustvatten, ska ses över samtidigt som vattenkraftens miljöanpassning stärks. En utredning föreslår bland annat att miljökvalitetsmålen utgår från god status, att kommunernas roll förtydligas och att Havs- och vattenmyndigheten kan anpassa mål efter en begäran. En annan utredning gäller kraven på vattenmiljön i Natura 2000-områden.",
+      "text": "Löftet är att vattenförvaltningen ska ses över medan vattenkraftens miljöanpassning stärks. Vattenförvaltningen är det system där staten sätter kvalitetskrav för sjöar, vattendrag och grundvatten. Två statliga utredningar har lämnat förslag i december 2026. Den ena föreslår att Havs- och vattenmyndigheten tar över samordningen och att prövningen blir enklare. Den andra gäller kraven på vattenmiljön i Natura 2000-områden.",
       "affected": [
         {
-          "group": "Ägare till vattenkraftverk",
-          "text": "Företag, kommuner och privatpersoner äger kraftverk som påverkas, och utredningen bedömer att förslagen kan förkorta och effektivisera handläggningen för kraftverk som ansöker om omprövning.",
-          "cites": ["HEB371", "HEB370d2"]
+          "group": "Havs- och vattenmyndigheten",
+          "text": "Utredningen föreslår att myndigheten tar över samordningsansvaret för vattenmiljön från vattenmyndigheterna, för både ytvatten och grundvatten.",
+          "cites": ["HEB370"]
+        },
+        {
+          "group": "Länsstyrelser",
+          "text": "De fem länsstyrelser som i dag är vattenmyndigheter får enligt utredningen en ändrad ansvarsfördelning, och utredningen bedömer att deras kanslier behöver färre årsarbetskrafter.",
+          "cites": ["HEB370", "HEB370d2"]
         },
         {
           "group": "Kommuner",
-          "text": "Utredningen föreslår att kommunernas roll förtydligas så att de blir mer delaktiga i det vattenförvaltningsarbete som staten ansvarar för.",
+          "text": "Utredningen vill förtydliga kommunernas roll så att de blir mer delaktiga i det statliga vattenförvaltningsarbetet.",
           "cites": ["HEB370d2"]
         },
         {
-          "group": "Länsstyrelserna",
-          "text": "Länsstyrelserna arbetar i dag med att koppla bevarandemålen för Natura 2000-områden till vattenförvaltningen, ett arbete som utredningen beskriver som resurskrävande.",
+          "group": "Vattenkraftsägare",
+          "text": "Utredningen om Natura 2000 räknar med cirka 600 vattenkraftverk i sådana områden, ägda av företag, kommuner och privatpersoner, och att små företag kan behöva mer rådgivning.",
           "cites": ["HEB371"]
         },
         {
-          "group": "Havs- och vattenmyndigheten",
-          "text": "Myndigheten är föreskrivande och samordnande inom vattenförvaltningen och behöver enligt förslaget uppdatera föreskrifter och vägledningar.",
-          "cites": ["HEB371"]
+          "group": "Mark- och miljödomstolar",
+          "text": "Utredningen föreslår att första prövningen av vissa vattenkraftsmål flyttas till en ny miljöprövningsmyndighet, vilket enligt utredningen minskar domstolarnas resursbehov.",
+          "cites": ["HEB370d2"]
         }
       ],
       "cites": ["valmanifest-2026-c", "HEB370", "HEB370d2", "HEB371"]
@@ -104,12 +109,52 @@
       "by": "ai",
       "execution": {
         "positive": {
-          "text": "Efter att löftet gavs den 3 juli 2026 har två statliga utredningar lämnats i december. Betänkandet från den 16 december går igenom vattenförvaltningen i stort. Det föreslår bland annat att kommunernas roll förtydligas och att samverkan vid omprövning av vattenkraftens miljövillkor ändras så att den gäller en översyn av statusklassificeringen."
+          "text": "Efter löftet i juli 2026 har två statliga utredningar lagt fram förslag i december. Utredningen om vattendirektivet föreslår att Havs- och vattenmyndigheten tar över samordningsansvaret för vattenmiljön från vattenmyndigheterna och att regeringen beslutar en nationell handlingsplan inför varje förvaltningscykel. Det är en översyn av själva vattenförvaltningen, som löftet gäller.",
+          "quote": {
+            "text": "Vi föreslår vidare att Havs- och vattenmyndigheten tar över sam- ordningsansvaret för förvaltningen av kvaliteten på vattenmiljön i Sverige från vattenmyndigheterna. Samordningsansvaret bör avse både yt- och grundvattenfrågor.",
+            "source": "HEB370",
+            "by": "Utredningen i SOU 2026:70"
+          }
         },
         "negative": {
-          "text": "Utredningen från den 8 december rör bara vattenmiljökrav i Natura 2000-områden, alltså en avgränsad del av vattenförvaltningen. Dess förslag gäller dessutom ytvatten, så särskilda kvalitetskrav för grundvatten ligger utanför förslaget."
+          "text": "Utredningen från 8 december gäller vattenmiljökrav för Natura 2000-områden, alltså en avgränsad del av vattenförvaltningen. Löftet gällde vattenförvaltningen i sin helhet, i samband med att vattenkraftens miljöanpassning stärks. Den utredningen tar därför upp en smalare fråga än löftet.",
+          "quote": {
+            "text": "Utredningens huvudförslag är att de krav på ytvattenmiljöns kvalitet som ett Natura 2000-område kan behöva inte ska fastställas i en miljökvalitetsnorm.",
+            "source": "HEB371",
+            "by": "Utredningen i SOU 2026:71"
+          }
         }
       }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB370d2",
+      "figures": [
+        {
+          "value": "54",
+          "unit": "årsarbetskrafter",
+          "text": "Utredningens bedömda ökade resursbehov för Havs- och vattenmyndigheten.",
+          "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+        },
+        {
+          "value": "40",
+          "unit": "årsarbetskrafter",
+          "text": "Permanent förstärkning av Havs- och vattenmyndigheten för uppgifter som flyttas från länsstyrelserna.",
+          "quote": "Sammantaget gör vi bedömningen att de nya arbetsuppgifterna enligt vattenförvaltningsförordningen i denna del som flyttas från länsstyrelserna till Havs- och vattenmyndigheten skulle innebära ett behov av permanent förstärkning med cirka 40 årsarbetskrafter"
+        },
+        {
+          "value": "sju",
+          "unit": "årsarbetskrafter",
+          "text": "Minskat resursbehov för mark- och miljödomstolarna enligt utredningens förslag.",
+          "quote": "Sammantaget innebär förslagen ett minskat resursbehov för mark- och miljödomstolarna på omkring sju årsarbetskrafter."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att antalet budgeterade årsarbetskrafter för de fem vattenkanslierna bör kunna minska, eftersom en majoritet av arbetstiden avser nationell samordning.",
+        "Förslaget om regelbunden översyn av verksamheter med påverkan på vattenmiljön ger enligt utredningen ett ökat resursbehov hos kommunerna.",
+        "Utredningen anger att uppskattningen för domstolarna inte tar hänsyn till ett eventuellt ökat resursbehov av förslaget om regelbunden översyn.",
+        "Utredningen bedömer att antalet begäranden om anpassade miljökvalitetsmål kan öka när vattenkraftverken lämnar in ansökningar om omprövning."
+      ]
     },
     "ideology": {
       "by": "ai",
@@ -118,36 +163,5 @@
       "socialism": "En socialistisk läsning lägger vikt vid att vattenmiljön är en gemensam resurs som staten och kommunerna ansvarar för, och att kommunerna görs mer delaktiga. Spänningen gäller om enklare prövning för kraftverksägare får större vikt än det gemensamma intresset av god vattenmiljö.",
       "ecologism": "Den som utgår från ekologism kan värdera att god status blir utgångspunkten för miljökvalitetsmålen i vattenförekomsterna. Samtidigt kan enklare prövning och möjligheten till mindre stränga mål dra åt andra hållet för vattenmiljöns långsiktiga skydd."
     }
-  },
-  "progress": {
-    "basis": "4b70d5e48475e6a3",
-    "date": "2026-12-26",
-    "by": "ai",
-    "model": "claude-sonnet-5-5",
-    "done": [
-      {
-        "text": "Utredningen SOU 2026:70 går igenom vattenförvaltningen i stort och föreslår bland annat att kommunernas roll inom vattenförvaltningen förtydligas.",
-        "cites": ["HEB370d2", "HEB370"]
-      },
-      {
-        "text": "SOU 2026:70 föreslår att samverkan vid omprövning av vattenkraftens miljövillkor ska avse statusklassificeringen. Översynen av miljökvalitetsnormerna i samverkan slopas.",
-        "cites": ["HEB370", "HEB370d2"]
-      },
-      {
-        "text": "SOU 2026:71 föreslår att krav på ytvattenkvalitet i Natura 2000-områden anges i bevarandeplaner i stället för i miljökvalitetsnormer.",
-        "cites": ["HEB371"]
-      }
-    ],
-    "remaining": [
-      {
-        "text": "SOU 2026:70 och SOU 2026:71 lämnar förslag till ändrade regler. Någon av utredningarna är inte ett beslut om ändrad lagstiftning eller ändrade förordningar.",
-        "cites": ["HEB370", "HEB371"]
-      },
-      {
-        "text": "Förslaget i SOU 2026:71 gäller ytvatten. Särskilda kvalitetskrav för grundvatten i Natura 2000-områden omfattas inte av det.",
-        "cites": ["HEB371"]
-      }
-    ],
-    "against": []
   }
 }

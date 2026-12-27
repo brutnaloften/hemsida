@@ -68,5 +68,93 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "1b855cb7a201796b",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Utredningen föreslår en ny lag som säger att barn inte får ha inloggad tillgång till vissa sociala medier före det år de fyller 15. Syftet är att skydda barns hälsa och trygghet. I dag är gränsen 13 år för när barn själva kan samtycka till att personuppgifter behandlas. Vårdnadshavare ska inte kunna ge samtycke. Plattformarnas ägare ska se till att gränsen följs, och det finns inget straff för barn eller föräldrar. Små företag undantas. Utredningen ska redovisa sitt återstående arbete senast den 31 december 2026.",
+      "affected": [
+        {
+          "group": "Barn",
+          "text": "Barn får enligt förslaget inte ha tillgång till de omfattade plattformarna före det år de fyller 15, och de straffas inte om de ändå använder dem.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Vårdnadshavare",
+          "text": "Vårdnadshavare föreslås inte kunna samtycka till att barnet får tillgång, och det finns inget straff för föräldrar.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Plattformsägare",
+          "text": "Det är de som äger de sociala medierna som ska se till att åldersgränsen fungerar. Företag med färre än 50 anställda och låg omsättning undantas.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Influencers",
+          "text": "Utredningen skriver att influencers med många följare under 15 år kan få lägre räckvidd och lägre värde i kommersiella samarbeten.",
+          "cites": ["HEB335"]
+        },
+        {
+          "group": "Myndigheter",
+          "text": "Post- och telestyrelsen och Mediemyndigheten får enligt utredningen nya uppgifter kring tillsyn och ärenden, och kommuner och regioner behöver nå barn på andra sätt.",
+          "cites": ["HEB335"]
+        }
+      ],
+      "cites": ["HDB191", "HEB335", "HEB1123"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Utredningen konstaterar i delbetänkandet att forskningen visar betydande risker för barn på sociala medier, och att yngre tonåringar påverkas särskilt negativt. Regeringen skriver i direktivet att omkring 51 procent av barnen i åldern 9 till 12 år redan använder sociala medier dagligen, trots dagens gräns på 13 år.",
+          "quote": {
+            "text": "Det finns alltså tydligt stöd i forskningen för att det med barns användning av sociala medier följer betydande risker. Utredningens bedömning är också att övervägande skäl talar för att införa en åldersgräns för tillgång till sociala medier.",
+            "source": "HEB335",
+            "by": "Utredningen i delbetänkandet"
+          }
+        },
+        "negative": {
+          "text": "Utredningen redovisar att barn i diskussionsgrupper och i barn- och ungdomsrörelsen tvivlar på att en åldersgräns löser problemen. Utredningen skriver också att risken för att barn blir mindre benägna att berätta om kränkningar och övergrepp bör tas på allvar.",
+          "quote": {
+            "text": "Barnen menar att en åldersgräns är lätt att kringgå och inte kommer efterlevas. Om det införs en åldersgräns på vissa sociala medier kommer barn enbart att flytta sin digitala närvaro till andra, troligen mindre reglerade plattformar.",
+            "source": "HEB335",
+            "by": "Utredningen om barnens synpunkter"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB335",
+      "figures": [
+        {
+          "value": "3,4",
+          "unit": "miljoner kronor",
+          "text": "Utredningen bedömer att Post- och telestyrelsens anslag bör ökas med detta belopp för år 2028.",
+          "quote": "PTS förvaltningsanslag (utgiftsområde 22, anslag 2:1 Post- och telestyrelsen) bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+        },
+        {
+          "value": "1,7",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningen bedömer att Post- och telestyrelsens anslag bör ökas med detta belopp från och med år 2029.",
+          "quote": "PTS förvaltningsanslag (utgiftsområde 22, anslag 2:1 Post- och telestyrelsen) bör tillföras 3,4 miljoner kronor för år 2028 och 1,7 miljoner kronor från och med år 2029 och framåt"
+        },
+        {
+          "value": "1,2",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningen bedömer att Mediemyndighetens anslag bör ökas med detta belopp från och med år 2028.",
+          "quote": "Mediemyndighetens förvaltningsanslag (utgiftsområde 1, anslag 8:1 Mediemyndigheten) bör tillföras 1,2 miljoner kronor från och med år 2028 och framåt"
+        }
+      ],
+      "notes": [
+        "Utredningen skriver att influencers vars publik till stor del är under 15 år kan få lägre räckvidd, färre visningar och lägre värde i kommersiella samarbeten, men att kostnaden är svår att uppskatta.",
+        "Aktörer som i dag når barn via sociala medier, till exempel medier, organisationer, kommuner och regioner, behöver enligt utredningen hitta andra sätt att nå dem, vilket kan kosta något.",
+        "Utredningen bedömer att Post- och telestyrelsen kan få en större ärendehantering, men att uppskattningen är osäker eftersom EU-reglerna om digitala tjänster har tillämpats kort tid.",
+        "Utredningen föreslår att effekterna av åldersgränsen följs upp och utvärderas."
+      ]
+    }
+  }
 }

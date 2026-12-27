@@ -40,5 +40,48 @@
       "relevance": "partial",
       "note": "Betänkandet anvisar 6 632 miljoner kronor 2027 till prestationsbundna statsbidrag för att korta vårdköerna, en fortsättning på 2026 års budget."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "f0820d92fe23a24d",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att korta köerna i vården. I budgeten för 2027 föreslog regeringen att 6 632 200 000 kronor anvisas till prestationsbundna statsbidrag till regionerna. Pengarna är till för att regionerna fortlöpande ska korta köer och väntetider och förbättra tillgängligheten i hälso- och sjukvården.",
+      "affected": [
+        {
+          "group": "Regionerna",
+          "text": "Regionerna kan få prestationsbundna statsbidrag för sitt arbete med att korta köer och väntetider och förbättra tillgängligheten i vården.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "SKR och myndigheter",
+          "text": "Medel inom anslaget får också gå till SKR och till myndigheter för att stödja och följa upp regionernas tillgänglighetsarbete.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["valmanifest-2026-mp", "HE01SoU1"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen föreslår i budgeten för 2027 att 6 632 200 000 kronor går till prestationsbundna statsbidrag, så att regionerna kontinuerligt arbetar för att korta köer och väntetider. Sverigedemokraterna vill i en motion öka anslaget med ytterligare 400 000 000 kronor.",
+          "quote": {
+            "text": "Anslaget 1:11 ökas med 400 000 000 kronor för att stärka regionernas arbete med att förbättra tillgängligheten och korta väntetiderna i vården.",
+            "source": "HE01SoU1",
+            "by": "Motion (SD) i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Vänsterpartiet avvisar hela anslaget på 6 632 200 000 kronor för att korta vårdköerna och vill i stället öka sektorsbidraget till sjukvården med 5 000 000 000 kronor. Partiet kritiserar alltså sättet att styra pengarna, inte målet i sig.",
+          "quote": {
+            "text": "Riktade, prestationsbundna statsbidrag ger osäkra planeringsförutsättningar och riskerar att öka ojämlikheten i vården mellan regionerna.",
+            "source": "HE01SoU1",
+            "by": "Särskilt yttrande (V) i betänkandet"
+          }
+        }
+      }
+    }
+  }
 }

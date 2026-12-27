@@ -48,5 +48,48 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "66c1059eb3b65b82",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att Sverige ska få ett nationellt vaccinationsprogram för äldre, som del av ett ökat fokus på äldres hälsa. Riksdagens budgetbeslut för 2027 inrättar inget sådant program. Regeringen har gett Folkhälsomyndigheten och SBU uppdrag om vaccinationer för personer som är 65 år eller äldre, med slutredovisning senast 1 april och 1 december 2027. Uppdragen och en utredning om statens ansvar för läkemedel och vaccin ska göra ett framtida program möjligt.",
+      "affected": [
+        {
+          "group": "Personer 65 år och äldre",
+          "text": "Uppdragen gäller vaccinationer för personer som är 65 år eller äldre, och Folkhälsomyndigheten ska redovisa vilka vaccinationer som bör ingå i nationella program för dem.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Ovaccinerade över 65 år",
+          "text": "Enligt en överenskommelse mellan regeringen och SKR i juni 2026 erbjuds alla ovaccinerade över 65 år kostnadsfri vaccination mot pneumokockinfektion.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["HE01SoU1", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen har efter att löftet gavs låtit ta fram underlag om vaccination av personer som är 65 år eller äldre. Den 6 juli 2026 fick Statens beredning för medicinsk och social utvärdering i uppdrag att beskriva kunskapsläget, med slutredovisning senast 2027.",
+          "quote": {
+            "text": "Regeringen gav den 6 juli 2026 Statens beredning för medicinsk och social utvärdering i uppdrag att sammanställa och beskriva det aktuella kunskapsläget avseende kombinationsvacciner mot luftvägsvirus, influensavacciner som framställs på olika sätt samt s.k. förstärkta influensavacciner, med fokus på vacciner för personer som är 65 år eller äldre",
+            "source": "HE01SoU1",
+            "by": "Regeringen i budgetpropositionen, refererad i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller ett nationellt äldrevaccinationsprogram. Uppdragen till myndigheterna gäller kunskapsunderlag, kommunikationsinsatser och förslag på vilka vaccinationer som bör ingå. De inrättar inget program, och betänkandet nämner inga öronmärkta medel för ett sådant.",
+          "quote": {
+            "text": "Regeringen har även gett Folkhälsomyndigheten i uppdrag att ta fram ett samlat kunskapsunderlag och genomföra kommunikationsinsatser om rekommenderade vaccinationer till personer som är 65 år eller äldre.",
+            "source": "HE01SoU1",
+            "by": "Regeringen i budgetpropositionen, refererad i betänkandet"
+          }
+        }
+      }
+    }
+  }
 }

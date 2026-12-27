@@ -81,31 +81,31 @@
   ],
   "analysis": {
     "basis": "76babe5a40d511bb",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "model": "claude-sonnet-5-5",
     "meaning": {
       "by": "ai",
-      "text": "Löftet innebär att miljöbalken ska ändras så att tillståndsprocesserna tar hälften så lång tid, att prövningen omfattar mindre och att konflikter mellan lokal miljöpåverkan och stor klimatnytta hanteras bättre. Regeringen har aviserat en ny myndighet för miljöprövning och gett en utredare i uppdrag att se över domstolarnas roll. Två utredningar föreslår enklare prövning av vattenverksamheter och enklare omprövning av industriutsläpp.",
+      "text": "Löftet innebär att miljöbalken ska ändras så att tillståndsprocesserna tar hälften så lång tid, omfattar mindre och bättre kan avväga lokal miljöpåverkan mot stor klimatnytta. Regeringen har i september 2026 gett en utredare i uppdrag att se över mark- och miljödomstolarnas roll. Miljötillståndsutredningen har lagt fram förslag om vattenverksamheter och om omprövning av industriutsläpp.",
       "affected": [
         {
-          "group": "Mark- och miljödomstolar",
-          "text": "Domstolarnas roll förändras när reformarbetet renodlar och förstärker deras överprövande uppgift, och en utredare ska se över deras processuella regler.",
+          "group": "Mark- och miljödomstolarna",
+          "text": "Domstolarnas roll förändras när en ny miljöprövningsmyndighet tar över prövningen i första instans, och en utredare ska se över vilka processregler som passar den nya rollen.",
           "cites": ["HEB1109"]
         },
         {
           "group": "Verksamhetsutövare",
-          "text": "Företag och andra som driver verksamheter med tillstånd får enligt förslagen enklare omprövning, och tröskeln för när en ändring kräver tillstånd höjs jämfört med i dag.",
+          "text": "Företag och andra som söker tillstånd berörs av förslag om enklare omprövning av villkor, och utredningen bedömer att tydligare regler om vattenkrav kan gynna allt från vattenkraft till jordbruk.",
           "cites": ["HEB372", "HEB370d2"]
         },
         {
-          "group": "Länsstyrelser",
-          "text": "Länsstyrelserna är tillsynsmyndigheter och ska enligt utredningen kunna ge snabba yttranden inför miljöprövningar.",
-          "cites": ["HEB372", "HEB370d2"]
+          "group": "Länsstyrelserna",
+          "text": "Länsstyrelserna får enligt utredningens förslag ett minskat resursbehov när vissa uppgifter inom vattenförvaltningen flyttas till Havs- och vattenmyndigheten.",
+          "cites": ["HEB370d2"]
         },
         {
-          "group": "Kommuner",
-          "text": "Kommunerna är tillsynsmyndigheter för industriutsläppsverksamheter vid sidan av länsstyrelserna, och de beslutar om detaljplaner.",
-          "cites": ["HEB372", "HEB370d2"]
+          "group": "Kommunerna",
+          "text": "Kommunerna har tillsyn över många verksamheter, och utredningen bedömer att förslaget om regelbunden översyn av tillstånd ger dem ett ökat resursbehov.",
+          "cites": ["HEB370d2"]
         }
       ],
       "cites": ["valmanifest-2026-c", "HEB1109", "HEB370", "HEB372"]
@@ -114,20 +114,7 @@
       "by": "ai",
       "execution": {
         "positive": {
-          "text": "Regeringen gav i september 2026 ett direktiv om hur mark- och miljödomstolarnas roll och processregler ska anpassas till en reformerad miljöprövning. I december 2026 kom dessutom två utredningar, en om enklare prövning av vattenverksamheter och en om enklare omprövning av industriutsläpp. Båda rör prövning enligt miljöbalken.",
-          "quote": {
-            "text": "Det finns därmed ett behov av att se över de processuella regelverk som mark- och miljödomstolarna har att tillämpa och anpassa dessa till domstolarnas nya roll för att prövningen ska bli så effektiv som möjligt, i syfte att ge reformen fullt genomslag.",
-            "source": "HEB1109",
-            "by": "Regeringen i direktivet i september 2026"
-          }
-        },
-        "negative": {
-          "text": "Löftet gäller en reform av miljöbalken så att tiden för tillståndsprocesser halveras. Direktivet i september 2026 gäller däremot mark- och miljödomstolarnas roll och processregler, och de två utredningarna i december 2026 gäller vattenverksamheter respektive industriutsläpp. Det är delar av miljöbalken, inte hela reformen.",
-          "quote": {
-            "text": "Reformernas samlade konsekvenser för mark- och miljödomstolarna har dock inte belysts i tillräcklig utsträckning i det tidigare utredningsarbetet.",
-            "source": "HEB1109",
-            "by": "Regeringen i direktivet i september 2026"
-          }
+          "text": "Regeringen gav i september 2026 en särskild utredare i uppdrag att analysera mark- och miljödomstolarnas roll i den reformerade miljöprövningen, så att prövningen blir effektiv och rättssäker. I december 2026 lade Miljötillståndsutredningen fram delbetänkanden om enklare prövning kopplad till vattendirektivet och om enkel omprövning av industriutsläpp."
         }
       }
     },
@@ -136,23 +123,29 @@
       "doc": "HEB370d2",
       "figures": [
         {
-          "value": "30",
-          "unit": "ärenden per år",
-          "text": "Utredningen räknar med upp till cirka 30 begäranden per år kopplade till miljöprövning enligt miljöbalken, utifrån ett antagande om tio procent.",
-          "quote": "Utifrån detta antagande skulle det kunna bli aktuellt med en begäran i upp till cirka 30 ärenden per år som avser miljöpröv- ning enligt miljöbalken och cirka 100 ärenden som avser planläggning enligt plan- och bygglagen."
+          "value": "18,45",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningen räknar med att omprövning av anmälda vattenkraftverk i mark- och miljödomstolarna kostar så mycket per år i handläggning.",
+          "quote": "Om man utgår ifrån de bedömningar som gjordes i förarbetena enligt ovan om att dessa prövningar skulle kosta i genomsnitt cirka 123 000 kronor per mål innebär det en kostnad på 18,45 miljoner kronor per år för mark- och miljödomstolarnas handläggning."
         },
         {
-          "value": "220",
-          "unit": "mål",
-          "text": "Så många mål om tillstånd till vattenverksamhet avgjorde mark- och miljödomstolarna som första instans under 2025.",
-          "quote": "Mark- och miljödom- stolarna avgjorde som första instans 61 mål om tillstånd och fem mål om ändringstillstånd för miljöfarlig verksamhet samt 220 mål om tillstånd till vattenverksamhet under 2025."
+          "value": "54",
+          "unit": "årsarbetskrafter",
+          "text": "Utredningen bedömer att förslagen ger Havs- och vattenmyndigheten ett ökat resursbehov på minst så många årsarbetskrafter.",
+          "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+        },
+        {
+          "value": "10",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningen anger att ungefär så mycket av det tillskjutna beloppet bör gå till den nya miljöprövningsmyndigheten.",
+          "quote": "Av dessa bör cirka 10 miljoner kronor fördelas till den nya miljöprövningsmyndigheten och cirka 8–10 miljoner kronor till Havs- och vattenmyndigheten."
         }
       ],
       "notes": [
-        "Utredningen bedömer att ett tydligare genomförande av vattendirektivet kan bidra till en effektivare process vid tillståndsprövning.",
-        "Utredningen bedömer att det blir enklare att hantera miljökvalitetsmålen när normbesluten överges, och att det gynnar verksamhetsutövare från stora vattenkraftsanläggningar till mindre jordbruk.",
-        "Utredningen skriver att länsstyrelserna behöver tillräckliga resurser för att kunna ge snabba yttranden, så att miljöprövningen inte försenas i onödan.",
-        "Utredningen beskriver att antalet vattenverksamheter som kan påverkas är behäftat med stor osäkerhet och att det faktiska antalet bedöms vara väsentligt högre än statistiken visar."
+        "Utredningen bedömer att förslagen ger länsstyrelserna ett minskat resursbehov, eftersom uppgifter flyttas till Havs- och vattenmyndigheten.",
+        "Förslaget att flytta vissa mål till den nya miljöprövningsmyndigheten minskar mark- och miljödomstolarnas resursbehov, medan nya överklagandemöjligheter och mål om översyn av tillstånd ökar det.",
+        "Utredningen anser att ett tydligare genomförande av vattendirektivet kan ge en effektivare process vid tillståndsprövning.",
+        "Förslaget om regelbunden översyn av tillstånd ger kommunerna ett ökat resursbehov enligt utredningen."
       ]
     },
     "ideology": {
@@ -162,36 +155,5 @@
       "socialism": "Den som utgår från socialistiska tankesätt kan värdera att gemensamma myndigheter får tydligare roller och att omställningen går snabbare. Den kan samtidigt fråga om kortare processer ger mindre insyn och sämre skydd för människor som berörs av verksamheterna.",
       "ecologism": "En ekologisk läsning kan värdera att snabbare tillstånd kan ge stor klimatnytta och att målkonflikter hanteras öppet. Den kan samtidigt se en spänning om kortare tider och mindre omfattning minskar utrymmet att skydda vatten och natur lokalt."
     }
-  },
-  "progress": {
-    "basis": "76babe5a40d511bb",
-    "date": "2026-12-26",
-    "by": "ai",
-    "model": "claude-sonnet-5-5",
-    "done": [
-      {
-        "text": "Regeringen beslutade i september 2026 ett utredningsuppdrag om mark- och miljödomstolarnas roll i en reformerad miljöprövning, för att prövningen ska bli effektiv och rättssäker.",
-        "cites": ["HEB1109"]
-      },
-      {
-        "text": "En utredning överlämnade i december 2026 betänkandet om ett förbättrat genomförande av vattendirektivet, med förslag om enklare prövning.",
-        "cites": ["HEB370", "HEB370d2"]
-      },
-      {
-        "text": "En utredning överlämnade i december 2026 betänkandet om enkel omprövning av industriutsläppsverksamheter i den nya miljöprövningsprocessen.",
-        "cites": ["HEB372"]
-      }
-    ],
-    "remaining": [
-      {
-        "text": "Direktivet ger en utredare i uppdrag att analysera och föreslå förändringar, men det innehåller inget beslut om att ändra miljöbalken. Tiden för tillståndsprocesser är därmed inte ändrad.",
-        "cites": ["HEB1109"]
-      },
-      {
-        "text": "Direktivet om mark- och miljödomstolarna anger inget mål om att halvera tiden för tillståndsprocesser. Det talar om att förenkla och förkorta processerna.",
-        "cites": ["HEB1109"]
-      }
-    ],
-    "against": []
   }
 }

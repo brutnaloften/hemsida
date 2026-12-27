@@ -58,5 +58,88 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "8ee377a23ac97d08",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att en ny myndighet för miljöprövning ska samla ansvaret för tillståndsprövning enligt miljöbalken och korta processerna. Riksdagen beslutade den 15 juni 2026 om ändringar i miljöbalken som gör det möjligt att inrätta den, och regeringen planerar att myndigheten startar den 1 juli 2027. Den tar först över det länsstyrelsernas miljöprövningsdelegationer prövar i dag. Senare flyttas vissa uppgifter från mark- och miljödomstolarna dit.",
+      "affected": [
+        {
+          "group": "Verksamhetsutövare",
+          "text": "Företag som söker eller omprövar miljötillstånd ska enligt utredningen få prövningen hos den nya myndigheten, som utredningen bedömer troligen blir effektivare och kortare än i dag vid mark- och miljödomstolarna.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Länsstyrelserna",
+          "text": "Länsstyrelsernas miljöprövningsdelegationer lämnar över sin tillståndsprövning till den nya myndigheten när den startar.",
+          "cites": ["HEB370d2", "HEB372"]
+        },
+        {
+          "group": "Mark- och miljödomstolarna",
+          "text": "Vissa uppgifter flyttas senare från domstolarna till den nya myndigheten, och domstolarnas roll blir enligt utredningen mer att pröva överklaganden.",
+          "cites": ["HEB370d2"]
+        },
+        {
+          "group": "Havs- och vattenmyndigheten",
+          "text": "Utredningen föreslår att myndigheten får fler uppgifter inom vattenförvaltningen och att den samarbetar med den nya miljöprövningsmyndigheten i frågor om vattenförekomsters status.",
+          "cites": ["HEB370d2"]
+        }
+      ],
+      "cites": ["HEB370d2", "HEB372", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "I december 2026 lade två statliga utredningar fram förslag som bygger på den nya miljöprövningsmyndigheten. Den ena föreslår att myndigheten tar över prövningen av vissa vattenmål från 1 januari 2029. Den andra föreslår att myndigheten ansvarar för omprövning av villkor för industriutsläpp.",
+          "quote": {
+            "text": "Att ansvaret för hela miljöbedömnings- och tillståndsprövningsprocessen samlas på en myndighet bör enligt vår bedömning undanröja flera av dagens utmaningar och också medföra att den framtida processen blir mer effektiv, enhetlig och förutsebar.",
+            "source": "HEB372",
+            "by": "Utredningen i SOU 2026:72"
+          }
+        },
+        "negative": {
+          "text": "De två utredningarna från december 2026 gäller vattenförvaltning och omprövning av industriutsläpp. Själva myndigheten inrättas inte i dem. Utredningen om vattendirektivet föreslår dessutom att Havs- och vattenmyndigheten som huvudregel avgör frågor om vattenstatus först, alltså inte den nya myndigheten.",
+          "quote": {
+            "text": "Vi gör bedömningen att det är mest lämpligt att Havs- och vattenmyndigheten, med sitt ansvar för upp- gifterna i databasen och som en följd av de relativt komplicerade tekniska bedömningar som behöver göras inför fastställandet av statusen, som huvudregel bör vara den instans som avgör frågan som första instans.",
+            "source": "HEB370d2",
+            "by": "Utredningen i SOU 2026:70"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB370d2",
+      "figures": [
+        {
+          "value": "17,5",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens förslag om vattenförvaltning och omprövning kräver enligt analysen tillskott av resurser, där 17,5 är den lägre gränsen i ett spann som slutar på 21.",
+          "quote": "behöver sammantaget resurser på mellan 17,5 och 21 miljoner kronor per år tillskjutas."
+        },
+        {
+          "value": "10",
+          "unit": "miljoner kronor",
+          "text": "Ungefär så mycket av tillskottet bör enligt utredningen fördelas till den nya miljöprövningsmyndigheten.",
+          "quote": "Av dessa bör cirka 10 miljoner kronor fördelas till den nya miljöprövningsmyndigheten och cirka 8–10 miljoner kronor till Havs- och vattenmyndigheten."
+        },
+        {
+          "value": "54",
+          "unit": "årsarbetskrafter",
+          "text": "Utredningen bedömer att förslagen ger Havs- och vattenmyndigheten ett ökat resursbehov på minst så många årsarbetskrafter.",
+          "quote": "Sammantaget innebär våra förslag ett bedömt ökat resursbehov på minst cirka 54 årsarbetskrafter för myndigheten."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att handläggningen vid den nya miljöprövningsmyndigheten troligen blir effektivare och går på kortare tid än i dag vid mark- och miljödomstolarna.",
+        "Utredningen räknar med att resursbehovet minskar hos länsstyrelserna och mark- och miljödomstolarna, och att finansieringen i huvudsak sker genom omfördelning av medel.",
+        "Ett enklare system för miljökvalitetsnormer bedöms gynna verksamhetsutövare, från stora vattenkraftsanläggningar till mindre jordbruksverksamheter.",
+        "Analysen gäller utredningens förslag om vattenförvaltning och omprövning, inte kostnaden för att inrätta själva myndigheten."
+      ]
+    }
+  }
 }

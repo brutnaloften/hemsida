@@ -48,5 +48,53 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "211fa5bd322e0cc0",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att anmälningsskyldighet ska införas vid misstänkt våld i nära relation. Regeringen har gett en särskild utredare i uppdrag att överväga om en skyldighet att anmäla oro för vuxna, som liknar den som redan gäller för barn, bör införas i vissa situationer. Utredaren ska redovisa uppdraget senast den 3 september 2029.",
+      "affected": [
+        {
+          "group": "Vuxna som utsätts för våld",
+          "text": "Utredaren ska överväga en skyldighet att anmäla oro för vuxna i vissa situationer, vilket i dag inte finns jämfört med barn där anmälningsskyldighet redan gäller.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Myndigheter och yrkesverksamma",
+          "text": "Myndigheter och yrkesverksamma har i dag en skyldighet att anmäla till socialnämnden när ett barn misstänks fara illa, och utredaren ska överväga en liknande skyldighet för vuxna.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialnämnden är den som skulle ta emot anmälningar, och socialtjänsten erbjuder redan brottsofferstöd och insatser till dem som utsätter närstående för våld.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["HEB1113", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 3 september 2026, två dagar efter att löftet gavs, direktiv till en särskild utredare om förstärkta åtgärder mot mäns våld mot kvinnor. Direktivet pekar ut att det saknas en anmälningsskyldighet för vuxna motsvarande den som gäller för barn, och utredaren ska pröva frågan.",
+          "quote": {
+            "text": "När det gäller barn har myndigheter och yrkesverksamma en långtgående skyldighet enligt socialtjänstlagen att genast anmäla till socialnämnden om de i sin verksamhet får kännedom om eller misstänker att ett barn far illa. Någon motsvarande lagstadgad skyldighet att anmäla oro finns emellertid inte när det gäller vuxna personer.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet gäller anmälan av oro till socialnämnden och talar om en skyldighet för vuxna i vissa situationer. Löftet är formulerat som en anmälningsskyldighet vid misstänkt våld i nära relation i allmänhet, så direktivet täcker en smalare del av det som lovades.",
+          "quote": {
+            "text": "I syfte att stärka arbetet med att förebygga och bekämpa mäns våld mot kvinnor och våld i nära relationer finns det därför anledning att överväga om det bör införas en liknande skyldighet även gällande vuxna i vissa situationer.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    }
+  }
 }

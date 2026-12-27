@@ -78,5 +78,111 @@
       "relevance": "partial",
       "note": "Betänkandet gäller budgeten för rättsväsendet 2027 och ökar bland annat polisens anslag med 120 miljoner kronor, eftersom de skärpta reglerna om utvisning väntas ge fler verkställighetsärenden."
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "d012e6e5ca34c75a",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Riksdagen har beslutat om skärpta regler om utvisning på grund av brott, och de började gälla den 1 september 2026. Före reformen krävde utvisning dessutom en risk för återfall eller ett straffvärde på minst sex månader. Nu ska en utlänning som döms till en strängare påföljd än böter som huvudregel utvisas, om övriga villkor är uppfyllda. Åklagaren ska yrka på utvisning. Reglerna gäller alla utlänningar som döms för brott, alltså också gängkriminella utan svenskt medborgarskap.",
+      "affected": [
+        {
+          "group": "Utlänningar som döms för brott",
+          "text": "De riskerar utvisning oftare än före den 1 september 2026, eftersom brott som huvudregel är utvisningsgrundande redan när påföljden är strängare än böter.",
+          "cites": ["HD01SfU33", "sfs-2026-1259"]
+        },
+        {
+          "group": "Åklagare",
+          "text": "Åklagaren ska yrka på utvisning när en utlänning åtalas för ett brott som är utvisningsgrundande, vilket är en skyldighet som inte fanns tidigare.",
+          "cites": ["sfs-2026-1259", "HD01SfU33"]
+        },
+        {
+          "group": "Domstolar",
+          "text": "Tingsrätterna förväntas pröva fler utvisningsfrågor, och regeringen har tillfört Sveriges Domstolar medel för det.",
+          "cites": ["HD03235"]
+        },
+        {
+          "group": "Barn och familjer",
+          "text": "Fler barn kan skiljas från en förälder som utvisas, och en förälders utvisning kan i vissa fall påverka barnets eget uppehållstillstånd.",
+          "cites": ["HD03235"]
+        },
+        {
+          "group": "Personer med funktionsnedsättning",
+          "text": "Utlänningar med funktionsnedsättning som begår brott kan utvisas i högre utsträckning, medan gruppen i stort bedöms få positiva följder eftersom den är mer utsatt för våld.",
+          "cites": ["HD03235"]
+        }
+      ],
+      "cites": ["HD03235", "HD01SfU33", "sfs-2026-1259", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Riksdagens utskottsmajoritet anser att dagens regler från 2022 inte har gett den effekt som var tänkt. Majoriteten vill ha bättre möjligheter att utvisa utlänningar som begår brott, bland annat inom kriminella nätverk, och beskriver den grova brottsligheten som systemhotande.",
+          "quote": {
+            "text": "Även om 2022 års regelverk i allmänhet har tillämpats av domstolarna på det sätt som lagstiftaren avsett, har det inte fått det kvantitativa genomslag som lagstiftaren avsåg. Vidare är andelen domslut mot utlänningar med utvisningsbeslut historiskt sett anmärkningsvärt låg.",
+            "source": "HD01SfU33",
+            "by": "Utskottsmajoriteten i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Lagrådet invänder mot att åklagaren enligt förslaget alltid ska yrka på utvisning. V och MP ville att riksdagen skulle avslå propositionen helt eller delvis, och C ville ta bort kravet på att åklagaren ska yrka på utvisning.",
+          "quote": {
+            "text": "Detta betyder att åklagaren alltid ska yrka på utvisning om de formella förutsättningarna för utvisning är uppfyllda. Någon bedömning av om skälen för utvisning i det enskilda fallet är tillräckligt starka ska åklagaren inte göra;",
+            "source": "HD03235",
+            "by": "Lagrådet i yttrandet till propositionen"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Riksdagen beslutade den 16 juni 2026 om skärpta regler om utvisning på grund av brott, och lagen (2026:1259) trädde i kraft den 1 september 2026. Brott leder nu som huvudregel till utvisning redan vid en strängare påföljd än böter, och åklagaren ska yrka på utvisning. Budgeten för 2027 ökar polisens anslag med 120 miljoner kronor för fler verkställighetsärenden.",
+          "quote": {
+            "text": "En utlänning ska utvisas ur Sverige om 1. utlänningen döms för brott till en strängare påföljd än böter eller om en domstol undanröjer en påföljd som utlänningen har dömts till och dömer till en strängare påföljd än böter,",
+            "source": "sfs-2026-1259",
+            "by": "Lagtexten i lag (2026:1259)"
+          }
+        },
+        "negative": {
+          "text": "Löftet gällde gängkriminella utan svenskt medborgarskap. Lagen gäller i stället alla utlänningar som döms för brott till en strängare påföljd än böter, och för bland annat flyktingar och varaktigt bosatta finns kvar särskilda förutsättningar för utvisning.",
+          "quote": {
+            "text": "Som ett led i att bekämpa brottslighet inom ramen för kriminella nätverk, men även brottslighet som begås i andra sammanhang, behöver det finnas bättre möjligheter än i dag att utvisa utlänningar som begår brott i Sverige.",
+            "source": "HD01SfU33",
+            "by": "Utskottsmajoriteten i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HD03235",
+      "figures": [
+        {
+          "value": "2 500",
+          "unit": "brottsutvisade per år",
+          "text": "Utredningens grova uppskattning av hur många ytterligare personer som utvisas på grund av brott varje år efter lagändringarna.",
+          "quote": "Enligt utredningens grova uppskattning kan förslagen förväntas leda till i genomsnitt ytterligare 2 500 brottsutvisade per år under de närmaste åren efter det att lagändringarna har trätt i kraft."
+        },
+        {
+          "value": "16",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens grova uppskattning av den ökade kostnaden för åklagarmyndigheterna.",
+          "quote": "Vid en grov uppskattning bedömer utredningen att förslagen kan medföra en ökad kostnad för åklagarmyndigheterna med ungefär 16 miljoner kronor årligen"
+        },
+        {
+          "value": "15,5",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens grova uppskattning av den tillkommande kostnaden för tingsrätterna.",
+          "quote": "förslagen kommer att innebära en tillkommande kostnad om ungefär 15,5 miljoner kronor per år för tingsrätterna"
+        }
+      ],
+      "notes": [
+        "Propositionen förväntar sig en betydande ökning av både antalet yrkanden om utvisning och antalet utvisade, och betonar att uppskattningen är osäker.",
+        "Kostnaderna för att verkställa utvisningar bedöms öka, bland annat för utrikestransporter och häktesplaceringar.",
+        "På sikt förväntas besparingar för brottsutredande myndigheter, domstolar och Kriminalvården, eftersom de som utvisas inte kan begå nya brott i Sverige.",
+        "Reglerna kan verka brottsförebyggande genom signalen att den som begår brott och saknar svenskt medborgarskap riskerar utvisning."
+      ]
+    }
+  }
 }

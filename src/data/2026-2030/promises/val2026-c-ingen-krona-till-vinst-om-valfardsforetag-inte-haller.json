@@ -48,5 +48,111 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "a8d6d6cc7c51254c",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet innebär att pengar inte ska gå till vinst hos välfärdsföretag som brister i kvalitet eller krav. Valmanifestet vill skärpa reglerna så att kommuner och regioner lättare kan välja bort dåliga utförare, och kräva tillstånd med prövning av ägare och ledning. Utredningen föreslår för vården att privata vårdgivare ska ha tillstånd av IVO och att regionerna ska kunna sätta ned ersättningen vid kvarstående brister som inte är ringa.",
+      "affected": [
+        {
+          "group": "Privata vårdgivare",
+          "text": "Utredningen föreslår att de ska ha tillstånd av IVO, genomgå prövning av ägare och ledning och medverka i regionens kontroll och uppföljning.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Regioner",
+          "text": "Utredningen föreslår att regionerna ska kontrollera och följa upp kvaliteten hos taxeanslutna verksamheter och få sätta ned läkarvårdsersättningen om brister kvarstår.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "IVO",
+          "text": "Utredningen föreslår att myndigheten ska pröva tillstånd och ägare och ledning samt kunna återkalla tillstånd om kraven inte är uppfyllda.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Patienter",
+          "text": "Utredningen bedömer att förslagen kan gynna patientsäkerheten, eftersom vårdgivare utan förmåga att fullgöra sitt ansvar kan förväntas upphöra.",
+          "cites": ["HEB361"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommunerna köper vård och omsorg av privata företag, och utredningen uppskattar att de kan få minskade felaktiga utbetalningar.",
+          "cites": ["HEB361"]
+        }
+      ],
+      "cites": ["valmanifest-2026-c", "HEB361"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Centerpartiet skriver i sitt valmanifest att kvalitetskraven ska gälla både offentligt och privat drivna utförare. Partiet vill att kommuner och regioner enklare ska kunna välja bort utförare som brister, så att skattepengar inte går till vinst när kraven inte uppfylls.",
+          "quote": {
+            "text": "Reglerna ska skärpas så att kommuner och regioner enklare kan ställa krav och välja bort utförare som brister i kvalitet. Det ska inte gå en krona till vinst om välfärdsföretag inte håller kvaliteten och uppfyller de krav som ställs.",
+            "source": "valmanifest-2026-c",
+            "by": "Partiets valmanifest"
+          }
+        },
+        "negative": {
+          "text": "Utredningen om patientsäkerhet varnar för att sanktioner från regionerna kan göra ansvarsfördelningen oklar. Den menar att regionerna inte har samma ansvar för privata utförare som är anslutna till den nationella taxan som för vårdavtal, och förordar därför försiktighet.",
+          "quote": {
+            "text": "Ansvaret för taxe- anslutna verksamheters kvalitet kan därför inte fullt ut motiveras på samma sätt. Av det skälet finns det anledning att iaktta försiktighet vid överväganden om att utöka regionernas sanktionsmöjligheter för att inte riskera att det uppstår en otydlig gräns mellan vad som an- kommer på regionerna respektive IVO som tillsynsmyndighet.",
+            "source": "HEB361",
+            "by": "Utredningen i SOU 2026:61"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "En statlig utredning lade i oktober 2026 fram förslag som ligger nära löftet. Regionerna ska kunna sätta ned ersättningen till en verksamhet som inte uppfyller kraven vid en förnyad kontroll, och privata vårdgivare ska behöva tillstånd med prövning av ägare och ledning.",
+          "quote": {
+            "text": "Om regionen vid en förnyad kontroll och uppföljning finner att verksamheten inte uppfyller kraven, får regionen sätta ned den samlade läkarvårdsersättningen som begärs för viss tid med skäligt belopp. Läkarvårdsersättningen får sättas ned endast om bristerna inte är av ringa betydelse.",
+            "source": "HEB361",
+            "by": "Utredningen i författningsförslaget"
+          }
+        },
+        "negative": {
+          "text": "Förslagen gäller bara privata vårdgivare inom hälso- och sjukvården, medan löftet gäller välfärdsföretag i stort. Ersättningen kan dessutom sättas ned bara för läkare och fysioterapeuter och bara när bristerna inte är av ringa betydelse, vilket är smalare än att ingen krona ska gå till vinst.",
+          "quote": {
+            "text": "Tillstånd ska krävas för att privata vårdgivare ska få bedriva medi- cinskt motiverad hälso- och sjukvård. Det innebär att en privat vård- givare inte utan tillstånd av IVO yrkesmässigt ska få bedriva hälso- och sjukvårdsverksamhet.",
+            "source": "HEB361",
+            "by": "Utredningen i sammanfattningen"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB361",
+      "figures": [
+        {
+          "value": "100–500",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens uppskattade årliga besparing hos regionerna om felaktiga utbetalningar minskar med 10–25 procent.",
+          "quote": "Om dessa som en följd av förslagen skulle minska hos regionerna med 10–25 procent, kan besparingarna uppgå till mellan 100–500 miljoner kronor årligen."
+        },
+        {
+          "value": "10–50",
+          "unit": "miljoner kronor per år",
+          "text": "Utredningens uppskattade potentiella årliga besparing hos kommunerna.",
+          "quote": "Till detta kommer potentiella besparingar hos kommunerna på 10–50 miljoner kronor per år."
+        },
+        {
+          "value": "50,3",
+          "unit": "miljarder kronor",
+          "text": "Vad regionerna köpte privat hälso- och sjukvård för under 2025.",
+          "quote": "Under 2025 köpte regionerna privat hälso- och sjukvård för 50,3 miljarder kronor."
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att verksamheter som i dag får ersättning enligt nationella taxan inte kan fortsätta eller få ersättning om vårdgivarna inte uppfyller kraven för tillstånd.",
+        "Utredningen skriver att förslagen inte kan förebygga alla felaktiga utbetalningar och att uppskattningarna inte är empiriskt grundade beräkningar.",
+        "Utredningen föreslår avgifter för tillståndsprövningen, och de beräknade avgiftsintäkterna under de första fyra åren motsvarar i princip de uppskattade kostnaderna.",
+        "Utredningen bedömer att Socialstyrelsens kostnader för nya föreskrifter kan finansieras inom befintligt anslag."
+      ]
+    }
+  }
 }

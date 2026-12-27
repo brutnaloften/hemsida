@@ -50,5 +50,32 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "e8308a398be6a7b4",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är att straffen för den som anställer illegal arbetskraft ska höjas. Enligt utlänningslagen är straffet fängelse i högst två år eller, om brottet är ringa, böter. Maxstraffet var tidigare ett år och blev två år genom en lag som började gälla den 1 september 2026, före löftet. Det är samma nivå som när löftet gavs den 7 september. Den 3 september gav regeringen en utredare i uppdrag att ta ställning till om fler aktörer i entreprenadkedjan ska kunna straffas och om den särskilda avgiften ska bli högre än i dag. Det ändrar inte straffnivån som gäller nu.",
+      "affected": [
+        {
+          "group": "Arbetsgivare",
+          "text": "Den som uppsåtligen eller av oaktsamhet har en anställd utan rätt att vistas eller arbeta i Sverige riskerar fängelse i högst två år, samma nivå som när löftet gavs.",
+          "cites": ["sfs-2026-1259", "HEB1114"]
+        },
+        {
+          "group": "Huvudentreprenörer och beställare",
+          "text": "Straffansvaret gäller i dag bara arbetsgivaren, och utredaren ska ta ställning till om det ska omfatta fler aktörer i kedjan, inklusive beställaren. Uppdragsgivare kan redan i dag påföras en särskild avgift i vissa fall.",
+          "cites": ["HEB1114"]
+        },
+        {
+          "group": "Utlänningar utan rätt att arbeta",
+          "text": "En utlänning som är anställd eller driver verksamhet i Sverige utan arbetstillstånd kan dömas till böter. Straffet för arbetsgivaren är fängelse i högst två år, samma nivå som när löftet gavs.",
+          "cites": ["HEB1114", "sfs-2026-1259"]
+        }
+      ],
+      "cites": ["sfs-2026-1259", "HEB1114", "valmanifest-2026-sd"]
+    }
+  }
 }

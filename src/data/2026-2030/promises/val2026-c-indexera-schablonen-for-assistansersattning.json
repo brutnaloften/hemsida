@@ -48,5 +48,35 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "3210b90316d764ca",
+    "date": "2026-12-27",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller schablonen, alltså det belopp per timme som staten betalar i assistansersättning. Centerpartiet vill att en indexering av schablonen ingår när rätten till personlig assistans återställs. I budgeten för 2027 räknar regeringen upp schablonen med 1,5 procent till 352,90 kronor i timmen, en höjning med 5 kronor och 20 öre från 2026 års nivå. Det är samma uppräkning som 2026, och beloppet knyts inte till något index.",
+      "affected": [
+        {
+          "group": "Personer med personlig assistans",
+          "text": "Schablonen för 2027 räknas upp med 1,5 procent från 2026 års nivå, samma uppräkning som 2026, och ersättningen ska enligt oppositionen i större utsträckning täcka kostnaderna för att anställa och behålla personal.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Assistenter",
+          "text": "Möjligheten att behålla erfarna assistenter hänger enligt S, V och MP ihop med hur väl timersättningen täcker kostnaderna för personalen.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["HE01SoU1", "valmanifest-2026-c"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "negative": {
+          "text": "Övergångsregeringen föreslår i budgeten för 2027 att schablonbeloppet för assistansersättning räknas upp med 1,5 procent till 352,90 kronor i timmen, och riksdagen har beslutat så. Det är samma uppräkning som för 2026, så nivån ändras inte jämfört med läget när löftet gavs. Beslutet knyter inte beloppet till något index."
+        }
+      }
+    }
+  }
 }
