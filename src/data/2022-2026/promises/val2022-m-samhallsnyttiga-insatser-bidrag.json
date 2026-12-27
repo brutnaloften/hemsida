@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2026 fram två propositioner, en om reformerat försörjningsstöd med bidragstak och en om aktivitetskrav för den som får försörjningsstöd. Riksdagen beslutade om båda i maj 2026. En ändring i socialtjänstlagen trädde i kraft den 1 juli 2026 och täcker en del av löftet om samhällsnyttiga insatser.",
+    "reasoning": "Regeringen lade i mars 2026 fram en proposition om aktivitetskrav för mottagare av försörjningsstöd. Riksdagen beslutade i maj 2026 i enlighet med propositionen. En ändring i socialtjänstlagen trädde i kraft den 1 juli 2026 och täcker en del av löftet om samhällsnyttiga insatser för den som lever på bidrag.",
     "date": "2026-12-26",
     "history": [
       {
@@ -46,16 +46,6 @@
     },
     {
       "kind": "prop",
-      "dok_id": "HD03201",
-      "designation": "Prop. 2025/26:201",
-      "title": "Reformerat försörjningsstöd – bidragstak och ökade möjligheter till arbete",
-      "date": "2026-03-17",
-      "url": "https://data.riksdagen.se/dokument/HD03201.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "prop",
       "dok_id": "HD03207",
       "designation": "Prop. 2025/26:207",
       "title": "Aktivitetskrav för mottagare av försörjningsstöd",
@@ -71,16 +61,6 @@
       "title": "Aktivitetskrav för mottagare av försörjningsstöd",
       "date": "2026-05-20",
       "url": "https://data.riksdagen.se/dokument/HD01SoU29.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HD01SoU30",
-      "designation": "Bet. 2025/26:SoU30",
-      "title": "Reformerat försörjningsstöd – bidragstak och ökade möjligheter till arbete",
-      "date": "2026-05-20",
-      "url": "https://data.riksdagen.se/dokument/HD01SoU30.html",
       "relevance": "partial",
       "note": null
     },
