@@ -26,15 +26,21 @@
     "brottsbalken"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En utredning föreslog i januari 2023 hårdare straff för flera brott samtidigt. I juni 2025 föreslog en ny utredning att fler brott ska få större genomslag, med full effekt för brott mot liv och hälsa. Regeringen lade i juni 2026 fram en proposition om detta, och riksdagen fattade beslut i augusti 2026. Dokumenten täcker en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i augusti 2026 om ett nytt påföljdssystem, som regeringen hade föreslagit i juni samma år efter två utredningar. När någon döms för flera brott ska domstolen enligt lagen som utgångspunkt lägga samman straffvärdena för varje brott. Lagen utfärdades den 20 augusti 2026, men regeringen har inte bestämt när den ska träda i kraft.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i januari 2023 hårdare straff för flera brott samtidigt. I juni 2025 föreslog en ny utredning att fler brott ska få större genomslag, med full effekt för brott mot liv och hälsa. Regeringen lade i juni 2026 fram en proposition om detta, och riksdagen fattade beslut i augusti 2026. Dokumenten täcker en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -88,6 +94,17 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1654",
+      "designation": "SFS 2026:1654",
+      "title": "Lag (2026:1654) om ändring i brottsbalken",
+      "date": "2026-08-20",
+      "url": "https://svenskforfattningssamling.se/doc/20261654.html",
+      "relevance": "full",
+      "note": null,
+      "in_force_unset": true
     }
   ]
 }

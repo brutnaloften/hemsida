@@ -20,15 +20,21 @@
   "committee": "JuU",
   "keywords": ["fängelsepresumtionen", "fängelse", "påföljdsval", "straffvärde", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juni 2026 fram ett förslag om ett nytt påföljdssystem med villkorligt fängelse, där presumtionen mot fängelse tas bort. Riksdagen biföll förslaget i augusti 2026. Dokumenten täcker hela löftet, och lagen ska träda i kraft den dag regeringen bestämmer.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i augusti 2026 om ett nytt påföljdssystem, som regeringen hade föreslagit i juni samma år. Lagen tar bort regeln om att domstolen särskilt ska väga in omständigheter som talar för en lindrigare påföljd än fängelse: fängelse blir straffet, och domstolen får i stället göra ett fängelsestraff villkorligt. I propositionen gick regeringen också igenom gränsen på ett års fängelse och ansåg att straff på minst ett år även i fortsättningen som utgångspunkt bör vara ovillkorliga. Lagen utfärdades den 20 augusti 2026, men regeringen har inte bestämt när den ska träda i kraft.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i juni 2026 fram ett förslag om ett nytt påföljdssystem med villkorligt fängelse, där presumtionen mot fängelse tas bort. Riksdagen biföll förslaget i augusti 2026. Dokumenten täcker hela löftet, och lagen ska träda i kraft den dag regeringen bestämmer.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -67,6 +73,17 @@
         "rubrik": "Regeringens lagförslag",
         "votering_id": "b2595ddf-343a-4612-b2f1-f0845aac61c9"
       }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1654",
+      "designation": "SFS 2026:1654",
+      "title": "Lag (2026:1654) om ändring i brottsbalken",
+      "date": "2026-08-20",
+      "url": "https://svenskforfattningssamling.se/doc/20261654.html",
+      "relevance": "full",
+      "note": null,
+      "in_force_unset": true
     }
   ]
 }
