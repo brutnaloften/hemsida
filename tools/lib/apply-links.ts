@@ -75,6 +75,8 @@
  *    whose verdict is tagged `assessedBy: 'ai'`, which are recomputed (their Riksdag evidence is
  *    replaced and the earlier verdict goes to history when its value changes), so a later backfill
  *    reaches them; any other verdict is left alone, which keeps hand edits safe;
+ *  - a committed `sfs` entry whose law no proposition in the evidence reaches was added by hand
+ *    and is kept too, and the verdict is not lowered while one is there (`handAddedSfs`);
  *  - hand-added `skr`/`mot` entries (`HAND_ADDED_KINDS`) are always kept as committed, even when
  *    this run judged their document (hemsida-p28f).
  */
@@ -188,6 +190,34 @@ const PLANNING = new Set(['dir', 'sou', 'ds', 'prop']);
  * tools/relevance-overrides.json.
  */
 export const HAND_ADDED_KINDS: ReadonlySet<string> = new Set(['skr', 'mot']);
+
+/**
+ * The committed `sfs` entries this tool cannot rebuild, so they were added by hand (hemsida-qlbn):
+ * no proposition in `evidence` reaches the law (a committee initiative, a proposition the promise
+ * does not cite, such as a bill of the previous term, or a law the SFS register does not index).
+ * Like a `skr`/`mot` entry they are kept as committed. They go only when the law is rejected, judged
+ * `none` for this promise (`tools/sfs-overrides.json`) or decided after the term. A law a linked
+ * proposition reaches is the tool's own and follows the judgements.
+ */
+function handAddedSfs(
+  promise: PromiseRecord,
+  evidence: readonly Evidence[],
+  sfs: SfsInput,
+  rejected: ReadonlySet<string>,
+): RiksdagEvidence[] {
+  const committed = promise.evidence.filter(isRiksdagEvidence);
+  const reached = new Set(
+    [...committed, ...evidence.filter(isRiksdagEvidence)]
+      .filter((e) => e.kind === 'prop')
+      .flatMap((e) => sfs.byProp[e.dok_id] ?? []),
+  );
+  return committed.filter((e) => {
+    if (e.kind !== 'sfs' || reached.has(e.dok_id) || rejected.has(e.dok_id)) return false;
+    if (sfs.judgements.get(`${promise.id}::${e.dok_id}`)?.label === 'none') return false;
+    const law = sfs.laws[e.dok_id];
+    return !(law && decidedAfterTerm(law, promise.term));
+  });
+}
 
 /** Evidence that counts toward a verdict: everything except a document working against the promise. */
 const isSupporting = (e: RiksdagEvidence): boolean => e.relevance !== 'contradicts';
@@ -990,6 +1020,20 @@ export function applyLinks(promise: PromiseRecord, ...rest: ApplyLinksRest): App
   if (isAiBroken(promise) && !(applied && DELIVERED_AFTER_BREAK.has(applied.verdict.value))) {
     return null;
   }
+  // A verdict resting on a hand-added law cannot be recomputed from the linked propositions, so a
+  // run never lowers it (hemsida-qlbn); it still takes the run's other evidence changes.
+  const [, , , , sfs, rejected = new Set<string>()] = rest;
+  if (
+    applied &&
+    sfs &&
+    promise.type === 'legislative' &&
+    verdictProgressRank(applied.verdict.value) < verdictProgressRank(promise.verdict.value) &&
+    handAddedSfs(promise, applied.evidence, sfs, rejected).length > 0
+  ) {
+    return sameEvidenceSet(applied.evidence, promise.evidence)
+      ? null
+      : { evidence: applied.evidence, verdict: promise.verdict };
+  }
   return applied;
 }
 
@@ -1141,7 +1185,11 @@ function applyLinksComputed(
         ...existingKept,
         ...fresh.filter((f) => !existingKept.some((x) => x.dok_id === f.dok_id)),
       ].sort((a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id));
-  let evidence: Evidence[] = [...otherEvidence, ...riksdag];
+  const byDate = (a: RiksdagEvidence, b: RiksdagEvidence) =>
+    a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id);
+  const handSfs = useSfs ? handAddedSfs(promise, riksdag, sfs!, rejected) : [];
+  const handSfsIds = new Set(handSfs.map((e) => e.dok_id));
+  let evidence: Evidence[] = [...otherEvidence, ...[...riksdag, ...handSfs].sort(byDate)];
 
   // An `outcome` promise is judged on a measured result, never on Riksdag documents alone
   // (docs/data-model.md, "Outcome promises"): a prop or dir on the same topic proves action, not the
@@ -1286,20 +1334,21 @@ function applyLinksComputed(
   // still shows the break.
   const keptContrarySfs = isAiBroken(promise)
     ? existingSfs.filter(
-        (e) => e.relevance === 'contradicts' && !sfsEntries.some((x) => x.dok_id === e.dok_id),
+        (e) =>
+          e.relevance === 'contradicts' &&
+          !handSfsIds.has(e.dok_id) &&
+          !sfsEntries.some((x) => x.dok_id === e.dok_id),
       )
     : [];
   if (useSfs) {
     evidence = [
       ...otherEvidence,
-      ...[...riksdag, ...sfsEntries, ...keptContrarySfs].sort(
-        (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
-      ),
+      ...[...riksdag, ...sfsEntries, ...keptContrarySfs, ...handSfs].sort(byDate),
     ];
   }
   const sig = (xs: readonly RiksdagEvidence[]) =>
     JSON.stringify(xs.map((e) => [e.dok_id, e.relevance, e.date, e.note]));
-  const sameSfs = sig(sfsEntries) === sig(existingSfs);
+  const sameSfs = sig(sfsEntries) === sig(existingSfs.filter((e) => !handSfsIds.has(e.dok_id)));
   const rawValue = outcome ? outcome.value : 'in_progress';
   // `hasPlanning` above can be satisfied only by a budget-bill chapter that delivers a law
   // (`deliversLaw`), and the law step can still land on `in_progress` (a full law below high

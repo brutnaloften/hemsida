@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isRiksdagEvidence, promiseSchema } from './schema.ts';
+import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from './schema.ts';
 import {
   applyLinks,
   applyLinksIncremental,
@@ -3691,5 +3691,76 @@ describe('documents that do not qualify give no_evidence in a running term (hems
     ])!;
     expect(r.verdict.value).toBe('no_evidence');
     expect(r.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'in_progress']);
+  });
+});
+
+describe('hand-added sfs evidence (hemsida-qlbn)', () => {
+  const lawEntry = (dok_id: string, designation: string, relevance: 'full' | 'partial') => ({
+    kind: 'sfs' as const,
+    dok_id,
+    designation,
+    title: 'Lag',
+    date: '2025-07-01',
+    url: 'https://svenskforfattningssamling.se/doc/x.html',
+    relevance,
+    note: relevance === 'full' ? null : 'Skriven för hand.',
+  });
+  // SFS 2024:238: a committee initiative, so no proposition and not in the store.
+  const initiative = lawEntry('sfs-2024-238', 'SFS 2024:238', 'partial');
+  // SFS 2026:1259: in the store, but under a proposition the promise does not cite.
+  const otherProp = lawEntry('sfs-2026-1259', 'SFS 2026:1259', 'full');
+  const committed = (value: 'partially_fulfilled' | 'in_progress') =>
+    promiseSchema.parse({
+      ...base,
+      verdict: { ...base.verdict, value, assessedBy: 'ai', reasoning: 'Lagen gäller.' },
+      // in_progress needs a planning document besides the laws.
+      evidence:
+        value === 'in_progress'
+          ? [evidenceFor(pair('S1'), docs.get('S1')!), initiative, otherProp]
+          : [initiative, otherProp],
+    });
+  const sfs: SfsInput = {
+    laws: {
+      'sfs-2026-1259': { sfs: '2026:1259', title: 'Lag', ikraft: '2026-09-01' },
+    },
+    byProp: { HD03235: ['sfs-2026-1259'] },
+    judgements: sfsJudgements([], {
+      [`${base.id}::sfs-2024-238`]: { label: 'partial', reason: 'hand-added' },
+      [`${base.id}::sfs-2026-1259`]: { label: 'full', reason: 'hand-added' },
+    }),
+  };
+  const run = (promise: PromiseRecord, pairs: JudgedPair[], input = sfs, rejected?: Set<string>) =>
+    applyLinks(promise, pairs, docs, '2026-12-27', new Map(), input, rejected);
+  const ids = (evidence: PromiseRecord['evidence']) =>
+    evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
+
+  it('keeps the entries and the verdict when the run links only other documents', () => {
+    const out = run(committed('partially_fulfilled'), [pair('B1')])!;
+    expect(out.verdict).toEqual(committed('partially_fulfilled').verdict);
+    expect(out.evidence).toEqual(expect.arrayContaining([initiative, otherProp]));
+    expect(ids(out.evidence)).toContain('B1');
+  });
+
+  it('keeps the entries when a new proposition raises nothing, without rewriting them', () => {
+    const out = run(committed('in_progress'), [pair('P1')])!;
+    expect(out.verdict.value).toBe('in_progress');
+    expect(out.evidence).toEqual(expect.arrayContaining([initiative, otherProp]));
+  });
+
+  it('returns null when nothing changes', () => {
+    expect(run(committed('partially_fulfilled'), [])).toBeNull();
+  });
+
+  it('drops an entry whose law is rejected or judged none', () => {
+    const none = {
+      ...sfs,
+      judgements: sfsJudgements([], {
+        [`${base.id}::sfs-2024-238`]: { label: 'none', reason: 'read' },
+      }),
+    };
+    const rejected = new Set(['sfs-2026-1259']);
+    const out = run(committed('partially_fulfilled'), [pair('P1')], none, rejected)!;
+    expect(ids(out.evidence)).toEqual(['P1']);
+    expect(out.verdict.value).toBe('in_progress');
   });
 });
