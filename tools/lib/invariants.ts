@@ -32,6 +32,8 @@ export interface InvariantInput {
   sfs?: Pick<SfsStore, 'laws' | 'byProp'>;
   /** `<promise_id>::<sfs-key>` pairs already ruled out (rejected evidence, override, judge: none). */
   ruledOut?: ReadonlySet<string>;
+  /** Withdrawn propositions by designation (`tools/withdrawn-props.json`). */
+  withdrawn?: Readonly<Record<string, { skr: string }>>;
 }
 
 export interface RuleResult {
@@ -50,7 +52,8 @@ export type RuleId =
   | 'stuck-in-progress'
   | 'missing-law'
   | 'unassessed-with-documents'
-  | 'twin-verdicts';
+  | 'twin-verdicts'
+  | 'withdrawn-bill';
 
 type Draft = Pick<Finding, 'ids' | 'reason' | 'pairs'>;
 
@@ -224,6 +227,28 @@ function twinVerdicts({ term, promises }: InvariantInput): RuleResult {
   return found('twin-verdicts', term, drafts);
 }
 
+/**
+ * A withdrawn proposition is linked and its evidence note does not name the withdrawal
+ * skrivelse, so the timeline shows it as a live bill (hemsida-bffo).
+ */
+function withdrawnBill({ term, promises, withdrawn }: InvariantInput): RuleResult {
+  if (!withdrawn) return { findings: [], skipped: 'no tools/withdrawn-props.json' };
+  const drafts: Draft[] = [];
+  for (const p of promises) {
+    const unmarked = p.evidence.filter(isRiksdagEvidence).filter((e) => {
+      const skr = e.kind === 'prop' ? withdrawn[e.designation]?.skr : undefined;
+      return skr !== undefined && !e.note?.includes(skr);
+    });
+    if (unmarked.length > 0) {
+      const what = unmarked
+        .map((e) => `${e.designation} (${withdrawn[e.designation]!.skr})`)
+        .join('; ');
+      drafts.push({ ids: [p.id], reason: `links a withdrawn bill without saying so: ${what}` });
+    }
+  }
+  return found('withdrawn-bill', term, drafts);
+}
+
 export const RULES: readonly Rule[] = [
   {
     id: 'stuck-in-progress',
@@ -241,6 +266,7 @@ export const RULES: readonly Rule[] = [
     title: 'Near-identical promises with different verdicts',
     run: twinVerdicts,
   },
+  { id: 'withdrawn-bill', title: 'A withdrawn bill shown as live', run: withdrawnBill },
 ];
 
 export interface InvariantReport {

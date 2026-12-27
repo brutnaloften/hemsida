@@ -132,6 +132,20 @@ describe('term-end finalisation (hemsida-7lus)', () => {
     expect(c?.action).toBe('expire_not_delivered');
   });
 
+  it('does not count a withdrawn bill as pending (hemsida-bffo)', () => {
+    const evidence = [prop('P1'), ev('sou')];
+    const withdrawn = new Set(['Prop. 2023/24:P1']);
+    const c = classify(promise('in_progress', evidence), { ...ctx({}), withdrawn });
+    expect(c?.action).toBe('expire_not_delivered');
+    expect(c?.why).toContain('Withdrawn');
+    // The bill that replaced it still decides.
+    const both = classify(promise('in_progress', [...evidence, prop('P2')]), {
+      ...ctx({ P2: 'late' }),
+      withdrawn,
+    });
+    expect(both?.action).toBe('keep_needs_decision');
+  });
+
   it('keeps a bill decided after the term or vilande', () => {
     const c = classify(promise('in_progress', [prop('P1'), ev('sou')]), ctx({ P1: 'late' }));
     expect(c?.action).toBe('keep_needs_decision');

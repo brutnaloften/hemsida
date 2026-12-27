@@ -40,6 +40,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { termHasEnded, type SfsOverride } from './lib/apply-links.ts';
+import { withdrawnPropsSchema } from './lib/withdrawn-props.ts';
 import { hasVilandeDecision, isBetDecided, propsHandledBy } from './lib/decided-by.ts';
 import { writeJsonAtomic } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
@@ -115,6 +116,7 @@ function sweepContext(): SweepContext | undefined {
   const corrections = existsSync(correctionsFile)
     ? sfsPropCorrectionsSchema.parse(loadJson(correctionsFile))
     : {};
+  const withdrawnFile = resolve(root, 'tools/withdrawn-props.json');
   const textDir = resolve(outDir, 'riksdag-text');
   if (!existsSync(textDir)) {
     console.warn(`no ${textDir}: bills with no law are left open (no deciding betänkande known)`);
@@ -157,6 +159,11 @@ function sweepContext(): SweepContext | undefined {
       termHasEnded(term as PromiseRecord['term'], date),
     ),
     betDecision,
+    withdrawn: new Set(
+      existsSync(withdrawnFile)
+        ? Object.keys(withdrawnPropsSchema.parse(loadJson(withdrawnFile)))
+        : [],
+    ),
   };
 }
 const ended = termHasEnded(term as PromiseRecord['term'], date);

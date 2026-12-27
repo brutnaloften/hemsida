@@ -73,6 +73,8 @@ export interface SweepContext {
   propStatus: (dokId: string) => PropStatus;
   /** A betänkande's decision from its cached XML; undefined when the XML is not there. */
   betDecision: (dokId: string) => BetDecision | undefined;
+  /** Designations of propositions the government withdrew (`tools/withdrawn-props.json`). */
+  withdrawn?: ReadonlySet<string>;
 }
 
 /**
@@ -269,9 +271,16 @@ function notDelivered(
   const end = Number(p.term.split('-')[1]);
   const riksdag = countingRiksdag(p);
   // A budget-bill chapter is never a bill that is still waiting (it is decided every year).
-  const props = riksdag.filter(
+  const bills = riksdag.filter(
     (e) => e.kind === 'prop' && !isAnnualBudgetBillDesignation(e.designation),
   );
+  // A withdrawn bill is never decided, so it is neither pending nor delivered (hemsida-bffo).
+  const withdrawn = bills.filter((e) => ctx.withdrawn?.has(e.designation));
+  const props = bills.filter((e) => !withdrawn.includes(e));
+  const withdrawnNote =
+    withdrawn.length > 0
+      ? ` Withdrawn and not counted: ${withdrawn.map((e) => e.designation).join('; ')}.`
+      : '';
   // Every betänkande on the promise, whatever its label: which bills it decided, and how.
   const bets = p.evidence
     .filter(isRiksdagEvidence)
@@ -328,6 +337,12 @@ function notDelivered(
       why: `other_action promise whose linked bill ${enacted.map((e) => e.designation).join('; ')} enacted laws: may have been delivered by law; retype to legislative and run the SFS step before deciding.`,
     };
   }
+  if (props.length === 0 && withdrawn.length > 0) {
+    return {
+      expire: true,
+      why: `No bill left: the in_progress rested on ${signature(p)}.${withdrawnNote}`,
+    };
+  }
   if (props.length === 0) {
     return {
       expire: true,
@@ -336,7 +351,7 @@ function notDelivered(
   }
   return {
     expire: true,
-    why: `Linked bill ${props.map((e) => e.designation).join('; ')} decided in the term, with no law that delivers the promise; nothing is pending after the term.`,
+    why: `Linked bill ${props.map((e) => e.designation).join('; ')} decided in the term, with no law that delivers the promise; nothing is pending after the term.${withdrawnNote}`,
   };
 }
 

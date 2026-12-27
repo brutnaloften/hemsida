@@ -20,15 +20,21 @@
   "committee": "JuU",
   "keywords": ["ungdomsövervakning", "påföljd", "unga", "kroppsvisitation", "husrannsakan"],
   "verdict": {
-    "value": "in_progress",
+    "value": "abandoned",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i november 2023 tilläggsdirektiv som förkortade utredningstiden för skärpt ungdomsövervakning. En utredning föreslog i juni 2024 en ny påföljd, utvidgad ungdomsövervakning, med elektronisk övervakning och mer kontroll av Kriminalvården. I april 2026 lade regeringen fram ett lagförslag om skärpta regler för unga lagöverträdare. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "En utredning föreslog i juni 2024 en ny påföljd, utvidgad ungdomsövervakning. I propositionen om skärpta regler för unga lagöverträdare i juni 2026 skrev regeringen att den nya påföljden inte bör införas. Regeringen föreslog i stället att den befintliga ungdomsövervakningen skärps, och riksdagen sa ja i augusti 2026. En tidigare proposition från april 2026 drogs tillbaka i juni.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2023 tilläggsdirektiv som förkortade utredningstiden för skärpt ungdomsövervakning. En utredning föreslog i juni 2024 en ny påföljd, utvidgad ungdomsövervakning, med elektronisk övervakning och mer kontroll av Kriminalvården. I april 2026 lade regeringen fram ett lagförslag om skärpta regler för unga lagöverträdare. Dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -61,6 +67,26 @@
       "date": "2026-04-16",
       "url": "https://data.riksdagen.se/dokument/HD03246.html",
       "relevance": "partial",
+      "note": "Regeringen drog tillbaka propositionen i juni 2026 (Skr. 2025/26:289). Den ersattes av Prop. 2025/26:293."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03293",
+      "designation": "Prop. 2025/26:293",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03293.html",
+      "relevance": "contradicts",
+      "note": "Regeringen skriver att utredningens förslag om en ny påföljd, utvidgad ungdomsövervakning, inte bör genomföras. Förslaget skärper i stället ungdomsövervakningen."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU41",
+      "designation": "Bet. 2025/26:JuU41",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
+      "relevance": "contradicts",
       "note": null
     }
   ]

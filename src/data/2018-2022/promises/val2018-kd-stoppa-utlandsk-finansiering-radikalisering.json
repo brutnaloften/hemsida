@@ -22,15 +22,21 @@
     "statsbidrag till trossamfund"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2019 demokrativillkor för statliga bidrag till civilsamhället. Riksdagen beslutade i juni 2022 om ett tillkännagivande om en utredning av åtgärder mot utländsk finansiering av religiös verksamhet som sprider extremism. I augusti 2022 la regeringen fram ett förslag om demokrativillkor för stöd till trossamfund och civilsamhället.",
-    "date": "2026-12-24",
+    "reasoning": "En statlig utredning föreslog i juni 2019 demokrativillkor för statliga bidrag till civilsamhället. Riksdagen beslutade i juni 2022 om ett tillkännagivande om en utredning av åtgärder mot utländsk finansiering av religiös verksamhet som sprider extremism. I augusti 2022 la regeringen fram ett förslag om demokrativillkor för stöd till trossamfund och civilsamhället. Regeringen drog tillbaka förslaget i november 2022, efter mandatperioden.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2019 demokrativillkor för statliga bidrag till civilsamhället. Riksdagen beslutade i juni 2022 om ett tillkännagivande om en utredning av åtgärder mot utländsk finansiering av religiös verksamhet som sprider extremism. I augusti 2022 la regeringen fram ett förslag om demokrativillkor för stöd till trossamfund och civilsamhället.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -63,7 +69,7 @@
       "date": "2022-08-02",
       "url": "https://data.riksdagen.se/dokument/H903272.html",
       "relevance": "partial",
-      "note": null
+      "note": "Regeringen drog tillbaka propositionen i november 2022 (Skr. 2022/23:14)."
     }
   ]
 }
