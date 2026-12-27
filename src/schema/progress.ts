@@ -104,6 +104,111 @@ export function progressCiteId(e: CitableEvidence): string | undefined {
 /** Verdicts with no lists: nothing has been judged, so there is nothing to list. */
 const NO_PROGRESS = new Set(['unassessed', 'no_evidence', 'not_assessable']);
 
+/** The evidence fields the decided-part rule reads; structural, like `CitableEvidence`. */
+export interface DecidableEvidence extends CitableEvidence {
+  date?: string;
+  tier?: string;
+}
+
+/** Verdicts whose promise page shows the lists at all (hemsida-144y). */
+export const LIST_VERDICTS: ReadonlySet<string> = new Set(['partially_fulfilled', 'in_progress']);
+
+/**
+ * A line text that describes a proposal rather than a decision ("Utskottet föreslår ...",
+ * "Regeringen föreslog ..."). Such a line is never Klart, whatever it cites (hemsida-144y).
+ */
+export const PROPOSAL_TEXT = /\bföresl(?:år|og|agit|ås|ogs|agits)\b/i;
+
+export interface DecidedOptions {
+  /** When the promise was made (YYYY-MM-DD): a document dated before it is not a decided part. */
+  promiseDate?: string;
+  /**
+   * Whether a betänkande decided one of the given linked propositions, with a recorded chamber
+   * decision that is not vilande (`tools/lib/decided-by.ts`). The tools pass it from the cached
+   * document XML; without it (the site, which has no XML) a betänkande counts when the promise has
+   * a linked `full`/`partial` proposition.
+   */
+  betDecides?: (betDokId: string, propDokIds: readonly string[]) => boolean;
+}
+
+const delivers = (e: DecidableEvidence) => e.relevance === 'full' || e.relevance === 'partial';
+
+/**
+ * The cite ids of the evidence entries that deliver a decided part of the promise (owner rule,
+ * hemsida-144y): an issued law (`sfs`), a budget entry with a tier (an untiered entry never
+ * qualifies a verdict, so it decides nothing either), or a betänkande that decided a linked
+ * proposition. A betänkande alone only rejects motions (docs/data-model.md), and one adopted as
+ * vilande leaves the decision to the next Riksdag, so neither is a decided part. All with relevance
+ * `full`/`partial` and dated on or after the promise. A directive, an inquiry, a proposal, a
+ * motion or a skrivelse is never a decided part.
+ */
+export function decidedCiteIds(
+  evidence: readonly DecidableEvidence[],
+  { promiseDate, betDecides }: DecidedOptions = {},
+): Set<string> {
+  const early = (e: DecidableEvidence) =>
+    promiseDate !== undefined && e.date !== undefined && e.date < promiseDate;
+  const props = evidence.flatMap((e) =>
+    e.kind === 'prop' && delivers(e) && e.dok_id ? [e.dok_id] : [],
+  );
+  const out = new Set<string>();
+  for (const e of evidence) {
+    const id = progressCiteId(e);
+    if (id === undefined || !delivers(e) || early(e)) continue;
+    const decided =
+      e.kind === 'sfs' ||
+      (e.kind === 'budget' && e.tier !== undefined) ||
+      (e.kind === 'bet' && props.length > 0 && (betDecides === undefined || betDecides(id, props)));
+    if (decided) out.add(id);
+  }
+  return out;
+}
+
+/** Cite ids of motions: a motion is never Klart, so a line citing one is not shown under it. */
+export function motionIds(evidence: readonly DecidableEvidence[]): Set<string> {
+  return new Set(evidence.flatMap((e) => (e.kind === 'mot' && e.dok_id ? [e.dok_id] : [])));
+}
+
+/**
+ * Whether a done line describes a decided part: it cites a decided document (`decidedCiteIds`),
+ * cites no motion, and its text is not a proposal (`PROPOSAL_TEXT`).
+ */
+export function isDecidedLine(
+  line: Pick<ProgressLine, 'text' | 'cites'>,
+  decided: ReadonlySet<string>,
+  motions: ReadonlySet<string>,
+): boolean {
+  return (
+    line.cites.some((c) => decided.has(c)) &&
+    !line.cites.some((c) => motions.has(c)) &&
+    !PROPOSAL_TEXT.test(line.text)
+  );
+}
+
+/**
+ * The lists the promise page shows, or undefined for none (owner rule, hemsida-144y): only when
+ * part of the promise is decided and part is not. That is a `partially_fulfilled` or `in_progress`
+ * promise with at least one Klart line that is decided (`isDecidedLine`) and at least one Återstår
+ * line. Other Klart lines (an inquiry, a proposal, a motion) are dropped. Every other verdict gets
+ * no lists, `fulfilled` and `broken` included, so a record written under the earlier rules stays
+ * valid and simply shows nothing. Does not check staleness or `omitted`; the caller does.
+ */
+export function shownProgressLists(
+  p: {
+    verdict: { value: string };
+    evidence: readonly DecidableEvidence[];
+    progress: Pick<Progress, 'done' | 'remaining' | 'against'>;
+  },
+  options: DecidedOptions = {},
+): Pick<Progress, 'done' | 'remaining' | 'against'> | undefined {
+  if (!LIST_VERDICTS.has(p.verdict.value)) return undefined;
+  const decided = decidedCiteIds(p.evidence, options);
+  const motions = motionIds(p.evidence);
+  const done = p.progress.done.filter((l) => isDecidedLine(l, decided, motions));
+  if (done.length === 0 || p.progress.remaining.length === 0) return undefined;
+  return { done, remaining: p.progress.remaining, against: p.progress.against };
+}
+
 /** One problem with a promise's `progress` against its verdict and evidence. */
 export interface ProgressIssue {
   path: (string | number)[];

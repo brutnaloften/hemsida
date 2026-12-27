@@ -60,7 +60,7 @@ export const SPEAKER_ROLE_LABELS: Record<EvidenceFigure['speaker']['role'], stri
 export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
   unassessed: 'Löftet har inte bedömts ännu. Det betyder inte att det är uppfyllt eller brutet.',
   no_evidence:
-    'Vi har sökt i riksdagens dokument och inte hittat något som visar att arbetet har påbörjats. Motiveringen anger när och vad vi sökte efter.',
+    'Det finns dokument från riksdagen om löftet, men inget av dem visar att arbetet med det har kommit i gång. Motiveringen säger vad dokumenten gör och varför det inte räcker.',
   in_progress:
     'Arbetet pågår, till exempel i form av en utredning, ett förslag eller en proposition, men ingen beslutad lag finns ännu.',
   fulfilled:

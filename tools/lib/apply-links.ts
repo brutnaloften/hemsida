@@ -6,15 +6,19 @@
  *  - evidence = the pairs the judge proposed (match or partial at the configured confidence)
  *    whose stage is not `background`, skrivelser excluded, one entry per document; `match` becomes relevance `full`, `partial` becomes `partial`;
  *  - the verdict is `in_progress` when the evidence includes a dir, sou, ds or prop, otherwise
- *    the promise stays `unassessed` (a betänkande alone may only reject motions); a lone annual
+ *    the promise gets `no_evidence` (below; a betänkande alone may only reject motions); a lone annual
  *    budget-bill chapter (`Prop. <rm>:1`) never counts by itself (hemsida-1ds7: most such chapters
  *    just continue funding that was already there), only next to another dir/sou/ds/prop, or once it
  *    delivers a law through the SFS step below; and an `outcome` promise never reaches `in_progress`
  *    from Riksdag documents at all (a measured result decides it, see docs/data-model.md);
- *  - never `no_evidence` (the search must be exhaustive first) and never `broken` (a `contradicts`
- *    label is written as `contradicts` evidence, "Motverkar", but never counts toward a verdict);
- *    an existing `no_evidence` verdict is kept until a new supporting planning document or a
- *    delivering law arrives (see the guard in `applyLinks`);
+ *  - `no_evidence` ("documents read, none moves the promise forward", hemsida-chul) instead of
+ *    `unassessed` when, in a running term, the promise ends up with Riksdag documents but none of
+ *    them qualifies a verdict (a betänkande alone, a lone budget-bill chapter, an outcome promise's
+ *    documents, a document that works against it), with a reasoning from `noEvidenceReasoning`; a
+ *    promise without Riksdag documents stays `unassessed`. An existing `no_evidence` verdict is kept
+ *    until a new supporting planning document or a delivering law arrives (see the guard in
+ *    `applyLinks`). Never `broken` (a `contradicts` label is written as `contradicts` evidence,
+ *    "Motverkar", but never counts toward a verdict);
  *  - SFS (only when `sfs` is passed, and only for `legislative` promises): the laws reached through the
  *    propositions in the evidence (`sfs.byProp`) become `sfs` evidence when the judge (or an override)
  *    gave them coverage full, partial or weaker (relevance `full` for full, otherwise `partial`, with
@@ -46,8 +50,8 @@
  *    relevance (see lib/dir-overrides.ts);
  *  - a `contradicts` pair (proposed, stage not `background`) becomes evidence with relevance
  *    `contradicts` ("Motverkar") on any eligible promise; it never counts toward the verdict, never
- *    pulls in a deciding betänkande, and a promise whose only evidence works against it stays
- *    `unassessed`;
+ *    pulls in a deciding betänkande, and a promise whose only evidence works against it gets
+ *    `no_evidence` (above);
  *  - the betänkande that decided a linked proposition (from `decidedBy`, derived from the
  *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive --
  *    but ONLY once `decidedBets` confirms it actually is one (from `isBetDecided`, decided-by.ts: a
@@ -691,6 +695,92 @@ function opposedSentence(riksdag: readonly RiksdagEvidence[]): string {
   return `${opposed.length === 1 ? 'Ett dokument' : 'Dokument'} motverkar löftet: ${list}.`;
 }
 
+/**
+ * What a document is, as the opening words of a `no_evidence` reasoning sentence, or '' when the
+ * designation already says it ("Bet.", "Prop.", "Dir.", "Mot.", "Skr.", "SFS"), so the kind is not
+ * named twice ("Riksdagens betänkande Bet. ..."). A budget-bill chapter needs none either: its
+ * title already names the budget bill.
+ */
+function documentLabel(e: RiksdagEvidence): string {
+  switch (e.kind) {
+    case 'sou':
+      return 'Utredningens betänkande';
+    case 'ds':
+      return 'Departementspromemorian';
+    default:
+      return '';
+  }
+}
+
+/**
+ * The reasoning of a `no_evidence` verdict this tool sets ("documents read, none moves the promise
+ * forward", hemsida-chul): the promise has Riksdag documents, but none of them qualifies a verdict
+ * under the rules (docs/data-model.md). The first sentence names the documents and says they are
+ * not enough, so it stands alone on the page; the next ones give the rule's reason for each kind
+ * of document present. It claims nothing about the documents' content beyond what the judge's
+ * label says. Not rewritten by write-reasoning (which only writes in_progress/fulfilled/
+ * partially_fulfilled), so it is final text; deterministic, so a rerun recognises its own text
+ * (`isMechanicalNoEvidence`) and rewrites it when the evidence changes.
+ */
+export function noEvidenceReasoning(
+  type: PromiseRecord['type'],
+  riksdag: readonly RiksdagEvidence[],
+): string {
+  // With only laws there is nothing else to name.
+  const other = riksdag.filter((e) => e.kind !== 'sfs');
+  const docs = other.length > 0 ? other : riksdag;
+  const named = (e: RiksdagEvidence) => `${e.designation} (${e.title})`;
+  const listed = (items: string[]) => items.join(', ').replace(/, ([^,]*)$/, ' och $1');
+  const outcome = type === 'outcome';
+  const not = outcome
+    ? 'räcker inte för att visa att löftet uppfylls'
+    : 'räcker inte för att visa att arbetet med löftet har kommit i gång';
+  const first =
+    docs.length === 1
+      ? `${[documentLabel(docs[0]!), named(docs[0]!)].filter(Boolean).join(' ')} ${not}.`
+      : `Dokumenten ${listed(docs.map(named))} ${not}.`;
+  const out = [first];
+  if (outcome) {
+    out.push(
+      'Löftet gäller ett resultat. Om det uppfylls avgör statistiken, inte riksdagens dokument ensamma.',
+    );
+    return out.join(' ');
+  }
+  const against = docs.filter((e) => e.relevance === 'contradicts');
+  const supporting = docs.filter((e) => e.relevance !== 'contradicts');
+  if (against.length > 0) {
+    out.push(
+      docs.length === 1
+        ? 'Dokumentet går emot löftet och räknas därför inte som framsteg.'
+        : `${listed(against.map((e) => e.designation))} går emot löftet och räknas därför inte som framsteg.`,
+    );
+  }
+  if (supporting.some((e) => e.kind === 'bet')) {
+    out.push(
+      'Ett betänkande visar vad riksdagen beslutade i ett ärende, men räknas inte ensamt som ett steg mot löftet.',
+    );
+  }
+  if (supporting.some(isBudgetPropEvidence)) {
+    out.push(
+      'Ett kapitel i budgetpropositionen räknas inte ensamt, eftersom det oftast fortsätter anslag som redan fanns.',
+    );
+  }
+  out.push(
+    type === 'inquiry'
+      ? 'För ett löfte om en utredning behövs ett kommittédirektiv.'
+      : 'För att löftet ska räknas som påbörjat behövs ett kommittédirektiv, en utredning, en departementspromemoria eller en proposition om det som löftet gäller.',
+  );
+  return out.join(' ');
+}
+
+/** Whether a `no_evidence` verdict carries this tool's own text for `riksdag` (not a hand-written one). */
+function isMechanicalNoEvidence(promise: PromiseRecord, riksdag: readonly RiksdagEvidence[]) {
+  return (
+    promise.verdict.value === 'no_evidence' &&
+    promise.verdict.reasoning === noEvidenceReasoning(promise.type, riksdag)
+  );
+}
+
 /** Placeholder sentences about the laws; write-reasoning replaces them with prose later. */
 function sfsReasoning(o: SfsOutcome, today: string): string {
   const inForce = o.laws.filter((l) => l.law.ikraft <= today);
@@ -859,8 +949,29 @@ export function withDirOverrides(
   });
 }
 
+/**
+ * Promises a link run must not touch while an owner decision on them is open: `apply-links` would
+ * otherwise set a verdict the decision has not made (for example `no_evidence` from the template).
+ * Each entry names the bead holding the decision; remove it when the verdict is set by hand.
+ */
+export const HELD_PROMISES: ReadonlyMap<string, string> = new Map([
+  // Bet. 2026/27:FiU12 (an utskottsinitiativ, no bill) moves the AI part; owner wants in_progress,
+  // which needs a planning document that does not exist yet.
+  ['val2026-l-stark-europas-egen-kapacitet-inom-halvledare-molntjanster', 'hemsida-4eyf'],
+]);
+
 /** Verdicts set only by an individual assessment, never recomputed by a link run. */
 const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abandoned', 'broken']);
+
+/**
+ * `broken` set by a model run (the contrary-decision check, hemsida-fu6g) is not final: if the party
+ * later delivers within the term, the law-backed verdict replaces it and `broken` goes to history,
+ * where the reasoning step reads it to tell the whole story. Nothing else moves it: a rerun that
+ * would only land on `in_progress` or `unassessed` keeps the break.
+ */
+const isAiBroken = (p: PromiseRecord) =>
+  p.verdict.value === 'broken' && p.verdict.assessedBy === 'ai';
+const DELIVERED_AFTER_BREAK: ReadonlySet<string> = new Set(['partially_fulfilled', 'fulfilled']);
 
 /**
  * Returns null when the promise must not be touched or nothing would change.
@@ -874,7 +985,18 @@ const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abando
  * list for this promise (`rejected-candidates.json`): they never become evidence, existing entries
  * for them are dropped, and a promise left with no supporting planning evidence stays unassessed.
  */
-export function applyLinks(
+export function applyLinks(promise: PromiseRecord, ...rest: ApplyLinksRest): Applied | null {
+  const applied = applyLinksComputed(promise, ...rest);
+  if (isAiBroken(promise) && !(applied && DELIVERED_AFTER_BREAK.has(applied.verdict.value))) {
+    return null;
+  }
+  return applied;
+}
+
+type ApplyLinksRest =
+  Parameters<typeof applyLinksComputed> extends [unknown, ...infer R] ? R : never;
+
+function applyLinksComputed(
   promise: PromiseRecord,
   rawPairs: readonly JudgedPair[],
   docs: ReadonlyMap<string, StoreDocument>,
@@ -1046,25 +1168,74 @@ export function applyLinks(
     JSON.stringify(riksdag.map((e) => [e.dok_id, e.relevance])) ===
     JSON.stringify(existingRiksdag.map((e) => [e.dok_id, e.relevance]));
 
-  // `no_evidence` is never set by this tool: it is an individual finding that the documents already
-  // attached do not deliver the promise (docs/data-model.md), e.g. a proposal that only restores the
-  // level in force when the promise was made (hemsida-z90k). A rerun must not turn the same documents
-  // back into `in_progress`, nor fall back to `unassessed`: the verdict is kept, and only evidence
-  // that changes nothing about it (a deciding betänkande, a new note) is merged. It is recomputed as
-  // usual once a supporting dir/sou/ds/prop that is not in its evidence yet arrives, or a law of a
-  // linked proposition is judged to deliver something.
+  // A `no_evidence` verdict says the documents already attached do not move the promise forward
+  // (docs/data-model.md), either set below for documents that do not qualify, or by an individual
+  // reading, e.g. a proposal that only restores the level in force when the promise was made
+  // (hemsida-z90k). A rerun must not turn the same documents back into `in_progress`, nor fall back
+  // to `unassessed`: the verdict is kept, and only evidence that changes nothing about it (a
+  // deciding betänkande, a new note) is merged. It is recomputed as usual once a supporting
+  // dir/sou/ds/prop that is not in its evidence yet arrives, or a law of a linked proposition is
+  // judged to deliver something.
   if (
     promise.verdict.value === 'no_evidence' &&
     !actionPlanning.some(
       (e) => !existingRiksdag.some((x) => x.dok_id === e.doc.dok_id) || deliversLaw(e.doc.dok_id),
     )
   ) {
-    return sameEvidence ? null : { evidence, verdict: promise.verdict };
+    if (sameEvidence) return null;
+    // This tool's own text lists the documents, so it follows the evidence; a hand-written one
+    // stays as it is. With no Riksdag document left the promise falls back below.
+    // A hand-written text is kept only while a document it cites is still there: one whose cited
+    // documents were all rejected would no longer back the verdict (checkVerdictEvidence).
+    const mechanical = isMechanicalNoEvidence(promise, existingRiksdag);
+    const keep = mechanical
+      ? riksdag.length > 0
+      : riksdag.some((e) => promise.verdict.reasoning.includes(e.designation)) ||
+        !existingRiksdag.some((e) => promise.verdict.reasoning.includes(e.designation));
+    if (keep) {
+      return {
+        evidence,
+        verdict: mechanical
+          ? {
+              ...promise.verdict,
+              reasoning: noEvidenceReasoning(promise.type, riksdag),
+              date: today,
+            }
+          : promise.verdict,
+      };
+    }
   }
 
   if (!hasPlanning) {
-    // Nothing that shows action. An AI verdict falls back to unassessed (and keeps its old text in
-    // history); an unassessed promise only gains evidence.
+    // Nothing that shows action. In a running term, a promise that now has Riksdag documents gets
+    // `no_evidence` ("documents read, none moves the promise forward", hemsida-chul) with a reasoning
+    // that names them and says why they do not count; the earlier verdict goes to history. A promise
+    // with no Riksdag document, or one of an ended term (the term-end sweep decides those), keeps
+    // the old behaviour: an AI verdict falls back to unassessed (and keeps its old text in history),
+    // an unassessed promise only gains evidence.
+    if (riksdag.length > 0 && !termHasEnded(promise.term, today)) {
+      const reasoning = noEvidenceReasoning(promise.type, riksdag);
+      if (
+        sameEvidence &&
+        promise.verdict.value === 'no_evidence' &&
+        promise.verdict.reasoning === reasoning
+      )
+        return null;
+      return {
+        evidence,
+        verdict: {
+          value: 'no_evidence',
+          assessedBy: 'ai',
+          reasoning,
+          date: today,
+          // Only this tool's own text is replaced without a trace; a hand-written no_evidence text
+          // (an individual reading) goes to history like any other earlier verdict.
+          history: isMechanicalNoEvidence(promise, existingRiksdag)
+            ? promise.verdict.history
+            : [...promise.verdict.history, asHistory(promise.verdict)],
+        },
+      };
+    }
     if (rerunAi) {
       return {
         evidence,
@@ -1110,10 +1281,18 @@ export function applyLinks(
     if (o.laws.length > 0) outcome = o;
   }
   const sfsEntries = outcome ? outcome.laws.map(sfsEvidence) : [];
+  // The law that broke the promise (a `contradicts` entry the contrary-decision check wrote) is not
+  // one of this tool's judgements: when a later law delivers the promise it stays, so the timeline
+  // still shows the break.
+  const keptContrarySfs = isAiBroken(promise)
+    ? existingSfs.filter(
+        (e) => e.relevance === 'contradicts' && !sfsEntries.some((x) => x.dok_id === e.dok_id),
+      )
+    : [];
   if (useSfs) {
     evidence = [
       ...otherEvidence,
-      ...[...riksdag, ...sfsEntries].sort(
+      ...[...riksdag, ...sfsEntries, ...keptContrarySfs].sort(
         (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
       ),
     ];
@@ -1553,6 +1732,7 @@ function sameEvidenceSet(a: readonly Evidence[], b: readonly Evidence[]): boolea
  * sentence, since they are not the same situation for a submitter. */
 export const APPLY_LINKS_NO_CHANGE_REASONS = [
   'unmanaged_type',
+  'held_for_decision',
   'expired',
   'not_ai_assessed',
   'unreproducible_verdict',
@@ -1611,11 +1791,14 @@ export function applyLinksIneligibility(
 ): Exclude<ApplyLinksNoChangeReason, 'no_actual_change'> | null {
   // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
   if (UNMANAGED_TYPES.has(promise.type)) return 'unmanaged_type';
+  // An open owner decision (HELD_PROMISES): nothing is changed until it is made.
+  if (HELD_PROMISES.has(promise.id)) return 'held_for_decision';
   // `expired` is set only by the term-end sweep; a link run never recomputes or overwrites it.
   if (promise.verdict.value === 'expired') return 'expired';
   // `unfulfilled`, `abandoned` and `broken` come only from an individual assessment that read the
   // documents (docs/data-model.md); this tool cannot reproduce them, so a rerun keeps them.
-  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return 'unreproducible_verdict';
+  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value) && !isAiBroken(promise))
+    return 'unreproducible_verdict';
   const rerunAi = promise.verdict.assessedBy === 'ai';
   if (!rerunAi && promise.verdict.value !== 'unassessed') return 'not_ai_assessed';
   // A fulfilled / partially_fulfilled verdict is only reproducible from what this tool reads: laws

@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["utsatta", "områden", "segregation", "polisens", "lista"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "SOU 2026:53 är en statlig utredning som sammanställer kunskap om parallella samhällsstrukturer, och den kan inte visa att Sverige blir av med sina utsatta områden. Utredningen föreslår bland annat ett nytt mål för arbetet mot utanförskap, indikatorer för uppföljning och bättre jämförbarhet mellan de indelningar av områden som Polismyndigheten, Boverket och SCB gör. Den lämnar bara i något fall konkreta förslag på åtgärder.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-08-19",
       "url": "https://data.riksdagen.se/dokument/HEB353.html",
       "relevance": "partial",
-      "note": null
+      "note": "Utredningen föreslår ett nytt mål för arbetet mot utanförskap, indikatorer för uppföljning och bättre jämförbarhet mellan områdesindelningarna, men lämnar bara i något fall konkreta åtgärdsförslag."
     }
   ]
 }

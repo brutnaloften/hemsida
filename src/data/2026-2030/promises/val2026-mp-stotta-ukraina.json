@@ -17,9 +17,10 @@
   "committee": "UU",
   "keywords": ["Ukraina", "stöd till Ukraina", "bistånd", "utrikespolitik"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-04",
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Budgetpropositionen för 2027, Prop. 2026/27:1, är övergångsregeringens förslag, inte något som Miljöpartiet har gjort för att stötta Ukraina. Regeringen föreslår där 40 miljarder kronor i stöd till Ukraina 2027, inom en ram som beslutades under förra mandatperioden, och kreditgarantier för export till Ukraina på upp till 1 miljard kronor. Ett löfte från ett parti i opposition bedöms efter partiets egna förslag.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -31,6 +32,11 @@
         "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027. Inom försvar föreslås ett anslag på 40 miljarder kronor för stöd till Ukraina. Inom näringsliv föreslås kreditgarantiramar för export av försvarsmateriel till den ukrainska staten (500 miljoner kronor) och för export till Ukraina (1 000 miljoner kronor). Dokumenten visar förslag, inget beslut.",
         "date": "2026-12-04",
         "assessedBy": "ai"
+      },
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-04"
       }
     ]
   },
@@ -43,7 +49,7 @@
       "date": "2026-11-12",
       "url": "https://data.riksdagen.se/dokument/HE031d26.html",
       "relevance": "partial",
-      "note": null
+      "note": "Regeringen föreslår kreditgarantier för export till Ukraina på upp till 1 miljard kronor 2027. Det är regeringens förslag, inte Miljöpartiets."
     },
     {
       "kind": "prop",
@@ -52,8 +58,8 @@
       "title": "Budgetpropositionen för 2027 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
       "date": "2026-11-12",
       "url": "https://data.riksdagen.se/dokument/HE031d8.html",
-      "relevance": "full",
-      "note": null
+      "relevance": "partial",
+      "note": "Anslaget 1:14 Stöd till Ukraina föreslås till 40 miljarder kronor 2027. Det är regeringens förslag, inte Miljöpartiets."
     }
   ]
 }

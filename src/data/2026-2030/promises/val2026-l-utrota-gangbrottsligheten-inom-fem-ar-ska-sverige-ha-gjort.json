@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["gängbrottslighet", "skjutningar", "sprängningar", "gängkriminalitet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "SOU 2026:62 är ett delbetänkande som föreslår mindre ändringar i lagen om preventiva vistelseförbud, och sådana justeringar av ett enskilt verktyg visar inte att gängbrottsligheten minskar. Utredningen föreslår att åklagare och domstol ska kunna besluta om husrannsakan för att delge ett beslut om vistelseförbud, och att straffansvaret för att hindra elektronisk övervakning av förbudet ska utvidgas. Den bedömer att förbudens längsta giltighetstid inte bör förlängas.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-09-30",
       "url": "https://data.riksdagen.se/dokument/HEB362.html",
       "relevance": "partial",
-      "note": null
+      "note": "Delbetänkandet föreslår husrannsakan för att kunna delge beslut om vistelseförbud och ett utvidgat straffansvar för att hindra elektronisk övervakning av förbudet."
     },
     {
       "kind": "agreement",

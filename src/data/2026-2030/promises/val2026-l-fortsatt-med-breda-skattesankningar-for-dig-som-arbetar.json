@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["skattesänkningar", "jobbskatteavdrag", "inkomstskatt", "pension"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagens rambeslut för budgeten 2027, Bet. 2026/27:FiU1, innehåller inga breda skattesänkningar för den som arbetar eller har arbetat. Budgetpropositionen kom från en övergångsregering och utgick från den budget som redan var beslutad för 2026. De skatteändringar som riksdagen beslutade gäller åldersgränsen för jobbskatteavdraget för seniorer och skatten på jordbruksdiesel. I sin budgetmotion skriver Moderaterna, Kristdemokraterna och Liberalerna att fler skattesänkningar bör genomföras under mandatperioden, men det är en avsikt och inget förslag.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-12-08",
       "url": "https://data.riksdagen.se/dokument/HE01FiU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Rambeslutet för 2027 bygger på en budget från en övergångsregering. Skatteändringarna gäller jobbskatteavdraget för seniorer och jordbruksdiesel, inte breda sänkningar för den som arbetar eller har arbetat."
     },
     {
       "kind": "agreement",

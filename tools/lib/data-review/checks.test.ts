@@ -593,13 +593,56 @@ describe('false_absence_claim', () => {
 // ---------------------------------------------------------------------------
 
 describe('transition flags', () => {
-  it('hard-flags a verdict set to broken', () => {
+  it('hard-flags a verdict set to broken without a contradicts entry for the act', () => {
     const head = promise({
       verdict: { value: 'broken', reasoning: 'x', date: '2026-12-01', history: [] },
     });
     expect(runPreflight(preflight({ head }))).toContainEqual(
-      expect.objectContaining({ category: 'other_rule_violation', severity: 'hard' }),
+      expect.objectContaining({ category: 'unsupported_broken', severity: 'hard' }),
     );
+  });
+
+  it('asks the reviewer to check a new broken strictly when a contrary act is attached (hemsida-fu6g)', () => {
+    const act = {
+      kind: 'bet' as const,
+      dok_id: 'HE01KU9',
+      designation: 'Bet. 2026/27:KU9',
+      title: 'Grundlag',
+      date: '2026-11-05',
+      url: 'https://data.riksdagen.se/dokument/HE01KU9.html',
+      relevance: 'contradicts' as const,
+      note: null,
+      votes: { C: 'yes' as const },
+      vote_point: { punkt: '1', rubrik: 'Vilande förslag', votering_id: 'V1' },
+    };
+    const head = promise({
+      verdict: { value: 'broken', reasoning: 'x', date: '2026-12-01', history: [] },
+      evidence: [act],
+    });
+    const findings = runPreflight(preflight({ head }));
+    expect(findings).toContainEqual(
+      expect.objectContaining({
+        category: 'unsupported_broken',
+        severity: 'attention',
+        designation: 'Bet. 2026/27:KU9',
+      }),
+    );
+    expect(findings.some((f) => f.severity === 'hard')).toBe(false);
+    // An unchanged broken verdict is not re-flagged.
+    expect(
+      runPreflight(preflight({ base: head, head })).some(
+        (f) => f.category === 'unsupported_broken',
+      ),
+    ).toBe(false);
+  });
+
+  it('still hard-flags a verdict set to unfulfilled or abandoned', () => {
+    for (const value of ['unfulfilled', 'abandoned'] as const) {
+      const head = promise({ verdict: { value, reasoning: 'x', date: '2026-12-01', history: [] } });
+      expect(runPreflight(preflight({ head })), value).toContainEqual(
+        expect.objectContaining({ category: 'other_rule_violation', severity: 'hard' }),
+      );
+    }
   });
 
   it('hard-flags a downgrade from fulfilled to in_progress', () => {

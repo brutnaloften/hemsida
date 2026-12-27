@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["bygglov", "anmälan", "attefallshus", "byggregler"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Bet. 2026/27:CU3 förtydligar bygglovsreglerna nära flygplatser och övnings- och skjutfält för totalförsvaret, och regeringen beskriver det som ett förtydligande av reglerna från december 2025, inte som att färre åtgärder ska kräva bygglov eller anmälan. Enligt förtydligandet krävs bygglov där bara om platsen kan antas bli utsatt för buller från flygplatsen eller fältet. Riksdagen sa ja till regeringens förslag i november 2026, och ändringarna börjar gälla den 1 mars 2027. Betänkandet innehåller också några rättelser i det nya regelverket om bygglov.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-11-19",
       "url": "https://data.riksdagen.se/dokument/HE01CU3.html",
       "relevance": "partial",
-      "note": null
+      "note": "Riksdagen förtydligade att bygglov nära totalförsvarets flygplatser och övnings- och skjutfält bara krävs där bullret når, och rättade några fel i det nya regelverket om bygglov."
     },
     {
       "kind": "agreement",
