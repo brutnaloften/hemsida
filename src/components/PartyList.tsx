@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import {
   EMPTY_PARTY_FILTER,
   PARTY_KINDS,
+  decodePartyRows,
   filterPartyRows,
   groupRows,
   hasActivePartyFilter,
@@ -15,7 +16,6 @@ import {
   serializePartyQuery,
   type PartyFilter,
   type PartyKind,
-  type PartyRow,
   type PartySort,
 } from '@/lib/party-page';
 import { toggleValue } from '@/lib/lofter-filter';
@@ -31,7 +31,8 @@ import {
 const PAGE_SIZE = 50;
 
 interface Props {
-  rows: PartyRow[];
+  /** The rows, from `encodePartyRows`. */
+  encodedRows: string;
   /** Site base path with a trailing slash; promise links are built from it and the row id. */
   base: string;
   areas: string[];
@@ -82,7 +83,8 @@ const KIND_LABELS: Record<PartyKind, string> = {
   ovrigt: 'Övriga utfästelser',
 };
 
-export default function PartyList({ rows, base, areas, agreement }: Props) {
+export default function PartyList({ encodedRows, base, areas, agreement }: Props) {
+  const rows = useMemo(() => decodePartyRows(encodedRows), [encodedRows]);
   const [filter, setFilter] = useState<PartyFilter>(EMPTY_PARTY_FILTER);
   const [shown, setShown] = useState(PAGE_SIZE);
   const [sort, setSort] = useState<PartySort>('titel');

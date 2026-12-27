@@ -99,14 +99,18 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
                       <ul class="mt-1 space-y-1">
                         {point.matched.map((m) => (
                           <li class="promise-line">
-                            <span class="promise-line-chips">
+                            <span>
                               {m.parties.map((party) => (
-                                <a href={partyHref(party)} aria-label={`${party} ${PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}`}>
-                                  <PartyChip party={party} role={roleOf(party)} size="inline" />
-                                </a>
+                                <PartyChip
+                                  party={party}
+                                  role={roleOf(party)}
+                                  size="inline"
+                                  href={partyHref(party)}
+                                  aria-label={`${party} ${PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}`}
+                                />
                               ))}
                             </span>
-                            <a href={promiseHref(m.id)} class="promise-line-title">{m.title}</a>
+                            <a href={promiseHref(m.id)}>{m.title}</a>
                             <AgreementBadge outcome={m.outcome} source={source} />
                           </li>
                         ))}
@@ -143,14 +147,18 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
                 <ul class="divide-y">
                   {group.items.map((p) => (
                     <li class="promise-line py-2">
-                      <span class="promise-line-chips">
+                      <span>
                         {p.parties.map((party) => (
-                          <a href={partyHref(party)} aria-label={`${party} ${PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}`}>
-                            <PartyChip party={party} role={roleOf(party)} size="inline" />
-                          </a>
+                          <PartyChip
+                            party={party}
+                            role={roleOf(party)}
+                            size="inline"
+                            href={partyHref(party)}
+                            aria-label={`${party} ${PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}`}
+                          />
                         ))}
                       </span>
-                      <a href={promiseHref(p.id)} class="promise-line-title">{p.title}</a>
+                      <a href={promiseHref(p.id)}>{p.title}</a>
                     </li>
                   ))}
                 </ul>

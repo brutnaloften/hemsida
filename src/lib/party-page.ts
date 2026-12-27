@@ -124,6 +124,48 @@ export interface PartyRow {
   other?: true;
 }
 
+/**
+ * The party list island gets its rows as one string, one line per row and tab-separated fields:
+ * Astro's prop serialisation repeats every key and quotes every value, about 200 kB of HTML on the
+ * largest party page. Enumerations are sent as indices; both ends come from the same build.
+ */
+export function encodePartyRows(rows: readonly PartyRow[]): string {
+  const clean = (s: string) => s.replace(/[\t\r\n]+/g, ' ');
+  return rows
+    .map((r) =>
+      [
+        r.id,
+        clean(r.title),
+        clean(r.area),
+        VERDICTS.indexOf(r.verdict),
+        r.page ?? '',
+        r.outcome ? AGREEMENT_OUTCOMES.indexOf(r.outcome) : '',
+        r.aiTag ? 1 : '',
+        r.other ? 1 : '',
+      ]
+        .join('\t')
+        .replace(/\t+$/, ''),
+    )
+    .join('\n');
+}
+
+export function decodePartyRows(encoded: string): PartyRow[] {
+  if (encoded === '') return [];
+  return encoded.split('\n').map((line) => {
+    const [id, title, area, verdict, page, outcome, aiTag, other] = line.split('\t');
+    return {
+      id: id!,
+      title: title!,
+      area: area!,
+      verdict: VERDICTS[Number(verdict)]!,
+      ...(aiTag && { aiTag: true as const }),
+      ...(page && { page: Number(page) }),
+      ...(outcome && { outcome: AGREEMENT_OUTCOMES[Number(outcome)]! }),
+      ...(other && { other: true as const }),
+    };
+  });
+}
+
 /** Kind of a row: a manifesto promise ("vallöfte") or a mid-term pledge ("övrig utfästelse"). */
 export const PARTY_KINDS = ['vallofte', 'ovrigt'] as const;
 export type PartyKind = (typeof PARTY_KINDS)[number];

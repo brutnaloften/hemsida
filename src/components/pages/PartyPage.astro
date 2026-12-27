@@ -8,7 +8,7 @@ import PartyList from '@/components/PartyList';
 import PartyOutcomeCounts from '@/components/PartyOutcomeCounts.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { partyName, aiTagKind } from '@/lib/promise-labels';
-import { PARTY_LIST_ANCHOR, agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page';
+import { PARTY_LIST_ANCHOR, agreementEntry, buildPartyModel, encodePartyRows, type PartyRow } from '@/lib/party-page';
 import { breadcrumbLd, partyDescription } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
 import { getTerms } from '@/lib/term-data';
@@ -214,7 +214,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
             )}
             <PartyList
               client:load
-              rows={rows}
+              encodedRows={encodePartyRows(rows)}
               base={base}
               areas={areas}
               agreement={agreement && { shortTitle: agreement.source.shortTitle, title: agreement.source.title }}
