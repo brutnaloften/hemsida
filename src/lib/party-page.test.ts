@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   EMPTY_PARTY_FILTER,
   buildPartyModel,
+  decodePartyRows,
+  encodePartyRows,
   filterPartyRows,
   groupRows,
   hasActivePartyFilter,
@@ -229,5 +231,34 @@ describe('party list query string', () => {
     expect(partyListHref('/2022-2026/partier/m/', { area: 'Ekonomi och skatter' }, true)).toBe(
       '/2022-2026/partier/m/?omrade=Ekonomi+och+skatter&typ=vallofte#loften',
     );
+  });
+});
+
+describe('party rows island encoding', () => {
+  it('round-trips rows with and without the optional fields', () => {
+    const rows: PartyRow[] = [
+      { id: 'a', title: 'A "citat" & <tecken>', area: 'Skola', verdict: 'unassessed' },
+      {
+        id: 'b',
+        title: 'B',
+        area: 'Vård',
+        verdict: 'fulfilled',
+        aiTag: true,
+        page: 0,
+        outcome: 'included',
+        other: true,
+      },
+      { id: 'c', title: 'C', area: 'Skola', verdict: 'broken', other: true },
+    ];
+    expect(decodePartyRows(encodePartyRows(rows))).toStrictEqual(rows);
+  });
+
+  it('keeps a title with a tab or newline on its own row', () => {
+    const rows: PartyRow[] = [{ id: 'a', title: 'A\n\tB', area: 'Skola', verdict: 'unassessed' }];
+    expect(decodePartyRows(encodePartyRows(rows))[0]!.title).toBe('A B');
+  });
+
+  it('handles no rows', () => {
+    expect(decodePartyRows(encodePartyRows([]))).toEqual([]);
   });
 });

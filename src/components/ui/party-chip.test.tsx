@@ -31,4 +31,12 @@ describe('PartyChip', () => {
     expect(html).toContain('aria-label="S, roll ej fastställd"');
     expect(html).not.toContain('aria-hidden');
   });
+  it('is the link itself when given a href', () => {
+    const html = renderToStaticMarkup(
+      <PartyChip party="S" role="opposition" href="/s/" aria-label="S Socialdemokraterna" />,
+    );
+    expect(html).toContain('<a href="/s/"');
+    expect(html).toContain('aria-label="S Socialdemokraterna"');
+    expect(html).toContain('>S</a>');
+  });
 });

@@ -391,10 +391,12 @@
   .promise-line {
     @apply flex items-start gap-x-2 gap-y-1 max-sm:flex-wrap;
   }
-  .promise-line-chips {
+  /* Styled by position, so the thousand lines carry no classes on their parts: the first span is
+     the party chips, the only direct link is the promise title. */
+  .promise-line > span:first-child {
     @apply flex shrink-0 gap-1;
   }
-  .promise-line-title {
+  .promise-line > a {
     @apply min-w-0 underline underline-offset-2;
   }
   .verdict-badge,
@@ -447,6 +449,11 @@
   .agreement-badge {
     border-radius: 0;
     border-width: 2px;
+  }
+  /* AgreementBadge size "list"; a class of its own because the agreement pages repeat it
+     hundreds of times. On phones it wraps when the label is wider than its container. */
+  .agreement-badge-list {
+    @apply min-h-[26px] shrink-0 px-2.5 leading-tight max-sm:max-w-full max-sm:whitespace-normal;
   }
   .verdict-badge[data-verdict="unassessed"],
   .verdict-badge[data-verdict="no_evidence"],
