@@ -1,12 +1,14 @@
 ---
 import type { BudgetEvidence } from '@/schema/promise';
 import { formatBudgetChange } from '@/lib/budget-evidence';
+import { anslagHref } from '@/lib/budget/view';
 
 interface Props {
   entry: BudgetEvidence;
 }
 const { entry: e } = Astro.props;
 const change = formatBudgetChange(e);
+const href = anslagHref(e.anslag);
 ---
 
 <div>
@@ -14,7 +16,17 @@ const change = formatBudgetChange(e);
     {e.date} &middot; Budget
     {e.relevance === 'partial' && ' (delvis relevant)'}
   </p>
-  <p class="font-medium">{e.anslag.namn}</p>
+  <p class="font-medium">
+    {
+      href ? (
+        <a href={href} class="underline underline-offset-2">
+          {e.anslag.namn}
+        </a>
+      ) : (
+        e.anslag.namn
+      )
+    }
+  </p>
   <p class="text-sm">
     {change.years}: {change.before} &rarr; {change.after} ({change.delta})
   </p>

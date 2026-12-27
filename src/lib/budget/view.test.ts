@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { activeAnslag, anslagForUo, areas, meta, totalsForYear, years } from '@/lib/budget/data';
+import {
+  activeAnslag,
+  anslagForUo,
+  areas,
+  latestYear,
+  meta,
+  totalsForYear,
+  years,
+} from '@/lib/budget/data';
 import { isPreliminary } from '@/components/budget/YearSelect';
 import { revenueExplanation } from '@/lib/budget/revenue-labels';
 import {
   BALANCE_DESCRIPTION,
   STAT_LEVEL,
+  anslagHref,
   anslagSlug,
   buildBalance,
   buildPageView,
@@ -421,5 +430,23 @@ describe('leaf polish helpers', () => {
       describeNode(leaf, year, 'utgifter', true, '1 mnkr'),
     );
     expect(BALANCE_DESCRIPTION).toContain('Statens budget');
+  });
+});
+
+describe('anslagHref', () => {
+  const release = latestYear;
+
+  it('links an active and a discontinued anslag', () => {
+    expect(anslagHref({ kod: '0901011', release }, opts)).toBe(
+      '/hemsida/budget/stat/utgifter/9/1-11/',
+    );
+    expect(anslagHref({ kod: '0501003 2024', release }, opts)).toBe(
+      '/hemsida/budget/stat/utgifter/5/1-3-2024/',
+    );
+  });
+
+  it('gives no link for an unknown code or another release', () => {
+    expect(anslagHref({ kod: '9999999', release }, opts)).toBeUndefined();
+    expect(anslagHref({ kod: '0901011', release: release - 1 }, opts)).toBeUndefined();
   });
 });

@@ -17,6 +17,7 @@ import {
   totalsForYear,
   uoUtfall,
   years,
+  latestYear,
 } from '@/lib/budget/data';
 import type { Anslag } from '@/schema/budget';
 import { LABELS, shortNameForId } from '@/lib/budget/labels';
@@ -112,6 +113,20 @@ function hrefForId(id: string, opts?: BuildOptions): string {
   const p = pathForId(id);
   if (!p) throw new Error(`No path for ${id}`);
   return hrefFor(p.side, p.segments, opts);
+}
+
+/**
+ * href of the anslag page for a budget evidence reference. A code is only unique within one ESV
+ * release, so a reference to another release than the committed data gets no link, as does a code
+ * the data does not have.
+ */
+export function anslagHref(
+  ref: { kod: string; release: number },
+  opts?: BuildOptions,
+): string | undefined {
+  if (ref.release !== latestYear) return undefined;
+  const p = pathForId(`anslag:${ref.kod}`);
+  return p && hrefFor(p.side, p.segments, opts);
 }
 
 // --- Trees ---------------------------------------------------------------------
