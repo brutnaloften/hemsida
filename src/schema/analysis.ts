@@ -1,7 +1,7 @@
 /**
  * The Analys page of a promise (bead hemsida-jpgr, docs/design/analys-page.md): what the promise
- * means in practice, angled perspectives, cost and effects from the impact assessment, and how four
- * political traditions can read it. An optional top-level field of a promise file; a promise
+ * means in practice, angled perspectives, cost and effects from the impact assessment, and how political
+ * traditions with a direct stake in it can read it. An optional top-level field of a promise file; a promise
  * without it has no Analys page, and every existing file is valid unchanged.
  *
  * Each section records who wrote it (`by`). The site shows its small AI tag only on `by: "ai"`
@@ -64,7 +64,12 @@ export const effectsSchema = z
 /** The four traditions, in the fixed order the page shows them. */
 export const IDEOLOGIES = ['liberalism', 'conservatism', 'socialism', 'ecologism'] as const;
 
-const ideologyText = z.string().min(80).max(450);
+const ideologyText = z.string().min(80).max(450).optional();
+/**
+ * Each reading is optional on its own (hemsida-7gt3): a tradition is only included when it has a
+ * direct stake in the promise from its own concerns. At least one is required; with none the
+ * section is left out.
+ */
 export const ideologySchema = z
   .object({
     by: authorSchema,
@@ -73,7 +78,10 @@ export const ideologySchema = z
     socialism: ideologyText,
     ecologism: ideologyText,
   })
-  .strict();
+  .strict()
+  .refine((i) => IDEOLOGIES.some((k) => i[k] !== undefined), {
+    message: 'ideology needs at least one reading (leave the section out otherwise)',
+  });
 
 export const analysisSchema = z
   .object({

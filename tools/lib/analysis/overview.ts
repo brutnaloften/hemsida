@@ -2,7 +2,8 @@
  * The descriptive sections of the Analys page in one model call (bead hemsida-jpgr,
  * docs/design/analys-page.md): "Vad betyder det?" (`meaning`, with an optional "Vem påverkas?"
  * list), "Kostnad och effekter" (`effects`, only from an attached prop/sou/ds impact assessment)
- * and "Ideologiska perspektiv" (`ideology`, all four traditions or none, no facts of its own).
+ * and "Ideologiska perspektiv" (`ideology`, only the traditions with a direct stake in the promise,
+ * no facts of its own; tools/lib/analysis/ideology-screen.ts drops stretched readings afterwards).
  *
  * Problems are tracked per section: after the retry, a section that still fails is dropped and the
  * others are kept. Ideology may only use facts already on the page, so it falls with `meaning`.
@@ -39,7 +40,7 @@ import {
   type AnalysisContext,
 } from './material.ts';
 
-export const OVERVIEW_TEMPLATE_VERSION = 'v3';
+export const OVERVIEW_TEMPLATE_VERSION = 'v4';
 
 export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett politiskt löfte för en svensk granskningssajt. Läsaren är en vanlig medborgare utan förkunskaper. Sajten har redan en bedömning av löftet; dina texter beskriver, de värderar inte.
 
@@ -47,7 +48,7 @@ export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett 
 
 2. effects ("Kostnad och effekter"): bara ur konsekvensanalysen i en proposition, en SOU eller en Ds nedan (de avsnitt som är märkta "Konsekvensanalys i ..."). Ange dokumentets id i effects_doc. Upp till tre siffror (effects_N_value som dokumentet skriver den, till exempel "0,15"; effects_N_unit, till exempel "mdkr" eller "kr per år"; effects_N_text, en mening om vad siffran gäller; effects_N_quote, ett ordagrant citat på 20–400 tecken ur konsekvensanalysen som innehåller siffran precis som i value). Upp till fyra meningar om andra effekter som analysen beskriver (effects_note_N). Räkna inte, lägg inte ihop och räkna inte om siffror. Säger konsekvensanalysen inget om det löftet gäller, eller finns ingen sådan analys, lämna alla effects-fält tomma.
 
-3. ideology ("Ideologiska perspektiv"): hur fyra politiska idétraditioner kan se på löftet: liberalism, konservatism, socialism och ekologism. En eller två meningar var, 120–350 tecken, ungefär lika långa. Beskriv tankesätt, aldrig en slutsats: skriv "En liberal läsning lägger vikt vid ..." eller "Den som utgår från ... kan ...", aldrig "Liberaler är emot ...". Varje text nämner en sak traditionen kan värdera i löftet och en spänning, så att ingen text blir bara beröm eller bara kritik. Inga egna fakta: använd bara det som står i dina texter i meaning och effects, inga nya siffror och inga nya åtgärder. Nämn inga partier, politiker eller "partiet". Kan du inte skriva en naturlig läsning för alla fyra, lämna alla fyra tomma.
+3. ideology ("Ideologiska perspektiv"): hur politiska idétraditioner kan se på löftet. Fyra traditioner kan tas med: liberalism, konservatism, socialism och ekologism. Ta bara med en tradition som har en direkt koppling till det löftet gör, byggd på traditionens egna kärnfrågor: för liberalism individens frihet och rättigheter, marknaden och statens gränser; för konservatism tradition, familj, gemenskap, ordning och försiktig förändring; för socialism jämlikhet, fördelning, arbete och gemensamma lösningar; för ekologism natur, klimat, resursanvändning och ekologiska gränser. Hellre ingen text än en tänjd. Bygg aldrig en läsning genom att ta ett allmänt argument för eller emot löftet, till exempel att reglerna kan kringgås, att effekten är liten eller att det kostar, och sätta traditionens namn på det. Lägg inte till "samtidigt kan ..." eller "spänningen är ..." för balansens skull: en läsning får nämna både det traditionen kan värdera och det den kan ifrågasätta, men bara när båda följer av traditionens egna värden. Lämna fältet tomt ("") för varje tradition som saknar en sådan koppling; ofta har bara en eller två traditioner något att säga, och har ingen det, lämna alla fyra tomma. En eller två meningar per tradition, 120–350 tecken, ungefär lika långa. Beskriv tankesätt, aldrig en slutsats: skriv "En liberal läsning lägger vikt vid ..." eller "Den som utgår från ... kan ...", aldrig "Liberaler är emot ...". Inga egna fakta: använd bara det som står i dina texter i meaning och effects, inga nya siffror och inga nya åtgärder. Nämn inga partier, politiker eller "partiet".
 
 Regler för alla tre:
 - Använd bara fakta som finns i dokumenten nedan. Varje siffra i meaning och affected ska stå i ett dokument som texten citerar; varje siffra i effects ska stå i konsekvensanalysen. Gissa inte. Knyt en siffra eller ett datum bara till det som dokumentet själv knyter den till: en straffskala som redan gäller är inte en nyhet från ett senare datum.
@@ -293,14 +294,11 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
     }
   }
 
-  // ideology
-  const texts = IDEOLOGIES.map((k) => raw.ideology[k]);
-  const present = texts.filter((t) => t !== '').length;
-  if (present !== 0 && present !== IDEOLOGIES.length) {
-    add('ideology', 'all four traditions or none');
-  } else if (present === IDEOLOGIES.length) {
+  // ideology: each reading on its own; lengths are compared only among the readings given.
+  const given = IDEOLOGIES.filter((k) => raw.ideology[k] !== '');
+  if (given.length > 0) {
     if (m.text === '') add('ideology', 'ideology without a meaning text to draw facts from');
-    const lengths = texts.map((t) => t.length);
+    const lengths = given.map((k) => raw.ideology[k].length);
     const mean = lengths.reduce((a, b) => a + b, 0) / lengths.length;
     if (lengths.some((l) => Math.abs(l - mean) > mean * 0.3)) {
       add('ideology', `lengths ${lengths.join('/')} are not within 30% of their mean`);
@@ -311,8 +309,8 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
       ...e.figures.flatMap((f) => [f.value, f.text]),
       ...e.notes,
     ].join('\n');
-    IDEOLOGIES.forEach((k, i) => {
-      const t = texts[i]!;
+    for (const k of given) {
+      const t = raw.ideology[k];
       if (t.length < 80 || t.length > 450) add('ideology', `${k}: ${t.length} characters`);
       for (const p of commonProblems(t, opts)) add('ideology', `${k}: ${p}`);
       level('ideology', `${k}: `, t);
@@ -323,7 +321,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
       for (const n of numbersIn(t)) {
         if (!containsNumber(page, n)) add('ideology', `${k}: the figure ${n} is not on the page`);
       }
-    });
+    }
   }
   // Whatever the checks above let through must also fit the stored schema (lengths, counts).
   const built = toOverviewSections(raw, out);
@@ -362,8 +360,9 @@ export function toOverviewSections(
       notes: raw.effects.notes,
     };
   }
-  if (!bad.has('ideology') && out.meaning && raw.ideology.liberalism !== '') {
-    out.ideology = { by: 'ai', ...raw.ideology };
+  const readings = IDEOLOGIES.filter((k) => raw.ideology[k] !== '');
+  if (!bad.has('ideology') && out.meaning && readings.length > 0) {
+    out.ideology = { by: 'ai', ...Object.fromEntries(readings.map((k) => [k, raw.ideology[k]])) };
   }
   return out;
 }

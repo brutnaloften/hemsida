@@ -292,7 +292,7 @@ Ur regeringens konsekvensanalys i prop. 2026/27:34.       text-sm muted, mt-3
 • <effect sentence>                                       list, mt-6
                                                           mt-10
 Ideologiska perspektiv                             [AI]
-Så kan fyra politiska idétraditioner se på löftet.        text-sm muted, mt-3
+Så kan politiska idétraditioner se på löftet. …        text-sm muted, mt-3
 Texterna beskriver tankesätt, inte vad partierna tycker.
  Liberalism    <text>                                      dl, 9rem label column from sm
  Konservatism  <text>
@@ -372,7 +372,7 @@ net change from when the promise was made first.
 | **Vad betyder det?**       | 60–700 characters explaining in plain words what the promise and, if any, the proposal or law mean in practice. Optional "Vem påverkas?" list of 2–5 groups. | Describes, never evaluates. `cites` lists the documents it uses (at least one). Each "Vem påverkas?" line cites a document and its figures must occur there; no group may be invented from general knowledge.                                                                                                                                                                                             | Section hidden. A page needs this section or at least one Perspektiv pair, otherwise no `analysis`.                                                                  |
 | **Perspektiv**             | From PR #579: "Om löftet" pair (both sides or none), then "Om genomförandet" pair (one side may be missing).                                                 | PR #579's rules unchanged: verbatim quotes on both sides or neither, `ownActs` gate for opposition, execution measured against the promise only, no unquoted absence claims in the execution pair.                                                                                                                                                                                                        | Section hidden when neither pair exists. A missing execution side shows one muted line: "Dokumenten ger inget underlag för ett negativt perspektiv." (or "positivt") |
 | **Kostnad och effekter**   | Up to 3 figures (value, unit, one sentence) and up to 4 effect sentences.                                                                                    | Only from the impact assessment (konsekvensanalys) of an attached `prop`, `sou` or `ds` with relevance `full` or `partial`. Every figure carries a verbatim quote containing that number from the cited document. The lead line names who made the estimate: "Ur regeringens konsekvensanalys i prop. …" / "Ur utredningens konsekvensanalys i SOU …". The model may not compute, add or convert figures. | Section hidden: no such document, or the document's assessment says nothing about this promise. Never "Inga uppgifter".                                              |
-| **Ideologiska perspektiv** | One or two sentences each for four traditions.                                                                                                               | See below. Has no document source.                                                                                                                                                                                                                                                                                                                                                                        | All four or none. Section hidden when none.                                                                                                                          |
+| **Ideologiska perspektiv** | One or two sentences each for up to four traditions.                                                                                                         | See below. Has no document source.                                                                                                                                                                                                                                                                                                                                                                        | Each reading on its own (hemsida-7gt3). Section hidden when none.                                                                                                    |
 
 #### Can "Ideologiska perspektiv" be kept honest?
 
@@ -385,17 +385,26 @@ and harmless, but not grounded. That is the bar this section can meet:
 - **A fixed set, shown in a fixed order on every page**: Liberalism, Konservatism, Socialism,
   Ekologism (the traditions Swedish civics teaching uses). The order never changes with the
   promise.
-- **All four or none.** A page never singles out one tradition. If the model cannot write a
-  natural reading for one of them, the section is dropped.
+- **Each reading on its own; silence over stretching** (owner decision 2026-12-26, hemsida-7gt3,
+  replacing the earlier "all four or none"). A tradition is included only when it has a direct,
+  non-forced stake in what the promise does, built from its own core concerns. A reading that
+  dresses a generic argument for or against the promise (often the negative perspective's) in a
+  tradition's name, or adds a "samtidigt kan ..." hedge for balance, is left out. With none left
+  the section is dropped. Forcing all four made the weak ones stretch; an empty slot is better.
+  After the deterministic checks, a cheap second model call (`tools/lib/analysis/ideology-screen.ts`,
+  Haiku by default) reads each reading against the promise, the meaning text and the perspectives
+  and can only drop readings, never add or rewrite one.
 - **No facts of its own.** Every factual claim in it must already be on the page in "Vad betyder
   det?" or "Kostnad och effekter"; the generator checks figures and named measures against those
   two sections. No party names, no politicians, no "partiet".
 - **Describes reasoning, never a conclusion.** "Den som … kan …" and "En liberal läsning lägger
-  vikt vid …", not "Liberaler är emot". Each text names one thing the tradition would value in the
-  promise and one tension, so none is pure praise or pure attack.
-- **Similar length:** the four texts within ±30% of each other in characters.
-- **One framing line** (not about AI): "Så kan fyra politiska idétraditioner se på löftet.
-  Texterna beskriver tankesätt, inte vad partierna tycker."
+  vikt vid …", not "Liberaler är emot". A text may name both what the tradition would value and what
+  it would question, but only when both follow from the tradition's own values; no tension is
+  added for balance.
+- **Similar length:** the texts given within ±30% of each other in characters.
+- **One framing line** (not about AI): "Så kan politiska idétraditioner se på löftet. Bara
+  traditioner med en tydlig koppling till löftet tas med. Texterna beskriver tankesätt, inte vad
+  partierna tycker."
 
 Shipping rule: the owner reads it on the sample run before backfill. If any of the sample texts
 reads as an opinion about the promise, cut the section rather than tune the prompt.
@@ -440,7 +449,7 @@ Schema checks:
   `against` only `contradicts`; `done` and `against` lines need at least one cite.
 - `analysis`: at least `meaning` or a `perspectives` pair; `perspectives` keeps the rules of
   `src/schema/perspectives.ts` from PR #579; `effects.doc` is an attached `prop`/`sou`/`ds`;
-  `ideology` has all four keys; `analysis` only on a promise with a Riksdag evidence document
+  `ideology` has one to four of the tradition keys; `analysis` only on a promise with a Riksdag evidence document
   (stricter than #579's `hasPerspectiveMaterial`, which also allowed agreement-only promises; the
   owner limited the backfill to promises with Riksdag documents).
 - `by` is `"ai"` or `"human"`; `model` is required when any section is `"ai"`.
@@ -583,7 +592,8 @@ section-level basis if whole-analysis staleness hides too much after weekly runs
 
 1. **Ideologiska perspektiv:** keep it after reading the sample, with the four traditions
    Liberalism, Konservatism, Socialism, Ekologism (or another set, e.g. adding feminism), all four
-   or none? My view is that it can be fair but never grounded.
+   or none? My view is that it can be fair but never grounded. (Later decided, 2026-12-26: kept, but each
+   reading on its own and only where the tradition has a direct stake; see above.)
 2. **Naming:** "Klart" (as in the mockup and bead) or "Färdigt"? And "Inte genomfört" for the
    list after the term ends?
 3. **Stale analysis:** a notice page (proposed, keeps shared links working) or no page until it is

@@ -5,7 +5,7 @@
  * matches the promise (its `basis`).
  */
 import { isCurrent } from '@/schema/basis';
-import { IDEOLOGIES, type Analysis } from '@/schema/analysis';
+import { IDEOLOGIES, type Analysis, type Ideology } from '@/schema/analysis';
 import type { PerspectivePair, PerspectiveSide } from '@/schema/perspectives';
 import {
   isRiksdagEvidence,
@@ -157,5 +157,15 @@ export const IDEOLOGY_LABELS: Record<(typeof IDEOLOGIES)[number], string> = {
   socialism: 'Socialism',
   ecologism: 'Ekologism',
 };
+
+/** The readings to show, in the fixed order; a tradition without a reading is left out. */
+export function ideologyReadings(
+  ideology: Ideology,
+): { key: (typeof IDEOLOGIES)[number]; label: string; text: string }[] {
+  return IDEOLOGIES.flatMap((key) => {
+    const text = ideology[key];
+    return text === undefined ? [] : [{ key, label: IDEOLOGY_LABELS[key], text }];
+  });
+}
 
 export { IDEOLOGIES };
