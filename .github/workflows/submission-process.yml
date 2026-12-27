@@ -79,6 +79,10 @@ on:
         description: "Override the per-submission budget for this run (USD). Leave empty to use the vars.SUBMISSION_MAX_COST_USD repo variable, or 2 if that is also unset."
         type: string
         default: ""
+      auto_retry:
+        description: "Set by submission-retry.yml: only run if the issue is still open and still deferred by the daily budget."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -397,8 +401,31 @@ jobs:
       # refusal here costs nothing. `gh issue list`/`gh pr list` here use the plain `github.token`
       # (read-only listing of PUBLIC issue/PR metadata and comments -- no push, no PR creation), so
       # this step never needs RIKSDAG_PR_TOKEN.
+      # Inside the `user-submission` group, so nothing else is processing this issue now. A
+      # withdrawn web submission is skipped (hemsida-3oja), and an automatic retry also if the
+      # issue is no longer open and deferred (hemsida-5g7r).
+      - name: Check the submission is still wanted
+        id: wanted
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+          AUTO_RETRY: ${{ inputs.auto_retry }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/$ISSUE_NUMBER" > /tmp/wanted-issue.json
+          ARGS=(--issue-file /tmp/wanted-issue.json)
+          if [ "$AUTO_RETRY" = "true" ]; then
+            gh api "repos/$REPO/issues/$ISSUE_NUMBER/comments" --paginate > /tmp/wanted-comments.json
+            ARGS+=(--auto-retry --comments-file /tmp/wanted-comments.json)
+          fi
+          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts "${ARGS[@]}")
+          echo "wanted=$WANTED" >> "$GITHUB_OUTPUT"
+
       - name: Fetch recent submission activity and the current issue body
         id: fetch
+        if: steps.wanted.outputs.wanted == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -424,6 +451,7 @@ jobs:
 
       - name: Check the ledger
         id: ledger
+        if: steps.fetch.outcome == 'success'
         env:
           PER_SUBMISSION_CAP_USD: ${{ steps.cost.outputs.max_cost_usd }}
           DAILY_CAP_USD: ${{ steps.daily_cost.outputs.daily_max_cost_usd }}
@@ -497,7 +525,9 @@ jobs:
       # no reason. `RIKSDAG_PR_TOKEN` here is read-only (`gh pr list`), never a push credential.
       - name: Check for an existing branch/PR
         id: existing
-        if: steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number == ''
+        if: >
+          steps.ledger.outcome == 'success' && steps.ledger.outputs.budget_exceeded != 'true' &&
+          steps.ledger.outputs.rejection_number == ''
         env:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
@@ -591,6 +621,32 @@ jobs:
           echo "action=$ACTION" >> "$GITHUB_OUTPUT"
           echo "promise_id=$PROMISE_ID" >> "$GITHUB_OUTPUT"
 
+      # The model run takes minutes: check again before anything is pushed. The spend still goes
+      # into the ledger.
+      - name: Check again before opening the PR
+        id: still_wanted
+        if: steps.outcome.outputs.action == 'open_pr'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+          AUTO_RETRY: ${{ inputs.auto_retry }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/$ISSUE_NUMBER" > /tmp/wanted-issue.json
+          ARGS=(--issue-file /tmp/wanted-issue.json)
+          if [ "$AUTO_RETRY" = "true" ]; then ARGS+=(--auto-retry); fi
+          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts "${ARGS[@]}")
+          echo "wanted=$WANTED" >> "$GITHUB_OUTPUT"
+          if [ "$WANTED" != "true" ]; then
+            SPENT=$(node -p "Number(JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).spend.spent_usd).toFixed(4)")
+            printf '%s\n\n%s\n' \
+              "Inskicket har dragits tillbaka eller ersatts under granskningen. Inget förslag har skapats." \
+              "<!-- submission-cost usd=$SPENT -->" > /tmp/unwanted-comment.md
+            gh issue comment "$ISSUE_NUMBER" --body-file /tmp/unwanted-comment.md
+          fi
+
       # --- Git/PR step: NO ANTHROPIC_API_KEY anywhere in this block (epic design S-11). The
       # existing-PR check above already ran before any model spend, so `open_pr` here always means
       # a fresh branch. The git/PR token is supplied explicitly to THIS step only, via a
@@ -598,10 +654,11 @@ jobs:
       # checkout step above no longer persists any credential.
       - name: Open the PR
         id: pr
-        if: steps.outcome.outputs.action == 'open_pr'
+        if: steps.outcome.outputs.action == 'open_pr' && steps.still_wanted.outputs.wanted == 'true'
         env:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           PUSH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          BOT_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           # HUSKY=0 (husky's documented CI opt-out): `git checkout -B` below otherwise fires
           # post-checkout, which shells out to the `bd` binary -- not installed in this CI runner.
@@ -610,6 +667,8 @@ jobs:
           ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
           BRANCH: ${{ steps.existing.outputs.branch }}
           PROMISE_ID: ${{ steps.outcome.outputs.promise_id }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+          AUTO_RETRY: ${{ inputs.auto_retry }}
         run: |
           set -euo pipefail
           git checkout -B "$BRANCH"
@@ -641,6 +700,20 @@ jobs:
             --label user-submission \
             --body-file /tmp/pr-body.md
           PR_NUMBER=$(gh pr view "$BRANCH" --json number --jq .number)
+          # Withdrawn between the check above and the PR existing: submission-withdraw.yml may
+          # have run before there was anything to close. No `pr_number` output, so no review.
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > /tmp/wanted-issue.json
+          ARGS=(--issue-file /tmp/wanted-issue.json)
+          if [ "$AUTO_RETRY" = "true" ]; then ARGS+=(--auto-retry); fi
+          WANTED=$(node --experimental-strip-types tools/submission-wanted.ts "${ARGS[@]}")
+          if [ "$WANTED" != "true" ]; then
+            gh pr close "$PR_NUMBER" --comment "Inskicket har dragits tillbaka eller ersatts. Förslaget stängs utan att publiceras."
+            gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH" || true
+            # The comment with the cost marker is skipped with the PR number, so post it here.
+            SPENT=$(node -p "Number(JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).spend.spent_usd).toFixed(4)")
+            GH_TOKEN="$BOT_TOKEN" gh issue comment "$ISSUE_NUMBER" --body "<!-- submission-cost usd=$SPENT -->"
+            exit 0
+          fi
           echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
 
       # Tells the submitter where to find it, and explains shadow mode honestly (epic S-10: a
@@ -657,7 +730,7 @@ jobs:
       # `steps.run_process.outcome == 'success'` rather than on `steps.pr.outcome`) even when the
       # PR itself could not be opened.
       - name: Comment on the issue with the PR link
-        if: steps.pr.outcome == 'success'
+        if: steps.pr.outputs.pr_number != ''
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}

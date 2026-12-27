@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseSubmissionIssue } from '../../tools/lib/submission/issue.ts';
 import { isWebSubmissionIssue } from '../../tools/lib/submission/web-author.ts';
+import { isWithdrawn } from '../../tools/lib/submission/withdrawal.ts';
 import { RETRY_AFTER_MS, WITHDRAWN_BODY } from './app.ts';
 import {
   BOT,
@@ -496,15 +497,14 @@ describe('the reply link', () => {
     expect(view.actions).toEqual({ reply: false, retry: false, withdraw: false });
   });
 
-  it('allows nothing once a proposal existed, even after the review escalated (open PR)', async () => {
+  it('allows only withdrawal once a proposal existed, even after the review escalated', async () => {
     const h = harness();
     const { number, token } = await submitEvidence(h);
     h.github.pipelineSays(number, PROPOSAL, '2026-12-25T10:00:00Z');
     h.github.pipelineSays(number, ESCALATED, '2026-12-25T11:00:00Z');
     const view = await body(await h.app(post('/submission', { token })));
     expect(view.status.state).toBe('needs_human');
-    expect(view.actions).toEqual({ reply: false, retry: false, withdraw: false });
-    expect((await h.app(post('/submission/withdraw', { token }))).status).toBe(409);
+    expect(view.actions).toEqual({ reply: false, retry: false, withdraw: true });
     // A later rejection does not reopen the follow-ups either.
     h.github.pipelineSays(number, REJECTED, '2026-12-25T12:00:00Z');
     expect(
@@ -523,14 +523,14 @@ describe('the reply link', () => {
     expect(h.github.issues.get(number)!.state).toBe('open');
   });
 
-  it('allows nothing while older comments are out of view (comment spam)', async () => {
+  it('allows no follow-up while older comments are out of view (comment spam)', async () => {
     const h = harness();
     const { number, token } = await submitEvidence(h);
     h.github.pipelineSays(number, REJECTED);
     h.github.commentsIncomplete = true;
     const view = await body(await h.app(post('/submission', { token })));
     expect(view.status.state).toBe('rejected');
-    expect(view.actions).toEqual({ reply: false, retry: false, withdraw: false });
+    expect(view.actions).toEqual({ reply: false, retry: false, withdraw: true });
   });
 
   it('refuses a reply whose documents are a subset of the previous ones', async () => {
@@ -573,10 +573,22 @@ describe('the reply link', () => {
     expect(res.status).toBe(201);
   });
 
-  it('does not withdraw a submission that already became a proposal', async () => {
+  it('withdraws a submission that already became a proposal (hemsida-3oja)', async () => {
     const h = harness();
     const { number, token } = await submitEvidence(h);
     h.github.pipelineSays(number, PROPOSAL);
+    expect((await h.app(post('/submission/withdraw', { token }))).status).toBe(200);
+    const issue = h.github.issues.get(number)!;
+    expect(isWithdrawn(issue, BOT)).toBe(true);
+    expect(issue.state_reason).toBe('not_planned');
+  });
+
+  it('does not withdraw what is already published', async () => {
+    const h = harness();
+    const { number, token } = await submitEvidence(h);
+    h.github.pipelineSays(number, PROPOSAL);
+    h.github.issues.get(number)!.state = 'closed';
+    h.github.issues.get(number)!.state_reason = 'completed';
     expect((await h.app(post('/submission/withdraw', { token }))).status).toBe(409);
     expect(h.github.calls.some((c) => c.op === 'update')).toBe(false);
   });

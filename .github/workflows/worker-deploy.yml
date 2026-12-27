@@ -25,6 +25,7 @@ on:
       - "tools/lib/submission/types.ts"
       - "tools/lib/submission/outcome-marker.ts"
       - "tools/lib/submission/web-author.ts"
+      - "tools/lib/submission/withdrawal.ts"
       - "tools/lib/quote-length.ts"
       - "src/schema/**"
       - "src/data/*/promises/**"

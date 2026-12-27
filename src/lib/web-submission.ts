@@ -165,7 +165,7 @@ export const STATE_TEXT: Record<PublicState, string> = {
   needs_human:
     'Granskningen kunde inte avgöra inskicket på egen hand, så en människa behöver titta på det.',
   deferred:
-    'Vi hade nått dagens gräns för granskningar när inskicket kom in, så det har inte granskats.',
+    'Vi hade nått dagens gräns för granskningar när inskicket kom in, så det har inte granskats. Vi försöker igen automatiskt de närmaste dagarna.',
   withdrawn:
     'Inskicket är tillbakadraget. Texten i ärendet på GitHub är ersatt med ett meddelande, och ärendet är stängt.',
   superseded: 'Ett nytt inskick har ersatt det här.',

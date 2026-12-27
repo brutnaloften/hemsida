@@ -368,9 +368,8 @@ function ReplyView({
           </h2>
           <p className="text-sm">
             Vi ersätter texten i ärendet på GitHub med ett meddelande om att inskicket är
-            tillbakadraget och stänger ärendet. Det går inte att ångra.
-            {view.status.state === 'received' &&
-              ' Har granskningen redan börjat kan den ändå leda till ett ändringsförslag.'}
+            tillbakadraget och stänger ärendet. Har inskicket blivit ett ändringsförslag stängs även
+            det. Det går inte att ångra.
           </p>
           <p className="text-sm">
             Texten försvinner inte överallt. GitHub sparar tidigare versioner av ärendet, och kopior

@@ -97,8 +97,8 @@ export function deriveStatus(
  * True when the pipeline has EVER said a PR exists for this issue (a trusted `proposal` marker on
  * any `github-actions[bot]` comment), not only in its latest marker: `submission-review.yml`
  * posts `needs_human`/`review_escalated` (or `review_cap`) on the issue while the PR stays open, and
- * withdrawing or following up then would leave a live PR behind. Once true, no reply-link action is
- * allowed (`allowedActions`).
+ * following up then would leave a live PR behind. Once true, only withdrawing is allowed
+ * (`allowedActions`), which closes the PR.
  */
 export function hadProposal(comments: readonly GhComment[]): boolean {
   return comments.some(
@@ -113,7 +113,7 @@ export interface AllowedActions {
   reply: boolean;
   /** File it again: a submission deferred by the daily budget (hemsida-aco0). */
   retry: boolean;
-  /** Withdraw: anything that has never become a proposal or been published. */
+  /** Withdraw: anything not yet published, an open proposal included (hemsida-3oja). */
   withdraw: boolean;
 }
 
@@ -122,7 +122,9 @@ const NONE: AllowedActions = { reply: false, retry: false, withdraw: false };
 /**
  * `history.proposed`: `hadProposal` on the issue's comments. `history.complete`: false when the
  * issue has more comments than the Worker reads (`./github.ts`'s `MAX_COMMENT_PAGES`); then an
- * older proposal marker could be out of view, so nothing is allowed (fail closed).
+ * older proposal marker could be out of view, so no follow-up is allowed (fail closed).
+ * Withdrawing depends on neither: the workflows refuse to merge a withdrawn submission and close
+ * its PR (`tools/lib/submission/withdrawal.ts`).
  */
 export function allowedActions(
   status: PublicStatus,
@@ -130,16 +132,19 @@ export function allowedActions(
   limits: { maxReplies: number; maxRetries: number },
   history: { proposed: boolean; complete: boolean },
 ): AllowedActions {
-  if (record.withdrawn || history.proposed || !history.complete) return { ...NONE };
+  if (record.withdrawn) return { ...NONE };
   const s = status.state;
+  const withdraw =
+    s === 'received' ||
+    s === 'proposal' ||
+    s === 'rejected' ||
+    s === 'needs_human' ||
+    s === 'deferred' ||
+    s === 'closed';
+  if (history.proposed || !history.complete) return { ...NONE, withdraw };
   return {
     reply: record.kind === 'evidence' && s === 'rejected' && record.replies < limits.maxReplies,
     retry: s === 'deferred' && record.retries < limits.maxRetries,
-    withdraw:
-      s === 'received' ||
-      s === 'rejected' ||
-      s === 'needs_human' ||
-      s === 'deferred' ||
-      s === 'closed',
+    withdraw,
   };
 }

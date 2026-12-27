@@ -163,17 +163,17 @@ minute.
 }
 ```
 
-`status` is that of the latest issue. No action is allowed once the pipeline has **ever** posted a
-`proposal` marker on the latest issue, even if a later marker says something else (an escalated
-review posts `needs_human` while the PR stays open), nor while the issue has more than 1000
-comments (older markers would be out of view). Otherwise:
+`status` is that of the latest issue. Neither `reply` nor `retry` is allowed once
+the pipeline has **ever** posted a `proposal` marker on the latest issue, even if a later marker
+says something else (an escalated review posts `needs_human` while the PR stays open), nor while
+the issue has more than 1000 comments (older markers would be out of view).
 
 - `reply`: an evidence submission whose latest issue was rejected, at most 2 times.
 - `retry`: the latest issue was deferred by the daily budget, from `retryAt` on (12 hours after the
-  pipeline's comment, since the budget is a rolling 24 hours), at most 2 times.
-- `withdraw`: `received`, `rejected`, `needs_human`, `deferred` or `closed`, never withdrawn before.
-  In `received` the pipeline may already be running on the original text and can still open a PR
-  (`hemsida-3oja`).
+  pipeline's comment, since the budget is a rolling 24 hours), at most 2 times. The pipeline also
+  retries these itself once a day (`submission-retry.yml`).
+- `withdraw`: `received`, `proposal`, `rejected`, `needs_human`, `deferred` or `closed`, never
+  withdrawn before: anything not yet published. An open PR is closed (below).
 
 ### `POST /submission/reply`
 
@@ -190,6 +190,12 @@ and closes the deferred issue.
 
 `{ "token" }` → `{ "withdrawn": true, "issues": [412, 415] }`. Replaces the text of every issue of
 the submission with a fixed notice and closes them.
+
+The App cannot touch PRs. The notice is what the workflows act on
+(`tools/lib/submission/withdrawal.ts`): `submission-withdraw.yml` closes the open PR and deletes its
+branch, and `submission-process.yml` and `submission-review.yml` check for it before they open or
+merge one, which covers a withdrawal during a run. A withdrawal in the seconds between the last
+check and the merge is too late.
 
 Withdrawal hides the text on the issue and closes it; it does not erase every copy. GitHub keeps
 the issue's edit history (visible to anyone who can read the repository), which the owner can

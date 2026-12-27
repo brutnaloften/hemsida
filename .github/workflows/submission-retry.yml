@@ -1,0 +1,64 @@
+name: Submission retry
+
+# Once a day, runs web submissions that the daily budget deferred (bead hemsida-5g7r): a web
+# submitter has no confirmation checkbox to tick again, and may have lost the reply link.
+# `tools/retry-deferred.ts` dispatches `submission-process.yml` on the same issue, so every check
+# (caps, daily ledger, 90-day memory, blind reviewer) applies as on the first run. At most half the
+# daily cap is reserved for retries, and at most MAX_AUTO_RETRIES per issue
+# (`tools/lib/submission/retry.ts`). No model call and no secret here.
+#
+# Inert while `vars.SUBMISSION_WEB_BOT_LOGIN` is unset.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  actions: write # to dispatch submission-process.yml
+
+jobs:
+  retry:
+    if: vars.SUBMISSION_WEB_BOT_LOGIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: submission-retry
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Retry deferred web submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+          REPO_MAX_COST_USD: ${{ vars.SUBMISSION_MAX_COST_USD }}
+          REPO_DAILY_MAX_COST_USD: ${{ vars.SUBMISSION_DAILY_MAX_COST_USD }}
+        run: node --experimental-strip-types tools/retry-deferred.ts
