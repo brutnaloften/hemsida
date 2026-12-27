@@ -92,7 +92,8 @@ const DECIDED_VERB = '(?:beslutade|beslutat|antog|antagit|sade|sa|sagt|röstade|
 // Only small words may stand between the verb and the date: "beslutade att lagen ska börja
 // gälla i juli" is about the law's start, not the day of the decision.
 const FILLER =
-  '(?:\\s+(?:sedan|därefter|också|även|senare|redan|slutligen|det|den|detta|förslaget|ja|nej|till))*';
+  '(?:\\s+(?:sedan|därefter|också|även|senare|redan|slutligen|det|den|detta|förslaget|ja|nej|till' +
+  '|om\\s+det|om\\s+detta|om\\s+ändringar\\s+i\\s+\\p{L}+|propositionen|regeringens\\s+(?:förslag|proposition)))*';
 const DECISION_CLAIMS = [
   `riksdagen(?:\\s+har)?\\s+${DECIDED_VERB}${FILLER}\\s+${WHEN}`,
   // Only when the date opens the clause: in "efter ett förslag i mars beslutade riksdagen" the

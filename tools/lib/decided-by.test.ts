@@ -232,6 +232,15 @@ describe('wrongDecisionMonths', () => {
     expect(wrongDecisionMonths('Riksdagen har sagt ja i juni 2025.', dates)).toEqual(['juni 2025']);
   });
 
+  it('sees past a short object between the verb and the date', () => {
+    for (const text of [
+      'Riksdagen beslutade om det i maj.',
+      'Riksdagen biföll propositionen i maj.',
+      'Riksdagen beslutade om ändringar i skollagen i maj.',
+    ])
+      expect(wrongDecisionMonths(text, dates)).toEqual(['maj']);
+  });
+
   it('accepts the decision month', () => {
     expect(wrongDecisionMonths('Riksdagen beslutade den 15 juni 2026 om det.', dates)).toEqual([]);
   });
