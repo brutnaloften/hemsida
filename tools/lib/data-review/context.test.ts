@@ -565,6 +565,25 @@ describe('renderReviewContext', () => {
   });
 });
 
+describe('the decision date of a betänkande (hemsida-vq7f)', () => {
+  it('shows the judge the decision date next to the publication date', () => {
+    const head = promise({
+      evidence: [riksdagEvidence({ kind: 'bet', dok_id: 'B1', date: '2026-05-28' })],
+    });
+    const meta: DocumentStatus = {
+      ...docMetaOf(true),
+      activities: [
+        { kod: 'BES', namn: '', datum: '2026-06-15 00:00:00', status: 'inträffat', ordning: '' },
+      ],
+    };
+    const ctx = buildReviewContext(input({ head, docMeta: { B1: meta } }));
+    expect(ctx.documents[0]!.live).toEqual({ decided: true, decisionDate: '2026-06-15' });
+    expect(renderReviewContext(ctx)).toContain(
+      'decided 2026-06-15; the document date is its publication',
+    );
+  });
+});
+
 describe('reviewProgress / the progress section (hemsida-jpgr)', () => {
   const doc = riksdagEvidence({ kind: 'prop', dok_id: 'P1', designation: 'Prop. 2026/27:42' });
   const law = riksdagEvidence({
