@@ -348,7 +348,7 @@ Rules:
 
 - **Stable reference.** Anslag codes are only unique within one release of the ESV data (see `docs/budget-data.md`, Gotchas), so the entry stores `kod` plus `release` and not a route slug. A data test (`src/data/budget-links.test.ts`) checks that `kod` exists in the committed data for that release with the same `namn`; when the data is regenerated from a new release, entries must be re-checked and `release` bumped.
 - **Verdicts.** An entry qualifies a verdict only through the budget verdict rule below; `broken` and `unfulfilled` are never set from it. It is ignored by stage derivation, like `agreement`.
-- **Link to `/budget`.** The anslag page does not exist yet; the link is derived from `kod` at build time once the budget pages land (`hemsida-rn4`), so it is not stored in the data.
+- **Link to `/budget`.** The anslag name links to the anslag's page. The href is derived from `kod` at build time (`anslagHref` in `src/lib/budget/view.ts`), so it is not stored in the data; an entry whose `release` is not that of the committed data, or whose `kod` is not found, renders without a link.
 - **Rendering.** The detail page timeline shows the anslag name, the years, both amounts and the nominal change in Swedish; entries are ordered by `date` together with the Riksdag documents.
 
 #### Statistic evidence
