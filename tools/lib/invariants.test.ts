@@ -103,6 +103,16 @@ describe('twin-verdicts', () => {
   });
 });
 
+describe('withdrawn-bill', () => {
+  it('flags a withdrawn bill whose note does not name the withdrawal', () => {
+    const withdrawn = { 'Prop. 2024/25:1a': { skr: 'Skr. 2024/25:2' } };
+    const marked = promise('b', {
+      evidence: [{ ...prop, note: 'Regeringen drog tillbaka den (Skr. 2024/25:2).' }],
+    });
+    expect(ids(input([promise('a'), marked], { withdrawn }), 'withdrawn-bill')).toEqual(['a']);
+  });
+});
+
 describe('report', () => {
   it('drops excepted findings and caps the list', () => {
     const report = runRules([input([promise('a'), promise('b')])], {

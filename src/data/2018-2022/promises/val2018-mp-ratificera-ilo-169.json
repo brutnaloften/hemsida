@@ -17,14 +17,20 @@
   "committee": "KU",
   "keywords": ["ILO 169", "urfolk", "samer", "sameting"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2020 fram ett förslag om en konsultationsordning i frågor som rör det samiska folket och en ny version i oktober 2021. Riksdagen fattade beslut om förslaget i januari 2022. Dokumenten gäller den del av löftet som handlar om samernas inflytande.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om en konsultationsordning i frågor som rör det samiska folket, drog tillbaka det i mars 2021 och lade fram ett nytt i oktober 2021. Riksdagen fattade beslut om förslaget i januari 2022. Dokumenten gäller den del av löftet som handlar om samernas inflytande.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2020 fram ett förslag om en konsultationsordning i frågor som rör det samiska folket och en ny version i oktober 2021. Riksdagen fattade beslut om förslaget i januari 2022. Dokumenten gäller den del av löftet som handlar om samernas inflytande.",
         "date": "2026-12-23"
       }
     ]
@@ -46,7 +52,7 @@
       "date": "2020-12-17",
       "url": "https://data.riksdagen.se/dokument/H80364.html",
       "relevance": "partial",
-      "note": null
+      "note": "Regeringen drog tillbaka propositionen i mars 2021 (Skr. 2020/21:164). Den ersattes av Prop. 2021/22:19."
     },
     {
       "kind": "prop",

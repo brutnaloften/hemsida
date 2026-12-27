@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
 import { renderReport, runRules, type InvariantInput } from './lib/invariants.ts';
+import { withdrawnPropsSchema } from './lib/withdrawn-props.ts';
 import { loadJson, writeJsonAtomic } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
 import {
@@ -57,6 +58,7 @@ const exceptions = optional(
   z.record(z.string(), z.string()),
   {},
 );
+const withdrawn = optional('tools/withdrawn-props.json', withdrawnPropsSchema, {});
 const judged = judgedPairLabels(outDir);
 const NONE_FILE = 'tools/invariant-judged-none.json';
 const committedNone = optional(NONE_FILE, z.array(z.string()), []);
@@ -99,6 +101,7 @@ const inputs: InvariantInput[] = terms.map((term) => {
     today,
     promises,
     ruledOut,
+    withdrawn,
     ...(store && {
       sfs: { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
     }),
