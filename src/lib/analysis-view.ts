@@ -160,7 +160,7 @@ export const IDEOLOGY_LABELS: Record<(typeof IDEOLOGIES)[number], string> = {
 
 /**
  * What to show per tradition, in the fixed order: its reading, or the quieter note that it is
- * divided (`divided`). The traditions with neither are named by `unconnectedLine`.
+ * divided (`divided`). The traditions with neither are named by `noReadingLine`.
  */
 export function ideologyReadings(
   ideology: Ideology,
@@ -178,7 +178,7 @@ export function ideologyReadings(
  * The one line that names every tradition with neither a reading nor a note, so that all four are
  * accounted for (hemsida-mu5g). Computed, never stored. Undefined when none is missing.
  */
-export function unconnectedLine(ideology: Ideology): string | undefined {
+export function noReadingLine(ideology: Ideology): string | undefined {
   const shown = new Set(ideologyReadings(ideology).map((r) => r.key));
   const names = IDEOLOGIES.filter((k) => !shown.has(k)).map((k) =>
     IDEOLOGY_LABELS[k].toLowerCase(),
@@ -186,7 +186,7 @@ export function unconnectedLine(ideology: Ideology): string | undefined {
   const last = names.pop();
   if (last === undefined) return undefined;
   const list = names.length === 0 ? last : `${names.join(', ')} och ${last}`;
-  return `Ingen tydlig koppling till löftet: ${list}.`;
+  return `Vi har ingen läsning för ${list}.`;
 }
 
 export { IDEOLOGIES };

@@ -379,7 +379,7 @@ net change from when the promise was made first.
 All four traditions are accounted for wherever the section shows. A tradition that is divided on
 the promise may have a short note in `ideology.divided.<tradition>`, shown quieter in its place.
 Every other tradition without a reading (no connection, reading or note screened out, writer
-failure) is named in one computed line at the end, "Ingen tydlig koppling till löftet: …", which is
+failure) is named in one computed line at the end, "Vi har ingen läsning för …", which is
 never stored. A promise with no reading and no note has no section. The notes are written and
 screened by `tools/lib/analysis/divided.ts`; a dropped note is rewritten once.
 `write-analysis --notes-only` adds them to a current analysis without touching anything else.

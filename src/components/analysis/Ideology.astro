@@ -4,7 +4,7 @@
  * note that it is divided, then one line naming the rest (hemsida-mu5g).
  */
 import type { Ideology } from '@/schema/analysis';
-import { ideologyReadings, unconnectedLine } from '@/lib/analysis-view';
+import { ideologyReadings, noReadingLine } from '@/lib/analysis-view';
 import SectionHeading from './SectionHeading.astro';
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
   class?: string;
 }
 const { ideology, class: className } = Astro.props;
-const unconnected = unconnectedLine(ideology);
+const noReading = noReadingLine(ideology);
 ---
 
 <section class={className} aria-labelledby="ideologiska-perspektiv">
@@ -33,5 +33,5 @@ const unconnected = unconnectedLine(ideology);
       ))
     }
   </dl>
-  {unconnected && <p class="mt-4 text-sm text-muted-foreground">{unconnected}</p>}
+  {noReading && <p class="mt-4 text-sm text-muted-foreground">{noReading}</p>}
 </section>

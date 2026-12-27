@@ -8,7 +8,7 @@ import {
   effectsLead,
   firstSentence,
   ideologyReadings,
-  unconnectedLine,
+  noReadingLine,
   linkCardSummary,
   perspectivePairs,
 } from '@/lib/analysis-view';
@@ -109,16 +109,12 @@ describe('ideologyReadings', () => {
       ['Liberalism', true],
       ['Ekologism', false],
     ]);
-    expect(unconnectedLine(ideology)).toBe(
-      'Ingen tydlig koppling till löftet: konservatism och socialism.',
-    );
-    expect(unconnectedLine({ by: 'ai', liberalism: text })).toBe(
-      'Ingen tydlig koppling till löftet: konservatism, socialism och ekologism.',
+    expect(noReadingLine(ideology)).toBe('Vi har ingen läsning för konservatism och socialism.');
+    expect(noReadingLine({ by: 'ai', liberalism: text })).toBe(
+      'Vi har ingen läsning för konservatism, socialism och ekologism.',
     );
     const all = { conservatism: text, socialism: text, ecologism: text };
-    expect(unconnectedLine({ by: 'ai', ...all })).toBe(
-      'Ingen tydlig koppling till löftet: liberalism.',
-    );
-    expect(unconnectedLine({ by: 'ai', liberalism: text, ...all })).toBeUndefined();
+    expect(noReadingLine({ by: 'ai', ...all })).toBe('Vi har ingen läsning för liberalism.');
+    expect(noReadingLine({ by: 'ai', liberalism: text, ...all })).toBeUndefined();
   });
 });
