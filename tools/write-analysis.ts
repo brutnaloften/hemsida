@@ -4,9 +4,10 @@
  *
  *   node --experimental-strip-types tools/write-analysis.ts --ids <id,id,...> | --ids-file f.json
  *     [--term 2026-2030] [--sections meaning,perspectives,effects,ideology,progress]
- *     [--model claude-sonnet-5-5] [--judge claude|api|fake] [--ci-api-billing] [--concurrency 3]
- *     [--force] [--stale-only] [--dry-run] [--max-cost 10] [--report tools/out/analysis-report.json]
- *     [--summary-out <file>] [--prompts-dir <dir>] [--root <dir>] [--offline]
+ *     [--model claude-sonnet-5-5] [--screen-model claude-haiku-5-5] [--judge claude|api|fake]
+ *     [--ci-api-billing] [--concurrency 3] [--force] [--stale-only] [--dry-run] [--max-cost 10]
+ *     [--report tools/out/analysis-report.json] [--summary-out <file>] [--prompts-dir <dir>]
+ *     [--root <dir>] [--offline]
  *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
  *     [--doc-text-dir tools/out/document-text] [--allow-missing-text]
  *
@@ -29,6 +30,11 @@
  * twice for the overview and the short progress call). Perspectives
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
+ *
+ * Ideology readings that pass the checks go through one more, cheap call (--screen-model, default
+ * Haiku; tools/lib/analysis/ideology-screen.ts) that drops stretched readings: a tradition without a
+ * direct stake in the promise, or a generic argument (often the negative perspective's) dressed in a
+ * tradition's name. It can only drop readings; its cost counts against --max-cost like the others.
  *
  * The progress call is made only for a promise the page can show lists for (hemsida-144y): an
  * `in_progress` or `partially_fulfilled` promise with a decided document (law, Riksdag decision,
@@ -75,6 +81,15 @@ import {
   type DocumentMaterial,
 } from './lib/analysis/material.ts';
 import {
+  applyScreen,
+  DEFAULT_SCREEN_MODEL,
+  IDEOLOGY_SCREEN_INSTRUCTIONS,
+  ideologyScreenJudge,
+  renderScreenPrompt,
+  screenProblems,
+  unflattenScreen,
+} from './lib/analysis/ideology-screen.ts';
+import {
   overviewJudge,
   overviewProblems,
   OVERVIEW_INSTRUCTIONS,
@@ -118,6 +133,7 @@ import {
   agreementName,
   AGREEMENT_OUTCOME_PHRASES,
   analysisSchema,
+  IDEOLOGIES,
   isCurrent,
   isRiksdagEvidence,
   progressCiteId,
@@ -146,6 +162,8 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2026-2030' },
     sections: { type: 'string', default: SECTIONS.join(',') },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
+    /** The cheap model for the ideology screen (a second, independent check). */
+    'screen-model': { type: 'string', default: DEFAULT_SCREEN_MODEL },
     judge: { type: 'string', default: 'claude' },
     concurrency: { type: 'string', default: '3' },
     force: { type: 'boolean', default: false },
@@ -362,7 +380,7 @@ async function buildContext(
 }
 
 interface CallReport {
-  call: 'perspectives' | 'overview' | 'progress';
+  call: 'perspectives' | 'overview' | 'progress' | 'ideology_screen';
   status: 'ok' | 'empty' | 'failed' | 'dry_run';
   attempts: number;
   tokens: number;
@@ -407,11 +425,19 @@ const factories = {
   perspectives: perspectivesJudge,
   overview: overviewJudge,
   progress: progressJudge,
+  ideology_screen: ideologyScreenJudge,
 };
 const judges = {
   perspectives: perspectivesJudge.judgeFor(...judgeOpts),
   overview: overviewJudge.judgeFor(...judgeOpts),
   progress: progressJudge.judgeFor(...judgeOpts),
+  screen: ideologyScreenJudge.judgeFor(
+    values.judge!,
+    values['screen-model']!,
+    values['dry-run']!,
+    process.env,
+    { ciApiBilling: values['ci-api-billing']! },
+  ),
 };
 
 /** Thrown before a model call that the run's --max-cost cannot afford; the promise is skipped. */
@@ -426,7 +452,8 @@ const spentById = new Map<string, number>();
  */
 function estimateCallUsd(call: CallReport['call'], instructions: string, prompt: string): number {
   try {
-    return factories[call].estimateCostUsd(instructions, { prompt }, values.model!);
+    const model = call === 'ideology_screen' ? values['screen-model']! : values.model!;
+    return factories[call].estimateCostUsd(instructions, { prompt }, model);
   } catch {
     return 0;
   }
@@ -598,7 +625,10 @@ async function run(id: string): Promise<ItemReport> {
         lastProblems = overviewProblems(raw, ctx).filter((x) => sections.has(x.section));
         return lastProblems.map((x) => `${x.section}: ${x.problem}`);
       },
-      (raw) => raw.meaning.text === '' && raw.effects.doc === '' && raw.ideology.liberalism === '',
+      (raw) =>
+        raw.meaning.text === '' &&
+        raw.effects.doc === '' &&
+        Object.values(raw.ideology).every((t) => t === ''),
       // A third attempt: the starting-point rule often needs two rounds of rewording.
       3,
     );
@@ -657,6 +687,45 @@ async function run(id: string): Promise<ItemReport> {
       effects: sections.has('effects') ? fresh.effects : kept('effects'),
       ideology: sections.has('ideology') ? fresh.ideology : kept('ideology'),
     };
+    // The second check on fresh ideology readings, after perspectives so it can spot recycling.
+    if (sections.has('ideology') && candidate.ideology) {
+      const ideology = candidate.ideology;
+      const r = await checkedCall(
+        'ideology_screen',
+        id,
+        judges.screen,
+        IDEOLOGY_SCREEN_INSTRUCTIONS,
+        renderScreenPrompt({
+          title: p.title,
+          description: p.description,
+          meaning: candidate.meaning?.text,
+          perspectives: candidate.perspectives,
+          ideology,
+        }),
+        unflattenScreen,
+        (raw) => screenProblems(raw, ideology),
+        () => false,
+      );
+      if (r.output) {
+        r.report.notes = r.output.notes;
+        r.report.warnings = IDEOLOGIES.filter((k) => r.output![k].verdict === 'drop').map(
+          (k) => `dropped ${k}: ${r.output![k].reason}`,
+        );
+      }
+      calls.push(r.report);
+      report.tokens += r.report.tokens;
+      report.cost_usd += r.report.cost_usd ?? 0;
+      // A screen that failed (transport or schema error) drops only the fresh readings: silence
+      // over a possibly stretched reading, while the other sections already paid for are kept.
+      // Otherwise only a clear "keep" on the last attempt keeps a reading; an unclear verdict
+      // after the retry drops that reading alone.
+      if (r.report.error !== undefined) {
+        r.report.warnings.push('screen failed; ideology readings dropped');
+        candidate.ideology = undefined;
+      } else {
+        candidate.ideology = r.output ? applyScreen(ideology, r.output) : undefined;
+      }
+    }
     const present = Object.entries(candidate).filter(([, v]) => v !== undefined);
     if (candidate.meaning || candidate.perspectives) {
       rawJson.analysis = analysisSchema.parse({

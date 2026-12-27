@@ -7,6 +7,7 @@ import {
   analysisState,
   effectsLead,
   firstSentence,
+  ideologyReadings,
   linkCardSummary,
   perspectivePairs,
 } from '@/lib/analysis-view';
@@ -88,5 +89,14 @@ describe('small helpers', () => {
     expect(analysisTitle(['Centerpartiet'], 'Sänk elskatten')).toBe(
       'Analys: Sänk elskatten – Centerpartiet – Brutna Löften',
     );
+  });
+});
+
+describe('ideologyReadings', () => {
+  it('shows only the readings that exist, in the fixed order', () => {
+    const text = 'En läsning som är tillräckligt lång för att klara schemat och visas på sidan.';
+    expect(
+      ideologyReadings({ by: 'ai', ecologism: text, liberalism: text }).map((r) => r.label),
+    ).toEqual(['Liberalism', 'Ekologism']);
   });
 });
