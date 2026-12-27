@@ -20,15 +20,21 @@
   "committee": "AU",
   "keywords": ["integrationspolitik", "målstruktur", "integration", "anpassning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå ett nytt integrationspolitiskt mål med indikatorer. I april 2024 föreslog regeringen i vårändringsbudgeten att riksdagen skulle godkänna målet för integrationspolitiken, och riksdagen fattade beslut om budgeten i juni 2024. Utredningen lämnade i juni 2024 en rapport med fem delmål: ekonomisk, språklig, utbildningsmässig, demokratisk och social integration. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen föreslog i april 2024 ett nytt mål för integrationspolitiken, enligt vilket politiken ska bidra till social, kulturell, ekonomisk, språklig och demokratisk integration. Riksdagen godkände målet i juni 2024. En utredare, som fick sitt uppdrag i juni 2023, lämnade i juni 2024 förslag om fem delmål.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå ett nytt integrationspolitiskt mål med indikatorer. I april 2024 föreslog regeringen i vårändringsbudgeten att riksdagen skulle godkänna målet för integrationspolitiken, och riksdagen fattade beslut om budgeten i juni 2024. Utredningen lämnade i juni 2024 en rapport med fem delmål: ekonomisk, språklig, utbildningsmässig, demokratisk och social integration. Dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -50,8 +56,8 @@
       "title": "Vårändringsbudget för 2024",
       "date": "2024-04-15",
       "url": "https://data.riksdagen.se/dokument/HB0399.html",
-      "relevance": "partial",
-      "note": null
+      "relevance": "full",
+      "note": "Vårändringsbudgeten innehåller förslaget till nytt mål för integrationspolitiken (avsnitt 5.13)."
     },
     {
       "kind": "bet",
@@ -60,8 +66,8 @@
       "title": "Vårändringsbudget för 2024",
       "date": "2024-05-31",
       "url": "https://data.riksdagen.se/dokument/HB01FiU21.html",
-      "relevance": "partial",
-      "note": null
+      "relevance": "full",
+      "note": "Riksdagen godkände i en egen punkt det nya målet för integrationspolitiken, som nämner social, kulturell, ekonomisk, språklig och demokratisk integration."
     },
     {
       "kind": "sou",

@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juli 2026 fram en proposition om personalförsörjning av det civila försvaret. Den ger tydligare regler om krigsplacering och kräver att vissa aktörer har en bemannad krigsorganisation. Dokumentet gäller bara en del av löftet, nämligen personal i det civila försvaret i stort.",
+    "reasoning": "Regeringen lade i juli 2026 fram en proposition om personalförsörjning av det civila försvaret. Den ger tydligare regler om krigsplacering och kräver att vissa aktörer har en bemannad krigsorganisation. Dokumentet gäller bara en del av löftet, nämligen personal i det civila försvaret i stort. Förslaget antogs efter valet 2026, av den nya riksdagen.",
     "date": "2026-11-24",
     "history": [
       {
@@ -39,6 +39,16 @@
       "url": "https://data.riksdagen.se/dokument/HD03302.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01FöU3",
+      "designation": "Bet. 2026/27:FöU3",
+      "title": "En modern personalförsörjning av det civila försvaret",
+      "date": "2026-11-11",
+      "url": "https://data.riksdagen.se/dokument/HE01FöU3.html",
+      "relevance": "partial",
+      "note": "Riksdagen som valdes 2026 antog lagförslagen."
     }
   ]
 }

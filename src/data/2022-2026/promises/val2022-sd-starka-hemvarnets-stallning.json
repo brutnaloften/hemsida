@@ -17,15 +17,21 @@
   "committee": "FöU",
   "keywords": ["Hemvärnet", "frivilligorganisationer"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i oktober 2024 fram propositionen Totalförsvaret 2025–2030, där målsättningen är att Hemvärnet ska omfatta 26 000 personer år 2030, mot omkring 22 000 i dag fördelade på 40 bataljoner. Det gäller Hemvärnets storlek och täcker en del av löftet.",
-    "date": "2026-11-25",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2024 fram propositionen Totalförsvaret 2025–2030, där målsättningen är att Hemvärnet ska omfatta 26 000 personer år 2030, mot omkring 22 000 i dag fördelade på 40 bataljoner. Det gäller Hemvärnets storlek och täcker en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -47,6 +53,15 @@
       "url": "https://data.riksdagen.se/dokument/HC0334.html",
       "relevance": "partial",
       "note": "Målsättningen är att Hemvärnet ska omfatta 26 000 personer år 2030."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FöU2",
+      "designation": "Bet. 2024/25:FöU2",
+      "title": "Totalförsvaret 2025–2030",
+      "date": "2024-12-16",
+      "url": "https://data.riksdagen.se/dokument/HC01FöU2.html",
+      "relevance": "partial"
     }
   ]
 }

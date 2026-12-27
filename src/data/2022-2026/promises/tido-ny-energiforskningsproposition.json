@@ -15,7 +15,7 @@
     "L": "government",
     "SD": "support"
   },
-  "type": "legislative",
+  "type": "other_action",
   "area": "Energi",
   "committee": "NU",
   "keywords": [
@@ -26,15 +26,21 @@
     "forskningspolitik"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2024 fram en energiforskningsproposition med nya mål och ny inriktning för energiforskningen, anpassade till den nya energipolitiken. I mars 2025 biföll riksdagen förslaget i ett beslut. Dokumenten täcker hela löftet, bland annat omläggningen av energiforskningen för alla fossilfria energislag.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen lade i december 2024 fram en energiforskningsproposition med ett nytt övergripande mål och ett nytt resultatmål för forskning och innovation på energiområdet. Riksdagen godkände målen i mars 2025. Därmed har den utlovade propositionen lagts fram.",
+    "date": "2026-12-27",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2024 fram en energiforskningsproposition med nya mål och ny inriktning för energiforskningen, anpassade till den nya energipolitiken. I mars 2025 biföll riksdagen förslaget i ett beslut. Dokumenten täcker hela löftet, bland annat omläggningen av energiforskningen för alla fossilfria energislag.",
+        "date": "2026-11-11"
       }
     ]
   },

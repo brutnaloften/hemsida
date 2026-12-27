@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i juni 2025 ändringar i regeringsformen för att stärka den konstitutionella beredskapen, så att riksdagen och regeringen får bättre förutsättningar att fatta nödvändiga beslut i krig och andra svåra kriser. Förslagen gäller statsledningens beslutsförmåga och täcker en del av löftet.",
+    "reasoning": "Regeringen föreslog i juni 2025 ändringar i regeringsformen för att stärka den konstitutionella beredskapen, så att riksdagen och regeringen får bättre förutsättningar att fatta nödvändiga beslut i krig och andra svåra kriser. Förslagen gäller statsledningens beslutsförmåga och täcker en del av löftet. Riksdagen antog ändringarna som vilande före valet 2026 och slutligt efter valet.",
     "date": "2026-11-25",
     "history": [
       {
@@ -47,6 +47,26 @@
       "url": "https://data.riksdagen.se/dokument/HC03155.html",
       "relevance": "partial",
       "note": "Föreslår ändringar i regeringsformen som ger riksdagen och regeringen bättre förutsättningar att fullgöra sina uppgifter i krig och svåra kriser."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU8",
+      "designation": "Bet. 2025/26:KU8",
+      "title": "Stärkt konstitutionell beredskap",
+      "date": "2025-11-14",
+      "url": "https://data.riksdagen.se/dokument/HD01KU8.html",
+      "relevance": "partial",
+      "note": "Riksdagen antog förslagen som vilande."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01KU6",
+      "designation": "Bet. 2026/27:KU6",
+      "title": "Stärkt konstitutionell beredskap (vilande grundlagsförslag m.m.)",
+      "date": "2026-11-05",
+      "url": "https://data.riksdagen.se/dokument/HE01KU6.html",
+      "relevance": "partial",
+      "note": "Riksdagen antog slutligt det vilande grundlagsförslaget."
     }
   ]
 }

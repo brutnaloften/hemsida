@@ -12,6 +12,8 @@ const dataRoot = fileURLToPath(new URL('.', import.meta.url));
  */
 const ALLOWED = new Set([
   'januari-miljostyrande-start-och-landningsavgifter',
+  'tido-ny-energiforskningsproposition',
+  'tido-reformerad-malstruktur-integrationspolitiken',
   'tido-nationell-strategi-psykisk-halsa-suicidprevention',
   'val2022-l-sverige-gar-med-i-nato',
   'val2022-s-mediestod-for-lokal-nyhetsformedling',
