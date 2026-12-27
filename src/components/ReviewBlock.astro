@@ -12,12 +12,12 @@ interface Props {
   verdict: PromiseRecord['verdict'];
   ai: boolean;
   /** A swept verdict whose reasoning a model wrote. */
-  aiText: boolean;
+  reasoningByAi: boolean;
   evidence: PromiseRecord['evidence'];
   reviews: ReviewRecord[];
   historyHref: string | undefined;
 }
-const { verdict, ai, aiText, evidence, reviews, historyHref } = Astro.props;
+const { verdict, ai, reasoningByAi, evidence, reviews, historyHref } = Astro.props;
 // `expired` is written by the rule-based term-end sweep, not judged by a model (docs/data-model.md).
 const swept = verdict.value === 'expired';
 const assessed = verdict.value !== 'unassessed';
@@ -41,9 +41,9 @@ const heading = 'mt-4 font-semibold';
           <dt class="text-muted-foreground">Satt av</dt>
           <dd>
             {swept
-              ? aiText
+              ? reasoningByAi
                 ? 'Regelbaserad genomgång när mandatperioden tog slut. En AI-modell (Claude) har skrivit motiveringen.'
-                : 'Regelbaserad genomgång när mandatperioden tog slut'
+                : 'Regelbaserad genomgång när mandatperioden tog slut.'
               : ai
                 ? 'En AI-modell (Claude)'
                 : verdict.assessedBy === 'human'

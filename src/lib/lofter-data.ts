@@ -26,7 +26,6 @@ export async function getLofterData(term: string) {
       const latest =
         entries.length > 0 ? entries.reduce((a, b) => (b.date > a.date ? b : a)) : undefined;
       if (latest) agreementIds.add(latest.source);
-      const aiTag = aiTagKind(p.verdict);
       return {
         id: p.id,
         title: p.title,
@@ -34,7 +33,7 @@ export async function getLofterData(term: string) {
         parties: p.parties,
         verdict: p.verdict.value,
         ...(p.source.page !== undefined && { page: p.source.page }),
-        ...(aiTag && { aiTag }),
+        ...(aiTagKind(p.verdict) === 'verdict' && { aiTag: true as const }),
         ...(latest?.outcome && { outcome: latest.outcome }),
         text: [p.description, p.keywords.join(' '), p.committee ?? '', TYPE_LABELS[p.type]]
           .filter(Boolean)

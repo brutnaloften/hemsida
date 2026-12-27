@@ -1,5 +1,5 @@
 import { AgreementBadge } from '@/components/ui/agreement-badge';
-import { AiTag, type AiTagKind } from '@/components/ui/ai-tag';
+import { AiTag } from '@/components/ui/ai-tag';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import type { AgreementOutcome, VERDICTS } from '@/schema/promise';
 
@@ -11,7 +11,7 @@ interface Props {
   /** Page of the source document. */
   page?: number;
   verdict: (typeof VERDICTS)[number];
-  aiTag?: AiTagKind;
+  aiTag?: boolean;
   outcome?: AgreementOutcome;
   /** The agreement `outcome` refers to; without it no agreement badge is shown. */
   agreement?: { shortTitle?: string; title: string };
@@ -56,7 +56,7 @@ export function PromiseRow({
           {agreement && outcome && <AgreementBadge outcome={outcome} source={agreement} />}
           <VerdictBadge verdict={verdict} />
         </span>
-        {aiTag && <AiTag kind={aiTag} className="relative z-10" />}
+        {aiTag && <AiTag className="relative z-10" />}
       </span>
     </li>
   );

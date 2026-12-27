@@ -114,8 +114,8 @@ export interface PartyRow {
   title: string;
   area: string;
   verdict: PromiseRecord['verdict']['value'];
-  /** What the AI tag on the row marks (see aiTagKind); left out when there is no tag. */
-  aiTag?: 'verdict' | 'text';
+  /** A model set the verdict (see aiTagKind); left out otherwise. */
+  aiTag?: true;
   /** Page in the source document. */
   page?: number;
   /** Outcome in the (first) agreement the party stands behind. */

@@ -4,6 +4,8 @@ import Footer from '../components/Footer.astro';
 import PeriodBar from '../components/PeriodBar.astro';
 import {
   AI_TAG_WARNING,
+  AI_REASONING_WARNING,
+  AI_REASONING_WARNING_ID,
   AI_TEXT_WARNING,
   AI_TEXT_WARNING_ID,
   AI_WARNING_ID,
@@ -40,10 +42,13 @@ interface Props {
   noindex?: boolean;
   /** Renders the popup for AI tags on model-written texts (`<AiTag kind="text" />`). */
   aiText?: boolean;
+  /** Renders the popup for AI tags on swept verdicts (`<AiTag kind="reasoning" />`). */
+  aiReasoning?: boolean;
 }
 
 const {
   aiText = false,
+  aiReasoning = false,
   canonical = new URL(Astro.url.pathname, Astro.site).href,
   feed,
   image,
@@ -144,6 +149,18 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     >
       {AI_TAG_WARNING}
     </div>
+    {
+      aiReasoning && (
+        <div
+          id={AI_REASONING_WARNING_ID}
+          role="tooltip"
+          hidden
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+        >
+          {AI_REASONING_WARNING}
+        </div>
+      )
+    }
     {
       aiText && (
         <div

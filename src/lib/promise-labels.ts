@@ -80,15 +80,16 @@ export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
 /**
  * What the AI tag next to a verdict marks, if anything. `expired` ("Löpt ut") is set by the
  * rule-based term-end sweep (although it records `assessedBy: 'ai'`), so there the tag can only mark
- * a model-written reasoning, which the sweep keeps, not the verdict.
+ * a model-written reasoning, which the sweep keeps, not the verdict. List rows show no reasoning, so
+ * they tag only `verdict`.
  */
 export function aiTagKind(v: {
   value: (typeof VERDICTS)[number];
   assessedBy?: 'ai' | 'human' | undefined;
   reasoning: string;
-}): 'verdict' | 'text' | undefined {
+}): 'verdict' | 'reasoning' | undefined {
   if (v.assessedBy !== 'ai') return undefined;
   if (v.value !== 'expired') return 'verdict';
   const reasoning = v.reasoning.trim();
-  return reasoning === '' || reasoning === EXPIRED_FALLBACK ? undefined : 'text';
+  return reasoning === '' || reasoning === EXPIRED_FALLBACK ? undefined : 'reasoning';
 }

@@ -51,13 +51,12 @@ const toRow =
   (other: boolean) =>
   (p: (typeof all)[number]): PartyRow => {
     const outcome = agreement ? agreementEntry(p.evidence, agreement.source.id) : undefined;
-    const aiTag = aiTagKind(p.verdict);
     return {
       id: p.id,
       title: p.title,
       area: p.area,
       verdict: p.verdict.value,
-      ...(aiTag && { aiTag }),
+      ...(aiTagKind(p.verdict) === 'verdict' && { aiTag: true as const }),
       ...(p.source.page !== undefined && { page: p.source.page }),
       ...(outcome && { outcome }),
       ...(other && { other: true as const }),
@@ -84,7 +83,6 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 ---
 
 <Layout
-  aiText
   title={`${name} ${term} – Brutna Löften`}
   description={partyDescription(party, term, rows.map((r) => r.verdict))}
   jsonLd={[

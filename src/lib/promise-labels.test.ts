@@ -45,8 +45,8 @@ describe('aiTagKind', () => {
     expect(aiTagKind({ ...v, value: 'fulfilled', reasoning: 'x' })).toBe('verdict');
   });
 
-  it('tags only the text of a swept verdict, and only when a model wrote it', () => {
-    expect(aiTagKind({ ...v, reasoning: 'Riksdagen beslutade om en del.' })).toBe('text');
+  it('tags only the reasoning of a swept verdict, and only when a model wrote it', () => {
+    expect(aiTagKind({ ...v, reasoning: 'Riksdagen beslutade om en del.' })).toBe('reasoning');
     expect(aiTagKind({ ...v, reasoning: EXPIRED_FALLBACK })).toBeUndefined();
   });
 
