@@ -488,7 +488,8 @@ async function resolveRiksdagRef(
     rm: doc.rm,
     beteckning: doc.beteckning,
     titel: doc.titel,
-    datum: doc.datum,
+    // The status API answers "YYYY-MM-DD 00:00:00"; evidence dates are day only, as at ingest.
+    datum: doc.datum.slice(0, 10),
     url: doc.dokument_url_html,
     text: text.slice(0, 600),
   };
