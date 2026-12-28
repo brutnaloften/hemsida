@@ -14,8 +14,8 @@
  *    superseded by a follow-up.
  *
  * Nothing here is personal data in clear: IPs arrive as a keyed, daily-rotated HMAC, tokens as a
- * hash, submissions as a hash. Counters, used-token and duplicate entries are deleted after two
- * days by the alarm; reply records and the index after `REPLY_RECORD_DAYS`.
+ * hash, submissions as a hash. Counters, used-token and duplicate entries are deleted within three
+ * days by the alarm (they are kept for two, and the alarm runs once a day); reply records and the index after `REPLY_RECORD_DAYS`.
  *
  * `SubmissionStoreLogic` is pure over a minimal key-value interface (the Durable Object storage
  * API matches it), so the tests run it on a `Map`. A Durable Object runs one request at a time

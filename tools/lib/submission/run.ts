@@ -400,7 +400,8 @@ async function runEvidenceFlow(
     return {
       ...base,
       action: 'reject',
-      reject_reason: 'source_not_accepted',
+      // A line already turned away above for being known makes this a mix of reasons.
+      reject_reason: reasons.length ? 'source_not_accepted' : resolved.reason,
       reasons: [...reasons, ...resolved.problems],
       spend: spendOf(deps),
     };
@@ -680,7 +681,7 @@ async function runPromiseFlow(
     return {
       ...base,
       action: 'reject',
-      reject_reason: 'source_not_accepted',
+      reject_reason: resolved.reason,
       reasons: resolved.problems,
       spend: spendOf(deps),
     };

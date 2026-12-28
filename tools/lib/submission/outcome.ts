@@ -22,7 +22,12 @@
  * file against the PR branch's current HEAD — `no_change` when identical, `revised` otherwise.
  */
 import { z } from 'zod';
-import { renderOutcomeMarker, type OutcomeMarker, type OutcomeReason } from './outcome-marker.ts';
+import {
+  renderOutcomeMarker,
+  SOURCE_REJECT_REASONS,
+  type OutcomeMarker,
+  type OutcomeReason,
+} from './outcome-marker.ts';
 import { escapeHtml } from './untrusted.ts';
 
 export const SUBMISSION_TYPES = ['evidence', 'promise'] as const;
@@ -47,7 +52,7 @@ export const SUBMISSION_REJECT_REASONS = [
   'invalid_submission',
   'promise_not_found',
   'already_known',
-  'source_not_accepted',
+  ...SOURCE_REJECT_REASONS,
   'evidence_not_supported',
   'promise_not_drafted',
   'review_not_confirmed',

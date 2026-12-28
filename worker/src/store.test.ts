@@ -91,4 +91,17 @@ describe('SubmissionStoreLogic', () => {
     expect([...kv.map.keys()]).toEqual([]);
     expect(await logic.getReplyRecord('k', T0 + REPLY_RECORD_DAYS * DAY)).toBeNull();
   });
+
+  // The privacy page promises deletion within three days, with the alarm running once a day.
+  it('keeps no counter or hash for three days, whenever the daily alarm falls', async () => {
+    for (const offset of [0, DAY / 2, DAY - 1]) {
+      const { kv, logic } = store();
+      const at = Date.UTC(2026, 9, 1) + offset;
+      await logic.reserve({ nowMs: at, ipHash: 'h', turnstileHash: 't', dupHash: 'd', limits });
+      for (const alarm of [at + DAY - 1, at + 2 * DAY - 1, at + 3 * DAY - 1]) {
+        await logic.purge(alarm);
+      }
+      expect([...kv.map.keys()]).toEqual([]);
+    }
+  });
 });

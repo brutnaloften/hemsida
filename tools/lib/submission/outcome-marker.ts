@@ -40,6 +40,30 @@
 
 export const OUTCOME_MARKER_VERSION = 'v1';
 
+/**
+ * Why `./sources.ts` accepted none of a submission's source lines, one code per case, so a reader
+ * can name the actual problem (hemsida-fngu.19).
+ */
+export const SOURCE_REJECT_REASONS = [
+  'document_not_found',
+  'document_fetch_failed',
+  'document_type_motion',
+  'document_type_skrivelse',
+  'document_type_law',
+  'document_type_other',
+  'document_no_text',
+  'not_riksdag_document',
+  'source_unknown',
+  'source_wrong_kind',
+  'source_old_term',
+  'source_fetch_failed',
+  'source_is_riksdag_document',
+  /** Lines refused for different reasons. It is also what markers written before the codes above
+   * say for every case, so it stays readable. */
+  'source_not_accepted',
+] as const;
+export type SourceRejectReason = (typeof SOURCE_REJECT_REASONS)[number];
+
 /** What a reader tells the visitor, coarse on purpose (one Swedish sentence each). */
 export const OUTCOME_STATES = [
   /** A PR exists (or is being merged) -- "Förslag finns". */
@@ -60,7 +84,7 @@ export const OUTCOME_REASONS = [
   'invalid_submission',
   'promise_not_found',
   'already_known',
-  'source_not_accepted',
+  ...SOURCE_REJECT_REASONS,
   'evidence_not_supported',
   'promise_not_drafted',
   'review_not_confirmed',

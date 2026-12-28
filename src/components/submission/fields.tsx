@@ -51,8 +51,9 @@ export function DocumentList({
     <fieldset className="space-y-2">
       <legend className="text-sm font-medium">Dokument från riksdagen</legend>
       <p id={`${id}-help`} className="text-xs text-muted-foreground">
-        Klistra in en länk från riksdagen.se eller ett dokument-id, till exempel HB03167. Vi kan
-        bara använda direktiv, utredningar, propositioner och betänkanden som belägg.
+        Klistra in en länk från riksdagen.se eller ett dokument-id, till exempel HB03167. Som belägg
+        kan du skicka in kommittédirektiv, utredningar (SOU och Ds), propositioner och betänkanden.
+        Motioner, skrivelser och lagar går inte att skicka in.
       </p>
       {values.map((value, i) => {
         const problem = showProblems || value.length > 8 ? documentProblem(value) : null;

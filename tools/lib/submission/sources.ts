@@ -53,6 +53,7 @@ import { createTextFetcher } from '../riksdag-text.ts';
 import { isSkrivelse, type StoreDocument } from '../apply-links.ts';
 import { BARE_DOK_ID_RE } from './types.ts';
 import type { Submission, SourceRef } from './types.ts';
+import type { SourceRejectReason } from './outcome-marker.ts';
 
 /** Mirrors `PAIRABLE_KINDS` in `../data-review/retry-candidate.ts` (not exported there, and that
  * file is read-only for this bead): the only Riksdag document types a submission may cite as
@@ -84,11 +85,19 @@ export type ResolvedItem = ResolvedRiksdagItem | ResolvedSourceItem;
  * `items` are every ref that resolved; `problems` are Swedish sentences for every ref that did
  * not, kept even when other refs of the same submission DID resolve, so the final comment can say
  * which line failed and why (design S-1/S-9: this bead only produces structured results, the
- * rejection-memory check itself is the orchestration bead's job).
+ * rejection-memory check itself is the orchestration bead's job). `reason` is the code all of
+ * `problems` share, or `source_not_accepted` when they differ.
  */
 export type ResolvedSources =
   | { ok: true; items: ResolvedItem[]; problems: string[] }
-  | { ok: false; problems: string[] };
+  | { ok: false; problems: string[]; reason: SourceRejectReason };
+
+/** One source line turned away: the Swedish detail for the issue comment, and its code. */
+interface Refusal {
+  ok: false;
+  problem: string;
+  reason: SourceRejectReason;
+}
 
 export interface SourceResolutionDeps {
   /** Repo root: `src/data/sources/*.json` and `src/data/<term>/term.json` are read from here. */
@@ -380,35 +389,55 @@ function errMsg(err: unknown): string {
 // Riksdag refs (evidence submissions)
 // ---------------------------------------------------------------------------
 
-function rejectedDoktypReason(doktyp: string): string | null {
+const SKRIVELSE_REFUSAL: Refusal = {
+  ok: false,
+  reason: 'document_type_skrivelse',
+  problem: 'Skrivelser kan inte skickas in som belägg; de har en egen roll i bedömningen.',
+};
+
+function rejectedDoktyp(doktyp: string): Refusal | null {
   if (PAIRABLE_DOKTYPER.has(doktyp)) return null;
   switch (doktyp) {
     case 'sfs':
-      return (
-        'Lagar (SFS) räknas inte som ett enskilt belägg; de kopplas automatiskt till löften ' +
-        'via SFS-registret.'
-      );
+      return {
+        ok: false,
+        reason: 'document_type_law',
+        problem:
+          'Lagar (SFS) räknas inte som ett enskilt belägg; de kopplas automatiskt till löften ' +
+          'via SFS-registret.',
+      };
     case 'mot':
-      return 'Motioner kan inte skickas in som belägg; de har en egen roll i bedömningen.';
+      return {
+        ok: false,
+        reason: 'document_type_motion',
+        problem: 'Motioner kan inte skickas in som belägg; de har en egen roll i bedömningen.',
+      };
     case 'skr':
-      return 'Skrivelser kan inte skickas in som belägg; de har en egen roll i bedömningen.';
+      return SKRIVELSE_REFUSAL;
     default:
-      return (
-        `Dokumenttypen "${doktyp}" kan inte användas som belägg; vi använder bara ` +
-        'kommittédirektiv, utredningar (SOU/Ds), propositioner och betänkanden.'
-      );
+      return {
+        ok: false,
+        reason: 'document_type_other',
+        problem:
+          `Dokumenttypen "${doktyp}" kan inte användas som belägg; vi använder bara ` +
+          'kommittédirektiv, utredningar (SOU/Ds), propositioner och betänkanden.',
+      };
   }
 }
 
 async function resolveRiksdagRef(
   ref: Extract<SourceRef, { kind: 'riksdag' }>,
   deps: SourceResolutionDeps,
-): Promise<{ ok: true; item: ResolvedRiksdagItem } | { ok: false; problem: string }> {
+): Promise<{ ok: true; item: ResolvedRiksdagItem } | Refusal> {
   // Defense in depth: `ref.dokId` already passed `sourceRefSchema`'s own BARE_DOK_ID_RE check
   // upstream, but this function does not trust its caller -- `ref.dokId` ends up in a cache file
   // path (via `createTextFetcher`), so it is re-checked here too.
   if (!BARE_DOK_ID_RE.test(ref.dokId)) {
-    return { ok: false, problem: `"${ref.dokId}" är inte ett giltigt riksdagsdokument-id.` };
+    return {
+      ok: false,
+      reason: 'document_not_found',
+      problem: `"${ref.dokId}" är inte ett giltigt riksdagsdokument-id.`,
+    };
   }
   const client = createRiksdagClient({ fetch: deps.fetch, minIntervalMs: deps.minIntervalMs });
   let status: Awaited<ReturnType<typeof client.getDocumentStatus>>;
@@ -416,19 +445,28 @@ async function resolveRiksdagRef(
     status = await client.getDocumentStatus(ref.dokId);
   } catch (err) {
     if (err instanceof RiksdagHttpError && err.status === 404) {
-      return { ok: false, problem: `Riksdagens dokument-id "${ref.dokId}" kunde inte hittas.` };
+      return {
+        ok: false,
+        reason: 'document_not_found',
+        problem: `Riksdagens dokument-id "${ref.dokId}" kunde inte hittas.`,
+      };
     }
     return {
       ok: false,
+      reason: 'document_fetch_failed',
       problem: `Kunde inte hämta riksdagsdokumentet "${ref.dokId}": ${errMsg(err)}`,
     };
   }
   const doc = status.document;
   if (doc.dok_id === '') {
-    return { ok: false, problem: `Riksdagens dokument-id "${ref.dokId}" kunde inte hittas.` };
+    return {
+      ok: false,
+      reason: 'document_not_found',
+      problem: `Riksdagens dokument-id "${ref.dokId}" kunde inte hittas.`,
+    };
   }
-  const reason = rejectedDoktypReason(doc.doktyp);
-  if (reason) return { ok: false, problem: reason };
+  const refusal = rejectedDoktyp(doc.doktyp);
+  if (refusal) return refusal;
 
   const fetchText = createTextFetcher({
     cacheDir: deps.riksdagTextCacheDir,
@@ -439,6 +477,7 @@ async function resolveRiksdagRef(
   if (!text || text.trim() === '') {
     return {
       ok: false,
+      reason: 'document_no_text',
       problem: `Dokumentet "${ref.dokId}" (${doc.titel}) saknar text att granska mot.`,
     };
   }
@@ -454,16 +493,11 @@ async function resolveRiksdagRef(
     text: text.slice(0, 600),
   };
   // The Riksdag store files a regeringens skrivelse under doktyp `prop` (apply-links.ts's
-  // `isSkrivelse`), so `rejectedDoktypReason` above -- which only looks at the raw `doktyp` field
+  // `isSkrivelse`), so `rejectedDoktyp` above -- which only looks at the raw `doktyp` field
   // -- lets one through as an accepted `prop`. It has its own role in the verdict rules (never a
   // submittable belägg; it is added by hand for an other_action promise whose act is the
   // skrivelse itself) and must be rejected here, the same as an explicit `skr` dok_id.
-  if (isSkrivelse(storeDoc)) {
-    return {
-      ok: false,
-      problem: 'Skrivelser kan inte skickas in som belägg; de har en egen roll i bedömningen.',
-    };
-  }
+  if (isSkrivelse(storeDoc)) return SKRIVELSE_REFUSAL;
   return { ok: true, item: { kind: 'riksdag', ref, doc: storeDoc, text } };
 }
 
@@ -474,7 +508,7 @@ async function resolveRiksdagRef(
 async function fetchSourcePages(
   source: Source,
   deps: SourceResolutionDeps,
-): Promise<{ ok: true; pages: string[] } | { ok: false; problem: string }> {
+): Promise<{ ok: true; pages: string[] } | Refusal> {
   mkdirSync(deps.submissionCacheDir, { recursive: true });
   const cachePath = resolve(deps.submissionCacheDir, `${source.id}.txt`);
   if (existsSync(cachePath)) {
@@ -502,6 +536,7 @@ async function fetchSourcePages(
   if (!body) {
     return {
       ok: false,
+      reason: 'source_fetch_failed',
       problem: `Kunde inte hämta källans dokument "${source.title}": ${lastReason}`,
     };
   }
@@ -514,7 +549,11 @@ async function fetchSourcePages(
   try {
     rawPages = extract(pdfPath);
   } catch (err) {
-    return { ok: false, problem: `Kunde inte läsa PDF:en för "${source.title}": ${errMsg(err)}` };
+    return {
+      ok: false,
+      reason: 'source_fetch_failed',
+      problem: `Kunde inte läsa PDF:en för "${source.title}": ${errMsg(err)}`,
+    };
   } finally {
     try {
       unlinkSync(pdfPath);
@@ -532,17 +571,19 @@ async function resolveUrlRefAsSource(
   ref: Extract<SourceRef, { kind: 'url' }>,
   deps: SourceResolutionDeps,
   ctx: { sources: readonly Source[]; terms: readonly TermRecord[]; currentTerm: string },
-): Promise<{ ok: true; item: ResolvedSourceItem } | { ok: false; problem: string }> {
+): Promise<{ ok: true; item: ResolvedSourceItem } | Refusal> {
   const source = matchSource(ctx.sources, ref.url);
   if (!source) {
     return {
       ok: false,
+      reason: 'source_unknown',
       problem: `"${ref.url}" matchar ingen känd källa (valmanifest eller överenskommelse).`,
     };
   }
   if (source.kind !== 'manifesto' && source.kind !== 'government_agreement') {
     return {
       ok: false,
+      reason: 'source_wrong_kind',
       problem:
         `Källan "${source.title}" kan inte användas för ett nytt löfte (bara valmanifest och ` +
         'överenskommelser räknas).',
@@ -552,11 +593,12 @@ async function resolveUrlRefAsSource(
   if (sourceTerm !== ctx.currentTerm) {
     return {
       ok: false,
+      reason: 'source_old_term',
       problem: `Källan "${source.title}" hör inte till den pågående mandatperioden (${ctx.currentTerm}).`,
     };
   }
   const pages = await fetchSourcePages(source, deps);
-  if (!pages.ok) return { ok: false, problem: pages.problem };
+  if (!pages.ok) return pages;
   return { ok: true, item: { kind: 'source', ref, source, pages: pages.pages } };
 }
 
@@ -581,6 +623,11 @@ export async function resolveSources(
 ): Promise<ResolvedSources> {
   const items: ResolvedItem[] = [];
   const problems: string[] = [];
+  const codes = new Set<SourceRejectReason>();
+  const refuse = (r: Refusal) => {
+    problems.push(r.problem);
+    codes.add(r.reason);
+  };
 
   let urlCtx: { sources: Source[]; terms: TermRecord[]; currentTerm: string } | undefined;
   if (submission.type === 'promise') {
@@ -597,22 +644,29 @@ export async function resolveSources(
       if (ref.kind === 'riksdag') {
         const result = await resolveRiksdagRef(ref, deps);
         if (result.ok) items.push(result.item);
-        else problems.push(result.problem);
+        else refuse(result);
       } else {
-        problems.push(NOT_RIKSDAG_EVIDENCE);
+        refuse({ ok: false, reason: 'not_riksdag_document', problem: NOT_RIKSDAG_EVIDENCE });
       }
     } else {
       if (ref.kind === 'url') {
         const result = await resolveUrlRefAsSource(ref, deps, urlCtx!);
         if (result.ok) items.push(result.item);
-        else problems.push(result.problem);
+        else refuse(result);
       } else {
-        problems.push(NOT_A_SOURCE_QUOTE);
+        refuse({
+          ok: false,
+          reason: 'source_is_riksdag_document',
+          problem: NOT_A_SOURCE_QUOTE,
+        });
       }
     }
   }
 
-  return items.length > 0 ? { ok: true, items, problems } : { ok: false, problems };
+  if (items.length > 0) return { ok: true, items, problems };
+  const [only, ...others] = codes;
+  const reason = only && others.length === 0 ? only : 'source_not_accepted';
+  return { ok: false, problems, reason };
 }
 
 // ---------------------------------------------------------------------------

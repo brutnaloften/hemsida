@@ -222,7 +222,7 @@ controller holds the key, and a stored value can be tied back to a person by who
 the reply link. Keep that in mind for the privacy page (`hemsida-9as6`).
 
 - IPs: only as `HMAC(IP_HASH_KEY, day + IP)` (IPv6 by its /64 prefix) in the Durable Object;
-  counters deleted after two days by a daily alarm. No raw IP is stored.
+  counters deleted within three days by a daily alarm. No raw IP is stored.
 - Reply tokens: only a SHA-256 is stored, with the person's own issue numbers, kind and counters;
   deleted after 365 days, after which the link stops working. The per-issue index (filed by the
   Worker, withdrawn, superseded) is kept as long.
