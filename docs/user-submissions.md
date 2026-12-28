@@ -609,14 +609,15 @@ locator is unaffected.
 
 ## 12. Web submissions: the site (`hemsida-9as6`)
 
-Phase 2b: the forms, receipt, status page and privacy page, all behind one build-time switch,
-`WEB_SUBMISSIONS_ENABLED` in `src/lib/web-submission-config.mjs` (off). While it is off, nothing on
-the built site changes: `/skicka-in/`, `/inskick/` and `/integritet/` are not routed at all (the
-`web-submission-pages` integration in `astro.config.mjs` injects them only when it is on) and every
-entry point keeps its GitHub Issue Form link. Launch is one PR that sets the switch to `true` and
-fills in `TURNSTILE_SITE_KEY` after the owner setup in `worker/README.md`; the build refuses to run
-with the switch on and no site key. Locally, `PUBLIC_WEB_SUBMISSIONS=true pnpm dev` turns it on
-with Cloudflare's always-passing test key, and `PUBLIC_SUBMISSION_API_URL` points it at a local
+Phase 2b: the forms, receipt, status page and privacy page, behind one build-time switch,
+`WEB_SUBMISSIONS_ENABLED` in `src/lib/web-submission-config.mjs` (on since the launch,
+`hemsida-fngu.17`). With it off, `/skicka-in/`, `/inskick/` and `/integritet/` are not routed at all
+(the `web-submission-pages` integration in `astro.config.mjs` injects them only when it is on) and
+every entry point keeps its GitHub Issue Form link; the build refuses to run with the switch on and
+no `TURNSTILE_SITE_KEY`. The Worker has its own kill switch, `SUBMISSIONS_OPEN` in
+`worker/wrangler.jsonc`, which needs no site rebuild. The real site key is not valid on localhost,
+so for local testing set `PUBLIC_TURNSTILE_SITE_KEY` to Cloudflare's always-passing test key
+(`1x00000000000000000000AA`); `PUBLIC_SUBMISSION_API_URL` points the forms at a local
 `wrangler dev`.
 
 With the switch on:
