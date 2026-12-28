@@ -421,6 +421,18 @@ jobs:
           gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE"
           cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
 
+      # Shadow mode leaves the PR for a human to merge (hemsida-i2cz).
+      - name: Assign the owner to a PR awaiting a hand merge
+        if: success() && steps.outcome.outputs.shadow == 'true' && steps.outcome.outputs.action != 'escalate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
+        run: |
+          gh api -X POST "repos/$GH_REPO/issues/$PR_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$PR_NUMBER"
+
       # --- 8. Merge: only outcome merge, not shadow, gates passed (implied by `success()`: every
       # previous step, including every gate above, must have succeeded for this condition to be
       # reachable at all). ---------------------------------------------------------------------------
@@ -464,6 +476,8 @@ jobs:
       - name: Escalate
         if: (failure() || steps.outcome.outputs.action == 'escalate') && steps.pr.outcome == 'success'
         env:
+          BOT_TOKEN: ${{ github.token }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ inputs.pr_number }}
@@ -491,8 +505,14 @@ jobs:
           # enough) and compare titles verbatim.
           EXISTING=$(gh issue list --label riksdag-review-escalation --state open --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
           if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+            NUMBER="$EXISTING"
+            GH_TOKEN="$BOT_TOKEN" gh issue comment "$NUMBER" --body-file "$BODY_FILE"
           else
-            gh issue create --title "$TITLE" --label riksdag-review-escalation --body-file "$BODY_FILE"
+            URL=$(GH_TOKEN="$BOT_TOKEN" gh issue create --title "$TITLE" --label riksdag-review-escalation --body-file "$BODY_FILE")
+            NUMBER="${URL##*/}"
           fi
+          # Assigning is what makes GitHub notify the owner (hemsida-i2cz). The comment, the issue and
+          # the assignment use the bot token: GitHub never notifies a user of their own PAT's actions.
+          GH_TOKEN="$BOT_TOKEN" gh api -X POST "repos/$GH_REPO/issues/$NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$NUMBER"
           exit 1

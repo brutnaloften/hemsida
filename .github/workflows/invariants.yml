@@ -103,6 +103,15 @@ jobs:
             tools/out/invariants.md
             tools/out/invariants.json
 
+      # Finding keys already reported, kept across months, so only new ones notify (hemsida-i2cz).
+      - name: Restore reported findings
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/out/invariants-seen.txt
+          key: invariant-seen-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: invariant-seen-
+
       # One standing issue, rewritten each run. Its body is capped by GitHub at 65536 characters.
       - name: Update report issue
         env:
@@ -122,3 +131,43 @@ jobs:
             gh issue create --label invariant-report --title "Invariant checks over every promise" \
               --body-file tools/out/issue-body.md
           fi
+
+      # Editing the issue notifies nobody, so findings not seen before get a comment and the owner is
+      # assigned. With no earlier list the run only records one.
+      - name: Notify about new findings
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          seen=tools/out/invariants-seen.txt
+          node -e 'for (const r of require("./tools/out/invariants.json").rules)
+            for (const f of r.findings) console.log(f.key)' | sort -u > tools/out/current.txt
+          if [ -f "$seen" ]; then
+            comm -13 "$seen" tools/out/current.txt > tools/out/new.txt
+            number=$(gh issue list --label invariant-report --state open --json number --jq '.[0].number // empty')
+            if [ -s tools/out/new.txt ] && [ -n "$number" ]; then
+              {
+                echo "New findings since earlier runs: $(wc -l < tools/out/new.txt)"
+                echo ""
+                sed -n "1,50s/.*/- \`&\`/p" tools/out/new.txt
+              } > tools/out/new-comment.md
+              gh issue comment "$number" --body-file tools/out/new-comment.md
+              gh api -X POST "repos/$GH_REPO/issues/$number/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+                echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$number"
+            fi
+            sort -u "$seen" tools/out/current.txt > tools/out/seen-next.txt
+          else
+            cp -f tools/out/current.txt tools/out/seen-next.txt
+          fi
+          mv -f tools/out/seen-next.txt "$seen"
+
+      - name: Save reported findings
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/out/invariants-seen.txt
+          key: invariant-seen-${{ github.run_id }}-${{ github.run_attempt }}

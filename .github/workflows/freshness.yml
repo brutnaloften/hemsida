@@ -38,4 +38,5 @@ jobs:
       - name: Sync stale-dataset issues
         env:
           GH_TOKEN: ${{ github.token }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
         run: node --experimental-strip-types tools/sync-freshness-issues.ts

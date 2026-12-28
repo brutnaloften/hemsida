@@ -23,6 +23,24 @@ const dryRun = values['dry-run'] ?? false;
 
 const gh = (...args: string[]): string => execFileSync('gh', args, { encoding: 'utf8' });
 
+/** Assigns the owner so GitHub notifies them; a failure is only a warning. */
+const assign = (number: string): void => {
+  const assignee = process.env['ESCALATION_ASSIGNEE'];
+  if (!assignee) return;
+  try {
+    gh(
+      'api',
+      '-X',
+      'POST',
+      `repos/{owner}/{repo}/issues/${number}/assignees`,
+      '-f',
+      `assignees[]=${assignee}`,
+    );
+  } catch {
+    console.log(`::warning::could not assign ${assignee} to #${number}`);
+  }
+};
+
 const manifest = loadManifest(defaultManifestPath(resolve(import.meta.dirname, '..')));
 const verdicts = checkFreshness(manifest, today);
 for (const v of verdicts) console.log(`${v.stale ? 'STALE' : 'ok   '} ${v.id}: ${v.reason}`);
@@ -61,7 +79,8 @@ for (const a of actions) {
   );
   if (dryRun) continue;
   if (a.type === 'create') {
-    gh('issue', 'create', '--title', a.title, '--body', a.body, '--label', LABEL);
+    const url = gh('issue', 'create', '--title', a.title, '--body', a.body, '--label', LABEL);
+    assign(url.trim().split('/').pop()!);
   } else if (a.type === 'update') {
     gh('issue', 'edit', String(a.number), '--title', a.title, '--body', a.body);
   } else {

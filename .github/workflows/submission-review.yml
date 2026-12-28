@@ -544,6 +544,7 @@ jobs:
       - name: Post the max-reviews-reached comment and stop
         if: steps.review_cap.outputs.exceeded == 'true'
         env:
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
@@ -555,6 +556,8 @@ jobs:
             "Max antal omgranskningar har nåtts för den här pull requesten. En människa tittar på den nu." \
             "<!-- submission-outcome v1 state=needs_human reason=review_cap -->" > "$RUNNER_TEMP/review-cap-comment.md"
           gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/review-cap-comment.md"
+          gh api -X POST "repos/$GH_REPO/issues/$PR_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$PR_NUMBER"
 
       # Everything below only runs when NEITHER cap above (if checked at all) was exceeded.
       - name: Determine whether to proceed
@@ -917,6 +920,18 @@ jobs:
           gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE"
           cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
 
+      # Shadow mode leaves a clean PR for a human to merge (hemsida-i2cz).
+      - name: Assign the owner to a PR awaiting a hand merge
+        if: steps.decide.outputs.mergeable == 'false' && steps.decide.outputs.escalate == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr_number.outputs.value }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
+        run: |
+          gh api -X POST "repos/$GH_REPO/issues/$PR_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$PR_NUMBER"
+
       # The last check before a merge: the review takes minutes, and the merge must not publish a
       # submission withdrawn meanwhile (hemsida-3oja).
       - name: Check for withdrawal before merging
@@ -988,6 +1003,7 @@ jobs:
           steps.gate2.outputs.proceed == 'true' && steps.pr.outcome == 'success' &&
           (failure() || steps.decide.outputs.escalate == 'true')
         env:
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
@@ -1008,4 +1024,6 @@ jobs:
             "Granskningen av pull requesten för ditt inskick (#$PR_NUMBER) kunde inte avgöra att allt stämmer. En människa tittar på det nu. Se $RUN_URL för detaljer." \
             "<!-- submission-outcome v1 state=needs_human reason=review_escalated -->" > "$RUNNER_TEMP/escalate-comment.md"
           gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/escalate-comment.md"
+          gh api -X POST "repos/$GH_REPO/issues/$ISSUE_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$ISSUE_NUMBER"
           exit 1

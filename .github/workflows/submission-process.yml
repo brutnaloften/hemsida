@@ -773,11 +773,15 @@ jobs:
       - name: Label a budget-exceeded submission for human review
         if: steps.outcome.outputs.action == 'budget_exceeded'
         env:
+          GH_REPO: ${{ github.repository }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh label create needs-human-review --color B60205 --force || true
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
+          gh api -X POST "repos/$GH_REPO/issues/$ISSUE_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$ISSUE_NUMBER"
 
       # A clean `action: 'error'` outcome (process-submission.ts's own top-level try/catch) still
       # exits 0 and still gets its rendered comment above, but a human should still see it -- same
@@ -785,11 +789,15 @@ jobs:
       - name: Label an error submission for human review
         if: steps.outcome.outputs.action == 'error'
         env:
+          GH_REPO: ${{ github.repository }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh label create needs-human-review --color B60205 --force || true
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
+          gh api -X POST "repos/$GH_REPO/issues/$ISSUE_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$ISSUE_NUMBER"
 
       # Anything that failed outright (a step above crashed/timed out, rather than process-
       # submission.ts itself returning a clean `error` outcome -- that case already posted its own
@@ -798,6 +806,8 @@ jobs:
       - name: Comment and label on an unexpected failure
         if: failure()
         env:
+          GH_REPO: ${{ github.repository }}
+          ESCALATION_ASSIGNEE: ${{ vars.ESCALATION_ASSIGNEE || 'coroiu' }}
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
@@ -807,6 +817,8 @@ jobs:
             "<!-- submission-outcome v1 state=needs_human reason=pipeline_failure -->" > /tmp/failure-comment.md || true
           gh issue comment "$ISSUE_NUMBER" --body-file /tmp/failure-comment.md || true
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review || true
+          gh api -X POST "repos/$GH_REPO/issues/$ISSUE_NUMBER/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
+            echo "::warning::could not assign $ESCALATION_ASSIGNEE to #$ISSUE_NUMBER"
 
       - name: Save recovery cache
         if: always()
