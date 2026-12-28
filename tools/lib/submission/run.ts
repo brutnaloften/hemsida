@@ -52,7 +52,8 @@ import type { ReviewCache } from '../data-review/cache.ts';
 import { reviewCandidate } from '../data-review/run.ts';
 import type { FileJudge } from '../data-review/judge.ts';
 import { blockedDokIds, loadVerdictHistory } from '../data-review/history.ts';
-import { loadLinkInstructions } from '../data-review/retry-prompt.ts';
+import { loadTermLinkConfig } from '../data-review/retry-prompt.ts';
+import { evidenceExtract } from '../link/inputs.ts';
 import { loadVerdictRules } from '../data-review/prompt.ts';
 import type { RelabelJudge } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
@@ -408,7 +409,7 @@ async function runEvidenceFlow(
   }
   reasons.push(...resolved.problems);
 
-  const linkInstructions = loadLinkInstructions(deps.root, term);
+  const linkConfig = loadTermLinkConfig(deps.root, term);
   const verdictRules = loadVerdictRules(deps.root);
 
   let running: PromiseRecord = originalBase;
@@ -454,10 +455,15 @@ async function runEvidenceFlow(
         baseVerdict: originalBase.verdict.value,
       },
       doc: item.doc,
-      text: item.text,
+      // The link step's bounded extract, never the raw dokumentstatus XML (hemsida-zmky).
+      text: evidenceExtract(
+        { dok_id: dokId, doktyp: item.doc.doktyp, title: item.doc.titel },
+        item.text,
+        linkConfig.evidence,
+      ),
       judge: deps.evidenceDrafterJudge,
       model: deps.draftModel,
-      linkInstructions,
+      linkInstructions: linkConfig.instructions,
       verdictRules,
       budget: deps.budget,
       prComment: input.prComment,

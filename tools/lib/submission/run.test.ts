@@ -430,6 +430,68 @@ describe('processSubmission', () => {
     expect(steps).toContain('submission-evidence-candidate:PR01');
   });
 
+  it('shows the drafter a bounded extract, not the raw dokumentstatus XML, and verifies quotes against it (hemsida-zmky)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test', { type: 'legislative' });
+    const sentence = 'Regeringen föreslår åtgärder för att genomföra testlöftet fullt ut.';
+    const filler = '<p>Ytterligare text om bakgrunden till förslaget.</p>'.repeat(2000);
+    const html = `<p>${sentence.replace('åtgärder', '<span>åtg</span>ärder')}</p>${filler}`;
+    const xml = `<dokumentstatus><dokument><html>${html.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</html></dokument></dokumentstatus>`;
+    const fixtures: FakeSourceFixtures = {
+      riksdagDocuments: {
+        PR01: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '45',
+          titel: 'Proposition om testlöftet',
+          datum: '2026-10-01',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+          text: xml,
+        },
+      },
+    };
+    let shown = '';
+    const run = (quote: string) =>
+      processSubmission(
+        { issueNumber: 15, issueBody: EVIDENCE_BODY('val2026-c-test', 'PR01') },
+        fakeFixtureDeps(dir, fixtures, {
+          evidenceDrafterJudge: {
+            kind: 'fake',
+            relabel: async ({ input }) => {
+              shown = input.candidates[0]!.documentText;
+              return {
+                documents: [
+                  {
+                    dok_id: 'PR01',
+                    label: 'match',
+                    stage: 'preparatory',
+                    confidence: 'high',
+                    quote,
+                    note_en: 'note',
+                    reason_en: 'reason',
+                    figures: [],
+                  },
+                ],
+                tokens: 0,
+              };
+            },
+          },
+        }),
+      );
+
+    const rejected = await run('&lt;p&gt;Ytterligare text om bakgrunden till förslaget.&lt;/p&gt;');
+    expect(rejected.action).toBe('reject');
+    expect(shown).not.toMatch(/&lt;|<span|<dokument/);
+    // writeDocsAndLinkConfig's budget: 2000 tokens at 3 characters each.
+    expect(shown.length).toBeLessThanOrEqual(6000);
+
+    const accepted = await run(sentence);
+    expect(accepted.action).toBe('open_pr');
+    expect(accepted.quotes).toEqual([sentence]);
+  });
+
   it('two kept documents: real spend of EACH call is recorded on the shared budget', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
     tmpDirs.push(dir);

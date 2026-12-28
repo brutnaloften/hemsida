@@ -79,6 +79,22 @@ export function chamberLines(chamber: Tier1Doc['chamber']): string[] {
   ];
 }
 
+/**
+ * The bounded extract of one cached document that a judge is shown: tier-1 sections under the
+ * config's token budget. Also what a user submission's drafter sees (`../submission/run.ts`). Pure.
+ */
+export function evidenceExtract(
+  doc: { dok_id: string; doktyp: string; title: string },
+  raw: string,
+  evidence: LinkConfig['evidence'],
+): string {
+  return renderEvidence(
+    extractTier1(doc.dok_id, doc.doktyp, raw),
+    doc.title,
+    Math.floor(evidence.max_tokens * evidence.chars_per_token),
+  );
+}
+
 function evalPairs(file: EvalFile, prefix: string): LinkPair[] {
   return file.pairs
     .filter((p) => p.promise_id.startsWith(prefix))
@@ -196,7 +212,6 @@ export function loadLinkInputs(
     promises.set(id, { id, title: p.title, text: p.description });
   }
 
-  const maxChars = Math.floor(config.evidence.max_tokens * config.evidence.chars_per_token);
   const briefsDir = config.evidence.briefs_dir
     ? resolve(root, config.evidence.briefs_dir)
     : undefined;
@@ -212,10 +227,10 @@ export function loadLinkInputs(
           `no cached text for document ${pair.document_id} in ${textDir} (fetch it first)`,
         );
       }
-      base = renderEvidence(
-        extractTier1(pair.document_id, pair.doktyp, raw),
-        pair.document_title,
-        maxChars,
+      base = evidenceExtract(
+        { dok_id: pair.document_id, doktyp: pair.doktyp, title: pair.document_title },
+        raw,
+        config.evidence,
       );
       docEvidence.set(pair.document_id, base);
     }

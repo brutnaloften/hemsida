@@ -51,8 +51,8 @@ export interface DraftSubmissionEvidenceInput {
   /** The submitted document's own metadata, already resolved (epic hemsida-fngu.4's source
    * resolution step) — a `StoreDocument`, the same shape `applyLinksIncremental` consumes. */
   doc: StoreDocument;
-  /** The document's full fetched text (not `doc.text`, which `apply-links.ts` only keeps a short
-   * prefix of). The same text the quote is checked against. */
+  /** The document text the model is shown, and the only text the quote is checked against: the
+   * link step's bounded extract (`../link/inputs.ts`'s `evidenceExtract`). */
   text: string;
   judge: RelabelJudge;
   /** Model id, for `estimateRelabelCostUsd`'s pricing lookup — not necessarily the same string the

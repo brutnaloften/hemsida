@@ -63,8 +63,8 @@ export interface BuildSubmissionEvidenceCandidateInput {
   /** The promise as it stands today. */
   base: PromiseRecord;
   doc: StoreDocument;
-  /** The document's full fetched text, the same text `./evidence-draft.ts` verified the quote
-   * against. */
+  /** The document's full fetched text (raw dokumentstatus XML), for its decision status and
+   * references. The drafter is shown only a bounded extract of it. */
   text: string;
   label: SubmissionEvidenceLabel;
   history: VerdictHistoryFile;
