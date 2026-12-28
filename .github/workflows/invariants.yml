@@ -153,7 +153,7 @@ jobs:
               {
                 echo "New findings since earlier runs: $(wc -l < tools/out/new.txt)"
                 echo ""
-                sed -n '1,50s/.*/- `&`/p' tools/out/new.txt
+                sed -n "1,50s/.*/- \`&\`/p" tools/out/new.txt
               } > tools/out/new-comment.md
               gh issue comment "$number" --body-file tools/out/new-comment.md
               gh api -X POST "repos/$GH_REPO/issues/$number/assignees" -f "assignees[]=$ESCALATION_ASSIGNEE" >/dev/null ||
