@@ -187,15 +187,17 @@ export const REASON_TEXT: Record<string, string> = {
   document_type_motion: 'Motioner kan inte användas som belägg.',
   document_type_skrivelse: 'Skrivelser kan inte användas som belägg.',
   document_type_law: 'Lagar kan inte skickas in som belägg, eftersom vi hämtar dem själva.',
-  document_type_other: 'Den typen av dokument kan inte användas som belägg.',
-  document_no_text: 'Dokumentet har ingen text som vi kan granska.',
+  document_type_other:
+    'Dokumentet är av en typ som vi inte tar emot som belägg. Vi tar bara emot kommittédirektiv, utredningar (SOU och Ds), propositioner och betänkanden.',
+  document_no_text: 'Vi kunde inte hämta någon text ur dokumentet att granska.',
   not_riksdag_document: 'Bara dokument från riksdagen kan användas som belägg.',
-  source_unknown: 'Källan finns inte bland källorna på sajten.',
+  source_unknown: 'Länken går inte till någon av de källor som finns på sajten.',
   source_wrong_kind: 'Ett nytt löfte måste komma ur ett valmanifest eller en överenskommelse.',
   source_old_term: 'Källan hör inte till den pågående mandatperioden.',
   source_fetch_failed: 'Vi kunde inte hämta eller läsa källans dokument.',
   source_is_riksdag_document: 'Ett riksdagsdokument kan inte vara källa till ett nytt löfte.',
-  source_not_accepted: 'Ärendet på GitHub visar varför.',
+  source_not_accepted:
+    'Det du angav som belägg eller källa gick inte att använda. Ärendet på GitHub visar varför för varje rad.',
   evidence_not_supported:
     'Granskningen fann inte att dokumentet visar något om löftet, eller kunde inte bekräfta det.',
   promise_not_drafted: 'Granskningen kunde inte göra ett löfte av citatet.',
