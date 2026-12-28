@@ -195,8 +195,7 @@ export const REASON_TEXT: Record<string, string> = {
   source_old_term: 'Källan hör inte till den pågående mandatperioden.',
   source_fetch_failed: 'Vi kunde inte hämta eller läsa källans dokument.',
   source_is_riksdag_document: 'Ett riksdagsdokument kan inte vara källa till ett nytt löfte.',
-  source_not_accepted:
-    'Vi kunde inte använda det du skickade in, och ärendet på GitHub visar varför.',
+  source_not_accepted: 'Ärendet på GitHub visar varför.',
   evidence_not_supported:
     'Granskningen fann inte att dokumentet visar något om löftet, eller kunde inte bekräfta det.',
   promise_not_drafted: 'Granskningen kunde inte göra ett löfte av citatet.',
