@@ -392,6 +392,8 @@ linking the PR, then fails the job (red check) — `riksdag-incremental.ts` alre
 new run while an open `riksdag-incremental` PR exists, so an escalated PR halts the pipeline until a
 human (or `.claude/skills/riksdag-pipeline-review/SKILL.md`'s escalation procedure) acts.
 
+**Notifying the owner.** Every workflow step that waits for a human (this escalation issue, a shadow-mode PR awaiting a hand merge, a submission labelled `needs-human-review`, a new stale-dataset issue, new invariant findings) assigns the login in the repository variable `ESCALATION_ASSIGNEE` (default `coroiu`), so GitHub notifies them. Comments and assignments that must notify use `github.token`, since GitHub sends nothing for a user's own actions. A failed assignment only logs a warning.
+
 **Re-running a review.** `gh workflow run riksdag-review.yml -f pr_number=<n> [-f max_cost_usd=<usd>]`
 re-runs the review (and, outside shadow mode, the revert/merge loop) against that PR's current head —
 useful after a transient failure, or to re-check a PR under shadow mode before go-live. The PR number
