@@ -53,7 +53,6 @@ import { reviewCandidate } from '../data-review/run.ts';
 import type { FileJudge } from '../data-review/judge.ts';
 import { blockedDokIds, loadVerdictHistory } from '../data-review/history.ts';
 import { loadTermLinkConfig } from '../data-review/retry-prompt.ts';
-import { evidenceExtract } from '../link/inputs.ts';
 import { loadVerdictRules } from '../data-review/prompt.ts';
 import type { RelabelJudge } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
@@ -85,6 +84,7 @@ import {
   type SubmissionEvidenceNoChangeReason,
 } from './evidence-candidate.ts';
 import { draftSubmissionEvidenceLabel } from './evidence-draft.ts';
+import { submissionExtract } from './extract.ts';
 import type { ReasoningJudge } from '../write-reasoning.ts';
 import {
   buildPromiseDraftSystemPrompt,
@@ -443,8 +443,21 @@ async function runEvidenceFlow(
   // Draft-side note/quote for every document that made it into `batchItems`, looked up by dok_id
   // once the batch below tells us which of them were actually `included`.
   const draftByDokId = new Map<string, { quote: string; noteEn: string | undefined }>();
+  // The drafter's passages per document, also shown to the reviewer.
+  const passagesByDokId: Record<string, string[]> = {};
   for (const item of riksdagItems) {
     const dokId = item.doc.dok_id;
+
+    // A bounded extract, never the raw dokumentstatus XML (hemsida-zmky). The submitter's note
+    // only ranks which of the document's paragraphs get in; it is never part of the text.
+    const extract = submissionExtract(
+      { dok_id: dokId, doktyp: item.doc.doktyp, title: item.doc.titel },
+      item.text,
+      originalBase,
+      submission.notes,
+      linkConfig.evidence,
+    );
+    passagesByDokId[dokId] = extract.passages;
 
     const draftOutcome = await draftSubmissionEvidenceLabel({
       promise: {
@@ -455,12 +468,8 @@ async function runEvidenceFlow(
         baseVerdict: originalBase.verdict.value,
       },
       doc: item.doc,
-      // The link step's bounded extract, never the raw dokumentstatus XML (hemsida-zmky).
-      text: evidenceExtract(
-        { dok_id: dokId, doktyp: item.doc.doktyp, title: item.doc.titel },
-        item.text,
-        linkConfig.evidence,
-      ),
+      text: extract.text,
+      quotable: extract.quotable,
       judge: deps.evidenceDrafterJudge,
       model: deps.draftModel,
       linkInstructions: linkConfig.instructions,
@@ -601,6 +610,7 @@ async function runEvidenceFlow(
     rulesText: verdictRules,
     cache: deps.reviewCache,
     budget: deps.budget,
+    furtherPassages: passagesByDokId,
   });
 
   const findings: SubmissionFinding[] = result.findings.map((f) => ({

@@ -28,6 +28,20 @@ const promiseTextSchema = z.looseObject({
 
 const TRUNCATION_MARK = '\n[... utdraget avkortat ...]';
 
+/** The pipeline's own lines above a document's sections: type, title, id, decision outcome, OBS. */
+export function evidenceHeader(
+  doc: Pick<Tier1Doc, 'dok_id' | 'doktyp' | 'outcome' | 'chamber'>,
+  title: string,
+): string {
+  return [
+    `Typ: ${doc.doktyp}`,
+    `Titel: ${title}`,
+    `Dokument-id: ${doc.dok_id}`,
+    ...(doc.outcome && doc.outcome !== 'unknown' ? [`Beslut: ${doc.outcome}`] : []),
+    ...chamberLines(doc.chamber),
+  ].join('\n');
+}
+
 /**
  * Evidence text for one document: a header the judge can rely on (type, title, id, decision outcome of a
  * betänkande), then the tier-1 sections, cut at `maxChars`. Pure.
@@ -37,13 +51,7 @@ export function renderEvidence(
   title: string,
   maxChars: number,
 ): string {
-  const header = [
-    `Typ: ${doc.doktyp}`,
-    `Titel: ${title}`,
-    `Dokument-id: ${doc.dok_id}`,
-    ...(doc.outcome && doc.outcome !== 'unknown' ? [`Beslut: ${doc.outcome}`] : []),
-    ...chamberLines(doc.chamber),
-  ].join('\n');
+  const header = evidenceHeader(doc, title);
   const body = doc.sections.length
     ? doc.sections.map((s) => (s.heading ? `## ${s.heading}\n${s.text}` : s.text)).join('\n\n')
     : '(ingen utdragen text finns för dokumentet)';
@@ -81,7 +89,7 @@ export function chamberLines(chamber: Tier1Doc['chamber']): string[] {
 
 /**
  * The bounded extract of one cached document that a judge is shown: tier-1 sections under the
- * config's token budget. Also what a user submission's drafter sees (`../submission/run.ts`). Pure.
+ * config's token budget. A user submission's drafter is shown `../submission/extract.ts` instead. Pure.
  */
 export function evidenceExtract(
   doc: { dok_id: string; doktyp: string; title: string },

@@ -173,6 +173,9 @@ export interface RelabelCandidate {
    * not persisted on `RiksdagEvidence` — kept for a future caller that does carry one). */
   headStage?: RelabelStage;
   documentText: string;
+  /** The stretches of `documentText` that are the document's own text. When set, a quote must be
+   * found within one of them (`documentText` also holds lines this repo wrote: header, OBS). */
+  quotable?: readonly string[];
 }
 
 /** One hard finding from an earlier pass (the first-pass judge, or an earlier retry attempt's blind

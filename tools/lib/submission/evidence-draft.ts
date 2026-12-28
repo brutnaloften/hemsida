@@ -51,9 +51,10 @@ export interface DraftSubmissionEvidenceInput {
   /** The submitted document's own metadata, already resolved (epic hemsida-fngu.4's source
    * resolution step) — a `StoreDocument`, the same shape `applyLinksIncremental` consumes. */
   doc: StoreDocument;
-  /** The document text the model is shown, and the only text the quote is checked against: the
-   * link step's bounded extract (`../link/inputs.ts`'s `evidenceExtract`). */
+  /** The document text the model is shown: `./extract.ts`'s bounded extract. */
   text: string;
+  /** The document's own stretches of `text`, the only ones the quote is checked against. */
+  quotable?: readonly string[];
   judge: RelabelJudge;
   /** Model id, for `estimateRelabelCostUsd`'s pricing lookup — not necessarily the same string the
    * judge itself was constructed with, but it must be (the caller's responsibility, same contract
@@ -93,7 +94,11 @@ export type SubmissionEvidenceDraftOutcome =
 /** `RelabelCandidate` for the one submitted document, at `headRelevance: 'full'`: there is no
  * "head" to clamp against for a fresh submission — the ceiling is `verifyAndClamp`'s own
  * confidence/quote checks, not a relevance already claimed elsewhere. */
-export function candidateFromDoc(doc: StoreDocument, text: string): RelabelCandidate {
+export function candidateFromDoc(
+  doc: StoreDocument,
+  text: string,
+  quotable?: readonly string[],
+): RelabelCandidate {
   return {
     dok_id: doc.dok_id,
     designation: designationOf(doc),
@@ -102,6 +107,7 @@ export function candidateFromDoc(doc: StoreDocument, text: string): RelabelCandi
     date: doc.datum,
     headRelevance: 'full',
     documentText: text,
+    ...(quotable ? { quotable } : {}),
   };
 }
 
@@ -158,7 +164,7 @@ export async function draftSubmissionEvidenceLabel(
 ): Promise<SubmissionEvidenceDraftOutcome> {
   const { promise, doc, text, judge, model, linkInstructions, verdictRules, budget, prComment } =
     input;
-  const candidate = candidateFromDoc(doc, text);
+  const candidate = candidateFromDoc(doc, text, input.quotable);
   const relabelInput: RelabelInput = { promise, candidates: [candidate], objections: [] };
   const systemPrompt = buildSubmissionEvidenceSystemPrompt(linkInstructions, verdictRules);
   const userMessage = buildSubmissionEvidenceUserMessage(relabelInput, prComment);

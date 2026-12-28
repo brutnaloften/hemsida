@@ -309,7 +309,7 @@ function headStageCeiling(candidate: RelabelCandidate): RelabelStage {
  * document whose designation appears in a hard objection's designation (objections passed in are
  * always hard findings — see `RelabelObjection`'s doc comment), keeps every other document at its
  * head relevance with the stage carried from head (or a `kind`-derived default), confidence `high`,
- * quote = the first 60 characters of its text.
+ * quote = the first 60 characters of its text (of its longest quotable stretch, when given).
  */
 export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
   return {
@@ -336,7 +336,10 @@ export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
           stage,
           confidence: 'high',
           reason_en: 'fake judge: no objection names this document, kept at head relevance',
-          quote: c.documentText.slice(0, 60),
+          quote: (c.quotable
+            ? c.quotable.reduce((a, b) => (b.length > a.length ? b : a), '')
+            : c.documentText
+          ).slice(0, 60),
         };
       });
       const chars = instructions.length + (userMessage ?? buildRelabelUserMessage(input)).length;
@@ -761,7 +764,8 @@ export function verifyAndClamp(
       continue;
     }
 
-    if (!quoteFoundInText(doc.quote, candidate.documentText)) {
+    const sources = candidate.quotable ?? [candidate.documentText];
+    if (!sources.some((s) => quoteFoundInText(doc.quote, s))) {
       quote_failures.push(doc.dok_id);
       // Measured the same way `quoteFoundInText` measures it (after `collapseWhitespace`, round 4):
       // using the raw, un-collapsed length here mislabeled a padded-short quote as "not found"

@@ -292,8 +292,8 @@ function resolveQuoteField(raw: string | undefined, problems: string[]): string 
 /**
  * Parses a confirmed submission issue's rendered body into a `Submission` (`./types.ts`), or a
  * list of ready-to-post Swedish problem sentences. Pure and total: never throws, never does I/O.
- * `notes` is parsed and carried through but MUST NEVER be passed to any model downstream — it is
- * shown to humans only (design S-2).
+ * `notes` is parsed and carried through but MUST NEVER be passed to any model downstream (design
+ * S-2): it is for humans, and for ranking document paragraphs by word match (`./extract.ts`).
  */
 export function parseSubmissionIssue(body: string): ParseSubmissionResult {
   if (utf8ByteLength(body) > MAX_BODY_BYTES) {

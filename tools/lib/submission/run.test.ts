@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createBudget, type Budget } from '../run-budget.ts';
 import { createReviewMemoryCache } from '../data-review/cache.ts';
+import { renderReviewContext } from '../data-review/context.ts';
 import { createFakeFileJudge } from '../data-review/judge.ts';
 import { createFakeRelabelJudge } from '../data-review/retry-judge.ts';
 import { createFakeReasoningJudge } from '../write-reasoning.ts';
@@ -490,6 +491,82 @@ describe('processSubmission', () => {
     const accepted = await run(sentence);
     expect(accepted.action).toBe('open_pr');
     expect(accepted.quotes).toEqual([sentence]);
+  });
+
+  it('ranks passages by the note without showing it, shows them to the reviewer, and accepts no quote of the header (hemsida-fngu.22, hemsida-fngu.21)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test', { type: 'legislative' });
+    const deep =
+      'Ersättningen för fjällnära skog ska betalas ut inom ett år till alla berörda markägare.';
+    const filler = '<p>Ytterligare text om bakgrunden till förslaget i största allmänhet.</p>';
+    const title = 'Proposition om testlöftet och en hel del annat som hör därtill';
+    const fixtures: FakeSourceFixtures = {
+      riksdagDocuments: {
+        PR01: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '45',
+          titel: title,
+          datum: '2026-10-01',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+          text: `<html>${filler.repeat(500)}<p>${deep}</p></html>`,
+        },
+      },
+    };
+    const drafterSaw: string[] = [];
+    let reviewerSaw = '';
+    const run = (quote: string) => {
+      const fileJudge = createFakeFileJudge();
+      return processSubmission(
+        {
+          issueNumber: 16,
+          issueBody: EVIDENCE_BODY('val2026-c-test', 'PR01').replace(
+            /_No response_$/,
+            'fjällnära HEMLIGT',
+          ),
+        },
+        fakeFixtureDeps(dir, fixtures, {
+          evidenceDrafterJudge: {
+            kind: 'fake',
+            relabel: async ({ instructions, userMessage }) => {
+              drafterSaw.push(instructions, userMessage!);
+              return {
+                documents: [
+                  {
+                    dok_id: 'PR01',
+                    label: 'match',
+                    stage: 'preparatory',
+                    confidence: 'high',
+                    quote,
+                    reason_en: 'reason',
+                  },
+                ],
+                tokens: 0,
+              };
+            },
+          },
+          fileReviewerJudge: {
+            ...fileJudge,
+            judge: async (input) => {
+              reviewerSaw = renderReviewContext(input.context);
+              return fileJudge.judge(input);
+            },
+          },
+        }),
+      );
+    };
+
+    const header = await run(`Titel: ${title}`);
+    expect(header.action).toBe('reject');
+
+    const accepted = await run(deep);
+    expect(accepted.action).toBe('open_pr');
+    expect(drafterSaw.join()).toContain(deep);
+    expect(drafterSaw.join()).not.toContain('HEMLIGT');
+    expect(reviewerSaw).toContain('Further passages from the document');
+    expect(reviewerSaw).not.toContain('HEMLIGT');
   });
 
   it('two kept documents: real spend of EACH call is recorded on the shared budget', async () => {
