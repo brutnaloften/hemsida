@@ -66,14 +66,21 @@ Both submission types go through the same pipeline shape (parse → resolve → 
    the real work:
    - **Evidence submission:** for each resolved Riksdag document, the drafter is the _existing_
      `RelabelJudge` (`tools/lib/data-review/retry-judge.ts`, the same role used for re-grounding,
-     epic `hemsida-rbfg`) given exactly one candidate document. It is shown the same bounded extract
-     of the document as the riksdag-incremental link step (`evidenceExtract` in
-     `tools/lib/link/inputs.ts`, sized by the term's link config), never the raw dokumentstatus XML,
-     and its quote is verified against that extract. Its kept/contradicting label is
+     epic `hemsida-rbfg`) given exactly one candidate document. It is shown a bounded extract of the
+     document (`tools/lib/submission/extract.ts`, sized by the term's link config), never the raw
+     dokumentstatus XML. The extract is all verbatim document text: the title, the start of the
+     summary or decision sections and their proposals; paragraphs from anywhere in the document
+     that match the promise's words; and, as the smallest share, paragraphs that match the
+     submitter's note. Matching is by words, with no model, and what the first two parts pick does
+     not depend on the note. A quote is verified against the document's own stretches of the
+     extract, never the header, `OBS:` or heading lines (`hemsida-fngu.21`). The
+     riksdag-incremental link step still uses `evidenceExtract` (`tools/lib/link/inputs.ts`). Its
+     kept/contradicting label is
      folded into a running candidate (`tools/lib/submission/evidence-candidate.ts`), then the
      evidence/verdict are derived **deterministically** via `applyLinksIncremental` — the model
      never picks the verdict. The reviewer is the _existing_ `reviewCandidate`
-     (`tools/lib/data-review/run.ts`), unchanged from the riksdag-incremental pipeline.
+     (`tools/lib/data-review/run.ts`) from the riksdag-incremental pipeline, which here also gets
+     the extract's matched passages besides its own.
    - **New promise:** each resolved source is tried in turn through `draftNewPromise`
      (`tools/lib/submission/promise-draft.ts`) until one actually locates the submitted quote
      (`quoteFoundInText`) in that source's extracted text and drafts a record. A separate, blind
@@ -125,8 +132,10 @@ The submitter supplies **pointers**, never prose the model reads as content (epi
 - For a new promise, the pasted quote is used only as a **deterministic locator**
   (`quoteFoundInText`) — the model sees the located source passage it actually matched against,
   never the raw submitter-typed quote as free-form content.
-- The `notes` field (Övrigt) is **never** passed to any model at all — it exists purely for a
-  human reading the issue/PR. `tools/lib/submission/types.ts`'s schema comments flag this
+- The `notes` field (Övrigt) is **never** passed to any model at all — it exists for a human
+  reading the issue/PR. Its one use in code is ranking, by word match, which of the fetched
+  document's paragraphs get into the drafter's extract (`extract.ts`); the note's own text is not
+  in it. `tools/lib/submission/types.ts`'s schema comments flag this
   explicitly: any future code that builds model input from a `Submission` must destructure around
   `notes`, never spread/stringify the whole object.
 - Reviewers are **blind**: they never see submitter text or PR-comment text, only the drafted

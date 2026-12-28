@@ -153,6 +153,7 @@ export interface PrepareFileInput {
    * passes `opts.base === undefined` (it never has a base file to parse at all). */
   isNewFile: boolean;
   fetchText: PrepareOptions['fetchText'];
+  furtherPassages?: ReviewCandidateOptions['furtherPassages'];
 }
 
 /**
@@ -195,6 +196,7 @@ export async function prepareFile(input: PrepareFileInput): Promise<PreparedFile
     docMeta,
     rawTextByDokId,
     preflightFindings,
+    ...(input.furtherPassages ? { furtherPassages: input.furtherPassages } : {}),
   });
   return {
     path,
@@ -720,6 +722,9 @@ export interface ReviewCandidateOptions {
    * function never creates its own, so every call here is charged to whatever ledger the caller is
    * tracking. */
   budget: Budget;
+  /** Verbatim passages per `dok_id` to show besides the reviewer's own (a user submission's
+   * extract, `../submission/extract.ts`). */
+  furtherPassages?: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -744,6 +749,7 @@ export async function reviewCandidate(opts: ReviewCandidateOptions): Promise<Fil
     // candidate is new iff the caller has no base record, exactly `opts.base === undefined`.
     isNewFile: opts.base === undefined,
     fetchText: opts.fetchText,
+    furtherPassages: opts.furtherPassages,
   });
   const systemPrompt = buildReviewSystemPrompt(opts.rulesText);
   const rulesHashHex = rulesHash(opts.rulesText);

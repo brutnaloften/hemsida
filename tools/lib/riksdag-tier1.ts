@@ -166,7 +166,7 @@ export function stageOf(doktyp: string, outcome?: BetOutcome): Tier1Stage {
 
 const BET_KEEP =
   /förslag till riksdagsbeslut|utskottets förslag|ställningstagande|pågående arbete|^(propositionen|skrivelsen|redogörelsen)$|tillkännagivanden som redovisas/i;
-const BET_SPEAKERS = new Set(['committee', 'government', 'inquiry', 'other']);
+export const BET_SPEAKERS = new Set(['committee', 'government', 'inquiry', 'other']);
 
 function groupBySection(ps: Paragraph[]): Tier1Section[] {
   const out: Tier1Section[] = [];
@@ -181,7 +181,7 @@ function groupBySection(ps: Paragraph[]): Tier1Section[] {
 }
 
 /** From here on a betänkande holds only dissent and annexes: reservations, then special statements, then bilagor. */
-const DISSENT_HEADING = /^(reservation(er)?\b|särskilda yttranden|särskilt yttrande)/i;
+export const DISSENT_HEADING = /^(reservation(er)?\b|särskilda yttranden|särskilt yttrande)/i;
 
 export function extractBet(raw: string): { sections: Tier1Section[]; structure: Structure } {
   const all = annotateParagraphs(parseRiksdagText(raw), 'bet');
@@ -387,7 +387,7 @@ export function wanted(doktyp: string, title: string): boolean {
   return doktyp === 'prop' && DECISION.test(title);
 }
 
-function htmlOf(raw: string): string {
+export function htmlOf(raw: string): string {
   const m = /<html>([\s\S]*)<\/html>/.exec(raw);
   return m ? decodeEntities(m[1]!) : raw;
 }

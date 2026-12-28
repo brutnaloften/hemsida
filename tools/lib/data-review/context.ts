@@ -362,6 +362,8 @@ export interface ReviewDocument {
   /** Best full-text passages for the reasoning's absence/decision claim stems; empty if no raw text
    * was given for this document or no stem matched. */
   passages: Passage[];
+  /** Verbatim passages the caller chose (`BuildReviewContextInput.furtherPassages`). */
+  furtherPassages?: readonly string[];
 }
 
 /** One evidence entry changed between base and head (same kind/key, different content). */
@@ -498,6 +500,7 @@ export interface BuildReviewContextInput {
   maxCharsPerDoc?: number;
   passagesPerDoc?: number;
   totalPassages?: number;
+  furtherPassages?: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -592,6 +595,9 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
       live: liveStatusOf(docMeta[doc.dok_id]),
       tier1Text,
       passages: allPassages.filter((p) => p.designation === doc.designation),
+      ...(input.furtherPassages?.[doc.dok_id]?.length
+        ? { furtherPassages: input.furtherPassages[doc.dok_id] }
+        : {}),
     };
   });
 
@@ -683,6 +689,11 @@ export function renderReviewContext(ctx: ReviewContext): string {
           liveLine,
           `Tier-1 extract:\n${doc.tier1Text}`,
           `Full-text passages near the reasoning's claims:\n${passagesText}`,
+          ...(doc.furtherPassages
+            ? [
+                `Further passages from the document:\n${doc.furtherPassages.map((p) => `- ${p}`).join('\n')}`,
+              ]
+            : []),
         ].join('\n\n'),
       );
     }

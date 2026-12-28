@@ -47,8 +47,9 @@ export const evidenceSubmissionSchema = z.strictObject({
    * level since a later bead builds a promise file path straight from this value. */
   promiseId: z.string().regex(PROMISE_ID_RE),
   refs: z.array(sourceRefSchema).min(1).max(MAX_SOURCE_REFS),
-  /** Untrusted, human-only free text from the `notes` field (design S-2). Never pass this to any
-   * model — it exists purely so a human reading the issue/PR has the submitter's own context.
+  /** Untrusted free text from the `notes` field (design S-2). Never put this in any model: it is
+   * there so a human reading the issue/PR has the submitter's own context. Its one use in code is
+   * ranking which document paragraphs the drafter is shown (`./extract.ts`, hemsida-fngu.22).
    * SECURITY NOTE for later beads: `notes` lives inside this object, so a careless
    * `JSON.stringify(submission)` (e.g. logging, or building a prompt from "the submission") would
    * include it and could leak it somewhere a model reads. Nothing in this bead serializes the
@@ -67,7 +68,7 @@ export const promiseSubmissionSchema = z.strictObject({
    * (`quoteFoundInText`) against the target term's existing sources — never shown to a model as
    * free text on its own (design S-2). */
   quote: z.string().min(1),
-  /** Untrusted, human-only free text from the `notes` field (design S-2). Never pass this to any
+  /** Untrusted, human-only free text from the `notes` field (design S-2). Never put this in any
    * model. See the same-named field's note on `evidenceSubmissionSchema` above: a careless
    * `JSON.stringify(submission)` would leak it into model input. */
   notes: z.string().optional(),

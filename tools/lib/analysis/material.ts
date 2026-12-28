@@ -303,7 +303,7 @@ function leadSentences(text: string, max: number): string {
  * Picks paragraphs greedily by score until `budget`, each further one from a section already
  * picked counting less (`SECTION_DECAY`), so that one chapter cannot take the whole budget.
  */
-function pickRanked(
+export function pickRanked(
   pool: readonly { p: Paragraph; s: number }[],
   budget: number,
   used: number,
