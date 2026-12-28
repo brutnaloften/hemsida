@@ -6,7 +6,7 @@ export const inputClass =
 export const primaryButton =
   'inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 export const secondaryButton =
-  'inline-flex min-h-11 items-center justify-center border-2 border-foreground px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+  'inline-flex min-h-11 items-center justify-center rounded-md border-2 border-foreground px-4 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 export const linkClass = 'underline underline-offset-2 hover:text-foreground';
 
 export function Field({
