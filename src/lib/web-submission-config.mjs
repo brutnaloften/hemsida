@@ -3,23 +3,22 @@
  * (docs/design/submission-flow.md, section 5 step 2; bead hemsida-9as6). Plain JS so that
  * astro.config.mjs can import it.
  *
- * While `WEB_SUBMISSIONS_ENABLED` is false the site builds exactly as before: the new pages
- * (/skicka-in/, /inskick/, /integritet/) are not routed at all, and every entry point keeps its
- * GitHub Issue Form link. Launch is a PR that sets it to true and fills in `TURNSTILE_SITE_KEY`
- * (public by design, it goes into the page) once the owner has done the setup in
- * `worker/README.md`.
+ * Web submissions are on. While `WEB_SUBMISSIONS_ENABLED` is false the new pages (/skicka-in/,
+ * /inskick/, /integritet/) are not routed at all, and every entry point keeps its GitHub Issue Form
+ * link. `TURNSTILE_SITE_KEY` is public by design: it goes into the page. To stop taking submissions
+ * without rebuilding the site, set the Worker's `SUBMISSIONS_OPEN` to false (`worker/README.md`).
  *
- * For local testing, `PUBLIC_WEB_SUBMISSIONS=true pnpm dev` turns it on without a code change, and
- * `PUBLIC_SUBMISSION_API_URL` / `PUBLIC_TURNSTILE_SITE_KEY` point it at a local `wrangler dev`.
+ * For local testing, `PUBLIC_SUBMISSION_API_URL` / `PUBLIC_TURNSTILE_SITE_KEY` point it at a local
+ * `wrangler dev` (the real site key is not valid on localhost).
  */
 
-export const WEB_SUBMISSIONS_ENABLED = false;
+export const WEB_SUBMISSIONS_ENABLED = true;
 
 /** The Worker's custom domain (worker/README.md, "Owner setup", step 6). */
 export const SUBMISSION_API_URL = 'https://inskick.brutnaloften.se';
 
-/** The Turnstile widget's site key (worker/README.md, "Owner setup", step 4). Empty until then. */
-export const TURNSTILE_SITE_KEY = '';
+/** The Turnstile widget's site key (worker/README.md, "Owner setup", step 4). */
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAHFK__Xe9mWf6_js';
 
 /** Cloudflare's documented test key that always passes; used only by the dev server. */
 const TURNSTILE_TEST_SITE_KEY = '1x00000000000000000000AA';

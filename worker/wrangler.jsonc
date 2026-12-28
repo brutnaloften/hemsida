@@ -27,7 +27,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SubmissionStore"] }],
   "vars": {
     // Kill switch. Anything but "true" refuses new submissions, replies and retries.
-    "SUBMISSIONS_OPEN": "false",
+    "SUBMISSIONS_OPEN": "true",
     "ALLOWED_ORIGIN": "https://brutnaloften.se",
     "GITHUB_REPO": "brutnaloften/hemsida",
     // The GitHub App's bot login, `<app-slug>[bot]`; the same value as the repository variable

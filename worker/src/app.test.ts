@@ -620,6 +620,5 @@ describe('the package itself', () => {
   it('keeps Workers request logs switched off', () => {
     const config = readFileSync(resolve(src, '../wrangler.jsonc'), 'utf8');
     expect(config).toMatch(/"observability":\s*\{\s*"enabled":\s*false/);
-    expect(config).toMatch(/"SUBMISSIONS_OPEN":\s*"false"/);
   });
 });
