@@ -9,7 +9,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { parseLinkConfig } from '../link/config.ts';
+import { parseLinkConfig, type LinkConfig } from '../link/config.ts';
 import type { RelabelInput } from './types.ts';
 
 /**
@@ -20,11 +20,15 @@ import type { RelabelInput } from './types.ts';
  */
 export const RETRY_TEMPLATE_VERSION = 1;
 
+/** The term's own incremental link config. */
+export function loadTermLinkConfig(root: string, term: string): LinkConfig {
+  const path = resolve(root, `tools/link-configs/ci-incremental-${term}-v1.json`);
+  return parseLinkConfig(JSON.parse(readFileSync(path, 'utf8')));
+}
+
 /** Reads the term's own `instructions` field (label/stage definitions), never retyped here. */
 export function loadLinkInstructions(root: string, term: string): string {
-  const path = resolve(root, `tools/link-configs/ci-incremental-${term}-v1.json`);
-  const raw = JSON.parse(readFileSync(path, 'utf8'));
-  return parseLinkConfig(raw).instructions;
+  return loadTermLinkConfig(root, term).instructions;
 }
 
 const REGROUNDING_INSTRUCTIONS = `You are re-judging a bounded set of Riksdag documents for one Swedish political promise, as part of a "re-grounding" retry: an independent reviewer found the pipeline's first judgement of this promise indefensible, and you are getting one more chance to produce a defensible judgement — grounded in the documents' own text, not in patching the reviewer's specific complaint.

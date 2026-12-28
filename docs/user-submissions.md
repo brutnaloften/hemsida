@@ -66,7 +66,10 @@ Both submission types go through the same pipeline shape (parse → resolve → 
    the real work:
    - **Evidence submission:** for each resolved Riksdag document, the drafter is the _existing_
      `RelabelJudge` (`tools/lib/data-review/retry-judge.ts`, the same role used for re-grounding,
-     epic `hemsida-rbfg`) given exactly one candidate document. Its kept/contradicting label is
+     epic `hemsida-rbfg`) given exactly one candidate document. It is shown the same bounded extract
+     of the document as the riksdag-incremental link step (`evidenceExtract` in
+     `tools/lib/link/inputs.ts`, sized by the term's link config), never the raw dokumentstatus XML,
+     and its quote is verified against that extract. Its kept/contradicting label is
      folded into a running candidate (`tools/lib/submission/evidence-candidate.ts`), then the
      evidence/verdict are derived **deterministically** via `applyLinksIncremental` — the model
      never picks the verdict. The reviewer is the _existing_ `reviewCandidate`
