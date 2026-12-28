@@ -461,7 +461,7 @@ address or a database of people:
 
 GDPR: the link needs no account and no address, but what the Worker stores is pseudonymous
 personal data, not anonymous: the keyed IP hashes and the token hash, mapped to the person's own
-issue numbers, can be tied back to them by the controller. Retention is two days for the IP
+issue numbers, can be tied back to them by the controller. Retention is at most three days for the IP
 hashes and 365 days for the reply records. Withdrawal hides the text on the issue and closes it; it does not erase every copy. GitHub keeps the issue's edit history (visible to anyone who can read the repository), which the owner can delete on request. Copies already made cannot be recalled: the `issues: opened` notification emails GitHub sent to watchers, public mirrors of GitHub's event stream (GH Archive and similar) that recorded the original body, and any pipeline comment, PR body or cached page that quoted it. The privacy page must say this plainly rather than promise erasure.
 
 ## 5. Phased plan

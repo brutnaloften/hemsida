@@ -194,6 +194,23 @@ describe('resolveSources: evidence submissions (riksdag refs)', () => {
     expect(result.problems.some((p) => /[Mm]otioner/.test(p))).toBe(true);
     expect(result.problems.some((p) => /[Ss]krivelser/.test(p))).toBe(true);
     expect(result.problems.some((p) => /saknar text/.test(p))).toBe(true);
+    // Lines refused for different reasons get the general code.
+    expect(result.reason).toBe('source_not_accepted');
+  });
+
+  it.each([
+    [dokumentstatusMot, 'HB02Sk123', 'document_type_motion'],
+    [dokumentstatusSkr, 'HB03Skr9', 'document_type_skrivelse'],
+    [undefined, 'UNKNOWN99', 'document_not_found'],
+  ])('names the reason when a single document is refused (%#)', async (status, dokId, code) => {
+    const fetchMock = vi.fn(async () =>
+      status ? jsonResponse(status) : new Response('not found', { status: 404 }),
+    );
+    const result = await resolveSources(
+      evidenceSubmission([dokId]),
+      baseDeps(tmpRoot(), { fetch: fetchMock as unknown as typeof fetch }),
+    );
+    expect(result).toMatchObject({ ok: false, reason: code });
   });
 
   it('rejects a skrivelse even though the Riksdag store files it under doktyp prop (isSkrivelse)', async () => {
@@ -212,6 +229,7 @@ describe('resolveSources: evidence submissions (riksdag refs)', () => {
     expect(result.ok).toBe(false);
     if (result.ok) throw new Error('expected not ok (a skrivelse is never evidence)');
     expect(result.problems).toHaveLength(1);
+    expect(result.reason).toBe('document_type_skrivelse');
     expect(result.problems[0]).toMatch(/[Ss]krivelser/);
   });
 
@@ -357,6 +375,7 @@ describe('resolveSources: new-promise submissions (url refs matched against sour
     expect(result.ok).toBe(false);
     if (result.ok) throw new Error('expected not ok');
     expect(result.problems[0]).toMatch(/mandatperiod/);
+    expect(result.reason).toBe('source_old_term');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -455,6 +474,7 @@ describe('resolveSources: new-promise submissions (url refs matched against sour
     expect(result.ok).toBe(false);
     if (result.ok) throw new Error('expected not ok');
     expect(result.problems[0]).toMatch(/matchar ingen känd källa/);
+    expect(result.reason).toBe('source_unknown');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
