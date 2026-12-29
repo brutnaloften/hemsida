@@ -47,8 +47,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
     <p class="mt-3 max-w-2xl text-muted-foreground">
       {[
         'Här kan du jämföra partierna sida vid sida. Ett löfte som flera partier står bakom räknas för varje parti.',
-        hasUnassessed && '"Inte bedömt" betyder bara att löftet inte har bedömts ännu, inte att det är infriat eller brutet.',
-        hasExpired && '"Löpt ut" betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att löftet har svikits.',
+        hasExpired && '"Löpt ut" betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning.',
         hasNotAssessable && '"Ej bedömbart" gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.',
       ].filter(Boolean).join(' ')}
     </p>
@@ -179,7 +178,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
           agreements.length > 0 ? (
             <p class="mt-2 text-muted-foreground">
               {agreements.length === 1 ? 'Kolumnen' : 'Kolumnerna'} för {agreements.map(agreementName).join(' och ')} visar vad {agreements.length === 1 ? 'överenskommelsen' : 'överenskommelserna'} gjorde med partiernas
-              vallöften. Det är belägg och inte en bedömning. Ett löfte som finns med i en överenskommelse är inte därmed infriat.
+              vallöften. Ett löfte som finns med i en överenskommelse är inte därmed infriat.
             </p>
           ) : (
             <p class="mt-2 text-muted-foreground">
@@ -191,7 +190,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
       <section class="rounded-xl border p-5">
         <h2 class="font-serif text-xl font-semibold">Roller byts mellan perioder</h2>
         <p class="mt-2 text-muted-foreground">
-          Ett partis roll hör till perioden, inte till partiet. Använd periodväljaren för att se hur rollerna såg ut i en annan period.
+          Använd periodväljaren för att se hur rollerna såg ut i en annan period.
         </p>
       </section>
     </div>

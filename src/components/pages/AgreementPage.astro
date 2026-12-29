@@ -51,7 +51,7 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
     <a href={`${base}${termPagePath('lofter', term)}`} class="text-sm text-muted-foreground hover:text-foreground">&larr; Alla löften</a>
     <h1 class="mt-4 text-2xl font-bold tracking-tight md:text-4xl">{source.title}</h1>
     <p class="mt-2 text-muted-foreground">
-      {name}, {formatDate(source.date)}. Punkterna nedan visar vad överenskommelsen innehåller. De är belägg, inte bedömningar.
+      {name}, {formatDate(source.date)}. Punkterna är belägg, inte bedömningar.
     </p>
 
     <section class="mt-6" aria-labelledby="kalla">
@@ -135,7 +135,7 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
           </h2>
           <p class="mt-2 text-sm text-muted-foreground">
             <AgreementBadge outcome="not_addressed" source={source} size="list" /> betyder att vi inte har hittat
-            löftet i avtalets text. Det säger inget om löftet i övrigt.
+            löftet i avtalets text.
           </p>
           <details class="mt-4">
             <summary class="cursor-pointer font-medium">Visa lista</summary>
