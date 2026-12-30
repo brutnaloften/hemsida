@@ -45,8 +45,14 @@ export function buildThreads(pairs: ConfirmedPair[]): string[][] {
   return [...groups.values()].sort((a, b) => (a[0]! < b[0]! ? -1 : 1));
 }
 
-/** Verdicts that show an earlier promise was not carried out. */
+/**
+ * Verdicts that make an earlier promise a candidate for citation. `expired` only records that the term
+ * ended without a decisive verdict, not that the promise failed (docs/data-model.md), so a card may
+ * claim no more than that. On a negative promise it proves nothing at all: a kept one ends `expired` too.
+ */
 export const FAILED = new Set(['expired', 'unfulfilled', 'broken', 'abandoned']);
+export const countsAsFailed = (p: Pick<ManifestoPromise, 'verdict' | 'negative'>): boolean =>
+  FAILED.has(p.verdict) && !(p.negative && p.verdict === 'expired');
 /** Verdicts that mean it was, at least in part: no card. */
 export const DELIVERED = new Set(['fulfilled', 'partially_fulfilled']);
 /** Types whose delivery leaves a Riksdag document, so `expired` is good evidence. */
@@ -59,7 +65,7 @@ export interface Candidate {
   year: number;
   /** Earlier promises of the thread with a failed verdict: what the card cites. */
   earlier: string[];
-  /** `strong`: nothing to check by hand. */
+  /** `strong`: no check reason applies. Still model-judged: read the pair before showing it. */
   tier: 'strong' | 'check';
   check: string[];
 }
@@ -67,13 +73,15 @@ export interface Candidate {
 /**
  * For each later promise in a thread: an earlier member matched with it directly must have failed, and
  * no earlier member may be delivered. `unassessed`, `no_evidence`, `not_assessable` and `in_progress` never count as failed.
- * `deliveredAgreement` says whether an agreement promise was fulfilled, at least in part.
+ * `deliveredAgreement` says whether an agreement promise was fulfilled, at least in part. `reviewed`
+ * holds the later promises whose citations a reviewer found doubtful.
  */
 export function buildCandidates(
   threads: string[][],
   pairs: ConfirmedPair[],
   promises: Map<string, ManifestoPromise>,
   deliveredAgreement: (id: string) => boolean,
+  reviewed: ReadonlySet<string> = new Set(),
 ): Candidate[] {
   const doubtful = new Set(
     pairs.filter((p) => isMatch(p) && p.maybe_delivered).map((p) => p.earlier),
@@ -85,9 +93,10 @@ export function buildCandidates(
     const members = thread.map((id) => promises.get(id)!);
     for (const p of members) {
       const before = members.filter((m) => m.year < p.year);
-      const failed = before.filter((m) => FAILED.has(m.verdict) && direct.has(`${m.id} ${p.id}`));
+      const failed = before.filter((m) => countsAsFailed(m) && direct.has(`${m.id} ${p.id}`));
       if (!failed.length || before.some((m) => DELIVERED.has(m.verdict))) continue;
       const check: string[] = [];
+      if (reviewed.has(p.id)) check.push('reviewed_doubtful');
       if (failed.some((m) => !DOCUMENTED_TYPES.has(m.type))) check.push('type_without_document');
       if (before.some((m) => doubtful.has(m.id))) check.push('maybe_delivered');
       if (before.some((m) => m.agreementPromises.some(deliveredAgreement))) {

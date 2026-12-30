@@ -14,6 +14,7 @@ const promise = (id: string, year: number, over: Partial<ManifestoPromise> = {})
   description: '',
   keywords: [],
   verdict: 'expired',
+  negative: false,
   agreementPromises: [],
   ...over,
 });
@@ -133,6 +134,15 @@ describe('threads and candidates', () => {
     expect(candidatesFor({ agreementPromises: ['t'] }, true)[0]!.check).toEqual([
       'agreement_promise_delivered',
     ]);
+  });
+  it('counts a negative promise as failed only on a positive finding, never when expired', () => {
+    expect(candidatesFor({ negative: true })).toEqual([]);
+    expect(candidatesFor({ negative: true, verdict: 'broken' })).toHaveLength(1);
+  });
+  it('moves a reviewed doubtful candidate out of the strong tier', () => {
+    const list = map([promise('e', 2018), promise('l', 2022)]);
+    const out = buildCandidates([['e', 'l']], [pair('e', 'l')], list, () => false, new Set(['l']));
+    expect(out[0]).toMatchObject({ tier: 'check', check: ['reviewed_doubtful'] });
   });
   it('cites only directly compared promises and flags changed versions', () => {
     const list = [

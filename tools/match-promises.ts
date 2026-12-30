@@ -81,6 +81,7 @@ for (const term of readdirSync(dataDir).filter((t) => /^\d{4}-\d{4}$/.test(t))) 
       description: p.description,
       keywords: p.keywords ?? [],
       verdict: p.verdict.value,
+      negative: p.negative === true,
       agreementPromises: p.evidence.flatMap((e: { kind: string; promises?: string[] }) =>
         e.kind === 'agreement' ? (e.promises ?? []) : [],
       ),
@@ -89,6 +90,10 @@ for (const term of readdirSync(dataDir).filter((t) => /^\d{4}-\d{4}$/.test(t))) 
 }
 
 const all = [...promises.values()];
+/** Later promises whose citations a reviewer found doubtful, with the reason. */
+const overrides: Record<string, string> = JSON.parse(
+  readFileSync(resolve(root, 'tools/promise-thread-overrides.json'), 'utf8'),
+);
 const sim = createSimilarity(all);
 const blocks = buildBlocks(all, sim);
 const screenRequests = blocks.map((b) => screenRequest(b, args['screen-model']));
@@ -199,9 +204,16 @@ console.log(`screen kept ${screened.length} pairs`);
 const confirmed = await confirm(screened);
 const matched = confirmed.filter((p) => p.relation !== 'different');
 const threads = buildThreads(confirmed);
-const candidates = buildCandidates(threads, confirmed, promises, (id) =>
-  DELIVERED.has(agreementVerdicts.get(id) ?? ''),
+const candidates = buildCandidates(
+  threads,
+  confirmed,
+  promises,
+  (id) => DELIVERED.has(agreementVerdicts.get(id) ?? ''),
+  new Set(Object.keys(overrides)),
 );
+for (const id of Object.keys(overrides)) {
+  if (!candidates.some((c) => c.promise === id)) console.log(`override without candidate: ${id}`);
+}
 const data = {
   models: { screen: args['screen-model'], confirm: args['confirm-model'] },
   threads: threads.map((ids) => ({

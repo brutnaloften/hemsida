@@ -15,6 +15,8 @@ export interface ManifestoPromise {
   description: string;
   keywords: string[];
   verdict: string;
+  /** A promise not to do something. */
+  negative: boolean;
   /** Ids of agreement promises that the earlier manifesto promise was carried into. */
   agreementPromises: string[];
 }

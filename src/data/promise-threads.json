@@ -20707,8 +20707,8 @@
       "party": "L",
       "year": 2022,
       "earlier": ["val2018-l-fri-hyressattning-i-nybyggda-hus"],
-      "tier": "strong",
-      "check": []
+      "tier": "check",
+      "check": ["reviewed_doubtful"]
     },
     {
       "promise": "val2022-l-statlig-skolpeng",
@@ -21546,14 +21546,6 @@
       "check": ["variant_only"]
     },
     {
-      "promise": "val2022-sd-bevara-inrikesflyget-och-bromma-flygplats",
-      "party": "SD",
-      "year": 2022,
-      "earlier": ["val2018-sd-behalla-bromma"],
-      "tier": "check",
-      "check": ["type_without_document", "maybe_delivered"]
-    },
-    {
       "promise": "val2022-sd-bistandsmedel-for-att-stimulera-frivillig-atervandring",
       "party": "SD",
       "year": 2022,
@@ -21888,14 +21880,6 @@
       "earlier": ["val2018-sd-dra-in-stod-antidemokratiska-trossamfund"],
       "tier": "check",
       "check": ["maybe_delivered"]
-    },
-    {
-      "promise": "val2022-sd-svenskt-undantag-fran-eus-valutaunion",
-      "party": "SD",
-      "year": 2022,
-      "earlier": ["val2018-sd-permanent-nej-till-euron-och-bankunionen"],
-      "tier": "check",
-      "check": ["type_without_document", "maybe_delivered"]
     },
     {
       "promise": "val2022-sd-tandvard-pa-samma-villkor-som-annan-vard",
@@ -22377,14 +22361,6 @@
       "check": ["variant_only"]
     },
     {
-      "promise": "val2026-c-sakra-att-rattssakerheten-varderas-hogt-i",
-      "party": "C",
-      "year": 2026,
-      "earlier": ["val2022-c-nej-till-visitationszoner-och-preventiv-avlyssning"],
-      "tier": "check",
-      "check": ["type_without_document", "variant_only"]
-    },
-    {
       "promise": "val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt",
       "party": "C",
       "year": 2026,
@@ -22584,8 +22560,8 @@
       "party": "KD",
       "year": 2026,
       "earlier": ["val2018-kd-ta-bort-kvoteringen-i-foraldraforsakringen"],
-      "tier": "strong",
-      "check": []
+      "tier": "check",
+      "check": ["reviewed_doubtful"]
     },
     {
       "promise": "val2026-kd-oka-matproduktion-sjalvforsorjning",
@@ -22948,8 +22924,8 @@
         "val2022-l-stopp-religiosa-friskolor",
         "val2022-l-undantag-skolor-nationella-minoriteter"
       ],
-      "tier": "strong",
-      "check": []
+      "tier": "check",
+      "check": ["reviewed_doubtful"]
     },
     {
       "promise": "val2026-l-sakra-kompetens-om-hedersrelaterat-vald-och-fortryck-vid",
@@ -23877,14 +23853,6 @@
       "check": ["type_without_document", "maybe_delivered", "variant_only"]
     },
     {
-      "promise": "val2026-s-nej-till-marknadshyror",
-      "party": "S",
-      "year": 2026,
-      "earlier": ["val2018-s-nej-till-marknadshyror"],
-      "tier": "strong",
-      "check": []
-    },
-    {
       "promise": "val2026-s-oka-inbetalningarna-till-pensionssystemet",
       "party": "S",
       "year": 2026,
@@ -23902,14 +23870,6 @@
       "earlier": ["val2022-s-rattvisare-skolpeng"],
       "tier": "check",
       "check": ["variant_only"]
-    },
-    {
-      "promise": "val2026-s-prioritera-folk-med-vanliga-loner-inte-skattesankningar-for",
-      "party": "S",
-      "year": 2026,
-      "earlier": ["val2018-s-inte-sanka-skatten-for-rika"],
-      "tier": "check",
-      "check": ["maybe_delivered", "agreement_promise_delivered"]
     },
     {
       "promise": "val2026-s-privata-vardgivare-ska-inte-kunna-lata-patienter-med-privata",
