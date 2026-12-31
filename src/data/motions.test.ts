@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { decisionId, termOfRm } from '../../tools/lib/decisions.ts';
 import { motionSchema, type Motion } from '../schema/motion.ts';
 
-/** Terms with committed motion files (those with decision files). */
-const TERMS = ['2022-2026', '2026-2030'];
+const TERMS = readdirSync(new URL('.', import.meta.url)).filter((d) => /^\d{4}-\d{4}$/.test(d));
 
 const motions = TERMS.flatMap((term) => {
   const path = fileURLToPath(new URL(`./${term}/motions`, import.meta.url));
