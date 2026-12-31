@@ -41,6 +41,8 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --color-highlight: var(--highlight);
+  --color-analysis: var(--analysis-fg);
+  --color-analysis-bg: var(--analysis-bg);
   --color-chart-1: hsl(var(--chart-1));
   --color-chart-2: hsl(var(--chart-2));
   --color-chart-3: hsl(var(--chart-3));
@@ -237,6 +239,9 @@
  * fg/bg pair is checked in src/lib/contrast.test.ts, which parses this file.
  */
 :root {
+  /* Sections tagged "Analys": our own conclusions from the data, not quotes of a source. */
+  --analysis-fg: #6b21a8;
+  --analysis-bg: #f3e8ff;
   --verdict-unassessed-bg: transparent;
   --verdict-unassessed-fg: #3a3e45;
   --verdict-unassessed-border: #8a8a84;
@@ -300,6 +305,8 @@
 }
 
 .dark {
+  --analysis-fg: #d8b4fe;
+  --analysis-bg: #3b0764;
   --verdict-unassessed-bg: transparent;
   --verdict-unassessed-fg: #c9ccd1;
   --verdict-unassessed-border: #6b6f76;

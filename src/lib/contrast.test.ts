@@ -83,6 +83,12 @@ describe.each(['light', 'dark'] as const)('contrast (%s)', (theme) => {
     expect(ratio(base['--highlight-foreground'], base['--highlight'])).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('the Analys purple reaches 4.5:1 on its tag and on the page', () => {
+    for (const bg of [badges['--analysis-bg'], ground]) {
+      expect(ratio(badges['--analysis-fg'], bg)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('primary button text reaches 4.5:1', () => {
     expect(ratio(base['--primary-foreground'], base['--primary'])).toBeGreaterThanOrEqual(4.5);
   });
