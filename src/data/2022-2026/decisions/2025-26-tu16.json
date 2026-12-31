@@ -1,0 +1,107 @@
+{
+  "id": "2025-26-tu16",
+  "term": "2022-2026",
+  "dok_id": "HD01TU16",
+  "rm": "2025/26",
+  "beteckning": "TU16",
+  "title": "Slopat krav på introduktionsutbildning för övningskörning",
+  "committee": "TU",
+  "date": "2026-04-22",
+  "published": "2026-04-21",
+  "outcome": "adopted",
+  "summary": [
+    "Kravet på att gå en introduktionskurs för att börja övningsköra för B-körkort tas bort. Riksdagen sa ja till regeringens förslag om detta.",
+    "Introduktionskursen har sedan 2006 varit obligatorisk för både elever och handledare men slopas nu bland annat på grund av att den inte haft avsedd effekt att förbättra övningskörningens planering, struktur och innehåll.",
+    "Lagändringen börjar gälla den 1 augusti 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03127",
+      "designation": "2025/26:127",
+      "title": "Slopat krav på introduktionsutbildning för övningskörning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:469",
+      "title": "Lag (2026:469) om ändring i körkortslagen (1998:488)",
+      "base_sfs": "1998:488",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppföljning av lagändringarna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fabf82bc-ae2c-4db5-846b-99a889dbb7da",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [60, 0, 0, 10],
+          "M": [55, 0, 0, 11],
+          "V": [0, 16, 0, 6],
+          "C": [0, 20, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [6, 0, 2, 0],
+        "totals": [236, 49, 2, 62]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Översyn av förarutbildningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "59423cf9-3583-410f-8491-3b8f798f049b",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [60, 0, 0, 10],
+          "M": [55, 0, 0, 11],
+          "V": [0, 16, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [1, 12, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [6, 0, 2, 0],
+        "totals": [257, 28, 2, 62]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023927",
+      "designation": "2025/26:3927",
+      "by": "Malin Östh m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD023940",
+      "designation": "2025/26:3940",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

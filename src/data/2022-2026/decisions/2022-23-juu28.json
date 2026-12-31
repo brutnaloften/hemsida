@@ -1,0 +1,80 @@
+{
+  "id": "2022-23-juu28",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU28",
+  "rm": "2022/23",
+  "beteckning": "JuU28",
+  "title": "Säkerhetsprövning av totalförsvarspliktiga m.m.",
+  "committee": "JuU",
+  "date": "2023-05-31",
+  "published": "2023-05-25",
+  "outcome": "adopted",
+  "summary": [
+    "Försvarsmakten gör i dag säkerhetsprövningar av värnpliktig personal. Säkerhetsprövningarna behöver bli mer effektiva. Riksdagen sade därför ja till regeringen förslag som betyder ändringar i säkerhetsskyddslagen. Beslutet innebär att Försvarsmakten ensam ansvarar för säkerhetsprövningen av värnpliktiga. Den person som fullgjort grundutbildning med värnplikt och sedan har krigsplacerats ska undantas från kravet på samtycke till registerkontroll för säkerhetsprövning i säkerhetsklass 3. Dessutom ska en person som är krigsplacerad i en säkerhetsklassad befattning i Försvarsmakten genomgå säkerhetsprövningar under tiden som krigsplaceringen pågår. De nya lagändringarna börjar gälla den 1 oktober 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0387",
+      "designation": "2022/23:87",
+      "title": "Säkerhetsprövning av totalförsvarspliktiga m.m.",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:390",
+      "title": "Lag (2023:390) om ändring i säkerhetsskyddslagen (2018:585)",
+      "base_sfs": "2018:585",
+      "in_force": "2023-10-01"
+    },
+    {
+      "sfs": "2023:391",
+      "title": "Lag (2023:391) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "base_sfs": "2010:1011",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Framtida utformning av säkerhetsskyddslagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5f51a0ce-e352-4f7f-a3ee-f118afa53fef",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 1, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [282, 21, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022360",
+      "designation": "2022/23:2360",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

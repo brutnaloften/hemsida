@@ -1,0 +1,80 @@
+{
+  "id": "2025-26-fiu21",
+  "term": "2022-2026",
+  "dok_id": "HD01FiU21",
+  "rm": "2025/26",
+  "beteckning": "FiU21",
+  "title": "Vårändringsbudget för 2026",
+  "committee": "FiU",
+  "date": "2026-06-09",
+  "published": "2026-06-04",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag i vårändringsbudgeten om ändrade utgifter för staten under 2026. Beslutet innebär att anvisade medel ökar med 3,6 miljarder kronor. Anslagsökningarna uppgår till 5,2 miljarder kronor och anslagsminskningarna till 1,6 miljarder kronor.",
+    "De största utgiftsökningarna avser biståndsverksamhet med 1,7 miljarder kronor, fossilfria drivmedel och elektrifiering vid statliga myndigheter med 0,5 miljard kronor samt kapitalinsatser i statligt ägda företag med 0,4 miljard kronor. Den offentliga förvaltningens finansiella sparande försämras med ca 3,4 miljarder kronor och statens budgetsaldo försämras med ca 3,8 miljarder kronor 2026 till följd av förslagen. Skillnaden beror på kapitaltillskott till bolag som påverkar budgetsaldot men inte det finansiella sparandet.",
+    "Vissa av förslagen beräknas påverka statens budget även kommande år.",
+    "Förslaget innehåller också ökningar på 74,3 miljarder kronor till beställningsmyndiganden. Beställningsbemyndiganden är tillstånd som en statlig myndighet behöver för att ingå ekonomiska åtaganden som innebär utgifter som ska finansieras med framtida anslag.",
+    "De största ökningarna handlar om anskaffning av material och anläggningar med 66,0 miljarder kronor, förbandsverksamhet och beredskap med 6,0 miljarder kronor och Rakel Generation 2 med 1,7 miljarder kronor.",
+    "Förslagen innebär också att riksdagen ger regeringen rätt att ingå ekonomiska åtaganden som kan påverka statens budget på längre sikt. Det handlar bland annat om att ingå avtal med Videberg Kraft AB om fasta kostnader för ett nytt kärnavfallsprogram samt om kapitaltillskott och förvärv av aktier i bolaget.",
+    "Riksdagen sa även ja till regeringens förslag på en lagändring som innebär att Försäkringskassan inte ska ta ut någon avgift för anslutning till det elektroniska systemet för statligt tandvårdsstöd. Förslaget innebär att bestämmelsen om avgift ska upphöra att gälla vid utgången av juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0399",
+      "designation": "2025/26:99",
+      "title": "Vårändringsbudget för 2026",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1111",
+      "title": "Lag (2026:1111) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
+      "base_sfs": "2008:145",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Vårändringsbudget för 2026",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dfaa40a0-d0d7-4a88-bba6-4d352aeebf81",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [0, 0, 24, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 1, 3, 0],
+        "totals": [174, 107, 66, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Investeringar i det militära och civila försvaret",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024100",
+      "designation": "2025/26:4100",
+      "by": "Magdalena Andersson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    }
+  ]
+}

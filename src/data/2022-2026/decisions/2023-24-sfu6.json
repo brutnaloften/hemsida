@@ -1,0 +1,104 @@
+{
+  "id": "2023-24-sfu6",
+  "term": "2022-2026",
+  "dok_id": "HB01SfU6",
+  "rm": "2023/24",
+  "beteckning": "SfU6",
+  "title": "Effektivare verktyg vid inre utlänningskontroll",
+  "committee": "SfU",
+  "date": "2023-11-22",
+  "published": "2023-11-16",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag att införa en möjlighet att kroppsvisitera en utlänning för att söka efter pass och andra identitetshandlingar och möjlighet att omhänderta sådana handlingar – vid en inre utlänningskontroll. Riksdagen sa också ja till förslaget att det ska förtydligas att en utlänning under vissa förutsättningar får tas med för utredning av hans eller hennes rätt att vistas i Sverige. Lagändringarna börjar gälla den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0312",
+      "designation": "2023/24:12",
+      "title": "Effektivare verktyg vid inre utlänningskontroll",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:735",
+      "title": "Lag (2023:735) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:736",
+      "title": "Lag (2023:736) om ändring i lagen (2023:474) om polisiära befogenheter i gränsnära områden",
+      "base_sfs": "2023:474",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Effektivare verktyg vid inre utlänningskontroll",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5c3d93e1-6dd1-4522-bb02-b567be4781aa",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [255, 32, 0, 62]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppföljning av de nya befogenheterna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8bed0ff0-c542-46ce-9e39-e6293c76c7ff",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 18, 6],
+          "C": [0, 20, 0, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 14, 4],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [235, 20, 32, 62]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB021736",
+      "designation": "2023/24:1736",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02649",
+      "designation": "2023/24:649",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1]
+    }
+  ]
+}

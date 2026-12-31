@@ -1,0 +1,122 @@
+{
+  "id": "2022-23-juu21",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU21",
+  "rm": "2022/23",
+  "beteckning": "JuU21",
+  "title": "Förbättrade åtgärder när barn misstänks för brott",
+  "committee": "JuU",
+  "date": "2023-05-24",
+  "published": "2023-05-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som syftar till att förbättra regelverket för utredningar mot barn som misstänks för brott. Förslaget ska säkerställa att dessa utredningar håller en hög grad av rättssäkerhet och är effektiva.",
+    "Lagändringarna handlar bland annat om följande:",
+    "Fler utredningar ska få genomföras när barn under 15 år misstänks för brott.",
+    "Ett målsägandebiträde eller en särskild företrädare för barn ska kunna förordnas för målsäganden när den som misstänks ha begått brottet är under 15 år.",
+    "En bevistalan, det vill säga prövning i domstol, ska få väckas i fler fall.",
+    "Det ska bli möjligt att bevilja resning av eller undanröja en dom om bevistalan som har fått laga kraft.",
+    "Fler drogtester av barn under 15 år ska få genomföras.",
+    "Det ska bli möjligt för åklagare att genom strafföreläggande besluta om ungdomstjänst.",
+    "Lagändringarna ska börja gälla den 1 juli 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0378",
+      "designation": "2022/23:78",
+      "title": "Förbättrade åtgärder när barn misstänks för brott",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:311",
+      "title": "Lag (2023:311) om ändring i rättegångsbalken",
+      "base_sfs": "1942:740",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:312",
+      "title": "Lag (2023:312) om ändring i lagen (1964:167) med särskilda bestämmelser om unga lagöverträdare",
+      "base_sfs": "1964:167",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:313",
+      "title": "Lag (2023:313) om ändring i socialtjänstlagen (2001:453)",
+      "base_sfs": "2001:453",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Drogtester av barn under 15 år i fler fall",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e9f13062-54ea-48ab-876b-14be42c5f57e",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 18, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [274, 18, 0, 57]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Bevistalan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Drogtester av barn under 15 år",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022359",
+      "designation": "2022/23:2359",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02863",
+      "designation": "2022/23:863",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02951",
+      "designation": "2022/23:951",
+      "by": "Richard Jomshof m.fl.",
+      "party": "SD",
+      "points": [4]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "id": "2024-25-tu10",
+  "term": "2022-2026",
+  "dok_id": "HC01TU10",
+  "rm": "2024/25",
+  "beteckning": "TU10",
+  "title": "Cykelfrågor",
+  "committee": "TU",
+  "date": "2025-03-19",
+  "published": "2025-03-04",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 64 förslag om olika cykelfrågor. De handlar bland annat om infrastruktur och regler för ökad säkerhet, insatser för cykling bland barn och unga samt kombinerade resor med cykel.",
+    "Merparten av förslagen inkom i motioner under den allmänna motionstiden 2024. Fyra förslag inkom i följdmotioner till en proposition från regeringen.",
+    "Riksdagen hänvisar till planerade och redan vidtagna åtgärder samt till pågående arbete."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Mål för cykling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3fbc5d1e-c947-47b8-9474-ce96aa8211eb",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 1, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [154, 115, 37, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Cykling, hållbarhet och folkhälsa",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Infrastruktur för cykling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "51ad9de6-c89b-49ab-b4ff-56f381482acf",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [0, 0, 62, 10],
+          "M": [60, 0, 0, 8],
+          "V": [20, 1, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [0, 0, 2, 0],
+        "totals": [112, 21, 173, 43]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Utformning av cykelbanor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Bestämmelser för ökad säkerhet för cyklister",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "574cf4bc-8e80-40b8-927b-5b4e4ce4363e",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [186, 63, 57, 43]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Elsparkcyklar och elcyklar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Cykelregister",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Insatser för cykling bland barn och unga",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Kombinerade resor med cykel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Cykelcentrum vid VTI",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021046",
+      "designation": "2024/25:1046",
+      "by": "Denis Begic",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021428",
+      "designation": "2024/25:1428",
+      "by": "Thomas Morell m.fl.",
+      "party": "SD",
+      "points": [3, 4, 5, 6, 8, 9]
+    },
+    {
+      "dok_id": "HC021552",
+      "designation": "2024/25:1552",
+      "by": "Jörgen Grubb",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021772",
+      "designation": "2024/25:1772",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021871",
+      "designation": "2024/25:1871",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021879",
+      "designation": "2024/25:1879",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021881",
+      "designation": "2024/25:1881",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021888",
+      "designation": "2024/25:1888",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC02205",
+      "designation": "2024/25:205",
+      "by": "Lina Nordquist",
+      "party": "L",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022107",
+      "designation": "2024/25:2107",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02252",
+      "designation": "2024/25:252",
+      "by": "Hans Eklind",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022613",
+      "designation": "2024/25:2613",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022947",
+      "designation": "2024/25:2947",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [1, 3, 5, 9]
+    },
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022955",
+      "designation": "2024/25:2955",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023063",
+      "designation": "2024/25:3063",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 3, 4, 5, 9, 10]
+    },
+    {
+      "dok_id": "HC023126",
+      "designation": "2024/25:3126",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 6, 7, 8]
+    },
+    {
+      "dok_id": "HC023236",
+      "designation": "2024/25:3236",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 8]
+    },
+    {
+      "dok_id": "HC02325",
+      "designation": "2024/25:325",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC02540",
+      "designation": "2024/25:540",
+      "by": "Yasmine Bladelius",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02621",
+      "designation": "2024/25:621",
+      "by": "Emma Berginger",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02737",
+      "designation": "2024/25:737",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02971",
+      "designation": "2024/25:971",
+      "by": "Cecilia Rönn",
+      "party": "L",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02990",
+      "designation": "2024/25:990",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [3, 4, 5]
+    }
+  ]
+}

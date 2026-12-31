@@ -1,0 +1,133 @@
+{
+  "id": "2024-25-mju22",
+  "term": "2022-2026",
+  "dok_id": "HC01MJU22",
+  "rm": "2024/25",
+  "beteckning": "MJU22",
+  "title": "Ett förbättrat genomförande av MKB-direktivet",
+  "committee": "MJU",
+  "date": "2025-06-17",
+  "published": "2025-06-10",
+  "outcome": "adopted",
+  "summary": [
+    "Det svenska genomförandet av det så kallade MKB-direktivet ska bli tydligare. Riksdagen sa ja till regeringens förslag.",
+    "MKB-direktivet innehåller EU-bestämmelser om miljöbedömningar för vissa offentliga och privata projekt. Direktivet är sedan tidigare genomfört i svensk lag, men EU-kommissionen har lämnat synpunkter på hur den svenska lagstiftningen är utformad. Som en följd av detta har regeringen föreslagit bland annat följande förändringar:",
+    "Beslut om betydande miljöpåverkan ska göras tillgängliga för allmänheten.",
+    "Regeringen ska få bestämma regler om när en anmälningspliktig verksamhet tidigast får påbörjas.",
+    "Det ska bli tydligare att miljöorganisationer får överklaga vissa beslut.",
+    "Lagändringarna, som införs i miljöbalken samt i ett antal andra sektorslagar, börjar gälla den 1 augusti 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03153",
+      "designation": "2024/25:153",
+      "title": "Ett förbättrat genomförande av MKB-direktivet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:770",
+      "title": "Lag (2025:770) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:771",
+      "title": "Lag (2025:771) om ändring i lagen (1966:314) om kontinentalsockeln",
+      "base_sfs": "1966:314",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:772",
+      "title": "Lag (2025:772) om ändring i väglagen (1971:948)",
+      "base_sfs": "1971:948",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:773",
+      "title": "Lag (2025:773) om ändring i lagen (1978:160) om vissa rörledningar",
+      "base_sfs": "1978:160",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:774",
+      "title": "Lag (2025:774) om ändring i lagen (1983:293) om inrättande, utvidgning och avlysning av allmän farled och allmän hamn",
+      "base_sfs": "1983:293",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:775",
+      "title": "Lag (2025:775) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "base_sfs": "1984:3",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:776",
+      "title": "Lag (2025:776) om ändring i lagen (1992:1140) om Sveriges ekonomiska zon",
+      "base_sfs": "1992:1140",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:777",
+      "title": "Lag (2025:777) om ändring i lagen (1995:1649) om byggande av järnväg",
+      "base_sfs": "1995:1649",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:778",
+      "title": "Lag (2025:778) om ändring i ellagen (1997:857)",
+      "base_sfs": "1997:857",
+      "in_force": "2025-08-01"
+    },
+    {
+      "sfs": "2025:779",
+      "title": "Lag (2025:779) om ändring i naturgaslagen (2005:403)",
+      "base_sfs": "2005:403",
+      "in_force": "2025-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Tillgängliggörande av beslut för allmänheten",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f928fd0c-dff5-430a-b20c-0b9ed26fd8c1",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [268, 35, 0, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023407",
+      "designation": "2024/25:3407",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "2023-24-sou9",
+  "term": "2022-2026",
+  "dok_id": "HB01SoU9",
+  "rm": "2023/24",
+  "beteckning": "SoU9",
+  "title": "Genomförande av nya krav på upphettade tobaksvaror",
+  "committee": "SoU",
+  "date": "2024-04-03",
+  "published": "2024-03-19",
+  "outcome": "adopted",
+  "summary": [
+    "Det blir förbjudet med upphettade tobaksvaror med karakteristisk smak. Riksdagen sa ja till regeringens förslag. Upphettade tobaksvaror är något som hettas upp för att producera ett utsläpp som innehåller nikotin och andra kemikalier och som sedan inandas av användarna. Beroende på dess egenskaper, så kan det vara en rökfri tobaksvara eller en sådan man röker. Vidare ska regeringen eller den myndighet som regeringen bestämmer, få meddela föreskrifter om vilka upphettade tobaksvaror som ska anses ha karakteristisk smak.",
+    "Lagändringen bygger på ett EU-direktiv och föreslås börja gälla den 1 maj 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0354",
+      "designation": "2023/24:54",
+      "title": "Genomförande av nya krav på upphettade tobaksvaror",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:197",
+      "title": "Lag (2024:197) om ändring i lagen (2018:2088) om tobak och liknande produkter",
+      "base_sfs": "2018:2088",
+      "in_force": "2024-05-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Illegal handel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Alternativ formulering av bestämmelse",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Information och hälsovarningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "67921cf4-968b-42df-93c2-2d21a98beac2",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [266, 35, 0, 48]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Konsekvenser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Folkhälsoeffekter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "15b479b7-3046-4700-b2ae-f9ae08e2ac99",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [237, 63, 0, 49]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022808",
+      "designation": "2023/24:2808",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HB022809",
+      "designation": "2023/24:2809",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [2, 5, 6]
+    }
+  ]
+}

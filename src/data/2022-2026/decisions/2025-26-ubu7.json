@@ -1,0 +1,515 @@
+{
+  "id": "2025-26-ubu7",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU7",
+  "rm": "2025/26",
+  "beteckning": "UbU7",
+  "title": "Övergripande skolfrågor",
+  "committee": "UbU",
+  "date": "2026-03-11",
+  "published": "2026-02-23",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 150 förslag i motioner om övergripande skolfrågor. Förslagen lämnades in under den allmänna motionstiden 2025.",
+    "Bland annat handlar förslagen om åtgärder för att höja kunskapsresultaten, ansvars- och resursfördelningen inom skolväsendet, skolval, fristående skolor, tillsyn, skolans digitalisering och särskilda undervisningsformer.",
+    "Riksdagen hänvisar bland annat till gällande bestämmelser och pågående arbete."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Jämlik och likvärdig skola",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Kunskapsutveckling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Skolplikt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d2411002-3f6a-4e6c-8db6-353bffb37174",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [1, 0, 88, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 0, 3, 0],
+        "totals": [183, 21, 91, 54]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Svenska i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Ansvarsfördelning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Resurser och resursfördelning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5291e90e-0314-4327-afb0-5bca5ae79d28",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 18, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 2, 0],
+        "totals": [164, 90, 40, 55]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Små skolor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Förutsättningar för skolval",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Gemensamt skolval",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Urval",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Skolskjuts",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Etablering av fristående skolor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Villkor för fristående skolor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c5a5ff2d-94c8-4bee-ac7f-4d62d75dff61",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 89, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 2, 1, 0],
+        "totals": [149, 20, 126, 54]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Offentlighetsprincipen i fristående skolor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Skolor med konfessionell inriktning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "98bb1ebe-3dab-4acb-b6f3-7c535d018cd0",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [0, 0, 89, 17],
+          "SD": [0, 62, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [4, 1, 0, 0],
+        "totals": [143, 63, 89, 54]
+      }
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Tillsyn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Skolans digitalisering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "235d7903-04ad-4c01-9b60-6fbb393972c5",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [257, 17, 21, 54]
+      }
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Särskilda undervisningsformer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021083",
+      "designation": "2025/26:1083",
+      "by": "Markus Kauppinen m.fl.",
+      "party": "S",
+      "points": [13]
+    },
+    {
+      "dok_id": "HD021346",
+      "designation": "2025/26:1346",
+      "by": "Runar Filper",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD021808",
+      "designation": "2025/26:1808",
+      "by": "Aida Birinxhiku m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021827",
+      "designation": "2025/26:1827",
+      "by": "Aylin Nouri",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD021857",
+      "designation": "2025/26:1857",
+      "by": "Denis Begic",
+      "party": "S",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD021863",
+      "designation": "2025/26:1863",
+      "by": "Kristoffer Lindberg m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021905",
+      "designation": "2025/26:1905",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022171",
+      "designation": "2025/26:2171",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD022294",
+      "designation": "2025/26:2294",
+      "by": "Linnéa Wickman m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD022337",
+      "designation": "2025/26:2337",
+      "by": "Louise Thunström",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD022455",
+      "designation": "2025/26:2455",
+      "by": "Sofia Skönnbrink och Amalia Rud Stenlöf",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022456",
+      "designation": "2025/26:2456",
+      "by": "Sofia Skönnbrink m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022472",
+      "designation": "2025/26:2472",
+      "by": "Charlotte Nordström",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD022599",
+      "designation": "2025/26:2599",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022660",
+      "designation": "2025/26:2660",
+      "by": "Louise Eklund",
+      "party": "L",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD022725",
+      "designation": "2025/26:2725",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022736",
+      "designation": "2025/26:2736",
+      "by": "Lawen Redar",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022746",
+      "designation": "2025/26:2746",
+      "by": "Jonathan Svensson",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022787",
+      "designation": "2025/26:2787",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": []
+    },
+    {
+      "dok_id": "HD022791",
+      "designation": "2025/26:2791",
+      "by": "Isabell Mixter m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD022903",
+      "designation": "2025/26:2903",
+      "by": "Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD022907",
+      "designation": "2025/26:2907",
+      "by": "Joanna Lewerentz och Caroline Högström",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD022922",
+      "designation": "2025/26:2922",
+      "by": "Marléne Lund Kopparklint m.fl.",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD023097",
+      "designation": "2025/26:3097",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD023185",
+      "designation": "2025/26:3185",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD023186",
+      "designation": "2025/26:3186",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [1, 2, 3, 6, 7, 9, 10, 12, 13, 14, 16, 17, 18]
+    },
+    {
+      "dok_id": "HD023306",
+      "designation": "2025/26:3306",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD023364",
+      "designation": "2025/26:3364",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [1, 2, 13, 14, 17, 18]
+    },
+    {
+      "dok_id": "HD023447",
+      "designation": "2025/26:3447",
+      "by": "John E Weinerhall",
+      "party": "M",
+      "points": [6, 16]
+    },
+    {
+      "dok_id": "HD023722",
+      "designation": "2025/26:3722",
+      "by": "Daniel Riazat",
+      "party": null,
+      "points": [5, 6, 12, 13, 16]
+    },
+    {
+      "dok_id": "HD0238",
+      "designation": "2025/26:38",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023810",
+      "designation": "2025/26:3810",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 4, 6, 9, 10, 12, 13, 14, 15, 16]
+    },
+    {
+      "dok_id": "HD02571",
+      "designation": "2025/26:571",
+      "by": "Richard Jomshof",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD02583",
+      "designation": "2025/26:583",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02715",
+      "designation": "2025/26:715",
+      "by": "Åsa Eriksson och Eva Lindh",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02780",
+      "designation": "2025/26:780",
+      "by": "Lena Bäckelin och Marie Olsson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02939",
+      "designation": "2025/26:939",
+      "by": "Elsa Widding",
+      "party": null,
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02973",
+      "designation": "2025/26:973",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [5, 6, 8, 10, 12, 13, 14, 16]
+    },
+    {
+      "dok_id": "HD02998",
+      "designation": "2025/26:998",
+      "by": "Christofer Bergenblock",
+      "party": "C",
+      "points": [11]
+    }
+  ]
+}

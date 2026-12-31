@@ -1,0 +1,114 @@
+{
+  "id": "2023-24-sfu8",
+  "term": "2022-2026",
+  "dok_id": "HB01SfU8",
+  "rm": "2023/24",
+  "beteckning": "SfU8",
+  "title": "Vissa ändringar i regelverket om säkerhetsärenden enligt utlänningslagen",
+  "committee": "SfU",
+  "date": "2024-01-31",
+  "published": "2024-01-25",
+  "outcome": "adopted",
+  "summary": [
+    "Främlingspass – som i vissa fall kan utfärdas till den som inte har något pass och inte heller har någon möjlighet att få ett – ska kunna återkallas av säkerhetsskäl. Riksdagen sa ja till regeringens förslag.",
+    "Vidare ska uppehållstillstånd kunna återkallas om det kan antas att personen kommer att bedriva statsstyrt företagsspioneri eller verksamhet med koppling till terrorism. Syftet är att förhindra hot mot Sveriges säkerhet.",
+    "Lagändringarna börjar gälla den 1 mars 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0336",
+      "designation": "2023/24:36",
+      "title": "Vissa ändringar i regelverket om säkerhetsärenden enligt utlänningslagen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:28",
+      "title": "Lag (2024:28) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2024-03-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Återkallelse av uppehållstillstånd",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7c363c1c-058b-40e9-a7fe-ac8c94c97384",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [268, 35, 0, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Återkallelse av uppehållstillstånd vid koppling till terrorism",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4aa83a71-6d1f-4870-8ba0-73d5cb955ba8",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [247, 56, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022777",
+      "designation": "2023/24:2777",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022781",
+      "designation": "2023/24:2781",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022782",
+      "designation": "2023/24:2782",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

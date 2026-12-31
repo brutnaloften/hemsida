@@ -1,0 +1,108 @@
+{
+  "id": "2025-26-sou32",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU32",
+  "rm": "2025/26",
+  "beteckning": "SoU32",
+  "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+  "committee": "SoU",
+  "date": "2026-06-09",
+  "published": "2026-05-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om stärkt medicinsk kompetens i kommunal hälso- och sjukvård. Förslaget innebär att kommuner ska kunna anlita läkare i den egna vården.",
+    "Riksdagen anser att regeringens förslag innebär ökad flexibilitet när det gäller kommunernas möjligheter att säkerställa tillgång till läkare och därmed ytterst att ge vård efter behov och av god kvalitet.",
+    "Vidare konstaterar riksdagen att regeringens lagändringar innebär att det är kommunerna själva som avgör om läkare ska anställas. Regionens ansvar för läkarmedverkan kvarstår dock oavsett om en kommunal läkare anställs eller inte.",
+    "Lagändringarna ska börja gälla den 1 augusti 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03216",
+      "designation": "2025/26:216",
+      "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1124",
+      "title": "Lag (2026:1124) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "base_sfs": "2017:30",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Avslag på propositionen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3c9fda5e-b9f6-4504-812c-eb26e34a0bfe",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [23, 0, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [320, 23, 0, 6]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b1e15568-3915-4c95-9858-3553204b13b8",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [174, 173, 0, 2]
+      }
+    }
+  ],
+  "main_point": 2,
+  "motions": [
+    {
+      "dok_id": "HD024081",
+      "designation": "2025/26:4081",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD024083",
+      "designation": "2025/26:4083",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024094",
+      "designation": "2025/26:4094",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

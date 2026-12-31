@@ -1,0 +1,98 @@
+{
+  "id": "2025-26-cu10",
+  "term": "2022-2026",
+  "dok_id": "HD01CU10",
+  "rm": "2025/26",
+  "beteckning": "CU10",
+  "title": "Ett förbättrat resegarantisystem",
+  "committee": "CU",
+  "date": "2026-02-25",
+  "published": "2026-02-09",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ett förbättrat resegarantisystem. Syftet med förslaget är att resenärerna ska få ett starkare ekonomiskt skydd samtidigt som kostnader och administration minskas för resebolagen.",
+    "Resegarantisystemet ändras genom att en kollektiv fond inrättas i vilken researrangörer betalar in en avgift till. I takt med att fonden växer ska de individuella garantierna som resebolagen har gentemot resenärerna minskas i storlek.",
+    "En annan lagändring innebär att fler återbetalningskrav ska omfattas av resegarantisystemet. Exempelvis ska resenärer i vissa fall kunna få ersättning även om de har kompenserats i form av ett värdebevis, som tidigare blivit utan värde om en researrangör har gått i konkurs eller inte kan betala sina skulder.",
+    "Regeringen föreslår också att det ska bli möjligt för juridiska personer, som exempelvis kortföretag, att ansöka om ersättning från resegarantin. Kortföretag kan enligt konsumentkreditlagen eller avtal vara skyldiga att betala ut ersättning till resenärer. Dessa företag ska alltså i sin tur få rätt att ansöka om ersättning från resegarantin (så kallad regressrätt).",
+    "Lagändringarna som innebär att en kollektiv fond inrättas börjar gälla den 1 april 2026. Övriga ändringar ska börja gälla den dag som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0345",
+      "designation": "2025/26:45",
+      "title": "Ett förbättrat resegarantisystem",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:96",
+      "title": "Lag (2026:96) om ändring i resegarantilagen (2018:1218)",
+      "base_sfs": "2018:1218",
+      "in_force": "2026-04-01"
+    },
+    {
+      "sfs": "2026:97",
+      "title": "Lag (2026:97) om ändring i resegarantilagen (2018:1218)",
+      "base_sfs": "2018:1218",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Resegarantifondens konstruktion",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "11612caa-485c-4af5-bb18-d8568caf8851",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [188, 115, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023181",
+      "designation": "2025/26:3181",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023849",
+      "designation": "2025/26:3849",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023854",
+      "designation": "2025/26:3854",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    }
+  ]
+}

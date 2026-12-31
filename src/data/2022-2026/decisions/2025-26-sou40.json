@@ -1,0 +1,121 @@
+{
+  "id": "2025-26-sou40",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU40",
+  "rm": "2025/26",
+  "beteckning": "SoU40",
+  "title": "Skyldighet att betala för tandvård – nya regler för vissa utlänningar",
+  "committee": "SoU",
+  "date": "2026-08-13",
+  "published": "2026-08-07",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om nya regler om tandvårdsavgifter för vissa utlänningar.",
+    "Förslaget innebär att sökande av internationellt skydd och vissa andra utlänningar ska betala skälig ersättning till Migrationsverket för tandvård som inte kan anstå. Detta gäller de som har fyllt 18 år och som har en inkomst eller egna tillgångar.",
+    "Samtidigt föreslår regeringen att tandvård som inte kan anstå inte längre ska vara subventionerad för vuxna utlänningar som vistas i Sverige utan nödvändiga tillstånd.",
+    "Regeringen föreslår även en förlängd övergångsperiod för vissa privata tandvårdgivare att ansöka om tillstånd för att bedriva verksamheten.",
+    "Lagändringen i fråga om möjligheten att bedriva tandvårdsverksamhet utan tillstånd börjar gälla den 23 augusti 2026. Övriga lagändringar börjar gälla den 2 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03300",
+      "designation": "2025/26:300",
+      "title": "Skyldighet att betala för tandvård - nya regler för vissa utlänningar",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1550",
+      "title": "Lag (2026:1550) om ändring i lagen (2008:344) om hälso- och sjukvård åt asylsökande m.fl.",
+      "base_sfs": "2008:344",
+      "in_force": "2027-01-02"
+    },
+    {
+      "sfs": "2026:1551",
+      "title": "Lag (2026:1551) om ändring i patientsäkerhetslagen (2010:659)",
+      "base_sfs": "2010:659",
+      "in_force": "2026-08-23"
+    },
+    {
+      "sfs": "2026:1552",
+      "title": "Lag (2026:1552) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2027-01-02"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "453e9a58-e5cc-48aa-9274-6736a40054b7",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 23, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [281, 66, 0, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Frågor om tillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9d24133a-122e-4607-87ee-f0cb8cce9df0",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [20, 0, 1, 0],
+          "C": [0, 23, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 0, 3, 0],
+        "totals": [320, 23, 4, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024210",
+      "designation": "2025/26:4210",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024212",
+      "designation": "2025/26:4212",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024217",
+      "designation": "2025/26:4217",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    }
+  ]
+}

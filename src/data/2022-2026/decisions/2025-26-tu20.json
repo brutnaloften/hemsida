@@ -1,0 +1,1947 @@
+{
+  "id": "2025-26-tu20",
+  "term": "2022-2026",
+  "dok_id": "HD01TU20",
+  "rm": "2025/26",
+  "beteckning": "TU20",
+  "title": "Infrastrukturfrågor",
+  "committee": "TU",
+  "date": "2026-06-17",
+  "published": "2026-06-11",
+  "outcome": "filed",
+  "summary": [
+    "Regeringen har i en skrivelse redogjort för den nationella planen för transportinfrastrukturen 2026–2037. Riksdagen la regeringens skrivelse till handlingarna, det vill säga avslutade ärendet.",
+    "Riksdagen sa också nej till samtliga förslag i motioner från den allmänna motionstiden 2025 om bland annat styrning, ansvarsfördelning, finansiering och genomförande av infrastrukturplaneringen. Riksdagen hänvisar bland annat till planerade eller redan vidtagna åtgärder."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03259",
+      "designation": "2025/26:259",
+      "title": "Nationell planering för transportinfrastrukturen 2026-2037",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Styrning av infrastrukturplaneringen genom mål och prognoser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ansvarsfördelningen inom infrastrukturplaneringen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dfea0739-d544-498b-bf52-c5b844a8ff36",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 172, 0, 2]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Myndighetsstrukturen inom transportområdet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5d4f6f29-4789-44dc-b126-1d83aef72565",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 105, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 3, 1, 1],
+        "totals": [199, 24, 124, 2]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Fyrstegsprincipen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Vissa planeringsfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Näringslivets transportbehov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Intermodalitet och överflyttning av gods till järnväg och sjöfart",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Hamnarna och infrastrukturen kring dem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Transportsektorns klimatmål",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f61d867f-cbcb-4808-b396-3306672edf13",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 172, 0, 2]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Åtgärder för långsiktig hållbarhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Klimatanpassning av infrastrukturen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "870b84b0-75a3-478b-97cc-a04baebc6326",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 172, 0, 2]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Infrastrukturen i kris och beredskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Finansiering av infrastruktur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Samhällsekonomiska analyser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Kostnadskontroll, produktivitet och effektivitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c26bf67e-bb24-4280-a831-71ea0da627dd",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 0, 24, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [214, 109, 24, 2]
+      }
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Resursfördelningen mellan regionerna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Investerings- och underhållsåtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Om återtagandet av eftersatt järnvägsunderhåll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "aeda557f-e721-4f88-b4d4-a128882c30a9",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 172, 0, 2]
+      }
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Gränsöverskridande infrastruktur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Nya stambanor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0c31b7a1-df59-402e-8dd5-7487cd07b7dd",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 172, 0, 2]
+      }
+    },
+    {
+      "punkt": 21,
+      "rubrik": "Motionsyrkanden som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 22,
+      "rubrik": "Särskilt om Arlanda flygplats",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 23,
+      "rubrik": "Enskilda vägar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 24,
+      "rubrik": "Vägbelysningsnätet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "273b9923-f49a-4ac9-b278-518a3a372145",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 172, 0, 2]
+      }
+    },
+    {
+      "punkt": 25,
+      "rubrik": "Kompetensförsörjning inom transportområdet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 26,
+      "rubrik": "Forskning och innovation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c77ba815-0695-40dc-8ebd-f2b11b32fc3f",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 105, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [1, 0, 17, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 0, 4, 1],
+        "totals": [176, 24, 147, 2]
+      }
+    },
+    {
+      "punkt": 27,
+      "rubrik": "Regeringens skrivelse",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021045",
+      "designation": "2025/26:1045",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021078",
+      "designation": "2025/26:1078",
+      "by": "Sofia Skönnbrink",
+      "party": "S",
+      "points": [23]
+    },
+    {
+      "dok_id": "HD021082",
+      "designation": "2025/26:1082",
+      "by": "Markus Kauppinen m.fl.",
+      "party": "S",
+      "points": [7, 16, 20]
+    },
+    {
+      "dok_id": "HD021091",
+      "designation": "2025/26:1091",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021093",
+      "designation": "2025/26:1093",
+      "by": "Anders Alftberg",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021109",
+      "designation": "2025/26:1109",
+      "by": "Anne-Li Sjölund och Anders Karlsson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD021111",
+      "designation": "2025/26:1111",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD021140",
+      "designation": "2025/26:1140",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021164",
+      "designation": "2025/26:1164",
+      "by": "Adrian Magnusson och Marianne Fundahn",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021176",
+      "designation": "2025/26:1176",
+      "by": "Mona Smedman",
+      "party": "C",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021180",
+      "designation": "2025/26:1180",
+      "by": "Kerstin Lundgren",
+      "party": "C",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021195",
+      "designation": "2025/26:1195",
+      "by": "Caroline Högström och Mikael Damsgaard",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021197",
+      "designation": "2025/26:1197",
+      "by": "Magnus Resare",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021199",
+      "designation": "2025/26:1199",
+      "by": "Caroline Högström och Mikael Damsgaard",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021201",
+      "designation": "2025/26:1201",
+      "by": "Magnus Resare",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021204",
+      "designation": "2025/26:1204",
+      "by": "Ulrika Heindorff och Ann-Charlotte Hammar Johnsson",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021234",
+      "designation": "2025/26:1234",
+      "by": "Niklas Sigvardsson m.fl.",
+      "party": "S",
+      "points": [6, 7, 10, 20]
+    },
+    {
+      "dok_id": "HD021240",
+      "designation": "2025/26:1240",
+      "by": "Viktor Wärnick",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021268",
+      "designation": "2025/26:1268",
+      "by": "Niklas Karlsson",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021276",
+      "designation": "2025/26:1276",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021350",
+      "designation": "2025/26:1350",
+      "by": "Roger Hedlund och Mattias Eriksson Falk",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021353",
+      "designation": "2025/26:1353",
+      "by": "Roger Hedlund och Mattias Eriksson Falk",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021355",
+      "designation": "2025/26:1355",
+      "by": "Roger Hedlund och Mattias Eriksson Falk",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021364",
+      "designation": "2025/26:1364",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02141",
+      "designation": "2025/26:141",
+      "by": "Angelica Lundberg och Mikael Eskilandersson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02142",
+      "designation": "2025/26:142",
+      "by": "Angelica Lundberg",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021445",
+      "designation": "2025/26:1445",
+      "by": "Anna Wallentheim",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021447",
+      "designation": "2025/26:1447",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD021510",
+      "designation": "2025/26:1510",
+      "by": "Erik Ottoson",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021541",
+      "designation": "2025/26:1541",
+      "by": "Mikael Larsson och Christofer Bergenblock",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD021545",
+      "designation": "2025/26:1545",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD021572",
+      "designation": "2025/26:1572",
+      "by": "Marianne Fundahn och Per-Arne Håkansson",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD021607",
+      "designation": "2025/26:1607",
+      "by": "Malin Danielsson",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD021608",
+      "designation": "2025/26:1608",
+      "by": "Martin Melin",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD021609",
+      "designation": "2025/26:1609",
+      "by": "Malin Danielsson m.fl.",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD021610",
+      "designation": "2025/26:1610",
+      "by": "Cecilia Rönn",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD021612",
+      "designation": "2025/26:1612",
+      "by": "Heléne Björklund och Magnus Manhammar",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021613",
+      "designation": "2025/26:1613",
+      "by": "Caroline Helmersson Olsson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021622",
+      "designation": "2025/26:1622",
+      "by": "Peder Björk m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021667",
+      "designation": "2025/26:1667",
+      "by": "Mikael Damsgaard och Caroline Högström",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021678",
+      "designation": "2025/26:1678",
+      "by": "Mikael Damsgaard och Caroline Högström",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021696",
+      "designation": "2025/26:1696",
+      "by": "Staffan Eklöf och Eric Westroth",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021707",
+      "designation": "2025/26:1707",
+      "by": "Staffan Eklöf och Björn Tidland",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021713",
+      "designation": "2025/26:1713",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021715",
+      "designation": "2025/26:1715",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021761",
+      "designation": "2025/26:1761",
+      "by": "Cecilia Engström och Torsten Elofsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD021775",
+      "designation": "2025/26:1775",
+      "by": "Marie Nicholson och Lars Engsund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021777",
+      "designation": "2025/26:1777",
+      "by": "Jan Ericson m.fl.",
+      "party": "M",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD021778",
+      "designation": "2025/26:1778",
+      "by": "Crister Carlsson och Malin Höglund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021799",
+      "designation": "2025/26:1799",
+      "by": "Hans Eklind och Magnus Jacobsson",
+      "party": "KD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021812",
+      "designation": "2025/26:1812",
+      "by": "Aida Birinxhiku m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021873",
+      "designation": "2025/26:1873",
+      "by": "Tomas Kronståhl och Laila Naraghi",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD021923",
+      "designation": "2025/26:1923",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021927",
+      "designation": "2025/26:1927",
+      "by": "Fredrik Ahlstedt",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021934",
+      "designation": "2025/26:1934",
+      "by": "Crister Carlsson",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021935",
+      "designation": "2025/26:1935",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD021936",
+      "designation": "2025/26:1936",
+      "by": "Jan Ericson",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021940",
+      "designation": "2025/26:1940",
+      "by": "Mattias Jonsson och Johan Büser",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD021943",
+      "designation": "2025/26:1943",
+      "by": "Lars Isacsson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD021945",
+      "designation": "2025/26:1945",
+      "by": "Mikael Dahlqvist och Lars Mejern Larsson",
+      "party": "S",
+      "points": [6, 12, 18, 19]
+    },
+    {
+      "dok_id": "HD021947",
+      "designation": "2025/26:1947",
+      "by": "Mikael Dahlqvist och Lars Mejern Larsson",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD021956",
+      "designation": "2025/26:1956",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD022054",
+      "designation": "2025/26:2054",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD022058",
+      "designation": "2025/26:2058",
+      "by": "Mona Smedman och Anders Ådahl",
+      "party": "C",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD022064",
+      "designation": "2025/26:2064",
+      "by": "Kerstin Lundgren",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD022214",
+      "designation": "2025/26:2214",
+      "by": "Alexandra Anstrell m.fl.",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD022305",
+      "designation": "2025/26:2305",
+      "by": "Petter Löberg och Jessica Rodén",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022430",
+      "designation": "2025/26:2430",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD022439",
+      "designation": "2025/26:2439",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD022457",
+      "designation": "2025/26:2457",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022458",
+      "designation": "2025/26:2458",
+      "by": "Patrik Lundqvist m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD022476",
+      "designation": "2025/26:2476",
+      "by": "Jesper Skalberg Karlsson m.fl.",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD02248",
+      "designation": "2025/26:248",
+      "by": "Johnny Svedin och Mattias Bäckström Johansson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022483",
+      "designation": "2025/26:2483",
+      "by": "Anna af Sillén och Fredrik Ahlstedt",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD022528",
+      "designation": "2025/26:2528",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022532",
+      "designation": "2025/26:2532",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022533",
+      "designation": "2025/26:2533",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022538",
+      "designation": "2025/26:2538",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022539",
+      "designation": "2025/26:2539",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022543",
+      "designation": "2025/26:2543",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022544",
+      "designation": "2025/26:2544",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022545",
+      "designation": "2025/26:2545",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022549",
+      "designation": "2025/26:2549",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HD022628",
+      "designation": "2025/26:2628",
+      "by": "Martina Johansson och Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD022640",
+      "designation": "2025/26:2640",
+      "by": "Elisabeth Thand Ringqvist och Anders W Jonsson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD022645",
+      "designation": "2025/26:2645",
+      "by": "Anders W Jonsson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD022652",
+      "designation": "2025/26:2652",
+      "by": "Anders Ekegren",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD022666",
+      "designation": "2025/26:2666",
+      "by": "Patrik Karlson",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD022677",
+      "designation": "2025/26:2677",
+      "by": "Anna-Caren Sätherberg och Lena Bäckelin",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD022691",
+      "designation": "2025/26:2691",
+      "by": "Joakim Sandell och Rose-Marie Carlsson",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD022697",
+      "designation": "2025/26:2697",
+      "by": "Ingela Nylund Watz m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD0227",
+      "designation": "2025/26:27",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022744",
+      "designation": "2025/26:2744",
+      "by": "Mats Wiking",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD022773",
+      "designation": "2025/26:2773",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD022780",
+      "designation": "2025/26:2780",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 2, 3, 4, 7, 9, 10, 12, 13, 17]
+    },
+    {
+      "dok_id": "HD022796",
+      "designation": "2025/26:2796",
+      "by": "Mathias Tegnér",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD022849",
+      "designation": "2025/26:2849",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022873",
+      "designation": "2025/26:2873",
+      "by": "Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD0229",
+      "designation": "2025/26:29",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD022902",
+      "designation": "2025/26:2902",
+      "by": "Marléne Lund Kopparklint och Magnus Resare",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD022914",
+      "designation": "2025/26:2914",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD022916",
+      "designation": "2025/26:2916",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD02296",
+      "designation": "2025/26:296",
+      "by": "Fredrik Lindahl",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02297",
+      "designation": "2025/26:297",
+      "by": "Fredrik Lindahl",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023025",
+      "designation": "2025/26:3025",
+      "by": "Malin Höglund och Fredrik Ahlstedt",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD023035",
+      "designation": "2025/26:3035",
+      "by": "Noria Manouchi",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023055",
+      "designation": "2025/26:3055",
+      "by": "Malin Höglund och Crister Carlsson",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD02312",
+      "designation": "2025/26:312",
+      "by": "Mattias Bäckström Johansson och Johnny Svedin",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02313",
+      "designation": "2025/26:313",
+      "by": "Mattias Bäckström Johansson m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02317",
+      "designation": "2025/26:317",
+      "by": "Mattias Bäckström Johansson och Johnny Svedin",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023184",
+      "designation": "2025/26:3184",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [20]
+    },
+    {
+      "dok_id": "HD023185",
+      "designation": "2025/26:3185",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [2, 17]
+    },
+    {
+      "dok_id": "HD023269",
+      "designation": "2025/26:3269",
+      "by": "Alexandra Anstrell",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD023270",
+      "designation": "2025/26:3270",
+      "by": "Alexandra Anstrell m.fl.",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD023273",
+      "designation": "2025/26:3273",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023274",
+      "designation": "2025/26:3274",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [3, 5, 7, 11, 13, 17, 18, 19, 20]
+    },
+    {
+      "dok_id": "HD023278",
+      "designation": "2025/26:3278",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 4, 7, 10, 11]
+    },
+    {
+      "dok_id": "HD023282",
+      "designation": "2025/26:3282",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD023287",
+      "designation": "2025/26:3287",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [8, 16, 19]
+    },
+    {
+      "dok_id": "HD023289",
+      "designation": "2025/26:3289",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD023290",
+      "designation": "2025/26:3290",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD0233",
+      "designation": "2025/26:33",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [14, 15]
+    },
+    {
+      "dok_id": "HD023302",
+      "designation": "2025/26:3302",
+      "by": "Lars Püss",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD023322",
+      "designation": "2025/26:3322",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD023360",
+      "designation": "2025/26:3360",
+      "by": "Camilla Hansén",
+      "party": "MP",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023405",
+      "designation": "2025/26:3405",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD023422",
+      "designation": "2025/26:3422",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 5, 7, 10, 17, 20]
+    },
+    {
+      "dok_id": "HD023427",
+      "designation": "2025/26:3427",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD023443",
+      "designation": "2025/26:3443",
+      "by": "Ludvig Ceimertz m.fl.",
+      "party": "M",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD02345",
+      "designation": "2025/26:345",
+      "by": "Jörgen Berglund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD02346",
+      "designation": "2025/26:346",
+      "by": "Jörgen Berglund och Viktor Wärnick",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD02347",
+      "designation": "2025/26:347",
+      "by": "Jörgen Berglund m.fl.",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD023497",
+      "designation": "2025/26:3497",
+      "by": "Anders Ekegren",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD0235",
+      "designation": "2025/26:35",
+      "by": "Josef Fransson och Eric Palmqvist",
+      "party": "SD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD02350",
+      "designation": "2025/26:350",
+      "by": "Jörgen Berglund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD02354",
+      "designation": "2025/26:354",
+      "by": "Jörgen Berglund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD023546",
+      "designation": "2025/26:3546",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023556",
+      "designation": "2025/26:3556",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD023565",
+      "designation": "2025/26:3565",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD023566",
+      "designation": "2025/26:3566",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD023582",
+      "designation": "2025/26:3582",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [26]
+    },
+    {
+      "dok_id": "HD023584",
+      "designation": "2025/26:3584",
+      "by": "Mattias Vepsä m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD023596",
+      "designation": "2025/26:3596",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [16, 19]
+    },
+    {
+      "dok_id": "HD02360",
+      "designation": "2025/26:360",
+      "by": "Per-Arne Håkansson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD023623",
+      "designation": "2025/26:3623",
+      "by": "Morgan Johansson m.fl.",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023628",
+      "designation": "2025/26:3628",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023629",
+      "designation": "2025/26:3629",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023631",
+      "designation": "2025/26:3631",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD023639",
+      "designation": "2025/26:3639",
+      "by": "Cecilia Engström",
+      "party": "KD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023644",
+      "designation": "2025/26:3644",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023653",
+      "designation": "2025/26:3653",
+      "by": "Aylin Nouri m.fl.",
+      "party": "S",
+      "points": [2, 3, 5, 6, 7, 8, 10, 12, 14, 15, 17, 18, 19, 20, 23, 25]
+    },
+    {
+      "dok_id": "HD023657",
+      "designation": "2025/26:3657",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023660",
+      "designation": "2025/26:3660",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023661",
+      "designation": "2025/26:3661",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023669",
+      "designation": "2025/26:3669",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023671",
+      "designation": "2025/26:3671",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [23]
+    },
+    {
+      "dok_id": "HD023672",
+      "designation": "2025/26:3672",
+      "by": "Cecilia Engström",
+      "party": "KD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HD023675",
+      "designation": "2025/26:3675",
+      "by": "Lili André",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023681",
+      "designation": "2025/26:3681",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023682",
+      "designation": "2025/26:3682",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023683",
+      "designation": "2025/26:3683",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023688",
+      "designation": "2025/26:3688",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023689",
+      "designation": "2025/26:3689",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023690",
+      "designation": "2025/26:3690",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023693",
+      "designation": "2025/26:3693",
+      "by": "Ingemar Kihlström",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023694",
+      "designation": "2025/26:3694",
+      "by": "Ingemar Kihlström",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023695",
+      "designation": "2025/26:3695",
+      "by": "Ingemar Kihlström",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023696",
+      "designation": "2025/26:3696",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023707",
+      "designation": "2025/26:3707",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023710",
+      "designation": "2025/26:3710",
+      "by": "Magnus Oscarsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023711",
+      "designation": "2025/26:3711",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023712",
+      "designation": "2025/26:3712",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023728",
+      "designation": "2025/26:3728",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [2, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 24, 26]
+    },
+    {
+      "dok_id": "HD023729",
+      "designation": "2025/26:3729",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023768",
+      "designation": "2025/26:3768",
+      "by": "Elin Nilsson",
+      "party": "L",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD023784",
+      "designation": "2025/26:3784",
+      "by": "Ulrika Heindorff m.fl.",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HD023788",
+      "designation": "2025/26:3788",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HD023803",
+      "designation": "2025/26:3803",
+      "by": "Louise Eklund m.fl.",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD02409",
+      "designation": "2025/26:409",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [13, 19]
+    },
+    {
+      "dok_id": "HD024162",
+      "designation": "2025/26:4162",
+      "by": "Aylin Nouri m.fl.",
+      "party": "S",
+      "points": [2, 7, 9, 12, 14, 15, 17, 18, 19, 20, 22, 24, 26]
+    },
+    {
+      "dok_id": "HD024163",
+      "designation": "2025/26:4163",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD024164",
+      "designation": "2025/26:4164",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [2, 8, 9, 10, 11, 13, 16, 17, 18, 20, 26]
+    },
+    {
+      "dok_id": "HD024178",
+      "designation": "2025/26:4178",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 4, 7, 9, 10, 11, 13, 14, 16, 17, 18, 19, 20, 26]
+    },
+    {
+      "dok_id": "HD024179",
+      "designation": "2025/26:4179",
+      "by": "Malin Östh m.fl.",
+      "party": "V",
+      "points": [1, 2, 3, 4, 10, 14, 17, 20, 26]
+    },
+    {
+      "dok_id": "HD02424",
+      "designation": "2025/26:424",
+      "by": "Stina Larsson",
+      "party": "C",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD02427",
+      "designation": "2025/26:427",
+      "by": "Stina Larsson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD02444",
+      "designation": "2025/26:444",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02466",
+      "designation": "2025/26:466",
+      "by": "Anna-Lena Hedberg",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD02491",
+      "designation": "2025/26:491",
+      "by": "Jörgen Grubb",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02521",
+      "designation": "2025/26:521",
+      "by": "Anders Alftberg",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02537",
+      "designation": "2025/26:537",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [20]
+    },
+    {
+      "dok_id": "HD02544",
+      "designation": "2025/26:544",
+      "by": "Isak From m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD02558",
+      "designation": "2025/26:558",
+      "by": "Lars Johnsson m.fl.",
+      "party": "M",
+      "points": [8, 19]
+    },
+    {
+      "dok_id": "HD02575",
+      "designation": "2025/26:575",
+      "by": "Erik Hellsborn och Carita Boulwén",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02610",
+      "designation": "2025/26:610",
+      "by": "Lars Isacsson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02618",
+      "designation": "2025/26:618",
+      "by": "Serkan Köse m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02647",
+      "designation": "2025/26:647",
+      "by": "Lena Johansson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02649",
+      "designation": "2025/26:649",
+      "by": "Lena Johansson och Åsa Eriksson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02661",
+      "designation": "2025/26:661",
+      "by": "Kristoffer Lindberg",
+      "party": "S",
+      "points": [15, 17]
+    },
+    {
+      "dok_id": "HD02691",
+      "designation": "2025/26:691",
+      "by": "Louise Eklund",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HD02717",
+      "designation": "2025/26:717",
+      "by": "Anna-Belle Strömberg m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD0272",
+      "designation": "2025/26:72",
+      "by": "Christian Lindefjärd",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD0273",
+      "designation": "2025/26:73",
+      "by": "Christian Lindefjärd",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02776",
+      "designation": "2025/26:776",
+      "by": "Lena Bäckelin m.fl.",
+      "party": "S",
+      "points": [23]
+    },
+    {
+      "dok_id": "HD02784",
+      "designation": "2025/26:784",
+      "by": "Martin Westmont och Robert Stenkvist",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02787",
+      "designation": "2025/26:787",
+      "by": "Jimmy Ståhl och Dennis Dioukarev",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02788",
+      "designation": "2025/26:788",
+      "by": "Dennis Dioukarev m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02789",
+      "designation": "2025/26:789",
+      "by": "Dennis Dioukarev m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02790",
+      "designation": "2025/26:790",
+      "by": "Dennis Dioukarev m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02791",
+      "designation": "2025/26:791",
+      "by": "Dennis Dioukarev m.fl.",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HD02796",
+      "designation": "2025/26:796",
+      "by": "Dennis Dioukarev m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02818",
+      "designation": "2025/26:818",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD02819",
+      "designation": "2025/26:819",
+      "by": "Catarina Deremar",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD02873",
+      "designation": "2025/26:873",
+      "by": "Lars Isacsson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02874",
+      "designation": "2025/26:874",
+      "by": "Lars Isacsson m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD02910",
+      "designation": "2025/26:910",
+      "by": "Ola Möller m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HD02948",
+      "designation": "2025/26:948",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02950",
+      "designation": "2025/26:950",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD02951",
+      "designation": "2025/26:951",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HD02959",
+      "designation": "2025/26:959",
+      "by": "Louise Eklund",
+      "party": "L",
+      "points": [13]
+    },
+    {
+      "dok_id": "HD02965",
+      "designation": "2025/26:965",
+      "by": "Nima Gholam Ali Pour och Jörgen Grubb",
+      "party": "SD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD02976",
+      "designation": "2025/26:976",
+      "by": "Helena Lindahl",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD02978",
+      "designation": "2025/26:978",
+      "by": "Helena Lindahl",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HD02984",
+      "designation": "2025/26:984",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [13, 19]
+    },
+    {
+      "dok_id": "HD02986",
+      "designation": "2025/26:986",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [19]
+    }
+  ]
+}

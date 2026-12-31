@@ -1,0 +1,93 @@
+{
+  "id": "2025-26-cu40",
+  "term": "2022-2026",
+  "dok_id": "HD01CU40",
+  "rm": "2025/26",
+  "beteckning": "CU40",
+  "title": "Krav på kommunala lantmäterimyndigheters ärendehanteringssystem",
+  "committee": "CU",
+  "date": "2026-06-17",
+  "published": "2026-06-04",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att införa ett krav på att kommunala lantmäterimyndigheter ska använda det ärendehanteringssystem och andra tekniska handläggningsstöd som tillhandahålls av den statliga lantmäterimyndigheten.",
+    "Syftet med förslagen är att säkerställa att förrättningsverksamheten i hela landet kan bedrivas effektivt, enhetligt och rättssäkert.",
+    "Lagändringarna börjar gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03257",
+      "designation": "2025/26:257",
+      "title": "Krav på kommunala lantmäterimyndigheters ärendehanteringssystem",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1458",
+      "title": "Lag (2026:1458) om ändring i lagen (1995:1393) om kommunal lantmäterimyndighet",
+      "base_sfs": "1995:1393",
+      "in_force": "2027-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d2e1da58-a786-42d1-a22b-81cfc7c215fc",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 0, 2, 1],
+        "totals": [321, 24, 2, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d21011d6-8588-4dc3-b4b4-a8566c17c36d",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [8, 0, 0, 1],
+        "totals": [323, 24, 0, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024165",
+      "designation": "2025/26:4165",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    }
+  ]
+}

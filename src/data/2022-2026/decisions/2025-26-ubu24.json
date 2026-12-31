@@ -1,0 +1,184 @@
+{
+  "id": "2025-26-ubu24",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU24",
+  "rm": "2025/26",
+  "beteckning": "UbU24",
+  "title": "Förbättrat stöd i skolan",
+  "committee": "UbU",
+  "date": "2026-06-03",
+  "published": "2026-05-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som syftar till att förbättra stödet i skolan. Bland annat ska det förtydligas i skollagen att alla barn och elever i undervisningen ska ges ledning och stimulans i syfte att de ska kunna följa undervisningen.",
+    "Ändringarna innebär också att regleringen av garantin för tidiga stödinsatser och extra anpassningar ska avskaffas. I stället ska det genomföras standardiserade tester i början av höstterminen i vissa årskurser för att kunna identifiera elever med stödbehov.",
+    "Elever ska ges stödundervisning i ett tidigt skede i de obligatoriska skolformerna, gymnasieskolan och anpassade gymnasieskolan i ämnena svenska, svenska som andraspråk och matematik. Ändringarna innebär även att lärare inom kommunal vuxenutbildning ska ha tillgång till eller möjlighet till samråd med personal med specialpedagogisk kompetens.",
+    "Ändringarna i skollagen börjar gälla den 1 juli 2028."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03195",
+      "designation": "2025/26:195",
+      "title": "Förbättrat stöd i skolan",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1242",
+      "title": "Lag (2026:1242) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2028-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Stödet till eleverna i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e8c05a86-6b43-40d2-bddf-768bcc3578a1",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 105, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [23, 0, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 0, 4, 0],
+        "totals": [199, 18, 130, 2]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stödet till eleverna inom kommunal vuxenutbildning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "85383ac3-9b7e-4c0c-8982-4d402c03d8fe",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [23, 0, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [199, 149, 0, 1]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Tillgången till behöriga lärare, speciallärare och specialpedagoger",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "283e676b-d149-41f4-a570-5c91e35655a8",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 1, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 23, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 0, 3, 0],
+        "totals": [303, 23, 22, 1]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Finansieringen av regeringens förslag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Genomförande av standardiserade tester",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Genomförande av stödundervisning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "75d20c24-30c7-4e1c-8f3f-799a3d35ddf4",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 0, 23, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [301, 24, 23, 1]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023994",
+      "designation": "2025/26:3994",
+      "by": "Isabell Mixter m.fl.",
+      "party": "V",
+      "points": [2, 7]
+    },
+    {
+      "dok_id": "HD024019",
+      "designation": "2025/26:4019",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2, 3, 5]
+    },
+    {
+      "dok_id": "HD024035",
+      "designation": "2025/26:4035",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [1, 4, 6, 7]
+    },
+    {
+      "dok_id": "HD024048",
+      "designation": "2025/26:4048",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [2, 4, 5, 6]
+    }
+  ]
+}

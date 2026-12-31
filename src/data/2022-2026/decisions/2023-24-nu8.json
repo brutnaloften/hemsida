@@ -1,0 +1,294 @@
+{
+  "id": "2023-24-nu8",
+  "term": "2022-2026",
+  "dok_id": "HB01NU8",
+  "rm": "2023/24",
+  "beteckning": "NU8",
+  "title": "Mineralpolitik",
+  "committee": "NU",
+  "date": "2024-02-28",
+  "published": "2024-02-08",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 43 förslag i motioner om mineralpolitik från den allmänna motionstiden 2023. Detta med hänvisning bland annat till pågående utredningar, redan gjorda insatser och en av regeringen utlovad mineralstrategi.",
+    "Motionerna handlar bland annat om tillstånd och tillståndsprocesser, förbud mot utvinning, äganderätt och ersättning samt om innovationskritiska metaller och mineral."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Snabbare och enklare tillståndsprocesser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Natura 2000-tillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Myndigheternas roll vid tillståndsprocesser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Utvinning av uran",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Övrigt om förbud mot utvinning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c9e4089f-8486-49e9-b817-62ce1ba0fb62",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [91, 1, 0, 14],
+          "SD": [0, 61, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 19, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [198, 63, 34, 54]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Mineralersättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3707bcba-4548-4800-a198-2129aa0a9a6c",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [91, 0, 1, 14],
+          "SD": [0, 0, 61, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 19, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [179, 19, 97, 54]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Markägares rättigheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Övriga frågor om ersättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Tillgänglighet och kartläggning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "198c0ce7-76ca-4f78-8e41-72ee61e7fc6d",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [276, 19, 0, 54]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Stärkta förutsättningar för utvinning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Ny eller reviderad mineralstrategi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "79fafe63-fdba-4e06-9fda-d966d571c3d7",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [60, 0, 1, 11],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [186, 93, 16, 54]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Minerallagens utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Mineral och miljö",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Vissa frågor om gruvor och mineralförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021220",
+      "designation": "2023/24:1220",
+      "by": "Ulrika Heie",
+      "party": "C",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB021526",
+      "designation": "2023/24:1526",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB021781",
+      "designation": "2023/24:1781",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB021886",
+      "designation": "2023/24:1886",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [6, 8]
+    },
+    {
+      "dok_id": "HB021887",
+      "designation": "2023/24:1887",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022342",
+      "designation": "2023/24:2342",
+      "by": "Linda W Snecker m.fl.",
+      "party": "V",
+      "points": [9, 14]
+    },
+    {
+      "dok_id": "HB022446",
+      "designation": "2023/24:2446",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022453",
+      "designation": "2023/24:2453",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022492",
+      "designation": "2023/24:2492",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [6, 10]
+    },
+    {
+      "dok_id": "HB022629",
+      "designation": "2023/24:2629",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [10, 13]
+    },
+    {
+      "dok_id": "HB022633",
+      "designation": "2023/24:2633",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2, 3, 8, 10, 11]
+    },
+    {
+      "dok_id": "HB02432",
+      "designation": "2023/24:432",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [1, 4, 5, 6, 7, 9, 11, 12, 13, 14]
+    },
+    {
+      "dok_id": "HB02617",
+      "designation": "2023/24:617",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02679",
+      "designation": "2023/24:679",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB02996",
+      "designation": "2023/24:996",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [8, 11, 14]
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "id": "2022-23-ubu7",
+  "term": "2022-2026",
+  "dok_id": "HA01UbU7",
+  "rm": "2022/23",
+  "beteckning": "UbU7",
+  "title": "Lärare och elever",
+  "committee": "UbU",
+  "date": "2023-05-03",
+  "published": "2023-04-20",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 80 förslag i motioner från den allmänna motionstiden 2022. Bland annat med hänvisning till gällande bestämmelser, pågående arbete samt aviserade och vidtagna åtgärder.",
+    "Motionerna handlar exempelvis om läraryrket, fortbildning, rektorer, grundsärskolan och gymnasiesärskolan, elever med särskilda behov, elever med skolfrånvaro, undervisning för nyanlända samt elevers hälsa."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Stärka läraryrket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lärarnas administration",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Legitimation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Möjlighet att undervisa på gymnasiet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Yrkeskategorier i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Språkkrav för pedagogisk skolpersonal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Registerkontroll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7b30013c-a760-45fb-9acc-521e72e89dc4",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [13, 0, 1, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 0, 0],
+        "totals": [216, 64, 22, 47]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Fortbildning m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Rektorer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Grundsärskolan och gymnasiesärskolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Elever med särskilda behov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ef1e7ba8-952b-4b4e-825e-58915c3ee0ca",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [166, 94, 41, 48]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Elever med skolfrånvaro",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Undervisning för nyanlända m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4ac62574-41aa-47f1-8b72-dd3ad6a4e275",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [0, 0, 63, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 0, 1, 0],
+        "totals": [197, 20, 85, 47]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Elevers hälsa m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8feee8fa-2059-4a78-b856-45ae7b6be0a9",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [1, 0, 93, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [174, 21, 107, 47]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Gratis mensskydd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Daglig fysisk aktivitet m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Enhetlig klädsel i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Skolmåltider",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Särskilt begåvade elever",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021023",
+      "designation": "2022/23:1023",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [7, 18]
+    },
+    {
+      "dok_id": "HA021024",
+      "designation": "2022/23:1024",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [13, 16, 17, 18]
+    },
+    {
+      "dok_id": "HA021025",
+      "designation": "2022/23:1025",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [4, 9]
+    },
+    {
+      "dok_id": "HA021255",
+      "designation": "2022/23:1255",
+      "by": "Camilla Hansén och Amanda Lind",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021406",
+      "designation": "2022/23:1406",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021467",
+      "designation": "2022/23:1467",
+      "by": "Annika Hirvonen och Camilla Hansén",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021499",
+      "designation": "2022/23:1499",
+      "by": "Lili André och Cecilia Engström",
+      "party": "KD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021601",
+      "designation": "2022/23:1601",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021673",
+      "designation": "2022/23:1673",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [8, 12]
+    },
+    {
+      "dok_id": "HA021735",
+      "designation": "2022/23:1735",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021736",
+      "designation": "2022/23:1736",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA021839",
+      "designation": "2022/23:1839",
+      "by": "Maria Stockhaus och Adam Reuterskiöld",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021880",
+      "designation": "2022/23:1880",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA022008",
+      "designation": "2022/23:2008",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HA022014",
+      "designation": "2022/23:2014",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA022044",
+      "designation": "2022/23:2044",
+      "by": "Daniel Vencu Velasquez Castro m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA022061",
+      "designation": "2022/23:2061",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA022096",
+      "designation": "2022/23:2096",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA022100",
+      "designation": "2022/23:2100",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA022128",
+      "designation": "2022/23:2128",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [1, 5, 8, 11, 12, 14]
+    },
+    {
+      "dok_id": "HA022277",
+      "designation": "2022/23:2277",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [14, 15]
+    },
+    {
+      "dok_id": "HA02237",
+      "designation": "2022/23:237",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02238",
+      "designation": "2022/23:238",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02241",
+      "designation": "2022/23:241",
+      "by": "Angelica Lundberg",
+      "party": "SD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA02263",
+      "designation": "2022/23:263",
+      "by": "Mattias Vepsä",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02381",
+      "designation": "2022/23:381",
+      "by": "Anna Wallentheim",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02492",
+      "designation": "2022/23:492",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA02532",
+      "designation": "2022/23:532",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02533",
+      "designation": "2022/23:533",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02561",
+      "designation": "2022/23:561",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02610",
+      "designation": "2022/23:610",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [3, 13]
+    },
+    {
+      "dok_id": "HA02814",
+      "designation": "2022/23:814",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA02856",
+      "designation": "2022/23:856",
+      "by": "Anders W Jonsson m.fl.",
+      "party": "C",
+      "points": [14, 16]
+    },
+    {
+      "dok_id": "HA02864",
+      "designation": "2022/23:864",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02882",
+      "designation": "2022/23:882",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02884",
+      "designation": "2022/23:884",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [2, 5, 7, 8, 11, 12, 14, 16]
+    },
+    {
+      "dok_id": "HA02894",
+      "designation": "2022/23:894",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02911",
+      "designation": "2022/23:911",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [6, 7]
+    },
+    {
+      "dok_id": "HA02924",
+      "designation": "2022/23:924",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02959",
+      "designation": "2022/23:959",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02978",
+      "designation": "2022/23:978",
+      "by": "Angelika Bengtsson m.fl.",
+      "party": "SD",
+      "points": [16]
+    }
+  ]
+}

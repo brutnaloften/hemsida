@@ -1,0 +1,431 @@
+{
+  "id": "2025-26-tu10",
+  "term": "2022-2026",
+  "dok_id": "HD01TU10",
+  "rm": "2025/26",
+  "beteckning": "TU10",
+  "title": "Sjöfartsfrågor",
+  "committee": "TU",
+  "date": "2026-03-19",
+  "published": "2026-03-06",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 79 förslag i motioner från allmänna motionstiden 2025 om sjöfartsfrågor.",
+    "Förslagen handlar bland annat om svensk sjöfarts konkurrenskraft, isbrytning, miljö- och klimatfrågor samt fritidsbåtsfrågor.",
+    "Riksdagen hänvisar bland annat till vidtagna åtgärder och att det redan pågår arbete inom de områden som förslagen gäller."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Sjöfartsverket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Svensk sjöfarts konkurrenskraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3c910b2a-5650-49fa-969e-8c3e29d9129f",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 17, 0, 5],
+          "C": [0, 0, 21, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [149, 124, 21, 55]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Farledsavgifter, hamnavgifter och lotsning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9b3afe9b-a780-4ce2-b630-b780edca182b",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 17, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 1, 2],
+        "totals": [149, 34, 111, 55]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Isbrytare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Främjande av inlands- och kustsjöfart",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Vissa frågor om hamnar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "34ab2dee-550f-4b0d-b7ac-6e8d5edce43e",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 17, 5],
+          "C": [0, 0, 21, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [162, 94, 38, 55]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Sjöfartens miljö- och klimatpåverkan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ff518ebc-75ae-416d-a462-e0a64eb7e4e2",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 17, 0, 5],
+          "C": [0, 0, 21, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 1, 2],
+        "totals": [149, 30, 115, 55]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Gotlandstrafiken",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3BE59336-34F9-471A-86DB-D71A0294B773",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 17, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 2, 2],
+        "totals": [169, 17, 108, 55]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Bemannings- och kompetensfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Fritidsbåtslivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Sekretessen i fråga om M/S Estonias förlisning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021155",
+      "designation": "2025/26:1155",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD021342",
+      "designation": "2025/26:1342",
+      "by": "Hanna Westerén m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD021409",
+      "designation": "2025/26:1409",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD021429",
+      "designation": "2025/26:1429",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD02159",
+      "designation": "2025/26:159",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": [2, 6]
+    },
+    {
+      "dok_id": "HD021626",
+      "designation": "2025/26:1626",
+      "by": "Magnus Manhammar och Eva Lindh",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD021902",
+      "designation": "2025/26:1902",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD021922",
+      "designation": "2025/26:1922",
+      "by": "Magnus Manhammar och Heléne Björklund",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD021933",
+      "designation": "2025/26:1933",
+      "by": "Marie Nicholson",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD021987",
+      "designation": "2025/26:1987",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD022243",
+      "designation": "2025/26:2243",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD022484",
+      "designation": "2025/26:2484",
+      "by": "Jesper Skalberg Karlsson",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD022492",
+      "designation": "2025/26:2492",
+      "by": "Ann-Charlotte Hammar Johnsson",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD022637",
+      "designation": "2025/26:2637",
+      "by": "Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD022780",
+      "designation": "2025/26:2780",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 2, 3, 5, 6, 7, 8, 9]
+    },
+    {
+      "dok_id": "HD022784",
+      "designation": "2025/26:2784",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD022789",
+      "designation": "2025/26:2789",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD022825",
+      "designation": "2025/26:2825",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD022849",
+      "designation": "2025/26:2849",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023070",
+      "designation": "2025/26:3070",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023422",
+      "designation": "2025/26:3422",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [3, 8]
+    },
+    {
+      "dok_id": "HD02351",
+      "designation": "2025/26:351",
+      "by": "Mats Green",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023582",
+      "designation": "2025/26:3582",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023653",
+      "designation": "2025/26:3653",
+      "by": "Aylin Nouri m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 4, 5, 6, 7, 8, 10]
+    },
+    {
+      "dok_id": "HD023656",
+      "designation": "2025/26:3656",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023666",
+      "designation": "2025/26:3666",
+      "by": "Magnus Berntsson och Cecilia Engström",
+      "party": "KD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD023728",
+      "designation": "2025/26:3728",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [2, 3, 5, 6, 7]
+    },
+    {
+      "dok_id": "HD023732",
+      "designation": "2025/26:3732",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023773",
+      "designation": "2025/26:3773",
+      "by": "Jan Riise",
+      "party": "MP",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD023774",
+      "designation": "2025/26:3774",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02548",
+      "designation": "2025/26:548",
+      "by": "Isak From",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02599",
+      "designation": "2025/26:599",
+      "by": "Serkan Köse och Hanna Westerén",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02619",
+      "designation": "2025/26:619",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD02865",
+      "designation": "2025/26:865",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02926",
+      "designation": "2025/26:926",
+      "by": "Fredrik Lundh Sammeli",
+      "party": "S",
+      "points": [6]
+    }
+  ]
+}

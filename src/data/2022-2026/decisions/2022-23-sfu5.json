@@ -1,0 +1,91 @@
+{
+  "id": "2022-23-sfu5",
+  "term": "2022-2026",
+  "dok_id": "HA01SfU5",
+  "rm": "2022/23",
+  "beteckning": "SfU5",
+  "title": "Förvalsalternativet inom premiepensionen",
+  "committee": "SfU",
+  "date": "2022-11-23",
+  "published": "2022-11-18",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen har föreslagit lagändringar som gäller Sjunde AP-fonden och förvaltningen av premiepension åt dem som inte själva har valt pensionsfonder, det så kallade förvalsalternativet. Riksdagen sa ja till lagändringarna.",
+    "Ändringarna innebär bland annat att",
+    "målet för förvalsalternativet inom premiepensionen är ett pensionssparande av hög kvalitet som ger en trygg pension, det vill säga samma mål som för premiepensionssystemet i stort",
+    "ett hållbarhetsmål införs för Sjunde AP-fonden, som innebär att fondförvaltningen ska ske på ett föredömligt sätt",
+    "det ska finnas större möjligheter att placera fondens pengar i så kallade illikvida tillgångar.",
+    "I förslaget tar regeringen även upp frågor om Finansinspektionens tillsyn över Sjunde AP-fonden och om meddelarfrihet för uppgifter inom AP-fondernas investeringsverksamhet.",
+    "Lagändringarna ska börja gälla den 1 januari 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903280",
+      "designation": "2021/22:280",
+      "title": "Förvalsalternativet inom premiepensionen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1546",
+      "title": "Lag (2022:1546) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1547",
+      "title": "Lag (2022:1547) om ändring i lagen (2000:192) om allmänna pensionsfonder (AP-fonder)",
+      "base_sfs": "2000:192",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1548",
+      "title": "Lag (2022:1548) om ändring i lagen (2000:193) om Sjätte AP-fonden",
+      "base_sfs": "2000:193",
+      "in_force": "2023-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förvalsalternativet inom premiepensionen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Riktlinjer för Sjunde AP-fonden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "105a8cb7-913f-43da-9369-3122fbf35ea3",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [264, 35, 0, 50]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA0222",
+      "designation": "2022/23:22",
+      "by": "Ida Gabrielsson m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

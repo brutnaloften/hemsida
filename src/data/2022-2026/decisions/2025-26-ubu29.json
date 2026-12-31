@@ -1,0 +1,86 @@
+{
+  "id": "2025-26-ubu29",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU29",
+  "rm": "2025/26",
+  "beteckning": "UbU29",
+  "title": "Utökade registerkontroller i skolväsendet",
+  "committee": "UbU",
+  "date": "2026-05-27",
+  "published": "2026-05-19",
+  "outcome": "adopted",
+  "summary": [
+    "Alla barn och elever ska ha en trygg och säker skolmiljö. Regeringen vill utöka den registerkontroll som görs när någon ska anställas eller på något annat sätt tas emot inom skolväsendet och annan pedagogisk verksamhet. Riksdagen sa ja till regeringens förslag om utökade registerkontroller i skolväsendet.",
+    "Förslaget innebär i huvudsak följande:",
+    "Registerkontrollen ska även omfatta vissa uppgifter i misstankeregistret och inte enbart belastningsregistret, som den gör i dag.",
+    "Registerutdraget ska inte vara äldre än sex månader när det visas upp, till skillnad från dagens ett år.",
+    "Tidsgränsen för när den som får anställas eller på annat sätt tas emot hos samma arbetsgivare utan att på nytt visa upp ett registerutdrag ska sänkas från ett år till sex månader.",
+    "Registerkontroll ska även göras på den som ska anställas eller på annat sätt tas emot inom den kommunala vuxenutbildningen.",
+    "Lagändringarna börjar gälla den 15 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03174",
+      "designation": "2025/26:174",
+      "title": "Utökade registerkontroller i skolväsendet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:759",
+      "title": "Lag (2026:759) om ändring i lagen (1998:621) om misstankeregister",
+      "base_sfs": "1998:621",
+      "in_force": "2026-07-15"
+    },
+    {
+      "sfs": "2026:760",
+      "title": "Lag (2026:760) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2026-07-15"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Stärkta registerkontroller",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "684db1a0-fed9-4d7b-8fc5-0bfdbcfe5c84",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [176, 172, 0, 1]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023969",
+      "designation": "2025/26:3969",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

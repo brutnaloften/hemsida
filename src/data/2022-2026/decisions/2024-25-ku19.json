@@ -1,0 +1,113 @@
+{
+  "id": "2024-25-ku19",
+  "term": "2022-2026",
+  "dok_id": "HC01KU19",
+  "rm": "2024/25",
+  "beteckning": "KU19",
+  "title": "Stärkt skydd för vissa förtroendevalda och en tydligare intern kontroll i kommuner och regioner",
+  "committee": "KU",
+  "date": "2025-05-07",
+  "published": "2025-04-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till två ändringar i kommunallagen. Den ena lagändringen innebär att fler åtgärder ska vidtas för att förebygga att förtroendevalda inom kommun- och regionpolitiken utsätts för hot och våld. Den andra ändringen innebär att det ska bli tydligare att det ingår i kommuners och regioners interna kontroll att förebygga fel och oegentligheter som exempelvis korruption.",
+    "Lagändringarna börjar gälla 1 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0380",
+      "designation": "2024/25:80",
+      "title": "Stärkt skydd för vissa förtroendevalda och en tydligare intern kontroll i kommuner och regioner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:374",
+      "title": "Lag (2025:374) om ändring i kommunallagen (2017:725)",
+      "base_sfs": "2017:725",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4aa8d287-7a24-40e8-8579-66f603fcd52a",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [213, 94, 0, 42]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utvärdering av lagstiftningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stärkt skydd för fritidspolitiker",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8eb0b2d6-91d5-4b5b-b954-9f8b9af6da46",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [192, 115, 0, 42]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Stöd till kommuner och regioner i frågor om förtroendevaldas trygghet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023323",
+      "designation": "2024/25:3323",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HC023328",
+      "designation": "2024/25:3328",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    }
+  ]
+}

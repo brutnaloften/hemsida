@@ -1,0 +1,90 @@
+{
+  "id": "2024-25-sou4",
+  "term": "2022-2026",
+  "dok_id": "HC01SoU4",
+  "rm": "2024/25",
+  "beteckning": "SoU4",
+  "title": "Ändrad åldersgräns för avgiftsfri tandvård",
+  "committee": "SoU",
+  "date": "2024-11-27",
+  "published": "2024-11-14",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till att den avgiftsfria barn- och ungdomstandvården ska sänkas från 23 till 19 år.",
+    "Regeringen bedömer att sänkt åldersgräns för avgiftsfri tandvård skapar resurser och kapacitet för en reform av tandvårdens högkostnadsskydd, där äldre med sämst munhälsa ska prioriteras.",
+    "Unga vuxna mellan 20 och 23 år ska kunna få del av statligt tandvårdsstöd istället för avgiftsfri tandvård. Det statliga tandvårdsstödet är ett ekonomiskt stöd som består av allmänt tandvårdsbidrag, särskilt tandvårdsbidrag och skydd mot höga kostnader.",
+    "Den nya lagen börjar gälla den 1 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03158",
+      "designation": "2023/24:158",
+      "title": "Ändrad åldersgräns för avgiftsfri tandvård",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1099",
+      "title": "Lag (2024:1099) om ändring i tandvårdslagen (1985:125)",
+      "base_sfs": "1985:125",
+      "in_force": "2025-01-01"
+    },
+    {
+      "sfs": "2024:1100",
+      "title": "Lag (2024:1100) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
+      "base_sfs": "2008:145",
+      "in_force": "2025-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ändrad åldersgräns för avgiftsfri tandvård",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6f7e03b0-5d6a-451e-ab4c-c7288cc0f2c5",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [174, 128, 0, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC02107",
+      "designation": "2024/25:107",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02141",
+      "designation": "2024/25:141",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC0243",
+      "designation": "2024/25:43",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [1]
+    }
+  ]
+}

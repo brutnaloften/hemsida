@@ -1,0 +1,81 @@
+{
+  "id": "2022-23-ku13",
+  "term": "2022-2026",
+  "dok_id": "HA01KU13",
+  "rm": "2022/23",
+  "beteckning": "KU13",
+  "title": "Ökad insyn i ägandet av radio- och tv-företag",
+  "committee": "KU",
+  "date": "2022-11-23",
+  "published": "2022-11-17",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen har lämnat förslag om ökad insyn i ägandet av radio- och tv-företag. Riksdagen sa ja till förslagen.",
+    "Förslagen innebär att fler leverantörer av medietjänster ska lämna information till mottagarna och att omfattningen av den information som ska lämnas utökas jämfört med vad som gäller i dag.",
+    "Lagändringarna börjar gälla 1 mars 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903262",
+      "designation": "2021/22:262",
+      "title": "Ökad insyn i ägandet av radio- och tv-företag",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1669",
+      "title": "Lag (2022:1669) om ändring i radio- och tv-lagen (2010:696)",
+      "base_sfs": "2010:696",
+      "in_force": "2023-03-01"
+    },
+    {
+      "sfs": "2022:1670",
+      "title": "Lag (2022:1670) om ändring i lagen (2002:562) om elektronisk handel och andra informationssamhällets tjänster",
+      "base_sfs": "2002:562",
+      "in_force": "2023-03-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ökad insyn i ägandet av radio- och tv-företag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppföljning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "315c5c6b-6299-4315-91d4-96e15c0d6622",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [279, 20, 0, 50]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA027",
+      "designation": "2022/23:7",
+      "by": "Malin Björk",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

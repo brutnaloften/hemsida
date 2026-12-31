@@ -1,0 +1,119 @@
+{
+  "id": "2022-23-ubu12",
+  "term": "2022-2026",
+  "dok_id": "HA01UbU12",
+  "rm": "2022/23",
+  "beteckning": "UbU12",
+  "title": "Riksrevisionens rapport Skolpengen – effektivitet och konsekvenser",
+  "committee": "UbU",
+  "date": "2023-03-23",
+  "published": "2023-03-16",
+  "outcome": "filed",
+  "summary": [
+    "Riksrevisionens granskning av skolpengen till friskolor visar att reglerna om ersättning till enskilda huvudmän i vissa avseenden motverkar en likvärdig skola och därför behöver förändras. I en skrivelse anger regeringen att den i huvudsak delar slutsatserna i granskningen och att frågorna ska utredas. Riksdagen lägger regeringens skrivelse till handlingarna, det vill säga avslutar ärendet.",
+    "Skolpengen är den summa pengar som en elev generar till den huvudman som ansvarar för elevens utbildning. Riksrevisionen menar att de nuvarande reglerna gör det svårt för huvudmännens möjlighet att planera sin verksamhet och att åstadkomma en effektiv resursfördelning. Därför rekommenderar man regeringen att se till att det införs en statligt bestämd schablonmodell för ersättning till enskilda huvudmän.",
+    "Dessutom rekommenderar Riksrevisionen regeringen att se över regelverket för påtagliga negativa följder vid etablering av friskolor, så att det blir tydligt vad som avses."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0344",
+      "designation": "2022/23:44",
+      "title": "Riksrevisionens rapport om skolpengen - effektivitet och konsekvenser",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Riksrevisionens rapport om skolpengen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ett nytt system för resursfördelning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "51bac8b0-3fe2-4151-b868-ee80d43b048e",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [1, 93, 0, 13],
+          "SD": [62, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [1, 0, 19, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [154, 128, 19, 48]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "En s.k. klasspeng",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "863cb643-c1a2-4101-9ebc-537552efebed",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [281, 20, 0, 48]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA022128",
+      "designation": "2022/23:2128",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022313",
+      "designation": "2022/23:2313",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022318",
+      "designation": "2022/23:2318",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02610",
+      "designation": "2022/23:610",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HA02884",
+      "designation": "2022/23:884",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

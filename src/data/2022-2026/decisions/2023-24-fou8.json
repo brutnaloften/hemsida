@@ -1,0 +1,114 @@
+{
+  "id": "2023-24-fou8",
+  "term": "2022-2026",
+  "dok_id": "HB01FöU8",
+  "rm": "2023/24",
+  "beteckning": "FöU8",
+  "title": "Finansiering av kommuners medverkan i frågor om slutförvar",
+  "committee": "FöU",
+  "date": "2024-05-15",
+  "published": "2024-05-06",
+  "outcome": "adopted",
+  "summary": [
+    "Kommunerna ska i större utsträckning kompenseras för sina kostnader i samband med hantering och slutförvaring av använt kärnbränsle och kärnavfall. Riksdagen sa ja till regeringens förslag som innebär att fler av kommunernas kostnader ska täckas av kärnavfallsfonden.",
+    "Beslutet innebär att kommunerna ska kunna få ersättning ur kärnavfallsfonden till exempel för insatser i samband med stegvis prövning av utbyggnaden av slutförvaret för radioaktivt driftavfall och använt kärnbränsle.",
+    "De nya reglerna börjar gälla den 1 juli 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0341",
+      "designation": "2023/24:41",
+      "title": "Finansiering av kommuners medverkan i frågor om slutförvar",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:302",
+      "title": "Lag (2024:302) om ändring i lagen (2006:647) om finansiering av kärntekniska restprodukter",
+      "base_sfs": "2006:647",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Finansiering av kommuners medverkan i frågor om slutförvar",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Stödet till ideella föreningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "18d66f1a-57f0-41e8-b911-5346e23db62f",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [265, 21, 16, 47]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Kommunernas övriga kostnader",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "42df4878-2206-45f8-85fc-b28bca5afbda",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [1, 92, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [191, 112, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022785",
+      "designation": "2023/24:2785",
+      "by": "Hanna Gunnarsson m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022788",
+      "designation": "2023/24:2788",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022789",
+      "designation": "2023/24:2789",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

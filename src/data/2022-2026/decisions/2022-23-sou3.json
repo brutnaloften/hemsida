@@ -1,0 +1,102 @@
+{
+  "id": "2022-23-sou3",
+  "term": "2022-2026",
+  "dok_id": "HA01SoU3",
+  "rm": "2022/23",
+  "beteckning": "SoU3",
+  "title": "Vissa frågor inom hälso- och sjukvårdsområdet",
+  "committee": "SoU",
+  "date": "2022-11-23",
+  "published": "2022-11-17",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har hanterat två skrivelser från den förra regeringen. I skrivelserna berättar den regeringen vilka förändringar den gjort inom hälso- och sjukvårdsområdet, för att möta de uppmaningar som riksdagen riktat till regeringen. Bland annat handlar uppmaningarna om att öka antalet vårdplatser, korta vårdköerna och främja valfrihet i vården.",
+    "Riksdagen håller med regeringen om att uppmaningarna inte är fullt tillgodosedda.",
+    "Riksdagen lade regeringens skrivelser till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903249",
+      "designation": "2021/22:249",
+      "title": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "kind": "skrivelse"
+    },
+    {
+      "dok_id": "H903281",
+      "designation": "2021/22:281",
+      "title": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Vårdplatser, köer och arbetsmiljö",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2ae81505-40f1-40a7-8453-c389edff711b",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [151, 93, 55, 50]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Valmöjlighet och information",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Privata vårdgivares förutsättningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Regeringens skrivelser",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "H9024771",
+      "designation": "2021/22:4771",
+      "by": "Acko Ankarberg Johansson m.fl.",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "H9024775",
+      "designation": "2021/22:4775",
+      "by": "Camilla Waltersson Grönvall m.fl.",
+      "party": "M",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HA0228",
+      "designation": "2022/23:28",
+      "by": "Ulrika Westerlund",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

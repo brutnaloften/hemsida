@@ -1,0 +1,138 @@
+{
+  "id": "2022-23-sou26",
+  "term": "2022-2026",
+  "dok_id": "HA01SoU26",
+  "rm": "2022/23",
+  "beteckning": "SoU26",
+  "title": "En sänkt åldersgräns för öppna insatser till barn utan vårdnadshavarens samtycke",
+  "committee": "SoU",
+  "date": "2023-05-24",
+  "published": "2023-05-17",
+  "outcome": "adopted",
+  "summary": [
+    "Socialnämnden ska få möjlighet att besluta om öppna insatser till ett barn som har fyllt 12 år om det bedöms lämpligt och om barnet samtycker till insatsen. Detta utan vårdnadshavarnas samtycke. Öppna insatser kan exempelvis vara stöd- och behandlingsinsatser eller förebyggande insatser som riktar sig till individer och grupper.",
+    "Det föreslår regeringen, som också föreslår att socialnämnden ska få utse en kontaktperson eller en särskilt kvalificerad kontaktperson för ett barn som har fyllt 12 år. Även det ska få göras om det är lämpligt och om barnet samtycker till det, men utan vårdnadshavarnas samtycke.",
+    "Riksdagen sa ja till regeringens förslag. De nya reglerna träder i kraft den 1 juli 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0364",
+      "designation": "2022/23:64",
+      "title": "En sänkt åldersgräns för öppna insatser till barn utan vårdnadshavarens samtycke",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:292",
+      "title": "Lag (2023:292) om ändring i socialtjänstlagen (2001:453)",
+      "base_sfs": "2001:453",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Öppna insatser utan vårdnadshavarens samtycke",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a276556d-182f-453a-ab24-860215596b59",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [62, 1, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [18, 0, 0, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [258, 35, 0, 56]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Öppna insatser utan vårdnadshavarens kännedom",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cffc8d73-a4ff-480b-a876-bc13fedf48d5",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [18, 0, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [200, 93, 0, 56]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Processbehörighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e3cb3459-f4a6-441a-a1a6-98030b1bddde",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [18, 0, 0, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [259, 21, 13, 56]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022342",
+      "designation": "2022/23:2342",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022343",
+      "designation": "2022/23:2343",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [2, 4]
+    },
+    {
+      "dok_id": "HA022346",
+      "designation": "2022/23:2346",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [4]
+    }
+  ]
+}

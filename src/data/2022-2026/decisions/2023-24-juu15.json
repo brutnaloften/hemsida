@@ -1,0 +1,147 @@
+{
+  "id": "2023-24-juu15",
+  "term": "2022-2026",
+  "dok_id": "HB01JuU15",
+  "rm": "2023/24",
+  "beteckning": "JuU15",
+  "title": "Terrorism",
+  "committee": "JuU",
+  "date": "2024-02-15",
+  "published": "2024-02-08",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sade nej till cirka 20 förslag som handlar om åtgärder mot terrorism. Motionerna har lämnats in under den allmänna motionstiden 2023 och handlar bland annat om en nationell samling mot våldsbejakande extremism och terrorism och om utvisning. Bakgrunden till utskottets ställningstagande om den nationella samlingen är att regeringen nyligen tagit fram en ny nationell strategi mot våldsbejakande extremism och terrorism. Dessutom har regeringen givit flera myndigheter i uppdrag att intensifiera arbetet mot terrorism och att utveckla sitt myndighetssamarbete."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Nationell samling mot våldsbejakande extremism och terrorism",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "649a412a-ee55-45f2-a8a9-008f01bc2b2c",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [206, 94, 0, 49]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utvisning i rikets intresse m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "537b42e0-f9b1-4cb1-b5ac-4860dbab3a13",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [237, 63, 0, 49]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB022156",
+      "designation": "2023/24:2156",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022450",
+      "designation": "2023/24:2450",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022484",
+      "designation": "2023/24:2484",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB022522",
+      "designation": "2023/24:2522",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022640",
+      "designation": "2023/24:2640",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB02397",
+      "designation": "2023/24:397",
+      "by": "Ludvig Aspling och Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02453",
+      "designation": "2023/24:453",
+      "by": "Richard Jomshof m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02485",
+      "designation": "2023/24:485",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02712",
+      "designation": "2023/24:712",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    }
+  ]
+}

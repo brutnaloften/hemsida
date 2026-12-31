@@ -1,0 +1,142 @@
+{
+  "id": "2024-25-fiu17",
+  "term": "2022-2026",
+  "dok_id": "HC01FiU17",
+  "rm": "2024/25",
+  "beteckning": "FiU17",
+  "title": "Sveriges genomförande av Agenda 2030",
+  "committee": "FiU",
+  "date": "2025-03-19",
+  "published": "2025-03-11",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen som handlar om Sveriges genomförande av Agenda 2030 och de globala mål för hållbar utveckling som FN:s generalförsamling antog 2015.",
+    "Riksdagen välkomnar skrivelsen och konstaterar att det nu är fem år kvar till dess att Agenda 2030 ska vara genomförd. Riksdagen anser likt regeringen att Sverige har goda chanser att nå målen, samtidigt som det finns utmaningar både nationellt och globalt.",
+    "Riksdagen lade skrivelsen till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0366",
+      "designation": "2024/25:66",
+      "title": "Sveriges genomförande av Agenda 2030",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förutsättningar för att genomföra Agenda 2030",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c31cad7d-c910-46ef-92c6-4a3272c6658d",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [174, 94, 38, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Politiken för global utveckling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Civilsamhällets roll i genomförandet av Agenda 2030",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Jämställdhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Skattefrågor och tillbörlig aktsamhet för företag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Minskad ojämlikhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Miljö och klimat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c17e1264-9d1b-4c84-a351-29958dc61a46",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [269, 37, 0, 43]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Sveriges genomförande av Agenda 2030",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC023299",
+      "designation": "2024/25:3299",
+      "by": "Ida Gabrielsson m.fl.",
+      "party": "V",
+      "points": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "dok_id": "HC023300",
+      "designation": "2024/25:3300",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023306",
+      "designation": "2024/25:3306",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4, 6, 7]
+    }
+  ]
+}

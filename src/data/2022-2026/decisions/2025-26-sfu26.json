@@ -1,0 +1,94 @@
+{
+  "id": "2025-26-sfu26",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU26",
+  "rm": "2025/26",
+  "beteckning": "SfU26",
+  "title": "Bidragsspärr och sanktionsavgift i socialförsäkringen",
+  "committee": "SfU",
+  "date": "2026-05-26",
+  "published": "2026-05-19",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att införa en sanktionsavgift för den som i vissa fall har orsakat att en ersättning har lämnats felaktigt eller med ett för högt belopp. Avgiften ska tas ut från den som har orsakat att ersättning har lämnats felaktigt eller med ett för högt belopp genom att ha lämnat en felaktig uppgift eller inte fullgjort en uppgifts- eller anmälningsskyldighet.",
+    "Förslaget innebär även en möjlighet att besluta om en spärr från rätt till en förmån under en viss tid, en så kallad bidragsspärr. En sådan spärr ska kunna beslutas för en enskild som medvetet eller av grov vårdslöshet har lämnat en oriktig uppgift eller inte har fullgjort en uppgifts- eller anmälningsskyldighet.",
+    "De nya reglerna börjar gälla den 1 juli 2026, med vissa övergångsbestämmelser."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03210",
+      "designation": "2025/26:210",
+      "title": "Bidragsspärr och sanktionsavgift i socialförsäkringen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:723",
+      "title": "Lag (2026:723) om talan om administrativ sanktionsavgift i mål om bidragsbrott",
+      "base_sfs": "2026:723",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:724",
+      "title": "Lag (2026:724) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:725",
+      "title": "Lag (2026:725) om ändring i bidragsbrottslagen (2007:612)",
+      "base_sfs": "2007:612",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:726",
+      "title": "Lag (2026:726) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
+      "base_sfs": "2008:145",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7053914d-0e5c-4c12-8f9c-f2ba4e891350",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [305, 42, 0, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024031",
+      "designation": "2025/26:4031",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024052",
+      "designation": "2025/26:4052",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

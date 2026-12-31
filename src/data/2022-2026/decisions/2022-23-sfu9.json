@@ -1,0 +1,105 @@
+{
+  "id": "2022-23-sfu9",
+  "term": "2022-2026",
+  "dok_id": "HA01SfU9",
+  "rm": "2022/23",
+  "beteckning": "SfU9",
+  "title": "Ett höjt försörjningskrav för arbetskraftsinvandrare",
+  "committee": "SfU",
+  "date": "2022-11-30",
+  "published": "2022-11-25",
+  "outcome": "adopted",
+  "summary": [
+    "En arbetskraftsinvandrare ska ha en god försörjning genom sin anställning för att få ett arbetstillstånd beviljat. Det har regeringen föreslagit och riksdagen sa ja till förslaget.",
+    "Syftet med ett höjt försörjningskrav är att stärka arbetskraftsinvandrares ställning på arbetsmarknaden och motverka konkurrens med låga löner.",
+    "Lagändringen börjar gälla den dag som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903284",
+      "designation": "2021/22:284",
+      "title": "Ett höjt försörjningskrav för arbetskraftsinvandrare",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1847",
+      "title": "Lag (2022:1847) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2023-11-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d1b31538-2d78-4c37-a1c8-9bfd47fd336e",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [1, 14, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [244, 54, 0, 51]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Krav på heltidsanställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "26ef1ef8-b01a-45fc-8e63-83556d2f5f83",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [277, 21, 0, 51]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA0215",
+      "designation": "2022/23:15",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA0217",
+      "designation": "2022/23:17",
+      "by": "Jonny Cato och Martina Johansson",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA0225",
+      "designation": "2022/23:25",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

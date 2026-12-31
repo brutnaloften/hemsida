@@ -1,0 +1,128 @@
+{
+  "id": "2022-23-au10",
+  "term": "2022-2026",
+  "dok_id": "HA01AU10",
+  "rm": "2022/23",
+  "beteckning": "AU10",
+  "title": "En fortsatt stärkt arbetslöshetsförsäkring",
+  "committee": "AU",
+  "date": "2023-06-07",
+  "published": "2023-06-01",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som innebär att de tillfälliga lättnaderna i arbetsvillkoret och karensvillkoret som infördes under covid-19-pandemin ska fortsätta att gälla tills vidare. Detsamma gäller den tillfälliga möjligheten för regeringen eller den myndighet som regeringen bestämmer att meddela föreskrifter om undantag från den så kallade femårsregeln för företagare. Femårsregeln innebär en begränsning av förtagares möjlighet att få arbetslöshetsersättning vid upprepade uppehåll i sin näringsverksamhet. Tidigare beslutade lagändringar ska därmed upphöra och tidigare tillfälligt beslutade bestämmelser som infördes under covid-19-pandemin ska gälla tills vidare."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0385",
+      "designation": "2022/23:85",
+      "title": "En fortsatt stärkt arbetslöshetsförsäkring",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:412",
+      "title": "Lag (2023:412) om ändring i lagen (2022:1832) om ändring i lagen (2020:1251) om ändring i lagen (1997:238) om arbetslöshetsförsäkring",
+      "base_sfs": "1997:238",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:413",
+      "title": "Lag (2023:413) om ändring i lagen (2020:1251) om ändring i lagen (1997:238) om arbetslöshetsförsäkring",
+      "base_sfs": "1997:238",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:414",
+      "title": "Lag (2023:414) om ändring i lagen (2022:1834) om ändring i lagen (2021:64) om ändring i lagen (1997:238) om arbetslöshetsförsäkring",
+      "base_sfs": "1997:238",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:415",
+      "title": "Lag (2023:415) om ändring i lagen (2021:64) om ändring i lagen (1997:238) om arbetslöshetsförsäkring",
+      "base_sfs": "1997:238",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:416",
+      "title": "Lag (2023:416) om ändring i lagen (2022:1835) om ändring i lagen (2021:1287) om ändring i lagen (1997:238) om arbetslöshetsförsäkring",
+      "base_sfs": "1997:238",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:417",
+      "title": "Lag (2023:417) om ändring i lagen (2021:1287) om ändring i lagen (1997:238) om arbetslöshetsförsäkring",
+      "base_sfs": "1997:238",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "91110125-72b3-4c4f-8b1a-584c5616ef08",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [284, 21, 0, 44]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ytterligare lättnader i arbetsvillkoret och karensvillkoret",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "437acda2-f986-4f75-9088-51e6b45e1fc4",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [284, 21, 0, 44]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022363",
+      "designation": "2022/23:2363",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022372",
+      "designation": "2022/23:2372",
+      "by": "Jonny Cato och Helena Vilhelmsson",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "2026-27-sou3",
+  "term": "2026-2030",
+  "dok_id": "HE01SoU3",
+  "rm": "2026/27",
+  "beteckning": "SoU3",
+  "title": "En förändrad abortlag",
+  "committee": "SoU",
+  "date": "2026-11-25",
+  "published": "2026-11-18",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till ändringar i abortlagen. De lagändringar som föreslås syftar till att modernisera abortlagen språkligt och anpassa den till den medicinska utvecklingen och till gravida kvinnors behov.",
+    "Lagändringarna innebär bland annat att",
+    "det förtydligas att en kvinna som är gravid ska få göra abort till och med graviditetsvecka 18",
+    "abort och avbrytande av graviditet ska få tillhandahållas inom ramen för ett allmänt sjukhus eller en annan hälso- och sjukvårdsverksamhet som är särskilt anpassad för ändamålet och som Inspektionen för vård och omsorg har godkänt",
+    "abort ska tillhandahållas skyndsamt",
+    "det blir möjligt att genomföra medicinsk abort i hemmet, genom att kravet i lagen på att abort eller avbrytande av graviditet ska ske på ett allmänt sjukhus eller en annan sjukvårdsinrättning tas bort",
+    "kravet på att endast den som är behörig att utöva läkaryrket får utföra abort eller avbryta havandeskap tas bort så att bland annat barnmorskor ska kunna handlägga medicinska aborter självständigt.",
+    "Lagändringarna börjar gälla den 1 januari 2027.",
+    "Riksdagen riktar också två tillkännagivanden, det vill säga uppmaningar, till regeringen. Den ena gäller förtydligande om att den som kan bli gravid, oavsett juridiskt kön omfattas av lagen. Den andra gäller förtydligande om att rätten till abort gäller alla som vistas i Sverige."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03271",
+      "designation": "2025/26:271",
+      "title": "En förändrad abortlag",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Förtydligande av lagen",
+      "kind": "announcement",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "68df2a4b-1362-4317-91c9-93db45371f2d",
+        "about": "decision",
+        "against": ["M", "SD", "KD", "L"],
+        "parties": {
+          "S": [89, 0, 0, 10],
+          "M": [0, 62, 1, 7],
+          "SD": [1, 54, 0, 7],
+          "V": [26, 1, 0, 3],
+          "C": [22, 0, 0, 3],
+          "KD": [0, 20, 0, 2],
+          "MP": [18, 1, 1, 2],
+          "L": [0, 17, 0, 2]
+        },
+        "totals": [156, 155, 2, 36]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utländska kvinnors rätt till abort",
+      "kind": "announcement",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "198c54f6-8324-4e75-8447-ef6473e66a9a",
+        "about": "decision",
+        "against": ["M", "SD", "KD", "L"],
+        "parties": {
+          "S": [89, 0, 0, 10],
+          "M": [0, 63, 0, 7],
+          "SD": [0, 55, 0, 7],
+          "V": [27, 0, 0, 3],
+          "C": [22, 0, 0, 3],
+          "KD": [0, 20, 0, 2],
+          "MP": [20, 0, 0, 2],
+          "L": [0, 17, 0, 2]
+        },
+        "totals": [158, 155, 0, 36]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Abort i hemmet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Behöriga yrkesgrupper",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024196",
+      "designation": "2025/26:4196",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD024197",
+      "designation": "2025/26:4197",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD024198",
+      "designation": "2025/26:4198",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [2, 4]
+    },
+    {
+      "dok_id": "HE0214",
+      "designation": "2026/27:14",
+      "by": "Christofer Bergenblock och Helena Vilhelmsson",
+      "party": "C",
+      "points": [2, 3]
+    }
+  ]
+}

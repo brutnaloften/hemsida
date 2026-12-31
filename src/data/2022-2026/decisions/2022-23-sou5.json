@@ -1,0 +1,142 @@
+{
+  "id": "2022-23-sou5",
+  "term": "2022-2026",
+  "dok_id": "HA01SoU5",
+  "rm": "2022/23",
+  "beteckning": "SoU5",
+  "title": "Ökad kontroll i hälso- och sjukvården",
+  "committee": "SoU",
+  "date": "2023-01-25",
+  "published": "2023-01-17",
+  "outcome": "partly",
+  "summary": [
+    "Riksdagen sa nej till regeringens förslag om ändrade förutsättningar när regioner tecknar avtal med privata vårdgivare som även har försäkringsbolag som uppdragsgivare. Regeringens förslag gäller förändringar i hälso- och sjukvårdslagen och innebär att det ska framgå i avtalet hur det säkerställs att den privata vårdgivarens övriga uppdrag inte har en negativ inverkan på den vård som utförs på uppdrag av regionen.",
+    "Riksdagen sa ja till förslaget i hälso- och sjukvårdslagen om att rehabilitering ska ingå i primärvårdens grunduppdrag.",
+    "Riksdagen sa ja till förslaget om ändring i patientsäkerhetslagen, som innebär att Inspektionen för vård och omsorg (Ivo) ska få förelägga, det vill säga beordra, den vårdgivare som inte har anmält sig till Ivo:s vårdregister att göra det. Ett sådant föreläggande kan förenas med vite, det vill säga böter.",
+    "Lagändringarna i patientsäkerhetslagen träder i kraft den 1 juli 2023. Lagändringen i hälso- och sjukvårdslagen träder i kraft den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903260",
+      "designation": "2021/22:260",
+      "title": "Ökad kontroll i hälso- och sjukvården",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:36",
+      "title": "Lag (2023:36) om ändring i patientsäkerhetslagen (2010:659)",
+      "base_sfs": "2010:659",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:37",
+      "title": "Lag (2023:37) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "base_sfs": "2017:30",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förutsättningar när regioner tecknar avtal med privata vårdgivare",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1df964ee-b639-4462-9b35-c6d98a33ce6a",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [3, 90, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "totals": [179, 127, 0, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Hälso- och sjukvårdslagens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8c441bf5-1e39-40a2-ae0a-f8e4cb565dbc",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "totals": [269, 21, 16, 43]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Ökade resurser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e63f9b00-e32a-4e24-a777-ed2c36ef88f4",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "totals": [268, 37, 0, 44]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022",
+      "designation": "2022/23:2",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HA025",
+      "designation": "2022/23:5",
+      "by": "Camilla Waltersson Grönvall m.fl.",
+      "party": null,
+      "points": [1]
+    },
+    {
+      "dok_id": "HA028",
+      "designation": "2022/23:8",
+      "by": "Anders W Jonsson",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

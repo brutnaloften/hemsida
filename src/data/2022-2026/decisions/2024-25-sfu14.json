@@ -1,0 +1,142 @@
+{
+  "id": "2024-25-sfu14",
+  "term": "2022-2026",
+  "dok_id": "HC01SfU14",
+  "rm": "2024/25",
+  "beteckning": "SfU14",
+  "title": "Socialavgifter",
+  "committee": "SfU",
+  "date": "2025-02-27",
+  "published": "2025-02-20",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till tio förslag om socialavgifter i motioner från allmänna motionstiden 2024.",
+    "Förslagen handlar bland annat om nedsättning av socialavgifter och undantag från avgiftsskyldighet för friluftsorganisationer.",
+    "Riksdagen hänvisar bland annat till pågående arbete inom området."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Socialavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "14638d2c-2930-4e58-ae43-7736370ec6b6",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 0, 62, 10],
+          "M": [60, 0, 0, 8],
+          "V": [18, 1, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [211, 21, 63, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Undantag från avgiftsskyldighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cc610150-6043-4589-a6f0-a859780c2cd2",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [18, 1, 0, 5],
+          "C": [1, 0, 19, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [199, 64, 32, 54]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021341",
+      "designation": "2024/25:1341",
+      "by": "Anna-Lena Hedberg m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021469",
+      "designation": "2024/25:1469",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021774",
+      "designation": "2024/25:1774",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022040",
+      "designation": "2024/25:2040",
+      "by": "Anna af Sillén och Mats Green",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022468",
+      "designation": "2024/25:2468",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022899",
+      "designation": "2024/25:2899",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022902",
+      "designation": "2024/25:2902",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023137",
+      "designation": "2024/25:3137",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02332",
+      "designation": "2024/25:332",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02587",
+      "designation": "2024/25:587",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

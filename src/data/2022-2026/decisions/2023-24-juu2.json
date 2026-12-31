@@ -1,0 +1,89 @@
+{
+  "id": "2023-24-juu2",
+  "term": "2022-2026",
+  "dok_id": "HB01JuU2",
+  "rm": "2023/24",
+  "beteckning": "JuU2",
+  "title": "Ekonomiska sanktioner mot terrorism",
+  "committee": "JuU",
+  "date": "2023-11-15",
+  "published": "2023-10-27",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens lagförslag om frysning av tillgångar för att förhindra och motverka finansiering av terrorhandlingar. Den nya lagen innebär att tillgångar kan frysas för den som skäligen kan misstänkas för brott enligt terroristbrottslagen, eller den som har dömts för brott enligt terroristbrottslagen.",
+    "Även den som på grund av innehållet i en utländsk brottsutredning, eller den som skäligen kan misstänkas för att i en annan stat ha begått brott som motsvarar brott enligt terroristbrottslagen, ska omfattas av lagen.",
+    "Det blir också möjligt att besluta om att tillfälligt frysa tillgångar för någon som listats av FN:s säkerhetsråd eller sanktionskommitté.",
+    "De nya bestämmelserna syftar till att Sverige ska uppfylla sina internationella förpliktelser på sanktionsområdet och börjar gälla den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03137",
+      "designation": "2022/23:137",
+      "title": "Ekonomiska sanktioner mot terrorism",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:677",
+      "title": "Lag (2023:677) om frysning av tillgångar",
+      "base_sfs": "2023:677",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:678",
+      "title": "Lag (2023:678) om ändring i brottsbalken",
+      "base_sfs": "1962:700",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:679",
+      "title": "Lag (2023:679) om ändring i lagen (1996:95) om vissa internationella sanktioner",
+      "base_sfs": "1996:95",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Beviskrav vid frysning av tillgångar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "44ba73e6-9a26-40d4-9647-d70c45f9667d",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [276, 20, 0, 53]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB0289",
+      "designation": "2023/24:89",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

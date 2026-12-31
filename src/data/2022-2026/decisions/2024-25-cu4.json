@@ -1,0 +1,155 @@
+{
+  "id": "2024-25-cu4",
+  "term": "2022-2026",
+  "dok_id": "HC01CU4",
+  "rm": "2024/25",
+  "beteckning": "CU4",
+  "title": "Tryggare hem för barn",
+  "committee": "CU",
+  "date": "2024-11-27",
+  "published": "2024-11-21",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som ska stärka barns skydd mot våld i hemmet samt stärka tryggheten och stabiliteten för barn som är placerade i familjehem.",
+    "Förslagen innebär framför allt att man ska ta särskild hänsyn till risken att ett barn kan fara illa vid bedömningen om vad som är bäst för barnet i frågor om vårdnad, boende och umgänge.",
+    "Det ska uppnås genom följande förändringar.",
+    "Förbättra domstolarnas beslutsunderlag vid bedömningen om ett barn riskerar att fara illa. Domstolen ska i svår-bedömda mål eller ärenden om vårdnad, boende och umgänge begära ett expertutlåtande från en legitimerad psykolog.",
+    "Barnets rätt till umgänge med en förälder som barnet inte bor med ska endast gälla när umgänget är förenligt med barnets bästa.",
+    "Det ska förtydligas vilka omständigheter som ska beaktas särskilt för att det ska bli aktuellt att flytta vårdnaden från barnets föräldrar till särskilt förordnade vårdnadshavare. Vid en sådan prövning hos socialnämnden och i domstol ska som huvudregel ett offentligt biträde utses för barnet och dess vårdnadshavare.",
+    "Lagändringarna börjar gälla 1 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0310",
+      "designation": "2024/25:10",
+      "title": "Tryggare hem för barn",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1174",
+      "title": "Lag (2024:1174) om ändring i föräldrabalken",
+      "base_sfs": "1949:381",
+      "in_force": "2025-01-01"
+    },
+    {
+      "sfs": "2024:1175",
+      "title": "Lag (2024:1175) om ändring i lagen (1990:52) med särskilda bestämmelser om vård av unga",
+      "base_sfs": "1990:52",
+      "in_force": "2025-01-01"
+    },
+    {
+      "sfs": "2024:1176",
+      "title": "Lag (2024:1176) om ändring i socialtjänstlagen (2001:453)",
+      "base_sfs": "2001:453",
+      "in_force": "2025-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Möjlighet för sakkunnig att träffa barnet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Kompetensen hos domare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c8af1a7e-fd64-4b80-8765-9d84331cfe2b",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 14, 4],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [267, 21, 14, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021389",
+      "designation": "2024/25:1389",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021755",
+      "designation": "2024/25:1755",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HC022481",
+      "designation": "2024/25:2481",
+      "by": "Ida Ekeroth Clausson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022567",
+      "designation": "2024/25:2567",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022618",
+      "designation": "2024/25:2618",
+      "by": "Rasmus Ling m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02268",
+      "designation": "2024/25:268",
+      "by": "Andreas Lennkvist Manriquez m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022857",
+      "designation": "2024/25:2857",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02762",
+      "designation": "2024/25:762",
+      "by": "Heléne Björklund och Magnus Manhammar",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02806",
+      "designation": "2024/25:806",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

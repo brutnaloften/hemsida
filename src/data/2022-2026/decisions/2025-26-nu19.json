@@ -1,0 +1,127 @@
+{
+  "id": "2025-26-nu19",
+  "term": "2022-2026",
+  "dok_id": "HD01NU19",
+  "rm": "2025/26",
+  "beteckning": "NU19",
+  "title": "En mer ändamålsenlig prövning av kärntekniska anläggningar",
+  "committee": "NU",
+  "date": "2026-05-06",
+  "published": "2026-04-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ett nytt sätt att pröva om en kärnteknisk anläggning får uppföras.",
+    "Den som vill bygga en sådan anläggning ska kunna ansöka direkt till regeringen om ett godkännande. När det gäller utbyggnaden av kärnkraften så delar riksdagen regeringens bedömning om att det behövs bättre förutsättningar för marknadens aktörer.",
+    "De nya reglerna börjar gälla den 17 juni 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03171",
+      "designation": "2025/26:171",
+      "title": "En mer ändamålsenlig prövning av kärntekniska anläggningar",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:585",
+      "title": "Lag (2026:585) om regeringens godkännande av kärntekniska anläggningar",
+      "base_sfs": "2026:585",
+      "in_force": "2026-06-17"
+    },
+    {
+      "sfs": "2026:586",
+      "title": "Lag (2026:586) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2026-06-17"
+    },
+    {
+      "sfs": "2026:587",
+      "title": "Lag (2026:587) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "base_sfs": "1984:3",
+      "in_force": "2026-06-17"
+    },
+    {
+      "sfs": "2026:588",
+      "title": "Lag (2026:588) om ändring i lagen (2006:647) om finansiering av kärntekniska restprodukter",
+      "base_sfs": "2006:647",
+      "in_force": "2026-06-17"
+    },
+    {
+      "sfs": "2026:589",
+      "title": "Lag (2026:589) om ändring i lagen (2010:921) om mark- och miljödomstolar",
+      "base_sfs": "2010:921",
+      "in_force": "2026-06-17"
+    },
+    {
+      "sfs": "2026:590",
+      "title": "Lag (2026:590) om ändring i strålskyddslagen (2018:396)",
+      "base_sfs": "2018:396",
+      "in_force": "2026-06-17"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9ca058bc-473d-4c43-817f-c51892f34c18",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [175, 173, 0, 1]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Övrigt om prövning av kärntekniska anläggningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023960",
+      "designation": "2025/26:3960",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023972",
+      "designation": "2025/26:3972",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD023977",
+      "designation": "2025/26:3977",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023985",
+      "designation": "2025/26:3985",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

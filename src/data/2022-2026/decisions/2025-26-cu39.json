@@ -1,0 +1,135 @@
+{
+  "id": "2025-26-cu39",
+  "term": "2022-2026",
+  "dok_id": "HD01CU39",
+  "rm": "2025/26",
+  "beteckning": "CU39",
+  "title": "Förenklade regler vid ändring av en byggnad",
+  "committee": "CU",
+  "date": "2026-05-26",
+  "published": "2026-05-19",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att göra reglerna tydligare och enklare när man bygger om eller ändrar en byggnad.",
+    "Vid en större ändring av en byggnad föreslås att de krav som finns på utformning och tekniska egenskaper främst ska uppfyllas för den del av byggnaden som ändras. Möjligheten att samtidigt ställa krav på hela byggnaden begränsas. Sådana följdkrav får bara ställas om det behövs för att åtgärda allvarliga risker för hälsa och säkerhet, eller för att uppfylla krav på bredbandsanslutning, energihushållning, värmeisolering och hållbar mobilitet.",
+    "Ändringarna innebär också att ordet ”ombyggnad” ska ersättas med ”större byggnadsändring”.",
+    "Ändringarna innebär också vissa lättnader i kraven på tillgänglighet för personer med nedsatt rörelse- eller orienteringsförmåga. Till exempel gäller dessa krav inte när en ny bostad inreds på en vind eller i suterräng.",
+    "De nya reglerna börja gälla 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03180",
+      "designation": "2025/26:180",
+      "title": "Förenklade regler vid ändring av en byggnad",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:746",
+      "title": "Lag (2026:746) om ändring i plan- och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": "2027-01-01"
+    },
+    {
+      "sfs": "2026:747",
+      "title": "Lag (2026:747) om ändring i lagen (2006:985) om energideklaration för byggnader",
+      "base_sfs": "2006:985",
+      "in_force": "2027-01-01"
+    },
+    {
+      "sfs": "2026:748",
+      "title": "Lag (2026:748) om ändring i lagen (2022:333) om energimätning i byggnader",
+      "base_sfs": "2022:333",
+      "in_force": "2027-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regler om tillgänglighet för bostäder på vind och i suterräng",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a9d541aa-7c7f-4bb3-8b85-54c3f173dbb5",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [64, 0, 1, 1],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [197, 149, 1, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Regeringens lagförslag i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9e92f1df-7845-4def-9d37-1f0d0d2e759e",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [21, 0, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [326, 21, 0, 2]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Regler om tillgänglighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Åtgärdande av väsentliga brister och resurshushållning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Uppföljning och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024010",
+      "designation": "2025/26:4010",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [1, 3, 4, 5]
+    },
+    {
+      "dok_id": "HD024059",
+      "designation": "2025/26:4059",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [1, 2, 4]
+    }
+  ]
+}

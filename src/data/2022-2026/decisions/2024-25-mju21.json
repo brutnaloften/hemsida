@@ -1,0 +1,816 @@
+{
+  "id": "2024-25-mju21",
+  "term": "2022-2026",
+  "dok_id": "HC01MJU21",
+  "rm": "2024/25",
+  "beteckning": "MJU21",
+  "title": "Nämdöskärgårdens nationalpark och naturvård",
+  "committee": "MJU",
+  "date": "2025-06-17",
+  "published": "2025-06-10",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till att Nämdöskärgårdens nationalpark i Värmdö kommun bildas.",
+    "Syftet med förslaget är att bevara ett havs- och skärgårdslandskap som är variationsrikt och representativt för Östersjön. Nationalparken blir Sveriges första marina nationalpark i Östersjön.",
+    "Riksdagen sa också nej till cirka 180 förslag i motioner från den allmänna motionstiden 2024, främst med hänvisning till redan vidtagna eller pågående åtgärder. Motionerna handlar bland annat om områdesskydd, havsmiljöfrågor, artskydd och invasiva främmande arter."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03142",
+      "designation": "2024/25:142",
+      "title": "Nämdöskärgårdens nationalpark",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Nämdöskärgårdens nationalpark",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Genomförande av konventionen om biologisk mångfald",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "53bad81c-e2f9-44ff-872c-f8432463b94a",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [266, 21, 15, 47]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Genomförande av naturrestaureringsförordningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "10617c3f-fec9-436b-9005-481156c526b3",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [20, 0, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [266, 15, 21, 47]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Organisering och finansiering av miljöövervakning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Miljöövervakning inom olika områden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Nya siffersatta mål för skydd av natur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "98c0250b-61c1-448c-ad13-e2f0da105ccf",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 1, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [267, 36, 0, 46]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Nationalparker, naturreservat och Natura 2000-områden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Skydd av fjällnära skog",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Biotopskyddsområden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Vattenskyddsområden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Marina skyddade områden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Ekonomisk ersättning till markägare vid skydd av natur och andra naturvårdande insatser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Utbetalning till markägare i rimlig tid",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Genomförande av vattendirektivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f30aef77-2c02-4c2b-ad9f-befd25dc1064",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [224, 64, 15, 46]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Genomförande av avloppsdirektivet och dricksvattendirektivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Statligt stöd till vattenverk för rening av PFAS",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Miljökvalitetsnormer och framtagande av åtgärdsprogram",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Återvätning av dikade våtmarker och andra restaureringsåtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7ef88120-6f97-4b2f-94c6-452570c171da",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 1, 20, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 1, 14, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [152, 116, 35, 46]
+      }
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Synergieffekter vid anläggandet av våtmarker och bevattningsdammar i jordbrukslandskapet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Åtgärder för att minska fritidsbåtars miljöpåverkan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 21,
+      "rubrik": "Specifika åtgärder för att skydda Östersjöns känsliga ekosystem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 22,
+      "rubrik": "Regleringen av allemansrätten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 23,
+      "rubrik": "Tätortsnära natur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 24,
+      "rubrik": "Vargens skyddsstatus",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 25,
+      "rubrik": "Vargstammens referensvärde och storlek i Sverige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 26,
+      "rubrik": "Översyn och genomförande av naturvårdsdirektiven",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 27,
+      "rubrik": "Rödlistade arter och återintroducering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 28,
+      "rubrik": "Handel med hotade arter och övriga artskyddsfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 29,
+      "rubrik": "Myndigheternas insatser mot invasiva främmande arter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 30,
+      "rubrik": "Kommunalt och lokalt åtgärdsarbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 31,
+      "rubrik": "Artspecifika frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 32,
+      "rubrik": "Det nationella arbetet med efterbehandling av förorenade sediment",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 33,
+      "rubrik": "Omhändertagande av miljöfarliga vrak och dumpade stridsmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021026",
+      "designation": "2024/25:1026",
+      "by": "Anders W Jonsson och Catarina Deremar",
+      "party": "C",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC021027",
+      "designation": "2024/25:1027",
+      "by": "Anders W Jonsson",
+      "party": "C",
+      "points": [27]
+    },
+    {
+      "dok_id": "HC021153",
+      "designation": "2024/25:1153",
+      "by": "Camilla Brodin m.fl.",
+      "party": "KD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC021190",
+      "designation": "2024/25:1190",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [21]
+    },
+    {
+      "dok_id": "HC021191",
+      "designation": "2024/25:1191",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021196",
+      "designation": "2024/25:1196",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC021297",
+      "designation": "2024/25:1297",
+      "by": "Runar Filper",
+      "party": "SD",
+      "points": [27]
+    },
+    {
+      "dok_id": "HC021313",
+      "designation": "2024/25:1313",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [5, 10, 16, 32]
+    },
+    {
+      "dok_id": "HC021315",
+      "designation": "2024/25:1315",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [7, 9, 23]
+    },
+    {
+      "dok_id": "HC021369",
+      "designation": "2024/25:1369",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [20, 26, 28]
+    },
+    {
+      "dok_id": "HC021370",
+      "designation": "2024/25:1370",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [26, 27]
+    },
+    {
+      "dok_id": "HC021371",
+      "designation": "2024/25:1371",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [22, 26, 27]
+    },
+    {
+      "dok_id": "HC021372",
+      "designation": "2024/25:1372",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [5, 14, 15, 21, 30]
+    },
+    {
+      "dok_id": "HC021373",
+      "designation": "2024/25:1373",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021394",
+      "designation": "2024/25:1394",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [33]
+    },
+    {
+      "dok_id": "HC021395",
+      "designation": "2024/25:1395",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [19, 28, 29, 30]
+    },
+    {
+      "dok_id": "HC021396",
+      "designation": "2024/25:1396",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": [24, 25, 26, 29]
+    },
+    {
+      "dok_id": "HC021457",
+      "designation": "2024/25:1457",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC021566",
+      "designation": "2024/25:1566",
+      "by": "Daniel Bäckström",
+      "party": "C",
+      "points": [25]
+    },
+    {
+      "dok_id": "HC021613",
+      "designation": "2024/25:1613",
+      "by": "Ulrika Heie",
+      "party": "C",
+      "points": [22]
+    },
+    {
+      "dok_id": "HC021647",
+      "designation": "2024/25:1647",
+      "by": "Erik Ezelius",
+      "party": "S",
+      "points": [25]
+    },
+    {
+      "dok_id": "HC021725",
+      "designation": "2024/25:1725",
+      "by": "Julia Kronlid",
+      "party": "SD",
+      "points": [21]
+    },
+    {
+      "dok_id": "HC021748",
+      "designation": "2024/25:1748",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [25]
+    },
+    {
+      "dok_id": "HC021776",
+      "designation": "2024/25:1776",
+      "by": "Åsa Hartzell",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021887",
+      "designation": "2024/25:1887",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC022083",
+      "designation": "2024/25:2083",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [32]
+    },
+    {
+      "dok_id": "HC022097",
+      "designation": "2024/25:2097",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC022316",
+      "designation": "2024/25:2316",
+      "by": "Åsa Eriksson m.fl.",
+      "party": "S",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC022322",
+      "designation": "2024/25:2322",
+      "by": "Sanne Lennström m.fl.",
+      "party": "S",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC022403",
+      "designation": "2024/25:2403",
+      "by": "Magnus Resare och Jesper Skalberg Karlsson",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022485",
+      "designation": "2024/25:2485",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [2, 5, 11, 12, 18, 29]
+    },
+    {
+      "dok_id": "HC022486",
+      "designation": "2024/25:2486",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [21, 32]
+    },
+    {
+      "dok_id": "HC022528",
+      "designation": "2024/25:2528",
+      "by": "Jörgen Berglund",
+      "party": "M",
+      "points": [32]
+    },
+    {
+      "dok_id": "HC022607",
+      "designation": "2024/25:2607",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": [22]
+    },
+    {
+      "dok_id": "HC022613",
+      "designation": "2024/25:2613",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [6, 8, 12, 18]
+    },
+    {
+      "dok_id": "HC022634",
+      "designation": "2024/25:2634",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC022696",
+      "designation": "2024/25:2696",
+      "by": "Ann-Sofie Lifvenhage och Anna af Sillén",
+      "party": "M",
+      "points": [25]
+    },
+    {
+      "dok_id": "HC0227",
+      "designation": "2024/25:27",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC022807",
+      "designation": "2024/25:2807",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [25]
+    },
+    {
+      "dok_id": "HC022813",
+      "designation": "2024/25:2813",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [28]
+    },
+    {
+      "dok_id": "HC022826",
+      "designation": "2024/25:2826",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC022830",
+      "designation": "2024/25:2830",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022910",
+      "designation": "2024/25:2910",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [24]
+    },
+    {
+      "dok_id": "HC022932",
+      "designation": "2024/25:2932",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [22]
+    },
+    {
+      "dok_id": "HC022936",
+      "designation": "2024/25:2936",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [22]
+    },
+    {
+      "dok_id": "HC022953",
+      "designation": "2024/25:2953",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [3, 25, 26]
+    },
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [21]
+    },
+    {
+      "dok_id": "HC022980",
+      "designation": "2024/25:2980",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [20]
+    },
+    {
+      "dok_id": "HC023037",
+      "designation": "2024/25:3037",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [2, 3, 4, 5, 7, 9, 10, 11, 14, 15, 16, 17, 18, 20, 21, 29, 32]
+    },
+    {
+      "dok_id": "HC023055",
+      "designation": "2024/25:3055",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [23]
+    },
+    {
+      "dok_id": "HC023068",
+      "designation": "2024/25:3068",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [23]
+    },
+    {
+      "dok_id": "HC023071",
+      "designation": "2024/25:3071",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023108",
+      "designation": "2024/25:3108",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [24, 25]
+    },
+    {
+      "dok_id": "HC023109",
+      "designation": "2024/25:3109",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [4, 7, 15, 18, 22, 29, 31, 32]
+    },
+    {
+      "dok_id": "HC023172",
+      "designation": "2024/25:3172",
+      "by": "Bo Broman",
+      "party": "SD",
+      "points": [22]
+    },
+    {
+      "dok_id": "HC02487",
+      "designation": "2024/25:487",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC02623",
+      "designation": "2024/25:623",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [27]
+    },
+    {
+      "dok_id": "HC02681",
+      "designation": "2024/25:681",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": [26]
+    },
+    {
+      "dok_id": "HC02769",
+      "designation": "2024/25:769",
+      "by": "Peter Hedberg och Anna-Belle Strömberg",
+      "party": "S",
+      "points": [30]
+    },
+    {
+      "dok_id": "HC02838",
+      "designation": "2024/25:838",
+      "by": "Kristoffer Lindberg m.fl.",
+      "party": "S",
+      "points": [25]
+    },
+    {
+      "dok_id": "HC02875",
+      "designation": "2024/25:875",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC02890",
+      "designation": "2024/25:890",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC02896",
+      "designation": "2024/25:896",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [21]
+    },
+    {
+      "dok_id": "HC02926",
+      "designation": "2024/25:926",
+      "by": "Tomas Eneroth",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC02954",
+      "designation": "2024/25:954",
+      "by": "Mikael Larsson och Stina Larsson",
+      "party": "C",
+      "points": [31]
+    },
+    {
+      "dok_id": "HC02986",
+      "designation": "2024/25:986",
+      "by": "Louise Eklund",
+      "party": "L",
+      "points": [21]
+    },
+    {
+      "dok_id": "HC02991",
+      "designation": "2024/25:991",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [30]
+    }
+  ]
+}

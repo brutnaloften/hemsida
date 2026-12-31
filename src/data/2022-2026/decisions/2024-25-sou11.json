@@ -1,0 +1,129 @@
+{
+  "id": "2024-25-sou11",
+  "term": "2022-2026",
+  "dok_id": "HC01SoU11",
+  "rm": "2024/25",
+  "beteckning": "SoU11",
+  "title": "Riksrevisionens rapport om Sis särskilda ungdomshem",
+  "committee": "SoU",
+  "date": "2025-02-19",
+  "published": "2025-02-05",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen som handlar om Riksrevisionens granskning av Statens institutionsstyrelses (Sis) särskilda ungdomshem och brister i statens tvångsvård av barn och unga.",
+    "Riksrevisionens övergripande slutsats är att Sis inte når målen med verksamheten på Sis-hemmen och att de barn och unga som placeras på hemmen inte får en effektiv vård och behandling. Bland annat menar Riksrevisionen att Sis uppdrag är otydligt när det gäller vilka målgrupper Sis ska ta emot, och att Sis bör säkerställa att personalen på ungdomshemmen har rätt kompetens för att bedriva vård och behandling.",
+    "I sin skrivelse instämmer regeringen delvis i det som Riksrevisionen lyft fram som brister i verksamheten. Vidare pekar regeringen på att den vidtagit åtgärder mot bland annat dessa brister, och att åtgärder planeras. Med detta anser regeringen att rapporten är slutbehandlad.",
+    "Riksdagen konstaterar att regeringen vidtagit och planerar åtgärder och beslutar därmed att avsluta ärendet genom att lägga regeringens skrivelse till handlingarna."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0340",
+      "designation": "2024/25:40",
+      "title": "Riksrevisionens rapport om SiS särskilda ungdomshem",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Habilitering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Målgrupp",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Säkerställande av experter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Kompetens",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "891db1bd-46c4-46d4-82e2-bc46f77d3cc0",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [89, 0, 1, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 19, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [258, 32, 1, 58]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Överblick",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Uppföljning och redovisning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2a979365-c80b-464d-b7a3-de2993c13ad1",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 0, 19, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [251, 21, 19, 58]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Regeringens skrivelse",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC023265",
+      "designation": "2024/25:3265",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC023267",
+      "designation": "2024/25:3267",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4, 5]
+    }
+  ]
+}

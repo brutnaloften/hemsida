@@ -1,0 +1,560 @@
+{
+  "id": "2025-26-fou9",
+  "term": "2022-2026",
+  "dok_id": "HD01FöU9",
+  "rm": "2025/26",
+  "beteckning": "FöU9",
+  "title": "Samhällets krisberedskap",
+  "committee": "FöU",
+  "date": "2026-03-11",
+  "published": "2026-02-25",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 73 förslag i motioner från den allmänna motionstiden 2025.",
+    "Förslagen handlar bland annat om krisberedskap, räddningstjänsten, vattenförsörjning, klimatanpassning samt informations- och cybersäkerhet.",
+    "Riksdagen hänvisar bland annat till redan vidtagna åtgärder och pågående arbete."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Explosiva varor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5d4c28e3-cbbd-4dcd-b30b-9dba9ea83e78",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [4, 1, 0, 0],
+        "totals": [205, 90, 0, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Fyrverkerier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2f109983-bde6-4857-b4bd-f24aaaca8672",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [260, 35, 0, 54]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Informations- och cybersäkerhet samt cyberförsvar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Räddningstjänstens uppgifter och förmåga",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0e0ab1f5-94f9-482f-819f-d76c89aea599",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 89, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 18, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 0, 3, 0],
+        "totals": [149, 21, 125, 54]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Brandsäkerhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Stöd till personer med funktionsnedsättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bbfeb860-7d25-4ced-ba13-b3836767735e",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 3, 0, 0],
+        "totals": [149, 146, 0, 54]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Särskilda samlingsplatser (trygghetspunkter)",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Samarbete inom EU",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Klimatförändringar och klimatanpassning för krisberedskapen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f0f60d6a-ec70-4217-a1e3-a29e48d4cd09",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [0, 0, 88, 18],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 2, 1, 0],
+        "totals": [170, 35, 89, 55]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Samordning av statens flygande resurser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Obemannade farkoster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Vattenförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Naturolyckor och stigande hav",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bccb755b-5a2e-4ce4-bff3-7cacc375bf7c",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [278, 17, 0, 54]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Portar i Göta älvs mynning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Frågor om skyddsobjekt och spridningstillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "SOS Alarm",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Viktigt meddelande till allmänheten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Kustbevakningens och Tullverkets resurser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Antalet marina myndigheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Hjärtstartare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021036",
+      "designation": "2025/26:1036",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [3]
+    },
+    {
+      "dok_id": "HD021487",
+      "designation": "2025/26:1487",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [3]
+    },
+    {
+      "dok_id": "HD021561",
+      "designation": "2025/26:1561",
+      "by": "Torsten Elofsson",
+      "party": "KD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD021620",
+      "designation": "2025/26:1620",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD021640",
+      "designation": "2025/26:1640",
+      "by": "Alexander Christiansson och Ann-Christine Frohm",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021714",
+      "designation": "2025/26:1714",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [13]
+    },
+    {
+      "dok_id": "HD021939",
+      "designation": "2025/26:1939",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD022076",
+      "designation": "2025/26:2076",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD022395",
+      "designation": "2025/26:2395",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD022489",
+      "designation": "2025/26:2489",
+      "by": "Jesper Skalberg Karlsson",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD022575",
+      "designation": "2025/26:2575",
+      "by": "Oliver Rosengren",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD022626",
+      "designation": "2025/26:2626",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD022762",
+      "designation": "2025/26:2762",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD022778",
+      "designation": "2025/26:2778",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD022803",
+      "designation": "2025/26:2803",
+      "by": "Markus Wiechel och Björn Söder",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD022822",
+      "designation": "2025/26:2822",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [3, 4, 5, 19]
+    },
+    {
+      "dok_id": "HD022832",
+      "designation": "2025/26:2832",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD023031",
+      "designation": "2025/26:3031",
+      "by": "Thomas Ragnarsson",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD023032",
+      "designation": "2025/26:3032",
+      "by": "Thomas Ragnarsson och Crister Carlsson",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023125",
+      "designation": "2025/26:3125",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD023185",
+      "designation": "2025/26:3185",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD023368",
+      "designation": "2025/26:3368",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD023405",
+      "designation": "2025/26:3405",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [4, 7, 8, 9, 18]
+    },
+    {
+      "dok_id": "HD023420",
+      "designation": "2025/26:3420",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD023421",
+      "designation": "2025/26:3421",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [9, 13, 14]
+    },
+    {
+      "dok_id": "HD023422",
+      "designation": "2025/26:3422",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD023438",
+      "designation": "2025/26:3438",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD023448",
+      "designation": "2025/26:3448",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD023493",
+      "designation": "2025/26:3493",
+      "by": "Joar Forssell",
+      "party": "L",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD023556",
+      "designation": "2025/26:3556",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": [1, 3, 4, 9, 17]
+    },
+    {
+      "dok_id": "HD023561",
+      "designation": "2025/26:3561",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD023623",
+      "designation": "2025/26:3623",
+      "by": "Morgan Johansson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD023645",
+      "designation": "2025/26:3645",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [20]
+    },
+    {
+      "dok_id": "HD023698",
+      "designation": "2025/26:3698",
+      "by": "Joar Forssell",
+      "party": "L",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD023700",
+      "designation": "2025/26:3700",
+      "by": "Joar Forssell",
+      "party": "L",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD02492",
+      "designation": "2025/26:492",
+      "by": "Ingela Nylund Watz",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD0258",
+      "designation": "2025/26:58",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD02585",
+      "designation": "2025/26:585",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02609",
+      "designation": "2025/26:609",
+      "by": "Lars Isacsson",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD02614",
+      "designation": "2025/26:614",
+      "by": "Marie Olsson och Lena Bäckelin",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD02726",
+      "designation": "2025/26:726",
+      "by": "Malin Larsson m.fl.",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD02942",
+      "designation": "2025/26:942",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": [6]
+    }
+  ]
+}

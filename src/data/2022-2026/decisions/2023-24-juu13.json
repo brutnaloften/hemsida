@@ -1,0 +1,158 @@
+{
+  "id": "2023-24-juu13",
+  "term": "2022-2026",
+  "dok_id": "HB01JuU13",
+  "rm": "2023/24",
+  "beteckning": "JuU13",
+  "title": "Säkerhetszoner",
+  "committee": "JuU",
+  "date": "2024-04-10",
+  "published": "2024-04-09",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till ändringar i polislagen. Ändringarna innebär att polisen får utvidgade befogenheter att kroppsvisitera personer och genomsöka transportmedel för att söka efter vapen och andra farliga föremål inom ett visst område.",
+    "Enligt förslaget ska Polismyndigheten kunna införa säkerhetszonerna och syftet är att skjutningar och sprängningar vid konflikter inom den kriminella miljön ska kunna motverkas mer effektivt."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0384",
+      "designation": "2023/24:84",
+      "title": "Säkerhetszoner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:200",
+      "title": "Lag (2024:200) om ändring i polislagen (1984:387)",
+      "base_sfs": "1984:387",
+      "in_force": "2024-04-25"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "21b819e2-3778-4bf2-ac22-8de4782d7823",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [151, 148, 0, 50]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Översyn av reglerna om kroppsvisitation i polislagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Regleringen av säkerhetszoner",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Visitationer av barn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Dokumentation av ingripanden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "aee83524-d807-4b2a-86e1-a91fef1fabb0",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 21, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [172, 93, 34, 50]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Tidsbegränsning och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3cae69e6-5947-454b-b3f0-80ed7d1a89ad",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [0, 0, 92, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 1, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [172, 33, 94, 50]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022829",
+      "designation": "2023/24:2829",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1, 6]
+    },
+    {
+      "dok_id": "HB022831",
+      "designation": "2023/24:2831",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [1, 2, 5, 6]
+    },
+    {
+      "dok_id": "HB022832",
+      "designation": "2023/24:2832",
+      "by": "Rasmus Ling m.fl.",
+      "party": "MP",
+      "points": [1, 3, 4, 5, 6]
+    },
+    {
+      "dok_id": "HB022833",
+      "designation": "2023/24:2833",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

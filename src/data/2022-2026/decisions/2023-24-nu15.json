@@ -1,0 +1,80 @@
+{
+  "id": "2023-24-nu15",
+  "term": "2022-2026",
+  "dok_id": "HB01NU15",
+  "rm": "2023/24",
+  "beteckning": "NU15",
+  "title": "En tydligare process för tillståndsprövning av elnät",
+  "committee": "NU",
+  "date": "2024-05-29",
+  "published": "2024-05-16",
+  "outcome": "adopted",
+  "summary": [
+    "Det behövs en tydligare process för tillståndsprövning av elnät. Det anser riksdagen som säger ja till regeringens förslag om ändringar i miljöbalken och ellagen. Beslutet innebär en tydligare och snabbare process för att förnya, förstärka och bygga ut elnät. De nya reglerna gäller starkströmsledningar som kräver nätkoncession för linje, eftersom tillståndsprocessen för sådana ledningar är längre än för övriga nät. Reglerna börjar gälla den 1 juli 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0388",
+      "designation": "2023/24:88",
+      "title": "En tydligare process för tillståndsprövning av elnät",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:338",
+      "title": "Lag (2024:338) om ändring i ellagen (1997:857)",
+      "base_sfs": "1997:857",
+      "in_force": "2024-07-01"
+    },
+    {
+      "sfs": "2024:421",
+      "title": "Lag (2024:421) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Teknikval",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b6809aaa-85cf-4216-b562-0ed11bec71d5",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [18, 0, 0, 6],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [256, 34, 0, 59]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022852",
+      "designation": "2023/24:2852",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

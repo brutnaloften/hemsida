@@ -1,0 +1,133 @@
+{
+  "id": "2025-26-sou8",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU8",
+  "rm": "2025/26",
+  "beteckning": "SoU8",
+  "title": "Skarpare verktyg till Inspektionen för vård och omsorg",
+  "committee": "SoU",
+  "date": "2025-11-19",
+  "published": "2025-11-14",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att ge Inspektionen för vård och omsorg (IVO) fler verktyg att ingripa mot oseriösa och kriminella aktörer inom vård och omsorg. Det handlar bland annat om privata företag och andra juridiska personer som driver HVB-hem, hemtjänstföretag eller är verksamma inom personlig assistans.",
+    "Regeringens förslag innebär bland annat att",
+    "tillstånd för verksamheter som inte använts på sex månader ska kunna återkallas",
+    "verksamheter som bedrivs olovligen ska kunna förbjudas",
+    "den som driver verksamheter trots förbud ska kunna dömas till böter",
+    "det tydliggörs att den juridiska personen som ansöker om tillstånd ska genomgå en lämplighetsprövning",
+    "kommunerna ska kunna anmäla sådan verksamhet som kräver tillstånd till IVO om det finns misstankar om allvarliga brister.",
+    "Syftet med regeringens förslag är att skärpa tillsynen och trygga rätten till bra vård och omsorg.",
+    "Lagändringarna ska börja gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0315",
+      "designation": "2025/26:15",
+      "title": "Skarpare verktyg till Inspektionen för vård och omsorg",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1298",
+      "title": "Lag (2025:1298) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "base_sfs": "1993:387",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1299",
+      "title": "Lag (2025:1299) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sanktionsavgift för anmälningspliktig verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "30895eaf-1dc4-4f56-9775-86569226c6ad",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 4],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 0, 0, 1],
+        "totals": [279, 19, 0, 51]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Registerkontroll mot misstankeregistret",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Återkommande registerkontroll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Tillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8c576a27-31af-4f22-8754-f61705528392",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 3, 0, 1],
+        "totals": [169, 129, 0, 51]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD021038",
+      "designation": "2025/26:1038",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021964",
+      "designation": "2025/26:1964",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [2, 3, 4]
+    }
+  ]
+}

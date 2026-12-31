@@ -1,0 +1,339 @@
+{
+  "id": "2024-25-kru11",
+  "term": "2022-2026",
+  "dok_id": "HC01KrU11",
+  "rm": "2024/25",
+  "beteckning": "KrU11",
+  "title": "Partipolitiska lotterier",
+  "committee": "KrU",
+  "date": "2025-06-17",
+  "published": "2025-06-09",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att det ska bli tydligare för konsumenter när de stöttar en partipolitisk organisation vid ett lottköp. Förslaget innebär också att partipolitiska lotterier inte längre ska undantas från spelskatt, kreditförbud eller krav på bonusbegränsning.",
+    "Lagändringarna börjar gälla den 1 januari 2026.",
+    "Riksdagen sa också nej till samtliga förslag i motioner varav cirka 30 lämnades in under den allmänna motionstiden 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03154",
+      "designation": "2024/25:154",
+      "title": "Partipolitiska lotterier",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:767",
+      "title": "Lag (2025:767) om ändring i spellagen (2018:1138)",
+      "base_sfs": "2018:1138",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:768",
+      "title": "Lag (2025:768) om ändring i lagen (2018:1139) om skatt på spel",
+      "base_sfs": "2018:1139",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "02968533-d3c3-42d4-9b76-f7fc23e68ad7",
+        "about": "decision",
+        "against": ["S", "V", "C"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [1, 18, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [168, 133, 0, 48]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Det ska vara tydligt att ett lottköp stöder partipolitisk verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0ff78d7e-5736-4864-b51d-1e9ff50f518f",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 20, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [246, 21, 35, 47]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Partipolitiska lotterier ska inte undantas från spelskatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e9550977-264f-4d89-802e-d05e2fdad214",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [2, 0, 18, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [269, 15, 18, 47]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Partipolitiska lotterier ska inte ha villkorslättnader i spellagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Olicensierat spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Höjd åldersgräns för spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "ATG",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "40a05e00-441f-4d4f-acc8-262722a54c28",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [239, 63, 0, 47]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Macolinkonventionen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Spelproblem och att stärka Spelinspektionen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Spellicenser för små föreningsdrivna lotterier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "92fd9bfb-d4e8-4ce6-9fe0-9ae1342eaa0d",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 1, 4],
+          "C": [20, 1, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [191, 16, 95, 47]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021338",
+      "designation": "2024/25:1338",
+      "by": "Anna-Lena Hedberg m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021342",
+      "designation": "2024/25:1342",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021419",
+      "designation": "2024/25:1419",
+      "by": "Jonas Andersson m.fl.",
+      "party": "SD",
+      "points": [4, 7]
+    },
+    {
+      "dok_id": "HC021774",
+      "designation": "2024/25:1774",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021781",
+      "designation": "2024/25:1781",
+      "by": "Carl Nordblom",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021810",
+      "designation": "2024/25:1810",
+      "by": "Patrik Lundqvist m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021905",
+      "designation": "2024/25:1905",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021967",
+      "designation": "2024/25:1967",
+      "by": "Stefan Olsson",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC02239",
+      "designation": "2024/25:239",
+      "by": "Richard Jomshof",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC022682",
+      "designation": "2024/25:2682",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022958",
+      "designation": "2024/25:2958",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC023055",
+      "designation": "2024/25:3055",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC023068",
+      "designation": "2024/25:3068",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC023110",
+      "designation": "2024/25:3110",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [5, 9, 10]
+    },
+    {
+      "dok_id": "HC023402",
+      "designation": "2024/25:3402",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HC023403",
+      "designation": "2024/25:3403",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023404",
+      "designation": "2024/25:3404",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HC023409",
+      "designation": "2024/25:3409",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HC02370",
+      "designation": "2024/25:370",
+      "by": "Azadeh Rojhan",
+      "party": "S",
+      "points": [5]
+    }
+  ]
+}

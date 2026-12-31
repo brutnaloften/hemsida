@@ -1,0 +1,101 @@
+{
+  "id": "2025-26-fiu45",
+  "term": "2022-2026",
+  "dok_id": "HD01FiU45",
+  "rm": "2025/26",
+  "beteckning": "FiU45",
+  "title": "Stickprovsinsamling av uppgifter om hushållens skulder",
+  "committee": "FiU",
+  "date": "2026-06-16",
+  "published": "2026-06-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att Statistiska centralbyråns mikrosimuleringsmodell (Fasit) ska utökas för att kunna samla in uppgifter om hushållssektorns skulder och skuldbetalningar.",
+    "Förslaget innebär att det i Fasit blir möjligt att analysera individers och hushålls motståndskraft och känslighet mot ekonomiska störningar, som exempelvis ett inkomstbortfall eller oväntade ränteförändringar. Syftet med regeringens förslag är att förbättra beslutsunderlaget för den ekonomiska politiken och göra det enklare att ta fram ändamålsenliga åtgärder.",
+    "Regeringen menar att en insamling till Fasit som begränsas till att enbart omfatta uppgifter om skulder är tillräcklig för att uppnå de syften som avses. En sådan avgränsning ger det underlag som behövs för att bättre utforma politik inom finansiell stabilitet och fördelningspolitik. Samtidigt undviks onödig kartläggning av individers och hushållens ekonomi.",
+    "Lagändringarna börjar gälla den 1 augusti."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03255",
+      "designation": "2025/26:255",
+      "title": "Stickprovsinsamling av uppgifter om hushållens skulder",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1383",
+      "title": "Lag (2026:1383) om ändring i lagen (2019:508) om behandling av personuppgifter i det fördelningsanalytiska statistiksystemet för inkomster och transfereringar",
+      "base_sfs": "2019:508",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Stickprovsinsamling av uppgifter om hushållens skulder",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ba1264ff-08f4-41aa-ac88-e0f76df0fd0a",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [1, 104, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [217, 129, 0, 3]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0b1d0ccc-8ea6-4368-8dfd-efa2a2394307",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 1, 3, 1],
+        "totals": [198, 127, 21, 3]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024185",
+      "designation": "2025/26:4185",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD024186",
+      "designation": "2025/26:4186",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

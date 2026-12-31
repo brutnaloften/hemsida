@@ -1,0 +1,115 @@
+{
+  "id": "2025-26-cu3",
+  "term": "2022-2026",
+  "dok_id": "HD01CU3",
+  "rm": "2025/26",
+  "beteckning": "CU3",
+  "title": "Riksrevisionens rapport om tillgången till kommunalt vatten och avlopp",
+  "committee": "CU",
+  "date": "2025-11-05",
+  "published": "2025-10-24",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen. Den handlar om Riksrevisionens granskning av om statens insatser gentemot kommunerna i fråga om deras ansvar att tillhandahålla allmänna vattentjänster är effektiva. Med allmänna vattentjänster menas vattenförsörjning och avlopp.",
+    "Riksrevisionens övergripande slutsats är att statens ansvar brister i flera avseenden. Riksrevisionen rekommenderar regeringen att bland annat ge berörda myndigheter i uppdrag att fördjupa sin samverkan.",
+    "Regeringen instämmer i huvudsak i Riksrevisionens problembeskrivning och anser att de åtgärder som Riksrevisionen föreslagit är väl motiverade. I skrivelsen hänvisar regeringen till att den genom Havs- och vattenmyndighetens uppdrag, länsstyrelsens återrapporteringskrav och den fortsatta hanteringen av Va-beredskapsutredningens betänkande vidtar nödvändiga åtgärder för att i enlighet med Riksrevisionens rekommendationer effektivisera statens insatser för allmänna vattentjänster.",
+    "Riksdagen lade skrivelsen till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03173",
+      "designation": "2024/25:173",
+      "title": "Riksrevisionens rapport om tillgången till kommunalt vatten och avlopp",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Statens insatser för allmänna vattentjänster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bb923736-f0a7-42af-93d6-4d6e39bbd778",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 2, 0, 0],
+        "totals": [261, 21, 15, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Underhåll av den kommunala va-infrastrukturen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Beredskap för va-relaterade kriser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Finansiering av den kommunala va-infrastrukturen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "012c6662-acb0-42fa-9452-32c96f07a23b",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [19, 0, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 2, 0, 0],
+        "totals": [280, 17, 0, 52]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Skrivelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC023432",
+      "designation": "2024/25:3432",
+      "by": "Andreas Lennkvist Manriquez m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023438",
+      "designation": "2024/25:3438",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "2025-26-sou33",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU33",
+  "rm": "2025/26",
+  "beteckning": "SoU33",
+  "title": "Slopat matkrav för serveringstillstånd",
+  "committee": "SoU",
+  "date": "2026-05-07",
+  "published": "2026-04-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att bland annat avskaffa kravet på matservering och eget kök för serveringstillstånd. Även bestämmelserna om sittplatser och drinkbarer tas bort. Vidare avskaffas kraven på eget kök för serveringstillstånd för cateringverksamhet, samt kravet på matservering vid servering av folköl.",
+    "Syftet är att förenkla bestämmelserna om tillstånd att servera alkohol inom ramen för en fortsatt stark skyddslagstiftning.",
+    "De nya reglerna börjar gälla den 1 juni 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03221",
+      "designation": "2025/26:221",
+      "title": "Slopat matkrav för serveringstillstånd",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:511",
+      "title": "Lag (2026:511) om ändring i alkohollagen (2010:1622)",
+      "base_sfs": "2010:1622",
+      "in_force": "2026-06-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a088e04b-49c6-4956-955c-cf15273e38b5",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 17, 0, 1],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [200, 148, 0, 1]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tidsbegränsning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d290bb0d-530b-4621-bd2b-02b4b6c2660e",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [16, 0, 1, 1],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 1, 3, 0],
+        "totals": [216, 128, 4, 1]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024075",
+      "designation": "2025/26:4075",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1, 2, 3]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "2024-25-sku11",
+  "term": "2022-2026",
+  "dok_id": "HC01SkU11",
+  "rm": "2024/25",
+  "beteckning": "SkU11",
+  "title": "Sänkt alkoholskatt för öl från oberoende småbryggerier",
+  "committee": "SkU",
+  "date": "2025-02-13",
+  "published": "2025-01-22",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om sänkt alkoholskatt för öl från oberoende småbryggerier.",
+    "För att omfattas av skattesänkningen får producentens årsproduktion uppgå till som mest 3 miljoner liter öl. De producenter som hamnar inom kategorin med lägst produktion ges skattenedsättning med 50 procent. Nedsättningen minskar sedan stegvis med 10 procentenheter per kategori.",
+    "Syftet med de nya reglerna är att förbättra de ekonomiska förutsättningarna för små ölproducenter att bedriva sin verksam-het. Lagändringarna börjar gälla den 1 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0347",
+      "designation": "2024/25:47",
+      "title": "Sänkt alkoholskatt för öl från oberoende småbryggerier",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:102",
+      "title": "Lag (2025:102) om ändring i lagen (2022:156) om alkoholskatt",
+      "base_sfs": "2022:156",
+      "in_force": "2025-07-01"
+    },
+    {
+      "sfs": "2025:103",
+      "title": "Lag (2025:103) om ändring i lagen (2001:181) om behandling av uppgifter i Skatteverkets beskattningsverksamhet",
+      "base_sfs": "2001:181",
+      "in_force": "2025-07-01"
+    },
+    {
+      "sfs": "2025:104",
+      "title": "Lag (2025:104) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Sänkt alkoholskatt för öl från oberoende småbryggerier",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Förändrad omfattning på nedsättningen av alkoholskatten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c61f9d02-901d-4ef5-b9b5-4617fe068507",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [87, 0, 0, 19],
+          "SD": [62, 0, 0, 10],
+          "M": [54, 0, 0, 14],
+          "V": [19, 0, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [265, 20, 0, 64]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023278",
+      "designation": "2024/25:3278",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

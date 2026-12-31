@@ -1,0 +1,190 @@
+{
+  "id": "2025-26-nu20",
+  "term": "2022-2026",
+  "dok_id": "HD01NU20",
+  "rm": "2025/26",
+  "beteckning": "NU20",
+  "title": "Vindkraft i kommuner",
+  "committee": "NU",
+  "date": "2026-06-09",
+  "published": "2026-05-28",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen föreslår en ny lag som innebär att närboende vid vindkraftsanläggningar ska få rätt till en ersättning som motsvarar en andel av de årliga intäkterna från en anläggning, så kallad vindkraftsersättning. Riksdagen sa ja till regeringens förslag",
+    "Enligt regeringens förslag ska vindkraftsersättning betalas av verksamhetsutövaren för en vindkraftsanläggning till ägare av bostadsbyggnader som ligger inom nio vindkraftsverkshöjder från ett vindkraftverk i en vindkraftsanläggning. Vindkraftsersättningen föreslås vara högre ju närmare anläggningen bostaden ligger.",
+    "Regeringen föreslår också ändringar i inkomstskattelagen, vilket innebär att vindkraftsersättningen ska vara skattefri till den del den avser en privatbostad.",
+    "Den nya lagen och lagändringen börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03239",
+      "designation": "2025/26:239",
+      "title": "Vindkraft i kommuner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1113",
+      "title": "Lag (2026:1113) om intäktsdelning från vindkraftsanläggningar",
+      "base_sfs": "2026:1113",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:1114",
+      "title": "Lag (2026:1114) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Hanteringen av vindkraftsersättningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1b1b839b-c1e2-474e-8609-12d29f77c16a",
+        "about": "decision",
+        "against": ["S", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 0, 20, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 1, 3, 0],
+        "totals": [172, 148, 23, 6]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ersättning till boende i flerfamiljshus",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Snabbhetsbonus",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f8d70e63-fe86-4e77-82dd-500bfb99ccec",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [22, 0, 0, 2],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [194, 148, 0, 7]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Fastighetsskatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8f73842a-c633-4428-9443-33a024f50878",
+        "about": "decision",
+        "against": ["V", "C"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [297, 46, 0, 6]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Övrigt om ersättning till kommuner",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a8a54c81-4770-468f-839b-75e9a88a0ce0",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 106, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [23, 0, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 1, 0],
+        "totals": [195, 23, 125, 6]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Rätt till inlösen av fastighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024104",
+      "designation": "2025/26:4104",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [2, 3, 6]
+    },
+    {
+      "dok_id": "HD024126",
+      "designation": "2025/26:4126",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2, 4, 6]
+    },
+    {
+      "dok_id": "HD024132",
+      "designation": "2025/26:4132",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [3, 4, 6]
+    },
+    {
+      "dok_id": "HD024137",
+      "designation": "2025/26:4137",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [2, 5, 7]
+    }
+  ]
+}

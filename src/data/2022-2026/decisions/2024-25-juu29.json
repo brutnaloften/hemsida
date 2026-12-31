@@ -1,0 +1,138 @@
+{
+  "id": "2024-25-juu29",
+  "term": "2022-2026",
+  "dok_id": "HC01JuU29",
+  "rm": "2024/25",
+  "beteckning": "JuU29",
+  "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+  "committee": "JuU",
+  "date": "2025-05-20",
+  "published": "2025-05-14",
+  "outcome": "adopted",
+  "summary": [
+    "Offentligt anställdas skydd mot bland annat hot och våld ska stärkas. Riksdagen sa ja till regeringens förslag om detta. Förslaget omfattar bland annat åtgärder som att straffskalorna ska skärpas och att det nya brottet förolämpning mot tjänsteman ska införas. Det ska också införas ett uttryckligt stöd för att i vissa fall utelämna beslutsfattares namn i skriftliga underrättelser om beslut.",
+    "Lagändringarna börjar gälla den 2 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03141",
+      "designation": "2024/25:141",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:579",
+      "title": "Lag (2025:579) om ändring i brottsbalken",
+      "base_sfs": "1962:700",
+      "in_force": "2025-07-02"
+    },
+    {
+      "sfs": "2025:580",
+      "title": "Lag (2025:580) om ändring i rättegångsbalken",
+      "base_sfs": "1942:740",
+      "in_force": "2025-07-02"
+    },
+    {
+      "sfs": "2025:581",
+      "title": "Lag (2025:581) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2025-07-02"
+    },
+    {
+      "sfs": "2025:582",
+      "title": "Lag (2025:582) om ändring i förvaltningslagen (2017:900)",
+      "base_sfs": "2017:900",
+      "in_force": "2025-07-02"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Lagförslaget om ändringar i brottsbalken",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "37e0f64c-1c02-4be3-b44e-584476978084",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [88, 0, 0, 18],
+          "SD": [60, 0, 0, 12],
+          "M": [56, 0, 0, 12],
+          "V": [17, 0, 1, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [271, 16, 1, 61]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Exponering av beslutsfattares namn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0a5eacd3-d435-42a1-8124-458ad48df644",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [88, 0, 0, 18],
+          "SD": [60, 0, 0, 12],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [267, 21, 0, 61]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC022233",
+      "designation": "2024/25:2233",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023370",
+      "designation": "2024/25:3370",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HC023381",
+      "designation": "2024/25:3381",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [1, 4]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "id": "2025-26-ubu26",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU26",
+  "rm": "2025/26",
+  "beteckning": "UbU26",
+  "title": "Ett likvärdigt betygssystem",
+  "committee": "UbU",
+  "date": "2026-06-09",
+  "published": "2026-06-03",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som bland annat innebär att ett nytt betygssystem och en ny modell för att beräkna elevernas meritvärde införs.",
+    "Regeringens förslag innebär bland annat följande:",
+    "En ny modell för att beräkna elevernas meritvärden ska tas fram, där meritvärdet ska bestå dels av den sökandes betygsvärde, dels av resultatet från nationella slutprov.",
+    "Det ska införas en betygsskala med tio betygssteg från 1 till 10, utan skarp gräns för godkänt, i de obligatoriska skolformerna och de frivilliga skolformerna på gymnasial nivå. Vid slutlig betygssättning i ett ämne ska lärare ha bedömningssamråd. Huvudmän ska lämna in uppgifter om betyg till en myndighet.",
+    "Nationella slutprov ska införas i grundskolan, specialskolan, gymnasieskolan och kommunal vuxenutbildning på gymnasial nivå. Proven bör rättas centralt.",
+    "Syftet är att mer rättvisande spegla elevers ämneskunskaper och motverka betygsinflation.",
+    "Ändringarna i skollagen börjar i huvudsak gälla den 1 juli 2028. För kommunal vuxenutbildning börjar ändringarna dock gälla den 1 januari 2031."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03194",
+      "designation": "2025/26:194",
+      "title": "Nya läroplaner - för en stark kunskapsskola",
+      "kind": "proposition"
+    },
+    {
+      "dok_id": "HD03195",
+      "designation": "2025/26:195",
+      "title": "Förbättrat stöd i skolan",
+      "kind": "proposition"
+    },
+    {
+      "dok_id": "HD03196",
+      "designation": "2025/26:196",
+      "title": "Tid för undervisningsuppdraget",
+      "kind": "proposition"
+    },
+    {
+      "dok_id": "HD03197",
+      "designation": "2025/26:197",
+      "title": "Ett likvärdigt betygssystem",
+      "kind": "proposition"
+    },
+    {
+      "dok_id": "HD03198",
+      "designation": "2025/26:198",
+      "title": "Bättre förutsättningar för yrkesutbildning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1242",
+      "title": "Lag (2026:1242) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2028-07-01"
+    },
+    {
+      "sfs": "2026:1243",
+      "title": "Lag (2026:1243) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2028-07-02"
+    },
+    {
+      "sfs": "2026:1244",
+      "title": "Lag (2026:1244) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2030-07-01"
+    },
+    {
+      "sfs": "2026:1245",
+      "title": "Lag (2026:1245) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2031-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Urval till vidare studier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "729cad43-6cfa-4b52-9825-35864214eab8",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [18, 1, 1, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 0, 3, 0],
+        "totals": [297, 24, 22, 6]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Behovet av att samordna betygssystemet med behörighetsregler",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Värna de konstnärliga och praktisk-estetiska ämnenas särart",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Digitala nationella slutprov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "488d6fc4-db19-4c7c-8c7c-069967c7c6c2",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [172, 171, 0, 6]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Genomförande, uppföljning och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b5766b5f-746d-4fd7-8bbf-76334a9cef72",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [172, 171, 0, 6]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Processen för kalibrering av betygsvärden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Betygssystemets anpassning till komvux",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6b1cc664-2d16-4e4f-83f7-eb7a79882049",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [172, 171, 0, 6]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024001",
+      "designation": "2025/26:4001",
+      "by": "Isabell Mixter m.fl.",
+      "party": "V",
+      "points": [5, 8]
+    },
+    {
+      "dok_id": "HD024025",
+      "designation": "2025/26:4025",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [3, 5, 6, 7, 8]
+    },
+    {
+      "dok_id": "HD024044",
+      "designation": "2025/26:4044",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD024058",
+      "designation": "2025/26:4058",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [2, 4, 5, 6]
+    }
+  ]
+}

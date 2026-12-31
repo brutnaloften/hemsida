@@ -1,0 +1,635 @@
+{
+  "id": "2022-23-ku30",
+  "term": "2022-2026",
+  "dok_id": "HA01KU30",
+  "rm": "2022/23",
+  "beteckning": "KU30",
+  "title": "Författningsfrågor",
+  "committee": "KU",
+  "date": "2023-04-26",
+  "published": "2023-04-21",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen har behandlat cirka 80 förslag i motioner som inkommit under den allmänna motionstiden 2022. Förslagen handlar bland annat om partifinansiering, reglering av lobbyister, formerna för grundlagsändringar och domstolarnas oberoende.",
+    "Riksdagen sa nej till samtliga förslag, bland annat med hänvisning till att regeringen redan arbetar med frågan."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Statsskicket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Vissa av successionsordningens bestämmelser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Statschefens uppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Statschefens immunitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Statschefens kröning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Ökad insyn i Kungliga hov- och slottsstatens ekonomi och verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Internationellt samarbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Rättsstatsprincipen och ett mer demokratiskt EU",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Nationella folkomröstningar och medborgarinitiativ",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a71ee33f-70cd-468b-93e7-108c7d6bb2c2",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [0, 64, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [220, 64, 14, 51]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Internationella avtal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "En ny maktutredning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "En nationell demokratifunktion",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "En representativ fördelning av politiska uppdrag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Yttre hot mot politiska partier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dfe5b620-ee18-4324-b138-f89073efba50",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 1, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [277, 22, 0, 50]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Partifinansiering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4d5cad5c-f210-4abf-a22b-86608f9bbb38",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [1, 0, 91, 15],
+          "SD": [64, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [173, 13, 112, 51]
+      }
+    },
+    {
+      "punkt": 16,
+      "rubrik": "En minskning av antalet riksdagsledamöter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Byte av partitillhörighet och ledamotsuppdraget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Reglering av lobbyister",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "06d12579-5035-4a68-8051-903b1bacadd7",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [64, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [172, 92, 35, 50]
+      }
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Statsrådsförsäkran",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Regeringsarbetet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 21,
+      "rubrik": "Regeringsbildning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 22,
+      "rubrik": "Konstitutionsutskottets granskning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 23,
+      "rubrik": "Ett utvidgat ansvar för statsråd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 24,
+      "rubrik": "Misstroendevotum",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 25,
+      "rubrik": "En författningsdomstol",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 26,
+      "rubrik": "Formerna för grundlagsändringar m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 27,
+      "rubrik": "Vallagen som semikonstitutionell lag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 28,
+      "rubrik": "Domstolarnas oberoende",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 29,
+      "rubrik": "Grundläggande regler om budget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 30,
+      "rubrik": "Penningenheten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 31,
+      "rubrik": "Bestämmelser om Sverige och det svenska språket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 32,
+      "rubrik": "Bestämmelser om nationella minoriteter och minoritetsspråken",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "240ab337-c38f-42a6-b325-5ea02b71544c",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [0, 0, 64, 9],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [193, 21, 85, 50]
+      }
+    },
+    {
+      "punkt": 33,
+      "rubrik": "Bestämmelser om svenskt medborgarskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 34,
+      "rubrik": "Bestämmelse om helgdagar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 35,
+      "rubrik": "En krislagstiftning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 36,
+      "rubrik": "Den offentliga äganderätten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 37,
+      "rubrik": "Public service",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 38,
+      "rubrik": "Riksrevisionens uppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021000",
+      "designation": "2022/23:1000",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [3, 17, 19]
+    },
+    {
+      "dok_id": "HA021001",
+      "designation": "2022/23:1001",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [1, 5, 7, 30, 31, 32, 33, 34]
+    },
+    {
+      "dok_id": "HA021002",
+      "designation": "2022/23:1002",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [20, 22, 23]
+    },
+    {
+      "dok_id": "HA021074",
+      "designation": "2022/23:1074",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [26, 27, 28]
+    },
+    {
+      "dok_id": "HA021126",
+      "designation": "2022/23:1126",
+      "by": "Mattias Vepsä och Lawen Redar",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA021194",
+      "designation": "2022/23:1194",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021214",
+      "designation": "2022/23:1214",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [32]
+    },
+    {
+      "dok_id": "HA021216",
+      "designation": "2022/23:1216",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [1, 4, 6]
+    },
+    {
+      "dok_id": "HA021232",
+      "designation": "2022/23:1232",
+      "by": "Maj Karlsson m.fl.",
+      "party": "V",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA021265",
+      "designation": "2022/23:1265",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [38]
+    },
+    {
+      "dok_id": "HA021266",
+      "designation": "2022/23:1266",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HA021345",
+      "designation": "2022/23:1345",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA021380",
+      "designation": "2022/23:1380",
+      "by": "Niklas Karlsson och Joakim Sandell",
+      "party": "S",
+      "points": [36]
+    },
+    {
+      "dok_id": "HA021503",
+      "designation": "2022/23:1503",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [37]
+    },
+    {
+      "dok_id": "HA021552",
+      "designation": "2022/23:1552",
+      "by": "Gustaf Lantz och Petter Löberg",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA021556",
+      "designation": "2022/23:1556",
+      "by": "Aida Birinxhiku m.fl.",
+      "party": "S",
+      "points": [21]
+    },
+    {
+      "dok_id": "HA021661",
+      "designation": "2022/23:1661",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA021727",
+      "designation": "2022/23:1727",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [37]
+    },
+    {
+      "dok_id": "HA02181",
+      "designation": "2022/23:181",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [8, 9, 11, 12, 15, 18, 26, 28, 37]
+    },
+    {
+      "dok_id": "HA021840",
+      "designation": "2022/23:1840",
+      "by": "Maria Stockhaus",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HA021845",
+      "designation": "2022/23:1845",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021881",
+      "designation": "2022/23:1881",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [24, 25, 29, 32, 35]
+    },
+    {
+      "dok_id": "HA021882",
+      "designation": "2022/23:1882",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [8, 14, 15, 18, 23, 26, 28]
+    },
+    {
+      "dok_id": "HA021955",
+      "designation": "2022/23:1955",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": [31]
+    },
+    {
+      "dok_id": "HA022054",
+      "designation": "2022/23:2054",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [37]
+    },
+    {
+      "dok_id": "HA022160",
+      "designation": "2022/23:2160",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [38]
+    },
+    {
+      "dok_id": "HA022166",
+      "designation": "2022/23:2166",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [15, 18]
+    },
+    {
+      "dok_id": "HA022277",
+      "designation": "2022/23:2277",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA0233",
+      "designation": "2022/23:33",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": null,
+      "points": [1, 2, 4, 6]
+    },
+    {
+      "dok_id": "HA0240",
+      "designation": "2022/23:40",
+      "by": "Rasmus Ling m.fl.",
+      "party": "MP",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02423",
+      "designation": "2022/23:423",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02424",
+      "designation": "2022/23:424",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02425",
+      "designation": "2022/23:425",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA0256",
+      "designation": "2022/23:56",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [36]
+    },
+    {
+      "dok_id": "HA02632",
+      "designation": "2022/23:632",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02799",
+      "designation": "2022/23:799",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02849",
+      "designation": "2022/23:849",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02962",
+      "designation": "2022/23:962",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [9]
+    }
+  ]
+}

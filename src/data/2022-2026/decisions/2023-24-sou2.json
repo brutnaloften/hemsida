@@ -1,0 +1,121 @@
+{
+  "id": "2023-24-sou2",
+  "term": "2022-2026",
+  "dok_id": "HB01SoU2",
+  "rm": "2023/24",
+  "beteckning": "SoU2",
+  "title": "Ledarhundar",
+  "committee": "SoU",
+  "date": "2023-11-15",
+  "published": "2023-10-30",
+  "outcome": "adopted",
+  "summary": [
+    "Det blir statens ansvar att tillhandahålla ledarhundar till personer med synnedsättning. Ansvaret för ledarhundsverksamhet förs över från Synskadades Riksförbund till den förvaltningsmyndighet regeringen bestämmer.",
+    "De nya reglerna syftar till att flytta över myndighetsutövningen gällande dispositionsrätt till ledarhund från Synskadades Riksförbund till en förvaltningsmyndighet. Det är också en fördel att samma myndighet som prövar ansökningar och tilldelar ledarhundar ansvarar för information, inköp av ledarhundsutrustning, utbildningar och veterinärvård.",
+    "Den som beviljats ledarhund ska tilldelas en ledarhund inom skälig tid, att den som tilldelats ledarhund ska genomgå fortlöpande utbildning tillsammans med hunden, samt ansvara för att hunden får den vård som behövs under den tid som hunden disponeras.",
+    "Riksdagen sa ja till regeringens förslag. De nya reglerna börjar gälla den 1 april 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03122",
+      "designation": "2022/23:122",
+      "title": "Ledarhundar",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:692",
+      "title": "Lag (2023:692) om dispositionsrätt till ledarhund",
+      "base_sfs": "2023:692",
+      "in_force": "2024-04-01"
+    },
+    {
+      "sfs": "2023:693",
+      "title": "Lag (2023:693) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2024-04-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "16b2b634-9c3c-4c40-a630-c0c348f97588",
+        "about": "decision",
+        "against": ["V", "C"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [256, 40, 0, 53]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5734c357-7f6b-468c-981b-c525d7aea915",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [243, 13, 40, 53]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Vissa övriga frågor om ledarhundar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022399",
+      "designation": "2022/23:2399",
+      "by": "Maj Karlsson m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022400",
+      "designation": "2022/23:2400",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022401",
+      "designation": "2022/23:2401",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    }
+  ]
+}

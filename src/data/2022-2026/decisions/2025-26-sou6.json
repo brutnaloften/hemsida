@@ -1,0 +1,89 @@
+{
+  "id": "2025-26-sou6",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU6",
+  "rm": "2025/26",
+  "beteckning": "SoU6",
+  "title": "Hälso- och sjukvårdens beredskap",
+  "committee": "SoU",
+  "date": "2025-11-19",
+  "published": "2025-11-06",
+  "outcome": "adopted",
+  "summary": [
+    "Det ska bli tydligare vilka skyldigheter som kommuner och regioner har att erbjuda vård och hjälpa varandra under fredstida krissituationer, höjd beredskap och vid katastroftillstånd. Riksdagen sade ja till regeringens förslag som handlar om att stärka hälso- och sjukvårdens beredskap i händelse av kris och krig.",
+    "Beslutet innebär också att det blir tydligare vilka skyldigheter som kommuner, regioner och vårdgivare har i situationer då ett katastroftillstånd fortsätter trots hjälp. Kommuner och regioners ansvar för att planera för svåra förhållanden blir också tydligare. Det kan till exempel handla om händelser som medför ett stort antal skadade och sjuka.",
+    "Dessutom innebär de nya reglerna en skyldighet för kommuner och regioner att hålla sjukvårdsprodukter i lager.",
+    "Alla lagändringar, förutom de nya reglerna om lagerhållning, börjar gälla den 1 januari 2026. Reglerna om lagerhållningsskyldigheten börjar gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03167",
+      "designation": "2024/25:167",
+      "title": "Hälso- och sjukvårdens beredskap",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1397",
+      "title": "Lag (2025:1397) om ändring i lagen (2006:546) om utrymning och inkvartering m.m. under höjd beredskap",
+      "base_sfs": "2006:546",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1398",
+      "title": "Lag (2025:1398) om ändring i patientsäkerhetslagen (2010:659)",
+      "base_sfs": "2010:659",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1399",
+      "title": "Lag (2025:1399) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "base_sfs": "2017:30",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Nationella beredskapssjukhus",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "91bcac52-3047-46a4-a30b-952df3e6e14c",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 61, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 0, 0, 1],
+        "totals": [237, 61, 0, 51]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023448",
+      "designation": "2024/25:3448",
+      "by": "Jessica Stegrud m.fl.",
+      "party": "SD",
+      "points": [2]
+    }
+  ]
+}

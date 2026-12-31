@@ -1,0 +1,90 @@
+{
+  "id": "2025-26-ku39",
+  "term": "2022-2026",
+  "dok_id": "HD01KU39",
+  "rm": "2025/26",
+  "beteckning": "KU39",
+  "title": "Ökad insyn i politiska processer",
+  "committee": "KU",
+  "date": "2026-06-16",
+  "published": "2026-06-09",
+  "outcome": "adopted",
+  "summary": [
+    "Allmänhetens insyn i politiska processer ska öka. Riksdagen sa ja till regeringens förslag till ny lagstiftning som syftar till detta. Beslutet omfattar två nya lagar samt ändringar i en befintlig lag.",
+    "I lagen om insyn i finansiering av partier införs bland annat ett förbud mot att ta emot anonyma och utländska bidrag, oavsett belopp. Partiernas redovisningsskyldighet ska även utökas och granskningen av reglernas efterlevnad skärpas.",
+    "En ny lag ska reglera påverkan av beslutsfattare, bland annat genom att påverkansaktörer (lobbyister) ska registrera sig hos Kammarkollegiet, samt redovisa uppgifter om sin kommunikation med politiska beslutsfattare.",
+    "Beslutet innebär även en ny lag som reglerar partipolitiska bidrag från arbetsmarknadsorganisationer, som fackförbund och arbetsgivarförbund. Lagen innebär bland annat att en medlem i en arbetsmarknadsorganisation ska kunna lämna en förklaring om att hans eller hennes medlemsavgift inte får användas som bidrag för partipolitiska ändamål.",
+    "Den nya lagstiftningen börjar gälla den 1 juli 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03258",
+      "designation": "2025/26:258",
+      "title": "Ökad insyn i politiska processer",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1459",
+      "title": "Lag (2026:1459) om insyn i kommunikation med syfte att påverka politiska beslut",
+      "base_sfs": "2026:1459",
+      "in_force": "2027-07-01"
+    },
+    {
+      "sfs": "2026:1460",
+      "title": "Lag (2026:1460) med bestämmelser om arbetsmarknadsorganisationers bidrag för partipolitiska ändamål",
+      "base_sfs": "2026:1460",
+      "in_force": "2027-07-01"
+    },
+    {
+      "sfs": "2026:1461",
+      "title": "Lag (2026:1461) om ändring i lagen (2018:90) om insyn i finansiering av partier",
+      "base_sfs": "2018:90",
+      "in_force": "2027-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ökad insyn i politiska processer",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dca347c0-d1ca-40a9-9748-2797405c09cb",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [174, 172, 0, 3]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024151",
+      "designation": "2025/26:4151",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024184",
+      "designation": "2025/26:4184",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

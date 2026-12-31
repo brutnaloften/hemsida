@@ -1,0 +1,115 @@
+{
+  "id": "2023-24-sfu15",
+  "term": "2022-2026",
+  "dok_id": "HB01SfU15",
+  "rm": "2023/24",
+  "beteckning": "SfU15",
+  "title": "Ändringar i medborgarskapslagen",
+  "committee": "SfU",
+  "date": "2024-05-29",
+  "published": "2024-05-22",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till ändringar i medborgarskapslagen.",
+    "En person kan förvärva svenskt medborgarskap vid födseln, genom adoption, genom anmälan eller efter ansökan. Regeringen föreslår att kraven för att förvärva svenskt medborgarskap genom anmälan ska skärpas.",
+    "De föreslagna bestämmelserna innebär att en person som är skäligen misstänkt eller dömd för viss brottslighet, utgör ett hot mot Sveriges säkerhet eller allmän säkerhet eller har anknytning till vissa grupper och organisationer inte ska kunna förvärva svenskt medborgarskap genom anmälan. Bestämmelserna ska, med vissa undantag, omfatta alla som har fyllt 15 år. Enligt regeringen behöver det svenska medborgarskapets betydelse stärkas såväl rättsligt som symboliskt.",
+    "Regeringen föreslår också att möjligheterna att avslå en ansökan om befrielse från svenskt medborgarskap ska utökas. Syftet är att stärka skyddet för barn och vuxna som befinner sig i en utsatt situation.",
+    "Lagändringarna ska börja gälla den 1 oktober 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03107",
+      "designation": "2023/24:107",
+      "title": "Ändringar i medborgarskapslagen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:423",
+      "title": "Lag (2024:423) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "base_sfs": "2001:82",
+      "in_force": "2024-10-01"
+    },
+    {
+      "sfs": "2024:424",
+      "title": "Lag (2024:424) om ändring i lagen (2014:481) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "base_sfs": "2001:82",
+      "in_force": "2024-10-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Skärpta krav för förvärv av svenskt medborgarskap genom anmälan",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "889fa0d1-c6f8-427a-8b96-2228766d62fa",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 18, 0, 6],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [257, 18, 15, 59]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stärkt arbete i ärenden om befrielse från medborgarskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "92d16c4c-0b4c-4f29-ba8e-08a8dedeed11",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [18, 0, 0, 6],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [275, 15, 0, 59]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022847",
+      "designation": "2023/24:2847",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022857",
+      "designation": "2023/24:2857",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    }
+  ]
+}

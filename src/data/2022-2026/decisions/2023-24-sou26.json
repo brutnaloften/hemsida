@@ -1,0 +1,67 @@
+{
+  "id": "2023-24-sou26",
+  "term": "2022-2026",
+  "dok_id": "HB01SoU26",
+  "rm": "2023/24",
+  "beteckning": "SoU26",
+  "title": "Det schabloniserade föräldraavdraget",
+  "committee": "SoU",
+  "date": "2024-03-20",
+  "published": "2024-03-12",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till tre förslag i motioner om det schabloniserade föräldraavdraget från allmänna motionstiden 2023 med hänvisning till pågående arbete."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Det schabloniserade föräldraavdraget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "364dca37-c7a6-445a-b4e3-c260c4ba2939",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 18, 0, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [147, 146, 0, 56]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021882",
+      "designation": "2023/24:1882",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022617",
+      "designation": "2023/24:2617",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022650",
+      "designation": "2023/24:2650",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [1]
+    }
+  ]
+}

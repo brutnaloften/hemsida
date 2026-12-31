@@ -1,0 +1,228 @@
+{
+  "id": "2023-24-nu5",
+  "term": "2022-2026",
+  "dok_id": "HB01NU5",
+  "rm": "2023/24",
+  "beteckning": "NU5",
+  "title": "Ny kärnkraft i Sverige",
+  "committee": "NU",
+  "date": "2023-11-29",
+  "published": "2023-11-23",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens lagförslag om ny kärnkraft i Sverige. Lagändringarna gör att det blir tillåtet med nya reaktorer på andra platser än vid kärnkraftverken i Forsmark, Ringhals och Oskarshamn. Dessutom tillåts fler än tio reaktorer får vara i drift samtidigt.",
+    "Riksdagen delar regeringens bedömning att fossilfri kärnkraftsel ska spela en central roll i den svenska energimixen även fortsättningsvis. Huvudskälen till detta är en förväntad större efterfrågan på el i kombination med att fossila bränslen måste fasas ut, inte minst av klimatskäl. Kärnkraften bidrar dessutom till att det svenska kraftsystemet kan fungera på ett stabilt och förutsägbart sätt.",
+    "Lagändringarna börjar att gälla den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0319",
+      "designation": "2023/24:19",
+      "title": "Ny kärnkraft i Sverige - ett första steg",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:866",
+      "title": "Lag (2023:866) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:867",
+      "title": "Lag (2023:867) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "base_sfs": "1984:3",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2c198cdf-3a9c-4318-a678-e6aff5c2c68a",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [152, 149, 0, 48]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Nya reaktorers lokalisering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "46b018b4-3f64-4613-883c-f160032658be",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 20, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [152, 114, 35, 48]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Fusionskraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Övriga frågor om kärnkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "86CD7737-A18E-4E06-B804-336656E8B507",
+        "about": "reasoning",
+        "against": ["V"],
+        "parties": {
+          "S": [2, 0, 91, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [154, 20, 127, 48]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB02153",
+      "designation": "2023/24:153",
+      "by": "David Perez m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB02168",
+      "designation": "2023/24:168",
+      "by": "Jörgen Grubb m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021961",
+      "designation": "2023/24:1961",
+      "by": "Laila Naraghi",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022450",
+      "designation": "2023/24:2450",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022453",
+      "designation": "2023/24:2453",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022458",
+      "designation": "2023/24:2458",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [2, 4]
+    },
+    {
+      "dok_id": "HB022693",
+      "designation": "2023/24:2693",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB0227",
+      "designation": "2023/24:27",
+      "by": "Robert Stenkvist",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022751",
+      "designation": "2023/24:2751",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022752",
+      "designation": "2023/24:2752",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HB022754",
+      "designation": "2023/24:2754",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2, 4]
+    },
+    {
+      "dok_id": "HB022757",
+      "designation": "2023/24:2757",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02611",
+      "designation": "2023/24:611",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB02720",
+      "designation": "2023/24:720",
+      "by": "Ulrika Heindorff m.fl.",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB02776",
+      "designation": "2023/24:776",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": [4]
+    }
+  ]
+}

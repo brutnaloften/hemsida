@@ -1,0 +1,114 @@
+{
+  "id": "2025-26-cu27",
+  "term": "2022-2026",
+  "dok_id": "HD01CU27",
+  "rm": "2025/26",
+  "beteckning": "CU27",
+  "title": "Identitetskrav vid lagfart och åtgärder mot kringgåenden av bostadsrättslagen",
+  "committee": "CU",
+  "date": "2026-04-22",
+  "published": "2026-04-17",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om skärpta krav på att ange en identitetsbeteckning vid ansökan om lagfart. Riksdagen ställde sig också bakom regeringens förslag som ska hindra att regelverket kringgås när hyresrätter ombildas till bostadsrätter.",
+    "Beslutet innebär att en lagfartsansökan i fråga om en fysisk person ska innehålla uppgifter om förvärvarens person- eller samordningsnummer. När det gäller juridiska personer ska ansökan innehålla uppgifter om förvärvarens organisationsnummer. Syftet med beslutet är att skapa bättre kontroll över vem som äger en fastighet. Skärpta identitetskrav kan bidra till polisens och andra myndigheters möjligheter att förebygga och bekämpa brott.",
+    "Om en bostadsrättsförening vill förvärva ett hyreshus för att ombilda hyresrätter till bostadsrätter ska detta beslutas på en föreningsstämma. Ombildningsbeslutet är bara giltigt om hyresgästerna i minst två tredjedelar av de lägenheter som omfattas av förvärvet går med på beslutet. Riksdagsbeslutet innebär att det införs ett krav på att en bostadshyresgäst ska ha varit folkbokförd på en fastighet under minst sex månader närmast före föreningsstämman för att få räknas med i den kvalificerade majoritet som krävs.",
+    "De nya reglerna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03106",
+      "designation": "2025/26:106",
+      "title": "Identitetskrav vid lagfart och åtgärder mot kringgåenden av bostadsrättslagen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:479",
+      "title": "Lag (2026:479) om ändring i jordabalken",
+      "base_sfs": "1970:994",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:480",
+      "title": "Lag (2026:480) om ändring i bostadsrättslagen (1991:614)",
+      "base_sfs": "1991:614",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a3779c8a-9819-48d4-a012-ff7179b0085e",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [60, 0, 0, 10],
+          "M": [55, 0, 0, 11],
+          "V": [16, 0, 0, 6],
+          "C": [0, 20, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [5, 3, 0, 0],
+        "totals": [174, 113, 0, 62]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "En ny hyresförvärvslag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1f31356b-ece6-492f-9714-60942d3fe761",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [60, 0, 0, 10],
+          "M": [55, 0, 0, 11],
+          "V": [16, 0, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [5, 3, 0, 0],
+        "totals": [181, 106, 0, 62]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023905",
+      "designation": "2025/26:3905",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023910",
+      "designation": "2025/26:3910",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [3]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "2025-26-nu22",
+  "term": "2022-2026",
+  "dok_id": "HD01NU22",
+  "rm": "2025/26",
+  "beteckning": "NU22",
+  "title": "Nya verktyg för stärkt konkurrens i privat och offentlig verksamhet",
+  "committee": "NU",
+  "date": "2026-05-06",
+  "published": "2026-04-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om en ny lag om offentlig säljverksamhet. Den nya lagen ska förbättra konkurrensen i offentlig och privat verksamhet. Regeringen framhåller att den nya lagen bättre kommer att skydda privata företag från de ojämlika villkor som kan uppstå när offentliga och privata aktörer agerar på samma marknad.",
+    "Riksdagen delar regeringens uppfattning om att det är viktigt att komma till rätta med problem som så kallad otillbörlig påverkan medför. Otillbörlig påverkan handlar om när en offentlig aktör i sin säljverksamhet kan agera på ett annat sätt än ett privat företag, exempelvis genom underprissättning. Privata aktörer kan då få svårt att bedriva sin säljverksamhet.",
+    "Riksdagen sa också ja till regeringens förslag som innebär att Konkurrensverket får större möjligheter att utreda och vidta åtgärder för att undanröja hinder mot en effektiv konkurrens.",
+    "De nya reglerna börjar gälla den 1 augusti 2026. Den nya lagens bestämmelserna om utvärdering och särredovisning börjar gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03203",
+      "designation": "2025/26:203",
+      "title": "Nya verktyg för stärkt konkurrens i privat och offentlig verksamhet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:578",
+      "title": "Lag (2026:578) om offentlig säljverksamhet",
+      "base_sfs": "2026:578",
+      "in_force": "2026-08-01"
+    },
+    {
+      "sfs": "2026:579",
+      "title": "Lag (2026:579) om ändring i lagen (2005:590) om insyn i vissa finansiella förbindelser m.m.",
+      "base_sfs": "2005:590",
+      "in_force": "2026-08-01"
+    },
+    {
+      "sfs": "2026:580",
+      "title": "Lag (2026:580) om ändring i konkurrenslagen (2008:579)",
+      "base_sfs": "2008:579",
+      "in_force": "2026-08-01"
+    },
+    {
+      "sfs": "2026:581",
+      "title": "Lag (2026:581) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Lag om offentlig säljverksamhet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bc113e76-6c3c-4ae0-b69c-028df0ee4a70",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [200, 148, 0, 1]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ålägganden om krav på avyttring av egendom",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023992",
+      "designation": "2025/26:3992",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HD024015",
+      "designation": "2025/26:4015",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HD024057",
+      "designation": "2025/26:4057",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    }
+  ]
+}

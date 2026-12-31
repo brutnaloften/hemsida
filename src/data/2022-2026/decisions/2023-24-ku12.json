@@ -1,0 +1,324 @@
+{
+  "id": "2023-24-ku12",
+  "term": "2022-2026",
+  "dok_id": "HB01KU12",
+  "rm": "2023/24",
+  "beteckning": "KU12",
+  "title": "Valfrågor",
+  "committee": "KU",
+  "date": "2024-05-15",
+  "published": "2024-05-03",
+  "outcome": "motions_supported",
+  "summary": [
+    "Riksdagen riktar en uppmaning, ett så kallat tillkännagivande, till regeringen om att utreda en fråga om valbarhet och folkbokföring.",
+    "Riksdagen anser att det inte bör vara möjligt för en person som kandiderat i flera kommuner att ändra sin folkbokföring på eller i anslutning till valdagen i syfte att bli valbar och invald.",
+    "Tillkännagivandet gjordes i samband med behandlingen av cirka 40 förslag i motioner om valfrågor från allmänna motionstiden 2023. Riksdagen sa nej till övriga förslag, som bland annat handlar om valsedelssystemet, väljare med synnedsättning eller annan funktionsnedsättning och incidentrapportering."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Valsedelssystemet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Spärrarna vid val till kommunfullmäktige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ersättare i kommunfullmäktige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Rösträtt och valbarhet",
+      "kind": "announcement",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Utlandssvenskar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Väljare med synnedsättning eller annan funktionsnedsättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "E43CAD67-8861-41FE-BF7E-E5FCF6E836F5",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [0, 0, 61, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [126, 115, 62, 46]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Incidentrapportering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "22D6F5F0-B57D-4351-89C6-BD9F9D2AB7C9",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 61, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [241, 62, 0, 46]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Digital signering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021",
+      "designation": "2023/24:1",
+      "by": "Robert Stenkvist",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021047",
+      "designation": "2023/24:1047",
+      "by": "Adnan Dibrani",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB021092",
+      "designation": "2023/24:1092",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB021119",
+      "designation": "2023/24:1119",
+      "by": "Jan Ericson",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021188",
+      "designation": "2023/24:1188",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02127",
+      "designation": "2023/24:127",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB021305",
+      "designation": "2023/24:1305",
+      "by": "Joakim Sandell",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021523",
+      "designation": "2023/24:1523",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB021597",
+      "designation": "2023/24:1597",
+      "by": "Karin Sundin",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB021636",
+      "designation": "2023/24:1636",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021671",
+      "designation": "2023/24:1671",
+      "by": "Alexandra Völker och Azadeh Rojhan",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB021730",
+      "designation": "2023/24:1730",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02175",
+      "designation": "2023/24:175",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02206",
+      "designation": "2023/24:206",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022135",
+      "designation": "2023/24:2135",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022490",
+      "designation": "2023/24:2490",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02440",
+      "designation": "2023/24:440",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [6, 9]
+    },
+    {
+      "dok_id": "HB02471",
+      "designation": "2023/24:471",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [4, 6, 7, 9]
+    },
+    {
+      "dok_id": "HB02503",
+      "designation": "2023/24:503",
+      "by": "Malin Danielsson m.fl.",
+      "party": "L",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02505",
+      "designation": "2023/24:505",
+      "by": "Robert Hannah",
+      "party": "L",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02624",
+      "designation": "2023/24:624",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02638",
+      "designation": "2023/24:638",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02661",
+      "designation": "2023/24:661",
+      "by": "Stefan Olsson",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02718",
+      "designation": "2023/24:718",
+      "by": "Markus Wiechel och Lars Andersson",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02736",
+      "designation": "2023/24:736",
+      "by": "Mikael Damsgaard",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02849",
+      "designation": "2023/24:849",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02851",
+      "designation": "2023/24:851",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB0286",
+      "designation": "2023/24:86",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB0299",
+      "designation": "2023/24:99",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [3]
+    }
+  ]
+}

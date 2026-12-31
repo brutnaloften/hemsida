@@ -1,0 +1,137 @@
+{
+  "id": "2024-25-juu13",
+  "term": "2022-2026",
+  "dok_id": "HC01JuU13",
+  "rm": "2024/25",
+  "beteckning": "JuU13",
+  "title": "Terrorism",
+  "committee": "JuU",
+  "date": "2025-04-10",
+  "published": "2025-04-02",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen säger nej till cirka 30 förslag i motioner om terrorism. Motionerna har lämnats in under den allmänna motionstiden 2024 och handlar bland annat om internationell samverkan för att motverka terrorism. Riksdagen anser att det saknas skäl för riksdagen att ta något initiativ i frågan."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Internationell samverkan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0aa555e4-6208-4923-ba31-29079387bbc7",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [19, 0, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [266, 20, 0, 63]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021181",
+      "designation": "2024/25:1181",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021430",
+      "designation": "2024/25:1430",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021433",
+      "designation": "2024/25:1433",
+      "by": "Aron Emilsson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021765",
+      "designation": "2024/25:1765",
+      "by": "Ludvig Aspling och Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC022743",
+      "designation": "2024/25:2743",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC022894",
+      "designation": "2024/25:2894",
+      "by": "Richard Jomshof m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC022965",
+      "designation": "2024/25:2965",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC022970",
+      "designation": "2024/25:2970",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC023038",
+      "designation": "2024/25:3038",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HC023111",
+      "designation": "2024/25:3111",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC023164",
+      "designation": "2024/25:3164",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02362",
+      "designation": "2024/25:362",
+      "by": "Martin Westmont",
+      "party": "SD",
+      "points": []
+    }
+  ]
+}

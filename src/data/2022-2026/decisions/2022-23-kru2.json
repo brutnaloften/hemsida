@@ -1,0 +1,288 @@
+{
+  "id": "2022-23-kru2",
+  "term": "2022-2026",
+  "dok_id": "HA01KrU2",
+  "rm": "2022/23",
+  "beteckning": "KrU2",
+  "title": "En förstärkt spelreglering",
+  "committee": "KrU",
+  "date": "2022-11-23",
+  "published": "2022-11-18",
+  "outcome": "partly",
+  "summary": [
+    "Riksdagen sa nej till delar av den förra regeringens förslag om en förstärkt spelreglering. De åtgärder som riksdagen sa nej till gäller",
+    "ändringar i regler om måttfullhet vid marknadsföring av spel",
+    "uppsägning av avtalet mellan Sverige och Finland om automatspel på färjor i reguljär linjetrafik.",
+    "Riksdagen sa ja till övriga lagändringar i förslaget. De lagändringarna ska börja gälla 1 januari 2023 samt 1 juli 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903242",
+      "designation": "2021/22:242",
+      "title": "En förstärkt spelreglering",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1671",
+      "title": "Lag (2022:1671) om upphävande av lagen (1982:636) om anordnande av visst automatspel",
+      "base_sfs": "1982:636",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1672",
+      "title": "Lag (2022:1672) om skyldighet att lämna uppgifter om utvecklingen på spelmarknaden",
+      "base_sfs": "2022:1672",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1673",
+      "title": "Lag (2022:1673) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1674",
+      "title": "Lag (2022:1674) om ändring i spellagen (2018:1138)",
+      "base_sfs": "2018:1138",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1675",
+      "title": "Lag (2022:1675) om ändring i lagen (2018:1139) om skatt på spel",
+      "base_sfs": "2018:1139",
+      "in_force": "2023-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Krav på måttfullhet vid marknadsföring av spel",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "99c6e88b-ae0b-4b0d-ac05-ced13e90755e",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 20, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [1, 14, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [171, 107, 20, 51]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Bonuserbjudande",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Kassaregister för förströelsespel",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "78ff6849-4c95-4a26-906b-47e61c02e47a",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [62, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [278, 20, 0, 51]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Överenskommelsen mellan Sverige och Finland om automatspel",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Matchfixning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "AB Svenska Spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Riskklassificering av spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Information om kunders ekonomi och hälsa",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Förbud mot att erbjuda spel på kredit",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Spelpaus",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Restaurangkasinon",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Måttfullhet vid marknadsföring av spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fd565ff5-02c3-4d15-8e6f-f2fba88e5de3",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [279, 20, 0, 50]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Lotteri- och kasinoliknande inslag i dataspel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Översyn av bonusmöjligheterna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Allmännyttiga lotterier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "19bef2c6-3bb4-4647-8ce7-cac426a8d6e4",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [0, 63, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [236, 63, 0, 50]
+      }
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Utvärdering av spellagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "H9024755",
+      "designation": "2021/22:4755",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [8, 11, 12, 13]
+    },
+    {
+      "dok_id": "H9024758",
+      "designation": "2021/22:4758",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "H9024759",
+      "designation": "2021/22:4759",
+      "by": "Kristina Axén Olin m.fl.",
+      "party": "M",
+      "points": [1, 6, 7, 11, 15, 17]
+    },
+    {
+      "dok_id": "H9024760",
+      "designation": "2021/22:4760",
+      "by": "Roland Utbult m.fl.",
+      "party": "KD",
+      "points": [8]
+    },
+    {
+      "dok_id": "H9024761",
+      "designation": "2021/22:4761",
+      "by": "Jonas Andersson i Linghem m.fl.",
+      "party": "SD",
+      "points": [2, 10, 16]
+    },
+    {
+      "dok_id": "HA0212",
+      "designation": "2022/23:12",
+      "by": "Jonas Andersson m.fl.",
+      "party": "SD",
+      "points": [1, 4, 9, 11, 14]
+    }
+  ]
+}

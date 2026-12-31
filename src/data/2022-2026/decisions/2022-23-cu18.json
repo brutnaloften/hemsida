@@ -1,0 +1,146 @@
+{
+  "id": "2022-23-cu18",
+  "term": "2022-2026",
+  "dok_id": "HA01CU18",
+  "rm": "2022/23",
+  "beteckning": "CU18",
+  "title": "EU:s nya tågpassagerarförordning",
+  "committee": "CU",
+  "date": "2023-05-03",
+  "published": "2023-04-27",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändrade regler för kollektivtrafikresenärer och järnvägstrafik.",
+    "EU har infört en ny tågpassagerarförordning som innehåller grundläggande regler om transportavtalet, information och biljetter. Med anledning av den nya tågpassagerarförordningen föreslår regeringen dels ett undantag från resenärens rätt till prisavdrag om en försening beror på en extraordinär händelse. Exempelvis extrema väderleksförhållanden eller en större folkhälsokris. Dels föreslås att järnvägstrafik som bedrivs för historiska ändamål eller turism ska undantas från tågpassagerarförordningen.",
+    "De nya reglerna börjar gälla 7 juni 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0372",
+      "designation": "2022/23:72",
+      "title": "EU:s nya tågpassagerarförordning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:263",
+      "title": "Lag (2023:263) om ändring i lagen (2014:1344) med kompletterande bestämmelser till EU:s tåg-, fartygs- och busspassagerarförordningar",
+      "base_sfs": "2014:1344",
+      "in_force": "2023-06-07"
+    },
+    {
+      "sfs": "2023:264",
+      "title": "Lag (2023:264) om ändring i lagen (2015:953) om kollektivtrafikresenärers rättigheter",
+      "base_sfs": "2015:953",
+      "in_force": "2023-06-07"
+    },
+    {
+      "sfs": "2023:265",
+      "title": "Lag (2023:265) om ändring i järnvägstrafiklagen (2018:181)",
+      "base_sfs": "2018:181",
+      "in_force": "2023-06-07"
+    },
+    {
+      "sfs": "2023:266",
+      "title": "Lag (2023:266) om ändring i paketreselagen (2018:1217)",
+      "base_sfs": "2018:1217",
+      "in_force": "2023-06-07"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ändringar i lagen om kollektivtrafikresenärers rättigheter",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f8dcbac9-92c8-4dc0-a2d4-a6b1d1364ffb",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [268, 34, 0, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bb9c4ce3-aefd-4c6b-afc3-48480192ae3f",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [0, 0, 63, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 0, 1, 0],
+        "totals": [110, 94, 98, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021003",
+      "designation": "2022/23:1003",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022350",
+      "designation": "2022/23:2350",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022351",
+      "designation": "2022/23:2351",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022352",
+      "designation": "2022/23:2352",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022354",
+      "designation": "2022/23:2354",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    }
+  ]
+}

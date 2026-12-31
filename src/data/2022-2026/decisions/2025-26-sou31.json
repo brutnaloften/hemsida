@@ -1,0 +1,88 @@
+{
+  "id": "2025-26-sou31",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU31",
+  "rm": "2025/26",
+  "beteckning": "SoU31",
+  "title": "En nationell utredningsfunktion för att förebygga suicid",
+  "committee": "SoU",
+  "date": "2026-05-26",
+  "published": "2026-05-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till lag om utredningar för att förebygga suicid. Riksdagen sa också ja till ändringar i lagen om behandling av personuppgifter inom socialtjänsten samt offentlighets- och sekretesslagen.",
+    "Ändringarna innebär bland annat att det ska inrättas en utredningsmyndighet som ska genomföra en utredning när barn och vissa vuxna avlidit i suicid. Utredningen ska klarlägga och analysera omständigheter som kan ha inverkat på dödsfallet och analysera åtgärder som vidtagits eller hade kunnat vidtas för att förebygga dödsfallet.",
+    "Den nya lagen och lagändringarna börjar gälla 2 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03190",
+      "designation": "2025/26:190",
+      "title": "En nationell utredningsfunktion för att förebygga suicid",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:871",
+      "title": "Lag (2026:871) om utredningar för att förebygga suicid",
+      "base_sfs": "2026:871",
+      "in_force": "2026-07-02"
+    },
+    {
+      "sfs": "2026:872",
+      "title": "Lag (2026:872) om ändring i lagen (2001:454) om behandling av personuppgifter inom socialtjänsten",
+      "base_sfs": "2001:454",
+      "in_force": "2026-07-02"
+    },
+    {
+      "sfs": "2026:873",
+      "title": "Lag (2026:873) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2026-07-02"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Suicid bland barn och unga vuxna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ae3ed5c7-6c97-4de4-b946-2d143e7cd134",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [281, 66, 0, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024045",
+      "designation": "2025/26:4045",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

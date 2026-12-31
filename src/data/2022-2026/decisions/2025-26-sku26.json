@@ -1,0 +1,76 @@
+{
+  "id": "2025-26-sku26",
+  "term": "2022-2026",
+  "dok_id": "HD01SkU26",
+  "rm": "2025/26",
+  "beteckning": "SkU26",
+  "title": "Ett undantag i kupongskattelagen för utländska stater",
+  "committee": "SkU",
+  "date": "2026-05-20",
+  "published": "2026-05-05",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att undanta utländska stater från skyldigheten att betala kupongskatt på utdelning som lämnas av svenska aktiebolag, europabolag med säte i Sverige samt värdepappersfonder och specialfonder.",
+    "Undantaget gäller utländska stater inom Europeiska ekonomiska samarbetsområdet (EES) samt stater som har ingått ett avtal med Sverige som tillåter informationsutbyte i skatteärenden. Även utländska motsvarigheter till svenska regioner, kommuner och kommunalförbund omfattas, under förutsättning att de hör hemma i en sådan stat.",
+    "Lagändringen börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0391",
+      "designation": "2025/26:91",
+      "title": "Ett undantag i kupongskattelagen för utländska stater",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:840",
+      "title": "Lag (2026:840) om ändring i kupongskattelagen (1970:624)",
+      "base_sfs": "1970:624",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ett undantag i kupongskattelagen för utländska stater",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppföljning och konsekvensanalys",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "22da8cc8-e32f-4031-8a43-fd69a7f823b2",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [200, 149, 0, 0]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023903",
+      "designation": "2025/26:3903",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

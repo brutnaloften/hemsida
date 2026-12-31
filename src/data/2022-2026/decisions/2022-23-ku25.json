@@ -1,0 +1,195 @@
+{
+  "id": "2022-23-ku25",
+  "term": "2022-2026",
+  "dok_id": "HA01KU25",
+  "rm": "2022/23",
+  "beteckning": "KU25",
+  "title": "Offentlighet, sekretess och integritet",
+  "committee": "KU",
+  "date": "2023-03-29",
+  "published": "2023-03-24",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 14 förslag i motioner från den allmänna motionstiden 2022 om offentlighet, sekretess och integritet. Detta framför allt med hänvisning till pågående arbete och att det redan finns gällande bestämmelser på området.",
+    "Motionerna handlar bland annat om informationsutbyte mellan myndigheter, sekretess i ärenden om anställning av kommun- och regiondirektörer, offentliggörande av de så kallade Stasiarkiven, handel med personuppgifter, en utredning om ökad kontroll över hur det offentliga använder personliga data, offentlighetsprincipens tillämpning samt artificiell intelligens och integritet."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Informationsutbyte mellan myndigheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6eab4b63-0c4b-4e7d-8a7e-300ed62d0d2a",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [188, 93, 21, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sekretess i ärenden om anställning av kommun- och regiondirektörer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Offentliggörande av de s.k. Stasiarkiven",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Handel med personuppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Utredning om ökad kontroll över hur det offentliga använder personliga data",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Offentlighetsprincipens tillämpning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Artificiell intelligens och integritet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fbe4517d-edd2-4cba-8799-549845fbd216",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [287, 15, 0, 47]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021147",
+      "designation": "2022/23:1147",
+      "by": "Clara Aranda m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021161",
+      "designation": "2022/23:1161",
+      "by": "Joakim Järrebring",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021164",
+      "designation": "2022/23:1164",
+      "by": "Joakim Järrebring",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021390",
+      "designation": "2022/23:1390",
+      "by": "Ingemar Kihlström",
+      "party": "KD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021720",
+      "designation": "2022/23:1720",
+      "by": "Eva Lindh",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021780",
+      "designation": "2022/23:1780",
+      "by": "Caroline Helmersson Olsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02181",
+      "designation": "2022/23:181",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021882",
+      "designation": "2022/23:1882",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA022166",
+      "designation": "2022/23:2166",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02300",
+      "designation": "2022/23:300",
+      "by": "Stefan Olsson",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02416",
+      "designation": "2022/23:416",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA02706",
+      "designation": "2022/23:706",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02863",
+      "designation": "2022/23:863",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

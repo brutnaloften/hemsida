@@ -1,0 +1,97 @@
+{
+  "id": "2022-23-nu1",
+  "term": "2022-2026",
+  "dok_id": "HA01NU1",
+  "rm": "2022/23",
+  "beteckning": "NU1",
+  "title": "Utgiftsområde 24 Näringsliv",
+  "committee": "NU",
+  "date": "2022-12-21",
+  "published": "2022-12-15",
+  "outcome": "adopted",
+  "summary": [
+    "Totalt drygt 11,4 miljarder kronor ur statens budget för 2023 går till utgiftsområdet Näringsliv. Riksdagen sa ja till regeringens förslag i budgetpropositionen för 2023 om hur pengarna inom utgiftsområdet ska fördelas.",
+    "Mest pengar, cirka 3,5 miljarder kronor, går till Verket för innovationssystem: forskning och utveckling. 2,4 miljarder kronor går till elstöd och drygt 834 miljoner kronor går till Institutens strategiska kompetensmedel.",
+    "Riksdagen sa ja till regeringens förslag om mål för området Utrikeshandel, export och investeringsfrämjande samt till olika bemyndiganden, bland annat om Telia Company AB och SAS AB.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen om den 13 december 2022. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA031",
+      "designation": "2022/23:1",
+      "title": "Budgetpropositionen för 2023",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:66",
+      "title": "Förordning (2023:66) om elkostnadsstöd till vissa särskilt drabbade företag",
+      "base_sfs": "2023:66",
+      "in_force": "2023-03-06"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Mål för Utrikeshandel, export- och investeringsfrämjande",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5d6440f9-9a24-4a4b-a882-6ca5871dac27",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 90, 0, 17],
+          "SD": [62, 0, 0, 11],
+          "M": [54, 0, 0, 14],
+          "V": [0, 17, 0, 7],
+          "C": [18, 0, 0, 6],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [10, 0, 0, 6]
+        },
+        "totals": [159, 121, 0, 69]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Statens budget inom utgiftsområde 24",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021276",
+      "designation": "2022/23:1276",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022064",
+      "designation": "2022/23:2064",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022182",
+      "designation": "2022/23:2182",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022237",
+      "designation": "2022/23:2237",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    }
+  ]
+}

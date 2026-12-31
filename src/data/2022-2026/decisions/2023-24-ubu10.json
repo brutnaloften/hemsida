@@ -1,0 +1,696 @@
+{
+  "id": "2023-24-ubu10",
+  "term": "2022-2026",
+  "dok_id": "HB01UbU10",
+  "rm": "2023/24",
+  "beteckning": "UbU10",
+  "title": "Grundläggande om utbildning",
+  "committee": "UbU",
+  "date": "2024-05-16",
+  "published": "2024-04-24",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till de cirka 130 förslag i motioner som rör grundläggande frågor om utbildning från den allmänna motionstiden 2023. Förslagen handlar till exempel om skolans värdegrund, trygghet och studiero i skolan, betyg och bedömning, läromedel och skolbibliotek.",
+    "Riksdagen hänvisar bland annat till gällande bestämmelser och att det redan pågår arbete inom de områden som motionerna tar upp."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Övergripande värdegrundsfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Politiska partier i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7e8c8a6a-b59a-4596-90a6-2e7ecd4d4437",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [166, 126, 0, 57]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Skolans arbete med hedersrelaterade frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Trygghet och studiero i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Kommission för att utreda mobbning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Mobilfri skola",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "09863e23-ba5b-418e-8935-de62eb7a1335",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [0, 61, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [230, 62, 0, 57]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Vissa ämnen och kunskaper",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Lärande för hållbar utveckling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b21c8e69-e718-4539-b78c-fcda6cf2b21f",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [261, 32, 0, 56]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Läsfrämjande satsningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Betyg och bedömning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d37a6288-2876-452c-82f5-7e4eafd721ce",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 19, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [148, 126, 19, 56]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Tillgång till läromedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Tillgång till skolbibliotek",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "73fb04f9-ba30-4d41-8f62-142f4d2c15ca",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [167, 126, 0, 56]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Undervisning i modersmål och minoritetsspråk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Rätt till fritidshem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Kvalitet i fritidshem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021008",
+      "designation": "2023/24:1008",
+      "by": "Daniel Vencu Velasquez Castro",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021036",
+      "designation": "2023/24:1036",
+      "by": "Anna Wallentheim",
+      "party": "S",
+      "points": [4, 5]
+    },
+    {
+      "dok_id": "HB021049",
+      "designation": "2023/24:1049",
+      "by": "Roland Utbult",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021051",
+      "designation": "2023/24:1051",
+      "by": "Ingemar Kihlström",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021164",
+      "designation": "2023/24:1164",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02119",
+      "designation": "2023/24:119",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB0212",
+      "designation": "2023/24:12",
+      "by": "Björn Tidland",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021200",
+      "designation": "2023/24:1200",
+      "by": "Jim Svensk Larm",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021332",
+      "designation": "2023/24:1332",
+      "by": "Denis Begic och Ingela Nylund Watz",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021396",
+      "designation": "2023/24:1396",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB021430",
+      "designation": "2023/24:1430",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB021460",
+      "designation": "2023/24:1460",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021462",
+      "designation": "2023/24:1462",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021494",
+      "designation": "2023/24:1494",
+      "by": "Gunilla Carlsson och Mattias Jonsson",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB021524",
+      "designation": "2023/24:1524",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB021573",
+      "designation": "2023/24:1573",
+      "by": "Adnan Dibrani m.fl.",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HB021592",
+      "designation": "2023/24:1592",
+      "by": "Sofia Skönnbrink m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021671",
+      "designation": "2023/24:1671",
+      "by": "Alexandra Völker och Azadeh Rojhan",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021717",
+      "designation": "2023/24:1717",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021721",
+      "designation": "2023/24:1721",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB021892",
+      "designation": "2023/24:1892",
+      "by": "Julia Kronlid och Aron Emilsson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022004",
+      "designation": "2023/24:2004",
+      "by": "Sofie Eriksson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB022069",
+      "designation": "2023/24:2069",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022072",
+      "designation": "2023/24:2072",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022094",
+      "designation": "2023/24:2094",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022163",
+      "designation": "2023/24:2163",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022172",
+      "designation": "2023/24:2172",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022177",
+      "designation": "2023/24:2177",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022178",
+      "designation": "2023/24:2178",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022215",
+      "designation": "2023/24:2215",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022226",
+      "designation": "2023/24:2226",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022227",
+      "designation": "2023/24:2227",
+      "by": "Johanna Rantsi och Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022262",
+      "designation": "2023/24:2262",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022287",
+      "designation": "2023/24:2287",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022288",
+      "designation": "2023/24:2288",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022318",
+      "designation": "2023/24:2318",
+      "by": "Alexandra Anstrell",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022409",
+      "designation": "2023/24:2409",
+      "by": "Elin Nilsson",
+      "party": "L",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022419",
+      "designation": "2023/24:2419",
+      "by": "Roland Utbult",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022447",
+      "designation": "2023/24:2447",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022451",
+      "designation": "2023/24:2451",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [1, 7, 8, 12, 13, 14]
+    },
+    {
+      "dok_id": "HB022482",
+      "designation": "2023/24:2482",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1, 10]
+    },
+    {
+      "dok_id": "HB022489",
+      "designation": "2023/24:2489",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [4, 7, 13, 14]
+    },
+    {
+      "dok_id": "HB022499",
+      "designation": "2023/24:2499",
+      "by": "Helena Vilhelmsson m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB022664",
+      "designation": "2023/24:2664",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022687",
+      "designation": "2023/24:2687",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [3, 4, 9, 10, 11, 12, 13, 14, 15]
+    },
+    {
+      "dok_id": "HB022691",
+      "designation": "2023/24:2691",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [13, 15]
+    },
+    {
+      "dok_id": "HB02273",
+      "designation": "2023/24:273",
+      "by": "Cecilia Engström",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022734",
+      "designation": "2023/24:2734",
+      "by": "Anders W Jonsson och Helena Vilhelmsson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB02342",
+      "designation": "2023/24:342",
+      "by": "Mona Olin",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02349",
+      "designation": "2023/24:349",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02366",
+      "designation": "2023/24:366",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02367",
+      "designation": "2023/24:367",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02370",
+      "designation": "2023/24:370",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02378",
+      "designation": "2023/24:378",
+      "by": "Staffan Eklöf m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02386",
+      "designation": "2023/24:386",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02411",
+      "designation": "2023/24:411",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02414",
+      "designation": "2023/24:414",
+      "by": "Thomas Morell m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02425",
+      "designation": "2023/24:425",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02497",
+      "designation": "2023/24:497",
+      "by": "Rashid Farivar m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB0254",
+      "designation": "2023/24:54",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02657",
+      "designation": "2023/24:657",
+      "by": "Kadir Kasirga",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB02659",
+      "designation": "2023/24:659",
+      "by": "Katarina Tolgfors och Marie Nicholson",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB0267",
+      "designation": "2023/24:67",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB0273",
+      "designation": "2023/24:73",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02799",
+      "designation": "2023/24:799",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02812",
+      "designation": "2023/24:812",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB02916",
+      "designation": "2023/24:916",
+      "by": "Beatrice Timgren",
+      "party": "SD",
+      "points": [7]
+    }
+  ]
+}

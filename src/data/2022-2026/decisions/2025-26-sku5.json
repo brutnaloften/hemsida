@@ -1,0 +1,77 @@
+{
+  "id": "2025-26-sku5",
+  "term": "2022-2026",
+  "dok_id": "HD01SkU5",
+  "rm": "2025/26",
+  "beteckning": "SkU5",
+  "title": "Ytterligare kompletteringar till bestämmelserna om tilläggsskatt för företag i stora koncerner",
+  "committee": "SkU",
+  "date": "2025-12-03",
+  "published": "2025-11-27",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om kompletterande regler för tilläggsskatt för företag i stora koncerner. Det innehåller en rad lagändringar i lagen om tilläggsskatt.",
+    "Förslaget grundar sig i ett EU-direktiv om global minimibeskattning som bygger på de modellregler som Organisationen för ekonomiskt samarbete och utveckling (OECD) samt G20-länderna antagit. Direktivet ska säkerställa att stora multinationella koncerner betalar en rättvis andel av sina vinster i skatt oavsett var de har sin verksamhet.",
+    "För att tydliggöra hur reglerna för global minimibeskattning ska tolkas och tillämpas har de försetts med administrativa riktlinjer. Dessa riktlinjer föranleder regeringens förslag om kompletterande regler för tilläggsskatt.",
+    "Lagändringarna börjar gälla 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0322",
+      "designation": "2025/26:22",
+      "title": "Ytterligare kompletteringar till bestämmelserna om tilläggsskatt för företag i stora koncerner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1461",
+      "title": "Lag (2025:1461) om ändring i lagen (2023:875) om tilläggsskatt",
+      "base_sfs": "2023:875",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ytterligare kompletteringar till bestämmelserna om tilläggsskatt för företag i stora koncerner",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Konsekvensanalys av implementeringen av lagen om tilläggsskatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f2b141c4-d64c-428a-b163-40dcb3a6fb30",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 2, 0, 1],
+        "totals": [174, 128, 0, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023829",
+      "designation": "2025/26:3829",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

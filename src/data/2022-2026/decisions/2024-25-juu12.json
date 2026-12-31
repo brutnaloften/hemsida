@@ -1,0 +1,159 @@
+{
+  "id": "2024-25-juu12",
+  "term": "2022-2026",
+  "dok_id": "HC01JuU12",
+  "rm": "2024/25",
+  "beteckning": "JuU12",
+  "title": "Unga lagöverträdare",
+  "committee": "JuU",
+  "date": "2025-02-26",
+  "published": "2025-02-14",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 19 förslag i motioner från den allmänna motionstiden 2024. Bland annat med hänvisning till att arbete pågår inom områdena som förslagen tar upp.",
+    "Förslagen rör unga lagöverträdare och handlar exempelvis om evidensbaserat arbete och rekryteringen av barn och unga till kriminella gäng."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Nyrekrytering av barn och unga",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Evidensbaserat arbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "82a3e0b4-4f8b-4c02-a488-ceeaee1e8e96",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [207, 94, 0, 48]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Åldersgräns för lagföring och påföljd för mord",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Gallring i belastningsregistret",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021179",
+      "designation": "2024/25:1179",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021255",
+      "designation": "2024/25:1255",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021628",
+      "designation": "2024/25:1628",
+      "by": "Matilda Ernkrans m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021929",
+      "designation": "2024/25:1929",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": []
+    },
+    {
+      "dok_id": "HC022414",
+      "designation": "2024/25:2414",
+      "by": "Oliver Rosengren och Noria Manouchi",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC022893",
+      "designation": "2024/25:2893",
+      "by": "Richard Jomshof m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC023022",
+      "designation": "2024/25:3022",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC023024",
+      "designation": "2024/25:3024",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC023052",
+      "designation": "2024/25:3052",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HC023111",
+      "designation": "2024/25:3111",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023164",
+      "designation": "2024/25:3164",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HC023211",
+      "designation": "2024/25:3211",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [3]
+    }
+  ]
+}

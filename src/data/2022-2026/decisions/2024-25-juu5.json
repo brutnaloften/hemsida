@@ -1,0 +1,89 @@
+{
+  "id": "2024-25-juu5",
+  "term": "2022-2026",
+  "dok_id": "HC01JuU5",
+  "rm": "2024/25",
+  "beteckning": "JuU5",
+  "title": "Ett starkt polissamarbete i Tornedalsregionen",
+  "committee": "JuU",
+  "date": "2024-11-27",
+  "published": "2024-11-21",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till ett avtal mellan Sverige och Finland som innebär ett fördjupat polissamarbete i gränsområdet och samtidigt antogs de lagändringar som krävs för att genomföra avtalet.",
+    "Lagförslagen innebär att finska polismän ska få utföra brådskande polisiära uppgifter på svenskt territorium i gränsområdet. Det föreslås också bestämmelser som gör det möjligt att föra in finska tjänstevapen in i landet. Bestämmelserna ska även reglera de finska polismännens befogenheter.",
+    "Lagändringarna ska börja gälla dag som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0312",
+      "designation": "2024/25:12",
+      "title": "Ett starkt polissamarbete i Tornedalsregionen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1258",
+      "title": "Lag (2024:1258) om ändring i inregränslagen (1996:701)",
+      "base_sfs": "1996:701",
+      "in_force": "2025-02-01"
+    },
+    {
+      "sfs": "2024:1259",
+      "title": "Lag (2024:1259) om ändring i lagen (2017:496) om internationellt polisiärt samarbete",
+      "base_sfs": "2017:496",
+      "in_force": "2025-02-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ett starkt polissamarbete i Tornedalsregionen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "unknown"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Tillsynsmöjligheter vid främmande stats myndighetsutövning i Sverige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b0920716-a3f1-4a45-b647-893b5be1c03d",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [281, 21, 0, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC02930",
+      "designation": "2024/25:930",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [3]
+    }
+  ]
+}

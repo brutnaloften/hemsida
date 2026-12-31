@@ -1,0 +1,130 @@
+{
+  "id": "2023-24-juu4",
+  "term": "2022-2026",
+  "dok_id": "HB01JuU4",
+  "rm": "2023/24",
+  "beteckning": "JuU4",
+  "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+  "committee": "JuU",
+  "date": "2023-12-13",
+  "published": "2023-12-07",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till höjda straff för de allvarligare formerna av vapenbrott, brott mot tillståndsplikten för explosiva varor, vapensmuggling och smuggling av explosiva varor.",
+    "Förslagen innebär att lagarna skärps på följande sätt:",
+    "Straffskalorna för grovt brott ändras från fängelse i lägst två år och högst fem år till fängelse i lägst fyra år och högst sju år.",
+    "Straffskalorna för synnerligen grovt brott ändras från fängelse i lägst fyra år och högst sju år till fängelse i lägst sex år och högst tio år.",
+    "Maximistraffen för normalgradsbrott höjs från fängelse i tre år till fängelse i fem år.",
+    "Syftet är att markera allvaret i dessa brott som ofta begås av kriminella nätverk.",
+    "Lagändringarna ska börja gälla den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0333",
+      "designation": "2023/24:33",
+      "title": "Skjutvapen och explosiva varor - skärpta straff för de allvarligare brotten",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:872",
+      "title": "Lag (2023:872) om ändring i vapenlagen (1996:67)",
+      "base_sfs": "1996:67",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:873",
+      "title": "Lag (2023:873) om ändring i lagen (2000:1225) om straff för smuggling",
+      "base_sfs": "2000:1225",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:874",
+      "title": "Lag (2023:874) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "base_sfs": "2010:1011",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ytterligare straffskärpningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "301e19db-5ece-4fc1-94a6-b50d296b9aad",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [19, 0, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [16, 0, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [276, 21, 0, 52]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "En plan för Kriminalvården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1ce81d01-41e6-40c1-a309-c89cbf30dbb1",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 16, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [189, 108, 0, 52]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022640",
+      "designation": "2023/24:2640",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022771",
+      "designation": "2023/24:2771",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022776",
+      "designation": "2023/24:2776",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

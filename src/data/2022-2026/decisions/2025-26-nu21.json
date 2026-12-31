@@ -1,0 +1,191 @@
+{
+  "id": "2025-26-nu21",
+  "term": "2022-2026",
+  "dok_id": "HD01NU21",
+  "rm": "2025/26",
+  "beteckning": "NU21",
+  "title": "Hela Sverige ska fungera – politik för starkare landsbygder",
+  "committee": "NU",
+  "date": "2026-05-20",
+  "published": "2026-05-12",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som handlar om politiken för starkare landsbygder. Alla regioner har, enligt lag, ett regionalt utvecklingsansvar vilket innebär regionen ska ta fram en strategi för länets utveckling och samordna sina insatser för att genomföra strategin. I dagens regelverk finns en samrådsskyldighet.",
+    "Beslutet innebär att en regions samrådsskyldighet förtydligas.",
+    "Skyldigheten att samråda ska, enligt beslutet, omfatta företrädare för organisationer inom det civila samhället och enskilda utbildningsanordnare inom högskoleområdet.",
+    "De nya reglerna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03158",
+      "designation": "2025/26:158",
+      "title": "Hela Sverige ska fungera - politik för starkare landsbygder",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:819",
+      "title": "Lag (2026:819) om ändring i lagen (2010:630) om regionalt utvecklingsansvar",
+      "base_sfs": "2010:630",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ett starkt lokalsamhälle och en effektiv landsbygdspolitik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f624d8ad-f31f-4363-8979-91fce383df7f",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 0, 1],
+          "V": [0, 0, 21, 0],
+          "C": [0, 0, 24, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 1, 3, 0],
+        "totals": [175, 107, 66, 1]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Civilsamhällets organisationer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "96cc9530-a16c-4257-b2db-42cf74151846",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [175, 173, 0, 1]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Företagande och investeringar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Kompetensförsörjning och utbildning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Offentlig och kommersiell service",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d9a71afc-5151-4a99-b0eb-4b6b60daa888",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [1, 0, 23, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [176, 131, 41, 1]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kultur, folkbibliotek och studieförbund",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0803cb2f-1c54-4a41-af41-69659d97edf5",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [175, 173, 0, 1]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Kultur- och föreningsliv",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Transportsystem och infrastruktur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024026",
+      "designation": "2025/26:4026",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2, 4, 5, 6, 7, 9]
+    },
+    {
+      "dok_id": "HD024038",
+      "designation": "2025/26:4038",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [2, 6]
+    },
+    {
+      "dok_id": "HD024055",
+      "designation": "2025/26:4055",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [2, 3, 6, 8]
+    }
+  ]
+}

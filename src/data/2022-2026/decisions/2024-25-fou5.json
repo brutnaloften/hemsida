@@ -1,0 +1,306 @@
+{
+  "id": "2024-25-fou5",
+  "term": "2022-2026",
+  "dok_id": "HC01FöU5",
+  "rm": "2024/25",
+  "beteckning": "FöU5",
+  "title": "Militära frågor",
+  "committee": "FöU",
+  "date": "2025-04-10",
+  "published": "2025-04-04",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 40 förslag om militära frågor i motioner från den allmänna motionstiden 2024.",
+    "Förslagen handlar bland annat om totalförsvarets riksintresse och målkonflikter, övriga miljöfrågor, försvarets organisation och förmåga samt skjutbanors och civila skyttars roll för totalförsvaret.",
+    "Riksdagen hänvisar bland annat till pågående arbete inom området."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Samexistens",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d5e2848b-5ac4-4aee-89be-4c6f18e8c488",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 20, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [233, 20, 33, 63]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Miljötillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Försvarets miljöpåverkan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b1aa9a27-a081-43e0-800d-b754fc063e0a",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [0, 0, 62, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 20, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 12, 1, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [172, 31, 83, 63]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Marin kartering och geografisk information",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Försvarets organisation och förmåga",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Försvarsmaktens samarbete med Polismyndigheten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Skjutbanors och civila skyttars roll för totalförsvaret",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e471af4f-0806-45eb-a1b7-c49bc12a8ebe",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [0, 62, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [19, 0, 0, 5],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [224, 62, 0, 63]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Natos robotförsvar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021044",
+      "designation": "2024/25:1044",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02118",
+      "designation": "2024/25:118",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021266",
+      "designation": "2024/25:1266",
+      "by": "Aida Birinxhiku m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021313",
+      "designation": "2024/25:1313",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021373",
+      "designation": "2024/25:1373",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021406",
+      "designation": "2024/25:1406",
+      "by": "Lars Wistedt m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021407",
+      "designation": "2024/25:1407",
+      "by": "Björn Söder m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021433",
+      "designation": "2024/25:1433",
+      "by": "Aron Emilsson m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021434",
+      "designation": "2024/25:1434",
+      "by": "Aron Emilsson m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021734",
+      "designation": "2024/25:1734",
+      "by": "Mikael Oscarsson",
+      "party": "KD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022598",
+      "designation": "2024/25:2598",
+      "by": "Marie Nicholson",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022613",
+      "designation": "2024/25:2613",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022848",
+      "designation": "2024/25:2848",
+      "by": "Sten Bergheden och Johanna Rantsi",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023031",
+      "designation": "2024/25:3031",
+      "by": "Aron Emilsson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023037",
+      "designation": "2024/25:3037",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC023038",
+      "designation": "2024/25:3038",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HC023047",
+      "designation": "2024/25:3047",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023116",
+      "designation": "2024/25:3116",
+      "by": "Eric Westroth",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC023160",
+      "designation": "2024/25:3160",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HC023169",
+      "designation": "2024/25:3169",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02398",
+      "designation": "2024/25:398",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC02517",
+      "designation": "2024/25:517",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC0254",
+      "designation": "2024/25:54",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02761",
+      "designation": "2024/25:761",
+      "by": "Heléne Björklund",
+      "party": "S",
+      "points": [1]
+    }
+  ]
+}

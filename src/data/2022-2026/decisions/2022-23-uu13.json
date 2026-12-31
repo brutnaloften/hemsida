@@ -1,0 +1,96 @@
+{
+  "id": "2022-23-uu13",
+  "term": "2022-2026",
+  "dok_id": "HA01UU13",
+  "rm": "2022/23",
+  "beteckning": "UU13",
+  "title": "Europarådet",
+  "committee": "UU",
+  "date": "2023-06-14",
+  "published": "2023-06-09",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en redogörelse och en skrivelse med anknytning till Europarådet.",
+    "I redogörelsen från Europarådets svenska delegation beskrivs delegationens arbete vid Europarådets parlamentariska församling under 2022. I skrivelsen beskrivs verksamheten inom Europarådets ministerkommitté under helåret 2021 och första halvåret 2022.",
+    "Riksdagen avslutade ärendet genom att lägga skrivelsen och redogörelsen till handlingarna. Riksdagen sa samtidigt nej till åtta förslag i motioner från den allmänna motionstiden 2022."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA04ER1",
+      "designation": "2022/23:ER1",
+      "title": "Europarådets svenska delegations redogörelse om verksamheten under 2022",
+      "kind": "redogorelse"
+    },
+    {
+      "dok_id": "HA0326",
+      "designation": "2022/23:26",
+      "title": "Verksamhet inom Europarådets ministerkommitté under helåret 2021 och första halvåret 2022",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Europarådet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2c77e9c5-162f-40d6-a791-2fafd2134939",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [248, 36, 21, 44]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Skrivelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Redogörelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021747",
+      "designation": "2022/23:1747",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022303",
+      "designation": "2022/23:2303",
+      "by": "Kerstin Lundgren och Anna Lasses",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA0253",
+      "designation": "2022/23:53",
+      "by": "Lotta Johnsson Fornarve m.fl.",
+      "party": "V",
+      "points": [1]
+    }
+  ]
+}

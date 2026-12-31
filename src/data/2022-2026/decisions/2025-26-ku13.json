@@ -1,0 +1,83 @@
+{
+  "id": "2025-26-ku13",
+  "term": "2022-2026",
+  "dok_id": "HD01KU13",
+  "rm": "2025/26",
+  "beteckning": "KU13",
+  "title": "Kompletterande bestämmelser till EU:s förordning om politisk reklam",
+  "committee": "KU",
+  "date": "2025-11-19",
+  "published": "2025-11-13",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om kompletterande bestämmelser till EU:s förordning om politisk reklam. Förslaget innebär i huvudsak att vissa kompletterande bestämmelser till förordningen samlas i en ny lag.",
+    "Den nya lagen beskriver bland annat vilka befogenheter de ansvariga myndigheterna har och vilka sanktionsavgifter som kan bli aktuella vid överträdelser av förordningen.",
+    "Syftet med EU-förordningen om politisk reklam är att öka transparensen för sådan reklam och att harmonisera reglerna för tillhandahållande av politiska reklamtjänster inom EU.",
+    "De nya reglerna börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD034",
+      "designation": "2025/26:4",
+      "title": "Kompletterande bestämmelser till EU:s förordning om politisk reklam",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1408",
+      "title": "Lag (2025:1408) med kompletterande bestämmelser till EU:s förordning om politisk reklam",
+      "base_sfs": "2025:1408",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1409",
+      "title": "Lag (2025:1409) om ändring i lagen (1971:289) om allmänna förvaltningsdomstolar",
+      "base_sfs": "1971:289",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ca0e6bbc-f397-4eae-8145-f1ce1915b680",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 61, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 0, 0, 1],
+        "totals": [237, 61, 0, 51]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD021426",
+      "designation": "2025/26:1426",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [1, 2]
+    }
+  ]
+}

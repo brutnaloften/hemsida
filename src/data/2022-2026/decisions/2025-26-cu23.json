@@ -1,0 +1,76 @@
+{
+  "id": "2025-26-cu23",
+  "term": "2022-2026",
+  "dok_id": "HD01CU23",
+  "rm": "2025/26",
+  "beteckning": "CU23",
+  "title": "Sysselsättning och boende på landsbygden",
+  "committee": "CU",
+  "date": "2026-04-15",
+  "published": "2026-04-09",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att vissa förvärv av lantbruksegendom ska undantas från jordförvärvslagens tillämpningsområde. Förslaget innebär att förvärv av lantbruksegendom som görs av ett syskon eller en förälder till överlåtaren inte längre ska kräva förvärvstillstånd.",
+    "Enligt jordförvärvslagen krävs förvärvstillstånd vid fysiska personers förvärv av lantbruksegendom när förvärvet avser egendom i glesbygds- eller omarronderingsområden.",
+    "De nya reglerna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03131",
+      "designation": "2025/26:131",
+      "title": "Sysselsättning och boende på landsbygden",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:596",
+      "title": "Lag (2026:596) om ändring i jordförvärvslagen (1979:230)",
+      "base_sfs": "1979:230",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Statens inlösenskyldighet vid nekat förvärvstillstånd i glesbygd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b0203470-488d-4b8f-ac8e-9034cebd4b91",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 9],
+          "M": [56, 0, 0, 10],
+          "V": [18, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [6, 0, 0, 2],
+        "totals": [276, 20, 0, 53]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023937",
+      "designation": "2025/26:3937",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

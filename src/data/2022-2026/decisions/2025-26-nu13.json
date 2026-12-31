@@ -1,0 +1,603 @@
+{
+  "id": "2025-26-nu13",
+  "term": "2022-2026",
+  "dok_id": "HD01NU13",
+  "rm": "2025/26",
+  "beteckning": "NU13",
+  "title": "Energipolitik",
+  "committee": "NU",
+  "date": "2026-03-04",
+  "published": "2026-02-26",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 197 förslag i motioner om energipolitik. Förslagen lämnades in under den allmänna motionstiden 2025.",
+    "Bland annat handlar förslagen om energipolitikens inriktning, kärnkraft, vindkraft, biobränslen och biodrivmedel, energieffektivisering, energigaser samt värme och kraftvärme.",
+    "Riksdagen hänvisar bland annat till den förda politiken och pågående arbete."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Energipolitikens inriktning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2b62ff90-71b5-407e-a77d-6ef86c0f16cb",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 19, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 2, 1],
+        "totals": [152, 94, 57, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Allmänt om kärnkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Fusionskraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b2b48464-5cc1-4462-8984-6baf5aa0ba22",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 3, 0, 1],
+        "totals": [152, 151, 0, 46]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Vindkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Vattenkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4deb575c-d0da-416d-b17e-4de89d685a05",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [2, 0, 91, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 19, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [2, 0, 13, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 3, 1],
+        "totals": [156, 21, 126, 46]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Solenergi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Biobränslen och biodrivmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Ladd- och tankinfrastruktur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Energieffektivisering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dca8d91f-fe53-45f3-b03a-db238f2adde6",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 19, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 3, 1],
+        "totals": [152, 15, 136, 46]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Biogas",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Vätgasstrategi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Övrigt om vätgas och elektrobränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Fossila bränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Värme och kraftvärme",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Geotermisk energi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Energitorv",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Energisäkerhet och energiberedskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Import av fossil energi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Övriga internationella energifrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Övriga energipolitiska frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021050",
+      "designation": "2025/26:1050",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [7]
+    },
+    {
+      "dok_id": "HD021145",
+      "designation": "2025/26:1145",
+      "by": "Anders Karlsson",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD021179",
+      "designation": "2025/26:1179",
+      "by": "Martina Johansson och Mikael Larsson",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD021314",
+      "designation": "2025/26:1314",
+      "by": "Per-Arne Håkansson m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD021437",
+      "designation": "2025/26:1437",
+      "by": "Markus Selin m.fl.",
+      "party": "S",
+      "points": [1, 9]
+    },
+    {
+      "dok_id": "HD021442",
+      "designation": "2025/26:1442",
+      "by": "Patrik Lundqvist m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD021447",
+      "designation": "2025/26:1447",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [1, 12]
+    },
+    {
+      "dok_id": "HD021481",
+      "designation": "2025/26:1481",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD021514",
+      "designation": "2025/26:1514",
+      "by": "Peter Ollén",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD021845",
+      "designation": "2025/26:1845",
+      "by": "Robert Olesen",
+      "party": "S",
+      "points": [20]
+    },
+    {
+      "dok_id": "HD021867",
+      "designation": "2025/26:1867",
+      "by": "Ulrika Heindorff m.fl.",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD021875",
+      "designation": "2025/26:1875",
+      "by": "Tomas Kronståhl",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD021878",
+      "designation": "2025/26:1878",
+      "by": "Laila Naraghi",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD022093",
+      "designation": "2025/26:2093",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD022248",
+      "designation": "2025/26:2248",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD022302",
+      "designation": "2025/26:2302",
+      "by": "Lars Isacsson",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD022368",
+      "designation": "2025/26:2368",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD022669",
+      "designation": "2025/26:2669",
+      "by": "Lars Engsund",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD022681",
+      "designation": "2025/26:2681",
+      "by": "Patrik Lundqvist m.fl.",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HD022789",
+      "designation": "2025/26:2789",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD022797",
+      "designation": "2025/26:2797",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 6, 7, 9, 12]
+    },
+    {
+      "dok_id": "HD022822",
+      "designation": "2025/26:2822",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [4, 7, 17]
+    },
+    {
+      "dok_id": "HD022975",
+      "designation": "2025/26:2975",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD02326",
+      "designation": "2025/26:326",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023273",
+      "designation": "2025/26:3273",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 16, 17, 20]
+    },
+    {
+      "dok_id": "HD023282",
+      "designation": "2025/26:3282",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023405",
+      "designation": "2025/26:3405",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [1, 6, 17]
+    },
+    {
+      "dok_id": "HD023410",
+      "designation": "2025/26:3410",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [18]
+    },
+    {
+      "dok_id": "HD023422",
+      "designation": "2025/26:3422",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 4, 6, 7, 9, 12, 13, 14, 16, 19, 20]
+    },
+    {
+      "dok_id": "HD023428",
+      "designation": "2025/26:3428",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [4, 7, 8, 10, 20]
+    },
+    {
+      "dok_id": "HD023546",
+      "designation": "2025/26:3546",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD023547",
+      "designation": "2025/26:3547",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [9, 20]
+    },
+    {
+      "dok_id": "HD023548",
+      "designation": "2025/26:3548",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [7, 10]
+    },
+    {
+      "dok_id": "HD023556",
+      "designation": "2025/26:3556",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD023582",
+      "designation": "2025/26:3582",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 20]
+    },
+    {
+      "dok_id": "HD023594",
+      "designation": "2025/26:3594",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 4, 5, 6, 7, 9, 11, 12, 14, 15]
+    },
+    {
+      "dok_id": "HD023596",
+      "designation": "2025/26:3596",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [1, 2, 10, 13, 14, 17, 20]
+    },
+    {
+      "dok_id": "HD0236",
+      "designation": "2025/26:36",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023653",
+      "designation": "2025/26:3653",
+      "by": "Aylin Nouri m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD023728",
+      "designation": "2025/26:3728",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023789",
+      "designation": "2025/26:3789",
+      "by": "Daniel Riazat",
+      "party": null,
+      "points": [1, 2, 4]
+    },
+    {
+      "dok_id": "HD02481",
+      "designation": "2025/26:481",
+      "by": "Jörgen Grubb m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02531",
+      "designation": "2025/26:531",
+      "by": "Isak From och Monica Haider",
+      "party": "S",
+      "points": [7, 17]
+    },
+    {
+      "dok_id": "HD02546",
+      "designation": "2025/26:546",
+      "by": "Isak From m.fl.",
+      "party": "S",
+      "points": [17]
+    },
+    {
+      "dok_id": "HD02625",
+      "designation": "2025/26:625",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [1]
+    },
+    {
+      "dok_id": "HD0264",
+      "designation": "2025/26:64",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD02653",
+      "designation": "2025/26:653",
+      "by": "Peder Björk m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD02679",
+      "designation": "2025/26:679",
+      "by": "Sanne Lennström",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD02767",
+      "designation": "2025/26:767",
+      "by": "Joakim Sandell m.fl.",
+      "party": "S",
+      "points": [1, 12]
+    },
+    {
+      "dok_id": "HD028",
+      "designation": "2025/26:8",
+      "by": "Robert Stenkvist",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02863",
+      "designation": "2025/26:863",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD02879",
+      "designation": "2025/26:879",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD02914",
+      "designation": "2025/26:914",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [7]
+    }
+  ]
+}

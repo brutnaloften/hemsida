@@ -1,0 +1,138 @@
+{
+  "id": "2024-25-sou29",
+  "term": "2022-2026",
+  "dok_id": "HC01SoU29",
+  "rm": "2024/25",
+  "beteckning": "SoU29",
+  "title": "Ett fritidskort för barn och unga – en aktiv och meningsfull fritid i gemenskap med andra",
+  "committee": "SoU",
+  "date": "2025-06-17",
+  "published": "2025-06-11",
+  "outcome": "adopted",
+  "summary": [
+    "Fler barn och unga ska få tillgång till idrott, kultur, friluftsliv och föreningsliv. Riksdagen sa ja till regeringens förslag om att införa ett fritidskort för barn och unga.",
+    "Förslagen innebär bland annat",
+    "ett statligt stöd i form av ett fritidskort för barns fritidsaktiviteter",
+    "en ny lag om E-hälsomyndighetens behandling av personuppgifter i ärenden om fritidskort",
+    "att fritidskort ska kunna lämnas till en av barnets vårdnadshavare som är bosatt i Sverige och som barnet bor hos",
+    "att E-hälsomyndigheten får ansvar för att handlägga frågor om fritidskort.",
+    "Syftet med fritidskortet är att främja barns förutsättningar att delta i fritidsaktiviteter som bidrar till en aktiv och meningsfull fritid tillsammans med andra.",
+    "Riksdagen sa också ja till regeringens förslag till ändringar i socialtjänstlagen och i lagen om uppgiftsskyldighet för att motverka felaktiga utbetalningar från välfärdssystemen samt fusk, regelöverträdelser och brottslighet i arbetslivet.",
+    "Lagändringarna börjar gälla den 8 september 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03157",
+      "designation": "2024/25:157",
+      "title": "Ett fritidskort för barn och unga - en aktiv och meningsfull fritid i gemenskap med andra",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:759",
+      "title": "Lag (2025:759) om fritidskort",
+      "base_sfs": "2025:759",
+      "in_force": "2025-09-08"
+    },
+    {
+      "sfs": "2025:760",
+      "title": "Lag (2025:760) om E-hälsomyndighetens behandling av personuppgifter i ärenden om fritidskort",
+      "base_sfs": "2025:760",
+      "in_force": "2025-09-08"
+    },
+    {
+      "sfs": "2025:761",
+      "title": "Lag (2025:761) om ändring i lagen (2024:307) om uppgiftsskyldighet för att motverka felaktiga utbetalningar från välfärdssystemen samt fusk, regelöverträdelser och brottslighet i arbetslivet",
+      "base_sfs": "2024:307",
+      "in_force": "2025-09-08"
+    },
+    {
+      "sfs": "2025:762",
+      "title": "Lag (2025:762) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2025-09-08"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8fed33b4-1d72-4f51-b8d5-30ef1f6d1740",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [153, 149, 0, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Alternativ lösning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5dbee425-fb2e-420a-9b8c-b47f23f6c9ec",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [1, 0, 19, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [269, 15, 19, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023412",
+      "designation": "2024/25:3412",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023416",
+      "designation": "2024/25:3416",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023418",
+      "designation": "2024/25:3418",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023419",
+      "designation": "2024/25:3419",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "2025-26-nu7",
+  "term": "2022-2026",
+  "dok_id": "HD01NU7",
+  "rm": "2025/26",
+  "beteckning": "NU7",
+  "title": "Förbudet mot utvinning av uran tas bort",
+  "committee": "NU",
+  "date": "2025-11-05",
+  "published": "2025-10-23",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om uranbrytning i Sverige. Beslutet innebär att det blir tillåtet att bryta uran i Sverige och att uran klassas som koncessionsmineral, det vill säga mineral som är särskilt viktigt för samhället.",
+    "Beslutet innebär också att verksamheter som hanterar små mängder uran inte ska omfattas av krav på tillstånd och inte omfattas av det kommunala vetot. Det kommunala vetot innebär att kommuner genom ett lokalt politiskt beslut kan bestämma om verksamheten ska tillåtas eller inte i kommunen.",
+    "Lagändringarna börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03203",
+      "designation": "2024/25:203",
+      "title": "Förbudet mot utvinning av uran tas bort",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1043",
+      "title": "Lag (2025:1043) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1044",
+      "title": "Lag (2025:1044) om ändring i minerallagen (1991:45)",
+      "base_sfs": "1991:45",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "682d4a97-2e9e-41d2-8c94-85891e9f97c6",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 4, 0, 0],
+        "totals": [149, 148, 0, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sekundär utvinning av uran",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bd92bdce-1d0f-4748-a5df-b17f18a66de7",
+        "about": "decision",
+        "against": ["S", "V", "C"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [2, 0, 13, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 3, 0],
+        "totals": [151, 130, 16, 52]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Det kommunala vetot",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "129f414a-f7e3-4f77-8aca-8760cbefee04",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 3, 0, 0],
+        "totals": [150, 147, 0, 52]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Förbud mot brytning i alunskiffer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ffee7364-d706-4d9f-85a2-f47f243e4486",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [86, 1, 4, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 3],
+          "C": [18, 0, 1, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 2, 1, 0],
+        "totals": [254, 37, 6, 52]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD02208",
+      "designation": "2025/26:208",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 3, 4]
+    },
+    {
+      "dok_id": "HD02216",
+      "designation": "2025/26:216",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HD02272",
+      "designation": "2025/26:272",
+      "by": "Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD0256",
+      "designation": "2025/26:56",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1, 4]
+    }
+  ]
+}

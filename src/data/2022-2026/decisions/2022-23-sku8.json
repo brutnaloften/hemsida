@@ -1,0 +1,311 @@
+{
+  "id": "2022-23-sku8",
+  "term": "2022-2026",
+  "dok_id": "HA01SkU8",
+  "rm": "2022/23",
+  "beteckning": "SkU8",
+  "title": "Bättre möjligheter för Skatteverket att göra dataanalyser och urval i folkbokföringsverksamheten",
+  "committee": "SkU",
+  "date": "2023-03-29",
+  "published": "2023-03-24",
+  "outcome": "adopted",
+  "summary": [
+    "Skatteverket ska få bättre möjligheter att minska mängden fel och fusk i folkbokföringen. Detta för att kunna motverka brottslighet som riktas mot bland annat välfärdssystemen. Riksdagen sa ja till regeringens förslag.",
+    "Genom lagändringarna får Skatteverket behandla personuppgifter för att göra dataanalyser och urval i syfte att förebygga, förhindra och upptäcka felaktiga uppgifter i folkbokföringen. Myndigheten ska rikta in sig på områden med hög risk för fel och fusk och där man kan uppnå bästa möjliga effekt.",
+    "För de uppgifter som samlas in för analys och urval införs en ny reglering, som bland annat syftar till att minska det intrång i den personliga integriteten som förslagen kan innebära. Till exempel införs särskilda regler om längsta tid för behandling av personuppgifter samt ett starkt sekretesskydd.",
+    "Lagändringarna som gäller dataanalyser och urval och ändringen i lagen om riskskatt för kreditinstitut börjar gälla den 1 maj 2023. Övriga lagändringar börjar gälla den 1 september 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0341",
+      "designation": "2022/23:41",
+      "title": "Bättre möjligheter för Skatteverket att göra dataanalyser och urval i folkbokföringsverksamheten",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:160",
+      "title": "Lag (2023:160) om ändring i ärvdabalken",
+      "base_sfs": "1958:637",
+      "in_force": "2023-09-01"
+    },
+    {
+      "sfs": "2023:161",
+      "title": "Lag (2023:161) om ändring i lagen (2001:182) om behandling av personuppgifter i Skatteverkets folkbokföringsverksamhet",
+      "base_sfs": "2001:182",
+      "in_force": "2023-05-01"
+    },
+    {
+      "sfs": "2023:162",
+      "title": "Lag (2023:162) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2023-05-01"
+    },
+    {
+      "sfs": "2023:163",
+      "title": "Lag (2023:163) om ändring i lagen (2021:1256) om riskskatt för kreditinstitut",
+      "base_sfs": "2021:1256",
+      "in_force": "2023-05-01"
+    },
+    {
+      "sfs": "2023:164",
+      "title": "Lag (2023:164) om ändring i lagen (2022:1700) om ändring i lagen (2001:182) om behandling av personuppgifter i Skatteverkets folkbokföringsverksamhet",
+      "base_sfs": "2001:182",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a1281de7-2cec-4fe4-b717-1b5b6f72fed4",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [65, 0, 0, 8],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [282, 21, 0, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppgifter som får behandlas i analys- och urvalsdatabasen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Folkräkning m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2c788119-657e-4479-81f3-be7f9c3a6170",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [0, 0, 63, 10],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [145, 93, 63, 48]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Folkbokföring av barn på två adresser m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "73f8c7f8-733a-4f11-b812-0b9fa1c04726",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [281, 21, 0, 47]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Skydd för folkbokföringsuppgifter m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4737a764-495f-4f78-92f9-e487423fe84f",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [1, 0, 92, 14],
+          "SD": [0, 0, 64, 9],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [124, 21, 156, 48]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Samordningsnummer m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "518da301-a160-48dc-91b5-0cc179d4ac3b",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [0, 63, 1, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [238, 63, 1, 47]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Övriga frågor om folkbokföring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021022",
+      "designation": "2022/23:1022",
+      "by": "Per Söderlund m.fl.",
+      "party": "SD",
+      "points": [3, 5, 6]
+    },
+    {
+      "dok_id": "HA02123",
+      "designation": "2022/23:123",
+      "by": "Anna Vikström",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021311",
+      "designation": "2022/23:1311",
+      "by": "Alexandra Völker och Azadeh Rojhan",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA021431",
+      "designation": "2022/23:1431",
+      "by": "Adnan Dibrani",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021436",
+      "designation": "2022/23:1436",
+      "by": "Monica Haider",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021493",
+      "designation": "2022/23:1493",
+      "by": "Bo Broman",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021673",
+      "designation": "2022/23:1673",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [4, 5]
+    },
+    {
+      "dok_id": "HA021680",
+      "designation": "2022/23:1680",
+      "by": "Helena Vilhelmsson m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA022141",
+      "designation": "2022/23:2141",
+      "by": "Markus Wiechel och Lars Andersson",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02223",
+      "designation": "2022/23:223",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA022315",
+      "designation": "2022/23:2315",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA02292",
+      "designation": "2022/23:292",
+      "by": "Jan Ericson",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02559",
+      "designation": "2022/23:559",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02881",
+      "designation": "2022/23:881",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02883",
+      "designation": "2022/23:883",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02959",
+      "designation": "2022/23:959",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02961",
+      "designation": "2022/23:961",
+      "by": "Magnus Persson m.fl.",
+      "party": "SD",
+      "points": [3]
+    }
+  ]
+}

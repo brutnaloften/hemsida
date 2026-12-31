@@ -1,0 +1,129 @@
+{
+  "id": "2025-26-sfu33",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU33",
+  "rm": "2025/26",
+  "beteckning": "SfU33",
+  "title": "Skärpta regler om utvisning på grund av brott",
+  "committee": "SfU",
+  "date": "2026-06-16",
+  "published": "2026-06-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att skärpa reglerna om utvisning på grund av brott så att fler utlänningar som begår brott utvisas. Som huvudregel ska brott som ger strängare straff än böter kunna leda till utvisning. Dessutom ska avvägningen av skälen för och emot utvisning i fler fall leda till utvisning.",
+    "Reglerna ändras även så att personer som kom till Sverige innan de fyllt 15 år inte längre får samma skydd mot utvisning. Dessutom ska domstolar inte längre ta hänsyn till verkställighetshinder, det vill säga praktiska hinder för att genomföra utvisningen.",
+    "Vidare ska återreseförbud bli längre och i vissa fall gälla utan tidsgräns. Åklagare ska också i vissa fall vara skyldiga att begära utvisning i brottmål. Slutligen införs skärpta straff för vissa brott enligt utlänningslagen.",
+    "Lagändringarna börjar gälla den 1 september 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03235",
+      "designation": "2025/26:235",
+      "title": "Skärpta regler om utvisning på grund av brott",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1259",
+      "title": "Lag (2026:1259) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2026-09-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "db442127-c0a0-4cc5-aec2-b0b0e0a33d78",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [1, 0, 23, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [280, 25, 41, 3]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utlänningar som kom till Sverige innan de fyllde 15 år",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "70b91856-1b84-4a9e-bcf0-247f16897474",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 0, 4, 1],
+        "totals": [279, 24, 43, 3]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Intresseavvägning och verkställighetshinder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Straffvärdegräns och en skyldighet för domstolar att på eget initiativ besluta om utvisning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024090",
+      "designation": "2025/26:4090",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024095",
+      "designation": "2025/26:4095",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [1, 2, 3, 5]
+    },
+    {
+      "dok_id": "HD024097",
+      "designation": "2025/26:4097",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4]
+    }
+  ]
+}

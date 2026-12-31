@@ -1,0 +1,93 @@
+{
+  "id": "2025-26-ku12",
+  "term": "2022-2026",
+  "dok_id": "HD01KU12",
+  "rm": "2025/26",
+  "beteckning": "KU12",
+  "title": "Kompletterande bestämmelser till EU:s mediefrihetsförordning",
+  "committee": "KU",
+  "date": "2025-11-12",
+  "published": "2025-11-07",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att bestämmelser som kompletterar EU:s mediefrihetsförordning samlas i en ny lag.",
+    "Förslaget innebär bland annat att",
+    "Mediemyndigheten kommer att ha tillsynsansvar och bland annat övervaka regler, hantera en ny databas över medieägande och bedöma mediekoncentrationer",
+    "medieleverantörer ska få en skyldighet att lämna information till Mediemyndigheten, som exempelvis leverantörens juridiska namn och kontaktuppgifter.",
+    "Syftet med mediefrihetsförordningen är bland annat att främja mediemångfald, skydda journalister och säkerställa att medieföretag kan verka oberoende, utan politisk eller ekonomisk påverkan.",
+    "I förslaget ingår även en ändring av den nya lagen. Ändringen beror på att vissa bestämmelser i lagen ska börja gälla vid en senare tidpunkt.",
+    "Den nya lagen börjar gälla den 1 januari 2026 och vissa ändringar i lagen börjar gälla den 8 maj 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03197",
+      "designation": "2024/25:197",
+      "title": "Kompletterande bestämmelser till EU:s mediefrihetsförordning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1242",
+      "title": "Lag (2025:1242) med kompletterande bestämmelser till EU:s mediefrihetsförordning",
+      "base_sfs": "2025:1242",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1243",
+      "title": "Lag (2025:1243) om ändring i lagen (2025:1242) med kompletterande bestämmelser till EU:s mediefrihetsförordning",
+      "base_sfs": "2025:1242",
+      "in_force": "2027-05-08"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a5e1ecc2-d40b-4c0e-93b9-d1893f0c04fa",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 1, 2, 0],
+        "totals": [237, 64, 2, 46]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Tillsyn och administrativ börda",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD02213",
+      "designation": "2025/26:213",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [2, 3]
+    }
+  ]
+}

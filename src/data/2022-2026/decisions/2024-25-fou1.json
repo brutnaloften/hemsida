@@ -1,0 +1,122 @@
+{
+  "id": "2024-25-fou1",
+  "term": "2022-2026",
+  "dok_id": "HC01FöU1",
+  "rm": "2024/25",
+  "beteckning": "FöU1",
+  "title": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+  "committee": "FöU",
+  "date": "2024-12-04",
+  "published": "2024-11-28",
+  "outcome": "adopted",
+  "summary": [
+    "Totalt cirka 169 miljarder kronor ur statens budget för 2025 går till utgiftsområdet Försvar och samhällets krisberedskap. Riksdagen sa ja till regeringens förslag i budgetpropositionen för 2025 om hur pengarna inom utgiftsområdet ska fördelas.",
+    "Mest pengar, drygt 66 miljoner, går till förbandsverksamhet och beredskap. Drygt 59 miljarder går till anskaffning av materiel och anläggningar och knappt 23 miljarder går till stöd till Ukraina.",
+    "Riksdagen sa också ja till regeringens förslag om exempelvis ekonomiska bemyndiganden och investeringsplaner. Samtidigt sa riksdagen nej till alternativa budgetförslag i motioner.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen om den 27 november 2024. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC031",
+      "designation": "2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Mål och resultatredovisning för utgiftsområde 6",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "79dd2c91-3d33-4ab9-8250-afe06072ed46",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [17, 0, 0, 7],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [200, 94, 0, 55]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Statens budget inom utgiftsområde 6",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stöd till Ukraina",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4aea9df7-e24f-4c07-9095-64c6f9bbc486",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [17, 0, 0, 7],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [274, 20, 0, 55]
+      }
+    }
+  ],
+  "main_point": 2,
+  "motions": [
+    {
+      "dok_id": "HC022159",
+      "designation": "2024/25:2159",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023023",
+      "designation": "2024/25:3023",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023085",
+      "designation": "2024/25:3085",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023160",
+      "designation": "2024/25:3160",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023162",
+      "designation": "2024/25:3162",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [3]
+    }
+  ]
+}

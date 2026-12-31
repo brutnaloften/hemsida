@@ -1,0 +1,89 @@
+{
+  "id": "2024-25-nu9",
+  "term": "2022-2026",
+  "dok_id": "HC01NU9",
+  "rm": "2024/25",
+  "beteckning": "NU9",
+  "title": "Tillgång till mät- och förbrukningsuppgifter på elmarknaden",
+  "committee": "NU",
+  "date": "2024-11-20",
+  "published": "2024-11-14",
+  "outcome": "adopted",
+  "summary": [
+    "Företagen på elmarknaden ska bli bättre på att ge sina kunder tillgång till mät- och förbrukningsuppgifter. Riksdagen sa ja till ett regeringsförslag som grundar sig på nya EU-regler på elmarknadsområdet.",
+    "Syftet med det nya regelverket, som innebär ändringar i ellagen, är att kunderna bättre ska kunna anpassa och planera sin energianvändning. Lagändringarna börjar gälla den 5 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0332",
+      "designation": "2024/25:32",
+      "title": "Tillgång till mät- och förbrukningsuppgifter på elmarknaden",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1187",
+      "title": "Lag (2024:1187) om ändring i ellagen (1997:857)",
+      "base_sfs": "1997:857",
+      "in_force": "2025-01-05"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tillgängliggörande av information",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Kostnader och avgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "78f33fd9-7722-4915-8111-835d94d5d532",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 13, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [260, 19, 13, 57]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023243",
+      "designation": "2024/25:3243",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023258",
+      "designation": "2024/25:3258",
+      "by": "Linus Lakso och Emma Nohrén",
+      "party": "MP",
+      "points": [2, 3]
+    }
+  ]
+}

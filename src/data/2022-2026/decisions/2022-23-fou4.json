@@ -1,0 +1,195 @@
+{
+  "id": "2022-23-fou4",
+  "term": "2022-2026",
+  "dok_id": "HA01FöU4",
+  "rm": "2022/23",
+  "beteckning": "FöU4",
+  "title": "Militära frågor",
+  "committee": "FöU",
+  "date": "2023-03-16",
+  "published": "2023-03-09",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 30 förslag, som inkommit i motioner under den allmänna motionstiden 2022. Förslagen handlade bland annat om Försvarsmaktens organisation. Utskottet ser ingen anledning till att förstärka Försvarsmaktens nuvarande organisation, och heller inga skäl att i nuläget ompröva enskilda delar av krigs- eller grundorganisationen.",
+    "Andra förslag handlar exempelvis om att ge Försvarsmakten större möjlighet att stödja polisen vid särskilda situationer, så som ett terrorangrepp. Riksdagen menar att Försvarsmaktens redan i dag har möjlighet att stödja polisen, och att förslag om att ytterligare utöka denna möjlighet behöver utredas grundligt."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Försvarsmaktsorganisationen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Försvarsmaktens stöd till polisen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "EF8FED14-2F2B-4C65-8DA6-882CFCD5F958",
+        "about": "reasoning",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 90, 0, 17],
+          "SD": [62, 0, 0, 11],
+          "M": [56, 0, 0, 12],
+          "V": [0, 19, 0, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [146, 143, 0, 60]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Totalförsvarets riksintresse och målkonflikter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b6d23ece-fbbc-4934-82fe-36cb4d866818",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [62, 0, 0, 11],
+          "M": [56, 0, 0, 12],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 19, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [236, 19, 34, 60]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Försvarsmaktens miljöarbete, övningsverksamhet och miljötillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Spridningstillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA02101",
+      "designation": "2022/23:101",
+      "by": "Marie Nicholson",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021235",
+      "designation": "2022/23:1235",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021253",
+      "designation": "2022/23:1253",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021764",
+      "designation": "2022/23:1764",
+      "by": "Aron Emilsson m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022190",
+      "designation": "2022/23:2190",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022262",
+      "designation": "2022/23:2262",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02247",
+      "designation": "2022/23:247",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 3, 4]
+    },
+    {
+      "dok_id": "HA02329",
+      "designation": "2022/23:329",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA0236",
+      "designation": "2022/23:36",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02640",
+      "designation": "2022/23:640",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02704",
+      "designation": "2022/23:704",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02833",
+      "designation": "2022/23:833",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02850",
+      "designation": "2022/23:850",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02948",
+      "designation": "2022/23:948",
+      "by": "Sven-Olof Sällström m.fl.",
+      "party": "SD",
+      "points": [1, 4]
+    },
+    {
+      "dok_id": "HA02970",
+      "designation": "2022/23:970",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [4]
+    }
+  ]
+}

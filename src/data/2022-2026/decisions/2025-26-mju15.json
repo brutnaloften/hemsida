@@ -1,0 +1,158 @@
+{
+  "id": "2025-26-mju15",
+  "term": "2022-2026",
+  "dok_id": "HD01MJU15",
+  "rm": "2025/26",
+  "beteckning": "MJU15",
+  "title": "Hund under kontroll",
+  "committee": "MJU",
+  "date": "2026-03-19",
+  "published": "2026-03-11",
+  "outcome": "adopted",
+  "summary": [
+    "Länsstyrelserna ska få fler verktyg för att utöva tillsyn över hundar för att förebygga och hindra att hundar orsakar skador. Som exempel kan nämnas att länsstyrelserna får tillträde till bostäder och andra utrymmen för tillsynen och att de i större utsträckning får besluta om omedelbara omhändertaganden.",
+    "Riksdagen sa ja till regeringens förslag som också innebär att Polismyndigheten, i vissa fall, kan besluta om avlivning av djur som omhändertagits enligt djurskyddslagen.",
+    "De nya reglerna börjar gälla den 1 maj 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0357",
+      "designation": "2025/26:57",
+      "title": "Hund under kontroll",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:296",
+      "title": "Lag (2026:296) om ändring i lagen (2007:1150) om tillsyn över hundar och katter",
+      "base_sfs": "2007:1150",
+      "in_force": "2026-05-01"
+    },
+    {
+      "sfs": "2026:297",
+      "title": "Lag (2026:297) om ändring i djurskyddslagen (2018:1192)",
+      "base_sfs": "2018:1192",
+      "in_force": "2026-05-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Finansiering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2cf99e74-9e95-49c4-8119-b795b01bfb0f",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 17, 0, 5],
+          "C": [0, 0, 21, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [3, 0, 0, 2],
+        "totals": [243, 30, 21, 55]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Omplacering och avlivning av hundar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8e10b585-28f8-48c9-82c3-facba2809fe3",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [17, 0, 0, 5],
+          "C": [20, 0, 1, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [3, 0, 0, 2],
+        "totals": [280, 13, 1, 55]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Hundavel och hundsmuggling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0e141968-d2cc-4e53-b4ab-52a8da740137",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [17, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [200, 94, 0, 55]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Kamphundar och aggressiva hundar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD022706",
+      "designation": "2025/26:2706",
+      "by": "Mikael Oscarsson",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD023733",
+      "designation": "2025/26:3733",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD023858",
+      "designation": "2025/26:3858",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HD023859",
+      "designation": "2025/26:3859",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

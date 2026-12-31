@@ -1,0 +1,271 @@
+{
+  "id": "2022-23-ubu3",
+  "term": "2022-2026",
+  "dok_id": "HA01UbU3",
+  "rm": "2022/23",
+  "beteckning": "UbU3",
+  "title": "Studiestöd",
+  "committee": "UbU",
+  "date": "2023-02-23",
+  "published": "2023-02-17",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till ett trettiotal förslag i motioner från den allmänna motionstiden 2022 om studiestöd. Detta med hänvisning till gällande bestämmelser, pågående arbete och vidtagna åtgärder.",
+    "Motionerna handlar bland annat om villkoren inom studiestödssystemet, studiemedel för omställning och vidareutbildning, fribeloppet, studielån vid sjukskrivning och för personer med funktionsnedsättning och avskrivning av studielån."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Villkor för studiemedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a1c97d8d-ab4c-40ec-8115-2b8be4b63205",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [181, 93, 20, 55]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Studiemedel för vidareutbildning och omställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "51057154-7755-4dd2-beba-ff584e96bd26",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [1, 0, 92, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [169, 20, 105, 55]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Studiestartsstödet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Fribeloppet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f1d875ad-c0a7-4896-94aa-ae89b18bb4ee",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [274, 20, 0, 55]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Studiemedel vid sjukskrivning och för personer med funktionsnedsättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cc07ab2e-2e5c-4023-9a91-834444ea4e5c",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [63, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 20, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [168, 106, 20, 55]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Avskrivning av studielån för vissa yrkesgrupper",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "47aaac34-0050-4ccc-a06e-d559dfe1209a",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [0, 63, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [231, 63, 0, 55]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021141",
+      "designation": "2022/23:1141",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA021192",
+      "designation": "2022/23:1192",
+      "by": "Teresa Carvalho",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021339",
+      "designation": "2022/23:1339",
+      "by": "Amalia Rud Pedersen och Adrian Magnusson",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021383",
+      "designation": "2022/23:1383",
+      "by": "Patrik Jönsson",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021480",
+      "designation": "2022/23:1480",
+      "by": "Adnan Dibrani",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021673",
+      "designation": "2022/23:1673",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02168",
+      "designation": "2022/23:168",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021757",
+      "designation": "2022/23:1757",
+      "by": "Johan Löfstrand m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022080",
+      "designation": "2022/23:2080",
+      "by": "Ann-Sofie Lifvenhage och Ann-Charlotte Hammar Johnsson",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022219",
+      "designation": "2022/23:2219",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 5]
+    },
+    {
+      "dok_id": "HA022240",
+      "designation": "2022/23:2240",
+      "by": "Mattias Eriksson Falk",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA02489",
+      "designation": "2022/23:489",
+      "by": "Peter Hedberg och Anna-Belle Strömberg",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02494",
+      "designation": "2022/23:494",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02560",
+      "designation": "2022/23:560",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02583",
+      "designation": "2022/23:583",
+      "by": "Helena Storckenfeldt",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02740",
+      "designation": "2022/23:740",
+      "by": "Nicklas Attefjord",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA0282",
+      "designation": "2022/23:82",
+      "by": "Samuel Gonzalez Westling m.fl.",
+      "party": "V",
+      "points": [2, 5]
+    },
+    {
+      "dok_id": "HA02884",
+      "designation": "2022/23:884",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1, 4]
+    }
+  ]
+}

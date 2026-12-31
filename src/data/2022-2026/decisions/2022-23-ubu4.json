@@ -1,0 +1,202 @@
+{
+  "id": "2022-23-ubu4",
+  "term": "2022-2026",
+  "dok_id": "HA01UbU4",
+  "rm": "2022/23",
+  "beteckning": "UbU4",
+  "title": "Förskolan",
+  "committee": "UbU",
+  "date": "2023-03-08",
+  "published": "2023-02-10",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till ett trettiotal förslag i motioner från den allmänna motionstiden 2022 om förskolan. Detta med hänvisning till gällande bestämmelser, vidtagna åtgärder och pågående arbete.",
+    "Motionerna handlar bland annat om kvalitet och förutsättningar i förskolan, om att delta i förskola och om annan pedagogisk verksamhet."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Övergripande förutsättningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "91c956bb-04d2-40e9-bc02-78d731b88251",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 90, 0, 17],
+          "SD": [0, 0, 64, 9],
+          "M": [57, 0, 0, 11],
+          "V": [19, 1, 0, 4],
+          "C": [20, 1, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [141, 92, 64, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Kvalitet i förskolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Deltagande i förskola m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Förutsättningar för att utveckla förskolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a86edc74-1c45-4330-a312-07fe7e3abc68",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 21, 0, 3],
+          "C": [0, 1, 20, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [151, 128, 20, 50]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Pedagogisk omsorg m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021023",
+      "designation": "2022/23:1023",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [1, 2, 3, 5]
+    },
+    {
+      "dok_id": "HA02114",
+      "designation": "2022/23:114",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021189",
+      "designation": "2022/23:1189",
+      "by": "Teresa Carvalho och Johanna Haraldsson",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021482",
+      "designation": "2022/23:1482",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021506",
+      "designation": "2022/23:1506",
+      "by": "Jim Svensk Larm m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021718",
+      "designation": "2022/23:1718",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021719",
+      "designation": "2022/23:1719",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021734",
+      "designation": "2022/23:1734",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021741",
+      "designation": "2022/23:1741",
+      "by": "Laila Naraghi",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021880",
+      "designation": "2022/23:1880",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HA022046",
+      "designation": "2022/23:2046",
+      "by": "Mikael Oscarsson",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA022128",
+      "designation": "2022/23:2128",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 4]
+    },
+    {
+      "dok_id": "HA022277",
+      "designation": "2022/23:2277",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02421",
+      "designation": "2022/23:421",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02616",
+      "designation": "2022/23:616",
+      "by": "Jim Svensk Larm",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02884",
+      "designation": "2022/23:884",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [2, 3, 4]
+    }
+  ]
+}

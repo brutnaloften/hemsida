@@ -1,0 +1,111 @@
+{
+  "id": "2025-26-au4",
+  "term": "2022-2026",
+  "dok_id": "HD01AU4",
+  "rm": "2025/26",
+  "beteckning": "AU4",
+  "title": "Regler om avstängning av statligt anställda",
+  "committee": "AU",
+  "date": "2025-11-05",
+  "published": "2025-10-23",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag att myndigheter ska kunna stänga av anställda.",
+    "Den möjligheten ska gälla om en arbetstagare befinner sig i en situation som har lett till uppsägning eller som kan antas leda till uppsägning eller avskedande.",
+    "Bland annat gäller dessa regler för förslaget:",
+    "Avstängningen ska gälla omedelbart och under en viss tid som får uppgå till max två månader i taget.",
+    "Om kollektivavtalet inte säger någonting annat ska arbetstagaren få behålla sin lön och andra anställningsförmåner under avstängningstiden.",
+    "I det fall arbetstagaren är medlem i facket behöver arbetsgivaren informera arbetstagarorganisationen om avstängningen, om det inte görs kan arbetstagaren ha rätt till skadestånd. Det gäller också om arbetsgivaren bryter mot vissa handläggningsföreskrifter.",
+    "Lagändringarna börjar gälla 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03204",
+      "designation": "2024/25:204",
+      "title": "Regler om avstängning av statligt anställda",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1020",
+      "title": "Lag (2025:1020) om beslutande organ i frågor om disciplinansvar m.m. beträffande arbetstagare hos riksdagen och dess myndigheter",
+      "base_sfs": "2025:1020",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1021",
+      "title": "Lag (2025:1021) om ändring i lagen (1994:260) om offentlig anställning",
+      "base_sfs": "1994:260",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1022",
+      "title": "Lag (2025:1022) om ändring i lagen (2002:1023) med instruktion för Riksrevisionen",
+      "base_sfs": "2002:1023",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1023",
+      "title": "Lag (2025:1023) om ändring i lagen (2011:745) med instruktion för Riksdagsförvaltningen",
+      "base_sfs": "2011:745",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1024",
+      "title": "Lag (2025:1024) om ändring i lagen (2022:1568) om Sveriges riksbank",
+      "base_sfs": "2022:1568",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Den framtida utformningen av reglerna om avstängning av statligt anställda",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8e788f46-829a-4417-b10b-3c3ba7815526",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 2, 0, 0],
+        "totals": [261, 21, 15, 52]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD02176",
+      "designation": "2025/26:176",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02303",
+      "designation": "2025/26:303",
+      "by": "Leila Ali Elmi m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

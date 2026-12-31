@@ -1,0 +1,110 @@
+{
+  "id": "2024-25-sou27",
+  "term": "2022-2026",
+  "dok_id": "HC01SoU27",
+  "rm": "2024/25",
+  "beteckning": "SoU27",
+  "title": "Uppdaterat högkostnadsskydd för läkemedel",
+  "committee": "SoU",
+  "date": "2025-05-22",
+  "published": "2025-05-15",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag att höja egenavgiften inom högkostnadsskyddet.",
+    "Förslaget innebär att kostnadstaket för egenavgiften höjs från 2 900 kronor till 3 800 kronor, det vill säga att patienterna själva ska stå för en större del av kostnaden innan högkostnadsskyddet träder in. Som högst ökar patientens kostnader med 900 kronor.",
+    "Kostnadstrappan inom högkostnadsskyddet höjs också och innebär att:",
+    "Patienter ska betala hela läkemedelskostnaden upp till 2 000 kronor, jämfört med dagens 1 450 kronor.",
+    "Det första trappsteget ändras så att patienten själv står för 75 % av kostnaden istället för dagens 50 %.",
+    "Lagen börjar gälla den 1 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03144",
+      "designation": "2024/25:144",
+      "title": "Uppdaterat högkostnadsskydd för läkemedel",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:578",
+      "title": "Lag (2025:578) om ändring i lagen (2002:160) om läkemedelsförmåner m.m.",
+      "base_sfs": "2002:160",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8f054c9b-f9f7-4a32-8423-31c1dd8eaad1",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [63, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [0, 18, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [169, 122, 0, 58]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Konsekvenser av förslaget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f96be47e-9d63-420c-9331-9a701366938f",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [63, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [0, 18, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [169, 122, 0, 58]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023358",
+      "designation": "2024/25:3358",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023369",
+      "designation": "2024/25:3369",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023380",
+      "designation": "2024/25:3380",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    }
+  ]
+}

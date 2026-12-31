@@ -1,0 +1,145 @@
+{
+  "id": "2025-26-mju21",
+  "term": "2022-2026",
+  "dok_id": "HD01MJU21",
+  "rm": "2025/26",
+  "beteckning": "MJU21",
+  "title": "Riksrevisionens rapport om statens insatser för jordbrukets klimatomställning",
+  "committee": "MJU",
+  "date": "2026-04-29",
+  "published": "2026-04-20",
+  "outcome": "filed",
+  "summary": [
+    "Riksrevisionen har granskat om statens insatser för jordbrukets klimatomställning är effektiva. Regeringen har i en skrivelse redovisat sin bedömning och sina åtgärder med anledning av de iakttagelser och rekommendationer som Riksrevisionen lämnar i sin rapport.",
+    "Riksrevisionens övergripande slutsats är att befintliga styrmedel i stort är effektivt utformade och genomförda men endast täcker en liten del av jordbrukets totala växthusgasutsläpp. Riksrevisionen bedömer samtidigt att regeringens styrning inte har lett till att jordbruket bidragit till klimatmålen på ett effektivt sätt.",
+    "Regeringen instämmer i vissa av de bedömningar och rekommendationer som Riksrevisionen har gjort. Riksdagen la skrivelsen till handlingarna, det vill säga avslutar ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03113",
+      "designation": "2025/26:113",
+      "title": "Riksrevisionens rapport om statens insatser för jordbrukets klimatomställning",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Plan för jordbrukets klimatomställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f1559584-99d8-4479-8c64-a106f3b1eae9",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [60, 0, 0, 10],
+          "M": [57, 0, 0, 9],
+          "V": [0, 13, 0, 8],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [9, 0, 0, 7]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [147, 144, 0, 58]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Styrmedel för jordbrukets klimatomställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f31ab139-0aa9-4070-98bb-82ba8e972f65",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [60, 0, 0, 10],
+          "M": [57, 0, 0, 9],
+          "V": [0, 13, 0, 8],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [9, 0, 0, 7]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [167, 124, 0, 58]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Jordbruksavdrag och biopremie",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8436c644-588d-42f1-8519-235c0793e680",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [60, 0, 0, 10],
+          "M": [57, 0, 0, 9],
+          "V": [13, 0, 0, 8],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [9, 0, 0, 7]
+        },
+        "other": [6, 0, 3, 0],
+        "totals": [253, 35, 3, 58]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Övriga stöd och åtgärder för jordbrukets klimatomställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Skrivelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD023914",
+      "designation": "2025/26:3914",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD023915",
+      "designation": "2025/26:3915",
+      "by": "Kajsa Fredholm m.fl.",
+      "party": "V",
+      "points": [1, 2, 4]
+    },
+    {
+      "dok_id": "HD023916",
+      "designation": "2025/26:3916",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HD023917",
+      "designation": "2025/26:3917",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4]
+    }
+  ]
+}

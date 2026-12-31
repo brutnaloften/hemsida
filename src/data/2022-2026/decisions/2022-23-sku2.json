@@ -1,0 +1,97 @@
+{
+  "id": "2022-23-sku2",
+  "term": "2022-2026",
+  "dok_id": "HA01SkU2",
+  "rm": "2022/23",
+  "beteckning": "SkU2",
+  "title": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+  "committee": "SkU",
+  "date": "2022-10-26",
+  "published": "2022-10-20",
+  "outcome": "rejected",
+  "summary": [
+    "Riksdagen sa nej till regeringens förslag att justera två skatter i relation till utvecklingen av bruttonationalprodukten (BNP), en så kallad BNP-indexering. Regeringens förslag gäller skatt på kemikalier i viss elektronik och skatt på förbränning av avfall. Förändringen som regeringen föreslår skulle innebära att skatterna justeras med hänsyn till både förändringar i konsumentprisindex (KPI) och utvecklingen av bruttonationalprodukten (BNP).",
+    "Riksdagen menar att de utvärderingar som gjorts av skatterna har visat att de inte har varit tillräckligt effektiva för att nå de mål som varit syftet med dem. Riksdagen påpekar också att regeringen har föreslagit att skatten på förbränning av avfall ska avskaffas i januari 2023. Mot bakgrund av detta sa riksdagen nej till regeringens förslag om att räkna om dessa skatter utifrån BNP-index."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903240",
+      "designation": "2021/22:240",
+      "title": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e187e14a-eaeb-42cd-a8a1-606bfad5d0e0",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [64, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 19, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 14, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [172, 94, 33, 50]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utveckla skatten på kemikalier i viss elektronik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c7e795a0-9f65-49c8-a574-6cbebf90dd0e",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [92, 0, 1, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "totals": [283, 14, 1, 51]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "H9024752",
+      "designation": "2021/22:4752",
+      "by": "Niklas Wykman m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "H9024753",
+      "designation": "2021/22:4753",
+      "by": "Eric Westroth m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA0211",
+      "designation": "2022/23:11",
+      "by": "Linus Lakso och Emma Nohrén",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

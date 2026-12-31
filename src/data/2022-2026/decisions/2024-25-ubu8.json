@@ -1,0 +1,266 @@
+{
+  "id": "2024-25-ubu8",
+  "term": "2022-2026",
+  "dok_id": "HC01UbU8",
+  "rm": "2024/25",
+  "beteckning": "UbU8",
+  "title": "Förskolan",
+  "committee": "UbU",
+  "date": "2025-02-19",
+  "published": "2025-01-29",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 40 förslag som rör förskolan i motioner från den allmänna motionstiden 2024. Förslagen handlar till exempel om deltagande i förskola, kvalitet och likvärdighet i förskolan samt personalkategorier och kompetens i förskolan.",
+    "Riksdagen hänvisar bland annat till gällande bestämmelser och att det redan pågår arbete inom de områden som förslagen gäller."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Erbjudande av förskola",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Omsorg under tid då förskola eller fritidshem inte erbjuds",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d6cfb7d2-c013-4653-89ea-5c4cf59da425",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [1, 18, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [168, 122, 0, 59]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Barngruppernas storlek och personaltäthet i förskolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dfe3ef3d-33e1-45bd-bb79-72908524a578",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [0, 0, 63, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 0, 19, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [104, 91, 96, 58]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Stöd och likvärdighet i förskolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b8f54ed7-6979-4659-9e7a-42061fa492e9",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [62, 0, 0, 10],
+          "M": [57, 0, 0, 11],
+          "V": [0, 0, 19, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [250, 21, 19, 59]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Förskolekommission",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Skyddad yrkestitel för barnskötare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b3443519-ff73-4edb-85de-effbf500486b",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 19, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [147, 144, 0, 58]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kompetensutveckling i förskolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021147",
+      "designation": "2024/25:1147",
+      "by": "Mikael Oscarsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021448",
+      "designation": "2024/25:1448",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021629",
+      "designation": "2024/25:1629",
+      "by": "Lawen Redar",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021660",
+      "designation": "2024/25:1660",
+      "by": "Camilla Rinaldo Miller",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021685",
+      "designation": "2024/25:1685",
+      "by": "Johanna Haraldsson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HC021811",
+      "designation": "2024/25:1811",
+      "by": "Patrik Lundqvist m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021931",
+      "designation": "2024/25:1931",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [3, 4, 6]
+    },
+    {
+      "dok_id": "HC021932",
+      "designation": "2024/25:1932",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022128",
+      "designation": "2024/25:2128",
+      "by": "Sanna Backeskog m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022351",
+      "designation": "2024/25:2351",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022493",
+      "designation": "2024/25:2493",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC022649",
+      "designation": "2024/25:2649",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC023024",
+      "designation": "2024/25:3024",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [5, 7]
+    },
+    {
+      "dok_id": "HC023161",
+      "designation": "2024/25:3161",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [4, 6, 7]
+    },
+    {
+      "dok_id": "HC023217",
+      "designation": "2024/25:3217",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 6]
+    },
+    {
+      "dok_id": "HC02642",
+      "designation": "2024/25:642",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC02916",
+      "designation": "2024/25:916",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "2025-26-nu8",
+  "term": "2022-2026",
+  "dok_id": "HD01NU8",
+  "rm": "2025/26",
+  "beteckning": "NU8",
+  "title": "Förbättrad utformning av EU:s elmarknad",
+  "committee": "NU",
+  "date": "2025-11-26",
+  "published": "2025-11-12",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om regeländringar på elmarknaden. Ändringarna ska göras för att anpassa svensk lag till förändrade EU-regler.",
+    "Bland annat föreslås följande:",
+    "Elleverantörer med fler än 200 000 elanvändare ska kunna erbjuda avtal med fast löptid och pris.",
+    "Elanvändare ska få en sammanfattning av de viktigaste avtalsvillkoren innan ett avtal ingås eller förlängs.",
+    "Elleverantörer ska ha strategier för att minska risken för att inte kunna leverera el.",
+    "Nätföretag ska välja så kallade anvisade elleverantörer på ett rättvist, öppet och icke-diskriminerande sätt.",
+    "Dessa samt övriga regeländringar börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0316",
+      "designation": "2025/26:16",
+      "title": "Förbättrad utformning av EU:s elmarknad",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1330",
+      "title": "Lag (2025:1330) om ändring i ellagen (1997:857)",
+      "base_sfs": "1997:857",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1331",
+      "title": "Lag (2025:1331) om ändring i lagen (2011:1200) om elcertifikat",
+      "base_sfs": "2011:1200",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Anvisade elleverantörer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0f410663-1201-44dd-823d-c5d9dfb05145",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 17, 0, 5],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 2, 0, 1],
+        "totals": [170, 126, 0, 53]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023550",
+      "designation": "2025/26:3550",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "2023-24-nu17",
+  "term": "2022-2026",
+  "dok_id": "HB01NU17",
+  "rm": "2023/24",
+  "beteckning": "NU17",
+  "title": "Natura 2000-tillstånd i samband med ansökan om bearbetningskoncession enligt minerallagen",
+  "committee": "NU",
+  "date": "2024-05-29",
+  "published": "2024-05-16",
+  "outcome": "adopted",
+  "summary": [
+    "Tillståndsprocesserna för gruvor i Sverige ska effektiviseras. Riksdagen sade ja till regeringens förslag om ändringar i minerallagen som innebär att Natura 2000-tillstånd inte ska vara en förutsättning för att en ansökan om bearbetningskoncession ska kunna beviljas.",
+    "Riksdagen anser att förslaget tillgodoser de EU-rättsliga kraven på en fullständig, exakt och slutgiltig bedömning av hur livsmiljöer och arter i ett Natura 2000-område påverkas.",
+    "De nya reglerna träder i kraft den 1 juli 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03126",
+      "designation": "2023/24:126",
+      "title": "Natura 2000-tillstånd i samband med ansökan om bearbetningskoncession enligt minerallagen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:325",
+      "title": "Lag (2024:325) om ändring i minerallagen (1991:45)",
+      "base_sfs": "1991:45",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "10d20f54-fd76-4ebd-9564-155c7a6c8b9b",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [18, 0, 0, 6],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [275, 15, 0, 59]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utredning om prövningen enligt miljöbalkens hushållningsbestämmelser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "E87A69BF-6772-4DA7-B88F-A0A7FB284C71",
+        "about": "reasoning",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [257, 15, 18, 59]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022872",
+      "designation": "2023/24:2872",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022874",
+      "designation": "2023/24:2874",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

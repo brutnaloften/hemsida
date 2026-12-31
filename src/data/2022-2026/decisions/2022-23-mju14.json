@@ -1,0 +1,472 @@
+{
+  "id": "2022-23-mju14",
+  "term": "2022-2026",
+  "dok_id": "HA01MJU14",
+  "rm": "2022/23",
+  "beteckning": "MJU14",
+  "title": "Fiskeripolitik",
+  "committee": "MJU",
+  "date": "2023-05-11",
+  "published": "2023-05-04",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till de 106 förslag i motioner om fiskeripolitiska åtgärder som kommit in under den allmänna motionstiden 2022 och hänvisar framför allt till pågående arbete.",
+    "Förslagen handlar bland annat om åtgärder för miljömässigt hållbara bestånd, trålfiske, åtgärder för att främja svensk fiskerinäring, fiskerikontroll, vattenbruk och fritidsfiske."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Övergripande åtgärder för hållbara bestånd, bl.a. bestånden av sill och strömming",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e7d75131-d558-432e-8a72-cae33d18b70e",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 90, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [189, 14, 90, 56]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Hållbara fiskekvoter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b5720215-cfad-4288-b6b7-6fb731deeada",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [0, 0, 62, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [211, 20, 62, 56]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Åtgärder för att bevara ålen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Åtgärder för att minska sälmaskens påverkan på bestånden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Övriga artspecifika åtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Utflyttning av trålgränsen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "03ecbef1-07a4-4fa2-96f3-e72ce571f971",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [238, 35, 20, 56]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Förbud mot bottentrålning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Begränsningar av trålfisket i övrigt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0aed1e68-457d-45ef-9ae5-7237130415f7",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 90, 0, 17],
+          "SD": [0, 0, 62, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [127, 90, 76, 56]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Selektiva redskap och alternativa fiskemetoder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8da9aa09-585d-421e-b7c7-5815301772bf",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [0, 62, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [211, 62, 20, 56]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Övergripande åtgärder för att främja svensk fiskerinäring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Regelförenkling för svenskt yrkesfiske",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Generationsväxling och nyrekrytering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Systemen för fördelning av fiskemöjligheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Överlåtbara ålfisketillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Fiskerikontroll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Regler och tillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Ekonomiskt stöd och vattenbruk som areell näring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Övriga frågor om vattenbruk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Fiskeri- och vattenbruksnäringen och marina vindkraftverk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Fritidsfiske",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 21,
+      "rubrik": "En nordisk strategi för fiske",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021107",
+      "designation": "2022/23:1107",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [20]
+    },
+    {
+      "dok_id": "HA021218",
+      "designation": "2022/23:1218",
+      "by": "Aron Emilsson",
+      "party": "SD",
+      "points": [8, 13, 20, 21]
+    },
+    {
+      "dok_id": "HA021268",
+      "designation": "2022/23:1268",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021411",
+      "designation": "2022/23:1411",
+      "by": "Johan Hultberg",
+      "party": "M",
+      "points": [5, 9, 10, 11, 12, 19]
+    },
+    {
+      "dok_id": "HA021435",
+      "designation": "2022/23:1435",
+      "by": "Tomas Eneroth",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA021481",
+      "designation": "2022/23:1481",
+      "by": "Mattias Jonsson och Adnan Dibrani",
+      "party": "S",
+      "points": [20]
+    },
+    {
+      "dok_id": "HA021497",
+      "designation": "2022/23:1497",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021582",
+      "designation": "2022/23:1582",
+      "by": "Roland Utbult",
+      "party": "KD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA021672",
+      "designation": "2022/23:1672",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [11, 16]
+    },
+    {
+      "dok_id": "HA021884",
+      "designation": "2022/23:1884",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021888",
+      "designation": "2022/23:1888",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [1, 12, 13]
+    },
+    {
+      "dok_id": "HA021944",
+      "designation": "2022/23:1944",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA021999",
+      "designation": "2022/23:1999",
+      "by": "Ann-Charlotte Hammar Johnsson m.fl.",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA022072",
+      "designation": "2022/23:2072",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [10, 18]
+    },
+    {
+      "dok_id": "HA022073",
+      "designation": "2022/23:2073",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [1, 8]
+    },
+    {
+      "dok_id": "HA022110",
+      "designation": "2022/23:2110",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1, 3, 6, 7, 8, 15]
+    },
+    {
+      "dok_id": "HA022144",
+      "designation": "2022/23:2144",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA022154",
+      "designation": "2022/23:2154",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02282",
+      "designation": "2022/23:282",
+      "by": "Peder Björk och Peter Hedberg",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02351",
+      "designation": "2022/23:351",
+      "by": "Anders W Jonsson",
+      "party": "C",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA02432",
+      "designation": "2022/23:432",
+      "by": "Lars Johnsson m.fl.",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02442",
+      "designation": "2022/23:442",
+      "by": "Susanne Nordström m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02473",
+      "designation": "2022/23:473",
+      "by": "Linnéa Wickman",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02777",
+      "designation": "2022/23:777",
+      "by": "Kjell Jansson och Fredrik Ahlstedt",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02790",
+      "designation": "2022/23:790",
+      "by": "Johan Hultberg",
+      "party": "M",
+      "points": [16, 18, 19]
+    },
+    {
+      "dok_id": "HA02798",
+      "designation": "2022/23:798",
+      "by": "Björn Söder m.fl.",
+      "party": "SD",
+      "points": [3, 14]
+    },
+    {
+      "dok_id": "HA02808",
+      "designation": "2022/23:808",
+      "by": "Ida Karkiainen och Fredrik Lundh Sammeli",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02843",
+      "designation": "2022/23:843",
+      "by": "Daniel Bäckström m.fl.",
+      "party": "C",
+      "points": [2, 6, 7, 9, 11, 12, 13, 16, 17, 18]
+    },
+    {
+      "dok_id": "HA02908",
+      "designation": "2022/23:908",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [16, 17]
+    },
+    {
+      "dok_id": "HA02937",
+      "designation": "2022/23:937",
+      "by": "Eric Palmqvist m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02969",
+      "designation": "2022/23:969",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20]
+    }
+  ]
+}

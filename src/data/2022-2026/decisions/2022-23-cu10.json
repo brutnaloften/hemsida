@@ -1,0 +1,465 @@
+{
+  "id": "2022-23-cu10",
+  "term": "2022-2026",
+  "dok_id": "HA01CU10",
+  "rm": "2022/23",
+  "beteckning": "CU10",
+  "title": "Bostadspolitik",
+  "committee": "CU",
+  "date": "2023-04-12",
+  "published": "2023-04-05",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till de cirka 120 förslagen i motioner som kommit in under den allmänna motionstiden 2022. Förslagen handlar om bland annat åtgärder för ökat bostadsbyggande, finansiering av bostadsbyggande, bostadsförsörjning, allmännyttiga kommunala bostadsaktiebolag, minskad segregation och trångboddhet, bostadsförmedling och förtur till bostad för vissa grupper samt innovativt, miljövänligt och hållbart byggande.",
+    "Riksdagen hänvisar till bland annat pågående arbete eller aviserade reformer inom området."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Åtgärder på bostadsmarknaden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5ab62c2b-6263-4442-9f5b-fd334f2ebb9a",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [1, 0, 20, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [154, 92, 56, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utredningar som tillsattes under förra valperioden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Finansiering av bostadsbyggande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Översyn av redovisningsregler",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Bostadsförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6cc5b5ed-2a0a-4658-a71b-cfbb59e500a4",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [1, 0, 91, 15],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [1, 0, 14, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [176, 21, 105, 47]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Allmännyttiga kommunala bostadsaktiebolag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Åtgärder mot segregation och trångboddhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Trygga bostadsområden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a54b399c-5176-4155-8174-5b670cb3d08c",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [0, 64, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [217, 64, 21, 47]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Gröna bostadsområden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Bostadsförmedling och förtur till bostad för vissa grupper",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Studentbostäder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Bostäder för äldre personer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f726428a-c24d-4c62-a2b3-4343b8835172",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [1, 0, 14, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [267, 21, 14, 47]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Bostadsanpassningslagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Innovativt, miljövänligt och hållbart byggande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Takytor som strategisk resurs",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Klimatanpassning av bebyggd miljö",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Informationsspridning i kristid",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021009",
+      "designation": "2022/23:1009",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [1, 4, 8, 11]
+    },
+    {
+      "dok_id": "HA021032",
+      "designation": "2022/23:1032",
+      "by": "Lars Mejern Larsson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021215",
+      "designation": "2022/23:1215",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 3, 4, 5, 14]
+    },
+    {
+      "dok_id": "HA021249",
+      "designation": "2022/23:1249",
+      "by": "Malcolm Momodou Jallow m.fl.",
+      "party": "V",
+      "points": [1, 6, 10]
+    },
+    {
+      "dok_id": "HA021311",
+      "designation": "2022/23:1311",
+      "by": "Alexandra Völker och Azadeh Rojhan",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021333",
+      "designation": "2022/23:1333",
+      "by": "Matilda Ernkrans och Karin Sundin",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021339",
+      "designation": "2022/23:1339",
+      "by": "Amalia Rud Pedersen och Adrian Magnusson",
+      "party": "S",
+      "points": [1, 3, 11]
+    },
+    {
+      "dok_id": "HA021454",
+      "designation": "2022/23:1454",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021655",
+      "designation": "2022/23:1655",
+      "by": "Anders Ådahl",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021672",
+      "designation": "2022/23:1672",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HA021673",
+      "designation": "2022/23:1673",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021701",
+      "designation": "2022/23:1701",
+      "by": "Lina Nordquist",
+      "party": "L",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA021880",
+      "designation": "2022/23:1880",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021963",
+      "designation": "2022/23:1963",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022026",
+      "designation": "2022/23:2026",
+      "by": "Mattias Vepsä m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022028",
+      "designation": "2022/23:2028",
+      "by": "Mattias Vepsä m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022171",
+      "designation": "2022/23:2171",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [1, 3, 12]
+    },
+    {
+      "dok_id": "HA022175",
+      "designation": "2022/23:2175",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1, 14]
+    },
+    {
+      "dok_id": "HA022190",
+      "designation": "2022/23:2190",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [14, 15]
+    },
+    {
+      "dok_id": "HA022217",
+      "designation": "2022/23:2217",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 5, 7]
+    },
+    {
+      "dok_id": "HA022267",
+      "designation": "2022/23:2267",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02401",
+      "designation": "2022/23:401",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02469",
+      "designation": "2022/23:469",
+      "by": "Mattias Jonsson",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02482",
+      "designation": "2022/23:482",
+      "by": "Lawen Redar",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02562",
+      "designation": "2022/23:562",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02564",
+      "designation": "2022/23:564",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA0264",
+      "designation": "2022/23:64",
+      "by": "Martin Westmont",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02683",
+      "designation": "2022/23:683",
+      "by": "Yasmine Bladelius",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02760",
+      "designation": "2022/23:760",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02762",
+      "designation": "2022/23:762",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1, 5, 7]
+    },
+    {
+      "dok_id": "HA02863",
+      "designation": "2022/23:863",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02883",
+      "designation": "2022/23:883",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02908",
+      "designation": "2022/23:908",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02909",
+      "designation": "2022/23:909",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [3, 4, 14, 15]
+    },
+    {
+      "dok_id": "HA02910",
+      "designation": "2022/23:910",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [1, 7, 8, 10, 12, 13, 17]
+    },
+    {
+      "dok_id": "HA02937",
+      "designation": "2022/23:937",
+      "by": "Eric Palmqvist m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02972",
+      "designation": "2022/23:972",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [14]
+    }
+  ]
+}

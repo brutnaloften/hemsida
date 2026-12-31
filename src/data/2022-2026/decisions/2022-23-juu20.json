@@ -1,0 +1,141 @@
+{
+  "id": "2022-23-juu20",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU20",
+  "rm": "2022/23",
+  "beteckning": "JuU20",
+  "title": "En särskild straffbestämmelse för deltagande i en terroristorganisation",
+  "committee": "JuU",
+  "date": "2023-05-03",
+  "published": "2023-04-27",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att införa ett nytt brott i terroristbrottslagen, deltagande i en terroristorganisation. Det nya brottet innebär ett särskilt straffansvar för den som deltar i en terroristorganisation på ett sätt som är ägnat att främja, stärka eller understödja organisationen.",
+    "Straffskalan ska vara fängelse i högst fyra år. Om brottet är grovt ska straffskalan vara fängelse i lägst två och högst åtta år. Om gärningsmannen har lett terroristorganisationen ska straffskalan vara fängelse på viss tid, lägst två och högst arton år, eller på livstid.",
+    "Det ska även vara straffbart att finansiera deltagande i en terroristorganisation, att offentligt uppmana och rekrytera till brottet samt att resa utomlands i avsikt att begå brottet.",
+    "Lagändringarna börjar gälla den 1 juni 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0373",
+      "designation": "2022/23:73",
+      "title": "En särskild straffbestämmelse för deltagande i en terroristorganisation",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:227",
+      "title": "Lag (2023:227) om ändring i terroristbrottslagen (2022:666)",
+      "base_sfs": "2022:666",
+      "in_force": "2023-06-01"
+    },
+    {
+      "sfs": "2023:228",
+      "title": "Lag (2023:228) om ändring i rättegångsbalken",
+      "base_sfs": "1942:740",
+      "in_force": "2023-06-01"
+    },
+    {
+      "sfs": "2023:229",
+      "title": "Lag (2023:229) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "base_sfs": "2007:979",
+      "in_force": "2023-06-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "En särskild straffbestämmelse för deltagande i en terroristorganisation",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c136a4bc-22c5-4b1f-bdd1-4dc2abe57805",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [268, 34, 0, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ett nytt försvarlighetsrekvisit vid samröre med en terroristorganisation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "En gemensam straffbestämmelse för deltagande i och samröre med en terroristorganisation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Uppföljning och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "55f1af50-c20e-4dd7-9deb-ffd984f54304",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [188, 94, 20, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021811",
+      "designation": "2022/23:1811",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022353",
+      "designation": "2022/23:2353",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022356",
+      "designation": "2022/23:2356",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022357",
+      "designation": "2022/23:2357",
+      "by": "Bassem Nasr m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    }
+  ]
+}

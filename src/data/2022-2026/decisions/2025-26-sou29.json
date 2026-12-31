@@ -1,0 +1,188 @@
+{
+  "id": "2025-26-sou29",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU29",
+  "rm": "2025/26",
+  "beteckning": "SoU29",
+  "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+  "committee": "SoU",
+  "date": "2026-05-26",
+  "published": "2026-05-20",
+  "outcome": "adopted",
+  "summary": [
+    "Den som får försörjningsstöd ska delta i aktiviteter den tid som inte går till att exempelvis söka arbete eller studera. Riksdagen sa ja till regeringens förslag om aktivitetskrav som villkor för försörjningsstöd.",
+    "Aktivitetskravet syftar bland annat till att motverka utanförskap och till att tillvarata arbetskraft. Personer som haft försörjningsstöd i minst tre sammanhängande månader ska omfattas av kravet.",
+    "I regeringens förslag ingår ett antal undantag för då aktivitetskravet inte ska gälla, exempelvis för den som är under 18 år, den som har sjukpenning, eller den som är föräldraledig med barn under ett år.",
+    "Lagändringarna om aktivitetskrav börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03207",
+      "designation": "2025/26:207",
+      "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:730",
+      "title": "Lag (2026:730) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:731",
+      "title": "Lag (2026:731) om ändring i arbetsmiljölagen (1977:1160)",
+      "base_sfs": "1977:1160",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:732",
+      "title": "Lag (2026:732) om ändring i lagen (2024:506) om arbetslöshetsförsäkring",
+      "base_sfs": "2024:506",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:733",
+      "title": "Lag (2026:733) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2028-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bba9e10f-b8d9-4154-bd17-dc180f205e90",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [323, 24, 0, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Aktivitetskravets omfattning för föräldrar med barn under 8 år",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Risken för oseriösa aktörer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5db97162-2059-402d-89ce-5d6457651eca",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 0, 21, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 1, 3, 0],
+        "totals": [216, 107, 24, 2]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Tillsynsmyndighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Tillsynens utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d3997601-8637-4eea-bf1f-62adefc61796",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [174, 173, 0, 2]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Uppföljning och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0d7ed001-415b-4804-aaf6-488d84ae35ea",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 0, 20, 1],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 0, 3, 0],
+        "totals": [281, 24, 41, 3]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024016",
+      "designation": "2025/26:4016",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HD024027",
+      "designation": "2025/26:4027",
+      "by": "Maj Karlsson m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024032",
+      "designation": "2025/26:4032",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [5, 6]
+    }
+  ]
+}

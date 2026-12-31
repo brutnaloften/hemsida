@@ -1,0 +1,105 @@
+{
+  "id": "2024-25-sou8",
+  "term": "2022-2026",
+  "dok_id": "HC01SoU8",
+  "rm": "2024/25",
+  "beteckning": "SoU8",
+  "title": "Riksrevisionens rapport om Allmänna arvsfonden",
+  "committee": "SoU",
+  "date": "2025-01-22",
+  "published": "2024-12-13",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen som handlar om Riksrevisionens rapport om Allmänna arvsfonden. Riksrevisionens slutsats är att systemet med Allmänna arvsfonden varken fungerar ändamålsenligt eller effektivt. Riksrevisionen rekommenderar att nuvarande system med Allmänna arvsfonden avvecklas och att ett nytt system införs för att hantera arv efter avlidna utan arvingar och testamente.",
+    "I sin skrivelse håller regeringen till viss del med om de rekommendationer som Riksrevisionen lämnar i sin rapport, men menar också att Riksrevisionens slutsatser bygger på ett begränsat underlag. Mot bakgrund av Allmänna arvsfondens betydelse för civilsamhället behövs det enligt regeringen en fördjupad analys innan en eventuell process inleds för att avveckla eller förändra systemet med Allmänna arvsfonden.",
+    "Med anledning av granskningen har regeringen exempelvis påbörjat ett arbete för att stärka kontroll- och granskningsfunktionerna hos ansvariga myndigheter för arvsfonden.",
+    "Riksdagen lade skrivelsen till handlingarna, det vill säga avslutade ärendet. Riksdagen sa också nej till förslag i motioner, varav ett är från den allmänna motionstiden 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03153",
+      "designation": "2023/24:153",
+      "title": "Riksrevisionens rapport om Allmänna arvsfonden",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förutsättningar för att avveckla Allmänna arvsfonden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Allmänna arvsfondens stödverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7e7b28e5-7d57-43eb-b783-10d6c3942b09",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [1, 0, 15, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [250, 21, 36, 42]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Hantering av personuppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Regeringens skrivelse",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC022542",
+      "designation": "2024/25:2542",
+      "by": "Jan Ericson",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02330",
+      "designation": "2024/25:330",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC02577",
+      "designation": "2024/25:577",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC02625",
+      "designation": "2024/25:625",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    }
+  ]
+}

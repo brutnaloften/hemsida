@@ -1,0 +1,117 @@
+{
+  "id": "2022-23-sfu1",
+  "term": "2022-2026",
+  "dok_id": "HA01SfU1",
+  "rm": "2022/23",
+  "beteckning": "SfU1",
+  "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+  "committee": "SfU",
+  "date": "2022-12-20",
+  "published": "2022-12-13",
+  "outcome": "adopted",
+  "summary": [
+    "Totalt 106,4 miljarder kronor ur statens budget för 2023 går till utgiftsområdet Ekonomisk trygghet vid sjukdom och funktionsnedsättning. Riksdagen sa till regeringens förslag.",
+    "Mest pengar, 45,6 miljarder kronor, går till sjukpenning och rehabilitering och 45,4 miljarder kronor går till aktivitets- och sjukersättningar. Försäkringskassan får drygt 9 miljarder kronor.",
+    "Riksdagen sa ja till regeringens förslag om att förlänga det tillfälliga undantaget från vissa bedömningar av sjukpenningen vid uppskjuten vård eller rehabilitering till och med utgången av 2023.",
+    "Riksdagen sa även ja till regeringens förslag om bemyndiganden, befogenheter, om ekonomiska åtaganden. Samtidigt sa riksdagen nej till motioner med alternativa budgetförslag.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen om den 13 december 2022. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA031",
+      "designation": "2022/23:1",
+      "title": "Budgetpropositionen för 2023",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1853",
+      "title": "Lag (2022:1853) om ändring i lagen (2021:1241) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": null
+    },
+    {
+      "sfs": "2022:1854",
+      "title": "Lag (2022:1854) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2022:1855",
+      "title": "Lag (2022:1855) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": "2023-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Mål för utgiftsområde 10",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "67ff9d06-8346-4014-ad13-08e8280064da",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [279, 20, 0, 50]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Statens budget inom utgiftsområde 10",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 2,
+  "motions": [
+    {
+      "dok_id": "HA021228",
+      "designation": "2022/23:1228",
+      "by": "Ida Gabrielsson m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA021282",
+      "designation": "2022/23:1282",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022059",
+      "designation": "2022/23:2059",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022104",
+      "designation": "2022/23:2104",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022211",
+      "designation": "2022/23:2211",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

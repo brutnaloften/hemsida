@@ -1,0 +1,525 @@
+{
+  "id": "2024-25-cu15",
+  "term": "2022-2026",
+  "dok_id": "HC01CU15",
+  "rm": "2024/25",
+  "beteckning": "CU15",
+  "title": "Hushållningen med mark- och vattenområden",
+  "committee": "CU",
+  "date": "2025-05-07",
+  "published": "2025-04-24",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 110 förslag i motioner om frågor som rör hushållningen med mark- och vattenområden, bland annat med hänvisning till pågående arbete.",
+    "Förslagen lämnades in under den allmänna motionstiden 2024 och handlar bland annat om riksintressen, skyddet av jordbruksmark och vattenområden, tillstånd till vattenverksamhet, myndighetssamarbete och nationell vattensamordning, va-infrastruktur och allmänna vattentjänster."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Riksintressen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f8ac28d9-41c4-4fe1-b414-889410420327",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [1, 0, 62, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [129, 94, 84, 42]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Skyddet av jordbruksmark",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "750a1250-0f7b-419d-bbcc-57daea9c632b",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 0, 62, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [201, 21, 84, 43]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Skyddet av vattenområden och dricksvattentäkter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6c2a557e-97a6-4386-bf07-a2b46556824b",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [1, 0, 92, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [177, 16, 114, 42]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Stranderosion m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Vattenkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Markavvattning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Vandringsleder och passager för fisk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Myndighetssamarbete och nationell vattensamordning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1ed08136-bc4e-4580-b780-491ff2e89cde",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [133, 64, 110, 42]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Förslag om va-infrastruktur och dess finansiering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Underhåll och förnyelse av den kommunala va-infrastrukturen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Åtgärder för dagvatten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Anslutning till kommunalt vatten och avlopp",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Övriga förslag om allmänna vattentjänster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021055",
+      "designation": "2024/25:1055",
+      "by": "Christofer Bergenblock",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021153",
+      "designation": "2024/25:1153",
+      "by": "Camilla Brodin m.fl.",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021191",
+      "designation": "2024/25:1191",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC021313",
+      "designation": "2024/25:1313",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021318",
+      "designation": "2024/25:1318",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "dok_id": "HC021369",
+      "designation": "2024/25:1369",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021370",
+      "designation": "2024/25:1370",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021371",
+      "designation": "2024/25:1371",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HC021372",
+      "designation": "2024/25:1372",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC021382",
+      "designation": "2024/25:1382",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "dok_id": "HC021383",
+      "designation": "2024/25:1383",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021395",
+      "designation": "2024/25:1395",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021701",
+      "designation": "2024/25:1701",
+      "by": "Niklas Sigvardsson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021824",
+      "designation": "2024/25:1824",
+      "by": "Emma Ahlström Köster m.fl.",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021927",
+      "designation": "2024/25:1927",
+      "by": "Kajsa Fredholm m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021990",
+      "designation": "2024/25:1990",
+      "by": "Johan Hultberg",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022041",
+      "designation": "2024/25:2041",
+      "by": "Anna af Sillén och Adam Reuterskiöld",
+      "party": "M",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC022303",
+      "designation": "2024/25:2303",
+      "by": "Hanna Westerén m.fl.",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC022365",
+      "designation": "2024/25:2365",
+      "by": "Thomas Ragnarsson",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022434",
+      "designation": "2024/25:2434",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022447",
+      "designation": "2024/25:2447",
+      "by": "Per-Arne Håkansson m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022482",
+      "designation": "2024/25:2482",
+      "by": "Stina Larsson och Christofer Bergenblock",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022486",
+      "designation": "2024/25:2486",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [3, 6, 9]
+    },
+    {
+      "dok_id": "HC022497",
+      "designation": "2024/25:2497",
+      "by": "Helena Vilhelmsson och Anders W Jonsson",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC0226",
+      "designation": "2024/25:26",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC022627",
+      "designation": "2024/25:2627",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022819",
+      "designation": "2024/25:2819",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022950",
+      "designation": "2024/25:2950",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [1, 2, 12]
+    },
+    {
+      "dok_id": "HC022955",
+      "designation": "2024/25:2955",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC023037",
+      "designation": "2024/25:3037",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [5, 8, 9, 10, 11]
+    },
+    {
+      "dok_id": "HC023038",
+      "designation": "2024/25:3038",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [3, 8, 10]
+    },
+    {
+      "dok_id": "HC023075",
+      "designation": "2024/25:3075",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023108",
+      "designation": "2024/25:3108",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC023109",
+      "designation": "2024/25:3109",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [3, 5, 9]
+    },
+    {
+      "dok_id": "HC023123",
+      "designation": "2024/25:3123",
+      "by": "Eric Westroth",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC023137",
+      "designation": "2024/25:3137",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023169",
+      "designation": "2024/25:3169",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [5, 9]
+    },
+    {
+      "dok_id": "HC0234",
+      "designation": "2024/25:34",
+      "by": "Stina Larsson",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC02354",
+      "designation": "2024/25:354",
+      "by": "Johan Andersson",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02367",
+      "designation": "2024/25:367",
+      "by": "Adrian Magnusson",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC02408",
+      "designation": "2024/25:408",
+      "by": "Björn Söder m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC02460",
+      "designation": "2024/25:460",
+      "by": "Isak From",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC0247",
+      "designation": "2024/25:47",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC02490",
+      "designation": "2024/25:490",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC02592",
+      "designation": "2024/25:592",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02818",
+      "designation": "2024/25:818",
+      "by": "Linnéa Wickman",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02900",
+      "designation": "2024/25:900",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC02945",
+      "designation": "2024/25:945",
+      "by": "Mikael Dahlqvist och Lars Mejern Larsson",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02963",
+      "designation": "2024/25:963",
+      "by": "Louise Eklund",
+      "party": "L",
+      "points": [4]
+    }
+  ]
+}

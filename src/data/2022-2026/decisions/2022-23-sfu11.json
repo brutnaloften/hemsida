@@ -1,0 +1,143 @@
+{
+  "id": "2022-23-sfu11",
+  "term": "2022-2026",
+  "dok_id": "HA01SfU11",
+  "rm": "2022/23",
+  "beteckning": "SfU11",
+  "title": "Pensioner",
+  "committee": "SfU",
+  "date": "2023-02-22",
+  "published": "2023-02-10",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till samtliga motioner om socialförsäkringar som kommit in under den allmänna motionstiden 2022. Motionerna handlar bland annat om nivån på inbetalningarna till pensionssystemet, mer jämlika pensioner och rätten till garantipension för personer som är bosatta utanför Sverige."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Pensionssystemet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "67bdcf4d-c3a9-48e0-979a-499012cf62cb",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [0, 63, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 21, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [179, 63, 55, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Grundskyddet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021149",
+      "designation": "2022/23:1149",
+      "by": "Clara Aranda m.fl.",
+      "party": "SD",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA021152",
+      "designation": "2022/23:1152",
+      "by": "Mona Olin m.fl.",
+      "party": "SD",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA021231",
+      "designation": "2022/23:1231",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021283",
+      "designation": "2022/23:1283",
+      "by": "Ida Gabrielsson m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA021338",
+      "designation": "2022/23:1338",
+      "by": "Linnéa Wickman",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021589",
+      "designation": "2022/23:1589",
+      "by": "Sofia Amloh och Louise Thunström",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021739",
+      "designation": "2022/23:1739",
+      "by": "Laila Naraghi",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021878",
+      "designation": "2022/23:1878",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021932",
+      "designation": "2022/23:1932",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022277",
+      "designation": "2022/23:2277",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA02230",
+      "designation": "2022/23:230",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02233",
+      "designation": "2022/23:233",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02859",
+      "designation": "2022/23:859",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

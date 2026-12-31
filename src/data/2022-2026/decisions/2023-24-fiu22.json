@@ -1,0 +1,568 @@
+{
+  "id": "2023-24-fiu22",
+  "term": "2022-2026",
+  "dok_id": "HB01FiU22",
+  "rm": "2023/24",
+  "beteckning": "FiU22",
+  "title": "Finansiell stabilitet och finansmarknadsfrågor",
+  "committee": "FiU",
+  "date": "2024-03-21",
+  "published": "2024-03-15",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen som bland annat handlar om finansiell och monetär stabilitet, samt analys av den ekonomiska utvecklingen och institutionens utlåning. Riksdagen anser bland annat att Internationella valutafonden (IMF) har en mycket viktig roll när det gäller att identifiera och uppmärksamma risker för den finansiella stabiliteten. IMF fyller också en viktig funktion genom att med en hög grad av integritet och oberoende utvärdera såväl den globala ekonomin som enskilda länder.",
+    "Med detta lade riksdagen skrivelsen till handlingarna, det vill säga avslutade ärendet.",
+    "Riksdagen sa också nej till cirka 80 förslag i motioner om finansmarknadsfrågor från allmänna motionstiden 2023. Motionerna handlar bland annat om makrotillsyn, hushållens tillgångar och skulder, kreditupplysning och inkassoverksamhet samt kontanthantering och betaltjänster."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0363",
+      "designation": "2023/24:63",
+      "title": "Redovisning av verksamheten i Internationella valutafonden 2023",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Verksamheten i Internationella valutafonden 2023",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Makrotillsyn och bolånemarknaden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Det andra amorteringskravet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3659017c-c0fd-4117-97d1-6bd1a1e7c117",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [0, 0, 63, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [13, 0, 0, 6],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [201, 21, 63, 64]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "SBAB",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Hushållens tillgångar och skulder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b7224be5-a9f6-4270-a3bc-ad8b7bddee39",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [62, 1, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [13, 0, 0, 6],
+          "MP": [0, 13, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [181, 104, 0, 64]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Kreditupplysning och inkassoverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Struktur och konkurrens på bank- och finansmarknaden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Transparens och likviditet på finansmarknaden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0014c723-1ac4-4e2a-ad2c-abda3ff9b7a9",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [0, 63, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [13, 0, 0, 6],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [222, 63, 0, 64]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Kontanthantering och betaltjänster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Penningtvätt samt bank- och betalningsbedrägerier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0a7734d5-ba93-4bbe-a2f1-06eeb02d3abc",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 89, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [13, 0, 0, 6],
+          "MP": [0, 0, 13, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [0, 0, 1, 1],
+        "totals": [163, 18, 103, 65]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "En hållbar finansmarknad",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021003",
+      "designation": "2023/24:1003",
+      "by": "Adrian Magnusson",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021207",
+      "designation": "2023/24:1207",
+      "by": "Malcolm Momodou Jallow m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021290",
+      "designation": "2023/24:1290",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021519",
+      "designation": "2023/24:1519",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02159",
+      "designation": "2023/24:159",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB021661",
+      "designation": "2023/24:1661",
+      "by": "Mathias Tegnér och Alexandra Völker",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB021735",
+      "designation": "2023/24:1735",
+      "by": "Robert Hannah m.fl.",
+      "party": "L",
+      "points": [5, 6]
+    },
+    {
+      "dok_id": "HB021810",
+      "designation": "2023/24:1810",
+      "by": "Anders W Jonsson och Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021813",
+      "designation": "2023/24:1813",
+      "by": "Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021814",
+      "designation": "2023/24:1814",
+      "by": "Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021834",
+      "designation": "2023/24:1834",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021843",
+      "designation": "2023/24:1843",
+      "by": "Lars Mejern Larsson och Mikael Dahlqvist",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB021852",
+      "designation": "2023/24:1852",
+      "by": "Isak From och Åsa Karlsson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021977",
+      "designation": "2023/24:1977",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022068",
+      "designation": "2023/24:2068",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB022107",
+      "designation": "2023/24:2107",
+      "by": "Jesper Skalberg Karlsson och Louise Meijer",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022122",
+      "designation": "2023/24:2122",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022190",
+      "designation": "2023/24:2190",
+      "by": "Mats Green och Anna af Sillén",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB022197",
+      "designation": "2023/24:2197",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022259",
+      "designation": "2023/24:2259",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022321",
+      "designation": "2023/24:2321",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022390",
+      "designation": "2023/24:2390",
+      "by": "Cecilia Engström",
+      "party": "KD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB022426",
+      "designation": "2023/24:2426",
+      "by": "Torsten Elofsson",
+      "party": "KD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022450",
+      "designation": "2023/24:2450",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022455",
+      "designation": "2023/24:2455",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02246",
+      "designation": "2023/24:246",
+      "by": "Peder Björk och Malin Larsson",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022478",
+      "designation": "2023/24:2478",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HB022488",
+      "designation": "2023/24:2488",
+      "by": "Mikael Larsson och Catarina Deremar",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022517",
+      "designation": "2023/24:2517",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [2, 7]
+    },
+    {
+      "dok_id": "HB022518",
+      "designation": "2023/24:2518",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02261",
+      "designation": "2023/24:261",
+      "by": "Ann-Christine Frohm Utterstedt",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022614",
+      "designation": "2023/24:2614",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022637",
+      "designation": "2023/24:2637",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022638",
+      "designation": "2023/24:2638",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022640",
+      "designation": "2023/24:2640",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022655",
+      "designation": "2023/24:2655",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [2, 4, 5, 9, 10]
+    },
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022705",
+      "designation": "2023/24:2705",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02315",
+      "designation": "2023/24:315",
+      "by": "Malin Danielsson",
+      "party": "L",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02372",
+      "designation": "2023/24:372",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02409",
+      "designation": "2023/24:409",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02411",
+      "designation": "2023/24:411",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02413",
+      "designation": "2023/24:413",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [7, 9]
+    },
+    {
+      "dok_id": "HB02437",
+      "designation": "2023/24:437",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB02455",
+      "designation": "2023/24:455",
+      "by": "Oscar Sjöstedt m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB02456",
+      "designation": "2023/24:456",
+      "by": "Oscar Sjöstedt m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02457",
+      "designation": "2023/24:457",
+      "by": "Oscar Sjöstedt m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB02458",
+      "designation": "2023/24:458",
+      "by": "Oscar Sjöstedt m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02459",
+      "designation": "2023/24:459",
+      "by": "Oscar Sjöstedt m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02460",
+      "designation": "2023/24:460",
+      "by": "Oscar Sjöstedt m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB02692",
+      "designation": "2023/24:692",
+      "by": "Rebecka Le Moine",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02793",
+      "designation": "2023/24:793",
+      "by": "Mathias Tegnér och Markus Kallifatides",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02832",
+      "designation": "2023/24:832",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB02903",
+      "designation": "2023/24:903",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02946",
+      "designation": "2023/24:946",
+      "by": "Kristoffer Lindberg",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02996",
+      "designation": "2023/24:996",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [2, 11]
+    }
+  ]
+}

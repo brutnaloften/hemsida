@@ -1,0 +1,85 @@
+{
+  "id": "2025-26-ku4",
+  "term": "2022-2026",
+  "dok_id": "HD01KU4",
+  "rm": "2025/26",
+  "beteckning": "KU4",
+  "title": "Säkerhet och tillgänglighet vid val",
+  "committee": "KU",
+  "date": "2025-10-15",
+  "published": "2025-10-03",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändringar i vallagen. Ändringarna syftar till att skydda de allmänna valen och stärka möjligheterna att utnyttja rösträtten.",
+    "Ändringarna innebär att Valmyndigheten ges ansvar att stödja och samordna arbetet med skydd av val. Länsstyrelserna, kommunerna och utlandsmyndigheterna som inrättat röstningslokaler ska skyndsamt rapportera incidenter som kan påverka valens genomförande.",
+    "Vidare tydliggörs kraven på att röstningen ska vara tillgänglig för alla väljare och fler väljare ska få möjlighet att rösta med ambulerande röstmottagare.",
+    "Ändringarna i vallagen innebär också krav på att en röstmottagare alltid ska vara närvarande när väljare anlitar ett biträde samt att utlandssvenskar som fallit ur röstlängden ska kunna förtidsrösta i Sverige och genom sin röst återupptas i röstlängden.",
+    "Lagändringarna börjar gälla den 1 december 2025 för att kunna tillämpas vid de allmänna valen 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03181",
+      "designation": "2024/25:181",
+      "title": "Säkerhet och tillgänglighet vid val",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:926",
+      "title": "Lag (2025:926) om ändring i vallagen (2005:837)",
+      "base_sfs": "2005:837",
+      "in_force": "2025-12-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Säkerhet och tillgänglighet vid val",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tystnadsplikt för väljarbiträden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Krav på id-kontroll vid röstning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "710af36a-c354-40f8-af30-c0cab1a99000",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [16, 0, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [3, 0, 0, 1],
+        "totals": [237, 63, 0, 49]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023434",
+      "designation": "2024/25:3434",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [2, 3]
+    }
+  ]
+}

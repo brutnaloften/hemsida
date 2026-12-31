@@ -1,0 +1,135 @@
+{
+  "id": "2023-24-sfu16",
+  "term": "2022-2026",
+  "dok_id": "HB01SfU16",
+  "rm": "2023/24",
+  "beteckning": "SfU16",
+  "title": "Ersättning för höga sjuklönekostnader upphör",
+  "committee": "SfU",
+  "date": "2024-05-29",
+  "published": "2024-05-22",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att ersättning för höga sjuklönekostnader ska upphöra.",
+    "Ersättningsformen, som funnits i knappt tio år, innebär att arbetsgivare i vissa fall har rätt till ersättning från staten för sina sjuklönekostnader. Riksdagen instämmer i regeringens beskrivning av det aktuella ekonomiska läget och behovet av att offentliga medel används på ett effektivt sätt. I likhet med regeringen framhåller riksdagen bland annat även att kontrollmöjligheterna är begränsade och ökar risken för felaktiga utbetalningar.",
+    "Bestämmelserna om ersättningen ska enligt förslaget upphöra att gälla vid utgången av juni 2024, men ersättning ska fortfarande kunna betalas ut för vissa kostnader som avser tid dessförinnan.",
+    "Utöver propositionen har riksdagen även behandlat en skrivelse från regeringen som handlar om Riksrevisionens rapport om systemet för ersättning vid höga sjuklönekostnader. I skrivelsen gör regeringen bedömningen att det inte finns skäl att vidta några åtgärder utifrån Riksrevisionens iakttagelser då ersättningsformen enligt regeringens förslag ska avskaffas.",
+    "Mot bakgrund av detta lade riksdagen skrivelsen till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0383",
+      "designation": "2023/24:83",
+      "title": "Ersättning för höga sjuklönekostnader upphör",
+      "kind": "proposition"
+    },
+    {
+      "dok_id": "HB0369",
+      "designation": "2023/24:69",
+      "title": "Riksrevisionens rapport om ersättning för höga sjuklönekostnader",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:400",
+      "title": "Lag (2024:400) om ändring i lagen (1991:1047) om sjuklön",
+      "base_sfs": "1991:1047",
+      "in_force": "2024-07-01"
+    },
+    {
+      "sfs": "2024:401",
+      "title": "Lag (2024:401) om upphävande av lagen (2014:1475) om kreditering på skattekonto av ersättning för sjuklönekostnader",
+      "base_sfs": "2014:1475",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e6178e94-09f6-4834-a186-23631230f124",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [0, 18, 0, 6],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [237, 51, 0, 61]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Skrivelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Felaktiga utbetalningar och höga sjuklönekostnader",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "671eda24-b309-4677-bc28-aaf4594d8918",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [18, 0, 0, 6],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [275, 15, 0, 59]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022822",
+      "designation": "2023/24:2822",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022835",
+      "designation": "2023/24:2835",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HB022839",
+      "designation": "2023/24:2839",
+      "by": "Isabell Mixter m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022841",
+      "designation": "2023/24:2841",
+      "by": "Anders W Jonsson m.fl.",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

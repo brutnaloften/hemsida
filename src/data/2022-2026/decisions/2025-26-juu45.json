@@ -1,0 +1,86 @@
+{
+  "id": "2025-26-juu45",
+  "term": "2022-2026",
+  "dok_id": "HD01JuU45",
+  "rm": "2025/26",
+  "beteckning": "JuU45",
+  "title": "Stärkt skydd mot utlänningar som utgör kvalificerade säkerhetshot",
+  "committee": "JuU",
+  "date": "2026-06-17",
+  "published": "2026-06-16",
+  "outcome": "adopted",
+  "summary": [
+    "Skyddet mot utlänningar som utgör kvalificerade säkerhetshot ska stärkas. Riksdagen sa ja till regeringens förslag.",
+    "Förslaget innebär bland annat att",
+    "möjligheterna till förvar utökas, bland annat längre förvarstider och ett sänkt beviskrav vid förvar av vuxna",
+    "förutsättningarna för att besluta om utvisning förtydligas",
+    "straff för vissa brott enligt lagen skärps.",
+    "Lagändringarna börjar gälla den 1 mars 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03267",
+      "designation": "2025/26:267",
+      "title": "Stärkt skydd mot utlänningar som utgör kvalificerade säkerhetshot",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1432",
+      "title": "Lag (2026:1432) om ändring i lagen (2022:700) om särskild kontroll av vissa utlänningar",
+      "base_sfs": "2022:700",
+      "in_force": "2027-03-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1786eb01-c5e8-42b5-93df-5ed372c4a9d5",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [305, 24, 18, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Rättssäkerhet och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024188",
+      "designation": "2025/26:4188",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024192",
+      "designation": "2025/26:4192",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    }
+  ]
+}

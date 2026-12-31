@@ -1,0 +1,377 @@
+{
+  "id": "2024-25-au10",
+  "term": "2022-2026",
+  "dok_id": "HC01AU10",
+  "rm": "2024/25",
+  "beteckning": "AU10",
+  "title": "Jämställdhet och åtgärder mot diskriminering",
+  "committee": "AU",
+  "date": "2025-05-14",
+  "published": "2025-05-08",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 60 förslag i motioner om jämställdhet och åtgärder mot diskriminering. Riksdagen hänvisar främst till att arbete redan pågår inom området.",
+    "Förslagen lämnades in under den allmänna motionstiden 2024 och handlar bland annat om jämställdhetspolitikens mål och metoder, jämlikhetsdata, diskriminering på olika grunder, ändringar i diskrimineringslagen och Diskrimineringsombudsmannens verksamhet."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Jämställdhetspolitikens mål och metoder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "edadc2b5-0c70-477e-b72e-f28bd5735975",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [0, 1, 92, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 1, 1],
+        "totals": [147, 64, 93, 45]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Jämlikhetsdata",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5e58b55d-5c59-4ea5-bc6c-0cdb8b0ebf18",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 1, 13],
+          "SD": [0, 0, 63, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [204, 36, 64, 45]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Jämställd ekonomi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c9070bb6-d466-4a27-b5df-97b199b5c29c",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [0, 0, 63, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [126, 94, 84, 45]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Diskriminering på grund av etnisk tillhörighet m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Diskriminering på grund av ålder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Diskriminering på grund av funktionsnedsättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1450e92e-7549-4da2-9af6-a1396eb2ac14",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [262, 21, 21, 45]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Diskriminering på grund av sexuell läggning, könsidentitet eller könsuttryck",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Ändringar i diskrimineringslagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "535e6a34-ce23-416a-b2e3-b77b736772f4",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [205, 63, 36, 45]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Diskrimineringsombudsmannen m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7380ff11-72a2-4b83-ac1a-9bb782016b35",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [0, 0, 63, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 1, 1],
+        "totals": [111, 21, 172, 45]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021260",
+      "designation": "2024/25:1260",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021310",
+      "designation": "2024/25:1310",
+      "by": "Rasmus Ling m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021395",
+      "designation": "2024/25:1395",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021412",
+      "designation": "2024/25:1412",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [1, 2, 3, 7, 8, 9]
+    },
+    {
+      "dok_id": "HC021602",
+      "designation": "2024/25:1602",
+      "by": "Rickard Nordin och Ulrika Heie",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021650",
+      "designation": "2024/25:1650",
+      "by": "Lawen Redar",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021722",
+      "designation": "2024/25:1722",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021723",
+      "designation": "2024/25:1723",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021745",
+      "designation": "2024/25:1745",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021747",
+      "designation": "2024/25:1747",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021754",
+      "designation": "2024/25:1754",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC02176",
+      "designation": "2024/25:176",
+      "by": "Anna Wallentheim",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021775",
+      "designation": "2024/25:1775",
+      "by": "Leila Ali Elmi m.fl.",
+      "party": "MP",
+      "points": [4, 9]
+    },
+    {
+      "dok_id": "HC021922",
+      "designation": "2024/25:1922",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021929",
+      "designation": "2024/25:1929",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021935",
+      "designation": "2024/25:1935",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC02204",
+      "designation": "2024/25:204",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022618",
+      "designation": "2024/25:2618",
+      "by": "Rasmus Ling m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022643",
+      "designation": "2024/25:2643",
+      "by": "Leila Ali Elmi m.fl.",
+      "party": "MP",
+      "points": [2, 4, 8, 9]
+    },
+    {
+      "dok_id": "HC022951",
+      "designation": "2024/25:2951",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC023022",
+      "designation": "2024/25:3022",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC023069",
+      "designation": "2024/25:3069",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HC023072",
+      "designation": "2024/25:3072",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [4, 9]
+    },
+    {
+      "dok_id": "HC023157",
+      "designation": "2024/25:3157",
+      "by": "Helena Vilhelmsson m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023159",
+      "designation": "2024/25:3159",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02434",
+      "designation": "2024/25:434",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC0246",
+      "designation": "2024/25:46",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [8]
+    }
+  ]
+}

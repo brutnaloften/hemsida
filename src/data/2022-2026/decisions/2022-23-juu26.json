@@ -1,0 +1,132 @@
+{
+  "id": "2022-23-juu26",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU26",
+  "rm": "2022/23",
+  "beteckning": "JuU26",
+  "title": "Utökade polisiära befogenheter i gränsnära områden",
+  "committee": "JuU",
+  "date": "2023-06-20",
+  "published": "2023-06-13",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till ny lag med särskilda bestämmelser om polisiära befogenheter i gränsnära områden.",
+    "Den nya lagen ska ge polisen utökade befogenheter, det vill säga ökad rätt att vidta åtgärder, vid bland annat vissa flygplatser, hamnar och järnvägsstationer, vid broar för vägtrafik till eller från utlandet och vid gränsövergångsställen på allmänna vägar, för att förebygga brott.",
+    "Befogenheterna ska också ge polisen utökade möjligheter att ingripa i gränsnära områden för att utföra personkontroll av en utlänning för att fastställa om personen har rätt att uppehålla sig i landet, så kallad inre utlänningskontroll. Dessutom innebär befogenheterna bättre möjligheter för kamerabevakning i gränsnära områden.",
+    "De nya reglerna börjar gälla den 1 augusti."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03109",
+      "designation": "2022/23:109",
+      "title": "Utökade polisiära befogenheter i gränsnära områden",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:474",
+      "title": "Lag (2023:474) om polisiära befogenheter i gränsnära områden",
+      "base_sfs": "2023:474",
+      "in_force": "2023-08-01"
+    },
+    {
+      "sfs": "2023:476",
+      "title": "Lag (2023:476) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2023-08-01"
+    },
+    {
+      "sfs": "2023:477",
+      "title": "Lag (2023:477) om ändring i kamerabevakningslagen (2018:1200)",
+      "base_sfs": "2018:1200",
+      "in_force": "2023-08-01"
+    },
+    {
+      "sfs": "2023:478",
+      "title": "Lag (2023:478) om ändring i lagen (2018:1693) om polisens behandling av personuppgifter inom brottsdatalagens område",
+      "base_sfs": "2018:1693",
+      "in_force": "2023-08-01"
+    },
+    {
+      "sfs": "2023:479",
+      "title": "Lag (2023:479) om ändring i lagen (2018:1694) om Tullverkets behandling av personuppgifter inom brottsdatalagens område",
+      "base_sfs": "2018:1694",
+      "in_force": "2023-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Utökade polisiära befogenheter i gränsnära områden",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cb0f2b65-d56d-49ee-891c-2c2d8d7e869b",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [1, 0, 14, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [268, 21, 14, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Dokumentationskrav",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stärkt diskrimineringslag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "204f8da6-eaf4-4f15-b8a6-b66bb25b9d1e",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [267, 15, 21, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022393",
+      "designation": "2022/23:2393",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022394",
+      "designation": "2022/23:2394",
+      "by": "Rasmus Ling m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3]
+    }
+  ]
+}
