@@ -27,6 +27,25 @@ Background, sources and longer notes: `reference.md` in this folder.
 - **Talk to the reader where it helps.** "Du kan föreslå ett löfte." Instructions and help text address "du".
 - **Vary rhythm.** Mix a short sentence with a longer one. Three equally long sentences in a row, or three parallel clauses, read as generated.
 
+## Analysis texts
+
+Rules for running text in an "Analys" section, from the owner's feedback on drafts of the "Lovat förut" card.
+
+- **An analysis draws a conclusion.** A list of earlier promises and verdicts, or a summary of each year or term, is not one. Say what the record adds up to: how far the demand has got, what has stood in its way, what has changed.
+- **Lead with the point, then argue it in running text.** No heading or sentence per year. Bring in a year or a term only where the argument needs it; dates, verdicts and documents belong behind the fold.
+- **Only parties that are part of this promise's story.** A party appears because of something it did to or with the promise (governed with the party, was needed for a majority, blocked, counter-promised to a partner), and the sentence says which. A list of who else has a view on the subject is left out.
+- **Introduce everything you mention.** No "det nya avtalet", "den regeringen" or "förslaget" that the text has not named: give the agreement's year and parties. A verb says what it acts on ("stoppar förslaget", not "stoppar den").
+- **Attribute a party's own claim.** When the only source for who caused something is the party saying so, write that the party counts it as its win ("räknar det som sin seger"), not that it did it.
+- **Reasons come from sources.** Say why something happened only when a document, a vote, an agreement or a party's own text shows it, never from what the writer knows about the period.
+- **Every claim is checked.** Including a claim that something is missing ("nämns inte"): search the whole document first.
+- Present tense, no hedging, nothing obvious (below).
+
+<example>
+Before: 2018–2022, stödparti. Löftet tas in i januariavtalet 2019. En utredning föreslår 2021 … Det blir ingen lag. 2022–2026, i regeringen. …
+After: L får in fri hyressättning i januariavtalet, överenskommelsen som gör att S kan regera, men någon lag blir det inte. Vänsterpartiet, som regeringen också är beroende av, räknar det som sin seger att ha stoppat marknadshyrorna. …
+Why: one argument about how far the demand gets and who is in the way, instead of a logbook.
+</example>
+
 ## No hedging, no stating the obvious
 
 The owner's rule, after too many drafts that defended themselves sentence by sentence: say what is true, once, and trust the reader. A reader of a political site knows what "not assessed" means, knows which term is the current one and knows that the last one has ended.
