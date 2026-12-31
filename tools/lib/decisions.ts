@@ -342,6 +342,28 @@ function motionsOf(refs: ReturnType<typeof handled>, points: ParsedPoint[]): Dec
     });
 }
 
+// --- laws ---------------------------------------------------------------------------------------
+
+type DecisionLaw = Decision['laws'][number];
+
+const sortLaws = (laws: DecisionLaw[]): DecisionLaw[] =>
+  laws.sort((a, b) => a.sfs.localeCompare(b.sfs, 'sv', { numeric: true }));
+
+/**
+ * The SFS stores that can hold a law of a term's decision: the term's own, and the previous term's
+ * (a law of an earlier term's proposition can be decided in the next term). 2018-2022 is the first.
+ */
+export function sfsTermsFor(term: string): string[] {
+  const start = Number(term.slice(0, 4));
+  return start > 2018 ? [`${start - 4}-${start}`, term] : [term];
+}
+
+/** `found` plus the laws of `existing` that `found` lacks: for when an SFS store is missing. */
+export function keepLaws(found: DecisionLaw[], existing: DecisionLaw[]): DecisionLaw[] {
+  const have = new Set(found.map((l) => l.sfs));
+  return sortLaws([...found, ...existing.filter((l) => !have.has(l.sfs))]);
+}
+
 // --- entry point --------------------------------------------------------------------------------
 
 /**
@@ -389,10 +411,11 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
     outcome: outcomeOf(points, proposals, committeeSummary, chamber),
     summary: htmlParagraphs(uppgift(xml, 'notis')),
     proposals,
-    laws: laws
-      .filter((l) => l.bets.includes(designation))
-      .map((l) => ({ sfs: l.sfs, title: l.title, base_sfs: l.base_sfs, in_force: l.ikraft }))
-      .sort((a, b) => a.sfs.localeCompare(b.sfs, 'sv', { numeric: true })),
+    laws: sortLaws(
+      laws
+        .filter((l) => l.bets.includes(designation))
+        .map((l) => ({ sfs: l.sfs, title: l.title, base_sfs: l.base_sfs, in_force: l.ikraft })),
+    ),
     points: points.map((p) => p.point),
     main_point: main?.point.punkt ?? null,
     motions: motionsOf(refs, points),

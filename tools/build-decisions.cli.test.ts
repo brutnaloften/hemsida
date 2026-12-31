@@ -1,0 +1,130 @@
+import { spawnSync } from 'node:child_process';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const cli = join(here, 'build-decisions.ts');
+let root: string;
+
+const at = (path: string) => join(root, path);
+const file = 'src/data/2022-2026/decisions/2023-24-mju5.json';
+const textFile = 'tools/out/riksdag-text/HB01MJU5.xml';
+
+const write = (path: string, data: unknown) => {
+  mkdirSync(dirname(at(path)), { recursive: true });
+  writeFileSync(at(path), JSON.stringify(data));
+};
+const sfsStore = (term: string, laws: Record<string, unknown> = {}) =>
+  write(`tools/out/sfs-store/${term}.json`, {
+    version: 1,
+    term,
+    fetchedAt: '2026-01-01T00:00:00Z',
+    laws,
+    byProp: {},
+  });
+const law = {
+  sfs: '2023:738',
+  title: 'Lag om ändring',
+  base_sfs: '2017:1201',
+  omfattning: null,
+  ikraft: '2024-01-01',
+  props: [],
+  bets: ['2023/24:MJU5'],
+  rskr: [],
+  url: 'https://example.invalid',
+};
+
+const run = (...args: string[]) =>
+  spawnSync(process.execPath, ['--experimental-strip-types', cli, '--root', root, ...args], {
+    encoding: 'utf8',
+  });
+const laws = () =>
+  (JSON.parse(readFileSync(at(file), 'utf8')) as { laws: { sfs: string }[] }).laws.map(
+    (l) => l.sfs,
+  );
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'decisions-'));
+  mkdirSync(dirname(at(textFile)), { recursive: true });
+  copyFileSync(join(here, 'lib/fixtures/decisions/hb01mju5.xml'), at(textFile));
+  const doc = (seq: number, dok_id: string, rm: string) => ({
+    seq,
+    dok_id,
+    doktyp: 'bet',
+    rm,
+    beteckning: 'MJU5',
+    titel: 't',
+    datum: '2023-11-01',
+    organ: 'MJU',
+    url: 'https://example.invalid',
+    text: 'https://example.invalid',
+  });
+  write('tools/out/riksdag-store/2022-2026.json', {
+    version: 1,
+    term: '2022-2026',
+    cursors: {},
+    next_seq: 4,
+    documents: {
+      HB01MJU5: doc(1, 'HB01MJU5', '2023/24'),
+      HB01MJU99: doc(2, 'HB01MJU99', '2023/24'),
+      H901MJU5: doc(3, 'H901MJU5', '2021/22'),
+    },
+  });
+  sfsStore('2018-2022');
+  sfsStore('2022-2026', { 'sfs-2023-738': law });
+});
+afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+describe('build-decisions', () => {
+  it('writes once, then nothing, and --check sees a changed file', () => {
+    expect(run('--dry-run').stdout).toContain('1 files would be written');
+    expect(existsSync(at(file))).toBe(false);
+    const first = run();
+    expect(first.status).toBe(0);
+    expect(first.stdout).toContain('1 files written');
+    expect(first.stdout).toContain('skipped, term 2018-2022: 1 (H901MJU5)');
+    expect(first.stdout).toContain('no cached text: 1 (HB01MJU99)');
+    expect(laws()).toEqual(['2023:738']);
+    expect(run().stdout).toContain('0 files written');
+    expect(run('--check').status).toBe(0);
+
+    const changed = readFileSync(at(file), 'utf8').replace('"MJU"', '"XXX"');
+    writeFileSync(at(file), changed);
+    const check = run('--check');
+    expect(check.status).toBe(1);
+    expect(check.stdout).toContain('2022-2026/2023-24-mju5');
+    expect(readFileSync(at(file), 'utf8')).toBe(changed);
+  });
+
+  it('keeps the laws and the file when a cache is missing', () => {
+    run();
+    rmSync(at('tools/out/sfs-store'), { recursive: true });
+    const noStore = run();
+    expect(noStore.status).toBe(0);
+    expect(noStore.stdout).toContain('no SFS store for 2022-2026');
+    expect(laws()).toEqual(['2023:738']);
+
+    rmSync(at(textFile));
+    const before = readFileSync(at(file), 'utf8');
+    expect(run().stdout).toContain('no cached text: 2');
+    expect(readFileSync(at(file), 'utf8')).toBe(before);
+  });
+
+  it('drops a law the present stores no longer cite', () => {
+    run();
+    sfsStore('2022-2026');
+    run();
+    expect(laws()).toEqual([]);
+  });
+});

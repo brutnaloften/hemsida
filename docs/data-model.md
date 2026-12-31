@@ -526,6 +526,20 @@ A **decision** is a betänkande the chamber has decided: everything the Riksdag 
 - `main_point` is the first point that adopts or rejects a proposal or a law, whether or not it was voted on, else null. A vote on another point is never promoted to it.
 - `motions`: signer, party (null for no or several parties) and the points whose text cites the motion. It is empty for motions the committee disposes of through a list of rejected yrkanden (an annex, often called "utskottets förteckning över avstyrkta motionsyrkanden").
 
+### Decision files
+
+`src/data/<term>/decisions/<id>.json` holds one decision each, written only by `tools/build-decisions.ts` (never by hand, never with model text). The files are formatted by oxfmt's own formatter, so a rerun on the same caches writes nothing.
+
+```text
+node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check] [--dry-run] [--root <dir>] [--out-dir <dir>]
+```
+
+- It reads every store in `tools/out/riksdag-store` and parses the betänkanden of the requested terms (default `2022-2026,2026-2030`) from the cached XML in `tools/out/riksdag-text`; laws come from every store in `tools/out/sfs-store`. No network, no model. `--out-dir` points at another `tools/out`.
+- A betänkande without a recorded decision or without cached text is listed and gets no file. A file is never deleted.
+- When the SFS store of the decision's term or of the term before it is missing, the laws already in the file are kept.
+- `--check` writes nothing and exits 1 when a file differs from what the caches give. It does not report files the caches cannot rebuild.
+- `src/data/decisions.test.ts` validates every file and that the betänkanden cited as evidence have one.
+
 ## Edge cases
 
 - **The promise is an inquiry.** Use type `inquiry`. It is `fulfilled` once the inquiry directive exists (a `dir` evidence entry judged `match` at `high` confidence); a later SOU is shown as evidence only. See "Inquiry promises" under the verdict rules (bead `hemsida-02a`).
