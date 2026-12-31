@@ -1,0 +1,167 @@
+{
+  "id": "2023-24-kru3",
+  "term": "2022-2026",
+  "dok_id": "HB01KrU3",
+  "rm": "2023/24",
+  "beteckning": "KrU3",
+  "title": "Public service och film",
+  "committee": "KrU",
+  "date": "2024-03-20",
+  "published": "2024-03-08",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 30 förslag i motioner om public service och film från allmänna motionstiden 2023.",
+    "Motionerna handlar bland annat om förutsättningar och framtida villkor för filmpolitiken och public service.",
+    "Riksdagen hänvisar till pågående utredningar både vad gäller public service och film."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Framtida villkor för public service",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sammanslagning av public service-bolagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Öppet arkiv för Sveriges Radio AB",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Framtidens filmpolitik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "872c8eda-ee35-4e40-a666-632dfd027690",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 15, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [168, 91, 33, 57]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Produktion av film",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021380",
+      "designation": "2023/24:1380",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB021524",
+      "designation": "2023/24:1524",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB021691",
+      "designation": "2023/24:1691",
+      "by": "Dzenan Cisija och Johan Büser",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB021883",
+      "designation": "2023/24:1883",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021939",
+      "designation": "2023/24:1939",
+      "by": "Caroline Helmersson Olsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022483",
+      "designation": "2023/24:2483",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [1, 4]
+    },
+    {
+      "dok_id": "HB022686",
+      "designation": "2023/24:2686",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB02346",
+      "designation": "2023/24:346",
+      "by": "Jonas Andersson m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB02360",
+      "designation": "2023/24:360",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02885",
+      "designation": "2023/24:885",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HB02938",
+      "designation": "2023/24:938",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02988",
+      "designation": "2023/24:988",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [4]
+    }
+  ]
+}

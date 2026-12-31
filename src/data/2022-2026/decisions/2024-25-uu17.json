@@ -1,0 +1,166 @@
+{
+  "id": "2024-25-uu17",
+  "term": "2022-2026",
+  "dok_id": "HC01UU17",
+  "rm": "2024/25",
+  "beteckning": "UU17",
+  "title": "Ny lag om internationella sanktioner",
+  "committee": "UU",
+  "date": "2025-05-07",
+  "published": "2025-04-29",
+  "outcome": "adopted",
+  "summary": [
+    "Reglerna om internationella sanktioner ska skärpas genom en ny lag. Riksdagen sa ja till regeringens förslag, som syftar till att införa EU:s sanktionsdirektiv i svensk rätt.",
+    "Internationella sanktioner innebär att ett eller flera länder begränsar handlingsfriheten för exempelvis en person, en organisation eller ett annat lands regering. Syftet är att på fredlig väg, genom ekonomiska och politiska åtgärder, försöka påverka den som begränsningarna införs mot. Det kan bland annat göras genom att införa restriktioner för export och import, införa inreseförbud eller att frysa tillgångar.",
+    "Syftet med EU:s sanktionsdirektiv – och med den nya lagen – är att kriminalisera och fastställa straff om sanktionerna inte följs.",
+    "Lagen innebär att",
+    "straffen för överträdelser av internationella sanktioner skärps",
+    "även överträdelser av mindre allvarlig grad (ringa fall) ska kriminaliseras",
+    "nya brottsbeteckningar i form av sanktionsförseelse, sanktionsbrott, grovt sanktionsbrott och upprepat sanktionsbrott ska införas",
+    "försök och medhjälp till vissa sanktionsbrott ska kriminaliseras",
+    "vissa myndigheter blir skyldiga att anmäla om det finns misstanke om brott mot den nya lagen.",
+    "Riksdagen beslutade att lagen börjar gälla den 10 juni 2025 istället för den 20 maj 2025 som regeringen föreslagit."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03126",
+      "designation": "2024/25:126",
+      "title": "Ny lag om internationella sanktioner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:327",
+      "title": "Lag (2025:327) om internationella sanktioner",
+      "base_sfs": "2025:327",
+      "in_force": "2025-06-10"
+    },
+    {
+      "sfs": "2025:328",
+      "title": "Lag (2025:328) om ändring i brottsbalken",
+      "base_sfs": "1962:700",
+      "in_force": "2025-06-10"
+    },
+    {
+      "sfs": "2025:329",
+      "title": "Lag (2025:329) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2025-06-10"
+    },
+    {
+      "sfs": "2025:330",
+      "title": "Lag (2025:330) om ändring i lagen (2023:677) om frysning av tillgångar",
+      "base_sfs": "2023:677",
+      "in_force": "2025-06-10"
+    },
+    {
+      "sfs": "2025:331",
+      "title": "Lag (2025:331) om ändring i tullbefogenhetslagen (2024:710)",
+      "base_sfs": "2024:710",
+      "in_force": "2025-06-10"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sanktionsbrott",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c10cee97-a635-4f15-bcf5-0f89a0ae8400",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [155, 131, 21, 42]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Införande av nationella sanktioner",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "08385371-56dd-45e9-8cf3-c632633b42c5",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [223, 63, 21, 42]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021438",
+      "designation": "2024/25:1438",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022467",
+      "designation": "2024/25:2467",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023107",
+      "designation": "2024/25:3107",
+      "by": "Morgan Johansson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023136",
+      "designation": "2024/25:3136",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023162",
+      "designation": "2024/25:3162",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023354",
+      "designation": "2024/25:3354",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [3]
+    }
+  ]
+}

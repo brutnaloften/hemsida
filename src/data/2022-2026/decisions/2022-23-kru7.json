@@ -1,0 +1,307 @@
+{
+  "id": "2022-23-kru7",
+  "term": "2022-2026",
+  "dok_id": "HA01KrU7",
+  "rm": "2022/23",
+  "beteckning": "KrU7",
+  "title": "Spelfrågor",
+  "committee": "KrU",
+  "date": "2023-05-11",
+  "published": "2023-05-09",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om åtgärder för att säkerställa en sund och säker spelmarknad.",
+    "De åtgärder som regeringen föreslagit är bland annat",
+    "möjligheter att involvera betaltjänstleverantörer för att blockera insatser och utbetalning av vinster till och från spelbolag som saknar licens",
+    "möjlighet för Spelinspektionen att köpa speltjänster under dold identitet som en del av tillsynen av spelbolagen",
+    "möjligheter att lagra och skicka vidare personuppgifter för att hindra så kallad matchfixning, det vill säga när en sporthändelse manipulerats i samband med vadhållning",
+    "skyldighet för spelbolag att på begäran lämna ut uppgifter till Polismyndigheten som behövs för att utreda brott i samband med spel.",
+    "Åtgärderna innebär ändringar i spellagen börjar gälla den 1 juli 2023.",
+    "Samtidigt sa riksdagen nej till cirka 50 förslag i motioner om spelfrågor från den allmänna motionstiden 2022. Bland annat hänvisar riksdagen till tidigare ställningstaganden och till regeringsförslaget som beskrivs ovan."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0333",
+      "designation": "2022/23:33",
+      "title": "Åtgärder för att säkerställa en sund och säker spelmarknad",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:309",
+      "title": "Lag (2023:309) om ändring i spellagen (2018:1138)",
+      "base_sfs": "2018:1138",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tillstånd och licenser för spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "E-sport",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "624601ab-9ce7-4e5d-8c4b-c6b851a13a04",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [89, 0, 0, 18],
+          "SD": [0, 0, 62, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [196, 34, 62, 57]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Lotterier för allmännyttiga ändamål",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Reglering av politiska partiers lotterier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "922cfc33-e4d2-4f3c-a819-e2927be94b51",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [48, 0, 42, 17],
+          "SD": [0, 62, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 21, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [7, 0, 7, 4],
+          "L": [13, 0, 1, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [160, 62, 71, 56]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Vadhållning och matchfixning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4ee53684-f0b2-4c79-b56a-3070c5211e0b",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [0, 0, 90, 17],
+          "SD": [1, 0, 61, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [107, 35, 151, 56]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Spelberoende",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Lagring och delning av personuppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c4080a85-2686-454f-9a99-0ef3737a65f5",
+        "about": "decision",
+        "against": ["V", "C"],
+        "parties": {
+          "S": [86, 0, 3, 18],
+          "SD": [1, 0, 61, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 21, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [187, 41, 64, 57]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Spel inom hästsporten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Spel på kredit",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Marknadsföring av spel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021003",
+      "designation": "2022/23:1003",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021130",
+      "designation": "2022/23:1130",
+      "by": "Richard Jomshof",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021142",
+      "designation": "2022/23:1142",
+      "by": "Jonas Andersson m.fl.",
+      "party": "SD",
+      "points": [2, 4, 5, 7, 8, 9, 10, 11]
+    },
+    {
+      "dok_id": "HA021365",
+      "designation": "2022/23:1365",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022054",
+      "designation": "2022/23:2054",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [6, 11]
+    },
+    {
+      "dok_id": "HA02226",
+      "designation": "2022/23:226",
+      "by": "Fredrik Lindahl",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022309",
+      "designation": "2022/23:2309",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [6, 8]
+    },
+    {
+      "dok_id": "HA022310",
+      "designation": "2022/23:2310",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02329",
+      "designation": "2022/23:329",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02335",
+      "designation": "2022/23:335",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02347",
+      "designation": "2022/23:347",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02745",
+      "designation": "2022/23:745",
+      "by": "Nicklas Attefjord",
+      "party": "MP",
+      "points": [2, 7]
+    },
+    {
+      "dok_id": "HA02860",
+      "designation": "2022/23:860",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HA02865",
+      "designation": "2022/23:865",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02921",
+      "designation": "2022/23:921",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [3, 7]
+    },
+    {
+      "dok_id": "HA02976",
+      "designation": "2022/23:976",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02983",
+      "designation": "2022/23:983",
+      "by": "Angelika Bengtsson m.fl.",
+      "party": "SD",
+      "points": [6]
+    }
+  ]
+}

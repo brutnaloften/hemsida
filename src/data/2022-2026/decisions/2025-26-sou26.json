@@ -1,0 +1,97 @@
+{
+  "id": "2025-26-sou26",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU26",
+  "rm": "2025/26",
+  "beteckning": "SoU26",
+  "title": "Ett språkkrav inom äldreomsorgen",
+  "committee": "SoU",
+  "date": "2026-04-01",
+  "published": "2026-03-19",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som innebär att den som bedriver äldreomsorg blir skyldig att arbeta för att personalen har de kunskaper i svenska som är relevanta. Syftet är att bidra till högre kvalitet i äldreomsorgen.",
+    "Förslaget innebär att det är regeringen som ska meddela föreskrifter om den kunskapsnivå i svenska som är relevant för att genomföra insatser i äldreomsorgen.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0393",
+      "designation": "2025/26:93",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:342",
+      "title": "Lag (2026:342) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Finansiering av reformen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c6349ed6-8ab5-465c-a7bb-f46b3b800e77",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [89, 0, 1, 16],
+          "SD": [59, 0, 0, 11],
+          "M": [55, 0, 0, 11],
+          "V": [0, 17, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [4, 0, 2, 2],
+        "totals": [254, 17, 18, 60]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Språk och kvalitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Relevant kunskapsnivå",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023899",
+      "designation": "2025/26:3899",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HD023900",
+      "designation": "2025/26:3900",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

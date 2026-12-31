@@ -1,0 +1,108 @@
+{
+  "id": "2023-24-sou5",
+  "term": "2022-2026",
+  "dok_id": "HB01SoU5",
+  "rm": "2023/24",
+  "beteckning": "SoU5",
+  "title": "Riksrevisionens rapport om lex Maria och lex Sarah",
+  "committee": "SoU",
+  "date": "2023-11-30",
+  "published": "2023-11-27",
+  "outcome": "filed",
+  "summary": [
+    "Riksrevisionen har granskat om statens insatser inom ramen för bestämmelserna om lex Maria och lex Sarah är effektiva så att vårdskador och missförhållanden inom vården och omsorgen om äldre förhindras. Riksrevisionens slutsats är att statens insatser bör stärkas och de lämnar flera rekommendationer i sin granskningsrapport.",
+    "Regeringen har i en skrivelse redogjort för sin bedömning av de iakttagelser och rekommendationer som Riksrevisionen redovisar i rapporten och instämmer i huvudsak med problembeskrivningen. Regeringen gör dock en annan bedömning av vilka insatser som bör göras och redovisar flera åtgärder som redan har vidtagits för att stärka den nationella styrningen och för att öka kvaliteten i omsorgen om äldre och för att förhindra missförhållanden.",
+    "Vidare anser regeringen att det redan finns ett tillräckligt stöd, genom exempelvis Socialstyrelsens vägledning, för att informera och involvera enskilda vid vårdskador och missförhållanden.",
+    "Riksdagen beslutade att lägga skrivelsen till handlingarna, det vill säga avsluta ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03141",
+      "designation": "2022/23:141",
+      "title": "Riksrevisionens rapport om lex Maria och lex Sarah",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Den statliga styrningen för ökad kvalitet i vården och omsorgen om äldre",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "89f89497-8e7f-4e77-92ed-d1ed0b5ed40c",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [240, 55, 0, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Verksamheternas ansvar mot enskilda",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "66ec0126-aa53-462a-b30a-d7e13bca9b55",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [240, 35, 20, 54]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Översyn av Ivos resurser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Regeringens skrivelse",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB02183",
+      "designation": "2023/24:183",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HB02221",
+      "designation": "2023/24:221",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

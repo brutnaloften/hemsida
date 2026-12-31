@@ -1,0 +1,105 @@
+{
+  "id": "2025-26-cu6",
+  "term": "2022-2026",
+  "dok_id": "HD01CU6",
+  "rm": "2025/26",
+  "beteckning": "CU6",
+  "title": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+  "committee": "CU",
+  "date": "2025-11-26",
+  "published": "2025-11-20",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag att kriminalisera olovligt utnyttjande och röjande av tekniska företagshemligheter. Beslutet innebär att det blir straffbart att utan lov utnyttja eller röja företagshemligheter, även när personen genom exempelvis sin anställning haft laglig tillgång till informationen.",
+    "Kriminaliseringen gäller tekniska företagshemligheter, det vill säga företagshemligheter som är viktiga för den tekniska utvecklingen. Det kan exempelvis handla om ritningar, processer eller forskningsresultat.",
+    "Lagändringarna börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03208",
+      "designation": "2024/25:208",
+      "title": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1281",
+      "title": "Lag (2025:1281) om ändring i lagen (2018:558) om företagshemligheter",
+      "base_sfs": "2018:558",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1282",
+      "title": "Lag (2025:1282) om ändring i rättegångsbalken",
+      "base_sfs": "1942:740",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1283",
+      "title": "Lag (2025:1283) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "base_sfs": "2007:979",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1284",
+      "title": "Lag (2025:1284) om ändring i lagen (2024:562) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "base_sfs": "2007:979",
+      "in_force": null
+    },
+    {
+      "sfs": "2025:1285",
+      "title": "Lag (2025:1285) om ändring i lagen (2012:278) om inhämtning av uppgifter om elektronisk kommunikation i de brottsbekämpande myndigheternas underrättelseverksamhet",
+      "base_sfs": "2012:278",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1286",
+      "title": "Lag (2025:1286) om ändring i lagen (2018:1693) om polisens behandling av personuppgifter inom brottsdatalagens område",
+      "base_sfs": "2018:1693",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1287",
+      "title": "Lag (2025:1287) om ändring i lagen (2024:326) om hemliga tvångsmedel i syfte att verkställa frihetsberövande påföljder",
+      "base_sfs": "2024:326",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d0d8782a-df50-4048-a99e-dac8530c74d8",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [16, 1, 0, 5],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [3, 0, 0, 1],
+        "totals": [281, 15, 0, 53]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD02209",
+      "designation": "2025/26:209",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

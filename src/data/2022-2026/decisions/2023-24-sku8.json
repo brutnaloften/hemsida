@@ -1,0 +1,75 @@
+{
+  "id": "2023-24-sku8",
+  "term": "2022-2026",
+  "dok_id": "HB01SkU8",
+  "rm": "2023/24",
+  "beteckning": "SkU8",
+  "title": "Pausad uppräkning av skiktgränsen för statlig inkomstskatt för beskattningsåret 2024",
+  "committee": "SkU",
+  "date": "2023-11-29",
+  "published": "2023-11-23",
+  "outcome": "adopted",
+  "summary": [
+    "Det blir ingen uppräkning av gränsen för uttag av statlig inkomstskatt på beskattningsbara förvärvsinkomster för beskattningsåret 2024. Skiktgränsen föreslås uppgå till 598 500 kronor.",
+    "Riksdagen säger ja till regeringens förslag."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0327",
+      "designation": "2023/24:27",
+      "title": "Pausad uppräkning av skiktgränsen för statlig inkomstskatt för beskattningsåret 2024",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:796",
+      "title": "Lag (2023:796) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Pausad uppräkning av skiktgränsen för statlig inkomstskatt för beskattningsåret 2024",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Metod för uppräkning av skiktgränsen för statlig inkomstskatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "31005e24-edcb-4d43-9179-9a5a9312c87d",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [280, 21, 0, 48]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022764",
+      "designation": "2023/24:2764",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

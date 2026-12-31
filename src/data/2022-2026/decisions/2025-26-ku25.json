@@ -1,0 +1,151 @@
+{
+  "id": "2025-26-ku25",
+  "term": "2022-2026",
+  "dok_id": "HD01KU25",
+  "rm": "2025/26",
+  "beteckning": "KU25",
+  "title": "Allmänna helgdagar m.m.",
+  "committee": "KU",
+  "date": "2026-02-25",
+  "published": "2026-02-19",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 11 förslag i motioner om allmänna helgdagar. Motionerna lämnades in under den allmänna motionstiden 2025 och handlar bland annat om minnesdagar, bevarandet av minnet av Raoul Wallenberg, allmänna flaggdagar, Sveriges nationalsång och en utmärkelse för utlandssvenskar."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Minnesdagar m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Bevarandet av minnet av Raoul Wallenberg",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Allmänna flaggdagar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a2f7740f-5d47-4515-9409-e4e2dd1c8453",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [284, 19, 0, 46]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Sveriges nationalsång",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Utmärkelse för utlandssvenskar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD02160",
+      "designation": "2025/26:160",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD022787",
+      "designation": "2025/26:2787",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD02284",
+      "designation": "2025/26:284",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02287",
+      "designation": "2025/26:287",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023014",
+      "designation": "2025/26:3014",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023077",
+      "designation": "2025/26:3077",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD02371",
+      "designation": "2025/26:371",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02398",
+      "designation": "2025/26:398",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02455",
+      "designation": "2025/26:455",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02579",
+      "designation": "2025/26:579",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD02751",
+      "designation": "2025/26:751",
+      "by": "Mikael Oscarsson och Magnus Oscarsson",
+      "party": "KD",
+      "points": [2]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "2023-24-uu2",
+  "term": "2022-2026",
+  "dok_id": "HB01UU2",
+  "rm": "2023/24",
+  "beteckning": "UU2",
+  "title": "Utgiftsområde 7 Internationellt bistånd",
+  "committee": "UU",
+  "date": "2023-12-19",
+  "published": "2023-12-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om hur anslagen i statens budget för år 2024 ska fördelas inom utgiftsområdet Internationellt bistånd.",
+    "Den största delen av pengarna, cirka 46 miljarder kronor, går till biståndsverksamhet. Övriga anslag inom utgiftsområdet är Sidas förvaltningsanslag, utvärdering av internationellt bistånd, Nordiska Afrikainstitutet, Folke Bernadotteakademin samt Riksrevisionen (Internationellt utvecklingssamarbete).",
+    "Riksdagen sa också ja till regeringens förslag om ekonomiska bemyndiganden. Samtidigt sa riksdagen nej till alternativa budgetförslag i motioner.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen den 29 november 2023. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB031",
+      "designation": "2023/24:1",
+      "title": "Budgetpropositionen för 2024",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Statens budget inom utgiftsområde 7",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Reform av svenskt bistånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ed208c80-715b-4447-9b53-a0f1f9a9ca4c",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [150, 129, 20, 50]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Motion som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB021038",
+      "designation": "2023/24:1038",
+      "by": "Carina Ödebrink m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB022343",
+      "designation": "2023/24:2343",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022348",
+      "designation": "2023/24:2348",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022563",
+      "designation": "2023/24:2563",
+      "by": "Morgan Johansson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HB022666",
+      "designation": "2023/24:2666",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022699",
+      "designation": "2023/24:2699",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022719",
+      "designation": "2023/24:2719",
+      "by": "Anna Lasses m.fl.",
+      "party": "C",
+      "points": [1]
+    }
+  ]
+}

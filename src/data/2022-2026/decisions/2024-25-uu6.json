@@ -1,0 +1,136 @@
+{
+  "id": "2024-25-uu6",
+  "term": "2022-2026",
+  "dok_id": "HC01UU6",
+  "rm": "2024/25",
+  "beteckning": "UU6",
+  "title": "Nationell säkerhetsstrategi",
+  "committee": "UU",
+  "date": "2024-11-28",
+  "published": "2024-11-22",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen som handlar om nationell säkerhetsstrategi. I strategin definieras Sveriges nationella säkerhetsintressen.",
+    "Den nationella säkerhetsstrategin är avsedd att ge en långsiktig inriktning av regeringens arbete med nationell säkerhet. Strategin ska också vara vägledande för arbetet med nationell säkerhet i Sverige lokalt, nationellt och internationellt. Strategin kommer också att ligga till grund för regeringens styrning av myndigheter och andra regeringsbeslut.",
+    "Riksdagen konstaterar i enlighet med regeringens strategi att riksdag och regering har det yttersta ansvaret för att värna Sveriges fred, frihet och säkerhet.",
+    "Riksdagen lade skrivelsen till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03163",
+      "designation": "2023/24:163",
+      "title": "Nationell säkerhetsstrategi",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Övergripande om nationell säkerhetsstrategi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2b204a86-bd65-4260-9b80-c0b0a97456dc",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [88, 0, 0, 18],
+          "SD": [60, 1, 0, 11],
+          "M": [56, 0, 0, 12],
+          "V": [0, 20, 0, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [13, 0, 0, 6],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [246, 21, 20, 62]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utrikes- och säkerhetspolitik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Autonoma vapensystem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Ett tryggt, öppet och sammanhållet Sverige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Ett motstånds- och konkurrenskraftigt Sverige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "72285ee0-cbe3-4086-a3af-63952e5193a5",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 88, 0, 18],
+          "SD": [61, 0, 0, 11],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 0, 13, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [146, 89, 53, 61]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Skrivelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC02192",
+      "designation": "2024/25:192",
+      "by": "Håkan Svenneling m.fl.",
+      "party": "V",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HC02576",
+      "designation": "2024/25:576",
+      "by": "Kerstin Lundgren och Anna Lasses",
+      "party": "C",
+      "points": [1, 2, 5]
+    },
+    {
+      "dok_id": "HC02586",
+      "designation": "2024/25:586",
+      "by": "Morgan Johansson m.fl.",
+      "party": "S",
+      "points": [2, 4, 5]
+    },
+    {
+      "dok_id": "HC02626",
+      "designation": "2024/25:626",
+      "by": "Jacob Risberg m.fl.",
+      "party": "MP",
+      "points": [5]
+    }
+  ]
+}

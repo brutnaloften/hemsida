@@ -1,0 +1,114 @@
+{
+  "id": "2025-26-sfu9",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU9",
+  "rm": "2025/26",
+  "beteckning": "SfU9",
+  "title": "Arbetsprövning med bibehållen sjukpenning",
+  "committee": "SfU",
+  "date": "2026-01-28",
+  "published": "2026-01-21",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till ändringar i socialförsäkringsbalken för att sänka trösklarna för återgång i arbete.",
+    "Förslagen innebär att en försäkrad som har rätt till hel sjukpenning i överenskommelse med sin arbetsgivare får möjlighet att arbetspröva hos arbetsgivaren med bibehållen sjukpenning under en begränsad tid.",
+    "Lagändringarna börjar gälla den 1 mars 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0353",
+      "designation": "2025/26:53",
+      "title": "Arbetsprövning med bibehållen sjukpenning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:40",
+      "title": "Lag (2026:40) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": "2026-03-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Prövoperioden för arbetsprövning",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5d9466a1-c673-401b-8795-468e0cb1a62c",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [58, 0, 0, 13],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 3],
+          "C": [18, 0, 0, 6],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 2, 0, 1],
+        "totals": [260, 37, 0, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Längre prövoperiod för arbetsprövning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Flexibilitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0e17f01b-e6eb-4471-b656-1557d3ec6081",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [58, 0, 0, 13],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 3],
+          "C": [0, 18, 0, 6],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 2, 0, 1],
+        "totals": [242, 55, 0, 52]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023846",
+      "designation": "2025/26:3846",
+      "by": "Anders W Jonsson och Martina Johansson",
+      "party": "C",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HD023852",
+      "designation": "2025/26:3852",
+      "by": "Malte Tängmark Roos m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

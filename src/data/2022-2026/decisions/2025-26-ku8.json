@@ -1,0 +1,112 @@
+{
+  "id": "2025-26-ku8",
+  "term": "2022-2026",
+  "dok_id": "HD01KU8",
+  "rm": "2025/26",
+  "beteckning": "KU8",
+  "title": "Stärkt konstitutionell beredskap",
+  "committee": "KU",
+  "date": "2025-12-03",
+  "published": "2025-11-14",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen och regeringen ska ges bättre förutsättningar att i krig och andra svåra kriser fullgöra sina uppgifter och fatta nödvändiga beslut på legal grund. Riksdagen sa ja till att som vilande anta regeringens förslag till ändringar i regeringsformen och riksdagsordningen i de delar det avser huvudbestämmelserna.",
+    "Regeringens förslag innebär bland annat följande:",
+    "Riksdagens möjligheter att sammanträda stärks.",
+    "Riksdagens krigsdelegation behålls för krig och krigsfara, och reglerna om delegationen justeras. Bland annat får talmannen en roll som motsvarar den i riksdagen. Vidare ska en ledamot som blir statsråd inte längre kunna ingå i delegationen.",
+    "Det införs nya bestämmelser om normgivning i allvarliga fredstida krissituationer. Regleringen innebär att riksdagen med kvalificerad majoritet ska kunna ge regeringen särskilda befogenheter att meddela föreskrifter om det behövs för att hantera krissituationen. Befogenheterna ska när som helst kunna återkallas av riksdagen.",
+    "Eftersom förslaget gäller grundlagsändringar krävs att riksdagen röstar lika två gånger om förslaget och att det hålls ett riksdagsval mellan omröstningarna. Det här är det första beslutet om förslaget. Riksdagen sa ja till att anta förslaget som vilande.",
+    "Lagändringarna föreslås börja gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03155",
+      "designation": "2024/25:155",
+      "title": "Stärkt konstitutionell beredskap",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Grundlagsförslag och ändringar i riksdagsordningens huvudbestämmelser",
+      "kind": "proposal",
+      "winner": "committee",
+      "vilande": true,
+      "method": "vote",
+      "vote": {
+        "id": "dc3137e2-0217-4e42-b63c-ae9dc6275a0b",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 2, 1, 1],
+        "totals": [284, 17, 1, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ändringar i riksdagsordningens tilläggsbestämmelser",
+      "kind": "other",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Lagrådets roll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "65733a2c-6c4e-4d67-a999-0fd9b67b4ef3",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 2, 1],
+        "totals": [281, 19, 2, 47]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Beredskapslagstiftning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD0257",
+      "designation": "2025/26:57",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HD0278",
+      "designation": "2025/26:78",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

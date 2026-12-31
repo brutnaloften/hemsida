@@ -1,0 +1,292 @@
+{
+  "id": "2023-24-au7",
+  "term": "2022-2026",
+  "dok_id": "HB01AU7",
+  "rm": "2023/24",
+  "beteckning": "AU7",
+  "title": "Integration",
+  "committee": "AU",
+  "date": "2024-05-15",
+  "published": "2024-05-08",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 50 integrationsförslag. Motionerna har lämnats in under den allmänna motionstiden 2023 och handlar bland annat om bosättningslagen, etableringsprogrammet och utanförskap. Att riksdagen avslår motionerna beror främst på pågående arbete och befintligt regelverk."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Målet för integrationspolitiken m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8e8c2d6a-347a-46c4-8119-77634d40edfa",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [286, 16, 0, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Bosättningslagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3d031417-0434-4794-94b0-501fc2e23220",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 19, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [174, 94, 35, 46]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ersättning till kommunerna för mottagandet av nyanlända",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Etableringsprogrammet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "da69c34d-71d6-46b7-b079-a10a68b46f8d",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [172, 21, 110, 46]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Etableringsinsatserna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d87cae38-5a0e-4fd5-acb3-e9cd5388cde4",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 19, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [174, 16, 113, 46]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Etableringslån",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Samhällsorientering och samhällsintroduktion",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Nyanlända kvinnors etablering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "13b2bd1f-834c-4d6b-bd1b-57ac51310bf7",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [193, 94, 16, 46]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Civilsamhällets betydelse för integrationen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "192bbe58-0089-4a70-8173-46d4f113413f",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [284, 19, 0, 46]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Utanförskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021081",
+      "designation": "2023/24:1081",
+      "by": "Niklas Sigvardsson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB021358",
+      "designation": "2023/24:1358",
+      "by": "Lars Isacsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021556",
+      "designation": "2023/24:1556",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022267",
+      "designation": "2023/24:2267",
+      "by": "Josefin Malmqvist",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022268",
+      "designation": "2023/24:2268",
+      "by": "Josefin Malmqvist",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022413",
+      "designation": "2023/24:2413",
+      "by": "Mauricio Rojas m.fl.",
+      "party": "L",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022451",
+      "designation": "2023/24:2451",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022491",
+      "designation": "2023/24:2491",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [2, 5, 6, 9]
+    },
+    {
+      "dok_id": "HB022621",
+      "designation": "2023/24:2621",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [4, 5, 8, 10]
+    },
+    {
+      "dok_id": "HB022622",
+      "designation": "2023/24:2622",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022664",
+      "designation": "2023/24:2664",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [8, 10]
+    },
+    {
+      "dok_id": "HB022691",
+      "designation": "2023/24:2691",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [1, 2, 4, 5, 7, 8]
+    },
+    {
+      "dok_id": "HB02955",
+      "designation": "2023/24:955",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB02986",
+      "designation": "2023/24:986",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [4]
+    }
+  ]
+}

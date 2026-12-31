@@ -1,0 +1,507 @@
+{
+  "id": "2024-25-mju8",
+  "term": "2022-2026",
+  "dok_id": "HC01MJU8",
+  "rm": "2024/25",
+  "beteckning": "MJU8",
+  "title": "Livsmedelspolitik",
+  "committee": "MJU",
+  "date": "2025-02-26",
+  "published": "2025-02-11",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 80 förslag i motioner från den allmänna motionstiden 2024. Bland annat med hänvisning till att arbete pågår i flera frågor.",
+    "Förslagen handlar exempelvis om information om och märkning av livsmedel, livsmedelskontroll, självförsörjning, krisberedskap, livsmedelspriser, konkurrens samt otillbörliga handelsmetoder inom livsmedelskedjan."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ursprungsmärkning av animaliska produkter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Information på restauranger och i offentliga kök om livsmedels ursprung m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Kost- och näringsrekommendationer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Information om och märkning av livsmedel i övrigt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Bästföredatum och livsmedels hållbarhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Temperaturkrav och kontaktmaterial",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kontroll och tillsyn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Åtgärder för att stävja livsmedelsbedrägerier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Provtagning av och gränsvärden för PFAS m.m. i livsmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ffbb1cd2-32d0-402a-b6fc-55ee235ef381",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [286, 15, 0, 48]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Krisberedskap och stärkt självförsörjning av livsmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8afaf548-e8db-4ea7-b2ea-42741c0e619e",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [192, 94, 15, 48]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Siffersatta mål för självförsörjning av livsmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "95d1fdae-9722-48c1-b68f-1cd81c9c7fda",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [246, 55, 0, 48]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Tillgången till säkert dricksvatten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Livsmedelspriser, konkurrens och otillbörliga handelsmetoder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bf2a7a74-3159-4dd8-9175-8975210400fd",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [188, 19, 94, 48]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Innovation och mathantverk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Gårdsförsäljning och försäljning direkt till konsument",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Konsumtion och certifiering av ekologiska livsmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Åtgärder från statens sida för att främja livsmedel som producerats i Sverige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "faf07f1f-b8b0-484d-941e-20335051ced6",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [237, 64, 0, 48]
+      }
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Anpassade måltider i skolan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Reglering av kosttillskott och energidrycker",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021001",
+      "designation": "2024/25:1001",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021119",
+      "designation": "2024/25:1119",
+      "by": "Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021202",
+      "designation": "2024/25:1202",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021269",
+      "designation": "2024/25:1269",
+      "by": "Arber Gashi m.fl.",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HC021314",
+      "designation": "2024/25:1314",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021373",
+      "designation": "2024/25:1373",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [1, 4, 6, 7, 8, 14, 15, 16, 17]
+    },
+    {
+      "dok_id": "HC021384",
+      "designation": "2024/25:1384",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [2, 4, 17]
+    },
+    {
+      "dok_id": "HC021395",
+      "designation": "2024/25:1395",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [3, 4, 10]
+    },
+    {
+      "dok_id": "HC021396",
+      "designation": "2024/25:1396",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC021398",
+      "designation": "2024/25:1398",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021814",
+      "designation": "2024/25:1814",
+      "by": "Peter Ollén m.fl.",
+      "party": "M",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC021927",
+      "designation": "2024/25:1927",
+      "by": "Kajsa Fredholm m.fl.",
+      "party": "V",
+      "points": [11, 13]
+    },
+    {
+      "dok_id": "HC0220",
+      "designation": "2024/25:20",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC02202",
+      "designation": "2024/25:202",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC022421",
+      "designation": "2024/25:2421",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC022426",
+      "designation": "2024/25:2426",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HC022613",
+      "designation": "2024/25:2613",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022627",
+      "designation": "2024/25:2627",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC022695",
+      "designation": "2024/25:2695",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC022763",
+      "designation": "2024/25:2763",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC022953",
+      "designation": "2024/25:2953",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1, 5, 12, 14]
+    },
+    {
+      "dok_id": "HC022955",
+      "designation": "2024/25:2955",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022978",
+      "designation": "2024/25:2978",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC022990",
+      "designation": "2024/25:2990",
+      "by": "Markus Wiechel och Victoria Tiblom",
+      "party": "SD",
+      "points": [1, 2, 3, 4, 6, 18]
+    },
+    {
+      "dok_id": "HC023038",
+      "designation": "2024/25:3038",
+      "by": "Daniel Helldén m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC023055",
+      "designation": "2024/25:3055",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HC023071",
+      "designation": "2024/25:3071",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [2, 11]
+    },
+    {
+      "dok_id": "HC023108",
+      "designation": "2024/25:3108",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [2, 7, 10, 13, 15]
+    },
+    {
+      "dok_id": "HC023142",
+      "designation": "2024/25:3142",
+      "by": "Marie-Louise Hänel Sandström",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC023160",
+      "designation": "2024/25:3160",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC02413",
+      "designation": "2024/25:413",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC02415",
+      "designation": "2024/25:415",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02499",
+      "designation": "2024/25:499",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC02554",
+      "designation": "2024/25:554",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC02750",
+      "designation": "2024/25:750",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC02873",
+      "designation": "2024/25:873",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02889",
+      "designation": "2024/25:889",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [16]
+    }
+  ]
+}

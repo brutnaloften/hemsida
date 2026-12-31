@@ -1,0 +1,69 @@
+{
+  "id": "2024-25-fiu5",
+  "term": "2022-2026",
+  "dok_id": "HC01FiU5",
+  "rm": "2024/25",
+  "beteckning": "FiU5",
+  "title": "Utgiftsområde 27 Avgiften till Europeiska unionen",
+  "committee": "FiU",
+  "date": "2024-12-18",
+  "published": "2024-12-12",
+  "outcome": "adopted",
+  "summary": [
+    "Cirka 47,8 miljarder kronor ur statens budget ska gå till EU-avgiften för 2025, föreslår regeringen. Riksdagen sa ja till regeringens förslag. Riksdagen sa också ja till att regeringen får ingå de ekonomiska åtaganden som följer av EU-budgeten 2025.",
+    "Riksdagen sa nej till ett förslag som rör EU-budgeten. Förslaget inkom under allmänna motionstiden 2024.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen om den 27 november 2024. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC031",
+      "designation": "2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Statens budget inom utgiftsområde 27",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Frågor om Europeiska unionens budget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "873aad47-491e-4cee-b483-d4c91ebca736",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [278, 21, 0, 50]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

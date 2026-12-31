@@ -1,0 +1,101 @@
+{
+  "id": "2025-26-cu29",
+  "term": "2022-2026",
+  "dok_id": "HD01CU29",
+  "rm": "2025/26",
+  "beteckning": "CU29",
+  "title": "Ökade möjligheter till hemmaladdning av elfordon",
+  "committee": "CU",
+  "date": "2026-04-29",
+  "published": "2026-04-23",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ökade möjligheter att ladda sitt elfordon i närheten av hemmet. Förslaget innebär att en hyresgäst eller bostadsrättshavare i vissa fall ska ha rätt att på egen bekostnad begära installation av en laddningspunkt för laddning av elfordon på den egna parkeringsplatsen.",
+    "Lagändringen bygger på ändrade EU-regler och börjar gälla den 29 maj 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03148",
+      "designation": "2025/26:148",
+      "title": "Ökade möjligheter till hemmaladdning av elfordon",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:476",
+      "title": "Lag (2026:476) om ändring i jordabalken",
+      "base_sfs": "1970:994",
+      "in_force": "2026-05-29"
+    },
+    {
+      "sfs": "2026:477",
+      "title": "Lag (2026:477) om ändring i bostadsrättslagen (1991:614)",
+      "base_sfs": "1991:614",
+      "in_force": "2026-05-29"
+    },
+    {
+      "sfs": "2026:478",
+      "title": "Lag (2026:478) om ändring i lagen (1973:188) om arrendenämnder och hyresnämnder",
+      "base_sfs": "1973:188",
+      "in_force": "2026-05-29"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Kostnaderna för installationen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "694dc9f2-d065-4825-8cde-dd5156fb8cbd",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [60, 0, 0, 10],
+          "M": [57, 0, 0, 9],
+          "V": [13, 0, 0, 8],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [9, 0, 0, 7]
+        },
+        "other": [9, 0, 0, 0],
+        "totals": [256, 20, 15, 58]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Lagstiftningens framtida utformning i övrigt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023954",
+      "designation": "2025/26:3954",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HD023957",
+      "designation": "2025/26:3957",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [2, 3]
+    }
+  ]
+}

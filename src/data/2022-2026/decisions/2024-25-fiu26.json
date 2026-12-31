@@ -1,0 +1,365 @@
+{
+  "id": "2024-25-fiu26",
+  "term": "2022-2026",
+  "dok_id": "HC01FiU26",
+  "rm": "2024/25",
+  "beteckning": "FiU26",
+  "title": "Kommunala frågor",
+  "committee": "FiU",
+  "date": "2025-03-19",
+  "published": "2025-02-27",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 50 förslag om kommunala frågor i motioner från allmänna motionstiden 2024.",
+    "Förslagen handlar bland annat om det kommunalekonomiska utjämningssystemet, aktörer och vinster inom välfärdens verksamheter, riktade statsbidrag och kommunala tillsynsavgifter",
+    "Riksdagen hänvisar till befintlig lagstiftning och pågående arbete inom området."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Det kommunalekonomiska utjämningssystemet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "889687a4-c4b5-4e5b-be59-506da08d397c",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [171, 20, 114, 44]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Aktörer och vinster inom välfärdens verksamheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d0cd426b-3a32-4d2a-9404-a9691c39327d",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [174, 131, 0, 44]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Riktade statsbidrag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Kommunala tillsynsavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9fe8a7a0-68cb-4602-8e23-d9666963d145",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [243, 63, 0, 43]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Välfärdens långsiktiga finansiering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a2c40845-608f-4174-af89-b62ba0c6912e",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [175, 110, 21, 43]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Kunskapsspridning inom kommunsektorn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kommunal redovisning av skattemedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Idéburna aktörer inom välfärdens områden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Stopplag för nyetablering av företag inom välfärdens verksamheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021458",
+      "designation": "2024/25:1458",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021469",
+      "designation": "2024/25:1469",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021473",
+      "designation": "2024/25:1473",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021475",
+      "designation": "2024/25:1475",
+      "by": "Christian Carlsson",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021670",
+      "designation": "2024/25:1670",
+      "by": "Adrian Magnusson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021683",
+      "designation": "2024/25:1683",
+      "by": "Johanna Haraldsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021904",
+      "designation": "2024/25:1904",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021921",
+      "designation": "2024/25:1921",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [3, 5, 8]
+    },
+    {
+      "dok_id": "HC022178",
+      "designation": "2024/25:2178",
+      "by": "Lars Isacsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022202",
+      "designation": "2024/25:2202",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022371",
+      "designation": "2024/25:2371",
+      "by": "Malin Höglund och Crister Carlsson",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022458",
+      "designation": "2024/25:2458",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022478",
+      "designation": "2024/25:2478",
+      "by": "Markus Kallifatides m.fl.",
+      "party": "S",
+      "points": [2, 8]
+    },
+    {
+      "dok_id": "HC022514",
+      "designation": "2024/25:2514",
+      "by": "Mathias Tegnér m.fl.",
+      "party": "S",
+      "points": [2, 5]
+    },
+    {
+      "dok_id": "HC022543",
+      "designation": "2024/25:2543",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022691",
+      "designation": "2024/25:2691",
+      "by": "Jessica Rodén och Petter Löberg",
+      "party": "S",
+      "points": [1, 5]
+    },
+    {
+      "dok_id": "HC022752",
+      "designation": "2024/25:2752",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022824",
+      "designation": "2024/25:2824",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022835",
+      "designation": "2024/25:2835",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022955",
+      "designation": "2024/25:2955",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023022",
+      "designation": "2024/25:3022",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [2, 8]
+    },
+    {
+      "dok_id": "HC023069",
+      "designation": "2024/25:3069",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC023151",
+      "designation": "2024/25:3151",
+      "by": "Josefin Malmqvist",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023197",
+      "designation": "2024/25:3197",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [1, 2, 5, 6, 8]
+    },
+    {
+      "dok_id": "HC02350",
+      "designation": "2024/25:350",
+      "by": "Ida Ekeroth Clausson",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02721",
+      "designation": "2024/25:721",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02747",
+      "designation": "2024/25:747",
+      "by": "Kristoffer Lindberg",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02869",
+      "designation": "2024/25:869",
+      "by": "Ida Gabrielsson m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC02937",
+      "designation": "2024/25:937",
+      "by": "Niklas Karlsson och Åsa Eriksson",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02987",
+      "designation": "2024/25:987",
+      "by": "Malin Danielsson m.fl.",
+      "party": "L",
+      "points": [1]
+    }
+  ]
+}

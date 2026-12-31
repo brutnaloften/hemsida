@@ -1,0 +1,75 @@
+{
+  "id": "2024-25-cu2",
+  "term": "2022-2026",
+  "dok_id": "HC01CU2",
+  "rm": "2024/25",
+  "beteckning": "CU2",
+  "title": "Aktsamhet vid bygg-, rivnings- och markåtgärder",
+  "committee": "CU",
+  "date": "2024-10-23",
+  "published": "2024-10-18",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen föreslår tydligare krav på att bygg-, rivnings- och markarbeten ska utföras aktsamt. Riksdagen sa ja till förslaget. Syftet är bland annat att minska risken för att människor eller egendom skadas.",
+    "Lagändringarna börjar gälla den 1 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03143",
+      "designation": "2023/24:143",
+      "title": "Aktsamhet vid bygg-, rivnings- och markåtgärder",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:943",
+      "title": "Lag (2024:943) om ändring i plan- och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": "2025-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Aktsamhetskravets omfattning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "77c8a984-ce6a-4a09-ba37-08d5bb49b0c3",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [62, 0, 0, 10],
+          "M": [57, 0, 0, 11],
+          "V": [20, 0, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [279, 15, 0, 55]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022915",
+      "designation": "2023/24:2915",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

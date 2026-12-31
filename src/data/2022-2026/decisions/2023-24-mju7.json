@@ -1,0 +1,288 @@
+{
+  "id": "2023-24-mju7",
+  "term": "2022-2026",
+  "dok_id": "HB01MJU7",
+  "rm": "2023/24",
+  "beteckning": "MJU7",
+  "title": "Skogspolitik",
+  "committee": "MJU",
+  "date": "2024-02-28",
+  "published": "2024-02-09",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 80 förslag i motioner om skogspolitik från den allmänna motionstiden 2023.",
+    "Motionerna handlar bland annat om hållbart brukande av skogen, skogsbrukets roll i bioekonomin och åtgärder för skydd av skog.",
+    "Anledningen till att riksdagen sa nej till motionerna är bland annat att arbete redan pågår på området."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Hållbart brukande av skogen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "995a3b2a-2953-4a96-b478-1e553b66de4b",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [0, 0, 92, 14],
+          "SD": [0, 61, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [18, 0, 1, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 1, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [138, 62, 95, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Skogsbrukets roll i bioekonomin",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "42253df8-23c6-49fc-9a98-5945ee797209",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [2, 0, 59, 11],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [0, 0, 19, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [123, 93, 79, 54]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Åtgärder för skydd av skog",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Statliga marker och den enskilda äganderätten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Skogsbruksmetoder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "933c8e1a-e985-4ad3-8361-c4f7087109bf",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [1, 0, 59, 12],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [219, 15, 60, 55]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Nyckelbiotoper",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Avverkningsanmälan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Artskydd och skogsbruk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "75854152-b1a6-4a7c-8b5a-004080f16042",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [276, 19, 0, 54]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Skogsskador",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021648",
+      "designation": "2023/24:1648",
+      "by": "Helena Lindahl och Daniel Bäckström",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB021748",
+      "designation": "2023/24:1748",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB021873",
+      "designation": "2023/24:1873",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022068",
+      "designation": "2023/24:2068",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": [1, 2, 5, 6]
+    },
+    {
+      "dok_id": "HB022453",
+      "designation": "2023/24:2453",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022479",
+      "designation": "2023/24:2479",
+      "by": "Daniel Bäckström m.fl.",
+      "party": "C",
+      "points": [3, 4, 7, 8]
+    },
+    {
+      "dok_id": "HB022628",
+      "designation": "2023/24:2628",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 9]
+    },
+    {
+      "dok_id": "HB022696",
+      "designation": "2023/24:2696",
+      "by": "Aron Emilsson",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02380",
+      "designation": "2023/24:380",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02539",
+      "designation": "2023/24:539",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB02557",
+      "designation": "2023/24:557",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB02614",
+      "designation": "2023/24:614",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB02618",
+      "designation": "2023/24:618",
+      "by": "Ann-Charlotte Hammar Johnsson m.fl.",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB02839",
+      "designation": "2023/24:839",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB02903",
+      "designation": "2023/24:903",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB02905",
+      "designation": "2023/24:905",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB02971",
+      "designation": "2023/24:971",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB02996",
+      "designation": "2023/24:996",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": []
+    }
+  ]
+}

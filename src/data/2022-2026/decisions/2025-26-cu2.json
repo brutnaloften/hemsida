@@ -1,0 +1,265 @@
+{
+  "id": "2025-26-cu2",
+  "term": "2022-2026",
+  "dok_id": "HD01CU2",
+  "rm": "2025/26",
+  "beteckning": "CU2",
+  "title": "Ett nytt regelverk för bygglov",
+  "committee": "CU",
+  "date": "2025-10-22",
+  "published": "2025-10-17",
+  "outcome": "partly",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ett enklare, effektivare och mer ändamålsenligt regelverk för bygglov.",
+    "Syftet med förslaget är att skapa fler bostäder och öka fastighetsägares möjligheter att bestämma hur den egna fastigheten ska utvecklas.",
+    "Regeringen föreslår bland annat följande:",
+    "I områden som inte omfattas av en detaljplan ska det bli möjligt att göra fler och större åtgärder utan bygglov. Dock ska bygglov fortfarande krävas vid byggnation nära gräns, inom områden som är av riksintresse för totalförsvaret och inom särskilt värdefulla områden.",
+    "Större tillbyggnader ska kunna byggas utan krav på bygglov.",
+    "Kravet på bygglov för fasadförändringar för en- och tvåbostadshus slopas.",
+    "Bygglov ska kunna ges för vindsinredning i bostadshus trots att det i detaljplanen finns ett vindsinredningsförbud.",
+    "Kravet på så kallat planenligt utgångsläge slopas femton år efter att detaljplanens genomförandetid har gått ut.",
+    "Lagändringarna börjar gälla den 1 december 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03169",
+      "designation": "2024/25:169",
+      "title": "Ett nytt regelverk för bygglov",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:974",
+      "title": "Lag (2025:974) om ändring i plan- och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": "2025-12-01"
+    },
+    {
+      "sfs": "2025:975",
+      "title": "Lag (2025:975) om ändring i lagen (2017:267) om ändring i plan- och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": null
+    },
+    {
+      "sfs": "2025:976",
+      "title": "Lag (2025:976) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2025-12-01"
+    },
+    {
+      "sfs": "2025:977",
+      "title": "Lag (2025:977) om ändring i lagen (1998:814) med särskilda bestämmelser om gaturenhållning och skyltning",
+      "base_sfs": "1998:814",
+      "in_force": "2025-12-01"
+    },
+    {
+      "sfs": "2025:978",
+      "title": "Lag (2025:978) om ändring i lagen (2014:227) om färdigställandeskydd",
+      "base_sfs": "2014:227",
+      "in_force": "2025-12-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Avslag på propositionen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4c499bd3-ad7e-4a91-b1ae-36c53c32cd92",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 2, 0, 1],
+        "totals": [282, 20, 0, 47]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Anmälningsplikt och reglering för komplementbostadshus m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "35b0f940-281c-4885-8d18-8852970926dc",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [1, 92, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 18, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 2, 1],
+        "totals": [174, 93, 35, 47]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Områdesdifferentiering av lovplikten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ecc34da8-e41a-4a27-a85d-42be50b46e07",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 18, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 2, 1],
+        "totals": [173, 109, 20, 47]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Nationella mål för natur- och kulturvärden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5ff43b6c-9c33-4ee5-9f35-33e05e460f61",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 2, 0, 1],
+        "totals": [267, 35, 0, 47]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Kommunal tillsynsverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Utvärdering av lagstiftningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "92c8c24b-7685-41d5-8318-3e979e9a523d",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 18, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 0, 3, 1],
+        "totals": [152, 21, 129, 47]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Underrättelse till hyresgästorganisation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Hästnäringen och andra verksamheter inom jordbruk m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Idrottsanläggningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Arkivering av grannemedgivanden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Översiktsplaner i Sápmi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 2,
+  "motions": [
+    {
+      "dok_id": "HC023440",
+      "designation": "2024/25:3440",
+      "by": "Malcolm Momodou Jallow m.fl.",
+      "party": "V",
+      "points": [1, 2, 5, 6]
+    },
+    {
+      "dok_id": "HC023441",
+      "designation": "2024/25:3441",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [3, 4, 7, 8]
+    },
+    {
+      "dok_id": "HC023442",
+      "designation": "2024/25:3442",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [3, 4, 5, 6, 7, 10, 12]
+    },
+    {
+      "dok_id": "HC023443",
+      "designation": "2024/25:3443",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [7, 9, 10, 11]
+    }
+  ]
+}

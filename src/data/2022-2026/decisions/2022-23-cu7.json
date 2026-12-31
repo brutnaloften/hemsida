@@ -1,0 +1,269 @@
+{
+  "id": "2022-23-cu7",
+  "term": "2022-2026",
+  "dok_id": "HA01CU7",
+  "rm": "2022/23",
+  "beteckning": "CU7",
+  "title": "Ersättningsrätt samt insolvens- och utsökningsrätt",
+  "committee": "CU",
+  "date": "2023-03-08",
+  "published": "2023-02-28",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 30 förslag i motioner som inkommit under den allmänna motionstiden 2022.",
+    "En del av motionerna handlar om ersättningsrättsliga frågor, det vill säga frågor om försäkringar och skadestånd. Andra motioner handlar om insolvens- och utsökningsrättsliga frågor, det vill säga vad som ska gälla för personer och företag som inte kan betala sina skulder. Bland annat föreslås nya regler om skadestånd till brottsoffer och om möjligheten till skuldsanering."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Kränkningsersättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Dröjsmålsränta",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Hemförsäkring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8bf43daa-1e77-47d9-897f-ddb6bcfadebb",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 1, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [207, 91, 1, 50]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Utmätningsförbudet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0ecfd2e7-733d-407a-a844-d17c6fd67dd4",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [91, 0, 0, 16],
+          "SD": [0, 64, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [235, 64, 0, 50]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Utmätning efter bristande kreditprövning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "29388c42-acbd-4170-a164-66ab697bd1e1",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [278, 21, 0, 50]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Utmätning i övrigt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Avräkningsordningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Skuldsanering av vissa slags skulder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Betalningsplanen vid skuldsanering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b4010db6-53e0-4656-b108-e16fabe6206a",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [91, 0, 0, 16],
+          "SD": [0, 0, 64, 9],
+          "M": [57, 0, 0, 11],
+          "V": [20, 0, 1, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [213, 21, 65, 50]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Nordiska regler om skuldsanering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Skuldsättning hos företagare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Slutlig preskription",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Kontroll vid konkursansökan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Fordonsrelaterade skulder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Avlägsnande av otillåtna bosättningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021004",
+      "designation": "2022/23:1004",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [2, 10, 11, 15]
+    },
+    {
+      "dok_id": "HA021007",
+      "designation": "2022/23:1007",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [4, 6, 8, 9, 12]
+    },
+    {
+      "dok_id": "HA022010",
+      "designation": "2022/23:2010",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022070",
+      "designation": "2022/23:2070",
+      "by": "Robert Hannah",
+      "party": "L",
+      "points": [6, 8]
+    },
+    {
+      "dok_id": "HA022215",
+      "designation": "2022/23:2215",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02324",
+      "designation": "2022/23:324",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02354",
+      "designation": "2022/23:354",
+      "by": "Jonny Cato",
+      "party": "C",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA02668",
+      "designation": "2022/23:668",
+      "by": "Ellen Juntti",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA0286",
+      "designation": "2022/23:86",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [5, 7, 12]
+    },
+    {
+      "dok_id": "HA02863",
+      "designation": "2022/23:863",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02865",
+      "designation": "2022/23:865",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [9, 14]
+    }
+  ]
+}

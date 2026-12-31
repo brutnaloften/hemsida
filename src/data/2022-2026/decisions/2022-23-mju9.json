@@ -1,0 +1,554 @@
+{
+  "id": "2022-23-mju9",
+  "term": "2022-2026",
+  "dok_id": "HA01MJU9",
+  "rm": "2022/23",
+  "beteckning": "MJU9",
+  "title": "Djurskydd",
+  "committee": "MJU",
+  "date": "2023-03-23",
+  "published": "2023-03-09",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 130 förslag i motioner som inkommit under den allmänna motionstiden 2022. Förslagen handlade exempelvis om att Sverige bör arbeta för att förbättra djurskyddet internationellt, bland annat vad gäller handeln med vilda djur, som ökar risken för att sjukdomar överförs till människor. Riksdagen menar att det redan pågår ett omfattande internationellt arbete kring detta.",
+    "Andra förslag handlade exempelvis om transport av djur, hundavel och slakt."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Djurskydd, djurmarknader och hållbar utveckling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Deklaration om djurvälfärd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Det svenska djurskyddsarbetet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Djurskydd och konkurrenskraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "20b2fcbd-7d8a-4ad9-8ad4-03877da59c47",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [62, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [1, 0, 19, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [188, 94, 19, 48]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Reglering av djurtransporter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Tillsyn och regelefterlevnad",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Burhållning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Fjäderfähållning i övrigt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Minkhållning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6942970b-86b9-4656-bcac-e1804d215897",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [1, 0, 61, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 1, 2]
+        },
+        "totals": [203, 20, 77, 49]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Tvångsmatning och försäljning av fjädrar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Utevistelse för vissa djur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Kött från djur som slaktats utan bedövning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Småskaliga slakterier och gårdsnära slakt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Vissa tillsynsfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Bedövningsmetoder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Hundavel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "En positiv lista för sällskapsdjur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Hundsmuggling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Import av valpkullar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Vissa frågor om katter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 21,
+      "rubrik": "Djurparksverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "412d3d43-3125-4b5c-8cd3-f0ff853e783c",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [0, 62, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [224, 62, 15, 48]
+      }
+    },
+    {
+      "punkt": 22,
+      "rubrik": "Cirkusverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 23,
+      "rubrik": "Hästtävlingar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 24,
+      "rubrik": "Grytanlagsprov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 25,
+      "rubrik": "Offentlig kontroll och regelefterlevnad",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 26,
+      "rubrik": "Antibiotika",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 27,
+      "rubrik": "Koccidiostatika",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 28,
+      "rubrik": "Veterinärer och djursjukvård",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 29,
+      "rubrik": "Vissa övriga frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021003",
+      "designation": "2022/23:1003",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021132",
+      "designation": "2022/23:1132",
+      "by": "Richard Jomshof",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA021133",
+      "designation": "2022/23:1133",
+      "by": "Richard Jomshof",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021248",
+      "designation": "2022/23:1248",
+      "by": "Kajsa Fredholm m.fl.",
+      "party": "V",
+      "points": [1, 2, 5, 7, 9, 11, 13, 15, 16, 17, 19, 22, 23, 24]
+    },
+    {
+      "dok_id": "HA021252",
+      "designation": "2022/23:1252",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021260",
+      "designation": "2022/23:1260",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [21, 22]
+    },
+    {
+      "dok_id": "HA021293",
+      "designation": "2022/23:1293",
+      "by": "Sanna Backeskog m.fl.",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA021418",
+      "designation": "2022/23:1418",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [25]
+    },
+    {
+      "dok_id": "HA021646",
+      "designation": "2022/23:1646",
+      "by": "Kerstin Lundgren",
+      "party": "C",
+      "points": [28]
+    },
+    {
+      "dok_id": "HA021785",
+      "designation": "2022/23:1785",
+      "by": "Ulrika Heindorff",
+      "party": "M",
+      "points": [29]
+    },
+    {
+      "dok_id": "HA021828",
+      "designation": "2022/23:1828",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [28]
+    },
+    {
+      "dok_id": "HA022072",
+      "designation": "2022/23:2072",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022143",
+      "designation": "2022/23:2143",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA022149",
+      "designation": "2022/23:2149",
+      "by": "Markus Wiechel och Charlotte Quensel",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA022151",
+      "designation": "2022/23:2151",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA022152",
+      "designation": "2022/23:2152",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02218",
+      "designation": "2022/23:218",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [25]
+    },
+    {
+      "dok_id": "HA02487",
+      "designation": "2022/23:487",
+      "by": "Anna-Belle Strömberg och Peter Hedberg",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02503",
+      "designation": "2022/23:503",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [8, 14]
+    },
+    {
+      "dok_id": "HA02518",
+      "designation": "2022/23:518",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02519",
+      "designation": "2022/23:519",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [21, 22]
+    },
+    {
+      "dok_id": "HA02520",
+      "designation": "2022/23:520",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [5, 6, 13]
+    },
+    {
+      "dok_id": "HA02522",
+      "designation": "2022/23:522",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [20]
+    },
+    {
+      "dok_id": "HA02523",
+      "designation": "2022/23:523",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02524",
+      "designation": "2022/23:524",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [26]
+    },
+    {
+      "dok_id": "HA02526",
+      "designation": "2022/23:526",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [28]
+    },
+    {
+      "dok_id": "HA02680",
+      "designation": "2022/23:680",
+      "by": "Carina Ödebrink m.fl.",
+      "party": "S",
+      "points": [28]
+    },
+    {
+      "dok_id": "HA02718",
+      "designation": "2022/23:718",
+      "by": "Lina Nordquist",
+      "party": "L",
+      "points": [25]
+    },
+    {
+      "dok_id": "HA02763",
+      "designation": "2022/23:763",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02764",
+      "designation": "2022/23:764",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [8, 27]
+    },
+    {
+      "dok_id": "HA02794",
+      "designation": "2022/23:794",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [14, 15]
+    },
+    {
+      "dok_id": "HA02843",
+      "designation": "2022/23:843",
+      "by": "Daniel Bäckström m.fl.",
+      "party": "C",
+      "points": [4, 5, 6, 18, 20, 25, 26]
+    },
+    {
+      "dok_id": "HA02851",
+      "designation": "2022/23:851",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [29]
+    },
+    {
+      "dok_id": "HA02875",
+      "designation": "2022/23:875",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02904",
+      "designation": "2022/23:904",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [28]
+    },
+    {
+      "dok_id": "HA02937",
+      "designation": "2022/23:937",
+      "by": "Eric Palmqvist m.fl.",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA02970",
+      "designation": "2022/23:970",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [12, 13]
+    },
+    {
+      "dok_id": "HA02985",
+      "designation": "2022/23:985",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [13, 26, 28]
+    },
+    {
+      "dok_id": "HA02992",
+      "designation": "2022/23:992",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA02997",
+      "designation": "2022/23:997",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [1, 2, 3, 4, 7, 9, 10, 11, 12, 15, 17, 21, 22, 25, 28]
+    }
+  ]
+}

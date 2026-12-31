@@ -1,0 +1,131 @@
+{
+  "id": "2023-24-mju8",
+  "term": "2022-2026",
+  "dok_id": "HB01MJU8",
+  "rm": "2023/24",
+  "beteckning": "MJU8",
+  "title": "Riksrevisionens rapport om reduktionsplikten för bensin och diesel",
+  "committee": "MJU",
+  "date": "2024-03-20",
+  "published": "2024-03-07",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen som handlar om Riksrevisionens granskning av huruvida reduktionsplikten bidrar till att nå klimatpolitiska mål på ett effektivt sätt eller inte. Riksrevisionen har granskat den tidigare utformningen av reduktionsplikten, det vill säga innan beslut fattades om att sänka och slopa reduktionsnivåerna för bensin och diesel. Riksrevisionens övergripande slutsats är att reduktionsplikten delvis bidrar till att nå klimatpolitiska mål på ett effektivt sätt. Riksrevisionen lämnade även rekommendationer till regeringen och Energimyndigheten.",
+    "I sin skrivelse instämmer regeringen i Riksrevisionens iakttagelser om att reduktionsplikten delvis kan bidra till klimatpolitiska mål på ett effektivt sätt men att den i sin nuvarande utformning inte är genomförbar.",
+    "Med detta lade riksdagen regeringens skrivelse till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0344",
+      "designation": "2023/24:44",
+      "title": "Riksrevisionens rapport om reduktionsplikten för bensin och diesel",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Konsekvenser av sänkta reduktionsnivåer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7fc9c41c-4366-43ec-9fd2-e402021574e2",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [2, 0, 16, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 1, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [184, 92, 17, 56]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utformning av reduktionsplikten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8d8c4a50-5c20-4174-ad80-5353e42b81f5",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 0, 15, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [239, 21, 33, 56]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Åtgärder för att uppnå klimatmålen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b43f2923-6946-4c48-afd6-4eaa0ac6d594",
+        "about": "decision",
+        "against": ["S", "C", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [62, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [147, 128, 18, 56]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Skrivelsen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB022787",
+      "designation": "2023/24:2787",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022790",
+      "designation": "2023/24:2790",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022791",
+      "designation": "2023/24:2791",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [1, 3]
+    }
+  ]
+}

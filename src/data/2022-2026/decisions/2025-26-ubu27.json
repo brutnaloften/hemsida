@@ -1,0 +1,121 @@
+{
+  "id": "2025-26-ubu27",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU27",
+  "rm": "2025/26",
+  "beteckning": "UbU27",
+  "title": "Bättre förutsättningar för yrkesutbildning",
+  "committee": "UbU",
+  "date": "2026-05-27",
+  "published": "2026-05-22",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att stärka samarbetet mellan skola och arbetsliv samt förbättra kompetensförsörjning.",
+    "Förslaget innebär bland annat att yrkesprov införs för att göra det lättare för elever att få jobb.",
+    "På yrkesprogram i gymnasieskolan och i anpassade gymnasieskolan ska elever göra ett yrkesprov i stället för gymnasiearbete, om ett sådant prov finns. I anpassade gymnasieskolan kan elever ändå göra ett gymnasiearbete i stället för yrkesprov om eleven och rektorn är överens. Yrkesprov ska också finnas inom vuxenutbildning.",
+    "För att kunna erbjuda fler utbildningar ska skolornas möjligheter att överlämna undervisning i yrkesinriktade ämnen på entreprenad utökas. Det gäller både undervisning, yrkesprov och gymnasiearbete.",
+    "Förslagen innebär också att elever på individuella program i anpassade gymnasieskolan får rätt att fullfölja sin utbildning.",
+    "Lagändringarna om utökade möjligheter till entreprenad och rätt att fullfölja utbildning i anpassade gymnasieskolan börja gälla 1 juli 2026 och övriga lagändringar 2 juli 2028."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03198",
+      "designation": "2025/26:198",
+      "title": "Bättre förutsättningar för yrkesutbildning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:960",
+      "title": "Lag (2026:960) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:1242",
+      "title": "Lag (2026:1242) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2028-07-01"
+    },
+    {
+      "sfs": "2026:1243",
+      "title": "Lag (2026:1243) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2028-07-02"
+    },
+    {
+      "sfs": "2026:1245",
+      "title": "Lag (2026:1245) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2031-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Förutsättningar för yrkesutbildning på entreprenad",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "607c5988-bba9-456a-9d01-e1c4adbe3770",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [200, 148, 0, 1]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Införandet av yrkesprov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e80e45e2-eba8-4f96-b396-abebc890a831",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [221, 127, 0, 1]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024021",
+      "designation": "2025/26:4021",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2, 3]
+    }
+  ]
+}

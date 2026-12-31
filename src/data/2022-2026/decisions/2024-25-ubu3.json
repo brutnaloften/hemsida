@@ -1,0 +1,156 @@
+{
+  "id": "2024-25-ubu3",
+  "term": "2022-2026",
+  "dok_id": "HC01UbU3",
+  "rm": "2024/25",
+  "beteckning": "UbU3",
+  "title": "Stärkta skolbibliotek",
+  "committee": "UbU",
+  "date": "2024-11-20",
+  "published": "2024-11-15",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändringar i skollagen och bibliotekslagen.",
+    "Ändringarna innebär att syftet med skolbibliotek ska tydliggöras samt att alla elever från förskoleklass till gymnasieskolan, som huvudregel, ska ha tillgång till ett skolbibliotek på den egna skolan. Skolbiblioteket ska också vara bemannat.",
+    "Om det finns särskilda skäl, kan skolbiblioteket få finnas på en annan skola eller på ett folkbibliotek.",
+    "Lagändringarna börjar gälla den 1 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03164",
+      "designation": "2023/24:164",
+      "title": "Stärkta skolbibliotek",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1072",
+      "title": "Lag (2024:1072) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2025-07-01"
+    },
+    {
+      "sfs": "2024:1073",
+      "title": "Lag (2024:1073) om ändring i bibliotekslagen (2013:801)",
+      "base_sfs": "2013:801",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tillhandahållande av skolbibliotek",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3a78eff3-be82-4816-bd9b-60c7296140a2",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 0, 19, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [15, 0, 0, 4],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [161, 112, 19, 57]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Bemanningen av skolbibliotek",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Uppföljning och resurser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Uppföljning av ekonomiska konsekvenser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Sanktioner",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "870cd684-8941-4866-b1c6-6117a1c1d727",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [148, 144, 0, 57]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021774",
+      "designation": "2024/25:1774",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC023161",
+      "designation": "2024/25:3161",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023217",
+      "designation": "2024/25:3217",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC02331",
+      "designation": "2024/25:331",
+      "by": "Daniel Riazat m.fl.",
+      "party": "V",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HC02575",
+      "designation": "2024/25:575",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [2, 5, 6]
+    }
+  ]
+}

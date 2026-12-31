@@ -1,0 +1,518 @@
+{
+  "id": "2023-24-sfu14",
+  "term": "2022-2026",
+  "dok_id": "HB01SfU14",
+  "rm": "2023/24",
+  "beteckning": "SfU14",
+  "title": "Migrationsfrågor",
+  "committee": "SfU",
+  "date": "2024-05-22",
+  "published": "2024-05-10",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till de cirka 130 förslag i motioner om migrationsfrågor från den allmänna motionstiden 2023. Förslagen handlar till exempel om permanent uppehållstillstånd, informationsplikt, EU:s migrations- och asylpolitik, mottagande av asylsökande, asylprocessen, anhöriginvandring och svenskt medborgarskap.",
+    "Riksdagen hänvisar bland annat till att arbete redan pågår inom områden som motionerna tar upp."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Migration och asylpolitik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Permanent uppehållstillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Krav på hederligt levnadssätt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Informationsplikt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d13dba3d-6799-4e91-831b-b074074ba836",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 19, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 14, 2, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [151, 33, 115, 50]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "EU:s migrations- och asylpolitik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "10001986-8fa7-4958-83e8-a375e28686b5",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 19, 5],
+          "C": [0, 0, 19, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [182, 63, 54, 50]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Anhöriginvandring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Asylprocessen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Barn och unga i asylprocessen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "61f84c7d-69d4-4e24-a00d-66f8ac626dd5",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [264, 19, 16, 50]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Mottagande av asylsökande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Asylsökandes boende",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Dagersättning till asylsökande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Villkor för ukrainska medborgare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e75b33f9-6ffc-40a6-b07c-376d706ba28c",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [170, 19, 110, 50]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Verkställighet av avvisnings- och utvisningsbeslut",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Svenskt medborgarskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Barns medborgarskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021025",
+      "designation": "2023/24:1025",
+      "by": "Helén Pettersson och Åsa Karlsson",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021114",
+      "designation": "2023/24:1114",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB021334",
+      "designation": "2023/24:1334",
+      "by": "Denis Begic",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021434",
+      "designation": "2023/24:1434",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB021443",
+      "designation": "2023/24:1443",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB021467",
+      "designation": "2023/24:1467",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021536",
+      "designation": "2023/24:1536",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021596",
+      "designation": "2023/24:1596",
+      "by": "Denis Begic m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022256",
+      "designation": "2023/24:2256",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022270",
+      "designation": "2023/24:2270",
+      "by": "Josefin Malmqvist",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022403",
+      "designation": "2023/24:2403",
+      "by": "Ellen Juntti och Lars Beckman",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022431",
+      "designation": "2023/24:2431",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022432",
+      "designation": "2023/24:2432",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022451",
+      "designation": "2023/24:2451",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022452",
+      "designation": "2023/24:2452",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [2, 4, 8, 11, 12, 13, 15]
+    },
+    {
+      "dok_id": "HB022458",
+      "designation": "2023/24:2458",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022489",
+      "designation": "2023/24:2489",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022491",
+      "designation": "2023/24:2491",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [1, 4, 5, 7, 10, 12, 13]
+    },
+    {
+      "dok_id": "HB022556",
+      "designation": "2023/24:2556",
+      "by": "Åsa Karlsson och Isak From",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB022583",
+      "designation": "2023/24:2583",
+      "by": "Kerstin Lundgren",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HB022617",
+      "designation": "2023/24:2617",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022621",
+      "designation": "2023/24:2621",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022622",
+      "designation": "2023/24:2622",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2, 3, 4, 10, 12, 13]
+    },
+    {
+      "dok_id": "HB022636",
+      "designation": "2023/24:2636",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HB022656",
+      "designation": "2023/24:2656",
+      "by": "Ingela Nylund Watz m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022664",
+      "designation": "2023/24:2664",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [6, 15]
+    },
+    {
+      "dok_id": "HB022686",
+      "designation": "2023/24:2686",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022691",
+      "designation": "2023/24:2691",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [1, 2, 7, 9, 10, 11]
+    },
+    {
+      "dok_id": "HB02270",
+      "designation": "2023/24:270",
+      "by": "Torsten Elofsson",
+      "party": "KD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB02388",
+      "designation": "2023/24:388",
+      "by": "Ludvig Aspling och Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02390",
+      "designation": "2023/24:390",
+      "by": "Ludvig Aspling och Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [1, 5, 7]
+    },
+    {
+      "dok_id": "HB02396",
+      "designation": "2023/24:396",
+      "by": "Ludvig Aspling och Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HB02397",
+      "designation": "2023/24:397",
+      "by": "Ludvig Aspling och Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [1, 7]
+    },
+    {
+      "dok_id": "HB02462",
+      "designation": "2023/24:462",
+      "by": "Håkan Svenneling m.fl.",
+      "party": "V",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02504",
+      "designation": "2023/24:504",
+      "by": "Anna Starbrink",
+      "party": "L",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02550",
+      "designation": "2023/24:550",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HB02596",
+      "designation": "2023/24:596",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02648",
+      "designation": "2023/24:648",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02693",
+      "designation": "2023/24:693",
+      "by": "Jan Ericson och Lars Beckman",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02881",
+      "designation": "2023/24:881",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [1, 14]
+    },
+    {
+      "dok_id": "HB02882",
+      "designation": "2023/24:882",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02955",
+      "designation": "2023/24:955",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [3, 12]
+    },
+    {
+      "dok_id": "HB02956",
+      "designation": "2023/24:956",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02964",
+      "designation": "2023/24:964",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02986",
+      "designation": "2023/24:986",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1, 6, 7, 8, 9, 13]
+    }
+  ]
+}

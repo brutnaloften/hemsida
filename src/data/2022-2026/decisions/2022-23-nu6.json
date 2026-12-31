@@ -1,0 +1,140 @@
+{
+  "id": "2022-23-nu6",
+  "term": "2022-2026",
+  "dok_id": "HA01NU6",
+  "rm": "2022/23",
+  "beteckning": "NU6",
+  "title": "Upphovsrätten på den digitala inre marknaden",
+  "committee": "NU",
+  "date": "2022-11-30",
+  "published": "2022-11-24",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändringar i bland annat upphovsrättslagen. Förslagen bygger på ett EU-direktiv och innehåller nya regler som handlar om att anpassa upphovsrätten till den digitala utvecklingen.",
+    "I takt med att den digitala tekniken möjliggör nya former av användning av upphovsrättsskyddat material behöver den svenska upphovsrättslagstiftningen moderniseras. Regeringens förslag innebär bland annat inskränkningar i upphovsrätten för att underlätta undervisning och forskning, men även för att kulturarvet ska kunna bevaras. Dessutom innebär det nya bestämmelser för att fritt kunna återge äldre konstverk.",
+    "Förslaget innebär även att tidningsföretagen ska kunna få ersättning när deras material återanvänds på internet. Det blir också nya bestämmelser som reglerar ansvaret när användarna själva laddar upp material på olika digitala plattformar. Leverantörerna av dessa tjänster och plattformar ska ingå avtal med de rättsinnehavare som vill det, men också vara skyldiga att agera när material laddas upp mot rättsinnehavarens vilja.",
+    "Slutligen införs ett antal regler för att stärka avtalspositionen för upphovsmän, när de överlåter sina rättigheter till förlag, producenter, tidningar eller andra aktörer på den upphovsrättsliga marknaden.",
+    "Lagändringarna börjar gälla den 1 januari 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903278",
+      "designation": "2021/22:278",
+      "title": "Upphovsrätten på den digitala inre marknaden",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1712",
+      "title": "Lag (2022:1712) om ändring i lagen (1960:729) om upphovsrätt till litterära och konstnärliga verk",
+      "base_sfs": "1960:729",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1713",
+      "title": "Lag (2022:1713) om ändring i lagen (2017:322) om medling i vissa upphovsrättstvister",
+      "base_sfs": "2017:322",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1714",
+      "title": "Lag (2022:1714) om ändring i lagen (2016:977) om kollektiv förvaltning av upphovsrätt",
+      "base_sfs": "2016:977",
+      "in_force": "2023-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tjänsteleverantörers ansvarsfrihet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Rätt till information",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Uppföljning och utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Lagvalsregler",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "28fe868e-316e-496c-8f61-3cb1a268b17c",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [262, 36, 0, 51]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Övrigt om genomförandet av direktivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "834db60c-a822-420e-9c03-9e2f8f51b21e",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [277, 21, 0, 51]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA0220",
+      "designation": "2022/23:20",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [2, 3, 4, 6]
+    },
+    {
+      "dok_id": "HA0227",
+      "designation": "2022/23:27",
+      "by": "Elin Söderberg och Amanda Lind",
+      "party": "MP",
+      "points": [2, 3, 4, 5]
+    }
+  ]
+}

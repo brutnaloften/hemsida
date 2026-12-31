@@ -1,0 +1,826 @@
+{
+  "id": "2024-25-sku12",
+  "term": "2022-2026",
+  "dok_id": "HC01SkU12",
+  "rm": "2024/25",
+  "beteckning": "SkU12",
+  "title": "Skatteförfarande, folkbokföring och tull",
+  "committee": "SkU",
+  "date": "2025-04-02",
+  "published": "2025-03-27",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 140 förslag i motioner om skatteförfarande, folkbokföring och tull. Bland annat med hänvisning till att arbete pågår i flera frågor.",
+    "Motionerna lämnades in under den allmänna motionstiden 2024 och handlar bland annat om synliga skatter och avgifter, F-skatt, skatte- och avgiftskontroll, folkbokföring, skyddade personuppgifter, Tullverkets befogenheter och verksamhet samt tull och importskatter."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Synliga skatter och avgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "F-skatt och näringsverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "780dc36e-54c5-4d7e-8e43-adb3546badb9",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [152, 110, 40, 47]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Krav på underentreprenörer och tidsbegränsad F-skatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Personalliggare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Certifierade kassaregister",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Skatte- och avgiftskontroll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Deklaration m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Förseningsavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Skattebeslut och rättssäkerhet i skattemål m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Skatteavtal m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Folkbokföring m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Delårsboende",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "071efc2e-601e-4b24-b907-f2e37af95b0e",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [266, 36, 0, 47]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Uppehållstillstånd med tillfälligt skydd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "14495d00-f604-4223-8063-f317f05e2053",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [265, 37, 0, 47]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Skyddade personuppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Driva företag med skyddad identitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Tull och importskatter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Tullverkets befogenheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Tullverkets verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "adf5aab2-2051-4984-a744-242e4e70fd9c",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 0, 1, 1],
+        "totals": [110, 62, 130, 47]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021099",
+      "designation": "2024/25:1099",
+      "by": "Helena Storckenfeldt och Lars Püss",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021125",
+      "designation": "2024/25:1125",
+      "by": "Lars Püss",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021127",
+      "designation": "2024/25:1127",
+      "by": "Alexandra Anstrell",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021148",
+      "designation": "2024/25:1148",
+      "by": "Charlotte Nordström",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021191",
+      "designation": "2024/25:1191",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [4, 18]
+    },
+    {
+      "dok_id": "HC021194",
+      "designation": "2024/25:1194",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC021200",
+      "designation": "2024/25:1200",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021350",
+      "designation": "2024/25:1350",
+      "by": "Per Söderlund m.fl.",
+      "party": "SD",
+      "points": [1, 4, 7, 9, 10, 11, 14, 15, 16]
+    },
+    {
+      "dok_id": "HC021354",
+      "designation": "2024/25:1354",
+      "by": "Per Söderlund m.fl.",
+      "party": "SD",
+      "points": [16, 17, 18]
+    },
+    {
+      "dok_id": "HC021450",
+      "designation": "2024/25:1450",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [4, 5]
+    },
+    {
+      "dok_id": "HC021454",
+      "designation": "2024/25:1454",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021469",
+      "designation": "2024/25:1469",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021483",
+      "designation": "2024/25:1483",
+      "by": "Camilla Mårtensen m.fl.",
+      "party": "L",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC021498",
+      "designation": "2024/25:1498",
+      "by": "Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC021503",
+      "designation": "2024/25:1503",
+      "by": "Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC021659",
+      "designation": "2024/25:1659",
+      "by": "Camilla Rinaldo Miller",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021686",
+      "designation": "2024/25:1686",
+      "by": "Joakim Sandell m.fl.",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC021741",
+      "designation": "2024/25:1741",
+      "by": "Cecilia Rönn",
+      "party": "L",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021787",
+      "designation": "2024/25:1787",
+      "by": "Johanna Haraldsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021833",
+      "designation": "2024/25:1833",
+      "by": "Jennie Wernäng och Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC021921",
+      "designation": "2024/25:1921",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021930",
+      "designation": "2024/25:1930",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC021948",
+      "designation": "2024/25:1948",
+      "by": "Margareta Cederfelt",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021958",
+      "designation": "2024/25:1958",
+      "by": "Cecilia Engström",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021960",
+      "designation": "2024/25:1960",
+      "by": "Margareta Cederfelt",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC021996",
+      "designation": "2024/25:1996",
+      "by": "Erik Ottoson",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022044",
+      "designation": "2024/25:2044",
+      "by": "Anna af Sillén och Jesper Skalberg Karlsson",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022056",
+      "designation": "2024/25:2056",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022062",
+      "designation": "2024/25:2062",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC022123",
+      "designation": "2024/25:2123",
+      "by": "Mattias Ottosson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022139",
+      "designation": "2024/25:2139",
+      "by": "Robert Stenkvist",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022260",
+      "designation": "2024/25:2260",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022460",
+      "designation": "2024/25:2460",
+      "by": "Hans Eklind",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022467",
+      "designation": "2024/25:2467",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC022468",
+      "designation": "2024/25:2468",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [1, 2, 4, 9, 12]
+    },
+    {
+      "dok_id": "HC0225",
+      "designation": "2024/25:25",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC022514",
+      "designation": "2024/25:2514",
+      "by": "Mathias Tegnér m.fl.",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022534",
+      "designation": "2024/25:2534",
+      "by": "Jan Ericson",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC022546",
+      "designation": "2024/25:2546",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022611",
+      "designation": "2024/25:2611",
+      "by": "Ida Drougge",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC02263",
+      "designation": "2024/25:263",
+      "by": "Anna Vikström",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022669",
+      "designation": "2024/25:2669",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022702",
+      "designation": "2024/25:2702",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC022722",
+      "designation": "2024/25:2722",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022755",
+      "designation": "2024/25:2755",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022784",
+      "designation": "2024/25:2784",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022791",
+      "designation": "2024/25:2791",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC022827",
+      "designation": "2024/25:2827",
+      "by": "Sten Bergheden och Johanna Rantsi",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022865",
+      "designation": "2024/25:2865",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022868",
+      "designation": "2024/25:2868",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022869",
+      "designation": "2024/25:2869",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022880",
+      "designation": "2024/25:2880",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022881",
+      "designation": "2024/25:2881",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022907",
+      "designation": "2024/25:2907",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022923",
+      "designation": "2024/25:2923",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022951",
+      "designation": "2024/25:2951",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC023052",
+      "designation": "2024/25:3052",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC023057",
+      "designation": "2024/25:3057",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC023077",
+      "designation": "2024/25:3077",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023078",
+      "designation": "2024/25:3078",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC023084",
+      "designation": "2024/25:3084",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [5, 7, 8]
+    },
+    {
+      "dok_id": "HC023111",
+      "designation": "2024/25:3111",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC023130",
+      "designation": "2024/25:3130",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC023144",
+      "designation": "2024/25:3144",
+      "by": "Marie-Louise Hänel Sandström",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023155",
+      "designation": "2024/25:3155",
+      "by": "Josefin Malmqvist",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023157",
+      "designation": "2024/25:3157",
+      "by": "Helena Vilhelmsson m.fl.",
+      "party": "C",
+      "points": [14, 15]
+    },
+    {
+      "dok_id": "HC023164",
+      "designation": "2024/25:3164",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02317",
+      "designation": "2024/25:317",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC023190",
+      "designation": "2024/25:3190",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [2, 6, 14]
+    },
+    {
+      "dok_id": "HC023191",
+      "designation": "2024/25:3191",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC023192",
+      "designation": "2024/25:3192",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02321",
+      "designation": "2024/25:321",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC02332",
+      "designation": "2024/25:332",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02363",
+      "designation": "2024/25:363",
+      "by": "Martin Westmont",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC02446",
+      "designation": "2024/25:446",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC02486",
+      "designation": "2024/25:486",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC02504",
+      "designation": "2024/25:504",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC02554",
+      "designation": "2024/25:554",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC0259",
+      "designation": "2024/25:59",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC0262",
+      "designation": "2024/25:62",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HC0273",
+      "designation": "2024/25:73",
+      "by": "Johnny Svedin",
+      "party": "SD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02744",
+      "designation": "2024/25:744",
+      "by": "Fredrik Olovsson",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC02754",
+      "designation": "2024/25:754",
+      "by": "Heléne Björklund",
+      "party": "S",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC02788",
+      "designation": "2024/25:788",
+      "by": "Monica Haider",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC02819",
+      "designation": "2024/25:819",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02854",
+      "designation": "2024/25:854",
+      "by": "Alexandra Völker och Azadeh Rojhan",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC02904",
+      "designation": "2024/25:904",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [8]
+    }
+  ]
+}

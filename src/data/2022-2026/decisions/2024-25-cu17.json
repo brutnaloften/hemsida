@@ -1,0 +1,114 @@
+{
+  "id": "2024-25-cu17",
+  "term": "2022-2026",
+  "dok_id": "HC01CU17",
+  "rm": "2024/25",
+  "beteckning": "CU17",
+  "title": "En ny regel om ränteskillnadsersättning – minskade hinder mot förtidsbetalning av bostadslån",
+  "committee": "CU",
+  "date": "2025-05-14",
+  "published": "2025-04-10",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till en ny modell för beräkning av ränteskillnadsersättning vid förtidsbetalning av bundna bolån. En ränteskillnadsersättning är den summa som en låntagare behöver betala till sin bank när ett lån med bunden ränta ska lösas i förväg.",
+    "Syftet med den nya modellen är att stärka konsumentskyddet genom att minska risk för omotiverade skillnader mellan olika låntagare som förtidsbetalar sitt bundna bostadslån. Dessutom är tanken med de nya reglerna att det ska bli enklare för låntagare att planera sin ekonomi och att konkurrensutsätta sina bostadslån.",
+    "De nya reglerna träder i kraft den 1 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0397",
+      "designation": "2024/25:97",
+      "title": "En ny regel om ränteskillnadsersättning - minskade hinder mot förtidsbetalning av bostadslån",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:365",
+      "title": "Lag (2025:365) om ändring i konsumentkreditlagen (2010:1846)",
+      "base_sfs": "2010:1846",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5ce5fb2d-b976-44e0-a8f2-57afdf33c79e",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [268, 15, 21, 45]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utvärdering av lagstiftningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0e4dab3d-e788-4f5f-971e-b525221a5eca",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [1, 92, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [196, 108, 0, 45]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC022950",
+      "designation": "2024/25:2950",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023343",
+      "designation": "2024/25:3343",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023344",
+      "designation": "2024/25:3344",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    }
+  ]
+}

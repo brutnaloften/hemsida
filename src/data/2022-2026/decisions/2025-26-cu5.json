@@ -1,0 +1,124 @@
+{
+  "id": "2025-26-cu5",
+  "term": "2022-2026",
+  "dok_id": "HD01CU5",
+  "rm": "2025/26",
+  "beteckning": "CU5",
+  "title": "En förbättrad modell för presumtionshyra",
+  "committee": "CU",
+  "date": "2025-11-19",
+  "published": "2025-11-14",
+  "outcome": "adopted",
+  "summary": [
+    "Reglerna om hyressättning för nyproducerade lägenheter, så kallade presumtionshyror, ska bli mer flexibla. Riksdagen sa ja till regeringens förslag till lagändringar som gäller presumtionshyror.",
+    "Presumtionshyra tillämpas ofta vid nyproduktion och innebär att hyran bestäms för de första 15 åren. Under den tiden höjs i regel inte hyran lika mycket som för lägenheter med bruksvärdeshyror. Det gör att inflyttningshyran för nyproduktion i dag oftast är högre än på hyresmarknaden i övrigt.",
+    "Med de nya reglerna ska det finnas större möjligheter att justera presumtionshyrorna löpande under hyrestiden. Enligt förslaget ska detta skapa både bättre förutsättningar att bygga hyresbostäder och möjliggöra lägre inflyttningshyror för hyresgästerna. En annan del i förslaget är att hyresgästerna ska få större möjligheter att själva påverka lägenhetens utformning – och därmed hyran – genom önskemål om tillval eller frånval. För att möjliggöra angelägna moderniseringar av en fastighet ska hyran också kunna ändras med hänsyn till ett väsentligt intresse.",
+    "Tvister som rör inledande presumtionshyror och löpande justeringar av sådana hyror ska enligt regeringens förslag kunna lösas med hjälp av en så kallad skiljeman som utses av hyresnämnden.",
+    "Lagändringarna börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03192",
+      "designation": "2024/25:192",
+      "title": "En förbättrad modell för presumtionshyra",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1262",
+      "title": "Lag (2025:1262) om ändring i jordabalken",
+      "base_sfs": "1970:994",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1263",
+      "title": "Lag (2025:1263) om ändring i lagen (1973:188) om arrendenämnder och hyresnämnder",
+      "base_sfs": "1973:188",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1264",
+      "title": "Lag (2025:1264) om ändring i hyresförhandlingslagen (1978:304)",
+      "base_sfs": "1978:304",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1265",
+      "title": "Lag (2025:1265) om ändring i lagen (2022:1657) om tvistlösning inom ramen för vissa kollektiva hyresförhandlingar",
+      "base_sfs": "2022:1657",
+      "in_force": "2026-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ce7cd391-84ec-48f3-bc37-9196562eefe5",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 2, 0, 1],
+        "totals": [263, 35, 0, 51]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Hyresavtal och förhandlingsöverenskommelser som ingåtts efter Svea hovrätts avgöranden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Möjligheten att ändra hyran med hänsyn till ett väsentligt intresse",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Tidsfristen för skiljemannens rekommendation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD02175",
+      "designation": "2025/26:175",
+      "by": "Malcolm Momodou Jallow m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD02210",
+      "designation": "2025/26:210",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02274",
+      "designation": "2025/26:274",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [3, 4]
+    }
+  ]
+}

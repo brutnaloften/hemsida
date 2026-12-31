@@ -1,0 +1,75 @@
+{
+  "id": "2025-26-cu25",
+  "term": "2022-2026",
+  "dok_id": "HD01CU25",
+  "rm": "2025/26",
+  "beteckning": "CU25",
+  "title": "En snabbare utbyggnad av kriminalvårdsanstalter och häkten",
+  "committee": "CU",
+  "date": "2026-04-29",
+  "published": "2026-05-06",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att i större utsträckning kunna bevilja tidsbegränsade bygglov för fängelser och häkten. Dessutom sa riksdagen ja till förslaget om att ge regeringen befogenheter att under vissa förutsättningar meddela föreskrifter om nödvändiga och tidsbegränsade undantag från plan- och bygglagen.",
+    "Bakgrunden till beslutet är att det idag råder brist på fängelse- och häktesplatser. Därtill innebär de beslutade och föreslagna straffskärpningarna att behoven av fler fängelse- och häktesplatser kommer att öka.",
+    "De nya reglerna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03209",
+      "designation": "2025/26:209",
+      "title": "En snabbare utbyggnad av kriminalvårdsanstalter och häkten",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:504",
+      "title": "Lag (2026:504) om ändring i plan- och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:505",
+      "title": "Lag (2026:505) om ändring i plan- och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": "2036-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c770dbd2-c7bf-4d92-99dc-e8a574b47033",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [60, 0, 0, 10],
+          "M": [57, 0, 0, 9],
+          "V": [13, 0, 0, 8],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [9, 0, 0, 7]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [272, 18, 0, 59]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024060",
+      "designation": "2025/26:4060",
+      "by": "Amanda Palmstierna m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

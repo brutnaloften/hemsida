@@ -1,0 +1,101 @@
+{
+  "id": "2023-24-fou10",
+  "term": "2022-2026",
+  "dok_id": "HB01FöU10",
+  "rm": "2023/24",
+  "beteckning": "FöU10",
+  "title": "Sveriges tillträde till vissa Natoavtal",
+  "committee": "FöU",
+  "date": "2024-05-29",
+  "published": "2024-05-22",
+  "outcome": "adopted",
+  "summary": [
+    "Som Natomedlem förväntas Sverige tillträda vissa avtal som berör olika delar av försvarssamarbetet. Riksdagen sade ja till regeringens förslag om att godkänna fyra avtal.",
+    "Två av avtalen, Nato SOFA och Parisprotokollet, är statusavtal. Syftet med dessa är att stärka de allierades förmåga att agera militärt tillsammans genom att på förhand reglera frågor som kan uppstå i samband med att en sändande stats militära personal befinner sig i en mottagande stat. De två andra avtalen berör frågor om informationshantering och hemlighållande av försvarsuppfinningar.",
+    "Avtalen kräver vissa författningsändringar för att Sverige ska kunna uppfylla sina förpliktelser. Riksdagen sade ja till lagändringarna, som föreslås träda i kraft den dag som regeringen bestämmer att de ska börja gälla."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03133",
+      "designation": "2023/24:133",
+      "title": "Sveriges tillträde till vissa Natoavtal",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:454",
+      "title": "Lag (2024:454) om ändring i folkbokföringslagen (1991:481)",
+      "base_sfs": "1991:481",
+      "in_force": "2024-08-01"
+    },
+    {
+      "sfs": "2024:455",
+      "title": "Lag (2024:455) om ändring i lagen (1971:1078) om försvarsuppfinningar",
+      "base_sfs": "1971:1078",
+      "in_force": "2024-08-01"
+    },
+    {
+      "sfs": "2024:456",
+      "title": "Lag (2024:456) om ändring i lagen (1976:661) om immunitet och privilegier i vissa fall",
+      "base_sfs": "1976:661",
+      "in_force": "2024-08-01"
+    },
+    {
+      "sfs": "2024:457",
+      "title": "Lag (2024:457) om ändring i lagen (2004:1006) om skadeståndsansvar vid internationellt militärt samarbete och internationell krishantering",
+      "base_sfs": "2004:1006",
+      "in_force": "2024-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Avtalet mellan parterna i nordatlantiska fördraget om status för deras styrkor",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "unknown"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Svensk reservation till avtalet mellan parterna i nordatlantiska fördraget om status för deras styrkor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d15775fb-9014-4db6-a642-215905658e6e",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 18, 0, 6],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [0, 0, 0, 2],
+        "totals": [271, 18, 0, 60]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Regeringens förslag i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022898",
+      "designation": "2023/24:2898",
+      "by": "Hanna Gunnarsson m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

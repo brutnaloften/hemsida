@@ -1,0 +1,105 @@
+{
+  "id": "2023-24-cu6",
+  "term": "2022-2026",
+  "dok_id": "HB01CU6",
+  "rm": "2023/24",
+  "beteckning": "CU6",
+  "title": "Nya trafikförsäkringsregler – stärkt skydd för dem som skadas i trafiken",
+  "committee": "CU",
+  "date": "2023-11-15",
+  "published": "2023-11-10",
+  "outcome": "adopted",
+  "summary": [
+    "Flertalet elsparkcyklar i trafiken kommer omfattas av krav på trafikförsäkring. Det är en av de åtgärder som ska stärka skyddet för den som skadas i trafiken, enligt ett lagförslag från regeringen. Förslaget omfattar bland annat även ett så kallat insolvensgarantisystem. Det innebär att den som skadats får ersättning även om hens trafikförsäkringsgivare går i konkurs.",
+    "Riksdagen sa ja till förslaget, som bygger på ett EU-direktiv från 2021. De nya reglerna börjar gälla den 23 december 2023, med undantag av insolvensgarantisystemet som ska börja gälla vid den tidpunkt som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03142",
+      "designation": "2022/23:142",
+      "title": "Nya trafikförsäkringsregler - stärkt skydd för dem som skadas i trafiken",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:666",
+      "title": "Lag (2023:666) om ändring i trafikskadelagen (1975:1410)",
+      "base_sfs": "1975:1410",
+      "in_force": "2023-12-23"
+    },
+    {
+      "sfs": "2023:667",
+      "title": "Lag (2023:667) om ändring i lagen (1976:357) om motortävlingsförsäkring",
+      "base_sfs": "1976:357",
+      "in_force": "2023-12-23"
+    },
+    {
+      "sfs": "2023:668",
+      "title": "Lag (2023:668) om ändring i konkurslagen (1987:672)",
+      "base_sfs": "1987:672",
+      "in_force": "2024-08-01"
+    },
+    {
+      "sfs": "2023:669",
+      "title": "Lag (2023:669) om ändring i lagen (1993:645) om tillämplig lag för vissa försäkringsavtal",
+      "base_sfs": "1993:645",
+      "in_force": "2023-12-23"
+    },
+    {
+      "sfs": "2023:670",
+      "title": "Lag (2023:670) om ändring i lagen (1998:293) om utländska försäkringsgivares och tjänstepensionsinstituts verksamhet i Sverige",
+      "base_sfs": "1998:293",
+      "in_force": "2023-12-23"
+    },
+    {
+      "sfs": "2023:671",
+      "title": "Lag (2023:671) om ändring i försäkringsrörelselagen (2010:2043)",
+      "base_sfs": "2010:2043",
+      "in_force": "2023-12-23"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5ead6bfa-4aa0-4bf4-aa3c-f9886bad3744",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [0, 1, 0, 0],
+        "totals": [233, 63, 0, 53]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB0274",
+      "designation": "2023/24:74",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [2]
+    }
+  ]
+}

@@ -1,0 +1,743 @@
+{
+  "id": "2024-25-tu14",
+  "term": "2022-2026",
+  "dok_id": "HC01TU14",
+  "rm": "2024/25",
+  "beteckning": "TU14",
+  "title": "Trafiksäkerhet",
+  "committee": "TU",
+  "date": "2025-06-10",
+  "published": "2025-05-27",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 110 förslag om olika trafiksäkerhetsfrågor i motioner från den allmänna motionstiden 2024.",
+    "Förslagen handlar bland annat om hastighetsbegränsningar och hastighetsövervakning, insatser mot alkohol och droger i trafiken, trafiksäkerheten för mopedbilar och A-traktorer samt förarutbildning och körkort.",
+    "Riksdagen hänvisar bland annat till planerade eller redan vidtagna åtgärder och att arbete pågår inom flera av de frågor som förslagen tar upp."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Nollvisionen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f1a860e8-6dde-4590-b1e2-0bd3ee3939f2",
+        "about": "decision",
+        "against": ["S", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [59, 0, 0, 13],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [0, 17, 0, 7],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [166, 125, 0, 58]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Trafiksäkerhetsarbetet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Hastighetsbegränsningar och hastighetsövervakning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cfee926c-417d-41c1-a563-35ff2e8bc3a0",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [60, 0, 0, 12],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 0, 17, 7],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [262, 14, 17, 56]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Insatser mot alkohol och droger i trafiken",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ab670c73-29d0-4788-b156-d6ecc7b72445",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [1, 0, 59, 12],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [17, 0, 0, 7],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [140, 94, 59, 56]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Stängsel och andra åtgärder för att förhindra olyckor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Vissa trafikregler",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Trafiksäkerhet vid vägarbeten och räddningsinsatser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Trafiksäkerhet för motorcyklar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Trafiksäkerhet för mopedbilar och A-traktorer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Förarutbildning och förarprov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Körkortens utformning och innehåll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Vissa frågor om utländska körkort",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Synkontroller och tester för äldre vid körkortsförnyelse",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fccf074f-3326-4357-9387-a5f02725956e",
+        "about": "decision",
+        "against": ["V", "C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [60, 0, 0, 12],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 17, 0, 7],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [256, 37, 0, 56]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Synfältsbortfall",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Förnyelse av svenska körkort utomlands",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Vissa frågor om körkortsbehörigheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Däckfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Fordonsbelysning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Användning av bilbarnstolar, reflexer och reflexvästar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021093",
+      "designation": "2024/25:1093",
+      "by": "Marléne Lund Kopparklint och Jennie Wernäng",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021107",
+      "designation": "2024/25:1107",
+      "by": "Marléne Lund Kopparklint och Magnus Resare",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021156",
+      "designation": "2024/25:1156",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC021158",
+      "designation": "2024/25:1158",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC021237",
+      "designation": "2024/25:1237",
+      "by": "Mikael Damsgaard",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC021392",
+      "designation": "2024/25:1392",
+      "by": "Thomas Morell m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021425",
+      "designation": "2024/25:1425",
+      "by": "Thomas Morell m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021489",
+      "designation": "2024/25:1489",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC021510",
+      "designation": "2024/25:1510",
+      "by": "Malin Larsson och Peter Hedberg",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021511",
+      "designation": "2024/25:1511",
+      "by": "Malin Larsson och Peter Hedberg",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021549",
+      "designation": "2024/25:1549",
+      "by": "Jörgen Grubb",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC021550",
+      "designation": "2024/25:1550",
+      "by": "Jörgen Grubb",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC021663",
+      "designation": "2024/25:1663",
+      "by": "Camilla Rinaldo Miller",
+      "party": "KD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC021708",
+      "designation": "2024/25:1708",
+      "by": "Laila Naraghi",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021772",
+      "designation": "2024/25:1772",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021821",
+      "designation": "2024/25:1821",
+      "by": "Emma Ahlström Köster",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC021827",
+      "designation": "2024/25:1827",
+      "by": "Jennie Wernäng",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021866",
+      "designation": "2024/25:1866",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC021867",
+      "designation": "2024/25:1867",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021970",
+      "designation": "2024/25:1970",
+      "by": "Fredrik Saweståhl",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC021985",
+      "designation": "2024/25:1985",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021998",
+      "designation": "2024/25:1998",
+      "by": "Erik Ottoson",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022037",
+      "designation": "2024/25:2037",
+      "by": "Kjell Jansson och Crister Carlsson",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC022053",
+      "designation": "2024/25:2053",
+      "by": "Ann-Charlotte Hammar Johnsson",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022087",
+      "designation": "2024/25:2087",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC022106",
+      "designation": "2024/25:2106",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC022113",
+      "designation": "2024/25:2113",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC02219",
+      "designation": "2024/25:219",
+      "by": "Martin Melin",
+      "party": "L",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022241",
+      "designation": "2024/25:2241",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HC022249",
+      "designation": "2024/25:2249",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC022253",
+      "designation": "2024/25:2253",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022269",
+      "designation": "2024/25:2269",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC022275",
+      "designation": "2024/25:2275",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022286",
+      "designation": "2024/25:2286",
+      "by": "Mattias Eriksson Falk m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC022312",
+      "designation": "2024/25:2312",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC022335",
+      "designation": "2024/25:2335",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022336",
+      "designation": "2024/25:2336",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC022337",
+      "designation": "2024/25:2337",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022378",
+      "designation": "2024/25:2378",
+      "by": "Arin Karapet m.fl.",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022409",
+      "designation": "2024/25:2409",
+      "by": "Magnus Resare",
+      "party": "M",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC022445",
+      "designation": "2024/25:2445",
+      "by": "Sofia Skönnbrink m.fl.",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022465",
+      "designation": "2024/25:2465",
+      "by": "Lars Engsund",
+      "party": "M",
+      "points": [3, 5]
+    },
+    {
+      "dok_id": "HC02251",
+      "designation": "2024/25:251",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022587",
+      "designation": "2024/25:2587",
+      "by": "Marie Nicholson",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022947",
+      "designation": "2024/25:2947",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [1, 2, 5, 9, 13, 14, 16]
+    },
+    {
+      "dok_id": "HC022955",
+      "designation": "2024/25:2955",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [3, 9]
+    },
+    {
+      "dok_id": "HC023019",
+      "designation": "2024/25:3019",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [4, 6, 10, 12, 16]
+    },
+    {
+      "dok_id": "HC023093",
+      "designation": "2024/25:3093",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC023126",
+      "designation": "2024/25:3126",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [1, 2, 4, 7, 9, 19]
+    },
+    {
+      "dok_id": "HC023180",
+      "designation": "2024/25:3180",
+      "by": "Bo Broman och Eric Westroth",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC023186",
+      "designation": "2024/25:3186",
+      "by": "Bo Broman",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023235",
+      "designation": "2024/25:3235",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023236",
+      "designation": "2024/25:3236",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC02349",
+      "designation": "2024/25:349",
+      "by": "Mirja Räihä",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC02399",
+      "designation": "2024/25:399",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC02463",
+      "designation": "2024/25:463",
+      "by": "Isak From och Joakim Järrebring",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02502",
+      "designation": "2024/25:502",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02507",
+      "designation": "2024/25:507",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC0253",
+      "designation": "2024/25:53",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02539",
+      "designation": "2024/25:539",
+      "by": "Yasmine Bladelius",
+      "party": "S",
+      "points": [19]
+    },
+    {
+      "dok_id": "HC02555",
+      "designation": "2024/25:555",
+      "by": "Angelica Lundberg",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC02617",
+      "designation": "2024/25:617",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02628",
+      "designation": "2024/25:628",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC0265",
+      "designation": "2024/25:65",
+      "by": "Johnny Svedin",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02670",
+      "designation": "2024/25:670",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC02690",
+      "designation": "2024/25:690",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC02701",
+      "designation": "2024/25:701",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC02710",
+      "designation": "2024/25:710",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC02784",
+      "designation": "2024/25:784",
+      "by": "Monica Haider",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC02786",
+      "designation": "2024/25:786",
+      "by": "Monica Haider",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC0287",
+      "designation": "2024/25:87",
+      "by": "Mattias Bäckström Johansson och Johnny Svedin",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC029",
+      "designation": "2024/25:9",
+      "by": "Robert Stenkvist",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC02922",
+      "designation": "2024/25:922",
+      "by": "Monica Haider och Tomas Eneroth",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC02940",
+      "designation": "2024/25:940",
+      "by": "Niklas Karlsson",
+      "party": "S",
+      "points": [16]
+    }
+  ]
+}

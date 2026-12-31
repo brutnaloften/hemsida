@@ -1,0 +1,115 @@
+{
+  "id": "2022-23-juu19",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU19",
+  "rm": "2022/23",
+  "beteckning": "JuU19",
+  "title": "Rättsmedicinalverkets hantering av humanbiologiskt material",
+  "committee": "JuU",
+  "date": "2023-05-10",
+  "published": "2023-05-04",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens lagförslag om Rättsmedicinalverkets hantering av humanbiologiskt material, det vill säga material från människokroppen. Den nya lagen syftar till att skapa tydliga rättsliga förutsättningar för hanteringen och därmed stärka skyddet för människors integritet.",
+    "Riksdagen sa även ja till regeringens föreslagna lagändringar som gäller rättspsykiatriska undersökningar. Det handlar bland annat om vilka uppgifter som får lämnas ut om en misstänkt ska genomgå en rättspsykiatrisk undersökning, eller vid så kallade paragraf 7-intyg. Behovet av uppgifter från Försäkringskassan, Arbetsförmedlingen, Kriminalvården, Migrationsverket samt Totalförsvarets plikt- och prövningsverk anses väga tyngre än det intrång i den personliga integriteten som uppgiftslämnandet kan innebära.",
+    "Slutligen sa riksdagen ja till regeringens förslag om sekretessregler för att upprätthålla ordningen och förhindra rymningar i den rättspsykiatriska verksamheten.",
+    "Den nya lagen och lagändringarna börjar gälla den 1 juli 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0382",
+      "designation": "2022/23:82",
+      "title": "Rättsmedicinalverkets hantering av humanbiologiskt material",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:281",
+      "title": "Lag (2023:281) om Rättsmedicinalverkets hantering av humanbiologiskt material",
+      "base_sfs": "2023:281",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:282",
+      "title": "Lag (2023:282) om ändring i lagen (1991:1137) om rättspsykiatrisk undersökning",
+      "base_sfs": "1991:1137",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:283",
+      "title": "Lag (2023:283) om ändring i lagen (1991:2041) om särskild personutredning i brottmål, m.m.",
+      "base_sfs": "1991:2041",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:284",
+      "title": "Lag (2023:284) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:285",
+      "title": "Lag (2023:285) om ändring i biobankslagen (2023:38)",
+      "base_sfs": "2023:38",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Utlämnande av humanbiologiskt material",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "767f7b57-6553-470d-bad4-80c72b6fa795",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [282, 21, 0, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utlämnande av uppgifter för rättspsykiatrisk undersökning",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Regeringens lagförslag i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Ny utredning om utlämnande av humanbiologiskt material från Rättsmedicinalverket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022366",
+      "designation": "2022/23:2366",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1, 2, 4]
+    }
+  ]
+}

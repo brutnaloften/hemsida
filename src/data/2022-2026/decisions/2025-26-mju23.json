@@ -1,0 +1,120 @@
+{
+  "id": "2025-26-mju23",
+  "term": "2022-2026",
+  "dok_id": "HD01MJU23",
+  "rm": "2025/26",
+  "beteckning": "MJU23",
+  "title": "Förenklingar i jaktlagstiftningen",
+  "committee": "MJU",
+  "date": "2026-05-26",
+  "published": "2026-05-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att förenkla möjligheterna till jakt.",
+    "Förslaget innebär att regeringen får rätt att besluta om regler som gör det möjligt att fånga vilt på någon annans mark för märkning, undersökning eller andra åtgärder för att skydda och bevara vilt. Förslaget innebär också att det införs en ny bestämmelse som gör det möjligt för jakträttshavaren att söka efter, spåra eller förfölja vilt för att avliva det av djurskyddsskäl.",
+    "Förslaget innebär även att det ska bli tillåtet att efter anmälan jaga på allmänt vatten och efter anmälan jaga säl i Sveriges ekonomiska zon, i syfte att förbättra yrkesfiskets förutsättningar och underlätta för jägare att jaga på allmänt vatten. Vidare införs det i offentlighets- och sekretesslagen en ny sekretessbestämmelse för att skydda uppgifter som kan avslöja en enskilds identitet i ärenden om jakt på stora rovdjur och om ersättning för skada orsakad av stora rovdjur.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03211",
+      "designation": "2025/26:211",
+      "title": "Förenklingar i jaktlagstiftningen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:832",
+      "title": "Lag (2026:832) om ändring i jaktlagen (1987:259)",
+      "base_sfs": "1987:259",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:833",
+      "title": "Lag (2026:833) om ändring i lagen (1992:1140) om Sveriges ekonomiska zon",
+      "base_sfs": "1992:1140",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:834",
+      "title": "Lag (2026:834) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Jakt på allmänt vatten och i Sveriges ekonomiska zon",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3839b08b-c60b-4f3c-8bca-8bd82288a0db",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [305, 42, 0, 2]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Förvaltningsmärkning och avlivning av djurskyddsskäl",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "261a10c5-838d-4f21-8405-ad4bd654c1c4",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [21, 0, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [326, 21, 0, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024030",
+      "designation": "2025/26:4030",
+      "by": "Kajsa Fredholm m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024068",
+      "designation": "2025/26:4068",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "2025-26-ubu31",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU31",
+  "rm": "2025/26",
+  "beteckning": "UbU31",
+  "title": "En mer ändamålsenlig reglering av etikprövning av forskning som avser människor",
+  "committee": "UbU",
+  "date": "2026-06-17",
+  "published": "2026-06-11",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen vill införa undantag från kravet på etikgodkännande för forskning som avser människor och föreslår därför ändringar i etikprövningslagen. Riksdagen sa ja till regeringens förslag.",
+    "Förslaget innebär bland annat att det införs undantag från kravet på etikgodkännande för viss forskning som innefattar behandling av känsliga personuppgifter eller personuppgifter om lagöverträdelser. Forskningshuvudmannen ska göra en bedömning av om forskningen omfattas av något av undantagen, och det ska finnas en möjlighet att ansöka om frivillig etikprövning av sådan forskning.",
+    "Regeringen föreslår även vissa förändringar av tillsynen över efterlevnaden av etikprövningslagen.",
+    "Lagändringarna syftar till en mer ändamålsenlig etikprövning och en mer vägledande tillsyn.",
+    "Lagändringarna börjar gälla den 1 juli 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03260",
+      "designation": "2025/26:260",
+      "title": "En mer ändamålsenlig reglering av etikprövning av forskning som avser människor",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1229",
+      "title": "Lag (2026:1229) om ändring i lagen (2003:460) om etikprövning av forskning som avser människor",
+      "base_sfs": "2003:460",
+      "in_force": "2027-07-01"
+    },
+    {
+      "sfs": "2026:1230",
+      "title": "Lag (2026:1230) om ändring i lagen (2012:741) om behandling av personuppgifter vid Institutet för arbetsmarknads- och utbildningspolitisk utvärdering",
+      "base_sfs": "2012:741",
+      "in_force": "2027-07-01"
+    },
+    {
+      "sfs": "2026:1231",
+      "title": "Lag (2026:1231) om ändring i lagen (2024:926) om behandling av personuppgifter vid Inspektionen för socialförsäkringen",
+      "base_sfs": "2024:926",
+      "in_force": "2027-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "En mer ändamålsenlig reglering av etikprövning av forskning som avser människor",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Etikprövningslagens framtida utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d821e8cc-6d08-4adf-b94e-9ebdaba113a0",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [320, 27, 0, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024156",
+      "designation": "2025/26:4156",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

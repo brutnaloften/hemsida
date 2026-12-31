@@ -1,0 +1,84 @@
+{
+  "id": "2022-23-ku32",
+  "term": "2022-2026",
+  "dok_id": "HA01KU32",
+  "rm": "2022/23",
+  "beteckning": "KU32",
+  "title": "Översyn av JO-ämbetet",
+  "committee": "KU",
+  "date": "2023-06-21",
+  "published": "2023-06-16",
+  "outcome": "partly",
+  "summary": [
+    "Riksdagen har behandlat en framställning om översyn av Riksdagens ombudsmän (JO). Framställningen innehåller förslag och bedömningar som lagts fram av en parlamentariskt sammansatt kommitté som har tillsats av riksdagsstyrelsen på initiativ av konstitutionsutskottet.",
+    "I framställningen föreslås ändringar i fråga om JO:s konstitutionella ställning, uppdrag, verksamhet och organisation.",
+    "Riksdagen sa ja till större delar av kommitténs förslag. Riksdagen sa också ja till ändringar i regeringsformen och riksdagsordningen och antog det som vilande. Samtidigt riktade riksdagen två så kallade tillkännagivanden, det vill säga uppmaningar, till regeringen om att utreda den offentliga tillsynen och vissa frågor om sekretess i JO:s och Justitiekanslerns verksamhet.",
+    "Lagändringarna börjar gälla den 1 september 2023. Det vilande grundlagsförslaget träder i kraft den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA04RS2",
+      "designation": "2022/23:RS2",
+      "title": "Översyn av JO-ämbetet",
+      "kind": "framstallning"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Grundlagsförslag m.m.",
+      "kind": "proposal",
+      "winner": "committee",
+      "vilande": true,
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ändringar i riksdagsordningens huvudbestämmelser i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1238B135-3B17-41B6-9AF5-42A2D6A0BF13",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [303, 0, 0, 46]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "En översyn av den offentliga tillsynen",
+      "kind": "announcement",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Sekretess hos Riksdagens ombudsmän och Justitiekanslern",
+      "kind": "announcement",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

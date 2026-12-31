@@ -1,0 +1,569 @@
+{
+  "id": "2024-25-sou14",
+  "term": "2022-2026",
+  "dok_id": "HC01SoU14",
+  "rm": "2024/25",
+  "beteckning": "SoU14",
+  "title": "Läkemedel och tandvård",
+  "committee": "SoU",
+  "date": "2025-02-19",
+  "published": "2025-02-03",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 90 förslag om läkemedel och tandvård. Förslagen har lämnats in under den allmänna motionstiden 2024 och handlar bland annat om utskrivning av läkemedel, översyn av apoteksmarknaden och högkostnadsskyddet för tandvården. Riksdagen hänvisar främst till att arbete redan pågår inom de områden som förslagen tar upp."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förskrivning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tillgänglighet till läkemedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "04521baf-6ad6-4f67-aa52-08066e0ecbff",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [1, 0, 89, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 19, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [1, 0, 12, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [148, 21, 121, 59]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Läkemedelsbrist",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Läkemedel och psykisk hälsa",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "42efb19e-bc70-40fb-b9cd-d9d025d93e9b",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 90, 16],
+          "SD": [0, 0, 63, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 19, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [0, 0, 2, 0],
+        "totals": [117, 19, 155, 58]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Säker läkemedelshantering m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Läkemedelsberoende",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Läkemedel och miljö",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c38bf89c-c5a6-41ee-b766-f574fcafbf5d",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [278, 13, 0, 58]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Översyn av apoteksmarknaden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b34dba01-f6df-41b7-9945-e29b20a608f3",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 90, 0, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 19, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 12, 0, 6],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [168, 122, 0, 59]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Frågor om farmaceuter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Vissa andra frågor om apotek",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Högkostnadsskydd för tandvård",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Tandvård för placerade ungdomar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Behörighet inom tandvård",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Personalförsörjning och förebyggande tandvård",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "71594272-1f04-4c15-8f6b-9290aad6423f",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [0, 63, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [227, 64, 0, 58]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Vissa andra frågor om tandvård",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC02114",
+      "designation": "2024/25:114",
+      "by": "Björn Tidland",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021335",
+      "designation": "2024/25:1335",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC021355",
+      "designation": "2024/25:1355",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC021359",
+      "designation": "2024/25:1359",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021362",
+      "designation": "2024/25:1362",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021394",
+      "designation": "2024/25:1394",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021520",
+      "designation": "2024/25:1520",
+      "by": "Malin Larsson och Anna-Belle Strömberg",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021666",
+      "designation": "2024/25:1666",
+      "by": "Gunilla Svantorp och Sofia Skönnbrink",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC021668",
+      "designation": "2024/25:1668",
+      "by": "Sofia Skönnbrink och Aida Birinxhiku",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC021672",
+      "designation": "2024/25:1672",
+      "by": "Jonathan Svensson m.fl.",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC021680",
+      "designation": "2024/25:1680",
+      "by": "Sanne Lennström m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021683",
+      "designation": "2024/25:1683",
+      "by": "Johanna Haraldsson m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021684",
+      "designation": "2024/25:1684",
+      "by": "Carina Ödebrink m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC021691",
+      "designation": "2024/25:1691",
+      "by": "Caroline Helmersson Olsson m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021905",
+      "designation": "2024/25:1905",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [4, 6]
+    },
+    {
+      "dok_id": "HC021923",
+      "designation": "2024/25:1923",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2, 4, 9]
+    },
+    {
+      "dok_id": "HC02195",
+      "designation": "2024/25:195",
+      "by": "Andreas Lennkvist Manriquez m.fl.",
+      "party": "V",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC021962",
+      "designation": "2024/25:1962",
+      "by": "Margareta Cederfelt",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022090",
+      "designation": "2024/25:2090",
+      "by": "Noria Manouchi m.fl.",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC022125",
+      "designation": "2024/25:2125",
+      "by": "Sanna Backeskog m.fl.",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022238",
+      "designation": "2024/25:2238",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC022296",
+      "designation": "2024/25:2296",
+      "by": "Joakim Sandell m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022314",
+      "designation": "2024/25:2314",
+      "by": "Johan Löfstrand m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC022356",
+      "designation": "2024/25:2356",
+      "by": "Peter Hedberg m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC022475",
+      "designation": "2024/25:2475",
+      "by": "Louise Thunström och Annika Strandhäll",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022486",
+      "designation": "2024/25:2486",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HC022592",
+      "designation": "2024/25:2592",
+      "by": "Boriana Åberg",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC022767",
+      "designation": "2024/25:2767",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC022779",
+      "designation": "2024/25:2779",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC022808",
+      "designation": "2024/25:2808",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC022887",
+      "designation": "2024/25:2887",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC022955",
+      "designation": "2024/25:2955",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC023016",
+      "designation": "2024/25:3016",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC023022",
+      "designation": "2024/25:3022",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1, 2, 8, 9, 10, 11, 12, 13]
+    },
+    {
+      "dok_id": "HC023023",
+      "designation": "2024/25:3023",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC023053",
+      "designation": "2024/25:3053",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023055",
+      "designation": "2024/25:3055",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [5, 7, 9]
+    },
+    {
+      "dok_id": "HC023166",
+      "designation": "2024/25:3166",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [2, 9]
+    },
+    {
+      "dok_id": "HC023207",
+      "designation": "2024/25:3207",
+      "by": "Staffan Eklöf",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC02335",
+      "designation": "2024/25:335",
+      "by": "Lars Mejern Larsson",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC02423",
+      "designation": "2024/25:423",
+      "by": "Kadir Kasirga",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC02554",
+      "designation": "2024/25:554",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [2, 10]
+    },
+    {
+      "dok_id": "HC02685",
+      "designation": "2024/25:685",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC02720",
+      "designation": "2024/25:720",
+      "by": "Hanna Westerén och Åsa Karlsson",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC02742",
+      "designation": "2024/25:742",
+      "by": "Åsa Karlsson och Helén Pettersson",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC02771",
+      "designation": "2024/25:771",
+      "by": "Peter Hedberg och Anna-Belle Strömberg",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC02776",
+      "designation": "2024/25:776",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC02821",
+      "designation": "2024/25:821",
+      "by": "Eva Lindh",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC02864",
+      "designation": "2024/25:864",
+      "by": "Kalle Olsson och Anna-Caren Sätherberg",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02888",
+      "designation": "2024/25:888",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [11]
+    }
+  ]
+}

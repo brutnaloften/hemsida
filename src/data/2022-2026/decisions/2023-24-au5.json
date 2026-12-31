@@ -1,0 +1,406 @@
+{
+  "id": "2023-24-au5",
+  "term": "2022-2026",
+  "dok_id": "HB01AU5",
+  "rm": "2023/24",
+  "beteckning": "AU5",
+  "title": "Arbetsrätt",
+  "committee": "AU",
+  "date": "2024-02-15",
+  "published": "2024-02-08",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 45 förslag i motioner om arbetsrätt från den allmänna motionstiden 2023.",
+    "Motionerna handlar bland annat om tidsbegränsade anställningar, sysselsättningsgrad och rätt till ledighet.",
+    "Riksdagen hänvisar bland annat till att det gällande regelverket inte är i behov av de förändringar som föreslås och till parternas ansvar på den svenska arbetsmarknaden."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Tidsbegränsade anställningar m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sysselsättningsgrad",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "305458ec-eea5-46de-802f-370168022544",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [266, 13, 21, 49]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Arbete via digitala plattformar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "faf4fda1-b008-4d92-b94b-db5249130373",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [279, 21, 0, 49]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Turordningsreglerna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Företrädesrätten till återanställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Rätten att kvarstå i anställningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0e46db84-493a-4b96-8219-36bf4a734dbd",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [286, 13, 0, 50]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Skydd mot repressalier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Uthyrning av arbetstagare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Rätt till ledighet m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Rätt till sympatiåtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Utstationering av arbetstagare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Entreprenörsansvar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0c347d2e-ae88-44ca-a6be-5b95c8f07a06",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [206, 94, 0, 49]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Trakasserier i arbetslivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Den svenska arbetsmarknadsmodellen och EU",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "605512fa-043a-4602-8d32-74ed01924793",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [279, 21, 0, 49]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Global Deal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b8a2b6cf-ed0c-46ca-8e78-05d63c63b7c3",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [206, 94, 0, 49]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021240",
+      "designation": "2023/24:1240",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021282",
+      "designation": "2023/24:1282",
+      "by": "Ola Möller och Hanna Westerén",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021307",
+      "designation": "2023/24:1307",
+      "by": "Leif Nysmed m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB021320",
+      "designation": "2023/24:1320",
+      "by": "Jamal El-Haj",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB021326",
+      "designation": "2023/24:1326",
+      "by": "Jamal El-Haj",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021466",
+      "designation": "2023/24:1466",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021698",
+      "designation": "2023/24:1698",
+      "by": "Gunilla Carlsson och Aylin Nouri",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021835",
+      "designation": "2023/24:1835",
+      "by": "Lars Mejern Larsson och Mattias Jonsson",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB021988",
+      "designation": "2023/24:1988",
+      "by": "Zara Leghissa m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022128",
+      "designation": "2023/24:2128",
+      "by": "Roger Hedlund och Mattias Eriksson Falk",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022464",
+      "designation": "2023/24:2464",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [11, 14]
+    },
+    {
+      "dok_id": "HB022620",
+      "designation": "2023/24:2620",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB022632",
+      "designation": "2023/24:2632",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HB022657",
+      "designation": "2023/24:2657",
+      "by": "Kadir Kasirga m.fl.",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HB022664",
+      "designation": "2023/24:2664",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022705",
+      "designation": "2023/24:2705",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02395",
+      "designation": "2023/24:395",
+      "by": "Daniel Persson m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02420",
+      "designation": "2023/24:420",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02439",
+      "designation": "2023/24:439",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02461",
+      "designation": "2023/24:461",
+      "by": "Hanna Gunnarsson m.fl.",
+      "party": "V",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02647",
+      "designation": "2023/24:647",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [1, 2, 4, 5, 8]
+    },
+    {
+      "dok_id": "HB0277",
+      "designation": "2023/24:77",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB0278",
+      "designation": "2023/24:78",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB02874",
+      "designation": "2023/24:874",
+      "by": "Leif Nysmed",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02993",
+      "designation": "2023/24:993",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [9]
+    }
+  ]
+}

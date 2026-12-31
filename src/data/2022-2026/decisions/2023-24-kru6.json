@@ -1,0 +1,407 @@
+{
+  "id": "2023-24-kru6",
+  "term": "2022-2026",
+  "dok_id": "HB01KrU6",
+  "rm": "2023/24",
+  "beteckning": "KrU6",
+  "title": "Idrott och friluftsliv",
+  "committee": "KrU",
+  "date": "2024-04-24",
+  "published": "2024-04-15",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 70 förslag i motioner om idrott och friluftsliv som inkommit under den allmänna motionstiden 2023.",
+    "Motionerna handlar bland annat om idrott i utsatta områden, stärkt antidopningsarbete, idrottsanläggningar och planer för friluftsliv.",
+    "Riksdagen hänvisar exempelvis till pågående arbete och att förslagen till viss del redan är tillgodosedda."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Idrott för alla",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "55477b23-470c-40a7-8d19-0c246e55b49d",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 22, 2],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [176, 92, 38, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Idrott i utsatta områden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ba591050-17c7-4a35-bcd0-593c8194fcc7",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 1, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [22, 0, 0, 2],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [289, 17, 0, 43]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Trygga idrottsmiljöer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "697abcbb-e2d7-4840-9534-bcee22cc87c0",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [22, 0, 0, 2],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [269, 21, 16, 43]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Stärkt antidopningsarbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Samhällskostnader vid idrottsevenemang",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Internationella idrottstävlingar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Vinter-OS och Paralympics i Sverige 2030",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Samarbete med näringslivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Dubbla karriärer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Idrottsanläggningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "E-sport",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Värna motorsporten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Samisk idrott",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Långsiktiga satsningar på friluftsliv",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5960a756-e58c-4b5c-8f94-99372c0aba75",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 22, 0, 2],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [268, 38, 0, 43]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Planer för friluftsliv",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021016",
+      "designation": "2023/24:1016",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB021071",
+      "designation": "2023/24:1071",
+      "by": "Anna Wallentheim",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021347",
+      "designation": "2023/24:1347",
+      "by": "Lars Isacsson",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021665",
+      "designation": "2023/24:1665",
+      "by": "Anders Ygeman",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021875",
+      "designation": "2023/24:1875",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021876",
+      "designation": "2023/24:1876",
+      "by": "Amanda Lind och Jacob Risberg",
+      "party": "MP",
+      "points": [2, 3, 4, 6, 9]
+    },
+    {
+      "dok_id": "HB021884",
+      "designation": "2023/24:1884",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022067",
+      "designation": "2023/24:2067",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022119",
+      "designation": "2023/24:2119",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022125",
+      "designation": "2023/24:2125",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022144",
+      "designation": "2023/24:2144",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022446",
+      "designation": "2023/24:2446",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB022483",
+      "designation": "2023/24:2483",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [1, 4, 14]
+    },
+    {
+      "dok_id": "HB022506",
+      "designation": "2023/24:2506",
+      "by": "Anna Wallentheim",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022617",
+      "designation": "2023/24:2617",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022686",
+      "designation": "2023/24:2686",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB022691",
+      "designation": "2023/24:2691",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022736",
+      "designation": "2023/24:2736",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02348",
+      "designation": "2023/24:348",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02349",
+      "designation": "2023/24:349",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02350",
+      "designation": "2023/24:350",
+      "by": "Angelika Bengtsson m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02375",
+      "designation": "2023/24:375",
+      "by": "Beatrice Timgren m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02653",
+      "designation": "2023/24:653",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [8, 10]
+    },
+    {
+      "dok_id": "HB0267",
+      "designation": "2023/24:67",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB02786",
+      "designation": "2023/24:786",
+      "by": "Per-Arne Håkansson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02824",
+      "designation": "2023/24:824",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02886",
+      "designation": "2023/24:886",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02905",
+      "designation": "2023/24:905",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [15]
+    }
+  ]
+}

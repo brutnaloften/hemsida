@@ -1,0 +1,150 @@
+{
+  "id": "2024-25-uu2",
+  "term": "2022-2026",
+  "dok_id": "HC01UU2",
+  "rm": "2024/25",
+  "beteckning": "UU2",
+  "title": "Utgiftsområde 7 Internationellt bistånd",
+  "committee": "UU",
+  "date": "2024-12-17",
+  "published": "2024-12-10",
+  "outcome": "adopted",
+  "summary": [
+    "Totalt cirka 44,5 miljarder kronor ur statens budget för 2025 går till utgiftsområdet Internationellt bistånd. Riksdagen sa ja till regeringens förslag i budgetpropositionen för 2025 om hur pengarna inom utgiftsområdet ska fördelas.",
+    "Den största delen av pengarna, drygt 42,4 miljarder kronor, går till biståndsverksamhet. Bland övriga anslag inom utgiftsområdet finns exempelvis Sidas förvaltningsanslag och Folke Bernadotteakademin.",
+    "Riksdagen sa också ja till regeringens förslag om bemyndiganden om ekonomiska åtaganden och om att upphäva vissa riksdagsbindningar när det gäller politiken för global utveckling. Samtidigt sa riksdagen nej förslag i motioner från allmänna motionstiden 2024, bland annat alternativa budgetförslag.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen om den 27 november 2024. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC031",
+      "designation": "2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Upphävande av riksdagsbindningar avseende politiken för global utveckling",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "844a7286-5159-4157-a177-63795c03b8c7",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [175, 131, 0, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Statens budget inom utgiftsområde 7",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Bistånd enligt OECD-Dacs regelverk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a624e3f6-ac46-401c-b1b2-457fa98e4ba8",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [154, 152, 0, 43]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021627",
+      "designation": "2024/25:1627",
+      "by": "Matilda Ernkrans m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021802",
+      "designation": "2024/25:1802",
+      "by": "Annika Strandhäll",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC021915",
+      "designation": "2024/25:1915",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022158",
+      "designation": "2024/25:2158",
+      "by": "Anna Lasses m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022625",
+      "designation": "2024/25:2625",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023049",
+      "designation": "2024/25:3049",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023106",
+      "designation": "2024/25:3106",
+      "by": "Morgan Johansson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HC023168",
+      "designation": "2024/25:3168",
+      "by": "Anna Lasses m.fl.",
+      "party": "C",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HC02919",
+      "designation": "2024/25:919",
+      "by": "Niklas Sigvardsson m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

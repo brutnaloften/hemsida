@@ -1,0 +1,602 @@
+{
+  "id": "2022-23-nu16",
+  "term": "2022-2026",
+  "dok_id": "HA01NU16",
+  "rm": "2022/23",
+  "beteckning": "NU16",
+  "title": "Näringspolitik",
+  "committee": "NU",
+  "date": "2023-05-11",
+  "published": "2023-05-05",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 120 förslag i motioner från den allmänna motionstiden 2022 om näringspolitik. Anledningen är bland annat det arbete som redan pågår i de frågor som motionerna tar upp.",
+    "Motionerna handlar om företagsfrämjande, konkurrensfrågor, riktade insatser, företagens kapitalförsörjning samt särskilda näringsgrenar och branscher."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Innovationsfrämjande åtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "95d20ecf-956f-4366-8673-ce4ccc33747d",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 90, 17],
+          "SD": [0, 0, 62, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [121, 20, 152, 56]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Företagsstöd för klimatomställningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6d5b77fe-7f0c-4a84-b3b8-2bf0c02a6f2c",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 90, 0, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [189, 90, 14, 56]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Övrigt om företagsstöd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Övrigt om företagsfrämjande åtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f650706d-0af4-4e10-a099-881aaaa0c0a3",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [90, 0, 0, 17],
+          "SD": [0, 62, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 0, 21, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [196, 62, 35, 56]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Konkurrens från offentlig verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Övriga frågor om konkurrens",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kvinnors företagande och företagare med utländsk bakgrund",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Kooperativt företagande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "217c7a3e-7011-4817-b32b-04638cbd9efc",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [1, 0, 89, 17],
+          "SD": [62, 0, 0, 10],
+          "M": [56, 0, 0, 12],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [149, 21, 123, 56]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Unga företagare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Företagens kapitalförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Främjandeuppdrag för att stimulera besöksnäringen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Övrigt om åtgärder för besöksnäringen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Delningsekonomi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Industrifrämjande åtgärder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Övrigt om särskilda näringsgrenar och branscher",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021026",
+      "designation": "2022/23:1026",
+      "by": "Patrick Reslow m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021053",
+      "designation": "2022/23:1053",
+      "by": "Per-Arne Håkansson m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021121",
+      "designation": "2022/23:1121",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [1, 5, 7, 8, 10]
+    },
+    {
+      "dok_id": "HA021123",
+      "designation": "2022/23:1123",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021124",
+      "designation": "2022/23:1124",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [5, 11, 12]
+    },
+    {
+      "dok_id": "HA021193",
+      "designation": "2022/23:1193",
+      "by": "Teresa Carvalho och Fredrik Lundh Sammeli",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021231",
+      "designation": "2022/23:1231",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [3, 4, 8]
+    },
+    {
+      "dok_id": "HA021287",
+      "designation": "2022/23:1287",
+      "by": "Adrian Magnusson",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA021341",
+      "designation": "2022/23:1341",
+      "by": "Peter Hultqvist m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021363",
+      "designation": "2022/23:1363",
+      "by": "Cecilia Engström",
+      "party": "KD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021406",
+      "designation": "2022/23:1406",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HA021428",
+      "designation": "2022/23:1428",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021487",
+      "designation": "2022/23:1487",
+      "by": "Adrian Magnusson m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021551",
+      "designation": "2022/23:1551",
+      "by": "Markus Selin och Mathias Tegnér",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021554",
+      "designation": "2022/23:1554",
+      "by": "Azadeh Rojhan m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021579",
+      "designation": "2022/23:1579",
+      "by": "Roland Utbult",
+      "party": "KD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA021643",
+      "designation": "2022/23:1643",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021672",
+      "designation": "2022/23:1672",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [10, 12]
+    },
+    {
+      "dok_id": "HA021673",
+      "designation": "2022/23:1673",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021733",
+      "designation": "2022/23:1733",
+      "by": "Kalle Olsson m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021778",
+      "designation": "2022/23:1778",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021824",
+      "designation": "2022/23:1824",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA021875",
+      "designation": "2022/23:1875",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02192",
+      "designation": "2022/23:192",
+      "by": "Anna-Caren Sätherberg och Kalle Olsson",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021957",
+      "designation": "2022/23:1957",
+      "by": "Isak From m.fl.",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA022026",
+      "designation": "2022/23:2026",
+      "by": "Mattias Vepsä m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA022062",
+      "designation": "2022/23:2062",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA022064",
+      "designation": "2022/23:2064",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02212",
+      "designation": "2022/23:212",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022170",
+      "designation": "2022/23:2170",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [2, 4, 8, 10, 14, 15]
+    },
+    {
+      "dok_id": "HA022171",
+      "designation": "2022/23:2171",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [10, 12]
+    },
+    {
+      "dok_id": "HA022175",
+      "designation": "2022/23:2175",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [2, 13]
+    },
+    {
+      "dok_id": "HA022190",
+      "designation": "2022/23:2190",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [1, 13]
+    },
+    {
+      "dok_id": "HA022277",
+      "designation": "2022/23:2277",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02325",
+      "designation": "2022/23:325",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [4, 9]
+    },
+    {
+      "dok_id": "HA02396",
+      "designation": "2022/23:396",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02710",
+      "designation": "2022/23:710",
+      "by": "Helena Gellerman",
+      "party": "L",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02748",
+      "designation": "2022/23:748",
+      "by": "Nicklas Attefjord m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02810",
+      "designation": "2022/23:810",
+      "by": "Åsa Eriksson och Jennie Nilsson",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02821",
+      "designation": "2022/23:821",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02843",
+      "designation": "2022/23:843",
+      "by": "Daniel Bäckström m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02853",
+      "designation": "2022/23:853",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02895",
+      "designation": "2022/23:895",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02907",
+      "designation": "2022/23:907",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [1, 10, 13, 14]
+    },
+    {
+      "dok_id": "HA02909",
+      "designation": "2022/23:909",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02931",
+      "designation": "2022/23:931",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [11, 12]
+    },
+    {
+      "dok_id": "HA02933",
+      "designation": "2022/23:933",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [5, 6]
+    },
+    {
+      "dok_id": "HA02935",
+      "designation": "2022/23:935",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02937",
+      "designation": "2022/23:937",
+      "by": "Eric Palmqvist m.fl.",
+      "party": "SD",
+      "points": [3, 12]
+    },
+    {
+      "dok_id": "HA02938",
+      "designation": "2022/23:938",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [4, 10]
+    },
+    {
+      "dok_id": "HA02940",
+      "designation": "2022/23:940",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02942",
+      "designation": "2022/23:942",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02943",
+      "designation": "2022/23:943",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [6, 14]
+    },
+    {
+      "dok_id": "HA02945",
+      "designation": "2022/23:945",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA02950",
+      "designation": "2022/23:950",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02964",
+      "designation": "2022/23:964",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02965",
+      "designation": "2022/23:965",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02985",
+      "designation": "2022/23:985",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [10]
+    }
+  ]
+}

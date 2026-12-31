@@ -1,0 +1,585 @@
+{
+  "id": "2023-24-sou21",
+  "term": "2022-2026",
+  "dok_id": "HB01SoU21",
+  "rm": "2023/24",
+  "beteckning": "SoU21",
+  "title": "Kompetensförsörjning, e-hälsa och beredskap",
+  "committee": "SoU",
+  "date": "2024-05-16",
+  "published": "2024-05-07",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 90 förslag i motioner om kompetensförsörjning, e-hälsa och beredskap som inkommit under den allmänna motionstiden 2023.",
+    "Motionerna handlar bland annat om utbildning av personal i företagshälsovården, kompetensförsörjning och behörighet, arbetsmiljö, frågor om life science, vård i glesbygd samt hälso- och sjukvårdens beredskap.",
+    "Riskdagen hänvisar bland annat till pågående arbete inom området."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Utbildning av personal i företagshälsovården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Kompetensförsörjning och behörighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "En beredning för hälso- och sjukvårdens personalförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "78fbbb0d-1bcf-4bf2-964a-8014bc381e5a",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [167, 126, 0, 56]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Hyrpersonal i hälso- och sjukvården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "95f5841f-8300-4cd3-acec-4ea8ddff8ac3",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [1, 92, 0, 13],
+          "SD": [60, 0, 0, 12],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [186, 106, 0, 57]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Kompetens och psykisk hälsa",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Arbetsmiljö",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7911ea1f-ff0f-4ac3-8172-eb93bc73eabe",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [274, 19, 0, 56]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Frågor om life science",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Användning av AI i vården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Vård i glesbygd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cab84ab3-6a76-4a13-b9a8-61b1ecd19720",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 19, 5],
+          "C": [0, 19, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [242, 32, 19, 56]
+      }
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Ersättningssystem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Kvalitetsregister",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Journalföring m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e8f6aeff-d697-4b60-a4bb-0c4ec9fe6116",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 61, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [231, 62, 0, 56]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Barns journaler, läkemedelslista och kontakter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Hälso- och sjukvårdens beredskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Hälso- och sjukvård åt utlänningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021002",
+      "designation": "2023/24:1002",
+      "by": "Helén Pettersson och Åsa Karlsson",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB021041",
+      "designation": "2023/24:1041",
+      "by": "Carina Ödebrink m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB021084",
+      "designation": "2023/24:1084",
+      "by": "Azra Muranovic m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021092",
+      "designation": "2023/24:1092",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021127",
+      "designation": "2023/24:1127",
+      "by": "Helena Storckenfeldt och Lars Püss",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB021172",
+      "designation": "2023/24:1172",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021191",
+      "designation": "2023/24:1191",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021208",
+      "designation": "2023/24:1208",
+      "by": "Ann-Christine Frohm Utterstedt och Eric Westroth",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021239",
+      "designation": "2023/24:1239",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB02128",
+      "designation": "2023/24:128",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021348",
+      "designation": "2023/24:1348",
+      "by": "Peder Björk m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021393",
+      "designation": "2023/24:1393",
+      "by": "Peter Ollén",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB021538",
+      "designation": "2023/24:1538",
+      "by": "Johan Löfstrand m.fl.",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB021584",
+      "designation": "2023/24:1584",
+      "by": "Ulrik Nilsson",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021682",
+      "designation": "2023/24:1682",
+      "by": "Eric Westroth",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB021812",
+      "designation": "2023/24:1812",
+      "by": "Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB0219",
+      "designation": "2023/24:19",
+      "by": "Ann-Christine From Utterstedt",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB021929",
+      "designation": "2023/24:1929",
+      "by": "Gunilla Carlsson och Amalia Rud Pedersen",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HB022069",
+      "designation": "2023/24:2069",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022072",
+      "designation": "2023/24:2072",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022076",
+      "designation": "2023/24:2076",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022077",
+      "designation": "2023/24:2077",
+      "by": "Carina Ståhl Herrstedt m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022093",
+      "designation": "2023/24:2093",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB022098",
+      "designation": "2023/24:2098",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022139",
+      "designation": "2023/24:2139",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB022152",
+      "designation": "2023/24:2152",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022182",
+      "designation": "2023/24:2182",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022246",
+      "designation": "2023/24:2246",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022247",
+      "designation": "2023/24:2247",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022249",
+      "designation": "2023/24:2249",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022253",
+      "designation": "2023/24:2253",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022284",
+      "designation": "2023/24:2284",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB022344",
+      "designation": "2023/24:2344",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2, 6, 9]
+    },
+    {
+      "dok_id": "HB022406",
+      "designation": "2023/24:2406",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB022422",
+      "designation": "2023/24:2422",
+      "by": "Mikael Oscarsson",
+      "party": "KD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB022450",
+      "designation": "2023/24:2450",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022457",
+      "designation": "2023/24:2457",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022474",
+      "designation": "2023/24:2474",
+      "by": "Catarina Deremar",
+      "party": "C",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB022481",
+      "designation": "2023/24:2481",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": []
+    },
+    {
+      "dok_id": "HB022493",
+      "designation": "2023/24:2493",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [10, 11]
+    },
+    {
+      "dok_id": "HB022617",
+      "designation": "2023/24:2617",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1, 3, 4, 13]
+    },
+    {
+      "dok_id": "HB022620",
+      "designation": "2023/24:2620",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022664",
+      "designation": "2023/24:2664",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": []
+    },
+    {
+      "dok_id": "HB022677",
+      "designation": "2023/24:2677",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022705",
+      "designation": "2023/24:2705",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB0234",
+      "designation": "2023/24:34",
+      "by": "Ann-Christine From Utterstedt och Eric Westroth",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HB02386",
+      "designation": "2023/24:386",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB02503",
+      "designation": "2023/24:503",
+      "by": "Malin Danielsson m.fl.",
+      "party": "L",
+      "points": []
+    },
+    {
+      "dok_id": "HB02767",
+      "designation": "2023/24:767",
+      "by": "Caroline Högström",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HB02802",
+      "designation": "2023/24:802",
+      "by": "Ewa Pihl Krabbe och Per-Arne Håkansson",
+      "party": "S",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB02903",
+      "designation": "2023/24:903",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HB02955",
+      "designation": "2023/24:955",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [15]
+    }
+  ]
+}

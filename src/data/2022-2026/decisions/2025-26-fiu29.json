@@ -1,0 +1,88 @@
+{
+  "id": "2025-26-fiu29",
+  "term": "2022-2026",
+  "dok_id": "HD01FiU29",
+  "rm": "2025/26",
+  "beteckning": "FiU29",
+  "title": "Nya regler för att underlätta noteringar av värdepapper",
+  "committee": "FiU",
+  "date": "2026-02-25",
+  "published": "2026-02-05",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som ska underlätta för företag att notera sina värdepapper.",
+    "För att göra kapitalmarknaderna i EU till ett mer konkurrenskraftigt alternativ vid företagens val av handelsplats för notering av värdepapper har det skett ändringar i EU:s direktiv om marknader för finansiella instrument, EU:s marknadsmissbruksförordning och EU:s prospektförordning. Regeringens föreslag är nödvändiga på grund av dessa ändringar.",
+    "Lagändringarna börjar gälla den 5 respektive 6 juni 2026. En av lagändringarna börjar gälla den dag som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0386",
+      "designation": "2025/26:86",
+      "title": "Nya regler för att underlätta noteringar av värdepapper",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:232",
+      "title": "Lag (2026:232) om ändring i lagen (2007:528) om värdepappersmarknaden",
+      "base_sfs": "2007:528",
+      "in_force": "2026-06-06"
+    },
+    {
+      "sfs": "2026:233",
+      "title": "Lag (2026:233) om ändring i lagen (2016:1306) med kompletterande bestämmelser till EU:s marknadsmissbruksförordning",
+      "base_sfs": "2016:1306",
+      "in_force": "2026-06-05"
+    },
+    {
+      "sfs": "2026:234",
+      "title": "Lag (2026:234) om ändring i lagen (2019:414) med kompletterande bestämmelser till EU:s prospektförordning",
+      "base_sfs": "2019:414",
+      "in_force": "2026-06-05"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Nya regler för att underlätta noteringar av värdepapper",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "En utvärdering av konsekvenserna av det nya tröskelvärdet för prospektskyldighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6ecc7657-1270-45fb-80c4-0a01264605fe",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 2, 0, 2],
+        "totals": [174, 129, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023875",
+      "designation": "2025/26:3875",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

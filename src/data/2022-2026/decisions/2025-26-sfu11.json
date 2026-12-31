@@ -1,0 +1,108 @@
+{
+  "id": "2025-26-sfu11",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU11",
+  "rm": "2025/26",
+  "beteckning": "SfU11",
+  "title": "Tillfälligt nedsatta arbetsgivaravgifter för 19–23-åringar",
+  "committee": "SfU",
+  "date": "2026-02-25",
+  "published": "2026-02-18",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om tillfällig nedsättning av arbetsgivaravgifter för personer som vid årets ingång fyllt 18 men inte 23 år.",
+    "Regeringens förslag innebär att endast ålderspensionsavgiften och hälften av de övriga avgifterna och den allmänna löneavgiften ska betalas på ersättning upp till 25 000 kronor per kalendermånad.",
+    "Syftet med förslaget är att underlätta för unga att komma in på arbetsmarknaden och samtidigt skapa bättre förutsättningar för företag att behålla och anställa unga.",
+    "Den nya lagen ska börja gälla den 1 april 2026 och tillämpas på ersättning som betalas ut under perioden den 1 april 2026–30 september 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0366",
+      "designation": "2025/26:66",
+      "title": "Tillfälligt nedsatta arbetsgivaravgifter för 19-23-åringar",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:100",
+      "title": "Lag (2026:100) om särskild beräkning av arbetsgivaravgifter och allmän löneavgift för personer som vid årets ingång fyllt 18 men inte 23 år",
+      "base_sfs": "2026:100",
+      "in_force": "2026-04-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4f8626c1-58d8-4506-9189-2796c3c6ba31",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [3, 0, 90, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [178, 35, 90, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Nivån på arbetsgivaravgifterna och ungas etablering på arbetsmarknaden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d4b851e1-4615-41b0-8f2f-14f23c00d35a",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [2, 0, 91, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [3, 0, 15, 4],
+          "C": [1, 20, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 1, 2],
+        "totals": [159, 20, 123, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023862",
+      "designation": "2025/26:3862",
+      "by": "Martina Johansson och Anders W Jonsson",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023867",
+      "designation": "2025/26:3867",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023870",
+      "designation": "2025/26:3870",
+      "by": "Malte Tängmark Roos m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    }
+  ]
+}

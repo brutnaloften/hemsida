@@ -1,0 +1,108 @@
+{
+  "id": "2025-26-tu19",
+  "term": "2022-2026",
+  "dok_id": "HD01TU19",
+  "rm": "2025/26",
+  "beteckning": "TU19",
+  "title": "Ny lag om kommunal hamnverksamhet",
+  "committee": "TU",
+  "date": "2026-06-11",
+  "published": "2026-06-02",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om nya regler för kommunal hamnverksamhet. Reglerna ändras för att vara förenliga med EU-rätten. Beslutet innebär att det skapas en ny reglering för kommunala hamnar i Sverige.",
+    "I dag är hamnar som bedrivs i kommunal regi skattebefriade medan övriga hamnar betalar skatt enligt allmänna regler. EU-kommissionen har uppmärksammat Sverige på att detta kan strida mot EU:s statsstödsregler. Statligt stöd som snedvrider konkurrensen genom att gynna vissa aktörer är, enligt EU:s konkurrensregler, inte tillåtet.",
+    "Beslutet innebär att kommuner eller regioner som har hamnverksamhet ska bedriva den i ett kommunalt aktiebolag och på en affärsmässig grund.",
+    "De nya reglerna för kommunal hamnverksamhet börjar gälla den 1 augusti 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03234",
+      "designation": "2025/26:234",
+      "title": "En ny lag om kommunal hamnverksamhet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1255",
+      "title": "Lag (2026:1255) om kommunal hamnverksamhet",
+      "base_sfs": "2026:1255",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c1a05cd5-3697-4e2a-b7b3-b2950919936d",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 104, 0, 2],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [23, 0, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 17, 0, 1],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [198, 146, 0, 5]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Önskemål om ytterligare utredning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f1e4b348-bf0e-4c5e-877f-f31d8ec656a9",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [104, 0, 0, 2],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [23, 0, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [17, 0, 0, 1],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [320, 24, 0, 5]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024103",
+      "designation": "2025/26:4103",
+      "by": "Malin Östh m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD024125",
+      "designation": "2025/26:4125",
+      "by": "Aylin Nouri m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024135",
+      "designation": "2025/26:4135",
+      "by": "Malcolm Momodou Jallow m.fl.",
+      "party": null,
+      "points": [1]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "2025-26-sfu5",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU5",
+  "rm": "2025/26",
+  "beteckning": "SfU5",
+  "title": "Anpassning av svensk rätt till den reviderade VIS-förordningen",
+  "committee": "SfU",
+  "date": "2025-10-15",
+  "published": "2025-10-07",
+  "outcome": "adopted",
+  "summary": [
+    "Kontrollen av tredjelandsmedborgare som ansöker om nationell visering eller uppehållstillstånd i Sverige ska stärkas. Riksdagen sa ja till förslaget.",
+    "Syftet med förslaget är att anpassa svensk rätt till EU:s reviderade regelverk om Centrala informationssystemet för viseringar, VIS. VIS är ett system för utbyte av uppgifter om viseringar mellan EU:s medlemsländer. Enligt det reviderade regelverket ska nu även uppgifter om nationella viseringar, det vill säga visering för längre vistelser, och uppehållstillstånd ingå i systemet. Dessutom ska brottsbekämpande myndigheter få förbättrad åtkomst till det.",
+    "Förslaget innebär bland annat att",
+    "det blir tydligare i vilka situationer en tredjelandsmedborgare, det vill säga en person som inte är medborgare i ett EU/EES-land, är skyldig att låta sig fotograferas och lämna fingeravtryck för en kontroll i systemet",
+    "det införs en skyldighet att låta sig fotograferas och att lämna fingeravtryck vid ansökan om nationell visering.",
+    "Lagändringarna börjar gälla den dag regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03176",
+      "designation": "2024/25:176",
+      "title": "Anpassning av svensk rätt till den reviderade VIS-förordningen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:944",
+      "title": "Lag (2025:944) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": null
+    },
+    {
+      "sfs": "2025:945",
+      "title": "Lag (2025:945) om ändring i utlänningsdatalagen (2016:27)",
+      "base_sfs": "2016:27",
+      "in_force": null
+    },
+    {
+      "sfs": "2025:946",
+      "title": "Lag (2025:946) om ändring i lagen (2017:496) om internationellt polisiärt samarbete",
+      "base_sfs": "2017:496",
+      "in_force": null
+    },
+    {
+      "sfs": "2025:947",
+      "title": "Lag (2025:947) om ändring i lagen (2018:1693) om polisens behandling av personuppgifter inom brottsdatalagens område",
+      "base_sfs": "2018:1693",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Åldersgränser för fingeravtryck",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "81acc65b-cfdf-4a11-8a9e-70fb88d24248",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 16, 0, 6],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 2, 0, 1],
+        "totals": [266, 34, 0, 49]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Diskriminering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023433",
+      "designation": "2024/25:3433",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1, 3]
+    }
+  ]
+}

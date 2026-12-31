@@ -1,0 +1,75 @@
+{
+  "id": "2023-24-sku19",
+  "term": "2022-2026",
+  "dok_id": "HB01SkU19",
+  "rm": "2023/24",
+  "beteckning": "SkU19",
+  "title": "Höjd spelskatt",
+  "committee": "SkU",
+  "date": "2024-05-02",
+  "published": "2024-04-16",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att höja punktskatten på spel från 18 till 22 procent av vinsten för varje beskattningsperiod. En beskattningsperiod är en kalendermånad.",
+    "Lagändringen börjar gälla den 1 juli 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0374",
+      "designation": "2023/24:74",
+      "title": "Höjd spelskatt",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:276",
+      "title": "Lag (2024:276) om ändring i lagen (2018:1139) om skatt på spel",
+      "base_sfs": "2018:1139",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Höjd spelskatt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Säkerställd finansiering och översyn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b551e618-d12d-4e04-b2ea-7ec9ebf628d3",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 6],
+          "C": [0, 20, 0, 4],
+          "KD": [13, 0, 0, 6],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [271, 20, 0, 58]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022828",
+      "designation": "2023/24:2828",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

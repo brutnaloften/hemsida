@@ -1,0 +1,134 @@
+{
+  "id": "2023-24-sfu10",
+  "term": "2022-2026",
+  "dok_id": "HB01SfU10",
+  "rm": "2023/24",
+  "beteckning": "SfU10",
+  "title": "Socialavgifter",
+  "committee": "SfU",
+  "date": "2024-02-28",
+  "published": "2024-02-15",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till nio förslag om socialavgifter. Motionerna har lämnats in under den allmänna motionstiden 2023 och handlar bland annat om nedsättning av socialavgifter och undantag från avgiftsskyldigheten för friluftsorganisationer.",
+    "Riksdagen hänvisar bland annat till att utredningsarbete pågår."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Socialavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "936c1130-f7bd-4cdc-9231-dbbeab7710f4",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [0, 0, 19, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [257, 19, 19, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Undantag från avgiftsskyldigheten för friluftslivsorganisationer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "78dc0f09-cb6f-4d07-86e1-d6391211abe6",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [0, 61, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [218, 62, 15, 54]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021821",
+      "designation": "2023/24:1821",
+      "by": "Anne-Li Sjölund",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022213",
+      "designation": "2023/24:2213",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022228",
+      "designation": "2023/24:2228",
+      "by": "Anna af Sillén m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022281",
+      "designation": "2023/24:2281",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022321",
+      "designation": "2023/24:2321",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022480",
+      "designation": "2023/24:2480",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02349",
+      "designation": "2023/24:349",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02420",
+      "designation": "2023/24:420",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02905",
+      "designation": "2023/24:905",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

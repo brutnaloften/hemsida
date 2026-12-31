@@ -1,0 +1,418 @@
+{
+  "id": "2022-23-sou22",
+  "term": "2022-2026",
+  "dok_id": "HA01SoU22",
+  "rm": "2022/23",
+  "beteckning": "SoU22",
+  "title": "Äldreomsorg",
+  "committee": "SoU",
+  "date": "2023-03-22",
+  "published": "2023-03-13",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till de cirka 90 förslagen i motioner som kommit in under den allmänna motionstiden 2022, framförallt med hänvisning till pågående arbete.",
+    "Förslagen i motionerna handlar bland annat om äldres rättigheter, äldreomsorgens organisation och finansiering, personalkontinuitet och villkor, språkkrav för personal i äldreomsorgen samt näring och måltider för de äldre."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Äldres rättigheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f7b5192b-68f8-4299-9cab-5995d85bd4a9",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [0, 0, 64, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [133, 109, 64, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Äldreomsorgens organisation och finansiering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Samordnad individuell plan för äldre",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Lagen om valfrihetssystem",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Avgifter och kostnader",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Beredskapsplan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Personalkontinuitet och personalens villkor m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Förlängning av Äldreomsorgslyftet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "db7caa4d-b8ed-4f55-931e-8a0e9007451e",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [176, 130, 0, 43]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Språkkrav för personal i äldreomsorgen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Övriga kompetensfrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Registerkontroll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Hälso- och sjukvård inom äldreomsorgen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a4cc5eff-400a-4bdd-a05a-62872e88e438",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 93, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [155, 21, 130, 43]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Vård och omsorg för personer med demens",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Boendefrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1372a387-bbb9-46fa-ab2a-ab535abc8425",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 1, 14],
+          "SD": [0, 0, 64, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [199, 21, 86, 43]
+      }
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Åldersvänliga lokalsamhällen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Tillsyn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "E-hälsa och välfärdsteknik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Anhörigstöd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Ofrivillig ensamhet bland äldre",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Hälsoförebyggande arbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "83d76bbe-487d-45cf-855b-553274c8e457",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 1, 14],
+          "SD": [0, 64, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [183, 64, 59, 43]
+      }
+    },
+    {
+      "punkt": 21,
+      "rubrik": "Fallpreventivt arbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 22,
+      "rubrik": "Nutrition och måltider",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021289",
+      "designation": "2022/23:1289",
+      "by": "Sanna Backeskog och Sanne Lennström",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021336",
+      "designation": "2022/23:1336",
+      "by": "Mats Wiking",
+      "party": "S",
+      "points": [22]
+    },
+    {
+      "dok_id": "HA021401",
+      "designation": "2022/23:1401",
+      "by": "Marie-Louise Hänel Sandström",
+      "party": "M",
+      "points": [19]
+    },
+    {
+      "dok_id": "HA021850",
+      "designation": "2022/23:1850",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA021852",
+      "designation": "2022/23:1852",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [22]
+    },
+    {
+      "dok_id": "HA021854",
+      "designation": "2022/23:1854",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA021974",
+      "designation": "2022/23:1974",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022011",
+      "designation": "2022/23:2011",
+      "by": "Johanna Rantsi",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA022018",
+      "designation": "2022/23:2018",
+      "by": "Paula Holmqvist m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA022061",
+      "designation": "2022/23:2061",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1, 2, 8, 9, 17, 18]
+    },
+    {
+      "dok_id": "HA02313",
+      "designation": "2022/23:313",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [12, 21, 22]
+    },
+    {
+      "dok_id": "HA02314",
+      "designation": "2022/23:314",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02613",
+      "designation": "2022/23:613",
+      "by": "Markus Kallifatides",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA0267",
+      "designation": "2022/23:67",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA02696",
+      "designation": "2022/23:696",
+      "by": "Niklas Sigvardsson m.fl.",
+      "party": "S",
+      "points": [7, 8]
+    },
+    {
+      "dok_id": "HA0285",
+      "designation": "2022/23:85",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [2, 6, 12, 14, 20]
+    },
+    {
+      "dok_id": "HA02856",
+      "designation": "2022/23:856",
+      "by": "Anders W Jonsson m.fl.",
+      "party": "C",
+      "points": [2, 15, 20]
+    },
+    {
+      "dok_id": "HA02859",
+      "designation": "2022/23:859",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA0290",
+      "designation": "2022/23:90",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [20]
+    },
+    {
+      "dok_id": "HA02901",
+      "designation": "2022/23:901",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [2, 4, 7, 10, 12, 13, 14, 16, 17, 18, 19, 20, 22]
+    },
+    {
+      "dok_id": "HA02927",
+      "designation": "2022/23:927",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [1, 3, 4, 7, 11, 13, 14, 20, 21, 22]
+    },
+    {
+      "dok_id": "HA0293",
+      "designation": "2022/23:93",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA02957",
+      "designation": "2022/23:957",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [10]
+    }
+  ]
+}

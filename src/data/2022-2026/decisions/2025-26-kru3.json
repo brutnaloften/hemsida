@@ -1,0 +1,76 @@
+{
+  "id": "2025-26-kru3",
+  "term": "2022-2026",
+  "dok_id": "HD01KrU3",
+  "rm": "2025/26",
+  "beteckning": "KrU3",
+  "title": "Ett nytt förbud mot spel på kredit",
+  "committee": "KrU",
+  "date": "2026-02-17",
+  "published": "2026-01-29",
+  "outcome": "partly",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ett utökat förbud mot spel på kredit.",
+    "Syftet med förslaget är att motverka skuldsättning hos den som spelar om pengar. Förbudet innebär att spelombud och de som har licens att tillhandahålla spel online (licenshavare) varken får tillåta eller medverka till att spel om pengar finansieras med krediter. Licenshavare och spelombud ska också vidta lämpliga åtgärder för att motverka att spel finansieras med krediter.",
+    "Lagen börjar gälla den 1 maj 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0311",
+      "designation": "2025/26:11",
+      "title": "Ett nytt förbud mot spel på kredit",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:90",
+      "title": "Lag (2026:90) om ändring i spellagen (2018:1138)",
+      "base_sfs": "2018:1138",
+      "in_force": "2026-05-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Spel för allmännyttiga ändamål",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "709e39e3-fb2b-4b99-b023-a079427f64fd",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 1, 0, 14],
+          "SD": [62, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [19, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [4, 0, 0, 1],
+        "totals": [287, 17, 0, 45]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023820",
+      "designation": "2025/26:3820",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

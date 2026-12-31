@@ -1,0 +1,502 @@
+{
+  "id": "2023-24-nu14",
+  "term": "2022-2026",
+  "dok_id": "HB01NU14",
+  "rm": "2023/24",
+  "beteckning": "NU14",
+  "title": "Energipolitikens långsiktiga inriktning",
+  "committee": "NU",
+  "date": "2024-05-29",
+  "published": "2024-05-20",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen föreslår två nya mål för Sveriges elsystem: ett planeringsmål och ett leveranssäkerhetsmål. Riksdagen föreslår att riksdagen ska säga ja till förslaget.",
+    "Planeringsmålet innebär att elsystemet ska ge förutsättningar för att leverera den el som behövs för en ökad elektrifiering och för att göra den gröna omställningen möjlig. Målet ska underlätta i planeringen för att kunna möta ett elbehov om minst 300 TWh år 2045.",
+    "Leveranssäkerhetsmålet innebär att det svenska elsystemet ska ha förmågan att leverera el där efterfrågan finns, i rätt tid och i tillräcklig mängd, i den utsträckning det är samhällsekonomiskt effektivt. Myndigheten Svenska kraftnät ska ansvara för regelbundna uppföljningar av målet.",
+    "Riksdagen sa nej till förslag i motioner på det energipolitiska området, bland annat cirka 130 förslag i motioner från den allmänna motionstiden 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03105",
+      "designation": "2023/24:105",
+      "title": "Energipolitikens långsiktiga inriktning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Energipolitikens inriktning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "80a3897f-405b-49d8-bb93-166bf92e72be",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 91, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [5, 0, 13, 6],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [152, 19, 118, 60]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Planeringsmål för elsystemet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "69bc3233-065c-4f7d-9363-1abeecc86954",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [147, 110, 33, 59]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Leveranssäkerhetsmål för elsystemet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "34ce1ac1-9969-4273-9140-666267aa4eab",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 1, 14, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [147, 111, 32, 59]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Kärnkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Vindkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Vattenkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bd138e34-d5e8-4e54-9a0e-d7a1b7b187e6",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [0, 0, 91, 15],
+          "SD": [0, 61, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 17, 7],
+          "C": [0, 0, 19, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 1, 14, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [85, 63, 141, 60]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Solenergi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Biobränslen och biodrivmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Energieffektivisering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Biogas",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8248d481-47be-46ff-a10f-08bf33d5b506",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 91, 15],
+          "SD": [61, 0, 0, 11],
+          "M": [58, 0, 0, 10],
+          "V": [0, 0, 18, 6],
+          "C": [0, 0, 19, 5],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 15, 0, 3],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [146, 15, 128, 60]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Vätgas och elektrobränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Torv",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Fossila bränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Värme och kraftvärme",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Vissa internationella energifrågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Övriga energipolitiska frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 2,
+  "motions": [
+    {
+      "dok_id": "HB021250",
+      "designation": "2023/24:1250",
+      "by": "Martina Johansson och Mikael Larsson",
+      "party": "C",
+      "points": [16]
+    },
+    {
+      "dok_id": "HB021281",
+      "designation": "2023/24:1281",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB0213",
+      "designation": "2023/24:13",
+      "by": "Björn Tidland",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021312",
+      "designation": "2023/24:1312",
+      "by": "Hanna Westerén",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021351",
+      "designation": "2023/24:1351",
+      "by": "Lars Isacsson",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB021519",
+      "designation": "2023/24:1519",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [8, 12, 13]
+    },
+    {
+      "dok_id": "HB021527",
+      "designation": "2023/24:1527",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 5, 7, 9, 11, 12, 13, 14, 16]
+    },
+    {
+      "dok_id": "HB021572",
+      "designation": "2023/24:1572",
+      "by": "Adnan Dibrani och Jennie Nilsson",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021824",
+      "designation": "2023/24:1824",
+      "by": "Monica Haider",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HB021935",
+      "designation": "2023/24:1935",
+      "by": "Sofia Amloh m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021991",
+      "designation": "2023/24:1991",
+      "by": "Jamal El-Haj m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021994",
+      "designation": "2023/24:1994",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022056",
+      "designation": "2023/24:2056",
+      "by": "Isak From och Monica Haider",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022240",
+      "designation": "2023/24:2240",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022358",
+      "designation": "2023/24:2358",
+      "by": "Rose-Marie Carlsson m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022405",
+      "designation": "2023/24:2405",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022450",
+      "designation": "2023/24:2450",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [7, 8]
+    },
+    {
+      "dok_id": "HB022453",
+      "designation": "2023/24:2453",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16]
+    },
+    {
+      "dok_id": "HB022456",
+      "designation": "2023/24:2456",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [8, 16]
+    },
+    {
+      "dok_id": "HB022458",
+      "designation": "2023/24:2458",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1, 8, 10, 14]
+    },
+    {
+      "dok_id": "HB022465",
+      "designation": "2023/24:2465",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022625",
+      "designation": "2023/24:2625",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022628",
+      "designation": "2023/24:2628",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022629",
+      "designation": "2023/24:2629",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022631",
+      "designation": "2023/24:2631",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [15]
+    },
+    {
+      "dok_id": "HB022693",
+      "designation": "2023/24:2693",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 5, 6, 7, 8, 9, 11, 16]
+    },
+    {
+      "dok_id": "HB022845",
+      "designation": "2023/24:2845",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HB022853",
+      "designation": "2023/24:2853",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": null,
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HB022855",
+      "designation": "2023/24:2855",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 5, 8, 9, 10, 16]
+    },
+    {
+      "dok_id": "HB02372",
+      "designation": "2023/24:372",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HB02403",
+      "designation": "2023/24:403",
+      "by": "Staffan Eklöf m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB02424",
+      "designation": "2023/24:424",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [6, 12]
+    },
+    {
+      "dok_id": "HB02627",
+      "designation": "2023/24:627",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HB02779",
+      "designation": "2023/24:779",
+      "by": "Sven-Olof Sällström m.fl.",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HB02902",
+      "designation": "2023/24:902",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [9, 16]
+    },
+    {
+      "dok_id": "HB02942",
+      "designation": "2023/24:942",
+      "by": "Dzenan Cisija",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02962",
+      "designation": "2023/24:962",
+      "by": "Emma Berginger och Emma Nohrén",
+      "party": "MP",
+      "points": [16]
+    },
+    {
+      "dok_id": "HB02989",
+      "designation": "2023/24:989",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [15]
+    },
+    {
+      "dok_id": "HB02996",
+      "designation": "2023/24:996",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [5, 7, 8, 9, 11, 13]
+    }
+  ]
+}

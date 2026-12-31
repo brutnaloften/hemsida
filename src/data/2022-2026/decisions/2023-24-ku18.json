@@ -1,0 +1,273 @@
+{
+  "id": "2023-24-ku18",
+  "term": "2022-2026",
+  "dok_id": "HB01KU18",
+  "rm": "2023/24",
+  "beteckning": "KU18",
+  "title": "Minoritetsfrågor",
+  "committee": "KU",
+  "date": "2024-05-15",
+  "published": "2024-05-06",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 50 förslag i motioner om minoritetsfrågor från den allmänna motionstiden 2023. Anledningen är bland annat att arbete redan pågår i flera av de frågor motionerna tar upp.",
+    "Motionerna handlar bland annat om judiskt liv i Sverige, stärkta rättigheter för tornedalingar, kväner och lantalaiset, genomförandet av FN:s urfolksdeklaration, urfolksperspektivet i EU, stöd till organisationer, samisk rätt till mark och vatten, Sametinget och samiskt självstyre, satsningar på samernas språk och kultur och en samisk språklag."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Judiskt liv i Sverige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5c1bc30d-305a-4e5f-9dc8-ec968ab824b3",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 61, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [204, 62, 37, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sanningskommission om romernas situation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stärkta rättigheter för tornedalingar, kväner och lantalaiset",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Genomförandet av FN:s urfolksdeklaration",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ffc1c24e-864e-41f5-ac81-f894dc542328",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [266, 37, 0, 46]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Urfolksperspektivet i EU",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Stöd till organisationer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "962253c4-0602-4cc4-b0d1-8bdadace6f74",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [268, 19, 16, 46]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Samisk rätt till mark och vatten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Gemensam vallag för de nordiska sameparlamenten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Sametinget och samiskt självstyre",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Satsningar på samernas språk och kultur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "En samisk språklag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a0c464b7-6257-4655-ad0d-a988a09af590",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [266, 37, 0, 46]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Försök med ett teckenspråkigt förvaltningsområde",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021524",
+      "designation": "2023/24:1524",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [1, 3, 6, 13]
+    },
+    {
+      "dok_id": "HB021839",
+      "designation": "2023/24:1839",
+      "by": "Carita Boulwén",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB021854",
+      "designation": "2023/24:1854",
+      "by": "Isak From",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB022036",
+      "designation": "2023/24:2036",
+      "by": "Sanna Backeskog m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022446",
+      "designation": "2023/24:2446",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [4, 5, 7, 9, 10, 11, 13]
+    },
+    {
+      "dok_id": "HB022490",
+      "designation": "2023/24:2490",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [6, 13]
+    },
+    {
+      "dok_id": "HB022679",
+      "designation": "2023/24:2679",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [12, 13]
+    },
+    {
+      "dok_id": "HB022685",
+      "designation": "2023/24:2685",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB02360",
+      "designation": "2023/24:360",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [1, 3, 13]
+    },
+    {
+      "dok_id": "HB02964",
+      "designation": "2023/24:964",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB0297",
+      "designation": "2023/24:97",
+      "by": "Gudrun Brunegård och Mathias Bengtsson",
+      "party": "KD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB02989",
+      "designation": "2023/24:989",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [13]
+    },
+    {
+      "dok_id": "HB02993",
+      "designation": "2023/24:993",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [4, 9, 11, 13]
+    }
+  ]
+}

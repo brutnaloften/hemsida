@@ -1,0 +1,104 @@
+{
+  "id": "2022-23-juu2",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU2",
+  "rm": "2022/23",
+  "beteckning": "JuU2",
+  "title": "Snabbare lagföring av brott",
+  "committee": "JuU",
+  "date": "2022-11-17",
+  "published": "2022-11-10",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till ett förslag från regeringen om lagändringar som ska göra processen för lagföring snabbare och mer effektiv. Lagändringarna handlar bland annat om att",
+    "det införs ett krav på tingsrätterna att avgöra brottmål snabbare om brottet har ingått i ett särskilt snabbförfarande under utredningen",
+    "tillgänglighetsdelgivning införs som ett permanent delgivningssätt och utvecklas till att omfatta även handlingar som är omedelbart tillgängliga",
+    "förenklad delgivning ska kunna användas i fler fall",
+    "uppdelad handläggning av åtal ska kunna användas i större omfattning",
+    "delgivning ska gå snabbare vid misstankar mot personer som är under 18 år",
+    "hantering av strafförelägganden ska göras effektivare.",
+    "Lagändringarna börjar gälla den 1 januari 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903279",
+      "designation": "2021/22:279",
+      "title": "Snabbare lagföring av brott",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1532",
+      "title": "Lag (2022:1532) om ändring i rättegångsbalken",
+      "base_sfs": "1942:740",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1533",
+      "title": "Lag (2022:1533) om ändring i lagen (1964:167) med särskilda bestämmelser om unga lagöverträdare",
+      "base_sfs": "1964:167",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1534",
+      "title": "Lag (2022:1534) om ändring i lagen (1991:2041) om särskild personutredning i brottmål, m.m.",
+      "base_sfs": "1991:2041",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1535",
+      "title": "Lag (2022:1535) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1536",
+      "title": "Lag (2022:1536) om ändring i delgivningslagen (2010:1932)",
+      "base_sfs": "2010:1932",
+      "in_force": "2023-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Snabbare lagföring av brott",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ny påföljdsbestämning efter tidigare dom",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2ac86bd5-5360-4bc1-8a99-ff4175003dfb",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [1, 20, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [247, 56, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA0218",
+      "designation": "2022/23:18",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

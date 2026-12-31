@@ -1,0 +1,116 @@
+{
+  "id": "2022-23-ku19",
+  "term": "2022-2026",
+  "dok_id": "HA01KU19",
+  "rm": "2022/23",
+  "beteckning": "KU19",
+  "title": "Allmänna helgdagar m.m.",
+  "committee": "KU",
+  "date": "2023-03-29",
+  "published": "2023-03-24",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till sju förslag i motioner från den allmänna motionstiden 2022.",
+    "Bland annat handlar förslagen om allmänna helgdagar, minnesdagar, regler om flaggning, skånska flaggans officiella status och utmärkelser för utlandssvenskar."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Första maj",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Minnesdagar m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Regler om flaggning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "756ee3a4-97b6-418e-aec7-ede3aa16da47",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [0, 64, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [238, 64, 0, 47]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Skånska flaggans officiella status",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Utmärkelse för utlandssvenskar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021001",
+      "designation": "2022/23:1001",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HA02175",
+      "designation": "2022/23:175",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022071",
+      "designation": "2022/23:2071",
+      "by": "Robert Hannah",
+      "party": "L",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022121",
+      "designation": "2022/23:2121",
+      "by": "Boriana Åberg m.fl.",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022141",
+      "designation": "2022/23:2141",
+      "by": "Markus Wiechel och Lars Andersson",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02880",
+      "designation": "2022/23:880",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [2]
+    }
+  ]
+}

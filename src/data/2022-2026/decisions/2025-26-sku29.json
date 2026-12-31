@@ -1,0 +1,87 @@
+{
+  "id": "2025-26-sku29",
+  "term": "2022-2026",
+  "dok_id": "HD01SkU29",
+  "rm": "2025/26",
+  "beteckning": "SkU29",
+  "title": "Förbättrade regler för svensk tonnagebeskattning",
+  "committee": "SkU",
+  "date": "2026-06-11",
+  "published": "2026-06-04",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen vill förbättra systemet för tonnagebeskattning. Systemet innebär att inkomst från kvalificerad rederiverksamhet beräknas schablonmässigt utifrån fartygens nettodräktighet. Syftet med förbättringarna är att stärka Sveriges konkurrenskraft inom sjöfartsnäringen. Riksdagen röstade för regeringens förslag.",
+    "Regeringens förslag innebär",
+    "att systemet för tonnagebeskattning utvidgas till att omfatta vissa verksamheter inom specialsjöfart",
+    "större möjlighet att hyra ut kvalificerade fartyg utan besättning inom ramen för tonnagebeskattad verksamhet",
+    "ändrade förutsättningar för att ett fartyg ska vara kvalificerat",
+    "generösare villkor för företagen att använda sig av en så kallad överavskrivningsfond.",
+    "Förslagen innebär även att vissa förtydliganden och anpassningar görs av regelverket för att uppnå bättre överenstämmelse med kommissionens riktlinjer för statligt stöd och beslutspraxis. Förslagen innebär ändringar i inkomstskattelagen och skatteförfarandelagen.",
+    "Lagändringarna börjar gälla 20 juli 2026 och tillämpas första gången för beskattningsår som börjar efter den 31 december 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03243",
+      "designation": "2025/26:243",
+      "title": "Förbättrade regler för svensk tonnagebeskattning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1304",
+      "title": "Lag (2026:1304) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": "2026-07-20"
+    },
+    {
+      "sfs": "2026:1305",
+      "title": "Lag (2026:1305) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2026-07-20"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förbättrade regler för svensk tonnagebeskattning",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Koncernintern uthyrning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7b477dda-cba7-4781-9f72-5f50846866fe",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 104, 0, 2],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 20, 0, 1],
+          "C": [0, 23, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 17, 0, 1],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 0, 1],
+        "totals": [175, 168, 0, 6]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024128",
+      "designation": "2025/26:4128",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

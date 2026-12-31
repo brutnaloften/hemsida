@@ -1,0 +1,131 @@
+{
+  "id": "2022-23-ku16",
+  "term": "2022-2026",
+  "dok_id": "HA01KU16",
+  "rm": "2022/23",
+  "beteckning": "KU16",
+  "title": "Sekretess vid Försäkringskassans handläggning av ärenden om elstöd samt slopad kontrolluppgiftsskyldighet",
+  "committee": "KU",
+  "date": "2023-01-25",
+  "published": "2023-01-24",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att sekretess ska gälla när Försäkringskassan handlägger ärenden om elstöd till elanvändare. Sekretess ska gälla för elanvändares personliga förhållanden och för uppgifter som används för att identifiera elektriska anläggningar. Om det står klart att uppgiften kan röjas utan att det leder till att enskild tar skada ska sekretessen inte gälla.",
+    "Riksdagen sa också ja till förslaget om att ta bort Försäkringskassans skyldighet att lämna kontrolluppgift till Skatteverket i ärenden om elstöd till elanvändare.",
+    "Lagändringarna träder i kraft den 1 februari 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0348",
+      "designation": "2022/23:48",
+      "title": "Sekretess vid Försäkringskassans handläggning av ärenden om elstöd samt slopad kontrolluppgiftsskyldighet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:20",
+      "title": "Lag (2023:20) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2023-02-01"
+    },
+    {
+      "sfs": "2023:21",
+      "title": "Lag (2023:21) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2023-02-01"
+    },
+    {
+      "sfs": "2023:22",
+      "title": "Lag (2023:22) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2025-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Sekretess hos Försäkringskassan för uppgift om enskilds personliga förhållanden i ärenden om stöd till elanvändare",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f21edac3-c441-49b5-9caa-321f3ea6368b",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "totals": [155, 151, 0, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sekretess hos Försäkringskassan för uppgift som används för att identifiera elektriska anläggningar i ärenden om stöd till elanvändare",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "93c00594-78d0-4254-bee6-82d8c273a625",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [64, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [15, 0, 0, 1]
+        },
+        "totals": [248, 58, 0, 43]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022304",
+      "designation": "2022/23:2304",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022305",
+      "designation": "2022/23:2305",
+      "by": "Malin Björk m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022306",
+      "designation": "2022/23:2306",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022307",
+      "designation": "2022/23:2307",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [1]
+    }
+  ]
+}

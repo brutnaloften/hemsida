@@ -1,0 +1,232 @@
+{
+  "id": "2024-25-ku8",
+  "term": "2022-2026",
+  "dok_id": "HC01KU8",
+  "rm": "2024/25",
+  "beteckning": "KU8",
+  "title": "Allmänna helgdagar m.m.",
+  "committee": "KU",
+  "date": "2025-01-22",
+  "published": "2025-01-16",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 19 förslag i motioner från den allmänna motionstiden 2024. Förslagen handlar bland annat om minnesdagar, allmänna flaggdagar, regler om flaggning, skånska flaggans status, Sveriges nationalsång och en utmärkelse för utlandssvenskar.",
+    "Anledningen är bland annat att allmänna flaggdagar nyligen setts över och att riksdagen anser att det saknas skäl till att ställa sig bakom övriga förslag."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Minnesdagar m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Allmänna flaggdagar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8315acd8-42ee-4380-8147-2d304c553e9c",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [286, 21, 0, 42]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Regler om flaggning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "549eaa1b-7bf6-436f-a7d4-44021e1bcafe",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [1, 62, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [244, 63, 0, 42]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Skånska flaggans status",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Sveriges nationalsång",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Utmärkelse för utlandssvenskar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021092",
+      "designation": "2023/24:1092",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB021209",
+      "designation": "2023/24:1209",
+      "by": "Boriana Åberg m.fl.",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021753",
+      "designation": "2023/24:1753",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021803",
+      "designation": "2023/24:1803",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022573",
+      "designation": "2023/24:2573",
+      "by": "Ola Möller m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02328",
+      "designation": "2023/24:328",
+      "by": "Robert Hannah",
+      "party": "L",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02474",
+      "designation": "2023/24:474",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB0254",
+      "designation": "2023/24:54",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB0265",
+      "designation": "2023/24:65",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02848",
+      "designation": "2023/24:848",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021376",
+      "designation": "2024/25:1376",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021935",
+      "designation": "2024/25:1935",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC02274",
+      "designation": "2024/25:274",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC022997",
+      "designation": "2024/25:2997",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC02301",
+      "designation": "2024/25:301",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02304",
+      "designation": "2024/25:304",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02393",
+      "designation": "2024/25:393",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02409",
+      "designation": "2024/25:409",
+      "by": "Björn Söder",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC02983",
+      "designation": "2024/25:983",
+      "by": "Mauricio Rojas m.fl.",
+      "party": "L",
+      "points": [1]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "2025-26-ubu4",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU4",
+  "rm": "2025/26",
+  "beteckning": "UbU4",
+  "title": "Skärpta krav i kommunal vuxenutbildning i svenska för invandrare (sfi)",
+  "committee": "UbU",
+  "date": "2025-11-19",
+  "published": "2025-11-12",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att skärpa kraven i kommunal vuxenutbildning i svenska för invandrare (sfi).",
+    "Förslagen innebär i huvudsak följande:",
+    "Rätten att delta i sfi ska gälla i tre år från den tidpunkt då personen för första gången togs emot till utbildningen, med vissa möjligheter till förlängning.",
+    "Kommunen ska upprätta en handlingsplan för sina insatser att nå de personer i kommunen som har rätt till sfi.",
+    "Den som har rätt till sfi ska ha rätt att delta i utbildningen även i en annan kommun än hemkommunen, om personen med hänsyn till sina personliga förhållanden har särskilda skäl.",
+    "När en person tas emot till sfi ska dennes kunskaper bedömas, om en sådan bedömning inte är uppenbart onödig. Resultatet av bedömningen ska ligga till grund för den individuella studieplanen.",
+    "Den individuella studieplanen för en elev i sfi ska innehålla en uppgift om den tidpunkt då eleven för första gången togs emot till utbildningen.",
+    "Syftet med regeringens förslag är bland annat att göra utbildningen i sfi mer effektiv och sammanhållen så att fler individer får med sig tillräckliga kunskaper i svenska för vidare studier eller för att etablera sig på arbetsmarknaden.",
+    "Lagändringarna börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0310",
+      "designation": "2025/26:10",
+      "title": "Skärpta krav i kommunal vuxenutbildning i svenska för invandrare (sfi)",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:1311",
+      "title": "Lag (2025:1311) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:1312",
+      "title": "Lag (2025:1312) om ändring i lagen (2025:729) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Rätten till sfi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b3918b08-7d36-4dbe-a33e-bbfa404526e9",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [1, 17, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 3, 0, 1],
+        "totals": [170, 128, 0, 51]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Sfi och yrkesutbildning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7ff3a82a-4e77-4eac-a0e2-69124d3dcd1f",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 3, 0, 1],
+        "totals": [169, 129, 0, 51]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Kommunalt språkansvar och uppsökande verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Lärarledd undervisningstid",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD02319",
+      "designation": "2025/26:319",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [2, 3, 4, 5]
+    },
+    {
+      "dok_id": "HD02357",
+      "designation": "2025/26:357",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HD023810",
+      "designation": "2025/26:3810",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2, 3, 4, 5]
+    }
+  ]
+}

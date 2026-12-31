@@ -1,0 +1,91 @@
+{
+  "id": "2024-25-nu8",
+  "term": "2022-2026",
+  "dok_id": "HC01NU8",
+  "rm": "2024/25",
+  "beteckning": "NU8",
+  "title": "Avskaffat krav på tillstånd för hotell- och pensionatsrörelser",
+  "committee": "NU",
+  "date": "2024-11-20",
+  "published": "2024-11-14",
+  "outcome": "adopted",
+  "summary": [
+    "Det ska inte längre krävas tillstånd för att öppna ett hotell eller ett pensionat. Riksdagen sa ja till regeringens förslag.",
+    "Tillståndskravet ska ersättas med ett anmälningsförfarande. Det innebär att den som ska öppna ett hotell eller pensionat som ska kunna ta emot minst nio gäster samtidigt eller som har minst fem gästrum ska anmäla detta till Polismyndigheten. En anmälan ska vara skriftlig och innehålla ett fåtal uppgifter om anmälaren och verksamheten.",
+    "Syftet med förändringen är att förenkla administrationen och därmed sänka kostnaderna för hotell- och pensionatsinnehavare.",
+    "Lagändringen börjar gälla den 1 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0327",
+      "designation": "2024/25:27",
+      "title": "Avskaffat krav på tillstånd för hotell- och pensionatsrörelser",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1082",
+      "title": "Lag (2024:1082) om hotell- och pensionatsrörelser",
+      "base_sfs": "2024:1082",
+      "in_force": "2025-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Övriga förslag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "af36b417-2f02-4349-9876-4d94cdd800eb",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [61, 0, 0, 11],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [15, 0, 0, 4],
+          "MP": [13, 0, 0, 5],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [273, 19, 0, 57]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC022927",
+      "designation": "2024/25:2927",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022969",
+      "designation": "2024/25:2969",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023244",
+      "designation": "2024/25:3244",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

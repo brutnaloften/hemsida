@@ -1,0 +1,95 @@
+{
+  "id": "2024-25-sku17",
+  "term": "2022-2026",
+  "dok_id": "HC01SkU17",
+  "rm": "2024/25",
+  "beteckning": "SkU17",
+  "title": "Förändrade skattesubventioner för solceller och mikroproduktion av el",
+  "committee": "SkU",
+  "date": "2025-05-15",
+  "published": "2025-05-08",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att sänka subventionsgraden för installation av solceller från 20 till 15 procent inom ramen för grön teknik. Förslaget innebär också att skattereduktionen för mikroproduktion av förnybar el slopas. Särskilda skatteregler har gällt för de som producerar förnybar el genom att till exempel installera solceller på sin fastighet och leverera el till elnätet.",
+    "Antalet installationer av solceller har ökat kraftigt de senaste åren. Riksdagen delar regeringens bedömning att det inte längre finns behov av att stimulera efterfrågan på solceller i samma omfattning, och att skattereduktionen för mikroproduktion av förnybar el ska tas bort.",
+    "Sänkt subventionsgrad för installation av solceller börjar gälla den 1 juli 2025. Förslaget om att slopa skattereduktion för mikroproduktion av förnybar el börjar gälla den 1 januari 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03109",
+      "designation": "2024/25:109",
+      "title": "Förändrade skattesubventioner för solceller och mikroproduktion av el",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:539",
+      "title": "Lag (2025:539) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:540",
+      "title": "Lag (2025:540) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2026-01-01"
+    },
+    {
+      "sfs": "2025:541",
+      "title": "Lag (2025:541) om ändring i lagen (2020:1066) om förfarandet vid skattereduktion för installation av grön teknik",
+      "base_sfs": "2020:1066",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förändrade skattesubventioner för solceller och mikroproduktion av förnybar el",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1173a52a-ec84-4098-bb8a-cbacb40b9c61",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [62, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [243, 54, 0, 52]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023357",
+      "designation": "2024/25:3357",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023374",
+      "designation": "2024/25:3374",
+      "by": "Anders Ådahl m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023382",
+      "designation": "2024/25:3382",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

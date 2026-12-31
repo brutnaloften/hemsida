@@ -1,0 +1,138 @@
+{
+  "id": "2025-26-cu41",
+  "term": "2022-2026",
+  "dok_id": "HD01CU41",
+  "rm": "2025/26",
+  "beteckning": "CU41",
+  "title": "Undantag från krav enligt art- och habitatdirektivet vid vattenkraftens omprövning",
+  "committee": "CU",
+  "date": "2026-05-26",
+  "published": "2026-05-21",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om undantag från krav enligt art- och habitatdirektivet vid vattenkraftens omprövning.",
+    "Lagändringarna innebär att det utrymme till mindre stränga krav som art- och habitatdirektivet medger kan utnyttjas fullt ut vid omprövning för moderna miljövillkor. Regeringen får även ett utvidgat bemyndigande att meddela föreskrifter för genomförandet av lagändringarna.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03202",
+      "designation": "2025/26:202",
+      "title": "Undantag från krav enligt art- och habitatdirektivet vid vattenkraftens omprövning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:802",
+      "title": "Lag (2026:802) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fecfa093-2999-473d-ad93-abb96409e43d",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [306, 42, 0, 1]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppföljning och återredovisning av de nya reglerna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "404de146-5820-430b-8713-a81b8401c5fd",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 1, 3, 0],
+        "totals": [217, 107, 24, 1]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Vattenkraftens förutsättningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c98930c7-ab7d-4760-9391-7aee3e81bac7",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [69, 0, 0, 1],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 0, 3, 0],
+        "totals": [282, 24, 42, 1]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023999",
+      "designation": "2025/26:3999",
+      "by": "Andreas Lennkvist Manriquez m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD024009",
+      "designation": "2025/26:4009",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD024040",
+      "designation": "2025/26:4040",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD024047",
+      "designation": "2025/26:4047",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [1, 3]
+    }
+  ]
+}

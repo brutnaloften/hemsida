@@ -1,0 +1,482 @@
+{
+  "id": "2022-23-nu17",
+  "term": "2022-2026",
+  "dok_id": "HA01NU17",
+  "rm": "2022/23",
+  "beteckning": "NU17",
+  "title": "Kompletterande bestämmelser till EU:s gaslagringsförordning",
+  "committee": "NU",
+  "date": "2023-05-31",
+  "published": "2023-05-25",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om nya krav för lagring och leverans av naturgas. Förslagen bygger på ändringar i två EU-förordningar som rör gaslagring och innebär bland annat att den som har en lagringsanläggning för gas eller avser att ta en sådan anläggning i drift ska vara certifierad.",
+    "Riksdagen sa samtidigt nej till 127 förslag i motioner som rör olika energipolitiska frågor och som kommit in under den allmänna motionstiden 2022. Förslagen handlar bland annat om energipolitikens inriktning, kärnkraft, energieffektivisering, energiforskning och om olika typer av förnybar energi. Utskottet hänvisar bland annat till den förda politiken, pågående insatser och utredningar.",
+    "Lagändringarna föreslås börja gälla den 1 juli 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0389",
+      "designation": "2022/23:89",
+      "title": "Kompletterande bestämmelser till EU:s gaslagringsförordning",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:381",
+      "title": "Lag (2023:381) om ändring i naturgaslagen (2005:403)",
+      "base_sfs": "2005:403",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:382",
+      "title": "Lag (2023:382) om ändring i lagen (2011:711) om certifiering av vissa naturgasföretag",
+      "base_sfs": "2011:711",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:383",
+      "title": "Lag (2023:383) om ändring i lagen (2012:273) om trygg naturgasförsörjning",
+      "base_sfs": "2012:273",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Blocköverskridande energisamtal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d045347a-3f84-447a-9540-2530db5047b5",
+        "about": "decision",
+        "against": ["S", "C"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [1, 0, 15, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [176, 114, 15, 44]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Övrigt om energipolitikens inriktning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8c23bc3d-d1f0-4857-92ac-688ce5705cbe",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [75, 0, 18, 14],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [2, 0, 19, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [230, 16, 57, 46]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Kärnkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Vattenkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a8ff4a97-6ab2-445e-ba8f-9c2e1d23b3c5",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 0],
+        "totals": [222, 63, 20, 44]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Åtgärder för snabbare utbyggnad av vindkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Övrigt om vindkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Biobränslen och biodrivmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "07766eca-d80c-404b-b2f2-ecf33354601d",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 94, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [154, 21, 130, 44]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Solenergi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Vätgas och elektrobränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Biogas",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Energieffektivisering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Värme och kraftvärme",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Energiforskning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Beredskapslagring av vissa bränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Torvutvinning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Energideklaration av lätta fordon",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021120",
+      "designation": "2022/23:1120",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021123",
+      "designation": "2022/23:1123",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [2, 3, 5]
+    },
+    {
+      "dok_id": "HA021183",
+      "designation": "2022/23:1183",
+      "by": "Malin Larsson och Peder Björk",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021235",
+      "designation": "2022/23:1235",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [8, 9, 10, 11, 12, 14]
+    },
+    {
+      "dok_id": "HA021411",
+      "designation": "2022/23:1411",
+      "by": "Johan Hultberg",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021424",
+      "designation": "2022/23:1424",
+      "by": "Adnan Dibrani och Jennie Nilsson",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02150",
+      "designation": "2022/23:150",
+      "by": "Eva Lindh",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021504",
+      "designation": "2022/23:1504",
+      "by": "Dzenan Cisija och Amalia Rud Pedersen",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021513",
+      "designation": "2022/23:1513",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021593",
+      "designation": "2022/23:1593",
+      "by": "Sofia Amloh m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021641",
+      "designation": "2022/23:1641",
+      "by": "Martina Johansson och Mikael Larsson",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021672",
+      "designation": "2022/23:1672",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [8, 11]
+    },
+    {
+      "dok_id": "HA021792",
+      "designation": "2022/23:1792",
+      "by": "Ulrika Heindorff m.fl.",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021820",
+      "designation": "2022/23:1820",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021822",
+      "designation": "2022/23:1822",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021982",
+      "designation": "2022/23:1982",
+      "by": "Aylin Fazelian m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA022065",
+      "designation": "2022/23:2065",
+      "by": "Jörgen Grubb m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022067",
+      "designation": "2022/23:2067",
+      "by": "David Perez m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022073",
+      "designation": "2022/23:2073",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA022112",
+      "designation": "2022/23:2112",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [8, 9, 10, 12]
+    },
+    {
+      "dok_id": "HA022140",
+      "designation": "2022/23:2140",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA022175",
+      "designation": "2022/23:2175",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [3, 7, 8, 9, 10, 12, 13, 16]
+    },
+    {
+      "dok_id": "HA022190",
+      "designation": "2022/23:2190",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17]
+    },
+    {
+      "dok_id": "HA022262",
+      "designation": "2022/23:2262",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [4, 9, 15]
+    },
+    {
+      "dok_id": "HA0236",
+      "designation": "2022/23:36",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [3, 7, 9, 12, 13]
+    },
+    {
+      "dok_id": "HA02412",
+      "designation": "2022/23:412",
+      "by": "Erik Hellsborn",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02729",
+      "designation": "2022/23:729",
+      "by": "Mats Nordberg",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02850",
+      "designation": "2022/23:850",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA02853",
+      "designation": "2022/23:853",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [8, 11, 15]
+    },
+    {
+      "dok_id": "HA02854",
+      "designation": "2022/23:854",
+      "by": "Daniel Bäckström m.fl.",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02936",
+      "designation": "2022/23:936",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02944",
+      "designation": "2022/23:944",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [5, 16]
+    },
+    {
+      "dok_id": "HA02964",
+      "designation": "2022/23:964",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02968",
+      "designation": "2022/23:968",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02998",
+      "designation": "2022/23:998",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [14]
+    }
+  ]
+}

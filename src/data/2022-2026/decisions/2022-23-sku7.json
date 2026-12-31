@@ -1,0 +1,75 @@
+{
+  "id": "2022-23-sku7",
+  "term": "2022-2026",
+  "dok_id": "HA01SkU7",
+  "rm": "2022/23",
+  "beteckning": "SkU7",
+  "title": "Höjd mervärdesskatt på vissa reparationer",
+  "committee": "SkU",
+  "date": "2023-02-22",
+  "published": "2023-02-16",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag på höjd moms för reparationer av cyklar, skor, lädervaror, kläder och hushållslinne från 6 procent till 12 procent. Syftet är att öka enhetligheten i skattesystemet.",
+    "Genom den föreslagna skattehöjningen blir skillnaden i skatteuttag mindre mellan dessa reparationstjänster och övriga reparationstjänster som omfattas av normalskattesatsen 25 procent. Regeringen anser att momsen är en effektiv skatt som bör värnas som intäktskälla för staten och att utgångspunkten därför bör vara enhetlig moms och tillämpning av normalskattesatsen.",
+    "De nya reglerna börjar gälla den 1 april 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0335",
+      "designation": "2022/23:35",
+      "title": "Höjd mervärdesskatt på vissa reparationer",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:80",
+      "title": "Lag (2023:80) om ändring i mervärdesskattelagen (1994:200)",
+      "base_sfs": "1994:200",
+      "in_force": "2023-04-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Höjd mervärdesskatt på vissa reparationer",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7e27d687-e5ea-4e78-a049-9e13163d9270",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [4, 0, 88, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [154, 35, 108, 52]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022308",
+      "designation": "2022/23:2308",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022312",
+      "designation": "2022/23:2312",
+      "by": "Marielle Lahti m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "2022-23-nu14",
+  "term": "2022-2026",
+  "dok_id": "HA01NU14",
+  "rm": "2022/23",
+  "beteckning": "NU14",
+  "title": "Immaterialrättsfrågor",
+  "committee": "NU",
+  "date": "2023-04-13",
+  "published": "2023-04-04",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 30 förslag i motioner från den allmänna motionstiden 2022. Bland annat med hänvisning till att arbete pågår i flera frågor.",
+    "Förslagen handlar exempelvis om åtgärder för att modernisera upphovsrätten, stärkt skydd för immateriella rättigheter, kunskapsfrämjande insatser på immaterialrättens område och bekämpning av immaterialrättsintrång."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Upphovsrättsskyddade konstverk på offentlig plats",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cbd06e3a-9e83-491a-8d4e-5fe19b8c7e81",
+        "about": "decision",
+        "against": ["SD", "C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [0, 63, 1, 9],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [12, 1, 0, 5],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [211, 85, 1, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Övrigt om upphovsrätt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "59c478de-4231-40b6-81ef-7bbc25774157",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [1, 0, 63, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 20, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [13, 0, 1, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [179, 33, 85, 52]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Frågor som rör patent",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Övriga frågor som rör immaterialrätt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3f70eb18-7459-4169-8df7-4ad3f4a9f27f",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 14],
+          "SD": [0, 0, 64, 9],
+          "M": [59, 0, 0, 9],
+          "V": [20, 0, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [12, 0, 1, 5],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [139, 93, 65, 52]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021643",
+      "designation": "2022/23:1643",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA022064",
+      "designation": "2022/23:2064",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022176",
+      "designation": "2022/23:2176",
+      "by": "Amanda Lind",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02329",
+      "designation": "2022/23:329",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HA02548",
+      "designation": "2022/23:548",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02930",
+      "designation": "2022/23:930",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HA02939",
+      "designation": "2022/23:939",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [1, 2, 4]
+    },
+    {
+      "dok_id": "HA02976",
+      "designation": "2022/23:976",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [1]
+    }
+  ]
+}

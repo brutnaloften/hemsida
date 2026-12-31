@@ -1,0 +1,129 @@
+{
+  "id": "2023-24-sou24",
+  "term": "2022-2026",
+  "dok_id": "HB01SoU24",
+  "rm": "2023/24",
+  "beteckning": "SoU24",
+  "title": "Ett utvidgat utreseförbud för barn",
+  "committee": "SoU",
+  "date": "2024-05-02",
+  "published": "2024-04-25",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till ett mer omfattande utreseförbud för barn och unga.",
+    "Med nuvarande lagstiftning ska utreseförbud utfärdas om det finns en påtaglig risk att en person under 18 år förs utomlands för att ingå äktenskap eller för att könsstympas. Regeringens lagförslag innebär att beslut om utreseförbud även ska kunna ska kunna tas om det finns en påtaglig risk för att ett barn förs utomlands och barnets hälsa eller utveckling skadas under utlandsvistelsen på grund av omständigheter som kan leda till vård enligt lagen med särskilda bestämmelser om vård av unga, LVU.",
+    "Det kan till exempel handla om så kallade uppfostringsresor, omvändelseförsök eller barn som vill lämna Sverige för att ansluta sig till terroristorganisationer och andra kriminella organisationer.",
+    "Förslaget innebär också att uppgifter om barn med utreseförbud ska omfattas av sekretess hos Polismyndigheten, eftersom det kan handla om känsliga uppgifter om barns personliga förhållanden.",
+    "Enligt förslaget ska även straffansvaret för egenmäktighet med barn utvidgas till att gälla när ett barn under 15 år förs bort eller undanhålls för att hindra att vård enligt LVU inleds.",
+    "Lagändringarna börjar gälla den 1 juni 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0372",
+      "designation": "2023/24:72",
+      "title": "Ett utvidgat utreseförbud för barn",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:271",
+      "title": "Lag (2024:271) om ändring i brottsbalken",
+      "base_sfs": "1962:700",
+      "in_force": "2024-06-01"
+    },
+    {
+      "sfs": "2024:272",
+      "title": "Lag (2024:272) om ändring i lagen (1990:52) med särskilda bestämmelser om vård av unga",
+      "base_sfs": "1990:52",
+      "in_force": "2024-06-01"
+    },
+    {
+      "sfs": "2024:273",
+      "title": "Lag (2024:273) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2024-06-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förutsättningar för utreseförbud",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8dead984-245c-403d-978e-dc136df4385c",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [1, 92, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [13, 0, 0, 6],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [198, 93, 0, 58]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagförslaget i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utreseförbud för andra än barn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Stöd till barn som förts utomlands och socialtjänstens förutsättningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2e90fd0e-0b7e-4254-b103-5895320a16a8",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [18, 0, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [13, 0, 0, 6],
+          "MP": [0, 13, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [184, 107, 0, 58]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022823",
+      "designation": "2023/24:2823",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022825",
+      "designation": "2023/24:2825",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [3, 4]
+    }
+  ]
+}

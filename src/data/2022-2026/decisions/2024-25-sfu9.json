@@ -1,0 +1,89 @@
+{
+  "id": "2024-25-sfu9",
+  "term": "2022-2026",
+  "dok_id": "HC01SfU9",
+  "rm": "2024/25",
+  "beteckning": "SfU9",
+  "title": "Uppgifter som ska lämnas i samband med arbetsgivardeklarationen",
+  "committee": "SfU",
+  "date": "2024-12-11",
+  "published": "2024-12-05",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen har föreslagit att uppgifter om anställdas frånvaro ska lämnas till Skatteverket. Det gäller i de fall frånvaron kan ge rätt till föräldrapenning eller tillfällig föräldrapenning, så kallad vård av barn (vab). Riksdagen sa ja till förslaget.",
+    "Enligt förslaget ska Skatteverket samla in uppgifterna i samband med arbetsgivardeklarationen, sedan lämnas de över till Försäkringskassan. Försäkringskassan använder uppgifterna i sin kontroll av föräldrapenningsförmånerna.",
+    "Regeringens förslag innehåller också en bestämmelse om sekretess som ska gälla i det fall en uppgift om frånvaro inte hör till denna typ av ärende hos Försäkringskassan.",
+    "Lagändringarna börjar gälla 1 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0336",
+      "designation": "2024/25:36",
+      "title": "Uppgifter som ska lämnas i samband med arbetsgivardeklarationen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:1300",
+      "title": "Lag (2024:1300) om uppgiftsskyldighet i fråga om frånvaro på grund av vård av barn",
+      "base_sfs": "2024:1300",
+      "in_force": "2025-01-01"
+    },
+    {
+      "sfs": "2024:1301",
+      "title": "Lag (2024:1301) om ändring i lagen (2001:181) om behandling av uppgifter i Skatteverkets beskattningsverksamhet",
+      "base_sfs": "2001:181",
+      "in_force": "2025-01-01"
+    },
+    {
+      "sfs": "2024:1302",
+      "title": "Lag (2024:1302) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2025-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Uppgifter som ska lämnas i samband med arbetsgivardeklarationen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d4d91dad-abfe-4931-b688-fa6c089adcae",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [283, 21, 0, 45]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Åtgärder mot felaktiga utbetalningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023249",
+      "designation": "2024/25:3249",
+      "by": "Anders W Jonsson",
+      "party": "C",
+      "points": [1, 2]
+    }
+  ]
+}

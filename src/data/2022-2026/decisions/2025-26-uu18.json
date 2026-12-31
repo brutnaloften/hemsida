@@ -1,0 +1,133 @@
+{
+  "id": "2025-26-uu18",
+  "term": "2022-2026",
+  "dok_id": "HD01UU18",
+  "rm": "2025/26",
+  "beteckning": "UU18",
+  "title": "Ett modernt och anpassat regelverk för krigsmateriel",
+  "committee": "UU",
+  "date": "2026-06-09",
+  "published": "2026-05-27",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ett modernt och anpassat regelverk för krigsmateriel samt att riksdagen godkänner Sveriges anslutning till avtalet om exportkontroll på försvarsområdet.",
+    "Förslaget syftar till att anpassa reglerna till att Sverige nu är medlem i Nato och till att göra reglerna för export av krigsmateriel mer effektiva. Bland annat föreslås att reglerna för export av krigsmateriel och samarbete med andra länder inom detta område ska anpassas till Natomedlemskapet. Det ska också krävas tillstånd enligt vapenlagen för att tillverka skjutvapen och liknande föremål. Dessutom föreslås att vissa uppgifter inom regelverket för exportkontroll ska omfattas av sekretess.",
+    "Lagändringarna börjar gälla den 1 augusti 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03228",
+      "designation": "2025/26:228",
+      "title": "Ett modernt och anpassat regelverk för krigsmateriel",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1248",
+      "title": "Lag (2026:1248) om ändring i lagen (1992:1300) om krigsmateriel",
+      "base_sfs": "1992:1300",
+      "in_force": "2026-08-01"
+    },
+    {
+      "sfs": "2026:1249",
+      "title": "Lag (2026:1249) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2026-08-01"
+    },
+    {
+      "sfs": "2026:1250",
+      "title": "Lag (2026:1250) om ändring i vapenlagen (2026:408)",
+      "base_sfs": "2026:408",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "01f99c69-d8e5-4ebb-8906-3a0e97447c12",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [65, 0, 0, 1],
+          "V": [0, 20, 0, 1],
+          "C": [23, 0, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 1, 0],
+        "totals": [301, 23, 19, 6]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sveriges anslutning till avtalet om exportkontroll",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "05f59f66-f928-4a1b-b0f4-a508734cf778",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [68, 0, 0, 2],
+          "M": [64, 0, 0, 2],
+          "V": [0, 20, 0, 1],
+          "C": [23, 0, 0, 1],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [4, 4, 1, 0],
+        "totals": [299, 42, 1, 7]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Riktlinjerna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Förslag till sekretessbestämmelse",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023407",
+      "designation": "2025/26:3407",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD024091",
+      "designation": "2025/26:4091",
+      "by": "Håkan Svenneling m.fl.",
+      "party": "V",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HD024096",
+      "designation": "2025/26:4096",
+      "by": "Jacob Risberg m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4]
+    }
+  ]
+}

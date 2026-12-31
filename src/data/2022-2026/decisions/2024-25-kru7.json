@@ -1,0 +1,423 @@
+{
+  "id": "2024-25-kru7",
+  "term": "2022-2026",
+  "dok_id": "HC01KrU7",
+  "rm": "2024/25",
+  "beteckning": "KrU7",
+  "title": "Litteratur, språk och konstarter",
+  "committee": "KrU",
+  "date": "2025-04-23",
+  "published": "2025-04-04",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 60 förslag i motioner om litteratur, språk och konstarter, bland annat med hänvisning till redan vidtagna åtgärder och pågående arbete.",
+    "Förslagen lämnades in under den allmänna motionstiden 2024 och handlar bland annat om scenkonstens villkor, bibliotek, svenska språkets ställning, nationella minoritetsspråk och litteratur."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Musik och scenkonst",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Konst, konsthantverk och design",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Renovering av Kungliga Operan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Nationalscen för Sápmi",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cb085911-bf44-407c-8dba-58f59ba3fbfc",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [265, 15, 21, 48]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Bibliotek",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Bibliotekstjänster för nationella minoriteter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "50208be6-16b5-4f41-aa68-4b520c47b205",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 3, 90, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [19, 1, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [172, 25, 105, 47]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Svenska språkets ställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8cc8d0a6-d90f-4998-ad00-4568c05da5ef",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [1, 0, 61, 10],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 1, 1],
+        "totals": [220, 20, 62, 47]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Nordiska språk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "97e9fa5f-830b-4027-8145-63b75fb41a2c",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [239, 63, 0, 47]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Skrivregler för ortnamn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "De nationella minoritetsspråkens ställning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Litteraturpolitik",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "852cbe28-7e5b-44f8-af4c-3795484787b0",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [173, 93, 36, 47]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Litteraturproduktion",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Läsandeåtgärder och kulturkanon",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Digital tillgång till kultur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Motioner som bereds förenklat",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021072",
+      "designation": "2024/25:1072",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021076",
+      "designation": "2024/25:1076",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HC02128",
+      "designation": "2024/25:128",
+      "by": "Tomas Eneroth",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021288",
+      "designation": "2024/25:1288",
+      "by": "Carita Boulwén",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021301",
+      "designation": "2024/25:1301",
+      "by": "Runar Filper",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021336",
+      "designation": "2024/25:1336",
+      "by": "Alexander Christiansson m.fl.",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC021341",
+      "designation": "2024/25:1341",
+      "by": "Anna-Lena Hedberg m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC021345",
+      "designation": "2024/25:1345",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021346",
+      "designation": "2024/25:1346",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": [7, 14]
+    },
+    {
+      "dok_id": "HC021348",
+      "designation": "2024/25:1348",
+      "by": "Anna-Lena Hedberg m.fl.",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC021417",
+      "designation": "2024/25:1417",
+      "by": "Runar Filper m.fl.",
+      "party": "SD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021421",
+      "designation": "2024/25:1421",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC02152",
+      "designation": "2024/25:152",
+      "by": "Mirja Räihä och Per-Arne Håkansson",
+      "party": "S",
+      "points": []
+    },
+    {
+      "dok_id": "HC021737",
+      "designation": "2024/25:1737",
+      "by": "Mikael Oscarsson och Magnus Oscarsson",
+      "party": "KD",
+      "points": []
+    },
+    {
+      "dok_id": "HC021745",
+      "designation": "2024/25:1745",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [6, 10]
+    },
+    {
+      "dok_id": "HC021747",
+      "designation": "2024/25:1747",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [6, 10]
+    },
+    {
+      "dok_id": "HC021754",
+      "designation": "2024/25:1754",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021774",
+      "designation": "2024/25:1774",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [2, 11, 13]
+    },
+    {
+      "dok_id": "HC021932",
+      "designation": "2024/25:1932",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [11, 12, 14]
+    },
+    {
+      "dok_id": "HC021935",
+      "designation": "2024/25:1935",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [4, 6, 10]
+    },
+    {
+      "dok_id": "HC022021",
+      "designation": "2024/25:2021",
+      "by": "Susanne Nordström m.fl.",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022049",
+      "designation": "2024/25:2049",
+      "by": "Ann-Charlotte Hammar Johnsson och Mats Sander",
+      "party": "M",
+      "points": []
+    },
+    {
+      "dok_id": "HC022958",
+      "designation": "2024/25:2958",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC023110",
+      "designation": "2024/25:3110",
+      "by": "Lawen Redar m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 5, 6, 11, 13]
+    },
+    {
+      "dok_id": "HC023193",
+      "designation": "2024/25:3193",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC023217",
+      "designation": "2024/25:3217",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [13]
+    },
+    {
+      "dok_id": "HC02417",
+      "designation": "2024/25:417",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HC02436",
+      "designation": "2024/25:436",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02793",
+      "designation": "2024/25:793",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02958",
+      "designation": "2024/25:958",
+      "by": "Martin Ådahl",
+      "party": "C",
+      "points": []
+    }
+  ]
+}

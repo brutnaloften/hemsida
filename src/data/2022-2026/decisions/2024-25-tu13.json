@@ -1,0 +1,486 @@
+{
+  "id": "2024-25-tu13",
+  "term": "2022-2026",
+  "dok_id": "HC01TU13",
+  "rm": "2024/25",
+  "beteckning": "TU13",
+  "title": "Luftfartsfrågor",
+  "committee": "TU",
+  "date": "2025-05-21",
+  "published": "2025-05-15",
+  "outcome": "adopted",
+  "summary": [
+    "Användningen av och tillgången på hållbara bränslen ska öka inom luftfarten. Riksdagen sa ja till regeringens förslag som bygger på EU-förordningen om säkerställande av lika villkor för hållbar lufttransport.",
+    "Förslaget innebär att Sverige inför de regler som krävs för att följa EU-förordningen och leva upp till dess mål om att minska utsläppen från luftfarten. Den förslagna lagen innehåller bland annat bestämmelser om sanktionsavgifter för överträdelser av EU-förordningen samt olika regleringar om tillsyn och överklagande.",
+    "Lagen börjar gälla den 1 juli 2025.",
+    "Riksdagen sa också nej till cirka 80 förslag i motioner från den allmänna motionstiden 2024, bland annat med hänvisning till vidtagna åtgärder och pågående utrednings- och beredningsarbete.",
+    "Förslagen handlar bland annat om statliga och regionala flygplatser, beredskapsflygplatser, säkerhetsrelaterade frågor inom luftfarten, flygets klimatpåverkan och elflyg."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03118",
+      "designation": "2024/25:118",
+      "title": "Säkerställande av lika villkor för hållbar lufttransport",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:606",
+      "title": "Lag (2025:606) om tillhandahållande och användning av hållbara flygbränslen",
+      "base_sfs": "2025:606",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Omfattning och möjlighet till nedsättning av sanktionsavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "20f65818-b1cc-4ff6-ac04-da06b8cca6d0",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [269, 15, 21, 44]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Finansiering och stöd till regionala flygplatser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9da91716-4c59-4774-bdc3-2abd00e2f5a1",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [175, 94, 36, 44]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Beredskapsflygplatser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dd462a86-86e6-412c-8e93-32521c7c0800",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [1, 0, 92, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 2, 0],
+        "totals": [127, 63, 115, 44]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Arlanda, Bromma och Skavsta flygplats",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e360aa13-2658-4435-bcfe-0208aff3e718",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [175, 94, 36, 44]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Riksintresseflygplatser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Ett gemensamt europeiskt luftrum",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Flygets klimatpåverkan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Beräkningar av koldioxidläckage",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Insatser för att utveckla elflyget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Ökad säkerhet vid flygresor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Flygtrafikledning och krisberedskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Utbildning av piloter som flyger fallskärmshoppare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Vissa flygplatsrelaterade frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Drönare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Hinderbelysning vid vindkraftverk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Luftfartsavtal och direktflygförbindelse mellan Sverige och vissa länder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021032",
+      "designation": "2024/25:1032",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC021090",
+      "designation": "2024/25:1090",
+      "by": "Gustaf Göthberg",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC02123",
+      "designation": "2024/25:123",
+      "by": "Rashid Farivar",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021232",
+      "designation": "2024/25:1232",
+      "by": "Lars Johnsson m.fl.",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021234",
+      "designation": "2024/25:1234",
+      "by": "Mikael Damsgaard och Caroline Högström",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC021407",
+      "designation": "2024/25:1407",
+      "by": "Björn Söder m.fl.",
+      "party": "SD",
+      "points": [6, 12]
+    },
+    {
+      "dok_id": "HC021427",
+      "designation": "2024/25:1427",
+      "by": "Thomas Morell m.fl.",
+      "party": "SD",
+      "points": [4, 6, 7, 9, 10, 11, 12, 14, 15]
+    },
+    {
+      "dok_id": "HC021560",
+      "designation": "2024/25:1560",
+      "by": "Helena Lindahl och Daniel Bäckström",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021639",
+      "designation": "2024/25:1639",
+      "by": "Per-Arne Håkansson och Niklas Karlsson",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021693",
+      "designation": "2024/25:1693",
+      "by": "Sofia Amloh m.fl.",
+      "party": "S",
+      "points": [5, 8]
+    },
+    {
+      "dok_id": "HC021771",
+      "designation": "2024/25:1771",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [3, 5, 8, 16]
+    },
+    {
+      "dok_id": "HC021772",
+      "designation": "2024/25:1772",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC021840",
+      "designation": "2024/25:1840",
+      "by": "Kristina Axén Olin",
+      "party": "M",
+      "points": [14]
+    },
+    {
+      "dok_id": "HC021987",
+      "designation": "2024/25:1987",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022104",
+      "designation": "2024/25:2104",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HC022179",
+      "designation": "2024/25:2179",
+      "by": "Anders Ygeman och Mattias Vepsä",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022262",
+      "designation": "2024/25:2262",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022274",
+      "designation": "2024/25:2274",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022279",
+      "designation": "2024/25:2279",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022315",
+      "designation": "2024/25:2315",
+      "by": "Åsa Eriksson m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC022362",
+      "designation": "2024/25:2362",
+      "by": "Jesper Skalberg Karlsson",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022363",
+      "designation": "2024/25:2363",
+      "by": "Jesper Skalberg Karlsson m.fl.",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022514",
+      "designation": "2024/25:2514",
+      "by": "Mathias Tegnér m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC022521",
+      "designation": "2024/25:2521",
+      "by": "Maria Stockhaus m.fl.",
+      "party": "M",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC022613",
+      "designation": "2024/25:2613",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022947",
+      "designation": "2024/25:2947",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [3, 4, 8, 10]
+    },
+    {
+      "dok_id": "HC023010",
+      "designation": "2024/25:3010",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC023109",
+      "designation": "2024/25:3109",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [8, 10]
+    },
+    {
+      "dok_id": "HC023126",
+      "designation": "2024/25:3126",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [3, 4, 5, 8, 10, 11, 15]
+    },
+    {
+      "dok_id": "HC023169",
+      "designation": "2024/25:3169",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [8, 10, 16]
+    },
+    {
+      "dok_id": "HC023183",
+      "designation": "2024/25:3183",
+      "by": "Bo Broman",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023235",
+      "designation": "2024/25:3235",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC023236",
+      "designation": "2024/25:3236",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC023356",
+      "designation": "2024/25:3356",
+      "by": "Malin Östh m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023359",
+      "designation": "2024/25:3359",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC02510",
+      "designation": "2024/25:510",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC02691",
+      "designation": "2024/25:691",
+      "by": "Eric Palmqvist m.fl.",
+      "party": "SD",
+      "points": [13]
+    }
+  ]
+}

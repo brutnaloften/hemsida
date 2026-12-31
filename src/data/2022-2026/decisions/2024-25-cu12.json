@@ -1,0 +1,455 @@
+{
+  "id": "2024-25-cu12",
+  "term": "2022-2026",
+  "dok_id": "HC01CU12",
+  "rm": "2024/25",
+  "beteckning": "CU12",
+  "title": "Konsumenträtt m.m.",
+  "committee": "CU",
+  "date": "2025-05-14",
+  "published": "2025-04-17",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 80 förslag i motioner om konsumenträtt med mera som har lämnats in under den allmänna motionstiden 2024. Anledningen är bland annat att arbete redan pågår i många av de frågor som förslagen tar upp.",
+    "Förslagen handlar exempelvis om telefonförsäljning, reklam riktad till barn, kontakter med företags kundtjänster, resenärers rättigheter, konsumentkrediter och överskuldsättning samt konsumentvägledning."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Telefonförsäljning till konsumenter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b51f36a1-63df-457a-a0df-9c0d5bdd0fc6",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [283, 21, 0, 45]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Telefonförsäljning till näringsidkare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Reklam riktad till barn",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "193fd3aa-5d98-4b10-9b70-0c4c4bbcc0bb",
+        "about": "decision",
+        "against": ["SD", "C"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 1],
+        "totals": [220, 84, 0, 45]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Miljöpåståenden i reklam m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Könsdiskriminerande reklam m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Bluffakturor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Köp av levande djur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Leveranser vid distansavtal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Kontakter med företags kundtjänster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Hantverkstjänster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Behandling av levande djur",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Prisinformation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Översyn av konsumentlagstiftningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Resenärers rättigheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Vidareförsäljning av evenemangsbiljetter m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Formkrav för fullmakter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "716bab95-f05f-46a9-9700-af86c65dca2b",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [210, 94, 0, 45]
+      }
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Information till efterlevande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Konsumentkrediter och överskuldsättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "994ccb97-dc05-4e56-8c2f-19a0160fe556",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [1, 0, 20, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [154, 109, 41, 45]
+      }
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Avtalslagens bestämmelse om ocker",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 20,
+      "rubrik": "Konsumentvägledning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 21,
+      "rubrik": "Konsumentverkets tillsynsverksamhet m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 22,
+      "rubrik": "Betalningstider i näringslivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HC021091",
+      "designation": "2024/25:1091",
+      "by": "Alexandra Anstrell och Anna af Sillén",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HC021146",
+      "designation": "2024/25:1146",
+      "by": "Mikael Oscarsson",
+      "party": "KD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC021230",
+      "designation": "2024/25:1230",
+      "by": "Yusuf Aydin",
+      "party": "KD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02130",
+      "designation": "2024/25:130",
+      "by": "Isak From och Åsa Karlsson",
+      "party": "S",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC021342",
+      "designation": "2024/25:1342",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC021381",
+      "designation": "2024/25:1381",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [18, 20]
+    },
+    {
+      "dok_id": "HC021384",
+      "designation": "2024/25:1384",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [2, 3, 4, 6, 13, 14, 15, 19]
+    },
+    {
+      "dok_id": "HC021389",
+      "designation": "2024/25:1389",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC021470",
+      "designation": "2024/25:1470",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HC021623",
+      "designation": "2024/25:1623",
+      "by": "Anna Lasses",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HC021696",
+      "designation": "2024/25:1696",
+      "by": "Tomas Eneroth och Monica Haider",
+      "party": "S",
+      "points": [20]
+    },
+    {
+      "dok_id": "HC021782",
+      "designation": "2024/25:1782",
+      "by": "Carl Nordblom",
+      "party": "M",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02195",
+      "designation": "2024/25:195",
+      "by": "Andreas Lennkvist Manriquez m.fl.",
+      "party": "V",
+      "points": [1, 15, 18, 20]
+    },
+    {
+      "dok_id": "HC022384",
+      "designation": "2024/25:2384",
+      "by": "Jesper Skalberg Karlsson och Johan Hultberg",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HC022385",
+      "designation": "2024/25:2385",
+      "by": "Jesper Skalberg Karlsson",
+      "party": "M",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HC022957",
+      "designation": "2024/25:2957",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": [3, 7, 9, 11, 13, 14, 18, 19, 20, 21]
+    },
+    {
+      "dok_id": "HC023073",
+      "designation": "2024/25:3073",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HC023074",
+      "designation": "2024/25:3074",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [5, 9, 13, 18, 21]
+    },
+    {
+      "dok_id": "HC023095",
+      "designation": "2024/25:3095",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [18, 20]
+    },
+    {
+      "dok_id": "HC023108",
+      "designation": "2024/25:3108",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC023121",
+      "designation": "2024/25:3121",
+      "by": "Eric Westroth",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HC023157",
+      "designation": "2024/25:3157",
+      "by": "Helena Vilhelmsson m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC02553",
+      "designation": "2024/25:553",
+      "by": "Lorena Delgado Varas m.fl.",
+      "party": "V",
+      "points": [6, 22]
+    },
+    {
+      "dok_id": "HC02603",
+      "designation": "2024/25:603",
+      "by": "Alexander Christiansson",
+      "party": "SD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC0269",
+      "designation": "2024/25:69",
+      "by": "Johnny Svedin",
+      "party": "SD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HC02705",
+      "designation": "2024/25:705",
+      "by": "Daniel Persson",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HC02808",
+      "designation": "2024/25:808",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC0293",
+      "designation": "2024/25:93",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HC02994",
+      "designation": "2024/25:994",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [9]
+    }
+  ]
+}

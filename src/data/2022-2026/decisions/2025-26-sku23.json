@@ -1,0 +1,82 @@
+{
+  "id": "2025-26-sku23",
+  "term": "2022-2026",
+  "dok_id": "HD01SkU23",
+  "rm": "2025/26",
+  "beteckning": "SkU23",
+  "title": "Permanent skattefrihet för förmån av laddel på arbetsplatsen och utvidgad rätt till avdrag för drivmedelsutgifter",
+  "committee": "SkU",
+  "date": "2026-04-22",
+  "published": "2026-04-16",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag att den tillfälliga skattefriheten för förmån av laddel på arbetsplatsen ska gälla permanent och att avdragsrätten för utgifter för drivmedel för tjänsteresor med förmånsbil utvidgas.",
+    "Förslagen syftar bland annat till att underlätta omställningen till en fossilfri fordonsflotta och att gynna arbetsresor med laddbara fordon framför mindre hållbara alternativ.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0380",
+      "designation": "2025/26:80",
+      "title": "Permanent skattefrihet för förmån av laddel på arbetsplatsen och utvidgad rätt till avdrag för drivmedelsutgifter",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:464",
+      "title": "Lag (2026:464) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:465",
+      "title": "Lag (2026:465) om ändring i lagen (2023:346) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Schablon som omfattar laddning av bil i anslutning till bostaden m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5f40eaf9-ccb1-4788-a6bb-2f7d96787cd2",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [60, 0, 0, 10],
+          "M": [55, 0, 0, 11],
+          "V": [0, 16, 0, 6],
+          "C": [20, 0, 0, 4],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [6, 2, 0, 0],
+        "totals": [269, 18, 0, 62]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023879",
+      "designation": "2025/26:3879",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

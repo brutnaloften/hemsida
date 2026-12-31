@@ -1,0 +1,99 @@
+{
+  "id": "2025-26-ku2",
+  "term": "2022-2026",
+  "dok_id": "HD01KU2",
+  "rm": "2025/26",
+  "beteckning": "KU2",
+  "title": "Stärkt skydd för demokratin och domstolarnas oberoende",
+  "committee": "KU",
+  "date": "2025-10-01",
+  "published": "2025-09-29",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till att som vilande anta regeringens förslag till ändringar i regeringsformen och riksdagsordningen, med syftet att stärka det institutionella skyddet för Sverige som demokratisk rättsstat.",
+    "Förslagen innebär i huvudsak att det ska bli svårare att ändra grundlagarna och att skyddet för domstolarnas och domarnas oberoende långsiktigt stärks. Bland annat kommer det att ställas krav på att minst hälften av riksdagens ledamöter säger ja till ett beslut att anta ett grundlagsförslag som vilande och att minst två tredjedelar av riksdagens ledamöter säger ja till det andra beslutet att anta förslaget – efter att riksdagsval har hållits.",
+    "Eftersom förslaget gäller en ändring i grundlag krävs det att riksdagen röstar lika två gånger om förslaget och det måste vara ett riksdagsval emellan. Det första beslutet innebär att grundlagsförslaget antas som vilande. Genom det andra beslutet antas grundlagsförslaget slutligt. Ändringar av så kallade huvudbestämmelser i riksdagsordningen beslutas på samma sätt.",
+    "Lagändringarna föreslås börja gälla den 1 april 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03165",
+      "designation": "2024/25:165",
+      "title": "Stärkt skydd för demokratin och domstolarnas oberoende",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Grundlagsförslaget och ändringar i riksdagsordningens huvudbestämmelser",
+      "kind": "proposal",
+      "winner": "committee",
+      "vilande": true,
+      "method": "vote",
+      "vote": {
+        "id": "3c8070df-2ecb-405a-83ad-a14cf2a79c61",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [0, 63, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [18, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 0, 0],
+        "totals": [236, 64, 0, 49]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ett mindre långtgående förslag om formerna för ändring av grundlag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "En evighetsklausul",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Domarnämndens och domstolarnas självständighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021934",
+      "designation": "2024/25:1934",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC021984",
+      "designation": "2024/25:1984",
+      "by": "Ann-Sofie Alm",
+      "party": "M",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HC023429",
+      "designation": "2024/25:3429",
+      "by": "Michael Rubbestad m.fl.",
+      "party": "SD",
+      "points": [1, 2]
+    }
+  ]
+}

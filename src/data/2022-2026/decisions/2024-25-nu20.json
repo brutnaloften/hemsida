@@ -1,0 +1,186 @@
+{
+  "id": "2024-25-nu20",
+  "term": "2022-2026",
+  "dok_id": "HC01NU20",
+  "rm": "2024/25",
+  "beteckning": "NU20",
+  "title": "Finansiering och riskdelning vid investeringar i ny kärnkraft",
+  "committee": "NU",
+  "date": "2025-05-21",
+  "published": "2025-05-16",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om statligt stöd för investeringar i ny kärnkraft. Den nya lagen reglerar de grundläggande förutsättningarna och formerna för statligt stöd till företag som investerar i nya kärnkraftsreaktorer i Sverige.",
+    "Stödet ska utformas så att risker och vinster fördelas på ett väl avvägt sätt mellan staten och det företag som får stöd. Förslaget innebär att statligt stöd får lämnas i form av",
+    "statliga lån",
+    "dubbelriktade differenskontrakt, en modell för elprissäkring som innebär ett avtal mellan operatören av reaktoranläggningen och staten som omfattar både ett minimiersättningsskydd och en gräns för överkompensation.",
+    "De statliga lånen får ges för uppförande och provdrift av nya kärnkraftsreaktorer samt för projektering och andra förberedande åtgärder inför uppförandet. De dubbelriktade differenskontrakten får ingås för rutinmässig drift av nya kärnkraftsreaktorer.",
+    "Lagen börjar gälla den 1 augusti 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03150",
+      "designation": "2024/25:150",
+      "title": "Finansiering och riskdelning vid investeringar i ny kärnkraft",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:587",
+      "title": "Lag (2025:587) om statligt stöd för investeringar i ny kärnkraft",
+      "base_sfs": "2025:587",
+      "in_force": "2025-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c728af79-652e-49ad-bc77-4ec630e9e0c5",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [154, 151, 0, 44]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Konsekvensanalys av lagförslaget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9005a968-b8d6-4aad-9459-8f5479566d7d",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [0, 0, 93, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [154, 15, 136, 44]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Riksdagsprövning av eventuella avtal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b456b753-b937-4a4b-9638-c83efea3bbdd",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [80, 0, 13, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [255, 36, 14, 44]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Alternativ till regeringens förslag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f6f7cd39-dd33-4b90-966e-5e6e8bc10485",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [154, 94, 57, 44]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Övriga frågor om kärnkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC023134",
+      "designation": "2024/25:3134",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HC023389",
+      "designation": "2024/25:3389",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023392",
+      "designation": "2024/25:3392",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 2, 4]
+    },
+    {
+      "dok_id": "HC023394",
+      "designation": "2024/25:3394",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 4]
+    },
+    {
+      "dok_id": "HC023395",
+      "designation": "2024/25:3395",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4]
+    }
+  ]
+}

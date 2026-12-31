@@ -1,0 +1,109 @@
+{
+  "id": "2023-24-sku7",
+  "term": "2022-2026",
+  "dok_id": "HB01SkU7",
+  "rm": "2023/24",
+  "beteckning": "SkU7",
+  "title": "Sänkt skatt på bensin och diesel och sänkt skatt på jordbruksdiesel",
+  "committee": "SkU",
+  "date": "2023-11-30",
+  "published": "2023-11-23",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till sänkt skatt på bensin och diesel. Det innebär att skatten på bensin och diesel (utom akrylatbensin) sänks 2024 jämfört med den nivå som skulle gällt med nuvarande omräkningsregler. För 2025 räknas skattebeloppen för bränslen om från 2024 års nivåer. För bensin (utom alkylatbensin) sänks de omräknade energiskattebeloppen med 60 öre per liter.",
+    "Vidare kommer en utökad skattenedsättning på diesel som används i arbetsmaskiner, skepp och vissa båtar att gälla även för sådan förbrukning som sker under 2024. Ansökan om återbetalning av skatt för jordbruksdiesel ska göras per kalenderkvartal.",
+    "Ändringarna börjar gälla den 1 januari 2024 respektive den 1 januari 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0324",
+      "designation": "2023/24:24",
+      "title": "Sänkt skatt på bensin och diesel och sänkt skatt på jordbruksdiesel",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:810",
+      "title": "Lag (2023:810) om ändring i lagen (1994:1776) om skatt på energi",
+      "base_sfs": "1994:1776",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:811",
+      "title": "Lag (2023:811) om ändring i lagen (1994:1776) om skatt på energi",
+      "base_sfs": "1994:1776",
+      "in_force": "2025-01-01"
+    },
+    {
+      "sfs": "2023:812",
+      "title": "Lag (2023:812) om ändring i lagen (2023:362) om ändring i lagen (1994:1776) om skatt på energi",
+      "base_sfs": "1994:1776",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Sänkt skatt på bensin och diesel och sänkt skatt på jordbruksdiesel",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Särskilt landsbygdsavdrag för samtliga bränslen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Permanent och teknikneutralt jordbruksavdrag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b8d6523d-858f-47f6-808c-4c9803b65b54",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [18, 0, 1, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [6, 0, 10, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [264, 20, 11, 54]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022766",
+      "designation": "2023/24:2766",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [1, 2, 3]
+    },
+    {
+      "dok_id": "HB022767",
+      "designation": "2023/24:2767",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022768",
+      "designation": "2023/24:2768",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

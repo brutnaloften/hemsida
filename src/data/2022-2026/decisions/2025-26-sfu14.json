@@ -1,0 +1,163 @@
+{
+  "id": "2025-26-sfu14",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU14",
+  "rm": "2025/26",
+  "beteckning": "SfU14",
+  "title": "Socialavgifter",
+  "committee": "SfU",
+  "date": "2026-01-14",
+  "published": "2025-12-11",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 16 förslag om socialavgifter i motioner som lämnats in under den allmänna motionstiden 2025. Motionerna handlar bland annat om sänkta arbetsgivaravgifter och undantag från avgiftsskyldigheten.",
+    "Socialavgifter tas ut för att finansiera de sociala trygghetssystemen och betalas som arbetsgivaravgifter eller egenavgifter.",
+    "Riksdagen hänvisar främst till tidigare ställningstaganden och beslut."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Socialavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "763e20d4-96d7-48cd-897e-8580fb1b2e5b",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [61, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [17, 0, 0, 5],
+          "C": [19, 1, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [3, 0, 0, 2],
+        "totals": [278, 17, 0, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Undantag från avgiftsskyldighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3fdd0e96-73f2-4d37-bead-dac42d9fd9c4",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [61, 0, 0, 10],
+          "M": [59, 0, 0, 9],
+          "V": [0, 17, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [242, 54, 0, 53]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021276",
+      "designation": "2025/26:1276",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02214",
+      "designation": "2025/26:214",
+      "by": "Elsa Widding",
+      "party": null,
+      "points": [1]
+    },
+    {
+      "dok_id": "HD022505",
+      "designation": "2025/26:2505",
+      "by": "Anna af Sillén och Mats Green",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD022820",
+      "designation": "2025/26:2820",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD022894",
+      "designation": "2025/26:2894",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023180",
+      "designation": "2025/26:3180",
+      "by": "Anne-Li Sjölund m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023201",
+      "designation": "2025/26:3201",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023286",
+      "designation": "2025/26:3286",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023428",
+      "designation": "2025/26:3428",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02374",
+      "designation": "2025/26:374",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023775",
+      "designation": "2025/26:3775",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023776",
+      "designation": "2025/26:3776",
+      "by": "Mats Berglund m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02909",
+      "designation": "2025/26:909",
+      "by": "Ola Möller m.fl.",
+      "party": "S",
+      "points": [1]
+    }
+  ]
+}

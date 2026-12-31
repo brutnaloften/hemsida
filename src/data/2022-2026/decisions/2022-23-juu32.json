@@ -1,0 +1,103 @@
+{
+  "id": "2022-23-juu32",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU32",
+  "rm": "2022/23",
+  "beteckning": "JuU32",
+  "title": "Ett granskningssystem för utländska direktinvesteringar till skydd för svenska säkerhetsintressen",
+  "committee": "JuU",
+  "date": "2023-09-13",
+  "published": "2023-09-07",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens lagförslag som innebär att en myndighet får möjlighet att granska, och om nödvändigt förbjuda utländska direktinvesteringar i svenska företag, vars verksamhet har betydelse för svenska säkerhetsintressen.",
+    "Syftet med den nya lagen är att hindra att värdefull teknik, information eller strategiskt viktiga fastigheter kontrolleras av främmande makt på ett sätt som inte är önskvärt.",
+    "Förslaget innebär även att underrättelse- och säkerhetstjänster i Storbritannien och Schweiz får direktåtkomst till vissa personuppgifter för att förhindra terroristattentat och andra terrorbrott.",
+    "De nya reglerna börjar att gälla den 1 december 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03116",
+      "designation": "2022/23:116",
+      "title": "Ett granskningssystem för utländska direktinvesteringar till skydd för svenska säkerhetsintressen",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:560",
+      "title": "Lag (2023:560) om granskning av utländska direktinvesteringar",
+      "base_sfs": "2023:560",
+      "in_force": "2023-12-01"
+    },
+    {
+      "sfs": "2023:561",
+      "title": "Lag (2023:561) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2023-12-01"
+    },
+    {
+      "sfs": "2023:562",
+      "title": "Lag (2023:562) om ändring i lagen (2019:1182) om Säkerhetspolisens behandling av personuppgifter",
+      "base_sfs": "2019:1182",
+      "in_force": "2023-12-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ett granskningssystem för utländska direktinvesteringar till skydd för svenska säkerhetsintressen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Granskning av investeringar i medieföretag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "880cab58-ec4c-4c4f-8617-11470cf0d198",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [281, 21, 0, 47]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Kunskapshöjande insatser i kommuner och regioner",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Utvärdering av lagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022397",
+      "designation": "2022/23:2397",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [2, 3, 4]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "2025-26-sku18",
+  "term": "2022-2026",
+  "dok_id": "HD01SkU18",
+  "rm": "2025/26",
+  "beteckning": "SkU18",
+  "title": "Förbättrat regelverk om beskattning av skog",
+  "committee": "SkU",
+  "date": "2026-02-25",
+  "published": "2026-02-05",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag på ett förbättrat regelverk om beskattning av skog.",
+    "Förslagen syftar till att förenkla och förbättra skattereglerna som rör skog, öka incitamenten till formell naturvårdsavsättning (där markägaren får ersättning för att inte bruka skogen på ett visst sätt) och att anpassa skattereglerna till EU-rätten.",
+    "De nya reglerna börjar gälla den 1 april 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0369",
+      "designation": "2025/26:69",
+      "title": "Förbättrat regelverk om beskattning av skog",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:113",
+      "title": "Lag (2026:113) om upphävande av lagen (1990:676) om skatt på ränta på skogskontomedel m.m.",
+      "base_sfs": "1990:676",
+      "in_force": "2026-04-01"
+    },
+    {
+      "sfs": "2026:114",
+      "title": "Lag (2026:114) om ändring i inkomstskattelagen (1999:1229)",
+      "base_sfs": "1999:1229",
+      "in_force": "2026-04-01"
+    },
+    {
+      "sfs": "2026:115",
+      "title": "Lag (2026:115) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2026-04-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förbättrat regelverk om beskattning av skog",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ändrad utformning av reglerna om beskattning av skog",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "362be407-2a64-47c2-9791-6b82e3682862",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [246, 35, 21, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023868",
+      "designation": "2025/26:3868",
+      "by": "Helena Vilhelmsson och Anders Karlsson",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023869",
+      "designation": "2025/26:3869",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

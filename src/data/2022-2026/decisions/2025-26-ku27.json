@@ -1,0 +1,403 @@
+{
+  "id": "2025-26-ku27",
+  "term": "2022-2026",
+  "dok_id": "HD01KU27",
+  "rm": "2025/26",
+  "beteckning": "KU27",
+  "title": "Valfrågor",
+  "committee": "KU",
+  "date": "2026-03-11",
+  "published": "2026-03-06",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen föreslår att riksdagen säger nej till 42 förslag i motioner om valfrågor. Motionerna har lämnats in under den allmänna motionstiden 2025 och handlar bland annat om valsystemet, ökat valdeltagande, rösträttsåldern, namn på valkretsar, skilda valdagar samt väljare med synnedsättning eller annan funktionsnedsättning.",
+    "Riksdagen hänvisar bland annat till tidigare ställningstagande och att det redan pågår arbete inom de områden som förslagen gäller."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Valsystemet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ökat valdeltagande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "46545bec-a18f-4cba-869c-a6648b786e1e",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [1, 88, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [20, 1, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 3, 0, 0],
+        "totals": [203, 92, 0, 54]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Fyraprocentsspärren vid val till riksdagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Skilda valdagar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Rösträtt och valbarhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Rösträttsåldern",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "75646db6-bc72-49f5-b930-751abe00e8f8",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [260, 20, 15, 54]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Namn på valkretsar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Utlandssvenskar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Röstningsförfarandet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Spärrarna vid personval",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Väljare med synnedsättning eller annan funktionsnedsättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "326c96b2-1b56-4f78-a488-bc9b59b1206a",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 89, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 0, 3, 0],
+        "totals": [181, 21, 92, 55]
+      }
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Spärrarna vid val till kommunfullmäktige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Valbarhet till region- och kommunfullmäktige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Fyllnadsval till region- och kommunfullmäktige",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Lättläst valinformation",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021094",
+      "designation": "2025/26:1094",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD021177",
+      "designation": "2025/26:1177",
+      "by": "Ulrika Heie och Mikael Larsson",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02139",
+      "designation": "2025/26:139",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD021592",
+      "designation": "2025/26:1592",
+      "by": "Jonathan Svensson",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD021619",
+      "designation": "2025/26:1619",
+      "by": "Jan Riise m.fl.",
+      "party": "MP",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD021643",
+      "designation": "2025/26:1643",
+      "by": "Charlotte Nordström",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD021679",
+      "designation": "2025/26:1679",
+      "by": "Mikael Damsgaard",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD021690",
+      "designation": "2025/26:1690",
+      "by": "Margareta Cederfelt",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD021724",
+      "designation": "2025/26:1724",
+      "by": "Crister Carlsson m.fl.",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021764",
+      "designation": "2025/26:1764",
+      "by": "Jan Ericson",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD022034",
+      "designation": "2025/26:2034",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD022063",
+      "designation": "2025/26:2063",
+      "by": "Kerstin Lundgren",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD022162",
+      "designation": "2025/26:2162",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD022331",
+      "designation": "2025/26:2331",
+      "by": "Arber Gashi",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD022540",
+      "designation": "2025/26:2540",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD022589",
+      "designation": "2025/26:2589",
+      "by": "Mattias Eriksson Falk och Roger Hedlund",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD022826",
+      "designation": "2025/26:2826",
+      "by": "Ulrika Heie",
+      "party": "C",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD023077",
+      "designation": "2025/26:3077",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD02308",
+      "designation": "2025/26:308",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [6]
+    },
+    {
+      "dok_id": "HD023087",
+      "designation": "2025/26:3087",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD023136",
+      "designation": "2025/26:3136",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD023254",
+      "designation": "2025/26:3254",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD023575",
+      "designation": "2025/26:3575",
+      "by": "Dan Hovskär",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023583",
+      "designation": "2025/26:3583",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1, 11]
+    },
+    {
+      "dok_id": "HD023634",
+      "designation": "2025/26:3634",
+      "by": "Magnus Jacobsson",
+      "party": "KD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD023721",
+      "designation": "2025/26:3721",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [2, 11, 13]
+    },
+    {
+      "dok_id": "HD02417",
+      "designation": "2025/26:417",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02518",
+      "designation": "2025/26:518",
+      "by": "Anders Alftberg",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD02577",
+      "designation": "2025/26:577",
+      "by": "Erik Hellsborn och Eric Palmqvist",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD02697",
+      "designation": "2025/26:697",
+      "by": "Malin Danielsson m.fl.",
+      "party": "L",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD0283",
+      "designation": "2025/26:83",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD0299",
+      "designation": "2025/26:99",
+      "by": "Josef Fransson",
+      "party": "SD",
+      "points": [5]
+    }
+  ]
+}

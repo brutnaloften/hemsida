@@ -1,0 +1,532 @@
+{
+  "id": "2023-24-sku13",
+  "term": "2022-2026",
+  "dok_id": "HB01SkU13",
+  "rm": "2023/24",
+  "beteckning": "SkU13",
+  "title": "Punktskatt och tull",
+  "committee": "SkU",
+  "date": "2024-04-18",
+  "published": "2024-04-09",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 90 förslag om punktskatter och tullfrågor. Motionerna har inkommit under den allmänna motionstiden 2023 och handlar bland annat om skatterna på el, bränsle, fordon, kemikalier, alkohol, tobak och flygresor. Förslagen handlar också om Tullverkets befogenheter och verksamhet.",
+    "Att riksdagen avslog motionerna beror bland annat på pågående arbete och att utskottet redan tagit ställning i vissa frågor."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Energiskatt m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Skatt på drivmedel m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fe133d8f-88db-4f3e-8a33-03e6b17b2dbd",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [63, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [19, 0, 0, 5],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [259, 21, 14, 55]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Fordonsskatt m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Vägskatt m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2f05a7f3-d7f4-4031-9332-87912f64383e",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [0, 0, 63, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 19, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [211, 19, 64, 55]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Trängselskatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "38e41584-0cc9-4d11-bba8-e7a2b0469bdc",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [0, 0, 63, 9],
+          "M": [57, 0, 0, 11],
+          "V": [19, 0, 0, 5],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 1, 0],
+        "totals": [195, 14, 85, 55]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Flygets beskattning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Skatt på kemikalier",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "6d42d08a-6fd0-49d9-98ea-ba405ba4a0fc",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [90, 0, 0, 16],
+          "SD": [0, 63, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 0, 0, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [230, 64, 0, 55]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Skatt på alkohol och tobak m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Övriga punktskatter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Tullverkets befogenheter och verksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Betalning av tull och importskatter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB021109",
+      "designation": "2023/24:1109",
+      "by": "Ida Drougge",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB021136",
+      "designation": "2023/24:1136",
+      "by": "Oliver Rosengren",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB02118",
+      "designation": "2023/24:118",
+      "by": "Eric Palmqvist m.fl.",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB02129",
+      "designation": "2023/24:129",
+      "by": "Eric Palmqvist",
+      "party": "SD",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB021296",
+      "designation": "2023/24:1296",
+      "by": "Malin Larsson och Peter Hedberg",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB021340",
+      "designation": "2023/24:1340",
+      "by": "Magnus Resare och Mats Green",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB021381",
+      "designation": "2023/24:1381",
+      "by": "Camilla Rinaldo Miller och Magnus Jacobsson",
+      "party": "KD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB021519",
+      "designation": "2023/24:1519",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [1, 2, 5]
+    },
+    {
+      "dok_id": "HB021527",
+      "designation": "2023/24:1527",
+      "by": "Linus Lakso m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB021632",
+      "designation": "2023/24:1632",
+      "by": "Christofer Bergenblock och Anders Ådahl",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB021633",
+      "designation": "2023/24:1633",
+      "by": "Rickard Nordin och Niels Paarup-Petersen",
+      "party": "C",
+      "points": [1, 7, 11]
+    },
+    {
+      "dok_id": "HB021653",
+      "designation": "2023/24:1653",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021654",
+      "designation": "2023/24:1654",
+      "by": "Per Söderlund m.fl.",
+      "party": "SD",
+      "points": [10, 11]
+    },
+    {
+      "dok_id": "HB021655",
+      "designation": "2023/24:1655",
+      "by": "Per Söderlund m.fl.",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB021656",
+      "designation": "2023/24:1656",
+      "by": "Per Söderlund m.fl.",
+      "party": "SD",
+      "points": [1, 3, 5, 6, 7]
+    },
+    {
+      "dok_id": "HB02167",
+      "designation": "2023/24:167",
+      "by": "Jörgen Grubb och Patrik Jönsson",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB021743",
+      "designation": "2023/24:1743",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB021778",
+      "designation": "2023/24:1778",
+      "by": "Elisabeth Thand Ringqvist och Anders W Jonsson",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB021853",
+      "designation": "2023/24:1853",
+      "by": "Isak From och Heléne Björklund",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB021862",
+      "designation": "2023/24:1862",
+      "by": "Joakim Järrebring och Petter Löberg",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB021899",
+      "designation": "2023/24:1899",
+      "by": "Mats Wiking och Magnus Manhammar",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022042",
+      "designation": "2023/24:2042",
+      "by": "Sanna Backeskog",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022202",
+      "designation": "2023/24:2202",
+      "by": "Maria Stockhaus",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB022238",
+      "designation": "2023/24:2238",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022252",
+      "designation": "2023/24:2252",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022315",
+      "designation": "2023/24:2315",
+      "by": "Alexandra Anstrell",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB022321",
+      "designation": "2023/24:2321",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [4, 6]
+    },
+    {
+      "dok_id": "HB022346",
+      "designation": "2023/24:2346",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [4]
+    },
+    {
+      "dok_id": "HB022434",
+      "designation": "2023/24:2434",
+      "by": "Larry Söder",
+      "party": "KD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB022453",
+      "designation": "2023/24:2453",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 2, 3, 5]
+    },
+    {
+      "dok_id": "HB022458",
+      "designation": "2023/24:2458",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HB022465",
+      "designation": "2023/24:2465",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [2, 5]
+    },
+    {
+      "dok_id": "HB022484",
+      "designation": "2023/24:2484",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB022576",
+      "designation": "2023/24:2576",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB02373",
+      "designation": "2023/24:373",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02376",
+      "designation": "2023/24:376",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [7, 9]
+    },
+    {
+      "dok_id": "HB02399",
+      "designation": "2023/24:399",
+      "by": "Jimmy Ståhl m.fl.",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02414",
+      "designation": "2023/24:414",
+      "by": "Thomas Morell m.fl.",
+      "party": "SD",
+      "points": [3, 4]
+    },
+    {
+      "dok_id": "HB02443",
+      "designation": "2023/24:443",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [4, 8]
+    },
+    {
+      "dok_id": "HB02514",
+      "designation": "2023/24:514",
+      "by": "Lars Püss",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02515",
+      "designation": "2023/24:515",
+      "by": "Kristina Axén Olin m.fl.",
+      "party": "M",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB02603",
+      "designation": "2023/24:603",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB02605",
+      "designation": "2023/24:605",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB02606",
+      "designation": "2023/24:606",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02645",
+      "designation": "2023/24:645",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HB0269",
+      "designation": "2023/24:69",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [7]
+    },
+    {
+      "dok_id": "HB0270",
+      "designation": "2023/24:70",
+      "by": "Nima Gholam Ali Pour",
+      "party": "SD",
+      "points": [6]
+    },
+    {
+      "dok_id": "HB02933",
+      "designation": "2023/24:933",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [10]
+    },
+    {
+      "dok_id": "HB02991",
+      "designation": "2023/24:991",
+      "by": "Andrea Andersson Tay m.fl.",
+      "party": "V",
+      "points": [9]
+    },
+    {
+      "dok_id": "HB02996",
+      "designation": "2023/24:996",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1, 2, 5]
+    },
+    {
+      "dok_id": "HB02997",
+      "designation": "2023/24:997",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [8]
+    }
+  ]
+}

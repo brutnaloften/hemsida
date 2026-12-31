@@ -1,0 +1,98 @@
+{
+  "id": "2022-23-juu25",
+  "term": "2022-2026",
+  "dok_id": "HA01JuU25",
+  "rm": "2022/23",
+  "beteckning": "JuU25",
+  "title": "Genomförande av ändringarna i vapendirektivet",
+  "committee": "JuU",
+  "date": "2023-06-07",
+  "published": "2023-06-01",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändringar i svensk vapenlagstiftning. Ändringarna bedöms nödvändiga för att införa det så kallade ändringsdirektivet till EU:s vapendirektiv i svensk lag.",
+    "Lagändringarna börjar gälla den 1 juli 2023 och innebär bland annat att",
+    "kraven på märkning utökas samtidigt som det införs en möjlighet att göra undantag från märkningskraven för historiskt värdefulla vapen",
+    "vapenmagasin som rymmer många patroner och som kan kombineras med vissa halvautomatiska skjutvapen regleras",
+    "vapenmäklare, det vill säga verksamhet som kopplar ihop köpare och säljare av vapen, regleras på motsvarande sätt som vapenhandlare",
+    "vapenhandlare och vapenmäklare ska rapportera om ett köp eller försök till köp av ammunition väckt misstankar, exempelvis på grund av omfattningen",
+    "kraven på registrering utökas."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03102",
+      "designation": "2022/23:102",
+      "title": "Genomförande av ändringarna i vapendirektivet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:371",
+      "title": "Lag (2023:371) om ändring i lagen (1992:1300) om krigsmateriel",
+      "base_sfs": "1992:1300",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:372",
+      "title": "Lag (2023:372) om ändring i vapenlagen (1996:67)",
+      "base_sfs": "1996:67",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:373",
+      "title": "Lag (2023:373) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:374",
+      "title": "Lag (2023:374) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "base_sfs": "2010:1011",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Genomförande av ändringarna i vapendirektivet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Genomförande på miniminivå",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3c513bb3-9ce0-46cd-8d7c-fdfaf7beda87",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [284, 21, 0, 44]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022379",
+      "designation": "2022/23:2379",
+      "by": "Ulrika Liljeberg m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

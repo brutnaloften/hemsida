@@ -1,0 +1,259 @@
+{
+  "id": "2025-26-cu16",
+  "term": "2022-2026",
+  "dok_id": "HD01CU16",
+  "rm": "2025/26",
+  "beteckning": "CU16",
+  "title": "Associationsrätt",
+  "committee": "CU",
+  "date": "2026-03-12",
+  "published": "2026-03-06",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 22 förslag om associationsrätt. Förslagen har lämnats in under den allmänna motionstiden 2025 och rör bland annat bokföringslagen, stiftelselagen, krav på aktiekapital, näringsförbud och företags rapportering om hållbarhet och mångfald.",
+    "Riksdagen hänvisar bland annat till att arbete redan pågår i frågor som förslagen berör."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Bokföringslagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Stiftelselagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "143e701c-f593-44bf-a561-ed397ee0dcf4",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [62, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [0, 15, 0, 7],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [272, 17, 0, 60]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Krav på aktiekapital",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2cff1619-6109-4e0c-8cd9-b0b0ce656e87",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [62, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [15, 0, 0, 7],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [4, 1, 0, 0],
+        "totals": [197, 92, 0, 60]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Avveckling av aktiebolag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Revisionsplikt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Bolagsverkets brottsförebyggande roll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Näringsförbud",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f3329591-154c-47a8-9596-c9fdd3fbf55d",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 91, 15],
+          "SD": [62, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [15, 0, 0, 7],
+          "C": [0, 21, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [13, 0, 0, 5],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [4, 0, 1, 0],
+        "totals": [176, 21, 92, 60]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Företags rapportering om hållbarhet och mångfald",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d405e45e-844b-4ef0-bf28-abd4c2c74d99",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [91, 0, 0, 15],
+          "SD": [62, 0, 0, 9],
+          "M": [58, 0, 0, 10],
+          "V": [15, 0, 0, 7],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [274, 15, 0, 60]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Företagsform som förenar vinst med samhällsnytta",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Ett enhetligt regelsystem för alla bolagsformer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD02177",
+      "designation": "2025/26:177",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD022399",
+      "designation": "2025/26:2399",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [10]
+    },
+    {
+      "dok_id": "HD022730",
+      "designation": "2025/26:2730",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD022831",
+      "designation": "2025/26:2831",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023194",
+      "designation": "2025/26:3194",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD023422",
+      "designation": "2025/26:3422",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD023553",
+      "designation": "2025/26:3553",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [3, 5, 6]
+    },
+    {
+      "dok_id": "HD023559",
+      "designation": "2025/26:3559",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [3, 5, 6, 7]
+    },
+    {
+      "dok_id": "HD023586",
+      "designation": "2025/26:3586",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [3, 5, 7]
+    },
+    {
+      "dok_id": "HD023590",
+      "designation": "2025/26:3590",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [5, 7]
+    },
+    {
+      "dok_id": "HD023648",
+      "designation": "2025/26:3648",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [3, 5, 6, 7]
+    },
+    {
+      "dok_id": "HD023658",
+      "designation": "2025/26:3658",
+      "by": "Magnus Berntsson",
+      "party": "KD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HD02419",
+      "designation": "2025/26:419",
+      "by": "Niels Paarup-Petersen",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD02732",
+      "designation": "2025/26:732",
+      "by": "Lili André",
+      "party": "KD",
+      "points": [4]
+    }
+  ]
+}

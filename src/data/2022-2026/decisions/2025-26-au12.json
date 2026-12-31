@@ -1,0 +1,518 @@
+{
+  "id": "2025-26-au12",
+  "term": "2022-2026",
+  "dok_id": "HD01AU12",
+  "rm": "2025/26",
+  "beteckning": "AU12",
+  "title": "Arbetsmiljö",
+  "committee": "AU",
+  "date": "2026-04-15",
+  "published": "2026-03-31",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 108 förslag i motioner om arbetsmiljö från den allmänna motionstiden 2025. Förslagen handlar bland annat om arbetsgivarens arbetsmiljöansvar, skyddsombud och skyddskommittéer, arbetslivskriminalitet och Arbetsmiljöverket.",
+    "Riksdagen hänvisar bland annat till pågående arbete och till parternas ansvar på den svenska arbetsmarknaden."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Kriskommission mot dödsolyckor i arbetslivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppdrag till Statens haverikommission",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utvidgat rådighetsansvar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Övrigt om arbetsgivarens arbetsmiljöansvar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b3abb051-149b-4d7c-887f-f75757257148",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 90, 16],
+          "SD": [61, 0, 0, 9],
+          "M": [56, 0, 0, 10],
+          "V": [0, 0, 18, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 0, 3, 2],
+        "totals": [164, 20, 111, 54]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Lokala skyddsombud och skyddskommittér",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Tillträdesrätt för regionala skyddsombud",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "04cdf722-b6e9-4450-a58a-21a3617be0e5",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 9],
+          "M": [56, 0, 0, 10],
+          "V": [0, 18, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 3, 0, 2],
+        "totals": [169, 112, 15, 53]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Våld, hot och kränkande särbehandling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Utvärdering av den nationella strategin mot arbetslivskriminalitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "16b7083b-082d-47f0-ac6c-2c1e2e4e1bc6",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 9],
+          "M": [56, 0, 0, 10],
+          "V": [0, 18, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 3, 0, 2],
+        "totals": [184, 112, 0, 53]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Övrigt om arbetslivskriminalitet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Arbetsmiljöbrott",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Arbetsmiljöverket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Sanktionsavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "bd6d862a-329d-4e06-91ec-bbcb430ddb5a",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 91, 0, 15],
+          "SD": [61, 0, 0, 9],
+          "M": [56, 0, 0, 10],
+          "V": [18, 0, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 3, 0, 2],
+        "totals": [202, 94, 0, 53]
+      }
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Förtydligande om företagshälsovården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Övrigt om företagshälsovården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Stöd för återgång i arbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Arbetskläder",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Kemiska riskkällor och luftföroreningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Distansarbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 19,
+      "rubrik": "Barnarbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HD021096",
+      "designation": "2025/26:1096",
+      "by": "Anna Lasses",
+      "party": "C",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021136",
+      "designation": "2025/26:1136",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [18]
+    },
+    {
+      "dok_id": "HD021147",
+      "designation": "2025/26:1147",
+      "by": "Mirja Räihä m.fl.",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD021148",
+      "designation": "2025/26:1148",
+      "by": "Mirja Räihä m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021150",
+      "designation": "2025/26:1150",
+      "by": "Marie Olsson",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD021151",
+      "designation": "2025/26:1151",
+      "by": "Marie Olsson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD021430",
+      "designation": "2025/26:1430",
+      "by": "Johan Andersson m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021502",
+      "designation": "2025/26:1502",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [11]
+    },
+    {
+      "dok_id": "HD021575",
+      "designation": "2025/26:1575",
+      "by": "Marianne Fundahn m.fl.",
+      "party": "S",
+      "points": [5]
+    },
+    {
+      "dok_id": "HD021591",
+      "designation": "2025/26:1591",
+      "by": "Lina Nordquist och Helena Gellerman",
+      "party": "L",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD021614",
+      "designation": "2025/26:1614",
+      "by": "Helén Pettersson och Åsa Karlsson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02171",
+      "designation": "2025/26:171",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD02181",
+      "designation": "2025/26:181",
+      "by": "Victoria Tiblom",
+      "party": "SD",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD021822",
+      "designation": "2025/26:1822",
+      "by": "Anna Vikström m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD021884",
+      "designation": "2025/26:1884",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD021887",
+      "designation": "2025/26:1887",
+      "by": "Magnus Manhammar",
+      "party": "S",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD021960",
+      "designation": "2025/26:1960",
+      "by": "Mattias Vepsä och Mathias Tegnér",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD022349",
+      "designation": "2025/26:2349",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD022371",
+      "designation": "2025/26:2371",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [1, 3, 4, 5, 6, 7, 10, 13, 14, 17]
+    },
+    {
+      "dok_id": "HD022657",
+      "designation": "2025/26:2657",
+      "by": "Lina Nordquist och Gulan Avci",
+      "party": "L",
+      "points": [4, 14]
+    },
+    {
+      "dok_id": "HD022665",
+      "designation": "2025/26:2665",
+      "by": "Patrik Karlson",
+      "party": "L",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD022737",
+      "designation": "2025/26:2737",
+      "by": "Leif Nysmed och Lars Mejern Larsson",
+      "party": "S",
+      "points": [6, 11]
+    },
+    {
+      "dok_id": "HD022778",
+      "designation": "2025/26:2778",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD022779",
+      "designation": "2025/26:2779",
+      "by": "Isabell Mixter m.fl.",
+      "party": "V",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD022790",
+      "designation": "2025/26:2790",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [19]
+    },
+    {
+      "dok_id": "HD022993",
+      "designation": "2025/26:2993",
+      "by": "Marléne Lund Kopparklint och Sten Bergheden",
+      "party": "M",
+      "points": [4]
+    },
+    {
+      "dok_id": "HD02307",
+      "designation": "2025/26:307",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [8, 9]
+    },
+    {
+      "dok_id": "HD023161",
+      "designation": "2025/26:3161",
+      "by": "Ann-Charlotte Hammar Johnsson",
+      "party": "M",
+      "points": [9]
+    },
+    {
+      "dok_id": "HD023185",
+      "designation": "2025/26:3185",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [18]
+    },
+    {
+      "dok_id": "HD023191",
+      "designation": "2025/26:3191",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [4, 18]
+    },
+    {
+      "dok_id": "HD023422",
+      "designation": "2025/26:3422",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [18]
+    },
+    {
+      "dok_id": "HD023460",
+      "designation": "2025/26:3460",
+      "by": "Johan Andersson",
+      "party": "S",
+      "points": [12]
+    },
+    {
+      "dok_id": "HD023544",
+      "designation": "2025/26:3544",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD023586",
+      "designation": "2025/26:3586",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [9, 12]
+    },
+    {
+      "dok_id": "HD023590",
+      "designation": "2025/26:3590",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17]
+    },
+    {
+      "dok_id": "HD023591",
+      "designation": "2025/26:3591",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023645",
+      "designation": "2025/26:3645",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD023650",
+      "designation": "2025/26:3650",
+      "by": "Joakim Järrebring m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HD02377",
+      "designation": "2025/26:377",
+      "by": "Michael Rubbestad",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HD023771",
+      "designation": "2025/26:3771",
+      "by": "Malte Tängmark Roos m.fl.",
+      "party": "MP",
+      "points": [15]
+    },
+    {
+      "dok_id": "HD02495",
+      "designation": "2025/26:495",
+      "by": "Jamal El-Haj",
+      "party": null,
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02502",
+      "designation": "2025/26:502",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [6, 9]
+    }
+  ]
+}

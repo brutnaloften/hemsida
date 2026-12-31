@@ -1,0 +1,144 @@
+{
+  "id": "2023-24-ku2",
+  "term": "2022-2026",
+  "dok_id": "HB01KU2",
+  "rm": "2023/24",
+  "beteckning": "KU2",
+  "title": "Effektiv ekonomistyrning i kommuner och regioner",
+  "committee": "KU",
+  "date": "2023-10-25",
+  "published": "2023-10-19",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändringar i kommunallagen, lagen om kommunal bokföring och redovisning samt lagen om finansiell samordning av rehabiliteringsinsatser.",
+    "Lagändringarna innebär att de resultatutjämningsreserver som regleras i kommunallagen ska ersättas med resultatreserver. Införandet av resultatreserver innebär att kommuner och regioner ges större möjligheter att planera sitt sparande i syfte att nå en god ekonomisk hushållning. Vidare ska även budgeten innehålla en redogörelse för ekonomin i de kommunala koncernföretagen och revisionsberättelserna ska hållas tillgängliga för allmänheten på kommunens eller regionens webbplats. Kravet på att besluta om särskilda riktlinjer för pensionsmedelsförvaltningen tas bort.",
+    "Syftet med lagändringarna är att främja en effektiv ekonomistyrning i kommuner och regioner.",
+    "Lagändringarna ska börja gälla den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA03119",
+      "designation": "2022/23:119",
+      "title": "Effektiv ekonomistyrning i kommuner och regioner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:642",
+      "title": "Lag (2023:642) om ändring i kommunallagen (2017:725)",
+      "base_sfs": "2017:725",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:643",
+      "title": "Lag (2023:643) om ändring i lagen (2018:597) om kommunal bokföring och redovisning",
+      "base_sfs": "2018:597",
+      "in_force": "2024-01-01"
+    },
+    {
+      "sfs": "2023:644",
+      "title": "Lag (2023:644) om ändring i lagen (2003:1210) om finansiell samordning av rehabiliteringsinsatser",
+      "base_sfs": "2003:1210",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Garantimodell",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "10365429-ca33-4428-bcaf-604ac9e5c72e",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [172, 127, 0, 50]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "God ekonomisk hushållning och tioårsprogram, åtgärdsplan vid betydande budgetavvikelser samt vägledning och stöd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "026043b0-b0ea-47fa-beb2-b9aa74d9aff5",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [191, 107, 0, 51]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Balanskravet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "84ce3f65-4701-4624-a16d-7221d97eb2b6",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [14, 0, 0, 5],
+          "MP": [0, 13, 0, 5],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [265, 33, 0, 51]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022395",
+      "designation": "2022/23:2395",
+      "by": "Jessica Wetterling m.fl.",
+      "party": "V",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022398",
+      "designation": "2022/23:2398",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [2, 3]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "2022-23-fiu5",
+  "term": "2022-2026",
+  "dok_id": "HA01FiU5",
+  "rm": "2022/23",
+  "beteckning": "FiU5",
+  "title": "Utgiftsområde 27 Avgiften till Europeiska unionen",
+  "committee": "FiU",
+  "date": "2022-12-21",
+  "published": "2022-12-19",
+  "outcome": "adopted",
+  "summary": [
+    "Cirka 45,9 miljarder kronor i statens budget ska gå till EU-avgiften för 2023. Riksdagen sa ja till regeringens förslag. Riksdagen sa också ja till att regeringen får ingå de ekonomiska åtaganden som följer av EU-budgeten 2023.",
+    "Riksdagen sa nej till övriga förslag i motioner från allmänna motionstiden 2022/23 på området.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen om den 13 december 2022. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA031",
+      "designation": "2022/23:1",
+      "title": "Budgetpropositionen för 2023",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Statens budget inom utgiftsområde 27",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Frågor om Europeiska unionens budget",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "94faebfb-d90b-45c0-b952-96c2ce247ca1",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [89, 0, 0, 18],
+          "SD": [62, 0, 0, 11],
+          "M": [56, 0, 0, 12],
+          "V": [17, 0, 0, 7],
+          "C": [0, 19, 0, 5],
+          "KD": [15, 0, 0, 4],
+          "MP": [13, 0, 0, 5],
+          "L": [10, 0, 0, 6]
+        },
+        "totals": [262, 19, 0, 68]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA021121",
+      "designation": "2022/23:1121",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022192",
+      "designation": "2022/23:2192",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02536",
+      "designation": "2022/23:536",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02849",
+      "designation": "2022/23:849",
+      "by": "Kerstin Lundgren m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

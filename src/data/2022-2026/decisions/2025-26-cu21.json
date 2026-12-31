@@ -1,0 +1,108 @@
+{
+  "id": "2025-26-cu21",
+  "term": "2022-2026",
+  "dok_id": "HD01CU21",
+  "rm": "2025/26",
+  "beteckning": "CU21",
+  "title": "Elektronisk inlämning av bouppteckningar",
+  "committee": "CU",
+  "date": "2026-03-11",
+  "published": "2026-02-27",
+  "outcome": "adopted",
+  "summary": [
+    "Det ska bli möjligt att lämna in bouppteckningar och dödsboanmälningar till Skatteverket i elektronisk form. Riksdagen sa ja till regeringens förslag.",
+    "När någon dör ska som huvudregel en bouppteckning, det vill säga en förteckning över den avlidnes tillgångar och skulder, upprättas och registreras hos Skatteverket. Dessa ska vara möjliga att lämna in i elektronisk form. Möjligheten att lämna in handlingarna i pappersform kommer att finnas kvar för den som inte vill eller kan använda sig av den digitala tjänsten.",
+    "Även kravet på att lämna in bestyrkta kopior av bouppteckningen ska tas bort. Dessutom ska de gode män som förrättar bouppteckningen i stället benämnas förrättningspersoner.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0346",
+      "designation": "2025/26:46",
+      "title": "Elektronisk inlämning av bouppteckningar",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:251",
+      "title": "Lag (2026:251) om ändring i ärvdabalken",
+      "base_sfs": "1958:637",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Riksdagens tillkännagivande om kvalitetssäkring i vårdnadsutredningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "62FBD172-047F-402B-B878-F5BA1A07005B",
+        "about": "reasoning",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 89, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [18, 0, 0, 4],
+          "C": [11, 0, 10, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 2, 0],
+        "totals": [178, 90, 27, 54]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Riksdagens tillkännagivande om digital bekräftelse av föräldraskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "055c92e2-ebb4-41b5-8740-52119aa63acc",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [89, 0, 0, 17],
+          "SD": [62, 0, 0, 9],
+          "M": [56, 0, 0, 12],
+          "V": [17, 1, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [3, 2, 0, 0],
+        "totals": [271, 24, 0, 54]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023188",
+      "designation": "2025/26:3188",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD023848",
+      "designation": "2025/26:3848",
+      "by": "Martina Johansson m.fl.",
+      "party": "C",
+      "points": [2, 3]
+    }
+  ]
+}

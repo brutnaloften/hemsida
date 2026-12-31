@@ -1,0 +1,311 @@
+{
+  "id": "2025-26-sfu12",
+  "term": "2022-2026",
+  "dok_id": "HD01SfU12",
+  "rm": "2025/26",
+  "beteckning": "SfU12",
+  "title": "Nya regler för arbetskraftsinvandring",
+  "committee": "SfU",
+  "date": "2026-03-18",
+  "published": "2026-03-11",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens lagförslag där villkoren för arbetskraftsinvandring skärps, samtidigt som invandring av högkvalificerad arbetskraft främjas.",
+    "Bland annat införs det ett krav på heltäckande sjukförsäkring och ett lönekrav som villkor för arbetskraftsinvandring. Vissa yrkesgrupper ska kunna undantas från lönekravet medan andra yrkesgrupper ska kunna uteslutas från möjligheten att beviljas arbetstillstånd. Arbetstillstånd ska få vägras om arbetsgivaren har dömts eller är misstänkt för vissa brott eller har blivit påförd vissa sanktioner.",
+    "Lagändringarna innebär även att två nya brott, exploatering av utländsk arbetskraft och handel med arbetstillstånd, införs. Samtidigt höjs den särskilda avgiften för den som har en utlänning anställd som inte har rätt att vistas eller arbeta i Sverige.",
+    "Vidare förlängs tillståndstiden för så kallade EU-blåkort och för säsongsarbete. Dessutom utökas möjligheterna för vissa högkvalificerade utlänningar att ansöka om uppehållstillstånd inifrån Sverige.",
+    "Lagändringarna börjar gälla den 1 juni 2026 med vissa övergångsbestämmelser."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0387",
+      "designation": "2025/26:87",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:295",
+      "title": "Lag (2026:295) om ändring i utlänningslagen (2005:716)",
+      "base_sfs": "2005:716",
+      "in_force": "2026-06-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ett nytt lönekrav för arbetstillstånd",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "62f3ded2-7772-4167-aadd-69d8d68a7e74",
+        "about": "decision",
+        "against": ["V", "C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 15, 0, 7],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [2, 3, 0, 0],
+        "totals": [244, 55, 0, 50]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Rätten att föreskriva om undantag från lönekravet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Rätten att föreskriva om yrkesgrupper",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Ett nytt lönekrav för tillstånd för företagsintern förflyttning respektive säsongsarbete",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Förlängd tillståndstid för säsongsarbete",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Lagförslagen i övrigt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Arbetsmarknadsprövning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "af2a911d-96ed-45f2-b4ab-b4a9c1f8722b",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 15, 0, 7],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [2, 3, 0, 0],
+        "totals": [187, 111, 0, 51]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Utformningen av lönekravet och undantagen från kravet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f933077f-25ee-4886-a0bd-ecbffc2ee021",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [15, 0, 0, 7],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [2, 1, 2, 0],
+        "totals": [187, 94, 18, 50]
+      }
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Kravet på sjukförsäkring för arbetstillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Tillståndstid för EU-blåkort",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Sammanlagd tillståndstid för säsongsarbete",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Försörjningskrav för dem som omfattas av internationella avtal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Regleringen av arbetskraftsinvandringen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "68c5d806-5d7a-452d-874b-1f92578fb138",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [15, 0, 0, 7],
+          "C": [0, 21, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [10, 0, 0, 6]
+        },
+        "other": [3, 0, 2, 0],
+        "totals": [260, 37, 2, 50]
+      }
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Övriga frågor om lagstiftningens utformning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD021428",
+      "designation": "2025/26:1428",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02307",
+      "designation": "2025/26:307",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023543",
+      "designation": "2025/26:3543",
+      "by": "Nils Seye Larsen m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HD023584",
+      "designation": "2025/26:3584",
+      "by": "Mattias Vepsä m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023587",
+      "designation": "2025/26:3587",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD023590",
+      "designation": "2025/26:3590",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [7, 14]
+    },
+    {
+      "dok_id": "HD023874",
+      "designation": "2025/26:3874",
+      "by": "Ida Karkiainen m.fl.",
+      "party": "S",
+      "points": [7, 8, 9, 11]
+    },
+    {
+      "dok_id": "HD023880",
+      "designation": "2025/26:3880",
+      "by": "Tony Haddou m.fl.",
+      "party": "V",
+      "points": [1, 3, 5]
+    },
+    {
+      "dok_id": "HD023881",
+      "designation": "2025/26:3881",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [1, 3, 13]
+    },
+    {
+      "dok_id": "HD023885",
+      "designation": "2025/26:3885",
+      "by": "Annika Hirvonen m.fl.",
+      "party": "MP",
+      "points": [1, 2, 3, 4, 8, 9, 10, 12]
+    },
+    {
+      "dok_id": "HD023890",
+      "designation": "2025/26:3890",
+      "by": "Lorena Delgado Varas och Daniel Riazat",
+      "party": null,
+      "points": [1, 3, 14]
+    },
+    {
+      "dok_id": "HD02449",
+      "designation": "2025/26:449",
+      "by": "Serkan Köse",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02675",
+      "designation": "2025/26:675",
+      "by": "Leif Nysmed och Lars Mejern Larsson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02676",
+      "designation": "2025/26:676",
+      "by": "Leif Nysmed och Lars Mejern Larsson",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HD02781",
+      "designation": "2025/26:781",
+      "by": "Helén Pettersson och Åsa Karlsson",
+      "party": "S",
+      "points": [8]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "2025-26-fiu36",
+  "term": "2022-2026",
+  "dok_id": "HD01FiU36",
+  "rm": "2025/26",
+  "beteckning": "FiU36",
+  "title": "Utveckling av makrotillsynsområdet",
+  "committee": "FiU",
+  "date": "2026-03-04",
+  "published": "2026-03-03",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som handlar om förändrade amorteringskrav och bolånetak.",
+    "Förslagen innebär bland annat att bolånetaket höjs från 85 till 90 procent av bostadens marknadsvärde vid köp av en ny bostad, medan möjligheten att utöka sitt bolån med ett så kallat tilläggslån begränsas till 80 procent av bostadens marknadsvärde. Tilläggslån kan exempelvis användas för att renovera bostaden.",
+    "Enligt förslagen ska även det så kallade skärpta amorteringskravet tas bort, det vill säga kravet på ytterligare amortering med minst 1 procent om låntagarens samlade bostadslån överstiger 4,5 gånger bruttoårsinkomsten. Det ursprungliga amorteringskravet som styrs av belåningsgraden blir kvar.",
+    "Förslagen innebär också att en ny lag om begränsning av bostadskrediter ersätter Finansinspektionens föreskrifter och allmänna råd om amorteringskrav och bolånetak.",
+    "Syftet med förslagen är bland annat att minska trösklarna på bostadsmarknaden och att fler ska kunna äga sin bostad.",
+    "Den nya lagen och lagändringarna börjar gälla den 1 april 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03119",
+      "designation": "2025/26:119",
+      "title": "Utveckling av makrotillsynsområdet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:226",
+      "title": "Lag (2026:226) om begränsning av bostadskrediter",
+      "base_sfs": "2026:226",
+      "in_force": "2026-04-01"
+    },
+    {
+      "sfs": "2026:227",
+      "title": "Lag (2026:227) om ändring i lagen (2004:297) om bank- och finansieringsrörelse",
+      "base_sfs": "2004:297",
+      "in_force": "2026-04-01"
+    },
+    {
+      "sfs": "2026:228",
+      "title": "Lag (2026:228) om ändring i lagen (2014:966) om kapitalbuffertar",
+      "base_sfs": "2014:966",
+      "in_force": "2026-04-01"
+    },
+    {
+      "sfs": "2026:229",
+      "title": "Lag (2026:229) om ändring i lagen (2016:1024) om verksamhet med bostadskrediter",
+      "base_sfs": "2016:1024",
+      "in_force": "2026-04-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Utveckling av makrotillsynsområdet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utvärdering av åtgärderna",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9919ba3d-ee67-4fbf-bb70-1d5da3eb5a94",
+        "about": "decision",
+        "against": ["S", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 19, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 2, 1],
+        "totals": [173, 128, 2, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023911",
+      "designation": "2025/26:3911",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

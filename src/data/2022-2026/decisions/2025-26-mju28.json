@@ -1,0 +1,114 @@
+{
+  "id": "2025-26-mju28",
+  "term": "2022-2026",
+  "dok_id": "HD01MJU28",
+  "rm": "2025/26",
+  "beteckning": "MJU28",
+  "title": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+  "committee": "MJU",
+  "date": "2026-06-16",
+  "published": "2026-06-09",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om ändringar i miljöbalken. Ändringarna innebär i huvudsak att skogs- och markägare ska ha rätt till ersättning när bestämmelser om skydd för djur och växter leder till begränsningar i deras markanvändning. Lagändringarna syftar till att stärka äganderätten av skog och mark, samtidigt som incitamenten för skydd av arter kan öka.",
+    "Ändringarna innebär även att det ska finnas möjlighet för staten att kräva tillbaka utbetald ersättning om begränsningen på grund av artskyddet inte längre består. Ett sådant beslut om återbetalning behöver dock vara skäligt i förhållande till den enskilde fastighetsägaren och bedömas utifrån omständigheterna i det enskilda fallet.",
+    "Lagändringarna börjar gälla den dag som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03230",
+      "designation": "2025/26:230",
+      "title": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1385",
+      "title": "Lag (2026:1385) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Återbetalning av utbetald ersättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "164e8ad3-eb9a-4779-b3bd-6db79c78a00e",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 0, 3, 1],
+        "totals": [319, 24, 3, 3]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Förhållandet till EU:s statsstödsregler samt tidpunkten för ikraftträdande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Finansiering av ersättning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "ec52ca21-2243-485a-9ff1-6a1ebd4980d6",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [304, 42, 0, 3]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024113",
+      "designation": "2025/26:4113",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HD024117",
+      "designation": "2025/26:4117",
+      "by": "Rebecka Le Moine m.fl.",
+      "party": "MP",
+      "points": [3, 4]
+    }
+  ]
+}

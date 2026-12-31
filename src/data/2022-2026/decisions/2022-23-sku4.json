@@ -1,0 +1,177 @@
+{
+  "id": "2022-23-sku4",
+  "term": "2022-2026",
+  "dok_id": "HA01SkU4",
+  "rm": "2022/23",
+  "beteckning": "SkU4",
+  "title": "Stärkt system för samordningsnummer",
+  "committee": "SkU",
+  "date": "2022-11-30",
+  "published": "2022-11-24",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen ställer sig bakom förslaget till en ny lag om samordningsnummer och även till ändringar i bland annat folkbokföringslagen och folkbokföringsdatabaslagen. Syftet är att stärka systemet för samordningsnummer genom att till exempel öka kraven på de identitetskontroller som görs innan man ger ett samordningsnummer till en person.",
+    "Ett samordningsnummer är en identitetsbeteckning för personer som inte är eller har varit folkbokförda i Sverige, men som ändå har behov av att ha kontakt med svenska myndigheter eller andra delar av samhället. Personer som folkbokförs i Sverige tilldelas i stället ett personnummer.",
+    "Samordningsnummer delas upp i olika nivåer beroende vilken identitetskontroll som gjorts innan. Idag finns det två nivåer. Med den nya lagen ska ett samordningsnummer kunna ges i tre olika nivåer. För att få den högsta nivån ska personen kunna styrka sin identitet med giltiga identitetshandlingar och även personligen infinna sig på plats vid ansökningstillfället. Identitetshandlingarna ska även kunna begäras in för kontroll av de biometriska uppgifter som finns lagrade i dessa handlingar.",
+    "Förslaget innebär också att Skatteverket tar över ansvaret för bland annat identitetskontroller när ett samordningsnummer ska tilldelas en person. Andra myndigheter ska underrätta Skatteverket om det kan antas att en uppgift är felaktig i folkbokföringsdatabasen när det gäller personer med samordningsnummer.",
+    "Förslaget innehåller även en begränsning av det undantag från folkbokföring som gäller för personer som är lokalanställda vid utländska ambassader eller konsulat i Sverige.",
+    "Riksdagen sa ja till regeringens förslag.",
+    "Lagändringarna som gäller lokalanställda vid ambassader och konsulat ska börja gälla den 1 januari 2023 och övriga den 1 september 2023."
+  ],
+  "proposals": [
+    {
+      "dok_id": "H903276",
+      "designation": "2021/22:276",
+      "title": "Stärkt system för samordningsnummer",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2022:1697",
+      "title": "Lag (2022:1697) om samordningsnummer",
+      "base_sfs": "2022:1697",
+      "in_force": "2023-09-01"
+    },
+    {
+      "sfs": "2022:1698",
+      "title": "Lag (2022:1698) om ändring i folkbokföringslagen (1991:481)",
+      "base_sfs": "1991:481",
+      "in_force": "2023-01-01"
+    },
+    {
+      "sfs": "2022:1699",
+      "title": "Lag (2022:1699) om ändring i lagen (1998:527) om det statliga personadressregistret",
+      "base_sfs": "1998:527",
+      "in_force": "2023-09-01"
+    },
+    {
+      "sfs": "2022:1700",
+      "title": "Lag (2022:1700) om ändring i lagen (2001:182) om behandling av personuppgifter i Skatteverkets folkbokföringsverksamhet",
+      "base_sfs": "2001:182",
+      "in_force": "2023-09-01"
+    },
+    {
+      "sfs": "2022:1701",
+      "title": "Lag (2022:1701) om ändring i lagen (2022:1281) om ändring i lagen (2001:182) om behandling av personuppgifter i Skatteverkets folkbokföringsverksamhet",
+      "base_sfs": "2001:182",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Stärkt system för samordningsnummer",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Sekretesskydd för biometriska uppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Tilldelning av samordningsnummer till asylsökande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2840874f-9f27-4704-bb3e-26557ff4d72a",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [62, 1, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [261, 37, 0, 51]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Sekretess i ärenden om tilldelning av samordningsnummer till asylsökande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Undantag från underrättelseskyldighet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "46703e6b-e7b5-47a9-82b8-faa20c743d82",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [19, 0, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [262, 36, 0, 51]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Lagring av biometriska data",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "57982a47-5cb3-48b5-862a-d69aec6ed041",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [21, 0, 0, 3],
+          "C": [0, 19, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [279, 19, 0, 51]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kortare tid för vilandeförklaring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA0216",
+      "designation": "2022/23:16",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [2, 3, 4, 5]
+    },
+    {
+      "dok_id": "HA0231",
+      "designation": "2022/23:31",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [2, 6, 7]
+    }
+  ]
+}

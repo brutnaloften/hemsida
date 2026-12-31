@@ -1,0 +1,137 @@
+{
+  "id": "2022-23-fiu21",
+  "term": "2022-2026",
+  "dok_id": "HA01FiU21",
+  "rm": "2022/23",
+  "beteckning": "FiU21",
+  "title": "Vårändringsbudget för 2023",
+  "committee": "FiU",
+  "date": "2023-06-20",
+  "published": "2023-06-15",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen ja till regeringens förslag i vårändringsbudgeten om ändrade utgifter för staten under 2023. Ändringar av anslag görs i 21 av de 27 utgiftsområdena i statens budget för 2023. Bland annat förlängs det tillfälliga tilläggsbidraget till barnfamiljer med bostadsbidrag till och med den 31 december 2023. Bidragets storlek ska även öka från 25 procent till 40 procent av det preliminära bostadsbidraget. Ändringarna ska träda i kraft den 1 juli 2023.",
+    "Ett annat förslag handlar om ett nytt nationellt mål för elproduktionens sammansättning år 2040. Det nya målet är 100 procent fossilfri elproduktion år 2040. Det tidigare målet var 100 procent förnybar elproduktion år 2040.",
+    "Regeringens förslag i vårändringsbudgeten innebär att statens budgetsaldo och den offentliga sektorns finansiella sparande försämras med fyra miljarder kronor. Vissa av förslagen beräknas påverka statens budget även kommande år."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0399",
+      "designation": "2022/23:99",
+      "title": "Vårändringsbudget för 2023",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:440",
+      "title": "Lag (2023:440) om ändring i lagen (2022:1857) om ändring i lagen (2022:1042) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:441",
+      "title": "Lag (2023:441) om ändring i socialförsäkringsbalken",
+      "base_sfs": "2010:110",
+      "in_force": "2023-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Vårändringsbudget för 2023",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ett nytt energipolitiskt mål",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2120995d-c5de-4949-bf3f-ab34b1e09c5f",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [153, 150, 0, 46]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ett energipolitiskt mål om kraftproduktionsutbyggnad",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8894d724-343f-4268-9486-1ed2ac949101",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [209, 94, 0, 46]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Blocköverskridande energisamtal",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5f78fd10-dbff-46df-9419-88237ece0d1e",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [0, 20, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [153, 150, 0, 46]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Justering av uppdrag för Lernia AB",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022387",
+      "designation": "2022/23:2387",
+      "by": "Magdalena Andersson m.fl.",
+      "party": "S",
+      "points": [2, 3, 4]
+    }
+  ]
+}

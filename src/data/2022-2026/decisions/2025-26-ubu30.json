@@ -1,0 +1,196 @@
+{
+  "id": "2025-26-ubu30",
+  "term": "2022-2026",
+  "dok_id": "HD01UbU30",
+  "rm": "2025/26",
+  "beteckning": "UbU30",
+  "title": "Skärpta villkor för friskolesektorn",
+  "committee": "UbU",
+  "date": "2026-08-13",
+  "published": "2026-08-12",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens lagförslag som innebär skärpta villkor för friskolesektorn. Bland annat ska ett så kallat värdeöverföringsförbud införas i tre situationer: vid nyetablering, ägandeförändring och tillsynsföreläggande. Förbudet innebär att pengarna ska stanna kvar i verksamheterna.",
+    "Vidare innebär förslaget skärpta krav på enskilda huvudmäns långsiktighet och ekonomi. Detta ska kontrolleras både vid ansökan om godkännande och vid tillsyn. Enskilda huvudmän ska i vissa fall vara skyldiga att betala tillbaka de bidrag de fått från kommuner. Endast juridiska personer ska få vara enskilda huvudmän inom skolväsendet. En enskild huvudman som avser att lägga ned en skolenhet ska anmäla det till den kommun där skolan ligger.",
+    "Skolinspektionen och kommunerna ska få utökade befogenheter i samband med tillsyn. Ett system med sanktionsavgifter ska införas, bland annat vid överträdelse av värdeöverföringsförbud. Sanktionen statliga åtgärder för rättelse ska i undantagsfall kunna användas också för fristående skolor. Då vidtar staten på huvudmannens bekostnad de åtgärder som behövs för att åstadkomma rättelse om huvudmannen inte har följt ett föreläggande och missförhållandet är allvarligt.",
+    "Lagändringarna börjar gälla den 1 juli 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03292",
+      "designation": "2025/26:292",
+      "title": "Skärpta villkor för friskolesektorn",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1634",
+      "title": "Lag (2026:1634) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2027-07-01"
+    },
+    {
+      "sfs": "2026:1635",
+      "title": "Lag (2026:1635) om ändring i lagen (2022:900) om registrering av idéburna organisationer",
+      "base_sfs": "2022:900",
+      "in_force": "2027-07-01"
+    },
+    {
+      "sfs": "2026:1636",
+      "title": "Lag (2026:1636) om ändring i lagen (2026:1242) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Förbud mot vinstutdelning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8bada090-c009-495a-98d2-f967e799ba61",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [23, 0, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [199, 148, 0, 2]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Värdeöverföringsförbud utan begränsningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5adcfda5-4886-44a0-9407-f56574f9515f",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [23, 0, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [17, 1, 0, 0],
+          "L": [15, 0, 0, 1]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [215, 131, 0, 3]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Krav på återbetalning vid värdeöverföring",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Anpassad reglering för idéburna organisationer och mindre huvudmän",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Undantag från kravet på särredovisning för idéburna organisationer",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4a17c4fc-a437-4c1f-9d6e-54e7800f4360",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [1, 22, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [8, 1, 0, 0],
+        "totals": [306, 41, 0, 2]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Utvärdering av lagändringarnas konsekvenser",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "0cdce6bd-6d77-4706-b6aa-bb64ea232060",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [21, 0, 0, 0],
+          "C": [0, 23, 0, 1],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [303, 44, 0, 2]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024209",
+      "designation": "2025/26:4209",
+      "by": "Isabell Mixter m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HD024214",
+      "designation": "2025/26:4214",
+      "by": "Anders Ygeman m.fl.",
+      "party": "S",
+      "points": [2, 3, 4, 5]
+    },
+    {
+      "dok_id": "HD024215",
+      "designation": "2025/26:4215",
+      "by": "Niels Paarup-Petersen m.fl.",
+      "party": "C",
+      "points": [6, 7]
+    },
+    {
+      "dok_id": "HD024225",
+      "designation": "2025/26:4225",
+      "by": "Camilla Hansén m.fl.",
+      "party": "MP",
+      "points": [2, 5, 6, 7]
+    }
+  ]
+}

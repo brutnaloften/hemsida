@@ -1,0 +1,277 @@
+{
+  "id": "2022-23-tu7",
+  "term": "2022-2026",
+  "dok_id": "HA01TU7",
+  "rm": "2022/23",
+  "beteckning": "TU7",
+  "title": "Sjöfartsfrågor",
+  "committee": "TU",
+  "date": "2023-05-10",
+  "published": "2023-04-13",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till 65 förslag i motioner från den allmänna motionstiden 2022. Bland annat med hänvisning till pågående arbete.",
+    "Förslagen handlar exempelvis om svensk sjöfarts konkurrenskraft, Sjöfartsverkets verksamhetsform, sjöfartsavgifter, isbrytare, vissa miljöfrågor och arbetsmiljöfrågor samt fritidsbåtsfrågor."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Vissa internationella frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "En konkurrenskraftig svensk sjöfart",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "78dca2af-b011-4b95-8dba-c989f4ccbcb9",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [0, 0, 21, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [167, 94, 42, 46]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Sjöfartsverket",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Farledsavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d06156e8-c7b3-42b0-a0d3-28806de965f9",
+        "about": "decision",
+        "against": ["C", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [268, 35, 0, 46]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Lotsningsverksamhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Isbrytare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Främjande av inlands- och kustsjöfarten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3b0401fe-9ece-4964-b8c6-6e25979c34a9",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [15, 0, 0, 4],
+          "MP": [14, 0, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [281, 21, 0, 47]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Vissa frågor om hamnar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Sjöfartens miljö- och klimatpåverkan",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Arbetsmiljön på fartyg",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Färjerederiet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Fritidsbåtslivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021015",
+      "designation": "2022/23:1015",
+      "by": "Jimmy Ståhl m.fl.",
+      "party": "SD",
+      "points": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "dok_id": "HA021067",
+      "designation": "2022/23:1067",
+      "by": "Camilla Brunsberg",
+      "party": "M",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021123",
+      "designation": "2022/23:1123",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [6, 8]
+    },
+    {
+      "dok_id": "HA021174",
+      "designation": "2022/23:1174",
+      "by": "Marianne Fundahn och Per-Arne Håkansson",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021190",
+      "designation": "2022/23:1190",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA021264",
+      "designation": "2022/23:1264",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA021669",
+      "designation": "2022/23:1669",
+      "by": "Kerstin Lundgren",
+      "party": "C",
+      "points": [12]
+    },
+    {
+      "dok_id": "HA022140",
+      "designation": "2022/23:2140",
+      "by": "Gunilla Svantorp m.fl.",
+      "party": "S",
+      "points": [2, 9, 10]
+    },
+    {
+      "dok_id": "HA022144",
+      "designation": "2022/23:2144",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA022190",
+      "designation": "2022/23:2190",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02280",
+      "designation": "2022/23:280",
+      "by": "Lena Johansson",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02785",
+      "designation": "2022/23:785",
+      "by": "Johan Hultberg",
+      "party": "M",
+      "points": [9, 12]
+    },
+    {
+      "dok_id": "HA02834",
+      "designation": "2022/23:834",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [2, 5, 6, 7, 8]
+    },
+    {
+      "dok_id": "HA0284",
+      "designation": "2022/23:84",
+      "by": "Linda Westerlund Snecker m.fl.",
+      "party": "V",
+      "points": [2, 10]
+    },
+    {
+      "dok_id": "HA02853",
+      "designation": "2022/23:853",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [1, 4, 7, 9]
+    },
+    {
+      "dok_id": "HA02906",
+      "designation": "2022/23:906",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02907",
+      "designation": "2022/23:907",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [12]
+    }
+  ]
+}

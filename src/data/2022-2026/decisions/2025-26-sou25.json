@@ -1,0 +1,127 @@
+{
+  "id": "2025-26-sou25",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU25",
+  "rm": "2025/26",
+  "beteckning": "SoU25",
+  "title": "Stärkta insatser för äldre och för de som vårdar eller stöder närstående",
+  "committee": "SoU",
+  "date": "2026-05-20",
+  "published": "2026-04-24",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som innebär att den som bor i särskilt boende för äldre ska erbjudas en fast omsorgskontakt. Den som utses till fast omsorgskontakt ska vara undersköterska.",
+    "Genom äldreomsorgslyftet har över 7 000 anställda vidareutbildats till undersköterskor och specialistsköterskor under 2023. Utskottet delar regeringens bedömning att fler undersköterskor är nödvändigt för att ge äldre en sammanhållen, kontinuerlig och individanpassad omsorg.",
+    "Regeringens förslag innebär också att socialnämnden ska erbjuda en stödkontakt till den som vårdar eller stöder en närstående. Det innebär att den enskilde kan få vägledning till, eller information om hälso- och sjukvården, eller om diagnoser. Utskottet delar regeringens uppfattning att samarbetet mellan den enskilde, socialnämnden och andra aktörer därmed blir tydligare.",
+    "Vidare tydliggörs socialnämndens, vårdgivarens och hälso- och sjukvårdspersonalens ansvar att stödja barn när en förälder eller annan vuxen i hushållet blir allvarligt sjuk eller oväntat avlider. Samma ansvar ska gälla om ett barns syskon blir allvarligt sjukt.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0360",
+      "designation": "2025/26:60",
+      "title": "Stärkta insatser för äldre och för de som vårdar eller stöder närstående",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:673",
+      "title": "Lag (2026:673) om ändring i socialtjänstlagen (2025:400)",
+      "base_sfs": "2025:400",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:674",
+      "title": "Lag (2026:674) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "base_sfs": "2017:30",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:675",
+      "title": "Lag (2026:675) om ändring i patientsäkerhetslagen (2010:659)",
+      "base_sfs": "2010:659",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:676",
+      "title": "Lag (2026:676) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "base_sfs": "1993:387",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Kompetensförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9bf19904-c5fe-4d23-919e-62a541ca7863",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 4, 0, 0],
+        "totals": [218, 131, 0, 0]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stödkontakt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Moderniserat språkbruk",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "aa2ea23c-b4c0-4312-b9b1-e8425541f3c1",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [106, 0, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [307, 42, 0, 0]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023860",
+      "designation": "2025/26:3860",
+      "by": "Nadja Awad m.fl.",
+      "party": "V",
+      "points": [2, 3, 4]
+    }
+  ]
+}

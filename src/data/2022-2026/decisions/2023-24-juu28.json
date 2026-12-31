@@ -1,0 +1,118 @@
+{
+  "id": "2023-24-juu28",
+  "term": "2022-2026",
+  "dok_id": "HB01JuU28",
+  "rm": "2023/24",
+  "beteckning": "JuU28",
+  "title": "Stärkt skydd för vissa polisanställda",
+  "committee": "JuU",
+  "date": "2024-04-24",
+  "published": "2024-04-23",
+  "outcome": "adopted",
+  "summary": [
+    "Poliser som arbetar mot den organiserade brottsligheten ska i vissa situationer kunna använda en annan uppgift än sitt eget namn när de undertecknar beslut och dokumenterar åtgärder. Det kan handla om beslut och dokumentationer kring ingripanden, visitationer och beslag av vapen, narkotika och pengar. Riksdagen sade ja till regeringens förslag på ändringar i polislagen och i offentlighets- och sekretesslagen.",
+    "Polismyndigheten har flaggat för att polisanställda som arbetar mot de kriminella nätverken löper ökad risk att utsättas för hot, våld och repressalier. Även anhöriga till polisanställda riskeras att utsättas för angrepp från kriminella.",
+    "De nya lagändringarna som gör det möjligt för en polisanställd att använda en annan uppgift än sitt namn är tidsbegränsade och gäller från den 30 april 2024 till och med den 29 april 2029."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB03102",
+      "designation": "2023/24:102",
+      "title": "Stärkt skydd för vissa polisanställda",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:223",
+      "title": "Lag (2024:223) om ändring i polislagen (1984:387)",
+      "base_sfs": "1984:387",
+      "in_force": "2024-04-30"
+    },
+    {
+      "sfs": "2024:224",
+      "title": "Lag (2024:224) om ändring i polislagen (1984:387)",
+      "base_sfs": "1984:387",
+      "in_force": "2029-04-30"
+    },
+    {
+      "sfs": "2024:225",
+      "title": "Lag (2024:225) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2024-04-30"
+    },
+    {
+      "sfs": "2024:226",
+      "title": "Lag (2024:226) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2029-04-30"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b2c0c83d-c51a-4d53-ae27-ea1b79f4da7c",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [0, 21, 0, 3],
+          "C": [22, 0, 0, 2],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [285, 21, 0, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a045e38a-6673-478e-8ba2-a9f3eb0edb6e",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [63, 0, 0, 9],
+          "M": [59, 0, 0, 9],
+          "V": [10, 0, 11, 3],
+          "C": [22, 0, 0, 2],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [202, 93, 11, 43]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022848",
+      "designation": "2023/24:2848",
+      "by": "Gudrun Nordborg m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022850",
+      "designation": "2023/24:2850",
+      "by": "Ardalan Shekarabi m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

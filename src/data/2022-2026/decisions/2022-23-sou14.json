@@ -1,0 +1,602 @@
+{
+  "id": "2022-23-sou14",
+  "term": "2022-2026",
+  "dok_id": "HA01SoU14",
+  "rm": "2022/23",
+  "beteckning": "SoU14",
+  "title": "Kompetensförsörjning, e-hälsa och beredskap",
+  "committee": "SoU",
+  "date": "2023-05-03",
+  "published": "2023-04-24",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 110 förslag i motioner som kommit in under den allmänna motionstiden 2022 och hänvisar främst till pågående arbete.",
+    "Några av förslagen handlar om kompetensförsörjning inom hälso- och sjukvården, patienter utsatta för våld, registerkontroll, arbetsmiljö och arbetsvillkor samt legitimation och tillstånd. Andra förslag berör digital infrastruktur och hälsodata, utveckling av 1177 samt hälso- och sjukvårdens beredskap."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Kompetensförsörjning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4d8b007b-1740-4219-ab85-aa15bf06c134",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [152, 94, 55, 48]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Patienter utsatta för våld",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Registerkontroll",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Arbetsmiljö och arbetsvillkor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4d74629c-3a0e-4694-8a6e-03cdcff40d36",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [0, 63, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 21, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 0, 0],
+        "totals": [183, 64, 55, 47]
+      }
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Legitimation och tillstånd",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8fc0166d-6ba2-44d6-a40d-fc76f4db93eb",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 14, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [267, 21, 14, 47]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Digital infrastruktur och hälsodata",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Kvalitetsregister",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Utveckling av 1177",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Digital och fysisk vård",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Marknadsföring av vårdtjänster",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "056dd082-91ee-4afd-b2ac-3a70c9fcbe68",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 94, 0, 13],
+          "SD": [63, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [174, 128, 0, 47]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Journalföring m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 12,
+      "rubrik": "Tillgång till barns uppgifter via 1177",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 13,
+      "rubrik": "Sekretess",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 14,
+      "rubrik": "Skydd av personuppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 15,
+      "rubrik": "Hälso- och sjukvårdens beredskap",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 16,
+      "rubrik": "Försörjningsberedskap i hälso- och sjukvården",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 17,
+      "rubrik": "Nordiskt samarbete om ambulanssjukvård m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 18,
+      "rubrik": "Hälso- och sjukvård åt utlänningar m.fl.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021120",
+      "designation": "2022/23:1120",
+      "by": "Catarina Deremar m.fl.",
+      "party": "C",
+      "points": [15, 17]
+    },
+    {
+      "dok_id": "HA021141",
+      "designation": "2022/23:1141",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [3, 4, 12, 18]
+    },
+    {
+      "dok_id": "HA021150",
+      "designation": "2022/23:1150",
+      "by": "Angelika Bengtsson",
+      "party": "SD",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA021234",
+      "designation": "2022/23:1234",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 4, 8, 11, 15, 16]
+    },
+    {
+      "dok_id": "HA021396",
+      "designation": "2022/23:1396",
+      "by": "Mathias Bengtsson",
+      "party": "KD",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA021412",
+      "designation": "2022/23:1412",
+      "by": "Peter Ollén",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA021417",
+      "designation": "2022/23:1417",
+      "by": "Ann-Christine From Utterstedt och Eric Westroth",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021438",
+      "designation": "2022/23:1438",
+      "by": "Monica Haider och Tomas Eneroth",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021520",
+      "designation": "2022/23:1520",
+      "by": "Gudrun Brunegård",
+      "party": "KD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021529",
+      "designation": "2022/23:1529",
+      "by": "Kjell-Arne Ottosson",
+      "party": "KD",
+      "points": [17]
+    },
+    {
+      "dok_id": "HA021537",
+      "designation": "2022/23:1537",
+      "by": "Zara Leghissa m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021566",
+      "designation": "2022/23:1566",
+      "by": "Zara Leghissa m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021603",
+      "designation": "2022/23:1603",
+      "by": "Catarina Deremar",
+      "party": "C",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA021634",
+      "designation": "2022/23:1634",
+      "by": "Martina Johansson",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA021673",
+      "designation": "2022/23:1673",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [17]
+    },
+    {
+      "dok_id": "HA021685",
+      "designation": "2022/23:1685",
+      "by": "Eric Westroth och Ann-Christine From Utterstedt",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021686",
+      "designation": "2022/23:1686",
+      "by": "Eric Westroth",
+      "party": "SD",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA021725",
+      "designation": "2022/23:1725",
+      "by": "Johan Löfstrand m.fl.",
+      "party": "S",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021847",
+      "designation": "2022/23:1847",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021853",
+      "designation": "2022/23:1853",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021911",
+      "designation": "2022/23:1911",
+      "by": "Malin Danielsson m.fl.",
+      "party": "L",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA021971",
+      "designation": "2022/23:1971",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [17]
+    },
+    {
+      "dok_id": "HA021972",
+      "designation": "2022/23:1972",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA021973",
+      "designation": "2022/23:1973",
+      "by": "Eva Lindh m.fl.",
+      "party": "S",
+      "points": [17]
+    },
+    {
+      "dok_id": "HA022016",
+      "designation": "2022/23:2016",
+      "by": "Paula Holmqvist m.fl.",
+      "party": "S",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA022061",
+      "designation": "2022/23:2061",
+      "by": "Fredrik Lundh Sammeli m.fl.",
+      "party": "S",
+      "points": [1, 6, 8, 9, 10, 12, 15]
+    },
+    {
+      "dok_id": "HA022089",
+      "designation": "2022/23:2089",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA022141",
+      "designation": "2022/23:2141",
+      "by": "Markus Wiechel och Lars Andersson",
+      "party": "SD",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA022158",
+      "designation": "2022/23:2158",
+      "by": "Markus Wiechel m.fl.",
+      "party": "SD",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA022171",
+      "designation": "2022/23:2171",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA022243",
+      "designation": "2022/23:2243",
+      "by": "Mattias Eriksson Falk",
+      "party": "SD",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA022262",
+      "designation": "2022/23:2262",
+      "by": "Emma Berginger m.fl.",
+      "party": "MP",
+      "points": [15]
+    },
+    {
+      "dok_id": "HA022277",
+      "designation": "2022/23:2277",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [14]
+    },
+    {
+      "dok_id": "HA02315",
+      "designation": "2022/23:315",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02317",
+      "designation": "2022/23:317",
+      "by": "Markus Wiechel",
+      "party": "SD",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA02501",
+      "designation": "2022/23:501",
+      "by": "Mathias Tegnér",
+      "party": "S",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA02569",
+      "designation": "2022/23:569",
+      "by": "Heléne Björklund och Annette Rydell",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02584",
+      "designation": "2022/23:584",
+      "by": "Helena Storckenfeldt och Lars Püss",
+      "party": "M",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA02598",
+      "designation": "2022/23:598",
+      "by": "Marléne Lund Kopparklint",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02638",
+      "designation": "2022/23:638",
+      "by": "Elisabeth Thand Ringqvist",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA0268",
+      "designation": "2022/23:68",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02681",
+      "designation": "2022/23:681",
+      "by": "Carina Ödebrink m.fl.",
+      "party": "S",
+      "points": [9]
+    },
+    {
+      "dok_id": "HA02743",
+      "designation": "2022/23:743",
+      "by": "Nicklas Attefjord och Amanda Lind",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02755",
+      "designation": "2022/23:755",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02756",
+      "designation": "2022/23:756",
+      "by": "Ulrika Westerlund m.fl.",
+      "party": "MP",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA02800",
+      "designation": "2022/23:800",
+      "by": "Niklas Sigvardsson m.fl.",
+      "party": "S",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02817",
+      "designation": "2022/23:817",
+      "by": "Lars Beckman",
+      "party": "M",
+      "points": [18]
+    },
+    {
+      "dok_id": "HA02833",
+      "designation": "2022/23:833",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [6, 9]
+    },
+    {
+      "dok_id": "HA02851",
+      "designation": "2022/23:851",
+      "by": "Mikael Larsson m.fl.",
+      "party": "C",
+      "points": [16]
+    },
+    {
+      "dok_id": "HA02894",
+      "designation": "2022/23:894",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [13]
+    },
+    {
+      "dok_id": "HA02901",
+      "designation": "2022/23:901",
+      "by": "Christofer Bergenblock m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02905",
+      "designation": "2022/23:905",
+      "by": "Anders W Jonsson m.fl.",
+      "party": "C",
+      "points": [1, 4, 5, 6, 8, 9, 11, 15, 18]
+    },
+    {
+      "dok_id": "HA02922",
+      "designation": "2022/23:922",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA02927",
+      "designation": "2022/23:927",
+      "by": "Linda Lindberg m.fl.",
+      "party": "SD",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA0294",
+      "designation": "2022/23:94",
+      "by": "Ann-Sofie Lifvenhage",
+      "party": "M",
+      "points": [1]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "2023-24-nu1",
+  "term": "2022-2026",
+  "dok_id": "HB01NU1",
+  "rm": "2023/24",
+  "beteckning": "NU1",
+  "title": "Utgiftsområde 24 Näringsliv",
+  "committee": "NU",
+  "date": "2023-12-20",
+  "published": "2023-12-13",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om hur anslagen i statens budget för år 2024 inom utgiftsområdet Näringsliv ska fördelas.",
+    "Totalt handlar det om cirka 9,5 miljarder kronor ur statens budget. Mest pengar, cirka 3,5 miljarder kronor, går till Verket för innovationssystem: forskning och utveckling. Cirka 834 miljoner kronor går till institutens strategiska kompetensmedel och cirka 680 miljoner går till bidrag till företagsutveckling och innovation. Därmed sa riksdagen nej till alternativa budgetförslag i motioner.",
+    "Riksdagen sa också ja till regeringens förslag om vissa bemyndiganden när det gäller SAS AB och Almi AB, samt ja till övriga förslag till bemyndiganden om eko-no--miska åtaganden. Dessutom säger riksdagen ja till regeringens förslag om att målet för turismpolitiken ska upphöra att gälla.",
+    "Riksdagen beslutar om statens budget i två steg. Först beslutas om ramarna för de 27 utgiftsområdena i budgeten. Det beslutade riksdagen den 29 november 2023. Därefter bestämmer riksdagen i ett andra steg hur pengarna ska fördelas inom varje utgiftsområde. Det här beslutet avser steg två i beslutsprocessen."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB031",
+      "designation": "2023/24:1",
+      "title": "Budgetpropositionen för 2024",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Mål för turismpolitiken inom området Näringspolitik",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e249e6b5-9081-4b2a-a62a-b2987f9303e0",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [62, 0, 0, 10],
+          "M": [57, 0, 0, 11],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [14, 1, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [183, 113, 0, 53]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Mål för Utrikeshandel, export- och investeringsfrämjande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "35b5e914-f3fd-45c4-ae5f-a9539273e361",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [62, 0, 0, 10],
+          "M": [57, 0, 0, 11],
+          "V": [9, 1, 11, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [193, 92, 11, 53]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Statens budget inom utgiftsområde 24",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022325",
+      "designation": "2023/24:2325",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HB022632",
+      "designation": "2023/24:2632",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022634",
+      "designation": "2023/24:2634",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 3]
+    },
+    {
+      "dok_id": "HB022703",
+      "designation": "2023/24:2703",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [3]
+    },
+    {
+      "dok_id": "HB022728",
+      "designation": "2023/24:2728",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [3]
+    }
+  ]
+}

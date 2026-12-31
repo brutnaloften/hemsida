@@ -1,0 +1,117 @@
+{
+  "id": "2025-26-nu24",
+  "term": "2022-2026",
+  "dok_id": "HD01NU24",
+  "rm": "2025/26",
+  "beteckning": "NU24",
+  "title": "Ny kärnkraft i Sverige – fler möjliga platser vid kusten",
+  "committee": "NU",
+  "date": "2026-06-15",
+  "published": "2026-06-05",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen vill skapa bättre villkor för nyetableringar av kärntekniska anläggningar och lägger fram förslag om ändringar i miljöbalken. Riksdagen sa ja till regeringens förslag.",
+    "Lagändringarna syftar till att möjliggöra utbyggnad av kärnkraft på fler platser vid kusten, samtidigt som skyddet för natur- och kulturvärden upprätthålls.",
+    "Förslaget innebär att",
+    "förbudet mot kärntekniska anläggningar inom kustområdena och skärgårdarna i Bohuslän, från gränsen mot Norge till Brofjorden, i Småland och Östergötland, från Simpevarp till Arkö sund, samt i Ångermanland, från Storfjärden vid Ångermanälvens mynning till Skagsudde, och på Öland tas bort.",
+    "förbudet mot kärntekniska anläggningar inom kustområdena och skärgårdarna från Brofjorden till Simpevarp och från Arkösund till Forsmark, utmed Gotlands kust, på Östergarn och Storsudret på Gotland samt på Fårö, på andra platser än där det redan finns vissa industriella och liknande anläggningar, tas bort.",
+    "Lagändringarna börjar gälla den 15 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03160",
+      "designation": "2025/26:160",
+      "title": "Ny kärnkraft i Sverige - fler möjliga platser vid kusten",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:1381",
+      "title": "Lag (2026:1381) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2026-07-15"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "11110a34-6ef8-49f9-96af-5b3c8c2fc8b1",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 105, 0, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [3, 4, 0, 2],
+        "totals": [174, 172, 0, 3]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Områden för kärnkraft och havsvindkraft",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "8fdbcb3d-8fbc-4dd2-80a2-78ddbeef9442",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [0, 0, 105, 1],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [18, 0, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [3, 3, 1, 2],
+        "totals": [216, 24, 106, 3]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023961",
+      "designation": "2025/26:3961",
+      "by": "Birger Lahti m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023971",
+      "designation": "2025/26:3971",
+      "by": "Fredrik Olovsson m.fl.",
+      "party": "S",
+      "points": [1, 2]
+    },
+    {
+      "dok_id": "HD023979",
+      "designation": "2025/26:3979",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HD023984",
+      "designation": "2025/26:3984",
+      "by": "Katarina Luhr m.fl.",
+      "party": "MP",
+      "points": [1]
+    }
+  ]
+}

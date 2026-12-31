@@ -1,0 +1,128 @@
+{
+  "id": "2023-24-au4",
+  "term": "2022-2026",
+  "dok_id": "HB01AU4",
+  "rm": "2023/24",
+  "beteckning": "AU4",
+  "title": "Riksrevisionens rapport om Samhalls samhällsuppdrag",
+  "committee": "AU",
+  "date": "2024-03-06",
+  "published": "2024-02-15",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen om Riksrevisionens granskning av Samhall Aktiebolag.",
+    "Riksrevisionen bedömer att både regeringens och Samhalls styrning alltför mycket har prioriterat affärsmässig utveckling framför utveckling av de anställdas arbetsförmåga. Myndighetens övergripande slutsats är att Samhall inte uppfyller hela sitt samhällsuppdrag.",
+    "Riksdagen välkomnar såväl granskningen som att regeringen nyligen beslutat att tillsätta en utredning med uppdrag att göra en bred översyn av Samhalls uppdrag, verksamhet och förutsättningar. Med detta beslutade riksdagen att avsluta ärendet genom att lägga skrivelsen till handlingarna."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0351",
+      "designation": "2023/24:51",
+      "title": "Riksrevisionens rapport om Samhalls samhällsuppdrag",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Riksrevisionens rapport om Samhalls samhällsuppdrag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c66f1013-1f3a-4654-bbf4-36f2e28c19b1",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 19, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [166, 94, 39, 50]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Samhalls organisationsform m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "4e906135-2a79-4e6a-977e-e915f292d6aa",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [61, 0, 0, 11],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [18, 1, 0, 5],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [263, 36, 0, 50]
+      }
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HB022464",
+      "designation": "2023/24:2464",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022620",
+      "designation": "2023/24:2620",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022798",
+      "designation": "2023/24:2798",
+      "by": "Teresa Carvalho m.fl.",
+      "party": "S",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022801",
+      "designation": "2023/24:2801",
+      "by": "Ciczie Weidby m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022811",
+      "designation": "2023/24:2811",
+      "by": "Jonny Cato m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB02385",
+      "designation": "2023/24:385",
+      "by": "Magnus Persson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB0276",
+      "designation": "2023/24:76",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [1]
+    }
+  ]
+}

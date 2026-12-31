@@ -1,0 +1,162 @@
+{
+  "id": "2024-25-mju13",
+  "term": "2022-2026",
+  "dok_id": "HC01MJU13",
+  "rm": "2024/25",
+  "beteckning": "MJU13",
+  "title": "Förbud mot bottentrålning i marina skyddade områden",
+  "committee": "MJU",
+  "date": "2025-04-02",
+  "published": "2025-03-20",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som innebär att det blir möjligt att förbjuda bottentrålning i marina skyddade områden, det vill säga marina nationalparker, naturreservat, biotopskyddsområden eller Natura 2000-områden. Bottentrålning innebär fiske med redskap som släpas längs med botten.",
+    "Syftet med förslaget är att öka skyddet för känslig havsmiljö, även om det innebär att fisket i dessa områden försvåras.",
+    "Lagändringarna börjar gälla den 1 juni 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC0381",
+      "designation": "2024/25:81",
+      "title": "Förbud mot bottentrålning i marina skyddade områden",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:270",
+      "title": "Lag (2025:270) om ändring i miljöbalken",
+      "base_sfs": "1998:808",
+      "in_force": "2025-06-01"
+    },
+    {
+      "sfs": "2025:271",
+      "title": "Lag (2025:271) om ändring i fiskelagen (1993:787)",
+      "base_sfs": "1993:787",
+      "in_force": "2025-06-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förbud mot bottentrålning i marina skyddade områden",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Utformningen av föreskrifter om förbud mot bottentrålning och möjligheten till undantag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "56402eaa-bb1a-4fac-9c7d-494f2871ed78",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 1, 92, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 0, 1, 1],
+        "totals": [172, 21, 109, 47]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ytterligare åtgärder i och utanför marina skyddade områden",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "9557d305-a6a4-4766-a43c-adf0e3db3d81",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 20, 4],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [0, 1, 0, 1],
+        "totals": [152, 94, 56, 47]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC021778",
+      "designation": "2024/25:1778",
+      "by": "Carl Nordblom",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC021928",
+      "designation": "2024/25:1928",
+      "by": "Andrea Andersson Tay m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC022486",
+      "designation": "2024/25:2486",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC022954",
+      "designation": "2024/25:2954",
+      "by": "Muharrem Demirok m.fl.",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023108",
+      "designation": "2024/25:3108",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023321",
+      "designation": "2024/25:3321",
+      "by": "Anna-Caren Sätherberg m.fl.",
+      "party": "S",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HC023325",
+      "designation": "2024/25:3325",
+      "by": "Andrea Andersson Tay m.fl.",
+      "party": "V",
+      "points": [3]
+    },
+    {
+      "dok_id": "HC023329",
+      "designation": "2024/25:3329",
+      "by": "Stina Larsson m.fl.",
+      "party": "C",
+      "points": [2]
+    },
+    {
+      "dok_id": "HC023333",
+      "designation": "2024/25:3333",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    }
+  ]
+}

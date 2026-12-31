@@ -1,0 +1,181 @@
+{
+  "id": "2023-24-mju5",
+  "term": "2022-2026",
+  "dok_id": "HB01MJU5",
+  "rm": "2023/24",
+  "beteckning": "MJU5",
+  "title": "Sänkning av reduktionsplikten för bensin och diesel",
+  "committee": "MJU",
+  "date": "2023-11-30",
+  "published": "2023-11-23",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen röstade ja till regeringens förslag om ändring i lagen om reduktion av växthusgasutsläpp från vissa fossila drivmedel.",
+    "Ändringen innebär att reduktionspliktens krav på minskade utsläpp för bensin och diesel sänks till sex procent för 2024–2026 och att reduktionsnivåerna för 2027–2030 slopas. I dagsläget ligger reduktionsnivåerna på 7,8 procent för bensin och 30,5 procent för diesel.",
+    "Syftet med ändringen är bland annat att minska drivmedelspriserna.",
+    "Lagändringarna börjar gälla den 1 januari 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0328",
+      "designation": "2023/24:28",
+      "title": "Sänkning av reduktionsplikten för bensin och diesel",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:823",
+      "title": "Lag (2023:823) om ändring i lagen (2017:1201) om reduktion av växthusgasutsläpp från vissa fossila drivmedel",
+      "base_sfs": "2017:1201",
+      "in_force": "2024-01-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Reduktionsnivåer för bensin och diesel",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "21e8b615-c235-489f-8189-d26cabd56f24",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 5],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [148, 147, 0, 54]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Nya modeller för reduktionsplikten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "26e5285b-8258-4587-997a-58ba83bff110",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [19, 0, 0, 5],
+          "C": [0, 0, 20, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [183, 92, 20, 54]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Reduktionspliktsavgiften",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Bränslekvalitetskrav",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Utveckling av reduktionsplikten",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Produktion av biodrivmedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Effekter på miljön och klimatet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b94a3044-2e8f-4671-81cd-f2957ae3f6f5",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [92, 0, 0, 15],
+          "SD": [60, 0, 0, 12],
+          "M": [58, 0, 0, 10],
+          "V": [0, 19, 0, 5],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [12, 0, 0, 4]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [276, 19, 0, 54]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB021519",
+      "designation": "2023/24:1519",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [5]
+    },
+    {
+      "dok_id": "HB022758",
+      "designation": "2023/24:2758",
+      "by": "Kajsa Fredholm m.fl.",
+      "party": "V",
+      "points": [1, 6, 7]
+    },
+    {
+      "dok_id": "HB022760",
+      "designation": "2023/24:2760",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HB022761",
+      "designation": "2023/24:2761",
+      "by": "Anna-Caren Sätherberg",
+      "party": "S",
+      "points": [1, 2, 4]
+    },
+    {
+      "dok_id": "HB022763",
+      "designation": "2023/24:2763",
+      "by": "Rickard Nordin m.fl.",
+      "party": "C",
+      "points": [1, 2, 3, 4]
+    },
+    {
+      "dok_id": "HB02893",
+      "designation": "2023/24:893",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [5]
+    }
+  ]
+}

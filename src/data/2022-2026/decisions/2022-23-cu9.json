@@ -1,0 +1,332 @@
+{
+  "id": "2022-23-cu9",
+  "term": "2022-2026",
+  "dok_id": "HA01CU9",
+  "rm": "2022/23",
+  "beteckning": "CU9",
+  "title": "Fastighetsrätt",
+  "committee": "CU",
+  "date": "2023-03-08",
+  "published": "2023-02-28",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till cirka 40 förslag i motioner om fastighetsrätt, huvudsakligen med hänvisning till pågående arbete i frågorna och tidigare ställningstaganden.",
+    "Förslagen har inkommit under den allmänna motionstiden 2022 och handlar bland annat om arrende, tomträtt, laddmöjligheter inom samfälligheter, expropriationsersättning, förköpslag, fastighetsförmedling, tillgång till geodata och översyn av Lantmäteriet."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Arrende",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Tomträtt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Översyn av fastighetsbildningslagen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Andelstal i vägsamfälligheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Laddmöjligheter inom samfälligheter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "c548fdef-4a40-419e-bfbe-24b54dfdca4a",
+        "about": "decision",
+        "against": ["S", "C", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [172, 127, 0, 50]
+      }
+    },
+    {
+      "punkt": 6,
+      "rubrik": "Expropriationsersättning m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5fb9480f-80a7-428b-87fb-a350d354430e",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [91, 0, 0, 16],
+          "SD": [0, 64, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [21, 0, 0, 3],
+          "C": [1, 0, 20, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [215, 64, 20, 50]
+      }
+    },
+    {
+      "punkt": 7,
+      "rubrik": "Förköpslag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "fcacd65e-4f8d-47b4-b93f-3977011a6146",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [187, 112, 0, 50]
+      }
+    },
+    {
+      "punkt": 8,
+      "rubrik": "Fastighetsförmedling",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 9,
+      "rubrik": "Tillgång till geodata",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 10,
+      "rubrik": "Översyn av Lantmäteriet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "69487ab9-4e9c-49aa-b531-6ca2411258a8",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [91, 0, 0, 16],
+          "SD": [64, 0, 0, 9],
+          "M": [57, 0, 0, 11],
+          "V": [21, 0, 0, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [15, 0, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [278, 21, 0, 50]
+      }
+    },
+    {
+      "punkt": 11,
+      "rubrik": "Fideikommiss",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021005",
+      "designation": "2022/23:1005",
+      "by": "Mikael Eskilandersson m.fl.",
+      "party": "SD",
+      "points": [2, 6]
+    },
+    {
+      "dok_id": "HA02104",
+      "designation": "2022/23:104",
+      "by": "Saila Quicklund",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021215",
+      "designation": "2022/23:1215",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021306",
+      "designation": "2022/23:1306",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021602",
+      "designation": "2022/23:1602",
+      "by": "Mikael Larsson och Catarina Deremar",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021641",
+      "designation": "2022/23:1641",
+      "by": "Martina Johansson och Mikael Larsson",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA021672",
+      "designation": "2022/23:1672",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA021774",
+      "designation": "2022/23:1774",
+      "by": "Ingela Nylund Watz m.fl.",
+      "party": "S",
+      "points": [7]
+    },
+    {
+      "dok_id": "HA021901",
+      "designation": "2022/23:1901",
+      "by": "Sten Bergheden",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02199",
+      "designation": "2022/23:199",
+      "by": "Anne-Li Sjölund och Helena Lindahl",
+      "party": "C",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02205",
+      "designation": "2022/23:205",
+      "by": "Helena Lindahl",
+      "party": "C",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA02214",
+      "designation": "2022/23:214",
+      "by": "Mikael Larsson",
+      "party": "C",
+      "points": [6]
+    },
+    {
+      "dok_id": "HA022171",
+      "designation": "2022/23:2171",
+      "by": "Elin Söderberg m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022175",
+      "designation": "2022/23:2175",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022190",
+      "designation": "2022/23:2190",
+      "by": "Annie Lööf m.fl.",
+      "party": "C",
+      "points": [5, 6]
+    },
+    {
+      "dok_id": "HA02278",
+      "designation": "2022/23:278",
+      "by": "Helén Pettersson",
+      "party": "S",
+      "points": [11]
+    },
+    {
+      "dok_id": "HA02336",
+      "designation": "2022/23:336",
+      "by": "Rickard Nordin",
+      "party": "C",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA0236",
+      "designation": "2022/23:36",
+      "by": "Per Bolund m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02565",
+      "designation": "2022/23:565",
+      "by": "Markus Wiechel och Alexander Christiansson",
+      "party": "SD",
+      "points": [8]
+    },
+    {
+      "dok_id": "HA02628",
+      "designation": "2022/23:628",
+      "by": "Malin Höglund m.fl.",
+      "party": "M",
+      "points": [10]
+    },
+    {
+      "dok_id": "HA02834",
+      "designation": "2022/23:834",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [4]
+    },
+    {
+      "dok_id": "HA02853",
+      "designation": "2022/23:853",
+      "by": "Ulrika Heie m.fl.",
+      "party": "C",
+      "points": [5]
+    },
+    {
+      "dok_id": "HA02909",
+      "designation": "2022/23:909",
+      "by": "Alireza Akhondi m.fl.",
+      "party": "C",
+      "points": [9, 10]
+    },
+    {
+      "dok_id": "HA02977",
+      "designation": "2022/23:977",
+      "by": "Martin Kinnunen m.fl.",
+      "party": "SD",
+      "points": [6]
+    }
+  ]
+}

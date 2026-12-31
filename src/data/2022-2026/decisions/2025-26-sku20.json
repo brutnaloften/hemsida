@@ -1,0 +1,112 @@
+{
+  "id": "2025-26-sku20",
+  "term": "2022-2026",
+  "dok_id": "HD01SkU20",
+  "rm": "2025/26",
+  "beteckning": "SkU20",
+  "title": "Utbyte av uppgifter i tilläggsskatterapport och kompletteringar av förfarandet av tilläggsskatt för företag i stora koncerner",
+  "committee": "SkU",
+  "date": "2026-03-25",
+  "published": "2026-03-19",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag och godkände det multilaterala avtalet mellan behöriga myndigheter om automatiskt utbyte av GloBE-information (Global Anti-Base Erosion).",
+    "Riksdagen sa även ja till regeringens förslag till en ny lag om automatiskt utbyte av tilläggsskatterapporter samt de övriga förslag till ändringar i lagar som är nödvändiga för att förslaget om utbyte av uppgifter i tilläggsskatterapporter ska kunna genomföras.",
+    "Bestämmelserna börjar gälla den 1 maj 2026, med undantag för ändringarna i offentlighets- och sekretesslagen som börjar gälla den 1 augusti 2026. Ändringarna i lagen om Europaråds- och OECD-konventionen om ömsesidig handräckning i skatteärenden börjar gälla den dag som regeringen bestämmer."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03102",
+      "designation": "2025/26:102",
+      "title": "Utbyte av uppgifter i tilläggsskatterapport och kompletteringar av förfarandet av tilläggsskatt för företag i stora koncerner",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:300",
+      "title": "Lag (2026:300) om automatiskt utbyte av tilläggsskatterapporter",
+      "base_sfs": "2026:300",
+      "in_force": "2026-05-01"
+    },
+    {
+      "sfs": "2026:301",
+      "title": "Lag (2026:301) om ändring i lagen (1990:313) om Europaråds- och OECD-konventionen om ömsesidig handräckning i skatteärenden",
+      "base_sfs": "1990:313",
+      "in_force": "2026-08-01"
+    },
+    {
+      "sfs": "2026:302",
+      "title": "Lag (2026:302) om ändring i lagen (1990:314) om ömsesidig handräckning i skatteärenden",
+      "base_sfs": "1990:314",
+      "in_force": "2026-05-01"
+    },
+    {
+      "sfs": "2026:303",
+      "title": "Lag (2026:303) om ändring i skatteförfarandelagen (2011:1244)",
+      "base_sfs": "2011:1244",
+      "in_force": "2026-05-01"
+    },
+    {
+      "sfs": "2026:304",
+      "title": "Lag (2026:304) om ändring i lagen (2012:843) om administrativt samarbete inom Europeiska unionen i fråga om beskattning",
+      "base_sfs": "2012:843",
+      "in_force": "2026-05-01"
+    },
+    {
+      "sfs": "2026:305",
+      "title": "Lag (2026:305) om ändring i lagen (2023:875) om tilläggsskatt",
+      "base_sfs": "2023:875",
+      "in_force": "2026-05-01"
+    },
+    {
+      "sfs": "2026:595",
+      "title": "Lag (2026:595) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2026-08-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Utbyte av uppgifter i tilläggsskatterapport och kompletteringar av förfarandet av tilläggsskatt för företag i stora koncerner",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Konsekvensanalys av ändringarna i lagen om tilläggsskatt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3fff3b6a-c439-4205-bc92-8920dbb74796",
+        "about": "decision",
+        "against": ["S", "V", "C", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 14],
+          "SD": [57, 0, 0, 13],
+          "M": [59, 0, 0, 9],
+          "V": [0, 19, 0, 3],
+          "C": [0, 17, 0, 7],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 3, 0, 1],
+        "totals": [149, 146, 0, 54]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023904",
+      "designation": "2025/26:3904",
+      "by": "Niklas Karlsson m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

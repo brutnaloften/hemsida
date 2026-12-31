@@ -1,0 +1,136 @@
+{
+  "id": "2022-23-sou6",
+  "term": "2022-2026",
+  "dok_id": "HA01SoU6",
+  "rm": "2022/23",
+  "beteckning": "SoU6",
+  "title": "Riksrevisionens rapport om statens tillsyn över apotek och partihandel med läkemedel",
+  "committee": "SoU",
+  "date": "2023-02-22",
+  "published": "2023-02-09",
+  "outcome": "filed",
+  "summary": [
+    "Riksdagen har behandlat en skrivelse från regeringen. Den handlar om Riksrevisionens granskning av Läkemedelsverkets tillsyn över öppenvårdapotek och partihandeln med läkemedel. Rapporten omfattar tillsyn av Läkemedelsverket, Inspektionen för vård och omsorg (Ivo) och Tandvårds- och läkemedelsförmånsverket (TLV).",
+    "Riksrevisionens slutsats är att den tillsyn som staten gör över apoteksområdet och handel med läkemedel inte är effektiv. Detta kan leda till att både apotek och de som köper och säljer läkemedel riskerar att driva verksamhet som inte lever upp till lagkraven. Konsekvensen kan då bli att patientsäkerheten blir lidande och att utgifterna för staten och regionerna blir onödigt stora.",
+    "I skrivelsen välkomnar regeringen granskningen och ställer sig positiv till flera av de förslag till åtgärder som Riksrevisionen lämnar. Bland annat menar regeringen att det finns skäl att överväga om det bör införas bestämmelser som hindrar apotek från att ta ut överpriser på läkemedel som inte ingår i läkemedelsförmånerna men subventioneras av staten eller regionerna och på specialkost till barn.",
+    "Riksdagen delar i stort regeringens bedömningar och menar att det är centralt att tillsyn kan göras effektivt. Med detta lade riksdagen skrivelsen till handlingarna, det vill säga avslutade ärendet."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0312",
+      "designation": "2022/23:12",
+      "title": "Riksrevisionens rapport om statens tillsyn över apotek och partihandel med läkemedel",
+      "kind": "skrivelse"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förbättrad kontroll och delning av uppgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "022c2eea-c1ee-4083-a65c-1f64c3257c6a",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [62, 0, 1, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [0, 0, 20, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [149, 127, 21, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Överpriser på läkemedel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d480b3b2-9e19-4098-9b43-96365baf279b",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 92, 0, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [170, 127, 0, 52]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Sanktionsavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "7e36b891-94f2-41e6-b75a-c92da9578a66",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [91, 0, 1, 15],
+          "SD": [63, 0, 0, 10],
+          "M": [58, 0, 0, 10],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [15, 0, 0, 4],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [261, 35, 1, 52]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Felanmälningar",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 5,
+      "rubrik": "Regeringens skrivelse",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA022287",
+      "designation": "2022/23:2287",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022292",
+      "designation": "2022/23:2292",
+      "by": "Anders W Jonsson m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022293",
+      "designation": "2022/23:2293",
+      "by": "Ulrika Westerlund",
+      "party": "MP",
+      "points": [2, 3, 4]
+    }
+  ]
+}

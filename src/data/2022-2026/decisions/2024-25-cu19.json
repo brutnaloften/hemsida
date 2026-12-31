@@ -1,0 +1,132 @@
+{
+  "id": "2024-25-cu19",
+  "term": "2022-2026",
+  "dok_id": "HC01CU19",
+  "rm": "2024/25",
+  "beteckning": "CU19",
+  "title": "Lättnader i byggkraven för studentbostäder",
+  "committee": "CU",
+  "date": "2025-05-21",
+  "published": "2025-05-15",
+  "outcome": "adopted",
+  "summary": [
+    "Det ska bli möjligt att göra undantag från kraven på tillgänglighet och användbarhet i en byggnad som innehåller studentbostäder. Riksdagen sa ja till regeringens förslag till ändringar i plan- och bygglagen.",
+    "Undantag från kraven gäller för högst 80 procent av antingen det totala antalet studentbostäder i en byggnad eller det antal studentbostäder som tillkommer i en byggnad när en åtgärd vidtas. Undantaget ska skapa förutsättningar för att öka byggandet av studentbostäder med lägre hyra.",
+    "Minst 20 procent av studentbostäderna ska fortfarande uppfylla de nuvarande kraven på tillgänglighet och användbarhet. En studentbostad som omfattas av undantaget ska dock kunna besökas av en person med nedsatt rörelse- eller orienteringsförmåga.",
+    "Lagändringarna börjar gälla den 1 juli 2025."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03132",
+      "designation": "2024/25:132",
+      "title": "Lättnader i byggkraven för studentbostäder",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2025:519",
+      "title": "Lag (2025:519) om ändring i plan-och bygglagen (2010:900)",
+      "base_sfs": "2010:900",
+      "in_force": "2025-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "2e5e87c5-54bc-4c8a-a65c-8b4b39b76251",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [64, 0, 0, 8],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [2, 0, 0, 0],
+        "totals": [270, 21, 15, 43]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Lagstiftningens framtida utformning m.m.",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "83486d80-4519-4636-bd9c-578450bccc7e",
+        "about": "decision",
+        "against": ["S"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [64, 0, 0, 8],
+          "M": [60, 0, 0, 8],
+          "V": [7, 0, 14, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 15, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [183, 94, 29, 43]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utvärdering av den nya lagstiftningen",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "dd18b4ed-dd78-47ab-a6d9-401b48753d4b",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 93, 0, 13],
+          "SD": [64, 0, 0, 8],
+          "M": [60, 0, 0, 8],
+          "V": [0, 21, 0, 3],
+          "C": [17, 0, 4, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 14, 0, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [172, 129, 4, 44]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HC023361",
+      "designation": "2024/25:3361",
+      "by": "Malcolm Momodou Jallow m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HC023367",
+      "designation": "2024/25:3367",
+      "by": "Jennie Nilsson m.fl.",
+      "party": "S",
+      "points": [2, 3]
+    },
+    {
+      "dok_id": "HC023386",
+      "designation": "2024/25:3386",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [1, 2]
+    }
+  ]
+}

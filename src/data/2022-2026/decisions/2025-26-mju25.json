@@ -1,0 +1,87 @@
+{
+  "id": "2025-26-mju25",
+  "term": "2022-2026",
+  "dok_id": "HD01MJU25",
+  "rm": "2025/26",
+  "beteckning": "MJU25",
+  "title": "Beredskapslager i livsmedelskedjan",
+  "committee": "MJU",
+  "date": "2026-05-26",
+  "published": "2026-05-19",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till lag om beredskapslager av varor i livsmedelskedjan, det vill säga hela processen från jord till bord. Syftet med lagerhållningen är att säkerställa tillgången till livsmedel om Sverige är i krig eller krigsfara eller om det till följd av en utomordentlig händelse är, eller riskerar att bli, brist på livsmedel i landet.",
+    "Bland annat ska följande gälla Sveriges beredskapslager:",
+    "Regeringen ska besluta om vilka varor i livsmedelskedjan som ska beredskapslagras och i vilken mängd, samt var i landet det ska finnas beredskapslager.",
+    "Beredskapslagren ska hållas av den myndighet som regeringen bestämmer. Ett beredskapslager får även hållas av privat aktör som den ansvariga myndigheten ingår avtal med.",
+    "De varor som ska beredskapslagras ska införskaffas av den ansvariga myndigheten och ägas av staten.",
+    "Tystnadsplikt ska gälla för den som deltagit i en enskilds verksamhet att på uppdrag av en myndighet hålla ett beredskapslager och som genom detta får reda på känsliga uppgifter.",
+    "Regeringen bedömer att beredskapslagren bör byggas upp successivt under en längre tid.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03205",
+      "designation": "2025/26:205",
+      "title": "Beredskapslager i livsmedelskedjan",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:837",
+      "title": "Lag (2026:837) om beredskapslager av varor i livsmedelskedjan",
+      "base_sfs": "2026:837",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:838",
+      "title": "Lag (2026:838) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "base_sfs": "2009:400",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Beredskapslager i livsmedelskedjan",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Livsmedelsberedskap och hållbarhet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1a39a1f1-cdf3-46d2-9531-5146de565621",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [105, 0, 0, 1],
+          "SD": [69, 0, 0, 1],
+          "M": [65, 0, 0, 1],
+          "V": [0, 21, 0, 0],
+          "C": [24, 0, 0, 0],
+          "KD": [18, 0, 0, 1],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [6, 3, 0, 0],
+        "totals": [303, 42, 0, 4]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD024069",
+      "designation": "2025/26:4069",
+      "by": "Emma Nohrén m.fl.",
+      "party": "MP",
+      "points": [2]
+    }
+  ]
+}

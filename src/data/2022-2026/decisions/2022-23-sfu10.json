@@ -1,0 +1,138 @@
+{
+  "id": "2022-23-sfu10",
+  "term": "2022-2026",
+  "dok_id": "HA01SfU10",
+  "rm": "2022/23",
+  "beteckning": "SfU10",
+  "title": "Socialavgifter",
+  "committee": "SfU",
+  "date": "2023-02-16",
+  "published": "2023-02-10",
+  "outcome": "motions_rejected",
+  "summary": [
+    "Riksdagen sa nej till ett tiotal förslag från den allmänna motionstiden 2022. Motionerna handlar om lägre socialavgifter för småföretag och undantag från avgiftsskyldigheten för ideella föreningar."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Nedsättning av socialavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "70ee89c9-b5d3-498b-bd07-465227737e83",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [88, 0, 1, 18],
+          "SD": [0, 0, 64, 9],
+          "M": [58, 0, 0, 10],
+          "V": [19, 0, 2, 3],
+          "C": [0, 21, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [13, 0, 1, 4],
+          "L": [14, 0, 0, 2]
+        },
+        "totals": [208, 21, 68, 52]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Undantag från kravet att betala socialavgifter",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "a7c8fba6-42e7-4cad-9f3f-13f9ebb0194b",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 14],
+          "SD": [0, 62, 1, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 0, 21, 3],
+          "C": [21, 0, 0, 3],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 0, 13, 5],
+          "L": [13, 0, 0, 3]
+        },
+        "totals": [203, 62, 35, 49]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Övriga frågor",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": null,
+  "motions": [
+    {
+      "dok_id": "HA021059",
+      "designation": "2022/23:1059",
+      "by": "Denis Begic",
+      "party": "S",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021121",
+      "designation": "2022/23:1121",
+      "by": "Elisabeth Thand Ringqvist m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA021224",
+      "designation": "2022/23:1224",
+      "by": "Vasiliki Tsouplaki m.fl.",
+      "party": "V",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA021406",
+      "designation": "2022/23:1406",
+      "by": "Josefin Malmqvist m.fl.",
+      "party": "M",
+      "points": [3]
+    },
+    {
+      "dok_id": "HA021470",
+      "designation": "2022/23:1470",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022095",
+      "designation": "2022/23:2095",
+      "by": "Amanda Lind m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HA022192",
+      "designation": "2022/23:2192",
+      "by": "Helena Lindahl m.fl.",
+      "party": "C",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02965",
+      "designation": "2022/23:965",
+      "by": "Tobias Andersson m.fl.",
+      "party": "SD",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA02978",
+      "designation": "2022/23:978",
+      "by": "Angelika Bengtsson m.fl.",
+      "party": "SD",
+      "points": [2]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "2023-24-ku22",
+  "term": "2022-2026",
+  "dok_id": "HB01KU22",
+  "rm": "2023/24",
+  "beteckning": "KU22",
+  "title": "En tydligare bestämmelse om hets mot folkgrupp",
+  "committee": "KU",
+  "date": "2024-05-22",
+  "published": "2024-05-16",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag till ändring i brottsbalken och antog som vilande regeringens förslag till ändringar i tryckfrihetsförordningen.",
+    "Ändringarna innebär att bestämmelserna om hets mot folkgrupp förtydligas. Förtydligandena innebär bland annat att förnekelse av Förintelsen och vissa andra internationella brott uttryckligen kriminaliseras.",
+    "Förslagen innebär även att enskilda personer i skyddade grupper ska ges skydd, målsägandestatus och rätt till skadestånd.",
+    "Lagändringarna i brottsbalken börjar gälla den 1 juli 2024. Ändringarna i tryckfrihetsförordningen sa riksdagen ja till som vilande och de ska börja gälla den 1 januari 2027. Eftersom delar av förslagen gäller en ändring i tryckfrihetsförordningen, en grundlag, krävs det att riksdagen röstar lika två gånger om förslaget och det måste vara ett val mellan omröstningarna."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0393",
+      "designation": "2023/24:93",
+      "title": "En tydligare bestämmelse om hets mot folkgrupp",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2024:340",
+      "title": "Lag (2024:340) om ändring i brottsbalken",
+      "base_sfs": "1962:700",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Grundlagsförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "vilande": true,
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ändring i brottsbalken",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Utvärdering",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "1bd2c538-88f2-48a1-8fc1-071c218fb65d",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [93, 0, 0, 13],
+          "SD": [0, 62, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [19, 0, 0, 5],
+          "C": [19, 0, 0, 5],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [11, 0, 0, 5]
+        },
+        "other": [1, 1, 0, 0],
+        "totals": [236, 63, 0, 50]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022669",
+      "designation": "2023/24:2669",
+      "by": "Märta Stenevi m.fl.",
+      "party": "MP",
+      "points": [2]
+    },
+    {
+      "dok_id": "HB022859",
+      "designation": "2023/24:2859",
+      "by": "Matheus Enholm m.fl.",
+      "party": "SD",
+      "points": [3]
+    }
+  ]
+}

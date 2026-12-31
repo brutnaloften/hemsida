@@ -1,0 +1,117 @@
+{
+  "id": "2022-23-sku17",
+  "term": "2022-2026",
+  "dok_id": "HA01SkU17",
+  "rm": "2022/23",
+  "beteckning": "SkU17",
+  "title": "Förlängning av den tillfälligt utökade skattenedsättningen på viss dieselanvändning inom jord-, skogs- och vattenbruk",
+  "committee": "SkU",
+  "date": "2023-05-31",
+  "published": "2023-05-23",
+  "outcome": "adopted",
+  "summary": [
+    "Den tillfälliga utökade skattenedsättningen på viss diselanvändning inom jord-, skogs- och vattenbruket ska gälla under hela 2023. Riksdagen har tidigare fattat beslut om en tillfällig skattenedsättning, och riksdagen sade ja till regeringens förslag om att förlänga tiden för så kallad jordbruksdiesel. Enligt beslutet ska en nedsättning av koldioxidskatten beviljas med 2 491 kronor per kubikmeter för diesel som förbrukas under tiden 1 juli till 31 december 2023. För en sådan dieselförbrukning under perioden ska nedsättning av energiskatten beviljas med 1 582 kronor per kubikmeter. Bakgrunden till beslutet är att stödja svenska näringar som fått kraftigt ökade kostnader."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HA0369",
+      "designation": "2022/23:69",
+      "title": "Förlängning av den tillfälligt utökade skattenedsättningen på viss dieselanvändning inom jord-, skogs- och vattenbruk",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:360",
+      "title": "Lag (2023:360) om ändring i lagen (2022:1047) om ändring i lagen (1994:1776) om skatt på energi",
+      "base_sfs": "1994:1776",
+      "in_force": null
+    },
+    {
+      "sfs": "2023:361",
+      "title": "Lag (2023:361) om ändring i lagen (1994:1776) om skatt på energi",
+      "base_sfs": "1994:1776",
+      "in_force": "2023-07-01"
+    },
+    {
+      "sfs": "2023:362",
+      "title": "Lag (2023:362) om ändring i lagen (1994:1776) om skatt på energi",
+      "base_sfs": "1994:1776",
+      "in_force": null
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förlängning av den tillfälligt utökade skattenedsättningen på viss dieselanvändning inom jord-, skogs- och vattenbruk",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d8c36845-5b90-40d9-84d9-393fdcba9419",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [0, 20, 0, 4],
+          "C": [20, 0, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 16, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [267, 36, 0, 46]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Permanent skattenedsättning på viss dieselanvändning",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "3176fdcc-5b43-4738-a59b-7396dd8ecc82",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [94, 0, 0, 13],
+          "SD": [62, 0, 0, 10],
+          "M": [60, 0, 0, 8],
+          "V": [20, 0, 0, 4],
+          "C": [0, 20, 0, 4],
+          "KD": [17, 0, 0, 2],
+          "MP": [16, 0, 0, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [283, 20, 0, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HA022358",
+      "designation": "2022/23:2358",
+      "by": "Ilona Szatmári Waldau m.fl.",
+      "party": "V",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022361",
+      "designation": "2022/23:2361",
+      "by": "Marielle Lahti m.fl.",
+      "party": "MP",
+      "points": [1]
+    },
+    {
+      "dok_id": "HA022362",
+      "designation": "2022/23:2362",
+      "by": "Helena Vilhelmsson m.fl.",
+      "party": "C",
+      "points": [2]
+    }
+  ]
+}

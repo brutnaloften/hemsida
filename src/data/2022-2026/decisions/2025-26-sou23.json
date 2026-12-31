@@ -1,0 +1,94 @@
+{
+  "id": "2025-26-sou23",
+  "term": "2022-2026",
+  "dok_id": "HD01SoU23",
+  "rm": "2025/26",
+  "beteckning": "SoU23",
+  "title": "Nästa steg för en god och nära vård",
+  "committee": "SoU",
+  "date": "2026-02-25",
+  "published": "2026-02-06",
+  "outcome": "adopted",
+  "summary": [
+    "Regeringen föreslår att primärvårdens uppdrag och ansvar ska bli tydligare och att det förtydligas att en medicinsk bedömning av läkare och sjuksköterska vid behov ska gå att få när som helst på dygnet i den kommunala hälso- och sjukvården. Riksdagen sa ja till regeringens förslag.",
+    "Med primärvård menas till exempel vårdcentraler och andra hälso- och sjukvårdsverksamheter som tar hand om vanligt förekommande vårdbehov som inte kräver särskilda medicinska eller tekniska resurser eller någon annan särskild kompetens.",
+    "Lagändringarna omfattar bland annat följande:",
+    "Det blir tydligare att regioner och kommuner ska samverka i planeringen och utvecklingen av hälso- och sjukvården.",
+    "Det blir också tydligare att primärvården ska tillgodose både fysiska och psykiska vårdbehov.",
+    "Det införs ett krav på att det ska finnas en medicinskt ansvarig för rehabilitering i kommunen.",
+    "Termen hemsjukvård byts ut mot hälso- och sjukvård i hemmet.",
+    "Kravet på information till patienter stärks. En patient ska få information om vem som är den fasta vårdkontakten och den fasta läkarkontakten. Det ska också framgå hur patienten kommer i kontakt med dem, samt med sina vårdenheter.",
+    "Lagändringarna börjar gälla den 1 juli 2026."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD0319",
+      "designation": "2025/26:19",
+      "title": "Nästa steg för en god och nära vård",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:212",
+      "title": "Lag (2026:212) om ändring i tandvårdslagen (1985:125)",
+      "base_sfs": "1985:125",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:213",
+      "title": "Lag (2026:213) om ändring i patientlagen (2014:821)",
+      "base_sfs": "2014:821",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:214",
+      "title": "Lag (2026:214) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "base_sfs": "2017:30",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Psykiska vårdbehov",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5abd9067-fd4a-4ecc-bbf4-d3a7d4aca43e",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [91, 0, 2, 13],
+          "SD": [62, 0, 0, 9],
+          "M": [60, 0, 0, 8],
+          "V": [0, 18, 0, 4],
+          "C": [21, 0, 0, 3],
+          "KD": [17, 0, 0, 2],
+          "MP": [0, 0, 16, 2],
+          "L": [13, 0, 0, 3]
+        },
+        "other": [2, 1, 0, 2],
+        "totals": [266, 19, 18, 46]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023815",
+      "designation": "2025/26:3815",
+      "by": "Karin Rågsjö m.fl.",
+      "party": "V",
+      "points": [2]
+    }
+  ]
+}

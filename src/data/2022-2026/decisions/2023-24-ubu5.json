@@ -1,0 +1,75 @@
+{
+  "id": "2023-24-ubu5",
+  "term": "2022-2026",
+  "dok_id": "HB01UbU5",
+  "rm": "2023/24",
+  "beteckning": "UbU5",
+  "title": "Bättre anpassad undervisningstid i grundskolan, specialskolan och sameskolan",
+  "committee": "UbU",
+  "date": "2023-12-20",
+  "published": "2023-12-01",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag som innebär att elevens val tas bort i grundskolan, specialskolan och sameskolan. Syftet är att frigöra undervisningstid till ämnen där det behövs mer tid för att skapa bättre förutsättningar för elevers lärande, öka likvärdigheten i utbildningen och förbättra elevernas kunskapsresultat.",
+    "De nya reglerna börjar att gälla den 1 juli 2024 och tillämpas första gången på utbildning som påbörjas höstterminen 2024."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HB0320",
+      "designation": "2023/24:20",
+      "title": "Bättre anpassad undervisningstid i grundskolan, specialskolan och sameskolan",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2023:943",
+      "title": "Lag (2023:943) om ändring i skollagen (2010:800)",
+      "base_sfs": "2010:800",
+      "in_force": "2024-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Uppföljning och stärkt kulturuppdrag",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "014d8de9-bb66-4b3a-914c-da49f65ac7a6",
+        "about": "decision",
+        "against": ["S", "V", "MP"],
+        "parties": {
+          "S": [0, 91, 0, 16],
+          "SD": [62, 0, 0, 10],
+          "M": [57, 0, 0, 11],
+          "V": [0, 21, 0, 3],
+          "C": [20, 0, 0, 4],
+          "KD": [16, 0, 0, 3],
+          "MP": [0, 15, 0, 3],
+          "L": [14, 0, 0, 2]
+        },
+        "other": [0, 0, 0, 1],
+        "totals": [169, 127, 0, 53]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HB022756",
+      "designation": "2023/24:2756",
+      "by": "Åsa Westlund m.fl.",
+      "party": "S",
+      "points": [2]
+    }
+  ]
+}

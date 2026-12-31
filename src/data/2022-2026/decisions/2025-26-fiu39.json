@@ -1,0 +1,137 @@
+{
+  "id": "2025-26-fiu39",
+  "term": "2022-2026",
+  "dok_id": "HD01FiU39",
+  "rm": "2025/26",
+  "beteckning": "FiU39",
+  "title": "Åtgärder för att stärka kontanternas funktionssätt",
+  "committee": "FiU",
+  "date": "2026-05-27",
+  "published": "2026-05-21",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag att stärka möjligheten att använda kontanter. Följande åtgärder ingår i förslaget:",
+    "Livsmedelsbutiker och apotek ska med vissa undantag ska vara skyldiga att ta emot kontanter på fysiska försäljningsställen med bemannad kassa.",
+    "Banker ska vara skyldiga att i betryggande utsträckning i hela landet tillhandahålla platser för kontantinsättningar för konsumenter.",
+    "Det ska finnas behovsanpassade tjänster för företag för att hantera växelpengar och sätta in dagskassor.",
+    "Lagändringarna börjar gälla den 1 juli 2026.",
+    "Riksdagen beslutade också att rikta en uppmaning, ett så kallat tillkännagivande, till regeringen om att utreda huruvida även vissa offentligrättsliga tjänster kan omfattas av den skyldighet att ta emot kontant betalning som föreslås för livsmedelsbutiker och apotek."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03199",
+      "designation": "2025/26:199",
+      "title": "Åtgärder för att stärka kontanternas funktionssätt",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [
+    {
+      "sfs": "2026:769",
+      "title": "Lag (2026:769) om skyldighet för livsmedelsbutiker och apotek att ta emot kontant betalning",
+      "base_sfs": "2026:769",
+      "in_force": "2026-07-01"
+    },
+    {
+      "sfs": "2026:770",
+      "title": "Lag (2026:770) om ändring i lagen (2010:751) om betaltjänster",
+      "base_sfs": "2010:751",
+      "in_force": "2026-07-01"
+    }
+  ],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Åtgärder för att stärka kontanternas funktionssätt",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Offentligrättsliga tjänster",
+      "kind": "announcement",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Tillsyn och ingripande",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "580ce251-0a8c-42db-afa4-16f9dab2a76a",
+        "about": "decision",
+        "against": ["S", "V"],
+        "parties": {
+          "S": [0, 106, 0, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [65, 0, 1, 0],
+          "V": [0, 21, 0, 0],
+          "C": [0, 0, 24, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [0, 0, 18, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 3, 0, 1],
+        "totals": [175, 130, 43, 1]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Lagstiftningens framtida utformning i övrigt",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "489a2ac2-7ba1-4e43-823b-a19b274a9863",
+        "about": "decision",
+        "against": ["C"],
+        "parties": {
+          "S": [0, 0, 106, 0],
+          "SD": [70, 0, 0, 0],
+          "M": [66, 0, 0, 0],
+          "V": [0, 0, 21, 0],
+          "C": [0, 24, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "MP": [16, 0, 2, 0],
+          "L": [16, 0, 0, 0]
+        },
+        "other": [5, 0, 3, 1],
+        "totals": [192, 24, 132, 1]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HD023993",
+      "designation": "2025/26:3993",
+      "by": "Ida Gabrielsson m.fl.",
+      "party": "V",
+      "points": [2, 4]
+    },
+    {
+      "dok_id": "HD024013",
+      "designation": "2025/26:4013",
+      "by": "Mikael Damberg m.fl.",
+      "party": "S",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HD024043",
+      "designation": "2025/26:4043",
+      "by": "Martin Ådahl m.fl.",
+      "party": "C",
+      "points": [2, 3, 4]
+    },
+    {
+      "dok_id": "HD024061",
+      "designation": "2025/26:4061",
+      "by": "Janine Alm Ericson m.fl.",
+      "party": "MP",
+      "points": [2, 3]
+    }
+  ]
+}
