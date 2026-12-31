@@ -39,6 +39,9 @@ function roundedCorners(source: string): string[] {
     const classList = tokens.length === 1 || tokens.some((t) => /^[a-z:]+-[\w[\]./-]+$/.test(t));
     if (bare && classList) found.push('rounded');
   }
+  // The attribute form, where the neighbours may all be plain words (`class="rounded border"`).
+  if (/\bclass(?:Name)?=\{?["'`](?:[^"'`\n]*\s)?rounded(?=[\s"'`])/.test(code))
+    found.push('rounded');
   if (/@apply[^;]*\srounded[\s;]/.test(code)) found.push('@apply rounded');
 
   // CSS, inline styles, style objects and custom properties such as --radius.
@@ -59,6 +62,9 @@ describe('square corners', () => {
   it.each([
     'class="border rounded-md p-4"',
     'class="sm:rounded-t-lg"',
+    'class="rounded border"',
+    'class="border rounded"',
+    'className={`rounded ${x}`}',
     'class="rounded-[4px]"',
     'className="gap-2 rounded px-1"',
     "cn(open && 'rounded')",

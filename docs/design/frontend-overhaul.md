@@ -156,7 +156,7 @@ Vertical rule (2 px ink) with a marker per step, in date order:
 | Promise (valmanifest)                                | filled square, 16 px, ink                                   |
 | Agreement (only if present)                          | violet square, 14 px, 2 px `#5B21B6` border, `#EDE9FE` fill |
 | Riksdag document (dir, SOU, Ds, prop, bet, SFS, mot) | outlined square, 14 px, 3 px ink border, ground fill        |
-| Missing step ("ingen ... kopplad ännu")              | dashed square, 12 px, 2 px dashed `#8A8A84`                 |
+| Missing step ("ingen ... kopplad ännu")              | dashed square, 14 px, 2 px dashed `#8A8A84`                 |
 
 Each item has a mono meta line (`2022-04-11 · Valmanifest`), a title (`h3`), optional badge and description. Markers are decorative (`aria-hidden`); the meta line carries the type.
 

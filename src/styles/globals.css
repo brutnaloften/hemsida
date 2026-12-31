@@ -32,8 +32,10 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
-  /* Square corners everywhere (docs/design/frontend-overhaul.md, section 4). Every step is 0 so
-     that a stray utility stays square; square-corners.test.ts rejects it anyway. */
+  /* Square corners everywhere (docs/design/frontend-overhaul.md, section 4). The default
+     (bare `rounded`) and every step are 0. `rounded-full` ignores these tokens;
+     square-corners.test.ts rejects it. */
+  --radius: 0px;
   --radius-xs: 0px;
   --radius-sm: 0px;
   --radius-md: 0px;
