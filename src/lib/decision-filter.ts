@@ -3,7 +3,6 @@
  * Pure functions so they can be tested without a DOM. Params: q, loften, omrostning, utskott,
  * sortera.
  */
-import type uFuzzy from '@leeoniya/ufuzzy';
 import type { Decision, VoteRow } from '@/schema/decision';
 import { COMMITTEE_NAMES, type PARTIES } from '@/schema/promise';
 
@@ -125,36 +124,38 @@ const compare: Record<
   titel: (a, b) => a.title.localeCompare(b.title, 'sv') || newestFirst(a, b),
 };
 
+/**
+ * The text a query is matched against. Not the committee's name or code: every name ends in
+ * "utskottet", and the committee filter covers it.
+ */
 export function searchText(row: DecisionRowData): string {
-  return [
-    row.title,
-    row.designation,
-    row.committee,
-    COMMITTEE_NAMES[row.committee] ?? '',
-    row.text,
-  ].join(' ');
+  return [row.title, row.designation, row.text].join(' ').toLocaleLowerCase('sv');
+}
+
+/** 0: every word starts a word in the title; 1: every word is in the title; 2: the rest. */
+function rank(row: DecisionRowData, words: readonly string[]): number {
+  const title = row.title.toLocaleLowerCase('sv');
+  if (words.every((w) => title.startsWith(w) || title.includes(` ${w}`))) return 0;
+  return words.every((w) => title.includes(w)) ? 1 : 2;
 }
 
 /**
- * Rows matching the filters. Without a chosen sort: best text match first when there is a query,
- * otherwise in row order (newest first). `haystack` is `rows.map(searchText)`, passed in so the
- * caller can memoise it.
+ * Rows matching the query and the filters. Every word of the query must be in the row, letter for
+ * letter: a fuzzy match reads "skott" for "skatt" and "värd" for "vård". Without a chosen sort:
+ * title matches first when there is a query, otherwise row order (newest first).
+ * `haystack` is `rows.map(searchText)`, passed in so the caller can memoise it.
  */
 export function searchRows(
-  fuzzy: uFuzzy,
   rows: readonly DecisionRowData[],
-  haystack: string[],
+  haystack: readonly string[],
   f: DecisionFilters,
 ): DecisionRowData[] {
-  const q = f.q.trim();
-  let ordered: readonly DecisionRowData[] = rows;
-  if (q) {
-    const [idxs, info, order] = fuzzy.search(haystack, q);
-    const hits = info && order ? order.map((i) => info.idx[i]!) : (idxs ?? []);
-    ordered = hits.map((i) => rows[i]!);
-  }
-  const matched = ordered.filter((r) => matchesFilters(r, f));
-  return f.sort ? matched.sort(compare[f.sort]) : matched;
+  const words = f.q.toLocaleLowerCase('sv').split(/\s+/).filter(Boolean);
+  const found = rows.filter(
+    (r, i) => words.every((w) => haystack[i]!.includes(w)) && matchesFilters(r, f),
+  );
+  if (f.sort) return found.sort(compare[f.sort]);
+  return words.length > 0 ? found.sort((a, b) => rank(a, words) - rank(b, words)) : found;
 }
 
 export interface DecisionCounts {

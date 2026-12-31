@@ -31,10 +31,13 @@ export function decisionRow(
     const bySide = voteSides(vote.parties, parties);
     const on = (value: string) =>
       bySide.find((s) => s.value === value)?.parties.map((p) => p.party) ?? [];
-    const note =
-      tallyNote(d, main) ??
-      winnerNote(main, d.laws.length > 0) ??
-      (vote.about === 'reasoning' ? 'Omröstningen gäller motiveringen.' : undefined);
+    const note = [
+      tallyNote(d, main),
+      winnerNote(main, d.laws.length > 0),
+      vote.about === 'reasoning' ? 'Omröstningen gäller motiveringen.' : undefined,
+    ]
+      .filter(Boolean)
+      .join(' ');
     shown = {
       totals: vote.totals,
       sides: [on('yes'), on('no'), on('abstain')],

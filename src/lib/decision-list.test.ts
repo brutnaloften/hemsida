@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Decision, DecisionPoint, VoteRow } from '@/schema/decision';
 import { decisionRow } from './decision-list';
-import { listCountSentence, listDescription, promiseCountLabel } from './decision-text';
+import { listCountSentence, listDescription, promiseCountLabel, YES_MEANS } from './decision-text';
 import { orderedParties } from './decision-page';
 
 const vote = (rows: { M: VoteRow; S: VoteRow }, about: 'decision' | 'reasoning' = 'decision') => ({
@@ -83,6 +83,15 @@ describe('decisionRow', () => {
       }),
     ];
     expect(row(decision({ points: reasoning })).note).toBe('Omröstningen gäller motiveringen.');
+  });
+
+  it('says that a yes is to the committee on a part yes', () => {
+    const points = [point({ method: 'vote', vote: vote({ M: [10, 0, 0, 0], S: [0, 8, 0, 0] }) })];
+    expect(row(decision({ points, outcome: 'partly' })).note).toBe(YES_MEANS);
+    const lost = [{ ...points[0]!, winner: 'reservation' as const }];
+    const note = row(decision({ points: lost, outcome: 'partly' })).note;
+    expect(note).toContain(YES_MEANS);
+    expect(note).toContain('går emot utskottet');
   });
 
   it('counts the promises that cite the betänkande', () => {

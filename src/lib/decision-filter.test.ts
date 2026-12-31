@@ -1,4 +1,3 @@
-import uFuzzy from '@leeoniya/ufuzzy';
 import { describe, expect, it } from 'vitest';
 import {
   committeeOptions,
@@ -41,7 +40,7 @@ const rows = [
 ];
 
 const ids = (f: Partial<DecisionFilters>) =>
-  searchRows(new uFuzzy({ intraMode: 1 }), [...rows].sort(newestFirst), haystack(), {
+  searchRows([...rows].sort(newestFirst), haystack(), {
     ...EMPTY_FILTERS,
     ...f,
   }).map((r) => r.id);
@@ -67,10 +66,35 @@ describe('searchRows', () => {
     expect(ids({ sort: 'titel' })).toEqual(['c', 'a', 'b']);
   });
 
-  it('searches titles, committee names and proposals', () => {
+  it('searches titles, designations and proposals', () => {
     expect(ids({ q: 'vapen' })).toEqual(['b']);
-    expect(ids({ q: 'näringsutskottet' })).toEqual(['c']);
+    expect(ids({ q: 'skärpta STRAFF' })).toEqual(['a']);
     expect(ids({ q: '2024/25:28' })).toEqual(['c']);
+    expect(ids({ q: '2022/23:b' })).toEqual(['b']);
+  });
+
+  it('does not match a row only through its committee name', () => {
+    const list = [row('x', { title: 'Vapenlagen', committee: 'SkU', designation: '2022/23:SkU1' })];
+    for (const q of ['skatt', 'skott', 'utskottet']) {
+      expect(searchRows(list, list.map(searchText), { ...EMPTY_FILTERS, q })).toEqual([]);
+    }
+  });
+
+  it('matches letter for letter', () => {
+    const list = [row('x', { title: 'Värdepapper' }), row('y', { title: 'Nationell strategi' })];
+    for (const q of ['vård', 'nato']) {
+      expect(searchRows(list, list.map(searchText), { ...EMPTY_FILTERS, q })).toEqual([]);
+    }
+  });
+
+  it('puts title matches first while searching', () => {
+    const list = [
+      row('proposal', { text: 'skatt' }),
+      row('inside', { title: 'Värnskatten' }),
+      row('start', { title: 'Sänkt skatt' }),
+    ];
+    const found = searchRows(list, list.map(searchText), { ...EMPTY_FILTERS, q: 'skatt' });
+    expect(found.map((r) => r.id)).toEqual(['start', 'inside', 'proposal']);
   });
 
   it('orders the decisions of one day by their number', () => {

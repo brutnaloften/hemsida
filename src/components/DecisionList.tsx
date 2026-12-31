@@ -1,4 +1,3 @@
-import uFuzzy from '@leeoniya/ufuzzy';
 import { useEffect, useMemo, useState } from 'react';
 import { DecisionRow } from '@/components/DecisionRow';
 import { Input } from '@/components/ui/input';
@@ -84,7 +83,6 @@ export default function DecisionList({
   const [allRows, setAllRows] = useState<DecisionRowData[] | null>(null);
   const [failed, setFailed] = useState(false);
   const rows = allRows ?? initialRows;
-  const fuzzy = useMemo(() => new uFuzzy({ intraMode: 1 }), []);
   const haystack = useMemo(() => rows.map(searchText), [rows]);
   const { total, withPromises } = counts;
   const num = (n: number) => n.toLocaleString('sv-SE');
@@ -135,10 +133,7 @@ export default function DecisionList({
     setShown(PAGE_SIZE);
   };
 
-  const matched = useMemo(
-    () => searchRows(fuzzy, rows, haystack, effective),
-    [rows, haystack, fuzzy, effective],
-  );
+  const matched = useMemo(() => searchRows(rows, haystack, effective), [rows, haystack, effective]);
 
   const active = hasActiveFilters(effective);
   // Filtering and sorting need the full list; until it is here, do not show results from the first

@@ -11,7 +11,7 @@ import {
 
 import { MIN_SHARE_TOTAL, outcomeGroups } from "../lib/facit";
 import { termsWithDecisions } from "../lib/decision-data";
-import { termYears } from "../lib/decision-text";
+import { termYears, YES_MEANS } from "../lib/decision-text";
 import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
 import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
 import { suggestPromiseUrl } from "../lib/promise-page";
@@ -183,7 +183,7 @@ const stages = [
         Under Beslut finns ärenden som riksdagen avgör under {decisionTerms.length === 1 ? "mandatperioden" : "mandatperioderna"}{" "}
         {joinSwedish(decisionTerms.map(termYears))}. Varje ärende har ett betänkande från ett utskott
         och en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
-        riksdagens öppna data, och lagarna från svensk författningssamling. Ingen AI-modell skriver
+        riksdagens öppna data, och lagarna från registret över svensk författningssamling. Ingen AI-modell skriver
         de uppgifterna. Vi hämtar nya beslut varje vecka.
       </p>
       <p>
@@ -194,9 +194,9 @@ const stages = [
       </p>
       <p>
         Omröstningen som visas först gäller den första punkten i betänkandet där riksdagen antar eller
-        avslår ett förslag eller en lag. Har ärendet ingen sådan punkt, eller beslutar riksdagen den
-        utan omröstning, visar vi ingen omröstning överst. Omröstningar om andra punkter står längre
-        ned på beslutets sida.
+        avslår ett förslag eller en lag. Har ärendet ingen sådan punkt, beslutar riksdagen den utan
+        omröstning eller saknas rösterna i riksdagens öppna data, visar vi ingen omröstning överst.
+        Omröstningar om andra punkter står längre ned på beslutets sida. {YES_MEANS}
       </p>
       <p>
         I listan betyder &quot;Partierna röstar olika&quot; att partierna inte röstar lika i minst en

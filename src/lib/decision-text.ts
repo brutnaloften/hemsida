@@ -244,6 +244,8 @@ export function decisionStep(d: Decision, point: DecisionPoint | undefined): str
 /** Said above the tally when a yes in the vote is not a yes to what the result line says. */
 export function tallyNote(d: Decision, point: DecisionPoint): string | undefined {
   // A vote on the reasoning is said by `mainPointNote`, under the tally.
+  // After a part yes the committee may propose a no on this point, and the files do not say.
+  if (point.vote?.about === 'decision' && d.outcome === 'partly') return YES_MEANS;
   if (
     point.vote?.about === 'decision' &&
     d.outcome === 'rejected' &&
