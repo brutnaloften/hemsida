@@ -45,6 +45,9 @@ export const getStaticPaths = (async () => {
   const handlers = countHandlers(decisions);
   const acts = baseActIndex(decisions);
   const byLaw = lawIndex(decisions);
+  const motionPages = new Map(
+    (await getCollection('motions')).map((e) => [e.data.dok_id, e.data.id]),
+  );
   // The build date: deploy.yml rebuilds weekly, so a repeal date that passes takes effect.
   const today = new Date().toISOString().slice(0, 10);
   return decisions.map((decision) => {
@@ -57,6 +60,12 @@ export const getStaticPaths = (async () => {
         parties: orderedParties(term),
         touched: touchedPromises(decision, index, handlers),
         state: decisionState(decision, later, today, byLaw),
+        motionIds: Object.fromEntries(
+          decision.motions.flatMap((m) => {
+            const id = motionPages.get(m.dok_id);
+            return id ? [[m.dok_id, id]] : [];
+          }),
+        ),
         later: later.slice(0, 5).map(({ decision: other, laws }) => ({
           id: other.id,
           title: other.title,
@@ -69,7 +78,7 @@ export const getStaticPaths = (async () => {
   });
 }) satisfies GetStaticPaths;
 
-const { decision: d, parties, touched, state, later, moreLater } = Astro.props;
+const { decision: d, parties, touched, state, later, moreLater, motionIds } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
@@ -232,7 +241,13 @@ const meta = 'text-sm text-muted-foreground';
                         {m.party && <PartyChip party={m.party} role={roles.get(m.party)} size="inline" title={partyName(m.party)} />}
                         <div class="min-w-0">
                           <p class="font-medium">
-                            <ExtLink href={documentUrl(m.dok_id)}>{text.followUpTitle(m.party)}</ExtLink>
+                            {motionIds[m.dok_id] ? (
+                              <a href={`${base}motion/${motionIds[m.dok_id]}/`} class="underline underline-offset-2">
+                                {text.followUpTitle(m.party)}
+                              </a>
+                            ) : (
+                              <ExtLink href={documentUrl(m.dok_id)}>{text.followUpTitle(m.party)}</ExtLink>
+                            )}
                           </p>
                           <p class={meta}>
                             <span class="font-mono">Mot. {m.designation}</span>

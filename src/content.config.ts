@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { collectionPatterns } from './lib/unpublished-terms.mjs';
 import { promiseSchema, statisticSeriesSchema, sourceSchema } from './schema/promise';
 import { decisionSchema } from './schema/decision';
+import { motionSchema } from './schema/motion';
 import { termSchema } from './schema/term';
 
 // Unpublished terms are never loaded, so nothing on the site can show or link them. Always go
@@ -45,4 +46,10 @@ const decisions = defineCollection({
   schema: decisionSchema,
 });
 
-export const collections = { promises, sources, terms, statistics, decisions };
+// Party and committee motions with a page: src/data/<term>/motions/<id>.json
+const motions = defineCollection({
+  loader: glob({ pattern: patterns.motions, base: 'src/data' }),
+  schema: motionSchema,
+});
+
+export const collections = { promises, sources, terms, statistics, decisions, motions };

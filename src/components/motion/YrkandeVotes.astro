@@ -1,0 +1,61 @@
+---
+/**
+ * A yrkande group's votes: for and against the yrkande where the data says so, else what is known
+ * about the vote on the committee's point.
+ */
+import { PartyChip } from '@/components/ui/party-chip';
+import { voteSides, type PartyRef } from '@/lib/decision-page';
+import * as text from '@/lib/motion-page';
+import { partyName } from '@/lib/promise-labels';
+
+interface Props {
+  votes: text.YrkandeVote[];
+  parties: PartyRef[];
+  /** How many yrkanden the votes are about. */
+  count: number;
+}
+const { votes, parties, count } = Astro.props;
+// With several points, each line names its own.
+const several = votes.length > 1;
+---
+
+{
+  votes.map((v) => {
+    const notes = [
+      // A vote on the point already names it.
+      several && (v.motion || !v.point.vote) && `punkt ${v.point.punkt}`,
+      v.ref.part && text.PART_NOTE,
+      v.motion && count > 1 && 'en gemensam omröstning',
+    ].filter(Boolean);
+    if (!v.motion) {
+      const said = text.pointVoteText(v);
+      return (
+        said && (
+          <p class="text-sm text-muted-foreground">
+            {[said.charAt(0).toUpperCase() + said.slice(1), ...notes].join(' · ')}
+          </p>
+        )
+      );
+    }
+    const [yes, no, abstain] = v.motion.totals;
+    return (
+      <div class="space-y-1">
+        <p class="text-sm">
+          <strong>{yes}</strong> för &middot; <strong>{no}</strong> emot
+          {abstain > 0 && <> &middot; <strong>{abstain}</strong> avstår</>}
+          {notes.length > 0 && <span class="text-muted-foreground"> &middot; {notes.join(' · ')}</span>}
+        </p>
+        <ul class="flex flex-wrap gap-x-4 gap-y-2">
+          {voteSides(v.motion.parties, parties).map((side) => (
+            <li class="flex flex-wrap items-center gap-1">
+              <span class="mr-1 text-xs text-muted-foreground">{text.MOTION_VOTE_LABELS[side.value as 'yes' | 'no' | 'abstain']}</span>
+              {side.parties.map(({ party, role }) => (
+                <PartyChip party={party} role={role} size="inline" title={partyName(party)} />
+              ))}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })
+}

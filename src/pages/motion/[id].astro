@@ -1,0 +1,331 @@
+---
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Layout from '@/layouts/Layout.astro';
+import ExtLink from '@/components/decision/ExtLink.astro';
+import VoteTable from '@/components/decision/VoteTable.astro';
+import YrkandeVotes from '@/components/motion/YrkandeVotes.astro';
+import { AiTag } from '@/components/ui/ai-tag';
+import { PartyChip } from '@/components/ui/party-chip';
+import { TimelineMarker } from '@/components/ui/timeline-marker';
+import { VerdictBadge } from '@/components/ui/verdict-badge';
+import { documentUrl, mainPoint, orderedParties } from '@/lib/decision-page';
+import { baseActIndex, laterDecisions } from '@/lib/decision-state';
+import * as decisionText from '@/lib/decision-text';
+import * as text from '@/lib/motion-page';
+import { partyName } from '@/lib/promise-labels';
+import { suggestPromiseUrl } from '@/lib/promise-page';
+import { partyRoleAt } from '@/lib/role-changes';
+import { breadcrumbLd, SITE_NAME, truncate } from '@/lib/seo';
+import { siteBase } from '@/lib/site-base';
+import { getTerms } from '@/lib/term-data';
+import { ROLE_LABELS, termPagePath } from '@/lib/terms';
+import { promisePath } from '@/lib/timeline';
+import { webSubmissions } from '@/lib/web-submission-site';
+import { COMMITTEE_NAMES } from '@/schema/promise';
+
+export const getStaticPaths = (async () => {
+  const terms = await getTerms();
+  // Once for all pages.
+  const promises = text.buildMotionPromiseIndex(
+    (await getCollection('promises')).map((e) => e.data),
+  );
+  const decisions = (await getCollection('decisions')).map((e) => e.data);
+  const reports = text.byReport(decisions);
+  const acts = baseActIndex(decisions);
+  return (await getCollection('motions')).map(({ data: motion }) => {
+    const answering = text.motionDecisions(motion, reports);
+    const later = new Map(
+      answering
+        .flatMap((d) => laterDecisions(d, acts))
+        .filter((l) => !answering.some((d) => d.id === l.decision.id))
+        .map((l) => [l.decision.id, l]),
+    );
+    const sorted = [...later.values()].sort((a, b) =>
+      a.decision.date.localeCompare(b.decision.date),
+    );
+    const term = terms.find((t) => t.id === motion.term);
+    return {
+      params: { id: motion.id },
+      props: {
+        motion,
+        term: term && { roles: term.roles, role_changes: term.role_changes },
+        parties: orderedParties(term),
+        // Only the decisions this motion needs, so a page does not carry every one.
+        reports: answering.map((d) => [`${d.rm}:${d.beteckning}`, d] as const),
+        linked: promises.get(motion.dok_id) ?? [],
+        later: sorted.slice(0, 5).map(({ decision, laws }) => ({
+          id: decision.id,
+          title: decision.title,
+          date: decision.date,
+          laws,
+        })),
+        moreLater: Math.max(0, sorted.length - 5),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { motion: m, term, parties, reports: entries, linked, later, moreLater } = Astro.props;
+const base = siteBase();
+const reports = new Map(entries);
+const decisions = entries.map(([, d]) => d);
+const roles = new Map(parties.map((p) => [p.party, p.role]));
+const own = text.motionParties(m);
+const role = own.length === 1 && term ? partyRoleAt(term, own[0]!, m.filed) : undefined;
+const heading = text.motionHeading(m);
+const answer = text.commonAnswer(m, reports);
+const sentence = text.answerSentence(m, reports);
+// The sentence names the decision when one decision answers every yrkande.
+const single =
+  decisions.length === 1 && m.yrkanden.every((y) => y.report === entries[0]![0])
+    ? decisions[0]
+    : undefined;
+// "den <date>" can only follow a sentence about answers that are all given.
+const decided = m.yrkanden.every((y) => !['pending', 'missing'].includes(text.answerOf(y, reports)));
+const groups = text.groupYrkanden(m, reports);
+const votes = groups.flatMap((g) => g.votes);
+const [table, ...moreTables] = text.motionTables(groups);
+const designation = `${m.rm}:${m.number}`;
+const motionUrl = documentUrl(m.dok_id);
+const committee = m.committee ? (COMMITTEE_NAMES[m.committee] ?? m.committee) : undefined;
+const submitHref = webSubmissions.enabled ? `${base}skicka-in/` : suggestPromiseUrl();
+const full = `${heading.title} (${designation})`;
+const branded = `${full} – ${SITE_NAME}`;
+const headers = { yes: text.MOTION_VOTE_LABELS.yes, no: text.MOTION_VOTE_LABELS.no };
+const caption = (t: text.MotionTable) =>
+  `${text.yrkandeLabel(t.numbers)} · punkt ${t.point.punkt}, ${t.point.rubrik}`;
+const h2 = 'font-serif text-2xl font-semibold';
+const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
+const step = 'relative pb-7 pl-6 last:pb-0';
+const meta = 'text-sm text-muted-foreground';
+const sourceLinks = decisions.map((d) => ({
+  href: documentUrl(d.dok_id),
+  label: `Bet. ${d.rm}:${d.beteckning}`,
+}));
+---
+
+<Layout
+  title={branded.length <= 65 ? branded : full}
+  description={truncate(text.metaDescription(m, reports), 155)}
+  term={m.term}
+  jsonLd={[
+    breadcrumbLd(
+      [
+        [`${decisionText.LIST_TITLE} ${decisionText.termYears(m.term)}`, termPagePath('beslut', m.term)],
+        [full, `motion/${m.id}/`],
+      ],
+      Astro.site!,
+    ),
+  ]}
+>
+  <article class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <a href={`${base}${termPagePath('beslut', m.term)}`} class="text-sm text-muted-foreground hover:text-foreground">
+      &larr; {decisionText.LIST_TITLE} {decisionText.termYears(m.term)}
+    </a>
+
+    <div class="mt-5 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          {own.length > 0 && (
+            <span class="flex gap-1">
+              {own.map((p) => <PartyChip party={p} role={roles.get(p)} size="inline" title={partyName(p)} />)}
+            </span>
+          )}
+          <span class="border-[1.5px] border-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-foreground">
+            Motion
+          </span>
+          <span>{decisionText.longDate(m.filed)}</span>
+        </p>
+        <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
+          {heading.title}
+        </h1>
+        {heading.formal && <p class="mt-3 text-lg text-muted-foreground [overflow-wrap:anywhere]">{heading.formal}</p>}
+
+        <section class="mt-8 border-2 border-foreground p-5" aria-labelledby="svar">
+          <div class="mb-3 flex flex-wrap items-center gap-3">
+            <h2 id="svar" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.answer}</h2>
+            {answer && (
+              <span class="result-tag" data-tone={text.ANSWERS[answer].tone}>{text.ANSWERS[answer].label}</span>
+            )}
+          </div>
+          <p class="[overflow-wrap:anywhere]">
+            {sentence}{single ? (
+              <>
+                {!decided ? '. Beslutet: ' : ` den ${decisionText.longDate(single.date)}, i beslutet `}<a href={`${base}beslut/${single.id}/`} class="underline underline-offset-2">{single.title}</a>.
+              </>
+            ) : (
+              `${decided && decisions.length > 1 ? text.inDecisions(decisions.length) : ''}.`
+            )}
+          </p>
+        </section>
+
+        <section class="mt-10" aria-labelledby="yrkanden">
+          <h2 id="yrkanden" class={h2}>{text.SECTION_TITLES.proposes}</h2>
+          {votes.some((v) => v.motion) && <p class="mt-2 text-sm text-muted-foreground">{text.VOTE_EXPLAINED}</p>}
+          {votes.some((v) => !v.motion && v.point.vote) && (
+            <p class="mt-2 text-sm text-muted-foreground">{text.POINT_VOTE_EXPLAINED}</p>
+          )}
+          <ol class="mt-3">
+            {groups.map((g) => (
+              <li class="space-y-2 border-t border-border py-4">
+                {g.yrkanden.map((y) => (
+                  <div class="flex items-start gap-3">
+                    <span class="min-w-8 shrink-0 border border-foreground px-1 text-center font-mono text-xs font-medium leading-6">
+                      <span class="sr-only">Yrkande </span>{y.number}
+                    </span>
+                    <p class="min-w-0 [overflow-wrap:anywhere]">{y.text}</p>
+                  </div>
+                ))}
+                <div class="space-y-2 pl-11">
+                  <p>
+                    <span class="result-tag" data-tone={text.ANSWERS[g.answer].tone}>{text.ANSWERS[g.answer].label}</span>
+                  </p>
+                  <YrkandeVotes votes={g.votes} parties={parties} count={g.yrkanden.length} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="mt-10" aria-labelledby="loften">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="loften" class={h2}>{text.PROMISES_TITLE}</h2>
+            {linked.length > 0 && <AiTag />}
+          </div>
+          {linked.length === 0 ? (
+            <p class="mt-3 border-[1.5px] border-dashed border-[var(--dashed)] p-4 text-muted-foreground">
+              {text.NO_PROMISE_TEXT} <a href={submitHref} class="underline underline-offset-2">{decisionText.SECTION_TITLES.suggest}</a>
+            </p>
+          ) : (
+            <ul class="mt-3">
+              {linked.map(({ promise, relevance, note }) => (
+                <li class="border-t border-border py-3">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span class="flex gap-1">
+                      {promise.parties.map((p) => (
+                        <PartyChip party={p} role={roles.get(p)} size="inline" title={partyName(p)} />
+                      ))}
+                    </span>
+                    <a
+                      href={`${base}${promisePath(promise.id)}`}
+                      class="min-w-0 flex-[1_1_14rem] font-medium underline underline-offset-2 [overflow-wrap:anywhere]"
+                    >
+                      {promise.title}
+                    </a>
+                    <VerdictBadge verdict={promise.verdict.value} />
+                  </div>
+                  {(note || relevance === 'contradicts') && (
+                    <p class="mt-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+                      {relevance === 'contradicts' && (
+                        <>
+                          <span class="evidence-against">Motverkar</span>
+                          <span class="sr-only"> löftet</span>{' '}
+                        </>
+                      )}
+                      {note}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {table && (
+          <section class="mt-10" aria-labelledby="roster">
+            <h2 id="roster" class={h2}>{text.SECTION_TITLES.votes}</h2>
+            <VoteTable point={table.point} vote={table.vote} parties={parties} caption={caption(table)} headers={headers} />
+            {moreTables.length > 0 && (
+              <details class="mt-4 border-t border-border">
+                <summary class="min-h-11 cursor-pointer py-3 text-sm font-medium">{text.moreTablesSummary(moreTables.length)}</summary>
+                {moreTables.map((t) => (
+                  <VoteTable point={t.point} vote={t.vote} parties={parties} caption={caption(t)} headers={headers} />
+                ))}
+              </details>
+            )}
+          </section>
+        )}
+
+        {decisions.length > 0 && (
+          <section class="mt-10" aria-labelledby="sedan">
+            <h2 id="sedan" class={h2}>{text.SECTION_TITLES.next}</h2>
+            <ol class="mt-5 ml-1.5 border-l-2 border-foreground/80">
+              {decisions.map((d) => (
+                <li class={step}>
+                  <TimelineMarker step="promise" />
+                  <p class={meta}><span class="font-mono">{d.date}</span> &middot; Beslut</p>
+                  <p class="font-medium [overflow-wrap:anywhere]">
+                    <a href={`${base}beslut/${d.id}/`} class="underline underline-offset-2">{d.title}</a>
+                  </p>
+                  <p class={meta}>{decisionText.decisionStep(d, mainPoint(d))}</p>
+                </li>
+              ))}
+              {later.map((l) => (
+                <li class={step}>
+                  <TimelineMarker step="promise" />
+                  <p class={meta}><span class="font-mono">{l.date}</span> &middot; {decisionText.LATER_LABEL}</p>
+                  <p class="font-medium [overflow-wrap:anywhere]">
+                    <a href={`${base}beslut/${l.id}/`} class="underline underline-offset-2">{l.title}</a>
+                  </p>
+                  <p class={`${meta} [overflow-wrap:anywhere]`}>{decisionText.laterLawsLine(l.laws)}</p>
+                </li>
+              ))}
+            </ol>
+            {moreLater > 0 && <p class={`mt-3 ${meta}`}>{decisionText.moreLaterNote(moreLater)}</p>}
+          </section>
+        )}
+      </div>
+
+      <aside class="min-w-0 space-y-7 text-sm lg:pt-1" aria-label={text.SECTION_TITLES.about}>
+        <section>
+          <h2 class={sideTitle}>{text.SECTION_TITLES.about}</h2>
+          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 [overflow-wrap:anywhere]">
+            <dt class="text-muted-foreground">Typ</dt>
+            <dd>{text.KIND_LABELS[m.kind]}</dd>
+            <dt class="text-muted-foreground">Av</dt>
+            <dd>{m.by}</dd>
+            {m.answers && (
+              <>
+                <dt class="text-muted-foreground">Svar på</dt>
+                <dd>{text.answersShort(m.answers)}</dd>
+              </>
+            )}
+            {committee && (
+              <>
+                <dt class="text-muted-foreground">Utskott</dt>
+                <dd>{m.committee}</dd>
+              </>
+            )}
+            {role && (
+              <>
+                <dt class="text-muted-foreground">Roll</dt>
+                <dd>{ROLE_LABELS[role]}</dd>
+              </>
+            )}
+            <dt class="text-muted-foreground">Period</dt>
+            <dd><a href={`${base}${termPagePath('start', m.term)}`} class="underline underline-offset-2">{m.term}</a></dd>
+          </dl>
+        </section>
+        <section>
+          <h2 class={sideTitle}>{text.SECTION_TITLES.sources}</h2>
+          <ul class="mt-2 space-y-1">
+            <li><ExtLink href={motionUrl}>Mot. {designation}</ExtLink></li>
+            {sourceLinks.length > 3 ? (
+              <li>
+                <details>
+                  <summary class="min-h-11 cursor-pointer py-3">Betänkanden ({sourceLinks.length})</summary>
+                  <ul class="space-y-1">
+                    {sourceLinks.map((s) => <li><ExtLink href={s.href}>{s.label}</ExtLink></li>)}
+                  </ul>
+                </details>
+              </li>
+            ) : (
+              sourceLinks.map((s) => <li><ExtLink href={s.href}>{s.label}</ExtLink></li>)
+            )}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Layout>

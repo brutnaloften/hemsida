@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { decisionId, termOfRm } from '../../tools/lib/decisions.ts';
+import type { Decision } from '../schema/decision.ts';
 import { motionSchema, type Motion } from '../schema/motion.ts';
 
 /** Terms with committed motion files (those with decision files). */
@@ -34,6 +35,24 @@ describe('motion files', () => {
         : [`${term}/${name}: id or term does not match`];
     });
     expect(bad).toEqual([]);
+  });
+
+  it('link to a decision that exists', () => {
+    const reports = new Set(
+      TERMS.flatMap((term) => {
+        const path = fileURLToPath(new URL(`./${term}/decisions`, import.meta.url));
+        return readdirSync(path).map((f) => {
+          const d = JSON.parse(readFileSync(`${path}/${f}`, 'utf8')) as Decision;
+          return `${d.rm}:${d.beteckning}`;
+        });
+      }),
+    );
+    const without = motions.flatMap(({ name, data }) =>
+      (data as Motion).yrkanden.some((y) => y.report?.split(',').some((r) => reports.has(r)))
+        ? []
+        : [name],
+    );
+    expect(without).toEqual([]);
   });
 
   it('have unique dok_id', () => {

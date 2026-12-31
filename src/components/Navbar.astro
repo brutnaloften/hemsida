@@ -29,7 +29,9 @@ const links = [
 // Path segments after the base, e.g. ['2022-2026', 'partier', 'm'] or ['lofte', 'x'].
 const segments = Astro.url.pathname.slice(base.length - 1).split('/').filter(Boolean);
 const isCurrent = (section: string) =>
-  segments.includes(section) || (section === 'lofter' && segments[0] === 'lofte');
+  segments.includes(section) ||
+  (section === 'lofter' && segments[0] === 'lofte') ||
+  (section === 'beslut' && segments[0] === 'motion');
 // "page" only on the section's own page; sub-pages (a party, a promise) mark their parent with "true".
 const current = (section: string) =>
   !isCurrent(section) ? undefined : segments.at(-1) === section ? 'page' : 'true';
