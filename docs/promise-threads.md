@@ -1,6 +1,6 @@
 # Promise threads across election years
 
-`tools/match-promises.ts` (bead `hemsida-gx7d.4`) finds the manifesto promises a party has made before. The result is `src/data/promise-threads.json`. The site reads only its threads (see "On the site"), and the tool changes no promise file.
+`tools/match-promises.ts` (bead `hemsida-gx7d.4`) finds the manifesto promises a party has made before. The result is `src/data/promise-threads.json`. The site does not read it (see "On the site"), and the tool changes no promise file.
 
 ```sh
 node --experimental-strip-types tools/match-promises.ts --dry-run    # plan and usage so far
@@ -24,7 +24,7 @@ It runs on the local subscription login and refuses `ANTHROPIC_API_KEY`. Answers
 
 A candidate cites earlier promises that were confirmed as `same` or `variant` of it directly, with the verdict `expired`, `unfulfilled`, `broken` or `abandoned`, and no earlier promise anywhere in its thread may be `fulfilled` or `partially_fulfilled`. `unassessed`, `no_evidence`, `not_assessable` and `in_progress` prove nothing. A negative promise (`negative: true`, not to do something) is never cited on `expired`, because a kept one ends `expired` too.
 
-**What `expired` means.** It records that the term ended without a decisive verdict, not that the promise failed (`docs/data-model.md`). Nearly every citation rests on it. A card built from this file (`hemsida-gx7d.3`) may say that the party has promised this before and that we have found no delivery; it must not say that the earlier promise failed or was broken. It must also skip candidates flagged `reviewed_doubtful`. Verdicts are a snapshot: whoever renders a card must read the current ones.
+**What `expired` means.** It records that the term ended without a decisive verdict, not that the promise failed (`docs/data-model.md`). Nearly every citation rests on it. So nothing built from a candidate may say that the earlier promise failed or was broken. Verdicts are a snapshot: whoever shows one must read the current value.
 
 `tier` is `strong` unless `check` lists a reason:
 
@@ -41,4 +41,15 @@ A candidate cites earlier promises that were confirmed as `same` or `variant` of
 
 ## On the site
 
-A promise page shows a purple "Analys" card, "Lovat förut", when the promise is a key in `src/data/promised-before.json` (`src/lib/promised-before.ts`). That list is picked by hand from the `strong` candidates: each pair was read, only the same commitment is cited, and pairs whose earlier promise looks delivered are left out. A new run of the tool adds no card by itself. The card goes away when a cited promise, or an earlier one in its thread, gets a verdict that records delivery.
+A promise page shows a purple "Analys" card, "Lovat förut", when the promise is a key in `src/data/promised-before.json` (`src/lib/promised-before.ts`). The card lists the earlier promises of the same commitment with their current verdicts, whatever they are, and claims nothing about delivery. It states the verdict in a sentence only when all cited promises have the same one. The `candidates` of the data file play no part in it.
+
+## The second check
+
+`src/data/promised-before.json` is written only by `tools/check-recurrences.ts` (bead `hemsida-gx7d.5`), so a new matching run adds no card by itself.
+
+```sh
+node --experimental-strip-types tools/check-recurrences.ts --dry-run   # pairs left to check, usage so far
+node --experimental-strip-types tools/check-recurrences.ts             # check, write the card list
+```
+
+It takes every `same` pair (changed versions are not shown), less the hand exclusions in `tools/promised-before-exclusions.json` (`"<earlier id> <later id>": reason`, for pairs that are not the same commitment), and asks one model call per pair whether "the party promised the same thing" is true, with its own stricter prompt and without the first pass's note; unsure means no. It runs on the local subscription login, refuses `ANTHROPIC_API_KEY`, caches in `tools/out/recurrence-cache`, resumes, and stops at `--max-cost` (default 10 USD list price). Every answer is committed in `tools/promised-before-checks.json`. A test fails if the card list holds a pair that is not `same`, did not pass or is excluded, so after a matching run that changes a listed pair, run the check again.
