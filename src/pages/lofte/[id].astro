@@ -14,6 +14,16 @@ import { VoteBadge } from '@/components/ui/vote-badge';
 import { TimelineMarker } from '@/components/ui/timeline-marker';
 import { agreementName, VERDICT_LABELS } from '@/schema/promise';
 import RiksdagEntry from '@/components/RiksdagEntry.astro';
+import DecisionCard from '@/components/decision/DecisionCard.astro';
+import {
+  buildDecisionIndex,
+  cardRelevance,
+  groupEvidence,
+  groupSteps,
+  ruledOutPairs,
+} from '@/lib/decision-group';
+import judgedNone from '../../../tools/invariant-judged-none.json';
+import sfsOverrides from '../../../tools/sfs-overrides.json';
 import ReviewBlock from '@/components/ReviewBlock.astro';
 import BudgetEntry from '@/components/BudgetEntry.astro';
 import { formatBudgetChange } from '@/lib/budget-evidence';
@@ -52,6 +62,10 @@ export const getStaticPaths = (async () => {
   const terms = await getTerms();
   const sources = new Map((await getCollection('sources')).map((e) => [e.data.id, e.data]));
   const seriesRows = await getCollection('statistics');
+  const decisions = buildDecisionIndex(
+    (await getCollection('decisions')).map((e) => e.data),
+    ruledOutPairs(judgedNone, sfsOverrides),
+  );
   const all = promises.map((e) => e.data);
   const titles = new Map(all.map((p) => [p.id, p.title]));
   const byId = new Map(all.map((p) => [p.id, p]));
@@ -75,11 +89,12 @@ export const getStaticPaths = (async () => {
           .map((e) => [e.data.id, e.data]),
       ),
       titles,
+      decisions,
       cited: promisedBefore(promise, acceptedPairs, byId),
       linkedTimelines: withoutShownDocuments(
         promise.evidence,
         linkedRiksdagTimelines(promise, byId),
-      ),
+      ).map((t) => ({ ...t, parties: byId.get(t.id)!.parties, cited: byId.get(t.id)!.evidence })),
       retraction: retractionOf(promise, reviewHistory),
       reviews: reviewRecords(promise.id, reviewHistory),
       basedOn: (reverse.get(promise.id) ?? []).map((p) => ({ id: p.id, title: p.title })),
@@ -100,6 +115,7 @@ const {
   sources,
   series,
   titles,
+  decisions,
   cited,
   linkedTimelines,
   retraction,
@@ -110,8 +126,9 @@ const {
 const source = sources.get(promise.source.id);
 const links = source ? sourceLinks(source) : undefined;
 const { verdict } = promise;
-const steps = buildTimelineSteps(promise, source);
-const hasRealContext = steps.some((s) => s.type === 'budget' && formatBudgetChange(s.evidence).realContext);
+const timeline = buildTimelineSteps(promise, source);
+const steps = groupSteps(timeline, decisions);
+const hasRealContext = timeline.some((s) => s.type === 'budget' && formatBudgetChange(s.evidence).realContext);
 const link = 'underline underline-offset-2';
 const base = siteBase();
 const mainParty = promise.parties[0];
@@ -326,6 +343,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
               evidence={promise.evidence}
               reviews={reviews}
               historyHref={history}
+              decisions={decisions}
             />
           )}
         </section>
@@ -368,6 +386,25 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                   id={'evidence' in s ? anchorFor(s.evidence) : undefined}
                   class={progress && 'evidence' in s ? `${stepClass} scroll-mt-20` : stepClass}
                 >
+                  {s.type === 'decision' &&
+                    s.group.entries.map((e) => {
+                      const id = anchorFor(e);
+                      return id && <span id={id} class="absolute top-0 scroll-mt-20" />;
+                    })}
+                  {s.type === 'decision' && (
+                    <>
+                      <TimelineMarker
+                        step={cardRelevance(s.group.entries).mark === 'contradicts' ? 'against' : 'decision'}
+                      />
+                      <DecisionCard
+                        group={s.group}
+                        decisions={decisions}
+                        parties={promise.parties}
+                        termRecord={termRecord}
+                        promise={promise}
+                      />
+                    </>
+                  )}
                   {s.type === 'promise' && (
                     <>
                       <TimelineMarker step="promise" />
@@ -506,12 +543,33 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                     </a>
                   </h3>
                   <ol class="mt-3 ml-1.5 border-l-2 border-foreground/80">
-                    {t.evidence.map((e) => (
-                      <li class="relative pb-6 pl-6 last:pb-0">
-                        <TimelineMarker step="document" />
-                        <RiksdagEntry entry={e} />
-                      </li>
-                    ))}
+                    {groupEvidence(t.evidence, decisions)
+                      .sort((a, b) =>
+                        (a.type === 'decision' ? a.group.decision.date : a.evidence.date).localeCompare(
+                          b.type === 'decision' ? b.group.decision.date : b.evidence.date,
+                        ),
+                      )
+                      .map((g) =>
+                        g.type === 'document' ? (
+                          <li class="relative pb-6 pl-6 last:pb-0">
+                            <TimelineMarker step="document" />
+                            <RiksdagEntry entry={g.evidence} />
+                          </li>
+                        ) : (
+                          <li class="relative pb-6 pl-6 last:pb-0">
+                            <TimelineMarker
+                              step={cardRelevance(g.group.entries).mark === 'contradicts' ? 'against' : 'decision'}
+                            />
+                            <DecisionCard
+                              group={g.group}
+                              decisions={decisions}
+                              parties={t.parties}
+                              termRecord={termRecord}
+                              promise={{ id: t.id, cited: [...t.cited, ...promise.evidence] }}
+                            />
+                          </li>
+                        ),
+                      )}
                   </ol>
                 </div>
               ))}

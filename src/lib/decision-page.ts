@@ -78,7 +78,7 @@ function telling(d: Decision, handlers: ReadonlyMap<string, number>): Decision['
  * The keys of the documents whose promise links count for a decision. A law that several decisions
  * list carries contents from several bills, so a link to it says nothing about any one of them.
  */
-function documentKeys(
+export function documentKeys(
   d: Decision,
   handlers: ReadonlyMap<string, number>,
 ): [string, Link['kind']][] {

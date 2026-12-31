@@ -4,9 +4,13 @@
  * only recorded data. Approvals are not stored per verdict, so the page never claims one.
  */
 import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
+import ControlDocument from '@/components/ControlDocument.astro';
 import { inPageHref } from '@/lib/in-page-link';
-import { evidenceKindLabel, isSweptVerdict } from '@/lib/promise-labels';
+import { isSweptVerdict } from '@/lib/promise-labels';
 import { uniqueDocuments, type ReviewRecord } from '@/lib/promise-page';
+import { cardRelevance, groupEvidence, type DecisionIndex } from '@/lib/decision-group';
+import { CARD_LABEL, CONTROL_HEADING } from '@/lib/decision-text';
+import { siteBase } from '@/lib/site-base';
 
 interface Props {
   verdict: PromiseRecord['verdict'];
@@ -16,12 +20,15 @@ interface Props {
   evidence: PromiseRecord['evidence'];
   reviews: ReviewRecord[];
   historyHref: string | undefined;
+  decisions: DecisionIndex;
 }
-const { verdict, ai, reasoningByAi, evidence, reviews, historyHref } = Astro.props;
+const { verdict, ai, reasoningByAi, evidence, reviews, historyHref, decisions } = Astro.props;
+const base = siteBase();
 // Set by the rule-based term-end sweep, not judged by a model (docs/data-model.md).
 const swept = isSweptVerdict(verdict);
 const assessed = verdict.value !== 'unassessed';
 const documents = uniqueDocuments(evidence.filter(isRiksdagEvidence));
+const grouped = groupEvidence(documents, decisions);
 const hasFigures = evidence.some((e) => e.kind === 'budget' || e.kind === 'statistic');
 const link = 'underline underline-offset-2';
 const heading = 'mt-4 font-semibold';
@@ -52,23 +59,42 @@ const heading = 'mt-4 font-semibold';
           </dd>
         </dl>
 
-        <h3 class={heading}>Dokument att kontrollera mot</h3>
+        <h3 class={heading}>
+          {grouped.some((g) => g.type === 'decision') ? CONTROL_HEADING : 'Dokument att kontrollera mot'}
+        </h3>
         {documents.length === 0 ? (
           <p class="mt-1 text-muted-foreground">Inga riksdagsdokument är kopplade till löftet.</p>
         ) : (
           <ul class="mt-1 space-y-1">
-            {documents.map((d) => (
-              <li class="[overflow-wrap:anywhere]">
-                <a href={d.url} target="_blank" rel="noopener noreferrer" class={link}>
-                  {d.designation}
-                </a>{' '}
-                <span class="text-muted-foreground">
-                  {evidenceKindLabel(d)}
-                  {d.relevance === 'partial' && ', delvis relevant'}
-                  {d.relevance === 'contradicts' && ', motverkar löftet'}
-                </span>
-              </li>
-            ))}
+            {grouped.map((g) => {
+              if (g.type === 'document') {
+                return (
+                  <li class="[overflow-wrap:anywhere]">
+                    <ControlDocument entry={g.evidence} />
+                  </li>
+                );
+              }
+              const { mark } = cardRelevance(g.group.entries);
+              return (
+                <li class="[overflow-wrap:anywhere]">
+                  <a href={`${base}beslut/${g.group.decision.id}/`} class={link}>
+                    {g.group.decision.title}
+                  </a>{' '}
+                  <span class="text-muted-foreground">
+                    {CARD_LABEL}
+                    {mark === 'partial' && ', delvis relevant'}
+                    {mark === 'contradicts' && ', motverkar löftet'}
+                  </span>
+                  <ul class="mt-1 space-y-1 border-l-2 border-border pl-3">
+                    {g.group.entries.map((d) => (
+                      <li>
+                        <ControlDocument entry={d} />
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
           </ul>
         )}
         {hasFigures && (
