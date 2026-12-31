@@ -358,6 +358,28 @@ function motionsOf(
     });
 }
 
+// --- proposer -----------------------------------------------------------------------------------
+
+/** "Behandlade förslag Utskottet lägger på eget initiativ fram ..." */
+const OWN_INITIATIVE = /\bBehandlade förslag Utskottet [^.]{0,60}\bpå eget initiativ\b/;
+/** The first reading of a vilande amendment that began in the committee. */
+const FIRST_READING_INITIATIVE = /\bI sitt betänkande lade utskottet på eget initiativ fram\b/;
+/** "lade regeringen fram förslag till en ändring i regeringsformen (prop. 2025/26:78)" */
+const FIRST_READING_GOVERNMENT =
+  /\blade regeringen fram (?:ett )?förslag\b[^()]{0,200}\(prop\. \d{4}\/\d{2}:\d+/;
+
+/**
+ * Who put forward a matter that lists no proposal, from the betänkande's text, or undefined. A
+ * vilande amendment is decided a second time without a proposition among the documents handled.
+ */
+function proposerOf(xml: string, points: ParsedPoint[]): Decision['proposer'] {
+  const text = htmlParagraphs(raw(xml, 'html')).join(' ');
+  if (OWN_INITIATIVE.test(text)) return 'committee';
+  if (!points.some((p) => p.point.rubrik.startsWith('Vilande'))) return undefined;
+  if (FIRST_READING_INITIATIVE.test(text)) return 'committee';
+  return FIRST_READING_GOVERNMENT.test(text) ? 'government' : undefined;
+}
+
 // --- laws ---------------------------------------------------------------------------------------
 
 type DecisionLaw = Decision['laws'][number];
@@ -406,6 +428,7 @@ export function lostContent(next: Decision, prev: Decision): string[] {
       lost.push(`the winner of point ${before.punkt}`);
     }
   }
+  if (prev.proposer && !next.proposer && next.proposals.length === 0) lost.push('the proposer');
   if (prev.main_point !== null && next.main_point === null) lost.push('the main point');
   if (prev.outcome !== 'other' && next.outcome === 'other') lost.push(`outcome ${prev.outcome}`);
   return lost;
@@ -473,6 +496,7 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
   });
   const committeeSummary = tidy(decode(uppgift(xml, 'beslutssammanfattningusk')));
   const main = points.find((p) => p.disposition && p.disposition !== 'file');
+  const proposer = proposals.length === 0 ? proposerOf(xml, points) : undefined;
 
   const parsed = decisionSchema.safeParse({
     id: decisionId(rm, beteckning),
@@ -493,6 +517,7 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
         .map((l) => ({ sfs: l.sfs, title: l.title, base_sfs: l.base_sfs, in_force: l.ikraft })),
     ),
     points: points.map((p) => p.point),
+    ...(proposer ? { proposer } : {}),
     main_point: main?.point.punkt ?? null,
     motions: motionsOf(refs, points, proposals),
   });

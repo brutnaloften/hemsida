@@ -143,6 +143,12 @@ export const decisionSchema = z
       }),
     ),
     points: z.array(decisionPointSchema),
+    /**
+     * Who put the matter forward when `proposals` is empty and the betänkande's own text says it:
+     * the government (a vilande constitutional amendment, final decision) or the committee on its
+     * own initiative. Absent when unknown.
+     */
+    proposer: z.enum(['government', 'committee']).optional(),
     /** The first point that adopts or rejects a proposal or a law; null when none does. */
     main_point: punkt.nullable(),
     motions: z.array(

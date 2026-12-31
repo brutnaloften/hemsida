@@ -59,6 +59,7 @@ const { decision: d, parties, touched } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
+const proposer = proposedBy(d);
 const result = text.resultOf(d);
 const winner = text.winnerNote(main, d.laws.length > 0);
 const summary = text.quotedSummary(d);
@@ -311,8 +312,12 @@ const meta = 'text-sm text-muted-foreground';
           <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             <dt class="text-muted-foreground">Typ</dt>
             <dd>{decisionType(d)}</dd>
-            <dt class="text-muted-foreground">Förslag från</dt>
-            <dd>{proposedBy(d)}</dd>
+            {proposer && (
+              <>
+                <dt class="text-muted-foreground">Förslag från</dt>
+                <dd>{proposer}</dd>
+              </>
+            )}
             <dt class="text-muted-foreground">Utskott</dt>
             <dd>{d.committee}</dd>
             <dt class="text-muted-foreground">Period</dt>

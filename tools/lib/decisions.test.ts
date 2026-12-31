@@ -154,6 +154,30 @@ describe('parseDecision', () => {
     expect(point(d, 1)).toMatchObject({ method: 'vote', vote: { about: 'reasoning' } });
   });
 
+  it('reads the proposer from the text when no proposal is listed', () => {
+    // A decided betänkande without its `behandlar` references and with the given body text.
+    const proposer = (body: string, rubrik?: string) => {
+      let xml = fixture('hb01mju5')
+        .replaceAll('<referenstyp>behandlar<', '<referenstyp>other<')
+        .replace(/<html>[\s\S]*<\/html>/, '')
+        .replace('</dokument>', `<html>&lt;p&gt;${body}&lt;/p&gt;</html></dokument>`);
+      if (rubrik) xml = xml.replace(/<rubrik>[^<]*</, `<rubrik>${rubrik}<`);
+      return parseDecision(xml)?.proposer;
+    };
+    const first =
+      'lade regeringen fram förslag till en ändring i regeringsformen (prop. 2025/26:78).';
+    expect(proposer(first, 'Vilande förslag')).toBe('government');
+    // Outside a vilande decision the sentence is only background.
+    expect(proposer(first)).toBeUndefined();
+    expect(
+      proposer('I sitt betänkande lade utskottet på eget initiativ fram ett förslag', 'Vilande'),
+    ).toBe('committee');
+    expect(proposer('Behandlade förslag Utskottet lägger på eget initiativ fram förslag.')).toBe(
+      'committee',
+    );
+    expect(proposer('Utskottet har tidigare på eget initiativ föreslagit det.')).toBeUndefined();
+  });
+
   it('returns null for an undecided betänkande', () => {
     expect(parseDecision(fixture('hb01ku20d3'))).toBeNull();
   });

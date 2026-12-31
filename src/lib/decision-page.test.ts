@@ -8,6 +8,7 @@ import {
   orderedParties,
   ownVotes,
   partyStance,
+  proposedBy,
   sfsRange,
   splitMotions,
   touchedPromises,
@@ -190,6 +191,20 @@ describe('party sides', () => {
     expect(partyStance([5, 5, 0, 1])).toBeUndefined();
     expect(partyStance([0, 0, 0, 3])).toBe('absent');
     expect(partyStance(undefined)).toBeUndefined();
+  });
+});
+
+describe('proposedBy', () => {
+  const empty: Decision = { ...mju5, proposals: [], motions: [], proposer: undefined };
+
+  it('never claims a proposer that the documents do not give', () => {
+    expect(proposedBy(empty)).toBeUndefined();
+  });
+
+  it('names the government or the committee where the betänkande says so', () => {
+    expect(proposedBy({ ...empty, proposer: 'government' })).toBe('Regeringen');
+    expect(proposedBy({ ...empty, proposer: 'committee' })).toBe('Utskottet');
+    expect(proposedBy(load('2024-25-ku14'))).toBe('Utskottet och riksdagsledamöter');
   });
 });
 

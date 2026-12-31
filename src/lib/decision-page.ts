@@ -237,12 +237,15 @@ export function sfsRange(laws: Decision['laws']): string {
     : `SFS ${laws.map((l) => l.sfs).join(', ')}`;
 }
 
-/** Who puts the matter before the Riksdag. */
-export function proposedBy(d: Decision): string {
+/** Who puts the matter before the Riksdag, or undefined when the documents do not say. */
+export function proposedBy(d: Decision): string | undefined {
   const kinds = new Set(d.proposals.map((p) => p.kind));
   if (kinds.has('proposition') || kinds.has('skrivelse')) return 'Regeringen';
   if (kinds.size > 0) return 'Ett riksdagsorgan';
-  return d.motions.length > 0 ? 'Riksdagsledamöter' : 'Utskottet';
+  const members = d.motions.length > 0;
+  if (d.proposer === 'government') return 'Regeringen';
+  if (d.proposer === 'committee') return members ? 'Utskottet och riksdagsledamöter' : 'Utskottet';
+  return members ? 'Riksdagsledamöter' : undefined;
 }
 
 export function decisionType(d: Decision): string {
