@@ -94,7 +94,7 @@ export function termOfRm(rm: string): string {
 
 // --- what a point's text does -------------------------------------------------------------------
 
-type Disposition = 'adopt' | 'reject' | 'partly' | 'file';
+type Disposition = 'adopt' | 'reject' | 'partly' | 'file' | 'unclear';
 
 const PROPOSAL = '(?:proposition|skrivelse|framställning|redogörelse)(?:n|en|erna|arna)?';
 const OWNER = '(?:regeringens|framställningens|utskottets)';
@@ -105,7 +105,9 @@ const PARTLY = [
 ];
 const ADOPT = [
   re(`\\bbifaller (?:riksdagen )?(?:regeringens )?${PROPOSAL}`),
-  re(`\\bantar (?:som vilande |slutligt )?(?:det vilande )?(?:${OWNER} )?(?:vilande )?förslag`),
+  re(
+    `\\bantar (?:som vilande |slutligt )?(?:(?:det|de) vilande )?(?:${OWNER} )?(?:vilande )?förslag`,
+  ),
   re('\\bantar (?:som vilande )?(?:utskottets |regeringens )?lag'),
   re('\\bgodkänner (?:avtalet|konventionen|protokollet|överenskommelsen|ändringen|ändringarna)'),
   re(`\\bgodkänner ${OWNER} förslag`),
@@ -115,10 +117,19 @@ const REJECT = [
   re(`\\bavslår (?:riksdagen )?(?:regeringens )?${PROPOSAL}`),
   re(`\\bavslår ${OWNER} (?:förslag|proposition)`),
 ];
+/**
+ * Funds granted as the government proposed, and in the next sentence the same proposal rejected
+ * (HD01TU1): one of the two is a slip, and the text cannot say which.
+ */
+const CONTRADICTION =
+  /\banvisar[^.]*\benligt regeringens förslag\. ?därmed avslår riksdagen proposition/i;
+/** A first reading of a constitutional amendment: adopted as vilande, not yet law. */
+const VILANDE = /\bantar\b[^.]*?\bsom vilande\b/i;
 const FILE = /\blägger\b[^.]*\btill handlingarna\b/i;
 
 /** How a committee point's proposal text disposes of a proposal, or null when it does not. */
 export function disposition(forslag: string): Disposition | null {
+  if (CONTRADICTION.test(forslag)) return 'unclear';
   if (PARTLY.some((p) => p.test(forslag))) return 'partly';
   const adopts = ADOPT.some((p) => p.test(forslag));
   const rejects = REJECT.some((p) => p.test(forslag));
@@ -234,6 +245,8 @@ function parsePoint(
       rubrik: field(block, 'rubrik'),
       kind,
       ...winner,
+      // Only when the committee's text stood: otherwise it says nothing about what was adopted.
+      ...(winner.winner === 'committee' && VILANDE.test(forslag) ? { vilande: true } : {}),
       method,
       ...(vote ? { vote: { ...(id ? { id } : {}), ...vote } } : {}),
     },
@@ -254,6 +267,7 @@ function outcomeOf(
   if (chamber && /återförvisa/i.test(chamber.text)) return 'other';
 
   const disposing = points.filter((p) => p.disposition && p.disposition !== 'file');
+  if (disposing.some((p) => p.disposition === 'unclear')) return 'other';
   if (disposing.length > 0) {
     // Where the committee's text did not stand, its disposition says nothing about the decision.
     const stood = disposing.filter((p) => p.point.winner === 'committee');

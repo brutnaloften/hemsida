@@ -87,6 +87,8 @@ export const decisionPointSchema = z
     winner: z.enum(POINT_WINNERS),
     /** The winning reservation's number, when `winner` is `reservation`. */
     reservation: punkt.optional(),
+    /** A constitutional amendment adopted as vilande (first reading): not yet law. */
+    vilande: z.literal(true).optional(),
     /** `vote` without `vote` below means the tally is missing from the API (special rules). */
     method: z.enum(['vote', 'acclamation', 'unknown']),
     vote: decisionVoteSchema.optional(),

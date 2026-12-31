@@ -127,6 +127,23 @@ describe('parseDecision', () => {
     expect(d.proposals[0]?.kind).toBe('skrivelse');
   });
 
+  it('flags a first reading of a constitutional amendment', () => {
+    const d = parse('hd01ku32');
+    expect(d.outcome).toBe('adopted');
+    expect(point(d, d.main_point!)).toMatchObject({ vilande: true });
+    expect(point(parse('hb01mju5'), 1)?.vilande).toBeUndefined();
+  });
+
+  it('does not guess when a budget point grants and rejects the same proposal', () => {
+    const d = parse('hd01tu1');
+    expect(d).toMatchObject({ outcome: 'other', main_point: 2 });
+  });
+
+  it('marks a motivfråga vote as about the reasoning, not the bill', () => {
+    const d = parse('ha01sku22');
+    expect(point(d, 1)).toMatchObject({ method: 'vote', vote: { about: 'reasoning' } });
+  });
+
   it('returns null for an undecided betänkande', () => {
     expect(parseDecision(fixture('hb01ku20d3'))).toBeNull();
   });
@@ -145,6 +162,11 @@ describe('disposition', () => {
     ['Därmed bifaller riksdagen proposition 2023/24:28 och avslår motionerna', 'adopt'],
     ['Därmed bifaller riksdagen delvis proposition 2022/23:1', 'partly'],
     ['Riksdagen avslår regeringens förslag. Därmed avslår riksdagen proposition 1', 'reject'],
+    ['Riksdagen antar slutligt de vilande förslagen i bilaga 2 till lag', 'adopt'],
+    [
+      'Riksdagen anvisar anslagen enligt regeringens förslag. Därmed avslår riksdagen proposition 2025/26:1',
+      'unclear',
+    ],
     ['Riksdagen lägger skrivelsen till handlingarna.', 'file'],
     ['Riksdagen avslår motionerna 2023/24:1 av X (V).', null],
   ])('%s -> %s', (text, expected) => {

@@ -518,12 +518,13 @@ A **decision** is a betänkande the chamber has decided: everything the Riksdag 
 - `date` is the chamber's decision date (`betDecisionDate`), `published` the betänkande's own date.
 - `summary` is the Riksdag's "Beslut i korthet" (`notis`) as plain-text paragraphs, unchanged.
 - `proposals` are the propositions, skrivelser, redogörelser and framställningar the betänkande handles; `laws` are the SFS store's laws that cite it.
-- `outcome`: `adopted`, `rejected`, `partly`, `motions_rejected`, `motions_supported`, `filed` (a skrivelse, redogörelse or utlåtande laid to the handlingar) or `other`. It is read from what each committee point's text does and whether that text stood in the chamber. Anything that cannot be read safely is `other`, including a betänkande partly sent back to the committee (återförvisning).
+- `outcome`: `adopted`, `rejected`, `partly`, `motions_rejected`, `motions_supported`, `filed` (a skrivelse, redogörelse or utlåtande laid to the handlingar; it wins over a motion that got support in the same betänkande) or `other`. It is read from what each committee point's text does and whether that text stood in the chamber. Anything that cannot be read safely is `other`, including a betänkande partly sent back to the committee (återförvisning) and a budget point that grants the funds as proposed and rejects the same proposal.
 - `points` (point 0, a procedural yrkande, is skipped): `kind` is `proposal`, `announcement`, `motions` or `other`; `winner` is `committee`, `reservation` (with its number), `other`, `rejected` or `unknown` (the chamber's decision text and the point data disagree).
+- `vilande: true` marks a point that adopts a constitutional amendment as vilande (first reading): `adopted`, but not yet law. A page must say so.
 - `method` is `vote`, `acclamation` or `unknown`. A point with a vote table is a vote even when the API says acklamation. A `vote` without a `vote` object means the API has no tally (special rules): never show it as acclamation or invent one.
-- `vote` is the sakfråga; the motivfråga only when it is the only table. Rows are `[ja, nej, avstår, frånvarande]`, `other` is the `-` row (members without a party), and `totals` must equal the sum of the rows.
+- `vote` is the sakfråga; the motivfråga only when it is the only table. With `about: reasoning` the matter itself was decided by acclamation, so a page must check `about` before showing the vote as a vote on the bill. Rows are `[ja, nej, avstår, frånvarande]`, `other` is the `-` row (members without a party), and `totals` must equal the sum of the rows.
 - `main_point` is the first point that adopts or rejects a proposal or a law, whether or not it was voted on, else null. A vote on another point is never promoted to it.
-- `motions`: signer, party (null for no or several parties) and the points whose text cites the motion. It is empty for motions the committee disposes of through an annex ("bilaga 2").
+- `motions`: signer, party (null for no or several parties) and the points whose text cites the motion. It is empty for motions the committee disposes of through a list of rejected yrkanden (an annex, often called "utskottets förteckning över avstyrkta motionsyrkanden").
 
 ## Edge cases
 
