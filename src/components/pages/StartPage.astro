@@ -18,8 +18,14 @@ import {
   buildStartModel,
   electionYear,
   formatDate,
+  mostLinkedDecisions,
   previousEndedTerm,
 } from '@/lib/start-page';
+import { AiTag } from '@/components/ui/ai-tag';
+import { DecisionRow } from '@/components/DecisionRow';
+import { getDecisionData } from '@/lib/decision-data';
+import { countRows } from '@/lib/decision-filter';
+import { LIST_TITLE, listCountSentence } from '@/lib/decision-text';
 
 interface Props {
   term: string;
@@ -43,6 +49,9 @@ const { keyNumbers: k } = model;
 const hasData = promises.length > 0;
 const recentChanges = buildRecentChanges(promises);
 const terms = await getTerms();
+const decisions = await getDecisionData(term);
+const topDecisions = mostLinkedDecisions(decisions.rows);
+const decisionCounts = countRows(decisions.rows);
 const ended = isTermEnded(termRecord, terms);
 const previousTerm = ended ? undefined : previousEndedTerm(term, terms);
 // Every promise has been looked at: only then may the page say so.
@@ -266,6 +275,26 @@ const keyList = [
       )}
     </div>
   </section>
+
+  <!-- Decisions that touch the most promises -->
+  {topDecisions.length > 0 && (
+  <section class="container mx-auto px-4 pt-10 md:px-6" aria-labelledby="beslut-rubrik">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="beslut-rubrik" class="font-serif text-2xl font-semibold">{LIST_TITLE}</h2>
+      <a href={path('beslut')} class="text-sm underline underline-offset-2">Se alla beslut ({num(decisionCounts.total)})</a>
+    </div>
+    <p class="mt-3 flex flex-wrap items-center gap-2">
+      <span>{listCountSentence(decisionCounts)} Varje beslut har en egen sida.</span>
+      <AiTag />
+    </p>
+    <h3 class="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Rör flest löften</h3>
+    <ul class="mt-2 divide-y border-y" data-nosnippet>
+      {topDecisions.map((r) => (
+        <DecisionRow row={r} href={`${base}beslut/${r.id}/`} roles={decisions.roles} />
+      ))}
+    </ul>
+  </section>
+  )}
 
   <!-- Party cards -->
   <section class="container mx-auto px-4 py-10 md:px-6" aria-labelledby="partier-rubrik">

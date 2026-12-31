@@ -4,6 +4,7 @@ import {
   agreementSplitText,
   buildStartModel,
   formatDate,
+  mostLinkedDecisions,
   previousEndedTerm,
   type SourceInfo,
   type StartPromise,
@@ -152,5 +153,37 @@ describe('start page source', () => {
       const text = readFileSync(new URL(f, import.meta.url), 'utf8');
       expect(text).not.toMatch(/tidö|avtalet/i);
     }
+  });
+});
+
+describe('mostLinkedDecisions', () => {
+  const row = (id: string, promises: number, date = '2024-01-01') => ({
+    id,
+    title: id,
+    date,
+    committee: 'JuU',
+    designation: `2023/24:${id}`,
+    outcome: 'adopted' as const,
+    promises,
+    votes: 0,
+    text: '',
+  });
+  const ids = (rows: ReturnType<typeof row>[]) => mostLinkedDecisions(rows).map((r) => r.id);
+
+  it('takes the three with the most promises, newest first on ties', () => {
+    const rows = [
+      row('a', 1, '2025-01-01'),
+      row('b', 5),
+      row('c', 2, '2023-01-01'),
+      row('d', 2, '2024-05-01'),
+      row('e', 0, '2026-01-01'),
+    ];
+    expect(ids(rows)).toEqual(['b', 'd', 'c']);
+    expect(rows.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+
+  it('is empty with fewer than three linked decisions', () => {
+    expect(ids([])).toEqual([]);
+    expect(ids([row('a', 3), row('b', 1), row('c', 0)])).toEqual([]);
   });
 });
