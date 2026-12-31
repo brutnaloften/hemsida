@@ -221,3 +221,24 @@ describe('report', () => {
     expect(renderReport(report, 0)).toContain('and 1 more');
   });
 });
+
+describe('motion-yrkanden-unmatched', () => {
+  const motions = (matched: number, unmatched: number) =>
+    [
+      {
+        yrkanden: Array.from({ length: matched + unmatched }, (_, i) => ({
+          chamber: 'Avslag',
+          report: '2024/25:JuU1',
+          ...(i < matched ? { points: [{ punkt: 1, proposed: 'avslag' }] } : {}),
+        })),
+      },
+    ] as unknown as InvariantInput['motions'];
+  const flagged = (matched: number, unmatched: number) =>
+    ids(input([], { motions: motions(matched, unmatched) }), 'motion-yrkanden-unmatched');
+
+  it('reports a riksmöte only when the share is under the floor', () => {
+    expect(flagged(96, 4)).toEqual([]);
+    expect(flagged(94, 6)).toEqual(['2024/25']);
+    expect(flagged(5, 5)).toEqual([]);
+  });
+});

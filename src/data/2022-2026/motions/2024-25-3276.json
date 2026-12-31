@@ -36,9 +36,15 @@
     {
       "number": "1",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att se över möjligheterna till förtur i bostadskön och tillkännager detta för regeringen.",
-      "committee": "BifallDelvis",
+      "committee": "Bifall delvis",
       "chamber": "Bifall delvis",
-      "report": "2024/25:CU6"
+      "report": "2024/25:CU6",
+      "points": [
+        {
+          "punkt": 6,
+          "proposed": "delvis"
+        }
+      ]
     }
   ]
 }

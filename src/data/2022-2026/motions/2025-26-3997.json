@@ -46,7 +46,20 @@
       "text": "Riksdagen avslår proposition 2025/26:185.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2025/26:JuU35"
+      "report": "2025/26:JuU35",
+      "points": [
+        {
+          "punkt": 1,
+          "proposed": "avslag",
+          "part": true
+        },
+        {
+          "punkt": 2,
+          "proposed": "avslag",
+          "part": true,
+          "support": "nej"
+        }
+      ]
     }
   ]
 }

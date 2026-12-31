@@ -40,16 +40,28 @@
     {
       "number": "1",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att abortlagen bör förtydligas så att kvinnor synliggörs samtidigt som lagen också uttryckligen bör omfatta den som är gravid, oavsett juridiskt kön, och detta tillkännager riksdagen för regeringen.",
-      "committee": "BifallDelvis",
+      "committee": "Bifall delvis",
       "chamber": "Bifall delvis",
-      "report": "2026/27:SoU3"
+      "report": "2026/27:SoU3",
+      "points": [
+        {
+          "punkt": 2,
+          "proposed": "delvis"
+        }
+      ]
     },
     {
       "number": "2",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att reformen med hemaborter måste följas av tydliga rutiner och strategier för att upptäcka och hantera mäns våld mot kvinnor, våld i nära relationer och annan utsatthet och tillkännager detta för regeringen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2026/27:SoU3"
+      "report": "2026/27:SoU3",
+      "points": [
+        {
+          "punkt": 4,
+          "proposed": "avslag"
+        }
+      ]
     }
   ]
 }
