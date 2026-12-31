@@ -189,6 +189,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
   term={term}
   image={`og/${promise.id}.png`}
   aiText={cited.length > 0}
+  analysisTag={cited.length > 0}
   aiReasoning={aiTag === 'reasoning' || historyRows.some((h) => h.aiTag === 'reasoning')}
   jsonLd={jsonLd}
 >
