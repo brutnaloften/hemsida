@@ -27,7 +27,7 @@ export function promisedBefore(
 const list = (items: (string | number)[]): string =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} och ${items.at(-1)}`;
 
-/** The card's two sentences. The second is empty when the cited verdicts differ. */
+/** The card's two sentences. The second is empty when the cited verdicts differ or are unassessed. */
 export function promisedBeforeText(
   party: string,
   cited: readonly PromiseRecord[],
@@ -36,7 +36,8 @@ export function promisedBeforeText(
   const years = [...new Set(cited.map(electionYear))];
   const lead = `${party} lovade samma sak inför ${years.length > 1 ? 'valen' : 'valet'} ${list(years)}.`;
   const verdicts = new Set(cited.map((p) => p.verdict.value));
-  if (verdicts.size !== 1) return { lead, outcome: '' };
+  // "har bedömningen Inte bedömt" says nothing, so an unassessed verdict is not stated.
+  if (verdicts.size !== 1 || verdicts.has('unassessed')) return { lead, outcome: '' };
   const label = verdictLabels[cited[0].verdict.value];
   const subject =
     cited.length === 1 ? 'Det löftet' : cited.length === 2 ? 'Båda löftena' : 'Alla de löftena';

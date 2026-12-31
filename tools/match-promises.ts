@@ -6,26 +6,32 @@
  *   node --experimental-strip-types tools/match-promises.ts              screen, confirm, write the data file
  *
  * Code narrows (same party, earlier year, same area plus similar wording), Haiku screens recall-first,
- * Sonnet confirms what it kept. Runs on the local subscription login; refuses ANTHROPIC_API_KEY. Cached
- * in tools/out/match-cache and resumable. Options: --screen-model, --confirm-model, --concurrency,
- * --max-tokens, --max-cost (both caps off by default, counted over the whole cache), --report <f.md>,
- * --out <f.json>. Writes src/data/promise-threads.json (input to tools/check-recurrences.ts) and no promise file.
+ * Sonnet confirms what it kept. Incremental: only promises that are new or changed since
+ * tools/promise-match-record.json are asked about, and earlier answers about the others stand; --full
+ * asks about everything. --judge claude (default) runs on the local subscription login and refuses
+ * ANTHROPIC_API_KEY; `api` is billed and for CI only (--ci-api-billing, --max-cost required, counted
+ * per run); `fake` is offline. Cached in tools/out/match-cache and resumable. Options: --screen-model,
+ * --confirm-model, --concurrency, --max-tokens, --max-cost (claude: off by default, counted over the
+ * whole cache), --report <f.md>, --out <f.json>, --summary-out <f.json>, --root <dir>. Writes
+ * src/data/promise-threads.json (input to tools/check-recurrences.ts), the record and no promise file.
+ * When a cap is reached it writes neither and exits 0; a re-run goes on from the cache.
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { priceForModel } from './lib/api-billing.ts';
+import { buildBlocks, createSimilarity, DEFAULT_BLOCK_OPTIONS } from './lib/match/candidates.ts';
 import {
-  buildBlocks,
-  createSimilarity,
-  DEFAULT_BLOCK_OPTIONS,
-  type ManifestoPromise,
-} from './lib/match/candidates.ts';
-import {
+  apiAsk,
   cacheUsage,
+  CapReachedError,
   claudeAsk,
   confirmRequest,
+  estimateCostUsd,
+  fakeAsk,
+  newMeter,
   parseConfirm,
   parseScreen,
   runRequests,
@@ -33,6 +39,15 @@ import {
   type PairIds,
   type RunOptions,
 } from './lib/match/model.ts';
+import {
+  buildRecord,
+  keptPairs,
+  loadPromises,
+  pendingIds,
+  RECORD_FILE,
+  restrictBlocks,
+  type MatchRecord,
+} from './lib/match/record.ts';
 import { renderReport } from './lib/match/report.ts';
 import {
   buildCandidates,
@@ -41,66 +56,67 @@ import {
   isMatch,
   type ConfirmedPair,
 } from './lib/match/threads.ts';
+import { writeStepSummary } from './lib/run-budget.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values: args } = parseArgs({
   options: {
     'dry-run': { type: 'boolean', default: false },
     measure: { type: 'boolean', default: false },
-    'screen-model': { type: 'string', default: 'haiku' },
-    'confirm-model': { type: 'string', default: 'sonnet' },
+    full: { type: 'boolean', default: false },
+    judge: { type: 'string', default: 'claude' },
+    'ci-api-billing': { type: 'boolean', default: false },
+    'screen-model': { type: 'string' },
+    'confirm-model': { type: 'string' },
     concurrency: { type: 'string', default: '4' },
     'max-tokens': { type: 'string' },
     'max-cost': { type: 'string' },
     sample: { type: 'string', default: '100' },
-    report: { type: 'string', default: resolve(root, 'tools/out/match-report.md') },
-    out: { type: 'string', default: resolve(root, 'src/data/promise-threads.json') },
+    report: { type: 'string' },
+    out: { type: 'string' },
+    'summary-out': { type: 'string' },
+    root: { type: 'string' },
   },
 });
-
-const promises = new Map<string, ManifestoPromise>();
-const agreementVerdicts = new Map<string, string>();
-const dataDir = resolve(root, 'src/data');
-for (const term of readdirSync(dataDir).filter((t) => /^\d{4}-\d{4}$/.test(t))) {
-  const dir = resolve(dataDir, term, 'promises');
-  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    const p = JSON.parse(readFileSync(resolve(dir, f), 'utf8'));
-    const year = /^valmanifest-(\d{4})-/.exec(p.source.id)?.[1];
-    if (!year) {
-      agreementVerdicts.set(p.id, p.verdict.value);
-      continue;
-    }
-    promises.set(p.id, {
-      id: p.id,
-      term,
-      year: Number(year),
-      party: p.parties[0],
-      area: p.area,
-      type: p.type,
-      title: p.title,
-      description: p.description,
-      keywords: p.keywords ?? [],
-      verdict: p.verdict.value,
-      negative: p.negative === true,
-      agreementPromises: p.evidence.flatMap((e: { kind: string; promises?: string[] }) =>
-        e.kind === 'agreement' ? (e.promises ?? []) : [],
-      ),
-    });
-  }
+const root = resolve(args.root ?? resolve(dirname(fileURLToPath(import.meta.url)), '..'));
+const judge = args.judge!;
+if (!['claude', 'api', 'fake'].includes(judge)) throw new Error(`unknown judge kind: ${judge}`);
+const screenModel = args['screen-model'] ?? (judge === 'api' ? 'claude-haiku-5-5' : 'haiku');
+const confirmModel = args['confirm-model'] ?? (judge === 'api' ? 'claude-sonnet-5-5' : 'sonnet');
+const maxCost = args['max-cost'] === undefined ? undefined : Number(args['max-cost']);
+if (maxCost !== undefined && !(maxCost >= 0)) throw new Error('--max-cost must not be negative');
+if (judge === 'api' && !args['dry-run']) {
+  if (maxCost === undefined) throw new Error('--judge api needs --max-cost');
+  // Fail before any request on a model the cap could not be counted for.
+  [screenModel, confirmModel].forEach(priceForModel);
 }
+const outPath = resolve(args.out ?? resolve(root, 'src/data/promise-threads.json'));
+const reportPath = resolve(args.report ?? resolve(root, 'tools/out/match-report.md'));
+const recordPath = resolve(root, RECORD_FILE);
+const optional = <T>(path: string, fallback: T): T =>
+  existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as T) : fallback;
 
+const { promises, agreementVerdicts } = loadPromises(root);
 const all = [...promises.values()];
 /** Later promises whose citations a reviewer found doubtful, with the reason. */
-const overrides: Record<string, string> = JSON.parse(
-  readFileSync(resolve(root, 'tools/promise-thread-overrides.json'), 'utf8'),
+const overrides = optional<Record<string, string>>(
+  resolve(root, 'tools/promise-thread-overrides.json'),
+  {},
 );
+const record = args.full ? {} : optional<MatchRecord>(recordPath, {});
+const pending = new Set(pendingIds(promises, record));
+const previous = args.full ? [] : optional(outPath, { pairs: [] as ConfirmedPair[] }).pairs;
+const kept = keptPairs(previous, promises, pending);
+const removed = Object.keys(record).filter((id) => !promises.has(id));
+
 const sim = createSimilarity(all);
-const blocks = buildBlocks(all, sim);
-const screenRequests = blocks.map((b) => screenRequest(b, args['screen-model']));
+const everyBlock = buildBlocks(all, sim);
+const blocks = args.measure ? everyBlock : restrictBlocks(everyBlock, pending);
+const screenRequests = blocks.map((b) => screenRequest(b, screenModel));
 const cacheDir = resolve(root, 'tools/out/match-cache');
 const chars = screenRequests.reduce((s, r) => s + r.instructions.length + r.prompt.length, 0);
 console.log(
-  `${all.length} manifesto promises, ${blocks.length} screen requests (chunk ${DEFAULT_BLOCK_OPTIONS.chunk}), ` +
+  `${all.length} manifesto promises, ${pending.size} new or changed, ${removed.length} removed, ` +
+    `${blocks.length} screen requests (chunk ${DEFAULT_BLOCK_OPTIONS.chunk}), ` +
     `about ${Math.round(chars / 3 / 1000)}k prompt tokens before call overhead`,
 );
 
@@ -108,17 +124,48 @@ const usageLines = () =>
   Object.entries(cacheUsage(cacheDir)).map(
     ([m, u]) => `${m}: ${u.calls} calls, ${u.tokens} tokens, $${u.cost_usd.toFixed(2)} list price`,
   );
+const meter = newMeter();
+const summary = (status: 'complete' | 'budget_exceeded' | 'failed') => {
+  if (!args['summary-out']) return;
+  const { sent, cached, spentUsd } = meter;
+  writeStepSummary(resolve(args['summary-out']), {
+    status,
+    cost_usd: spentUsd,
+    sent,
+    cached,
+    skipped: 0,
+  });
+};
 if (args['dry-run']) {
   console.log(['usage so far:', ...usageLines()].join('\n'));
+  process.exit(0);
+}
+if (!args.measure && !pending.size && !removed.length && existsSync(outPath)) {
+  console.log('nothing to match; no file written');
+  summary('complete');
   process.exit(0);
 }
 
 const run: RunOptions = {
   cacheDir,
-  ask: claudeAsk(),
+  ask:
+    judge === 'api'
+      ? apiAsk({ flag: args['ci-api-billing']! })
+      : judge === 'fake'
+        ? fakeAsk()
+        : claudeAsk(),
   concurrency: Number(args.concurrency),
   maxTokens: args['max-tokens'] ? Number(args['max-tokens']) : undefined,
-  maxCostUsd: args['max-cost'] ? Number(args['max-cost']) : undefined,
+  // A billed run is capped per run (CI starts from a restored or empty cache), a local one in total.
+  ...(judge === 'claude'
+    ? { maxCostUsd: maxCost }
+    : {
+        run: {
+          maxUsd: maxCost ?? Infinity,
+          estimateUsd: judge === 'api' ? estimateCostUsd : () => 0,
+          meter,
+        },
+      }),
   log: (l) => console.log(l),
 };
 
@@ -128,17 +175,14 @@ const chunk = <T>(list: T[], n: number): T[][] =>
 
 async function screen(indices: number[]): Promise<PairIds[]> {
   const requests = indices.map((i) => screenRequests[i]!);
-  // The parser needs the block, so parse after the run; the run only checks the shape.
   const { answers, skipped } = await runRequests(
     requests,
-    (o) => (parseScreen(blocks[0]!, o), o),
+    (o, k) => parseScreen(blocks[indices[k]!]!, o),
     run,
   );
   if (skipped) throw new Error(`${skipped} screen requests failed; re-run to retry them`);
   const pairs = new Map<string, PairIds>();
-  indices.forEach((i, k) => {
-    for (const p of parseScreen(blocks[i]!, answers[k])) pairs.set(`${p.earlier} ${p.later}`, p);
-  });
+  for (const p of answers.flatMap((a) => a!)) pairs.set(`${p.earlier} ${p.later}`, p);
   return [...pairs.values()];
 }
 
@@ -147,11 +191,15 @@ async function confirm(pairs: PairIds[]): Promise<ConfirmedPair[]> {
     `${a.later} ${a.earlier}` < `${b.later} ${b.earlier}` ? -1 : 1,
   );
   const batches = chunk(sorted, 20);
-  const requests = batches.map((b) => confirmRequest(b, promises, args['confirm-model']));
-  const byRequest = new Map(requests.map((r, i) => [r.prompt, batches[i]!]));
-  const { answers, skipped } = await runRequests(requests, (o) => o, run);
+  const requests = batches.map((b) => confirmRequest(b, promises, confirmModel));
+  // Checked inside the run: an incomplete answer is billed, not cached, and asked again next time.
+  const { answers, skipped } = await runRequests(
+    requests,
+    (o, i) => parseConfirm(batches[i]!, o),
+    run,
+  );
   if (skipped) throw new Error(`${skipped} confirm requests failed; re-run to retry them`);
-  return requests.flatMap((r, i) => parseConfirm(byRequest.get(r.prompt)!, answers[i]));
+  return answers.flatMap((a) => a!);
 }
 
 if (args.measure) {
@@ -187,7 +235,7 @@ if (args.measure) {
   console.log(
     `reference pairs ${reference.length}: ${positives.length} same/variant\n` +
       `code narrowing showed ${positives.filter((p) => shown.has(`${p.earlier} ${p.later}`)).length}/${positives.length}\n` +
-      `screen (${args['screen-model']}) kept ${found.length}/${positives.length} matches ` +
+      `screen (${screenModel}) kept ${found.length}/${positives.length} matches ` +
       `and ${negatives.filter((p) => kept.has(`${p.earlier} ${p.later}`)).length}/${negatives.length} non-matches`,
   );
   for (const p of missed) {
@@ -199,14 +247,28 @@ if (args.measure) {
   process.exit(0);
 }
 
-const screened = await screen(blocks.map((_, i) => i));
-console.log(`screen kept ${screened.length} pairs`);
-const confirmed = await confirm(screened);
-const matched = confirmed.filter((p) => p.relation !== 'different');
-const threads = buildThreads(confirmed);
+let screened: PairIds[];
+let confirmed: ConfirmedPair[];
+try {
+  screened = await screen(blocks.map((_, i) => i));
+  console.log(`screen kept ${screened.length} pairs`);
+  confirmed = await confirm(screened);
+} catch (err) {
+  if (!(err instanceof CapReachedError)) {
+    summary('failed');
+    throw err;
+  }
+  console.log(`${err.message}; no file written, a re-run goes on from the cache`);
+  summary('budget_exceeded');
+  process.exit(0);
+}
+const matched = [...kept, ...confirmed.filter((p) => p.relation !== 'different')].sort((a, b) =>
+  `${a.later} ${a.earlier}` < `${b.later} ${b.earlier}` ? -1 : 1,
+);
+const threads = buildThreads(matched);
 const candidates = buildCandidates(
   threads,
-  confirmed,
+  matched,
   promises,
   (id) => DELIVERED.has(agreementVerdicts.get(id) ?? ''),
   new Set(Object.keys(overrides)),
@@ -215,7 +277,7 @@ for (const id of Object.keys(overrides)) {
   if (!candidates.some((c) => c.promise === id)) console.log(`override without candidate: ${id}`);
 }
 const data = {
-  models: { screen: args['screen-model'], confirm: args['confirm-model'] },
+  models: { screen: screenModel, confirm: confirmModel },
   threads: threads.map((ids) => ({
     party: promises.get(ids[0]!)!.party,
     promises: ids
@@ -225,9 +287,14 @@ const data = {
   pairs: matched,
   candidates,
 };
-writeFileSync(args.out, `${JSON.stringify(data, null, 2)}\n`);
-mkdirSync(dirname(args.report), { recursive: true });
-writeFileSync(args.report, renderReport(data, promises));
+const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, json(data));
+mkdirSync(dirname(recordPath), { recursive: true });
+writeFileSync(recordPath, json(buildRecord(promises)));
+mkdirSync(dirname(reportPath), { recursive: true });
+writeFileSync(reportPath, renderReport(data, promises));
+summary('complete');
 console.log(
   `${matched.length} matched or opposite pairs, ${threads.length} threads, ${candidates.length} candidates ` +
     `(${candidates.filter((c) => c.tier === 'strong').length} strong)`,

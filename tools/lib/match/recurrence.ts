@@ -3,6 +3,7 @@
  * stricter yes/no question per pair, asked with its own prompt and without the first pass's note, so
  * the two judgements are independent. Pure functions.
  */
+import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { PairIds, Request } from './model.ts';
 
@@ -62,7 +63,61 @@ export function checkRequest(
 
 export const pairKey = (p: PairIds): string => `${p.earlier} ${p.later}`;
 
-export interface Check extends PairIds, CheckAnswer {}
+export interface Check extends PairIds, CheckAnswer {
+  /** `checkInput` of the request answered: a committed answer stands while it is the same. */
+  input?: string;
+  /** The model that gave this answer. */
+  model?: string;
+}
+
+/** What was asked, whatever model answered it. */
+export const checkInput = (r: Pick<Request, 'instructions' | 'prompt'>): string =>
+  createHash('sha256')
+    .update(JSON.stringify([r.instructions, r.prompt]))
+    .digest('hex')
+    .slice(0, 16);
+
+export interface Disagreement {
+  rejected: PairIds;
+  accepted: PairIds;
+  /** The pair that joins the other ends of the two, and what the first pass called it. */
+  link: PairIds & { relation: string };
+}
+
+/**
+ * Answers that contradict each other within a thread: two checked pairs share a promise, one passed
+ * and one did not, and the other two ends are matched with each other. The check judges every pair
+ * alone, so one of the two is likely wrong, or a card leaves a year out. A `variant` link can make the
+ * difference right, which is why this is a report to triage.
+ */
+export function disagreements(
+  checks: readonly Check[],
+  pairs: readonly (PairIds & { relation: string })[],
+): Disagreement[] {
+  const unordered = (a: string, b: string) => (a < b ? `${a} ${b}` : `${b} ${a}`);
+  const links = new Map(
+    pairs
+      .filter((p) => p.relation === 'same' || p.relation === 'variant')
+      .map((p) => [unordered(p.earlier, p.later), p]),
+  );
+  const sorted = [...checks].sort((a, b) => (pairKey(a) < pairKey(b) ? -1 : 1));
+  const out: Disagreement[] = [];
+  for (const no of sorted.filter((c) => !c.same)) {
+    for (const yes of sorted.filter((c) => c.same)) {
+      const shared = [no.earlier, no.later].find((id) => id === yes.earlier || id === yes.later);
+      if (!shared) continue;
+      const other = (p: PairIds) => (p.earlier === shared ? p.later : p.earlier);
+      const link = links.get(unordered(other(no), other(yes)));
+      if (!link) continue;
+      out.push({
+        rejected: { earlier: no.earlier, later: no.later },
+        accepted: { earlier: yes.earlier, later: yes.later },
+        link: { earlier: link.earlier, later: link.later, relation: link.relation },
+      });
+    }
+  }
+  return out;
+}
 
 /** The `same` pairs to check: everything the first pass called the same, less the hand exclusions. */
 export function pairsToCheck(

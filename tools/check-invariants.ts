@@ -14,7 +14,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
-import { renderReport, runRules, type InvariantInput } from './lib/invariants.ts';
+import {
+  renderReport,
+  runRules,
+  type InvariantInput,
+  type MatchingData,
+} from './lib/invariants.ts';
+import { manifestoYear, RECORD_FILE } from './lib/match/record.ts';
 import { withdrawnPropsSchema } from './lib/withdrawn-props.ts';
 import { loadJson, writeJsonAtomic } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
@@ -71,12 +77,42 @@ const terms = readdirSync(resolve(root, 'src/data'), { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 
+const byTerm = new Map(
+  terms.map((term) => {
+    const dir = resolve(root, 'src/data', term, 'promises');
+    const promises = readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .sort()
+      .map((f) => promiseSchema.parse(loadJson(resolve(dir, f))));
+    return [term, promises] as const;
+  }),
+);
+
+/** A committed JSON file of the matching, written by its own tools. */
+const committed = <T>(path: string, fallback: T): T => {
+  const file = resolve(root, path);
+  return existsSync(file) ? (loadJson(file) as T) : fallback;
+};
+const record = committed<MatchingData['record'] | undefined>(RECORD_FILE, undefined);
+const matching: MatchingData | undefined = record && {
+  record,
+  pairs: committed<{ pairs: MatchingData['pairs'] }>('src/data/promise-threads.json', {
+    pairs: [],
+  }).pairs,
+  checks: committed<{ checks: MatchingData['checks'] }>('tools/promised-before-checks.json', {
+    checks: [],
+  }).checks,
+  exclusions: committed('tools/promised-before-exclusions.json', {}),
+  promises: new Map(
+    [...byTerm.values()]
+      .flat()
+      .filter((p) => manifestoYear(p.source.id))
+      .map((p) => [p.id, p]),
+  ),
+};
+
 const inputs: InvariantInput[] = terms.map((term) => {
-  const dir = resolve(root, 'src/data', term, 'promises');
-  const promises = readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
-    .sort()
-    .map((f) => promiseSchema.parse(loadJson(resolve(dir, f))));
+  const promises = byTerm.get(term)!;
 
   const ruledOut = new Set(
     optional(
@@ -102,6 +138,7 @@ const inputs: InvariantInput[] = terms.map((term) => {
     promises,
     ruledOut,
     withdrawn,
+    matching,
     ...(store && {
       sfs: { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
     }),

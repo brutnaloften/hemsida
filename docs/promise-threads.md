@@ -8,7 +8,7 @@ node --experimental-strip-types tools/match-promises.ts --measure    # screen re
 node --experimental-strip-types tools/match-promises.ts              # screen, confirm, write the data file and the report
 ```
 
-It runs on the local subscription login and refuses `ANTHROPIC_API_KEY`. Answers are cached by their full input in `tools/out/match-cache` with the tokens each call used, so a run resumes and a re-run costs nothing. `--max-tokens` and `--max-cost` cap everything spent into the cache; both are off by default.
+A local run uses the subscription login and refuses `ANTHROPIC_API_KEY` (CI is billed, see "In CI"). Answers are cached by their full input in `tools/out/match-cache` with the tokens each call used, so a run resumes and a re-run costs nothing. `--max-tokens` and `--max-cost` cap everything spent into the cache; both are off by default.
 
 ## Steps
 
@@ -52,4 +52,18 @@ node --experimental-strip-types tools/check-recurrences.ts --dry-run   # pairs l
 node --experimental-strip-types tools/check-recurrences.ts             # check, write the card list
 ```
 
-It takes every `same` pair (changed versions are not shown), less the hand exclusions in `tools/promised-before-exclusions.json` (`"<earlier id> <later id>": reason`, for pairs that are not the same commitment), and asks one model call per pair whether "the party promised the same thing" is true, with its own stricter prompt and without the first pass's note; unsure means no. It runs on the local subscription login, refuses `ANTHROPIC_API_KEY`, caches in `tools/out/recurrence-cache`, resumes, and stops at `--max-cost` (default 10 USD list price). Every answer is committed in `tools/promised-before-checks.json`. A test fails if the card list holds a pair that is not `same`, did not pass or is excluded, so after a matching run that changes a listed pair, run the check again.
+It takes every `same` pair (changed versions are not shown), less the hand exclusions in `tools/promised-before-exclusions.json` (`"<earlier id> <later id>": reason`, for pairs that are not the same commitment), and asks one model call per pair whether "the party promised the same thing" is true, with its own stricter prompt and without the first pass's note; unsure means no. A local run uses the subscription login, refuses `ANTHROPIC_API_KEY`, caches in `tools/out/recurrence-cache`, resumes, and stops at `--max-cost` (default 10 USD list price). Every answer is committed in `tools/promised-before-checks.json`. A test fails if the card list holds a pair that is not `same`, did not pass or is excluded, so after a matching run that changes a listed pair, run the check again.
+
+A committed answer in `tools/promised-before-checks.json` stands while the text asked about is the same (its `input` hash), so only new and changed pairs cost anything; each answer records the `model` that gave it. A cited promise with the verdict `unassessed` leaves the card's verdict sentence out.
+
+## Incremental matching
+
+`tools/promise-match-record.json` holds, for every manifesto promise that has been matched, a hash of the text either step reads (party, year, area, title, description, keywords, quote). `match-promises.ts` asks only about promises that are missing from it or changed, keeps the earlier answers about the others, and writes nothing when there is nothing new. `--full` asks about everything again.
+
+## Disagreements within a thread
+
+The second check judges each pair alone, so its answers can contradict each other: two checked pairs share a promise, one passed and one did not, and the other two ends are matched with each other. `check-recurrences.ts` lists these, and the invariant rule `recurrence-disagreement` reports them (triage as for other rules: a bead, a hand exclusion in `tools/promised-before-exclusions.json`, or a key in `tools/invariant-exceptions.json`). The rule `never-matched` reports manifesto promises missing from the record and `same` pairs without a current check.
+
+## In CI
+
+`.github/workflows/promise-matching.yml` (weekly and `workflow_dispatch`, with a `dry_run` input) runs both tools with `--judge api --ci-api-billing` under one cap (the dispatch input, else the repository variable `MATCHING_MAX_COST_USD`, else 5 USD; the second step gets what the first left) and opens one PR of the result, on a `data/promise-matching-*` branch, after the quality gates. It is reviewed like any data PR; nothing merges by itself. A run that reaches the cap writes no data; its answers are kept in the Actions cache and the next run goes on from them. `--judge fake` runs both tools offline.

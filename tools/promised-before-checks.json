@@ -1,1559 +1,2076 @@
 {
-  "model": "opus",
   "checks": [
     {
       "earlier": "val2018-c-korta-koerna-till-bup",
       "later": "val2022-c-battre-psykiatri-och-kortare-bup-koer",
       "reason": "Later adds a substantial second commitment (simple unified entry to psychiatric care) beyond shortening BUP queues.",
-      "same": false
+      "same": false,
+      "input": "92327bef320263b7",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-examenspremie-for-sjukskoterskor",
       "later": "val2022-c-examenspremie-och-lon-under-specialiststudier",
       "reason": "Later adds a substantial second commitment (salary during specialist studies) beyond the graduation bonus.",
-      "same": false
+      "same": false,
+      "input": "71db1033d9cf5857",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-specialistsjukskoterskeutbildning-med-full-lon",
       "later": "val2022-c-examenspremie-och-lon-under-specialiststudier",
       "reason": "Later adds a substantial second commitment (exam bonus) beyond salary during specialist studies.",
-      "same": false
+      "same": false,
+      "input": "8678dc55d003465d",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-laddstolpar-och-elektrifiering",
       "later": "val2022-c-laddplatser-i-hela-landet",
       "reason": "Earlier adds broader electrification infrastructure investment beyond charging points; later covers only charging points.",
-      "same": false
+      "same": false,
+      "input": "f25b93f0108cb56e",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-mindre-administration-i-varden",
       "later": "val2022-c-minska-den-administrativa-bordan-i-varden",
       "reason": "Both aim to cut administrative burden for healthcare staff; digital tools are only one example of how.",
-      "same": true
+      "same": true,
+      "input": "23628a4c318f2f95",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-stark-civilt-forsvar-och-beredskap",
       "later": "val2022-c-rusta-civilforsvaret",
       "reason": "Both manifestos make the same general commitment to strengthen civil defence and society's preparedness; only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "337adf192bfb203f",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-skattereform-som-sanker-skatten-pa-jobb",
       "later": "val2022-c-sank-skatten-pa-jobb-och-foretagande",
       "reason": "2018 asks for a full tax reform that also simplifies the system; 2022 is tax cuts aimed at small firms.",
-      "same": false
+      "same": false,
+      "input": "4d9034ffeb861198",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-tillat-gardsforsaljning",
       "later": "val2022-c-tillat-gardsforsaljning-av-alkohol",
       "reason": "Both promise allowing farm sales of alcoholic beverages; the later one only adds a stated reason.",
-      "same": true
+      "same": true,
+      "input": "3d6db7f540dfd0cd",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-forsvarsanslag-tva-procent-av-bnp",
       "later": "val2022-c-tva-procent-av-bnp-till-forsvaret-och-nato",
       "reason": "Later adds a substantial second commitment, NATO membership, and a different timeline (\"as soon as practically possible\").",
-      "same": false
+      "same": false,
+      "input": "8979cadb2a96790d",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-varna-valfriheten-i-skolan",
       "later": "val2022-c-varna-fria-skolvalet-och-sma-skolor-pa-landsbygden",
       "reason": "Later adds a substantial second commitment on small rural schools and preschools; earlier also includes developing choice.",
-      "same": false
+      "same": false,
+      "input": "8f7fefe6c9e6f1ac",
+      "model": "opus"
     },
     {
       "earlier": "val2018-kd-fler-vardplatser",
       "later": "val2022-kd-fler-vardplatser",
       "reason": "Both promise more hospital beds; the 2018 version only adds the reason (fewer care injuries, less overcrowding).",
-      "same": true
+      "same": true,
+      "input": "4cac6fd85d6750e4",
+      "model": "opus"
     },
     {
       "earlier": "val2018-kd-tillat-anonyma-vittnen",
       "later": "val2022-kd-infor-anonyma-vittnen",
       "reason": "Both promise allowing or introducing anonymous witnesses: the same measure with the same reach, only worded differently.",
-      "same": true
+      "same": true,
+      "input": "3a4e66a278c9421e",
+      "model": "opus"
     },
     {
       "earlier": "val2018-kd-avskaffa-landstingens-sjukvardsansvar",
       "later": "val2022-kd-staten-tar-over-sjukvarden",
       "reason": "Both abolish county/regional healthcare responsibility and move it to the state; landsting were renamed regioner.",
-      "same": true
+      "same": true,
+      "input": "3d6ddf03bd3568e3",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-de-utan-skyddsskal-ska-lamna-landet",
       "later": "val2022-l-asylratten-varnas-den-med-skal-ska-stanna",
       "reason": "Both say asylum seekers with protection grounds stay and those without leave; 'protect asylum right' is framing.",
-      "same": true
+      "same": true,
+      "input": "8a8ae48175a2cb07",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-tillskott-till-hogskoleutbildningar-med-hogst-kvalitet",
       "later": "val2022-l-bygg-ut-utbildningar-med-hogst-kvalitet",
       "reason": "Both expand highest-quality higher education programmes. Adding \"institutions\" only restates this, it is not a new commitment.",
-      "same": true
+      "same": true,
+      "input": "1a164c564b30efe8",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-digital-vardgaranti",
       "later": "val2022-l-digital-valfrihetsreform-och-vardgaranti",
       "reason": "Both require equally good digital as physical healthcare accessibility as a guarantee; care providers versus regions is minor wording.",
-      "same": true
+      "same": true,
+      "input": "d34f013912b997b6",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-europeisk-koldioxidbeskattning",
       "later": "val2022-l-europeisk-koldioxidskatt",
       "reason": "Both want a European carbon tax, but the 2022 promise also adds climate tariffs, a substantial second commitment.",
-      "same": false
+      "same": false,
+      "input": "9cebc3b796c3f2cd",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-starkt-grundlagsskydd-for-domstolarnas-oberoende",
       "later": "val2022-l-forstarkt-grundlagsskydd-for-det-demokratiska-statsskicket",
       "reason": "Earlier also explicitly covers courts' independence; later covers only the democratic form of government, so it is narrower.",
-      "same": false
+      "same": false,
+      "input": "c788135f0d60f005",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-forstatliga-skolan",
       "later": "val2022-l-forstatliga-skolan",
       "reason": "Both promise that the state takes over responsibility for schools from the municipalities. It is the same commitment.",
-      "same": true
+      "same": true,
+      "input": "1a41aed6a5bd5283",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-forenkla-plan-och-byggreglerna",
       "later": "val2022-l-fortsatt-forenkla-byggreglerna",
       "reason": "Earlier covers planning and building rules; later only building rules, a narrower scope.",
-      "same": false
+      "same": false,
+      "input": "70f570aed2255923",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-fri-hyressattning-i-nybyggda-hus",
       "later": "val2022-l-fri-hyressattning-i-nybyggda-hyresratter",
       "reason": "Both promise free rent-setting for newly built rental housing; same measure, same scope, different wording.",
-      "same": true
+      "same": true,
+      "input": "bf3fd97f2cdf8053",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-framja-lasning-av-klassiker",
       "later": "val2022-l-klassiker-i-skolan",
       "reason": "Earlier is a general aim to promote quality literature; later guarantees all pupils read Swedish and international classics.",
-      "same": false
+      "same": false,
+      "input": "fce8ab55cf91811a",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-kortare-overklagandeprocesser-i-byggandet",
       "later": "val2022-l-korta-overklagandeprocesserna-i-byggande",
       "reason": "Both commit to shortening appeal processes in construction; subsidy contrast is only the reason given.",
-      "same": true
+      "same": true,
+      "input": "40fd3f01fde1e2aa",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-utvisning-pa-grund-av-brott-oftare",
       "later": "val2022-l-lattare-utvisning-vid-aterfall-i-brott",
       "reason": "Earlier covers all crimes generally; later targets only repeat offending. Later is narrower, so not the same.",
-      "same": false
+      "same": false,
+      "input": "f6c5ddb4b7877dd0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-asyllagstiftning-i-linje-med-andra-eu-lander",
       "later": "val2022-l-migrationspolitik-i-linje-med-andra-eu-lander",
       "reason": "Both commit to aligning Swedish asylum/migration legislation with other EU countries; same direction and scope.",
-      "same": true
+      "same": true,
+      "input": "061ead3a7c66695c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-obligatorisk-sprakforskola",
       "later": "val2022-l-obligatorisk-sprakforskola-nyanlanda",
       "reason": "Same mandatory language preschool; 2022 explicitly names newly arrived children too, a minor clarification of the group.",
-      "same": true
+      "same": true,
+      "input": "e6acf2695f952896",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-kunskapssatsningar-om-hedersfortryck",
       "later": "val2022-l-okad-kunskap-hos-yrkesverksamma-om-heder",
       "reason": "Later covers all professionals generally; earlier targets four specific sectors. Reach differs, later broader and vaguer.",
-      "same": false
+      "same": false,
+      "input": "d120fd37e6231c19",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-upphandlingsregler-for-civilsamhallets-valfard",
       "later": "val2022-l-regelverk-och-upphandlingar-som-oppnar-for-ideburna-aktorer",
       "reason": "Both promise shaping rules and procurement so civil-society/non-profit actors can contribute more to welfare; same commitment.",
-      "same": true
+      "same": true,
+      "input": "c854943bb842d9e9",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-hogre-straff-for-grov-vapenbrottslighet",
       "later": "val2022-l-skarpta-straff-vapenbrott-valdtakt-utpressning",
       "reason": "Later covers weapon crimes generally plus rape and extortion; earlier only aggravated weapon crimes. Broader.",
-      "same": false
+      "same": false,
+      "input": "022b668e7367f82d",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-hogre-straff-for-valdtakt",
       "later": "val2022-l-skarpta-straff-vapenbrott-valdtakt-utpressning",
       "reason": "Later promise adds weapons crimes and extortion; earlier centres on rape only, so later is broader.",
-      "same": false
+      "same": false,
+      "input": "5fa6d5f527e2a2d2",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-hogre-straff-for-brott-med-hedersmotiv",
       "later": "val2022-l-skarpta-straffen-for-hedersrelaterade-brott",
       "reason": "Both promise harsher penalties for honour-motivated crimes; same direction, object and scope, only wording differs.",
-      "same": true
+      "same": true,
+      "input": "c51ece47f24e2153",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-okad-hbtq-kompetens-i-vard-skola-och-omsorg",
       "later": "val2022-l-starkt-hbtqi-kompetens-i-vard-skola-omsorg",
       "reason": "Both promise increased hbtq(i) competence in healthcare, school and care; only terminology differs.",
-      "same": true
+      "same": true,
+      "input": "fbca02f811c0aa22",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-starkt-europeiskt-brottsbekampande-samarbete",
       "later": "val2022-l-sverige-deltar-fullt-ut-i-eus-brottsbekampning",
       "reason": "Both commit Sweden to full participation in EU law-enforcement cooperation; the \"strengthen\" wording is a minor general addition.",
-      "same": true
+      "same": true,
+      "input": "aa026d3ae69a08fc",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-sok-medlemskap-i-nato",
       "later": "val2022-l-sverige-gar-med-i-nato",
       "reason": "Both commit Sweden to NATO membership; applying versus joining are the same commitment at different stages.",
-      "same": true
+      "same": true,
+      "input": "169c4c9a1aee227b",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-tillat-altruistiskt-surrogatmoderskap",
       "later": "val2022-m-altruistiskt-surrogatmoderskap",
       "reason": "Both promise to legalise altruistic surrogacy in Sweden; \"verka för\" is only softer wording for the same change.",
-      "same": true
+      "same": true,
+      "input": "e538fc20360e6e65",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-infor-ett-bidragstak",
       "later": "val2022-m-bidragstak",
       "reason": "Both introduce a benefits cap so total benefits never exceed wages from work; same commitment.",
-      "same": true
+      "same": true,
+      "input": "feba0a700b320fc4",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-kriminalisera-moralpoliser",
       "later": "val2022-m-forbjuda-moralpoliser",
       "reason": "Both promise to ban or criminalise \"moral police\". The 2018 qualifier only describes them and doesn't narrow the scope.",
-      "same": true
+      "same": true,
+      "input": "253244e8c16c34d1",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-fordjupa-eus-inre-marknad",
       "later": "val2022-m-fordjupa-inre-marknaden",
       "reason": "Both deepen the EU single market, especially for services and digital economy/products; same commitment.",
-      "same": true
+      "same": true,
+      "input": "f566c5d962f9acfe",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-konsneutral-familjelagstiftning",
       "later": "val2022-m-konsneutral-familjelagstiftning",
       "reason": "Both promise fully gender-neutral family legislation; same commitment, same scope.",
-      "same": true
+      "same": true,
+      "input": "3ec8f7f83e4780cd",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-korta-handlaggningstiden-for-vapenlicenser",
       "later": "val2022-m-kortare-handlaggning-vapenlicenser",
       "reason": "Both commit to shortening processing times for gun licences; \"work for\" is only a wording difference.",
-      "same": true
+      "same": true,
+      "input": "e6287ac13510e884",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-valfard-genom-arbete-eller-bosattning",
       "later": "val2022-m-kvalificering-valfarden-nyanlanda",
       "reason": "Both make welfare access depend on work or permanent legal residence; earlier summary also targets newcomers.",
-      "same": true
+      "same": true,
+      "input": "ebc763151f326973",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-minska-lararnas-administration",
       "later": "val2022-m-minska-lararnas-dokumentationskrav",
       "reason": "Administrative burden is broader; documentation requirements are one narrower part of it.",
-      "same": false
+      "same": false,
+      "input": "f7be7f540e9c10ea",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-minska-ofrivilligt-deltidsarbete",
       "later": "val2022-m-minska-ofrivilligt-deltidsarbete",
       "reason": "Both commit to reducing involuntary part-time work; same aim, same scope, only wording differs.",
-      "same": true
+      "same": true,
+      "input": "9e04e2f18ae7809a",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-nationellt-sakerhetsrad",
       "later": "val2022-m-nationellt-sakerhetsrad",
       "reason": "Both promise to set up a national security council in the Government Offices (Statsrådsberedningen); only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "91fd198fbb29a930",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-polisen-fokuserar-pa-karnuppgiften",
       "later": "val2022-m-renodla-polisens-uppdrag",
       "reason": "Both commit to narrowing police work to its core task of handling, investigating and solving crimes; the wording differs only slightly.",
-      "same": true
+      "same": true,
+      "input": "a1e52580f7060d3c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-beloning-for-hogskolor-med-hog-kvalitet",
       "later": "val2022-m-resursfordelning-hogskolan-kvalitet-genomstromning",
       "reason": "Both reward universities for academic quality, throughput and labour-market establishment through funding; same criteria and direction.",
-      "same": true
+      "same": true,
+      "input": "43532bbd3335e1f6",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-sank-skatten-for-pensionarer",
       "later": "val2022-m-sankt-skatt-pensionarer",
       "reason": "Both cut tax for all pensioners, but 2018 also commits to taxing pension and wages equally, which 2022 lacks.",
-      "same": false
+      "same": false,
+      "input": "6835cc10b9178fc6",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-utokat-straffansvar-for-tjanstefel",
       "later": "val2022-m-skarpa-tjanstemannaansvaret",
       "reason": "Earlier names a specific tool (wider criminal liability for misconduct in office); later states only the general aim of sharper accountability.",
-      "same": false
+      "same": false,
+      "input": "5b5b1df27cca8ffe",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-stark-armen-marinen-och-flygvapnet",
       "later": "val2022-m-starka-armen-flygvapnet-marinen",
       "reason": "Both manifestos make the same general commitment to strengthen the army, navy and air force; the extra detail doesn't change it.",
-      "same": true
+      "same": true,
+      "input": "9c459a8ee9269785",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-eu-kontrollerar-yttre-granser",
       "later": "val2022-m-starka-frontex",
       "reason": "Earlier is a broad aim of full border control with Frontex working; later is a specific measure to strengthen Frontex.",
-      "same": false
+      "same": false,
+      "input": "f10a24eac9d97d35",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-svensk-livsmedelsproduktion-for-forsorjningstrygghet",
       "later": "val2022-m-starka-jordbruket-livsmedelsproduktion",
       "reason": "Both are general aims to boost domestic food production by improving conditions for Swedish agriculture and food producers.",
-      "same": true
+      "same": true,
+      "input": "56e7bc9c006082b3",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-larares-ratt-att-ingripa",
       "later": "val2022-m-starka-larares-och-rektorers-auktoritet",
       "reason": "Later adds principals and vaguely strengthens authority; earlier gives teachers a clear right. Different reach.",
-      "same": false
+      "same": false,
+      "input": "ab6529f4aea110e2",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-forstark-tullverket-mot-smuggling",
       "later": "val2022-m-starkt-tullen",
       "reason": "Later adds new powers for customs and leaves out narcotics; the earlier promise only called for strengthening customs in general.",
-      "same": false
+      "same": false,
+      "input": "669e46126719b65b",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-inga-skattepengar-till-odemokratiska-organisationer",
       "later": "val2022-m-stoppa-bidrag-till-organisationer-demokratiska-varderingar",
       "reason": "Both stop taxpayer money to organisations not sharing democratic values; the \"threatens freedom\" clause only describes them further.",
-      "same": true
+      "same": true,
+      "input": "5430d296ffb6ec15",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-stopp-for-kompetensutvisningar",
       "later": "val2022-m-stoppa-kompetensutvisningar",
       "reason": "Both commit to stopping skill-based deportations of labour migrants; 2018 adds only explanatory background.",
-      "same": true
+      "same": true,
+      "input": "1fd23d00a0973ed6",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-slopa-mangdrabatten",
       "later": "val2022-m-ta-bort-straffrabatter",
       "reason": "Later adds a substantial second commitment: removing all sentencing discounts for adults (e.g., youth discount 18-21).",
-      "same": false
+      "same": false,
+      "input": "94f8860f5547f31e",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-sakerhet-for-utsatta-trossamfund",
       "later": "val2022-m-trossamfundens-sakerhet",
       "reason": "2018 commits to a larger state role for vulnerable communities; 2022 is only a vague aim to protect all communities' security.",
-      "same": false
+      "same": false,
+      "input": "e8ca983b6261c442",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-valfard-genom-arbete-eller-bosattning",
       "later": "val2022-m-valfardsforman-genom-arbete",
       "reason": "Qualifying conditions differ: 2018 allows work or permanent residence; 2022 requires work and education.",
-      "same": false
+      "same": false,
+      "input": "56fd7ee4b656899c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-estetiska-amnen-gymnasiet",
       "later": "val2022-mp-barns-kultur-i-skolan-skolbibliotek",
       "reason": "Later adds substantial second commitment (trained staff at all school libraries, children's culture) beyond aesthetic subjects.",
-      "same": false
+      "same": false,
+      "input": "42b0e37ccd1c8f46",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-fasa-ut-fossila-subventioner",
       "later": "val2022-mp-fasa-ut-fossila-subventioner",
       "reason": "Both promise phasing out fossil subsidies; later wording is unspecified in scope, not narrower. Same commitment.",
-      "same": true
+      "same": true,
+      "input": "68d0f8a142b30133",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-feministisk-utrikespolitik",
       "later": "val2022-mp-feministisk-utrikes-och-utvecklingspolitik",
       "reason": "Later adds development policy and commits to strengthening, versus merely continuing feminist foreign policy; broader scope.",
-      "same": false
+      "same": false,
+      "input": "5eaf8018c2352890",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-forbjud-burhons",
       "later": "val2022-mp-forbjud-burhallning-av-honor",
       "reason": "Both oppose caged hen keeping; saying no to it is effectively calling for a ban. Fur farming is a separate item.",
-      "same": true
+      "same": true,
+      "input": "13499759423c60ab",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-forbjud-planerat-aldrande",
       "later": "val2022-mp-forbjud-produkter-som-gar-sonder-i-fortid",
       "reason": "Both manifesto quotes ban manufacturers designing products to break prematurely; the repairability part is only in the earlier summary.",
-      "same": true
+      "same": true,
+      "input": "451c0acfd27136bb",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-hoja-garantipensionen",
       "later": "val2022-mp-hoj-garantipensionen-och-reformera-pensionssystemet",
       "reason": "Later adds a substantial second commitment: reforming the pension system broadly, beyond raising guarantee pension.",
-      "same": false
+      "same": false,
+      "input": "5111d38b870a95e0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-nya-stambanor-hoghastighetstag",
       "later": "val2022-mp-jarnvag-och-nya-stambanor",
       "reason": "Later adds a substantial second commitment: upgrading the whole rail network, beyond the new high-speed main lines.",
-      "same": false
+      "same": false,
+      "input": "a3ac7d172b948506",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-rusta-upp-jarnvagen",
       "later": "val2022-mp-jarnvag-och-nya-stambanor",
       "reason": "Later adds expansion and new high-speed main lines; earlier only upgrades existing railway. Broader commitment.",
-      "same": false
+      "same": false,
+      "input": "e8f491bdeebf1976",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-sanka-normalarbetstiden",
       "later": "val2022-mp-kortare-arbetstid",
       "reason": "Both commit to reducing general working hours; differing rationale only, same direction and scope.",
-      "same": true
+      "same": true,
+      "input": "5e1e0535ddd4851c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-kortare-handlaggningstider-asyl",
       "later": "val2022-mp-kortare-handlaggningstider-for-arbetstillstand-och-asyl",
       "reason": "Identical commitment to shorten processing times for work permits and asylum; only an added reason.",
-      "same": true
+      "same": true,
+      "input": "0cb1f8a5a4821702",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-forbud-mot-autonoma-vapensystem",
       "later": "val2022-mp-ratificera-karnvapenforbudet-och-forbud-mot-autonoma-vapen",
       "reason": "Later adds a substantial second commitment (ratifying the nuclear weapons ban treaty) beyond the autonomous weapons ban.",
-      "same": false
+      "same": false,
+      "input": "b754e25b23463664",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-sex-och-samlevnad-samtycke",
       "later": "val2022-mp-samtyckeskultur-och-likvardig-sex-och-samlevnadsundervisning",
       "reason": "Both promise equal sex education for all pupils centred on consent; the consent-culture line is framing.",
-      "same": true
+      "same": true,
+      "input": "68d461b0eff0a08f",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-antibiotikaskatt-pa-kott",
       "later": "val2022-mp-skatt-pa-kott-med-hog-antibiotikaanvandning",
       "reason": "Both: tax on meat tied to antibiotic use, sparing low use; reduction aim is the tax's goal.",
-      "same": true
+      "same": true,
+      "input": "241701d0d2312873",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-forbjud-palsfarmning",
       "later": "val2022-mp-stang-minkfarmerna",
       "reason": "Earlier opposes all fur farming; later only closes mink farms — narrower object, general stance vs concrete measure.",
-      "same": false
+      "same": false,
+      "input": "064ec04078ed7110",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-motverka-hedersvald",
       "later": "val2022-mp-starkt-arbete-mot-hedersrelaterat-vald",
       "reason": "Earlier is a broad aim to counter and prevent; later specifically targets equal help nationwide, a narrower, different focus.",
-      "same": false
+      "same": false,
+      "input": "2badbd4cb0434569",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-fast-omsorgskontakt-hemtjansten",
       "later": "val2022-s-fast-omsorgskontakt-i-hemtjansten",
       "reason": "Both promise a fixed care contact in home care services; \"for all\" is implied by the earlier promise.",
-      "same": true
+      "same": true,
+      "input": "5dbe1b20be845464",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-heltid-som-norm-offentlig-sektor",
       "later": "val2022-s-fler-heltid-i-fasta-jobb-i-valfarden",
       "reason": "Later adds permanent jobs (fasta jobb) as a second commitment; earlier names specific tools. Overlapping, but not the same pledge.",
-      "same": false
+      "same": false,
+      "input": "38a09b974442c31f",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-studielon-specialistutbildning",
       "later": "val2022-s-stod-till-specialistutbildningar-i-varden",
       "reason": "Earlier names one tool (study salary); later is general support for specialist training, which is broader.",
-      "same": false
+      "same": false,
+      "input": "1a137ba50f32c68a",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-brott-mot-valfardssystemen",
       "later": "val2022-s-stoppa-skattefusk-valfardsbrott-penningtvatt",
       "reason": "Later promise is broader: it adds tax fraud and money laundering on top of welfare crime.",
-      "same": false
+      "same": false,
+      "input": "722ed8e9e89bb209",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-aterfa-nationellt-inflytande-fran-eu",
       "later": "val2022-sd-aterupprata-mellanstatligheten",
       "reason": "Earlier names specific policy areas returned to states; later is general intergovernmentalism plus voter influence—different scope.",
-      "same": false
+      "same": false,
+      "input": "e4200a77a61e6945",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-behalla-bromma",
       "later": "val2022-sd-bevara-inrikesflyget-och-bromma-flygplats",
       "reason": "The later promise adds preserving all domestic flights, a substantial second commitment beyond keeping Bromma airport.",
-      "same": false
+      "same": false,
+      "input": "918cdb9e3aab6fd2",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-handel-bistand-for-att-ta-emot-egna-medborgare",
       "later": "val2022-sd-diplomatiska-patryckningar-for-att-underlatta-atervandande",
       "reason": "Later is vaguer: generic pressure and incentives to ease return, versus explicit trade/aid leverage making countries accept citizens.",
-      "same": false
+      "same": false,
+      "input": "d8afbc04356b3dcd",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-effektivare-bistand-minst-utvecklade-lander",
       "later": "val2022-sd-effektivisera-och-utvardera-det-svenska-bistandet",
       "reason": "2018 targets aid at the most vulnerable and least developed countries; 2022 is only a general call to streamline and evaluate aid.",
-      "same": false
+      "same": false,
+      "input": "29d89ff6d0182efc",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-forbud-heltackande-sloja",
       "later": "val2022-sd-forbjud-heltackande-slojor-i-offentliga-rummet",
       "reason": "Both promise to ban full-face veils in public places; the later one only adds a general framing about countering oppressive clothing.",
-      "same": true
+      "same": true,
+      "input": "6fc6fe70ec05b2b4",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-militaren-bistar-polisen",
       "later": "val2022-sd-forsvaret-ska-kunna-bista-polisen",
       "reason": "Both expand the military's ability and authority to assist police, including guarding and public-order tasks; wording differs but the commitment is the same.",
-      "same": true
+      "same": true,
+      "input": "757edee59815d57d",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-forsvarsforbund-med-finland",
       "later": "val2022-sd-forsvarsforbund-med-finland",
       "reason": "2018 adds Nordic defence cooperation as a second commitment, and promises to create the alliance rather than work towards it.",
-      "same": false
+      "same": false,
+      "input": "765839a8868cebed",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-gemensam-nordisk-yttre-gransbevakning",
       "later": "val2022-sd-gemensam-nordisk-gransbevakning",
       "reason": "Both commit to working for joint Nordic guarding of the Nordic outer border; only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "8314d90fdb6f720c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-epa-traktorer-45-km-h",
       "later": "val2022-sd-hoj-hastighetsgransen-for-a-traktorer-till-45",
       "reason": "Both raise the speed limit for EPA/A-tractors to 45 km/h; A-traktor is the current umbrella term for EPA tractors.",
-      "same": true
+      "same": true,
+      "input": "2e0570131ebfb0bf",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-larlingsanstallning-ny-anstallningsform",
       "later": "val2022-sd-infor-larlingsanstallningar",
       "reason": "Both manifestos commit to introducing apprenticeship employment; summary differences are rationale/description, not scope.",
-      "same": true
+      "same": true,
+      "input": "27577f65d3b122df",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-regionala-beslut-om-jakt-och-viltvard",
       "later": "val2022-sd-minska-eus-inflytande-over-svensk-jaktpolitik",
       "reason": "Earlier adds a substantial second commitment (all decisions made regionally); later only reduces EU influence.",
-      "same": false
+      "same": false,
+      "input": "3fcd51a613b2bb96",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-sankt-drivmedelsskatt",
       "later": "val2022-sd-sank-bensin-och-dieselpriset",
       "reason": "Later adds a substantial second measure (reduced reduction obligation) beyond the general fuel tax cut.",
-      "same": false
+      "same": false,
+      "input": "1e36ac46e070d7c4",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-sankt-dieselskatt-jord-och-skogsbruk",
       "later": "val2022-sd-sank-skatten-pa-diesel-for-jord-och-skogsbruket",
       "reason": "Later adds a second commitment (lower general payroll fee) and drops \"kraftigt\"; broader scope.",
-      "same": false
+      "same": false,
+      "input": "e8ba9f717fb570b7",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-brottsrubricering-hedersbrott",
       "later": "val2022-sd-sarskilt-hedersbrott",
       "reason": "Both promise creating a separate criminal offence for honour crimes; same commitment.",
-      "same": true
+      "same": true,
+      "input": "f9602f790b2aa0d0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-flytta-klimatresurser-till-internationella-insatser",
       "later": "val2022-sd-satsa-pa-atgarder-som-minskar-utslappen-mest-per-krona",
       "reason": "Both commit to directing climate spending to most cost-effective measures, e.g. international efforts; same principle.",
-      "same": true
+      "same": true,
+      "input": "6ffa5d5beafa1d21",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-skarpta-forsorjningskrav-anhoriginvandring",
       "later": "val2022-sd-skarp-kraven-for-anhoriginvandring",
       "reason": "Later is a general aim to tighten family immigration rules; earlier names support requirements and kinship checks.",
-      "same": false
+      "same": false,
+      "input": "115ee165da6d8114",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-skarpta-pafoljder-valfardsbedragerier",
       "later": "val2022-sd-skarp-straffen-for-fusk-inom-valfardssystemen",
       "reason": "Earlier adds exclusion from social insurance system and \"kraftigt\"; later only generally harsher penalties for welfare fraud.",
-      "same": false
+      "same": false,
+      "input": "d3f4172b1ada2d93",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-snabbspar-akutsjukvard-aldre",
       "later": "val2022-sd-snabbspar-for-aldre-patienter-pa-akuten",
       "reason": "Both establish a fast track for elderly patients in emergency care; only the stated rationale differs.",
-      "same": true
+      "same": true,
+      "input": "605fe0e323dff468",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-pausa-kvotmottagande",
       "later": "val2022-sd-stoppa-asylinvandringen-och-pausa-kvotflyktingar",
       "reason": "Later adds a substantial second commitment, stopping asylum immigration, on top of pausing quota refugees.",
-      "same": false
+      "same": false,
+      "input": "f6608580deca6a95",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-dra-in-stod-antidemokratiska-trossamfund",
       "later": "val2022-sd-stoppa-statligt-stod-till-extremistiska-organisationer",
       "reason": "Both stop public funding for extremist/antidemocratic and segregating organisations; same direction, same target, same reach in practice.",
-      "same": true
+      "same": true,
+      "input": "e6e6f19d0c96db39",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-permanent-nej-till-euron-och-bankunionen",
       "later": "val2022-sd-svenskt-undantag-fran-eus-valutaunion",
       "reason": "Earlier also rejects the banking union, a substantial second commitment; later covers only the currency union opt-out.",
-      "same": false
+      "same": false,
+      "input": "056148cbf5ce817f",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-aterkalla-medborgarskap-vid-terrorbrott",
       "later": "val2022-sd-utvisa-terrordomda",
       "reason": "Later adds a substantial second commitment (deporting terror convicts) beyond revoking citizenship; broader scope.",
-      "same": false
+      "same": false,
+      "input": "1af047a1447f8db2",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-obligatorisk-utvisning-grovt-kriminella",
       "later": "val2022-sd-utvisa-utlandska-kriminella-och-aterkalla-tillstand",
       "reason": "Later adds revoking permits and citizenship and covers criminals broadly; earlier is only mandatory deportation for serious crimes.",
-      "same": false
+      "same": false,
+      "input": "801d01a72805b299",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-aganderatt-skogsagare",
       "later": "val2022-sd-varna-skogsagarnas-ratt-att-bruka-sina-skogar",
       "reason": "Property rights broadly versus the narrower right to use forests; similar, but the scope differs.",
-      "same": false
+      "same": false,
+      "input": "cb74850ef7bf9bce",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-utokad-hemtjanst",
       "later": "val2022-v-hemtjanst-istallet-for-rut",
       "reason": "2018 replaces all RUT with expanded home care incl. families; 2022 targets only cleaning RUT for healthy people.",
-      "same": false
+      "same": false,
+      "input": "f3a56366b80b18e4",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-kollektivavtal-vid-offentlig-upphandling",
       "later": "val2022-v-kollektivavtal-vid-offentliga-upphandlingar",
       "reason": "Both require collective agreements in public procurement; dropping the word \"all\" doesn't meaningfully narrow it.",
-      "same": true
+      "same": true,
+      "input": "5860cef07c8df3e8",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-skolresurser-efter-behov",
       "later": "val2022-v-mer-resurser-till-skolan-for-elever-som-behover-stod",
       "reason": "Earlier: more overall school funding allocated by need; later: targeted support for struggling pupils. Different reach.",
-      "same": false
+      "same": false,
+      "input": "f8758edda48d69ce",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-nytt-pensionssystem",
       "later": "val2022-v-nytt-pensionssystem",
       "reason": "Both demand scrapping the current pension system and replacing it; only the stated justification differs.",
-      "same": true
+      "same": true,
+      "input": "450c802f8dd750b9",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-okat-bistand",
       "later": "val2022-v-oka-bistandet",
       "reason": "Both commit to increasing Swedish aid; 2018's added \"develop\" is too vague to count as a second commitment.",
-      "same": true
+      "same": true,
+      "input": "ac74a9d85e33f383",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-saga-upp-vardlandsavtalet",
       "later": "val2022-v-riv-upp-vardlandsavtalet-med-nato",
       "reason": "Both commit to terminating Sweden's host nation agreement with NATO; the extra alignment goal is just background.",
-      "same": true
+      "same": true,
+      "input": "9ae8a74270ee29e7",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-underteckna-fn-konventionen-mot-karnvapen",
       "later": "val2022-v-skriv-under-karnvapenkonventionen",
       "reason": "Both commit Sweden to signing the UN Treaty on the Prohibition of Nuclear Weapons; identical commitment.",
-      "same": true
+      "same": true,
+      "input": "3595c6007a7c23fb",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-statligt-byggbolag",
       "later": "val2022-v-statligt-byggbolag-och-aktiv-markpolitik",
       "reason": "Later adds investment support and active land policy, substantial extra commitments beyond the state construction company.",
-      "same": false
+      "same": false,
+      "input": "b2b08ccd423b8725",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-tandvard-i-hogkostnadsskyddet",
       "later": "val2022-v-tandvardsforsakring-med-hogkostnadsskydd",
       "reason": "Both put dental care under high-cost protection like other healthcare; the insurance framing is the same reform.",
-      "same": true
+      "same": true,
+      "input": "cf4d30978c234714",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-korta-koerna-till-bup",
       "later": "val2026-c-alla-barn-och-unga-upp-till-25-ar-ska-ha-en-fast-vardkontakt",
       "reason": "Later promises a fixed care contact for under-25s; earlier only promises shorter BUP queues. They are different measures.",
-      "same": false
+      "same": false,
+      "input": "3aaaebc151856f7a",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-fast-lakarkontakt-for-alla",
       "later": "val2026-c-alla-ska-ha-en-fast-lakarkontakt-som-samordnar-varden",
       "reason": "Both promise everyone a fixed doctor contact; the added details describe the role but don't change the commitment.",
-      "same": true
+      "same": true,
+      "input": "1edf97c7a3cd67ae",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-ny-vardform-for-lattare-psykisk-ohalsa",
       "later": "val2026-c-bygg-ut-forsta-linjens-psykiatri-i-primarvarden",
       "reason": "Introducing a new care form for mild mental illness differs from expanding existing primary-care first-line psychiatry.",
-      "same": false
+      "same": false,
+      "input": "8d540bb0de90b197",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-bygg-ut-bredband-och-mobiltackning",
       "later": "val2026-c-bygg-ut-robust-mobil-och-bredbandstackning",
       "reason": "Both promise expanding mobile and broadband coverage nationwide; train mention and 'robust' are minor details within it.",
-      "same": true
+      "same": true,
+      "input": "2bb114d1dabb3979",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-mer-ambitios-eu-klimatpolitik",
       "later": "val2026-c-driv-pa-for-hogre-klimatambitioner-i-eu",
       "reason": "Both manifesto quotes commit to pushing for more ambitious EU climate policy; same aim, same reach.",
-      "same": true
+      "same": true,
+      "input": "a5533fbbb019e980",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-fasa-ut-fossila-subventioner",
       "later": "val2026-c-en-gron-skattevaxling-utan-fossila-subventioner",
       "reason": "Later centers on tax cuts for sustainable consumption; fossil-subsidy removal is only framing, not the same commitment.",
-      "same": false
+      "same": false,
+      "input": "f354b4e0d9933f2b",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-ratt-att-valja-bort-vardkoer-i-andra-regioner",
       "later": "val2026-c-gor-det-mojligt-att-soka-specialistvard-dar-vantetiden-ar",
       "reason": "Earlier covers all care in other regions; later only specialist care, and adds quality as a criterion. Narrower scope.",
-      "same": false
+      "same": false,
+      "input": "ea3629e1b1f90013",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-modernisera-foraldraforsakringen",
       "later": "val2026-c-infor-en-jamstalldhetsbonus-for-familjer-som-delar-mer-lika",
       "reason": "Earlier promises broad modernisation of parental insurance, bonus only one part; later is just the bonus.",
-      "same": false
+      "same": false,
+      "input": "45e7f5ba5159f1ca",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-forfattningsdomstol",
       "later": "val2026-c-infor-en-konstitutionsdomstol",
       "reason": "Both back setting up a constitutional/constitution court in Sweden to protect rights and uphold the constitution.",
-      "same": true
+      "same": true,
+      "input": "053f210508b146d4",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-gron-avdrag-och-solpaneler-pa-flerfamiljshus",
       "later": "val2026-c-infor-ett-utvidgat-gront-avdrag",
       "reason": "Earlier adds a substantial second commitment (easier solar panels on multi-family buildings) absent from later.",
-      "same": false
+      "same": false,
+      "input": "7dbf994e430a6456",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-nationellt-forskningsprogram-om-kvinnosjukdomar",
       "later": "val2026-c-inratta-ett-flerarigt-nationellt-forskningsprogram-for",
       "reason": "Same research programme, but 2022 adds a substantial second commitment: gender-medicine competence across the care chain.",
-      "same": false
+      "same": false,
+      "input": "f26779ce4ab66dab",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-korta-koerna-till-bup",
       "later": "val2026-c-korta-koerna-till-barn-och-ungdomspsykiatrin",
       "reason": "Both promise to shorten BUP queues, with no method given; same commitment and same scope.",
-      "same": true
+      "same": true,
+      "input": "e020e54a644cc445",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-starkare-skydd-mot-diskriminering-och-nya-hatbrottsgrunder",
       "later": "val2026-c-lagg-till-funktionsnedsattning-som-grund-for-hatbrott",
       "reason": "Earlier is broader: adds anti-discrimination work, compensation and gender as hate crime ground.",
-      "same": false
+      "same": false,
+      "input": "7e4853786d02b553",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-battre-ansvarsfordelning-i-eu-for-flyktingar",
       "later": "val2026-c-lat-fler-eu-lander-dela-pa-ansvaret-for-manniskor-pa-flykt",
       "reason": "Both call for fairer sharing of refugee responsibility among EU states; same aim and reach.",
-      "same": true
+      "same": true,
+      "input": "9e52edae70fda77d",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-skolpeng-efter-huvudmannens-ansvar-och-elevernas-behov",
       "later": "val2026-c-lat-skolpengen-ta-hansyn-till-olika-behov-och-det-ansvar",
       "reason": "Both adjust the school voucher for pupils' needs and the extra responsibility providers, especially municipal schools, carry.",
-      "same": true
+      "same": true,
+      "input": "7f8afef73062df2f",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-fler-lagliga-vagar-och-kvotflyktingar",
       "later": "val2026-c-prioritera-kvotflyktingar-i-flyktingmottagandet",
       "reason": "Earlier adds a substantial second commitment (more legal routes to protection) absent from the later promise.",
-      "same": false
+      "same": false,
+      "input": "2b6113988b75db5d",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-reformera-strandskyddet",
       "later": "val2026-c-reformera-reglerna-kring-strandskydd",
       "reason": "Both pledge reforming shore protection to ease building; later's detail on lakeside plots and municipal planning elaborates it.",
-      "same": true
+      "same": true,
+      "input": "a2f340f5c86795e7",
+      "model": "opus"
     },
     {
       "earlier": "val2022-c-regionala-flygplatser-redo-for-elflyg",
       "later": "val2026-c-satsa-pa-hallbara-flygbranslen-elflyg-och-sakrad-regional",
       "reason": "Later is broader: adds sustainable aviation fuels and general aviation transition beyond regional airport readiness for electric flight.",
-      "same": false
+      "same": false,
+      "input": "7f5f7eb0d989e4d9",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-slopa-preskriptionstiden-for-sexualbrott-mot-barn",
       "later": "val2026-c-sexualbrott-mot-barn-ska-kunna-utredas-och-straffas-oavsett",
       "reason": "Both promise to abolish the statute of limitations for sexual crimes against children; later is reworded only.",
-      "same": true
+      "same": true,
+      "input": "fb3c8f463fa6e515",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-upphandling-som-starker-grona-naringar",
       "later": "val2026-c-stall-krav-i-upphandlingar-sa-att-skolor-vard-och-omsorg-i",
       "reason": "Earlier is broader aim to strengthen green industries via procurement; later is specific requirement for food in schools/care.",
-      "same": false
+      "same": false,
+      "input": "0951155a958e0100",
+      "model": "opus"
     },
     {
       "earlier": "val2018-c-stoppa-kompetensutvisningarna",
       "later": "val2026-c-stoppa-kompetensutvisningarna",
       "reason": "Both promise to end deportations of working, tax-paying people; the 2018 \"follow up\" wording only frames it.",
-      "same": true
+      "same": true,
+      "input": "35ec751e3f11f5d2",
+      "model": "opus"
     },
     {
       "earlier": "val2018-kd-avskaffa-landstingens-sjukvardsansvar",
       "later": "val2026-kd-avveckla-regioner",
       "reason": "Earlier moves healthcare to the state; later abolishes the regions themselves, as a step after that move. Different measures.",
-      "same": false
+      "same": false,
+      "input": "716225174efb8999",
+      "model": "opus"
     },
     {
       "earlier": "val2022-kd-staten-tar-over-sjukvarden",
       "later": "val2026-kd-avveckla-regioner",
       "reason": "Later promise abolishes regions entirely after the state takeover, a follow-on measure, not the takeover itself.",
-      "same": false
+      "same": false,
+      "input": "6a993c0187002426",
+      "model": "opus"
     },
     {
       "earlier": "val2022-kd-foraldrastodsprogram-till-alla-foraldrar",
       "later": "val2026-kd-foraldrastodsprogram",
       "reason": "Both promise parenting support programmes offered to all parents/families; same commitment, same universal reach.",
-      "same": true
+      "same": true,
+      "input": "d285fd77d61011ea",
+      "model": "opus"
     },
     {
       "earlier": "val2018-kd-max-12-barn-i-smabarnsgrupper",
       "later": "val2026-kd-max-12-barn-smabarnsgrupper",
       "reason": "Both promise a maximum of 12 children in preschool toddler groups; same cap, same group.",
-      "same": true
+      "same": true,
+      "input": "b4c0bd912ba7b6c0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-kd-avskaffa-landstingens-sjukvardsansvar",
       "later": "val2026-kd-nationellt-ansvar-for-varden",
       "reason": "Same core shift to state, but 2018 adds less political influence and professional boards; 2026 is broader aim.",
-      "same": false
+      "same": false,
+      "input": "cfbb48cdc9ff84e1",
+      "model": "opus"
     },
     {
       "earlier": "val2022-kd-staten-tar-over-sjukvarden",
       "later": "val2026-kd-nationellt-ansvar-for-varden",
       "reason": "Both move healthcare responsibility from the regions to the national state; it is the same reform in different words.",
-      "same": true
+      "same": true,
+      "input": "b2379e3db409c713",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-de-utan-skyddsskal-ska-lamna-landet",
       "later": "val2026-l-den-som-far-nej-maste-atervanda",
       "reason": "Earlier also commits that those with protection grounds may stay; later covers only return after refusal.",
-      "same": false
+      "same": false,
+      "input": "5a81d4f4aec72b70",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-asylratten-varnas-den-med-skal-ska-stanna",
       "later": "val2026-l-den-som-far-nej-maste-atervanda",
       "reason": "Earlier also commits to protecting asylum right so those with grounds stay; later only covers returns of rejected applicants.",
-      "same": false
+      "same": false,
+      "input": "f37bb7a53fa485be",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-lonsammare-for-aldre-att-jobba-langre",
       "later": "val2026-l-den-som-vill-fortsatta-jobba-ska-kunna-stanna-kvar-i",
       "reason": "Earlier adds making it more profitable (financial incentives); later only about being able to stay in work.",
-      "same": false
+      "same": false,
+      "input": "4d50ceb7f0777ec6",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-snabbspar-for-ukrainskt-eu-medlemskap",
       "later": "val2026-l-en-expressplan-som-gor-att-ukraina-steg-for-steg-kan-bli",
       "reason": "2022 adds support for meeting conditions; 2026 proposes a gradual step-by-step integration plan. The two differ in what they promise.",
-      "same": false
+      "same": false,
+      "input": "ba591c619bb42950",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-europeiskt-fbi",
       "later": "val2026-l-en-kraftfull-europeisk-polis-som-kan-utreda-brott",
       "reason": "Both promise a strong EU police force with investigative powers; \"European FBI\" means the same. Small scope wording differences.",
-      "same": true
+      "same": true,
+      "input": "63c009e8768b7889",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-fler-speciallarare",
       "later": "val2026-l-fler-speciallarare",
       "reason": "Both promise more special education teachers in schools; the later one only adds a reason.",
-      "same": true
+      "same": true,
+      "input": "d3c2496bbcb92469",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-fler-spetsklasser",
       "later": "val2026-l-fler-spetsklasser",
       "reason": "Both promises call for more advanced classes (spetsklasser), with the same measure and the same reach. Only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "f7a4d7eb6c07e75c",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-reformera-strandskyddet",
       "later": "val2026-l-forandra-strandskyddet-sa-att-fler-kan-rada-over-sin-egen",
       "reason": "2022 limits the strandskydd reform to rural building; 2026 covers property owners in general, so the reach differs.",
-      "same": false
+      "same": false,
+      "input": "bf73ceef6d6db5cf",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-fler-frihandelsavtal-med-omvarlden",
       "later": "val2026-l-forhandla-fram-frihandelsavtal-med-fler-lander-i-varlden",
       "reason": "Both push for more EU free trade agreements with other countries; same commitment, different wording.",
-      "same": true
+      "same": true,
+      "input": "0729e0ced509c17f",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-helhjartat-stod-till-ukraina",
       "later": "val2026-l-fortsatt-trappa-upp-bistandet-till-ukraina-med-vapen-och",
       "reason": "Earlier is general wholehearted support; later is a specific escalation of arms and economic aid, adding the EU.",
-      "same": false
+      "same": false,
+      "input": "81bd0ec6102bdd4d",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-eu-tar-over-kontrollen-av-yttre-granser",
       "later": "val2026-l-gemensamt-eu-gransskydd-som-pa-sikt-tar-over-kontrollen-av",
       "reason": "Both have the EU gradually taking full responsibility for external border control; the joint border force is just how.",
-      "same": true
+      "same": true,
+      "input": "a000f1f2f7a2817a",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-hoja-lararlonerna",
       "later": "val2026-l-hoj-lararlonerna",
       "reason": "Both promise raising teacher salaries generally; only the stated motivation differs.",
-      "same": true
+      "same": true,
+      "input": "44954fdf9d394204",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-behovsbostader",
       "later": "val2026-l-infor-behovsbostader-en-kvot-av-vanliga-lagenheter-som",
       "reason": "Both introduce a behovsbostäder system for vulnerable, low-income groups; later only details the mechanism (quota of ordinary apartments).",
-      "same": true
+      "same": true,
+      "input": "bc39ddeb54ea9013",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-statlig-skolpeng",
       "later": "val2026-l-infor-en-nationell-skolpeng",
       "reason": "Both introduce a state/national school voucher as first step; same measure, different wording.",
-      "same": true
+      "same": true,
+      "input": "79928af208d40ce9",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-start-up-visum",
       "later": "val2026-l-infor-start-up-visum",
       "reason": "Both introduce a start-up visa for entrepreneurs; the added talent motive only gives a reason.",
-      "same": true
+      "same": true,
+      "input": "d29aef1e622afb9b",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-forfattningsdomstol",
       "later": "val2026-l-inratta-en-forfattningsdomstol-som-kan-stoppa-lagar-som",
       "reason": "Both promise a constitutional court protecting constitutional rights; striking down laws is inherent to such court.",
-      "same": true
+      "same": true,
+      "input": "01076a326795dfd4",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-forfattningsdomstol",
       "later": "val2026-l-inratta-en-forfattningsdomstol-som-kan-stoppa-lagar-som",
       "reason": "Both commit to a constitutional court able to strike down laws violating protected rights; only wording differs.",
-      "same": true
+      "same": true,
+      "input": "400c20f3f9c91921",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-kapa-koerna-till-bup",
       "later": "val2026-l-korta-de-orimliga-vantetiderna-till-bup",
       "reason": "Both promise to cut waiting times/queues for child and adolescent psychiatry; same aim, same object.",
-      "same": true
+      "same": true,
+      "input": "b8be3b036ef98eb4",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-tydliggor-i-skollagen-att-lararen-bestammer",
       "later": "val2026-l-lararen-bestammer-over-undervisningen-och-det-ska-skrivas",
       "reason": "Both promise to write into the Education Act that the teacher decides over teaching; the difference is only wording.",
-      "same": true
+      "same": true,
+      "input": "04c876e6db7b7331",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-upphandlingsregler-for-civilsamhallets-valfard",
       "later": "val2026-l-lattare-for-ideburna-aktorer-att-bidra-i-valfarden",
       "reason": "Earlier specifies tax and procurement rules; later is a general aim without a specified tool.",
-      "same": false
+      "same": false,
+      "input": "6ac7c4aedcf3af4c",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-regelverk-och-upphandlingar-som-oppnar-for-ideburna-aktorer",
       "later": "val2026-l-lattare-for-ideburna-aktorer-att-bidra-i-valfarden",
       "reason": "Earlier names specific tools (regulations, procurement); later is a general aim of making it easier.",
-      "same": false
+      "same": false,
+      "input": "63653ea57240c03c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-resurser-till-de-mest-framgangsrika-forskarna",
       "later": "val2026-l-mer-resurser-till-framgangsrika-forskare",
       "reason": "Both promise more resources to successful researchers; \"most successful\" is a nuance, not a different commitment.",
-      "same": true
+      "same": true,
+      "input": "5cd170979d3fb886",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-fler-elever-i-smagrupper",
       "later": "val2026-l-mer-undervisning-i-mindre-grupper-dar-varje-elev-kan-fa",
       "reason": "2018 targets special small-group teaching for some pupils; 2026 seems broader: more teaching in smaller groups generally.",
-      "same": false
+      "same": false,
+      "input": "d46ffd3538d58ba9",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-skarp-principen-om-armslangds-avstand",
       "later": "val2026-l-politiken-ska-aldrig-styra-kulturens-innehall-utan-halla",
       "reason": "2018 promises to uphold and sharpen the principle; 2026 only to maintain it. Strengthening is missing later.",
-      "same": false
+      "same": false,
+      "input": "e48c1e6effe7c86a",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-minska-detaljstyrning-och-byrakrati-i-varden",
       "later": "val2026-l-rensa-i-sjukvardsbyrakratin",
       "reason": "Both promise cutting bureaucracy in healthcare operations; detail-steering reduction is closely related, same general commitment.",
-      "same": true
+      "same": true,
+      "input": "117441c81517eaf6",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-mer-sol-och-vindkraft-i-hela-landet",
       "later": "val2026-l-satsa-pa-mer-solkraft-och-vindkraft",
       "reason": "Both commit to expanding solar and wind power; \"hela landet\" doesn't meaningfully change the reach.",
-      "same": true
+      "same": true,
+      "input": "fbd1956354dcf9a8",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-akademisk-frihet-i-grundlagen",
       "later": "val2026-l-skydda-den-akademiska-friheten-i-grundlagen",
       "reason": "Both promise identical commitment: constitutional protection of academic freedom.",
-      "same": true
+      "same": true,
+      "input": "3a82d8dd036d2dbb",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-fortsatt-forenkla-byggreglerna",
       "later": "val2026-l-slapp-fram-fler-bostader-genom-enklare-byggregler",
       "reason": "Both commit to simplifying building rules; the later adds more housing only as the stated purpose.",
-      "same": true
+      "same": true,
+      "input": "23bd7899cc83e606",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-starkare-arbete-mot-hedersrelaterat-forstryck-i-skolan",
       "later": "val2026-l-stark-arbetet-mot-hedersfortryck-i-skolan",
       "reason": "Both promise strengthened work against honour oppression in preschool and school; same general aim.",
-      "same": true
+      "same": true,
+      "input": "d1bae53c008a4d5d",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-sarskilda-initiativ-for-modra-och-forlossningsvarden",
       "later": "val2026-l-stark-forlossningsvarden",
       "reason": "Earlier also covers maternal care (mödravård) and calls for special initiatives; later covers only childbirth care, so narrower.",
-      "same": false
+      "same": false,
+      "input": "7f756c030ff77495",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-prioritera-polisens-hatbrottsverksamhet",
       "later": "val2026-l-stark-polisens-arbete-mot-hatbrott-och-hedersfortryck",
       "reason": "Later adds honor oppression as a second area, so it is broader than prioritizing hate crime work only.",
-      "same": false
+      "same": false,
+      "input": "68db13b054aaa506",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-staten-tar-fullt-ansvar-for-personlig-assistans",
       "later": "val2026-l-staten-ska-ta-over-ansvaret-for-personlig-assistans-sa-att",
       "reason": "Both promise the state takes over full responsibility for personal assistance; the equality rationale doesn't change the commitment.",
-      "same": true
+      "same": true,
+      "input": "545db3ccbb2cd454",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-forstatliga-skolan",
       "later": "val2026-l-staten-ska-ta-over-ansvaret-for-skolan-fran-kommunerna",
       "reason": "Both promise that the state takes over responsibility for schools from the municipalities. The commitment is the same.",
-      "same": true
+      "same": true,
+      "input": "2ea95a96af76dcae",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-forstatliga-skolan",
       "later": "val2026-l-staten-ska-ta-over-ansvaret-for-skolan-fran-kommunerna",
       "reason": "Both commit to the state taking over school responsibility from the municipalities; the scope and direction match.",
-      "same": true
+      "same": true,
+      "input": "86dbfa8df1b7fa2c",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-gradvis-okad-subventionsgrad-for-grupper-med-samst-munhalsa",
       "later": "val2026-l-stegvis-forbattrad-tandvardsforsakring-med-rimligare",
       "reason": "Earlier targets groups with worst oral health; later manifesto improves dental insurance generally. Different reach.",
-      "same": false
+      "same": false,
+      "input": "8c5372ed0da7242c",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-riktade-satsningar-locka-varldens-framsta-forskare",
       "later": "val2026-l-svenska-universitet-ska-erbjuda-forskningsmiljoer-som",
       "reason": "Earlier promises targeted investments for top researchers; later is a general aim about research environments attracting talent.",
-      "same": false
+      "same": false,
+      "input": "0b86cb5797cd6fb2",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-mojliggor-altruistiskt-vardmodraskap-i-sverige",
       "later": "val2026-l-tillat-altruistiskt-vardmoderskap",
       "reason": "Both commit to allowing altruistic surrogacy in Sweden; only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "79ed5b69e94e6dde",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-fri-hyressattning-i-nybyggda-hus",
       "later": "val2026-l-tillat-fri-hyressattning-i-nyproduktion",
       "reason": "Both allow free rent setting in newly built housing; same measure, same scope, rationale added only.",
-      "same": true
+      "same": true,
+      "input": "2a33daca5fcde30d",
+      "model": "opus"
     },
     {
       "earlier": "val2022-l-fri-hyressattning-i-nybyggda-hyresratter",
       "later": "val2026-l-tillat-fri-hyressattning-i-nyproduktion",
       "reason": "Both promise free rent setting for newly built rental housing; same scope, same direction.",
-      "same": true
+      "same": true,
+      "input": "f43bdd3425837d87",
+      "model": "opus"
     },
     {
       "earlier": "val2018-l-grundlagsskydda-public-service-oberoende",
       "later": "val2026-l-varna-public-service-bolagens-oberoende-i-grundlagen",
       "reason": "Both promise constitutional protection of SVT/SR/UR (public service companies) independence; wording differs only.",
-      "same": true
+      "same": true,
+      "input": "63d9f0210b72fc2e",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-asyllagstiftning-eu-miniminiva",
       "later": "val2026-m-asylrelaterad-migrationspolitik-pa-eus-miniminiva",
       "reason": "Both put Swedish asylum rules/policy at the EU legal minimum; same commitment, only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "a5ae02b3e0b50db5",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-investera-elnat-kortare-tillstand",
       "later": "val2026-m-bygga-ut-elnaten-i-takt-med-produktionen",
       "reason": "Earlier pairs grid investment with shorter permit processes; later is a broader aim to expand grids with production.",
-      "same": false
+      "same": false,
+      "input": "dd8688589537a65c",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-bygga-ut-laddstationer",
       "later": "val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige",
       "reason": "Both promise building out charging infrastructure nationwide. Only the wording and the stated reason differ.",
-      "same": true
+      "same": true,
+      "input": "77af9766f9ac5369",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-fler-laddstationer-elbilar",
       "later": "val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige",
       "reason": "Both commit to expanding EV charging nationwide, including rural areas; later only adds rationale.",
-      "same": true
+      "same": true,
+      "input": "033261aa32637ba8",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-battre-regler-for-personaloptioner",
       "later": "val2026-m-generosare-personaloptioner",
       "reason": "Both promise more favourable employee stock option rules; only the stated motivation differs.",
-      "same": true
+      "same": true,
+      "input": "f305f11a8fa7de40",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-minska-regelkranglet-for-sma-foretag",
       "later": "val2026-m-minska-regelbordan-for-foretagen",
       "reason": "Both promise less regulatory burden for businesses; 2018's \"especially small firms\" is an emphasis, not a narrower scope.",
-      "same": true
+      "same": true,
+      "input": "95a40fb42a8fcdd9",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-obligatorisk-sprakforskola",
       "later": "val2026-m-obligatorisk-sprakforskola",
       "reason": "Same measure, mandatory language preschool; \"children who need it\" basically matches children with deficient language development.",
-      "same": true
+      "same": true,
+      "input": "ee25d776ee6f1438",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-ordning-studiero-skollagen-ordningsomdomen",
       "later": "val2026-m-ordningsbetyg",
       "reason": "Earlier also includes writing order into the school law's opening section, a substantial second commitment.",
-      "same": false
+      "same": false,
+      "input": "b66409b6a7aa4631",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-prioritera-kvinnor-hbtq-kvotflyktingar",
       "later": "val2026-m-prioritera-kvinnor-flickor-och-hbtqi",
       "reason": "Same measure, prioritising women and LGBTQ people among quota refugees; adding \"girls\" and \"continue\" doesn't change the reach.",
-      "same": true
+      "same": true,
+      "input": "43575d6b06c4320b",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-ingen-aterinford-fastighetsskatt",
       "later": "val2026-m-sag-nej-till-fastighetsskatt-och-bolaneskatt",
       "reason": "Later promise adds a second substantial commitment: rejecting a mortgage tax (bolåneskatt) as well as property tax.",
-      "same": false
+      "same": false,
+      "input": "837e62e157e5cf7f",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-bidragstak",
       "later": "val2026-m-sakerstall-att-bidragstaket-trader-i-kraft",
       "reason": "Earlier promises introducing cap; later promises ensuring an already-decided cap fully takes effect, an implementation follow-up.",
-      "same": false
+      "same": false,
+      "input": "586d2f458dd20fe4",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-forstarkt-jobbskatteavdrag-for-aldre",
       "later": "val2026-m-sanka-skatten-for-den-som-arbetar-efter-pensionsaldern",
       "reason": "Both cut tax for older people who keep working; the earlier one names the job tax deduction as the tool.",
-      "same": true
+      "same": true,
+      "input": "e5501edfcc298524",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-se-over-flyttskatterna",
       "later": "val2026-m-se-over-flyttskatterna",
       "reason": "Both promise the same review of moving taxes; only the stated reason differs.",
-      "same": true
+      "same": true,
+      "input": "fb997e0a9a3bfdb6",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-straffbart-delta-i-kriminellt-gang",
       "later": "val2026-m-se-till-att-forslagen-om-gangmedlemskap-och-medborgarskap",
       "reason": "The later promise adds a second commitment, stripping citizenship from gang leaders, on top of criminalising gang membership.",
-      "same": false
+      "same": false,
+      "input": "33b1fe9cedcc41fd",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-oka-mojligheterna-att-beslagta-tillgangar",
       "later": "val2026-m-sla-hardare-mot-den-kriminella-ekonomin",
       "reason": "The later promise is a broad aim against the criminal economy; the earlier one is one specific tool, asset seizure.",
-      "same": false
+      "same": false,
+      "input": "e33b33eb6fd769f0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-slopa-mangdrabatten",
       "later": "val2026-m-slopa-mangdrabatten",
       "reason": "Both promise abolishing the volume discount when sentencing multiple crimes; same measure, same scope.",
-      "same": true
+      "same": true,
+      "input": "8f6b67e621ab8d90",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-ta-bort-straffrabatter",
       "later": "val2026-m-slopa-mangdrabatten",
       "reason": "Earlier also removes all sentencing discounts for adults over 18, a substantial second commitment beyond volume discount.",
-      "same": false
+      "same": false,
+      "input": "ea28efe6091f72b0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-tillat-altruistiskt-surrogatmoderskap",
       "later": "val2026-m-tillat-altruistiskt-surrogatmoderskap",
       "reason": "Both promise to allow altruistic surrogacy in Sweden; same concrete change and scope.",
-      "same": true
+      "same": true,
+      "input": "6c9e8f84f635af2f",
+      "model": "opus"
     },
     {
       "earlier": "val2022-m-bortre-tidsgrans-handlaggningstider",
       "later": "val2026-m-tydliga-tidsgranser-for-myndigheters-handlaggning",
       "reason": "Earlier covers all agency processing; later narrowed to permits and business matters only.",
-      "same": false
+      "same": false,
+      "input": "bb5bae9ce67b5ed1",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-varna-det-fria-skolvalet",
       "later": "val2026-m-varna-foraldrars-ratt-att-valja-skola-och-seriosa-friskolor",
       "reason": "The later promise adds a second commitment: protecting serious friskolor from being closed for political reasons.",
-      "same": false
+      "same": false,
+      "input": "826eb36350740c7f",
+      "model": "opus"
     },
     {
       "earlier": "val2018-m-varna-det-finanspolitiska-ramverket",
       "later": "val2026-m-varna-sveriges-starka-statsfinanser",
       "reason": "Later manifesto protects strong public finances (goal); earlier protects fiscal framework (tool). Related but not clearly identical.",
-      "same": false
+      "same": false,
+      "input": "69a8be82a9461349",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-stopp-for-vinstjakten-i-skolan",
       "later": "val2026-mp-avskaffa-marknadsskolan-stoppa-vinster",
       "reason": "Later adds abolishing the market-based school system and breaking segregation, which is broader than just stopping profits.",
-      "same": false
+      "same": false,
+      "input": "91a196b957e7a294",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-varna-strandskyddet",
       "later": "val2026-mp-bevara-starkt-strandskydd",
       "reason": "Both commit to preserving shoreline protection as it stands, same object and direction, worded differently.",
-      "same": true
+      "same": true,
+      "input": "cd58b55d66a591f1",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-energieffektivisering",
       "later": "val2026-mp-energieffektivisera-mer",
       "reason": "Both pledge more energy efficiency broadly; the later adds only a motive (lower electricity use and bills), same reach.",
-      "same": true
+      "same": true,
+      "input": "85f246007f53b8d0",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-feministisk-utrikespolitik",
       "later": "val2026-mp-feministisk-utrikespolitik",
       "reason": "Both commit to pursuing a feminist foreign policy; the added goals describe its aims, not a different measure.",
-      "same": true
+      "same": true,
+      "input": "2fb32c9619fb047e",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-feministisk-utrikes-och-utvecklingspolitik",
       "later": "val2026-mp-feministisk-utrikespolitik",
       "reason": "Earlier covers foreign and development policy and strengthening it; later covers only foreign policy, with added goals.",
-      "same": false
+      "same": false,
+      "input": "e16abc19e57548bd",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-nattag-och-tag-till-europa",
       "later": "val2026-mp-fler-nattag",
       "reason": "Both commit to expanding night train services within Sweden and to Europe; same measure, same scope.",
-      "same": true
+      "same": true,
+      "input": "337e323239eff271",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-lag-som-forbjuder-karnvapen-pa-svensk-mark",
       "later": "val2026-mp-inga-karnvapen-pa-svensk-mark",
       "reason": "Earlier promises a specific law; later is a general stance without legislation, explicitly covering wartime too.",
-      "same": false
+      "same": false,
+      "input": "2637485f6e5f7a32",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-investera-i-fornybar-energi",
       "later": "val2026-mp-investera-i-sol-och-vind",
       "reason": "Earlier: easier, more profitable conditions for investors. Later: a general aim to invest. Different focus, unclear match.",
-      "same": false
+      "same": false,
+      "input": "6e997e9e2f96d846",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-korta-vardkoer-i-hela-landet",
       "later": "val2026-mp-korta-vardkoerna",
       "reason": "Both pledge shortening healthcare/treatment queues generally; \"whole country\" doesn't change scope materially.",
-      "same": true
+      "same": true,
+      "input": "cce3e3fa43954241",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-fler-och-battre-betalda-poliser",
       "later": "val2026-mp-mer-resurser-till-polisen",
       "reason": "Earlier promises more officers and higher pay specifically; later is general extra police resources. Different scope.",
-      "same": false
+      "same": false,
+      "input": "e53ae326251f2d85",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-over-1-procent-av-bni-till-bistand",
       "later": "val2026-mp-minst-en-procent-av-bni-till-bistand",
       "reason": "Same 1% GNI aid level, but 2022 adds a substantial second commitment: aid not conditioned on domestic interests.",
-      "same": false
+      "same": false,
+      "input": "3d652d6cf37b96c9",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-rusta-upp-jarnvagen",
       "later": "val2026-mp-rusta-upp-och-bygga-ut-jarnvagen",
       "reason": "Later adds building out the railway, not just upgrading existing; adds a substantial second commitment.",
-      "same": false
+      "same": false,
+      "input": "7973fd80b783b4ca",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-slopa-karensdagen",
       "later": "val2026-mp-slopa-karensavdraget",
       "reason": "Since 2019 the karensdag has been a karensavdrag, so both promises abolish the same sick-pay deduction.",
-      "same": true
+      "same": true,
+      "input": "ac2218af1a4cac99",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-fortydliga-lss",
       "later": "val2026-mp-starkt-lss-och-arbete-for-funktionsnedsatta",
       "reason": "Later is broader: strengthening LSS rights plus work and leisure opportunities, versus only clarifying LSS.",
-      "same": false
+      "same": false,
+      "input": "af5905b82188c931",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-mindre-barngrupper-och-mer-personal-i-forskolan",
       "later": "val2026-mp-starkt-skolfinansiering-mindre-barngrupper-sarskilt-stod",
       "reason": "Earlier concerns preschool staff and groups; later concerns school funding, groups, special support—different object and broader.",
-      "same": false
+      "same": false,
+      "input": "5ddbf1e6dbc02f3f",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-tandvard-i-hogkostnadsskyddet",
       "later": "val2026-mp-starkt-tandvardsstod",
       "reason": "Earlier: specific inclusion in the same high-cost cap. Later: strengthen subsidy, vaguer \"same principles\" financing.",
-      "same": false
+      "same": false,
+      "input": "72ca468309654654",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-inga-barn-ska-vrakas",
       "later": "val2026-mp-stoppa-barnvrakningar",
       "reason": "Both commit to stopping evictions of children; the 2018 homelessness line is only a general aim.",
-      "same": true
+      "same": true,
+      "input": "191d72d9349ec630",
+      "model": "opus"
     },
     {
       "earlier": "val2018-mp-stoppa-plagsamma-djurforsok",
       "later": "val2026-mp-stoppa-plagsamma-djurforsok",
       "reason": "Both promise stopping painful animal experiments; the later quote's broiler-chicken clause is a separate promise.",
-      "same": true
+      "same": true,
+      "input": "37070026f12fa6d8",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-stoppa-finansieringen-av-kriminella-gang",
       "later": "val2026-mp-strypa-gangens-finansiering",
       "reason": "Later is a general aim; earlier specifies a concrete tool, stronger cooperation between agencies.",
-      "same": false
+      "same": false,
+      "input": "db710ac785bdc9ec",
+      "model": "opus"
     },
     {
       "earlier": "val2022-mp-battre-forlossningsvard-och-barnmorskor",
       "later": "val2026-mp-trygg-forlossningsvard",
       "reason": "Earlier adds midwife investment commitment; later is only a general aim of safe maternity care.",
-      "same": false
+      "same": false,
+      "input": "5dc10bba19398e03",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-mer-forbara-drivmedel",
       "later": "val2026-s-bygga-upp-en-stark-svensk-biodrivmedelsindustri",
       "reason": "Later adds specific tools (long procurement contracts, Swedish blending); earlier is a general aim covering all renewable fuels.",
-      "same": false
+      "same": false,
+      "input": "594a4959ad5129b7",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-sprakkrav-och-utbildning-for-alla-i-valfarden",
       "later": "val2026-s-de-anstallda-i-valfardens-kontaktyrken-maste-kunna-prata-sve",
       "reason": "Later covers only contact professions, not all welfare workers; lower language level; drops training efforts.",
-      "same": false
+      "same": false,
+      "input": "dc4de8c93e39be8c",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-rusta-upp-det-civila-forsvaret",
       "later": "val2026-s-det-civila-forsvaret-ska-byggas-ut",
       "reason": "Earlier specifies healthcare stockpiles and resources; later is only a general aim to expand civil defence.",
-      "same": false
+      "same": false,
+      "input": "a94769547b680b92",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-infor-arbetsmarknadsprovning",
       "later": "val2026-s-en-behovsstyrd-arbetsmarknadsprovning-for-arbetskraftsinvand",
       "reason": "Both introduce a labour market test for labour immigration; 'needs-based' and partner consultation only describe design and process.",
-      "same": true
+      "same": true,
+      "input": "bbc0f7a61d64e2da",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-krav-pa-aktivitet-for-forsorjningsstod",
       "later": "val2026-s-en-valfungerande-aktivitetsplikt",
       "reason": "Later is vague aim for well-functioning activity requirement, unspecified group; earlier introduces specific requirement for income support.",
-      "same": false
+      "same": false,
+      "input": "d64f85dd4d6ed2be",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-gemensam-skolantagning",
       "later": "val2026-s-ett-gemensamt-skolval-i-stallet-for-separata-koer",
       "reason": "Both promise one common admission/school choice for all schools, so independent schools lose their separate queues.",
-      "same": true
+      "same": true,
+      "input": "27d297976345f5e6",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-gemensamt-skolval-slopad-kotid",
       "later": "val2026-s-ett-gemensamt-skolval-i-stallet-for-separata-koer",
       "reason": "Earlier adds scrapped queue time and independent school information; later covers only the common school choice.",
-      "same": false
+      "same": false,
+      "input": "31946f1ccbe8f593",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-satsning-pa-elevhalsan",
       "later": "val2026-s-forbattra-elevhalsan",
       "reason": "Earlier is a concrete investment for unwell youth; later is only a vague aim to improve student health.",
-      "same": false
+      "same": false,
+      "input": "b1038c1739cd7f6b",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-fler-poliser",
       "later": "val2026-s-forstarka-polis-och-rattsvasende-med-mer-resurser-fler-polis",
       "reason": "Later is broader: adds resources, justice system, and extensive powers beyond just more police.",
-      "same": false
+      "same": false,
+      "input": "bc427293e447ca79",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-ekonomiskt-stod-till-vindkraftskommuner",
       "later": "val2026-s-forstarkta-incitament-for-kommuner-for-snabb-utbyggnad-av-la",
       "reason": "Earlier introduces support for wind generally; later strengthens existing incentives, onshore only—different level and reach.",
-      "same": false
+      "same": false,
+      "input": "1f447dfdb86002ae",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-enklare-starta-driva-foretag",
       "later": "val2026-s-gora-det-enklare-att-vara-foretagare",
       "reason": "Earlier adds 'tryggare' (security for entrepreneurs), a second aim absent from the later, simpler 'enklare' goal.",
-      "same": false
+      "same": false,
+      "input": "f90e54bdd0854835",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-grundlagsskydda-public-service",
       "later": "val2026-s-grundlagsskydda-public-service",
       "reason": "Identical commitment: constitutional protection of public service, same wording in both manifestos.",
-      "same": true
+      "same": true,
+      "input": "4011c0951c2f1854",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-forbud-religiosa-friskolor",
       "later": "val2026-s-inga-religiosa-friskolor",
       "reason": "Both commit to banning religious free schools. The wording differs but the measure, the object and the reach are the same.",
-      "same": true
+      "same": true,
+      "input": "a9b497d8128a274c",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-snabbare-bup",
       "later": "val2026-s-kortare-koer-till-bup",
       "reason": "Both commit to reducing waiting times for treatment in child and youth psychiatry (BUP).",
-      "same": true
+      "same": true,
+      "input": "283fc1b051623954",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-oka-svensk-export",
       "later": "val2026-s-mer-aktivt-och-foretagsnara-export-och-investeringsframjande",
       "reason": "Earlier: state efforts opening growth markets; later: more active, business-oriented promotion. Different measures.",
-      "same": false
+      "same": false,
+      "input": "86bfe7e5041c8c6d",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-handslag-mot-aldres-ensamhet",
       "later": "val2026-s-motverka-ensamheten-bland-aldre-och-sakra-fritidsaktiviteter",
       "reason": "Earlier is a specific tool (pact with popular movements); later is a general aim plus leisure/outdoor access.",
-      "same": false
+      "same": false,
+      "input": "8b4269972c8a0ef8",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-nej-till-marknadshyror",
       "later": "val2026-s-nej-till-marknadshyror",
       "reason": "Both oppose introducing market rents; the 2026 mention of the Moderates' proposal is just background, not a narrower promise.",
-      "same": true
+      "same": true,
+      "input": "553b8f38ef029b13",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-okade-inbetalningar-pensionssystemet",
       "later": "val2026-s-oka-inbetalningarna-till-pensionssystemet",
       "reason": "Both promise increased contributions to the (public) pension system; same commitment, minor wording difference.",
-      "same": true
+      "same": true,
+      "input": "7754ca6872febb58",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-utbildning-pa-arbetstid-i-aldreomsorgen",
       "later": "val2026-s-permanenta-aldreomsorgslyftet",
       "reason": "Same programme, but continuing it (2022) is a weaker commitment than making it permanent (2026).",
-      "same": false
+      "same": false,
+      "input": "867a526e9c530528",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-inte-sanka-skatten-for-rika",
       "later": "val2026-s-prioritera-folk-med-vanliga-loner-inte-skattesankningar-for",
       "reason": "Later adds a commitment to spending for ordinary earners and frames it as priority, not a flat no to cuts.",
-      "same": false
+      "same": false,
+      "input": "0c39b4c6ce9d6e4a",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-ingen-forkortad-vardko-med-privat-forsakring",
       "later": "val2026-s-privata-vardgivare-ska-inte-kunna-lata-patienter-med-privata",
       "reason": "Later targets only private providers, drops \"better\", and may ban simultaneous dual operation; reach differs.",
-      "same": false
+      "same": false,
+      "input": "d54c7bec7768b4df",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-utveckla-korttidsarbete",
       "later": "val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids",
       "reason": "Both manifesto quotes commit to developing/improving the state short-time work system; the training add-on appears only in the summary.",
-      "same": true
+      "same": true,
+      "input": "4c7bebf2192db3db",
+      "model": "opus"
     },
     {
       "earlier": "val2018-s-feministisk-utrikespolitik",
       "later": "val2026-s-sverige-ska-fora-en-utrikespolitik-pa-feministisk-grund",
       "reason": "2018 promises developing an existing policy further; 2026 promises having one again. The concrete changes differ.",
-      "same": false
+      "same": false,
+      "input": "895071abda6589a1",
+      "model": "opus"
     },
     {
       "earlier": "val2022-s-forbjud-vinstuttag-i-skolan",
       "later": "val2026-s-vinstforbud-i-skola-och-forskola",
       "reason": "Later promise adds preschool; earlier covers only school. Broader scope.",
-      "same": false
+      "same": false,
+      "input": "e50febdba328a695",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-epa-traktorer-45-km-h",
       "later": "val2026-sd-a-traktorer-45-kilometer-i-timmen",
       "reason": "Both raise the speed limit for converted youth tractors to 45 km/h; EPA and A-traktor are used interchangeably here.",
-      "same": true
+      "same": true,
+      "input": "dc5e00e75a13a6dc",
+      "model": "opus"
     },
     {
       "earlier": "val2022-sd-hoj-hastighetsgransen-for-a-traktorer-till-45",
       "later": "val2026-sd-a-traktorer-45-kilometer-i-timmen",
       "reason": "Both raise the A-tractor speed limit to 45 km/h; only the stated reason differs.",
-      "same": true
+      "same": true,
+      "input": "67ae66932355392e",
+      "model": "opus"
     },
     {
       "earlier": "val2022-sd-ny-karnkraft-och-fardplan-for-smr",
       "later": "val2026-sd-bygga-ut-karnkraften",
       "reason": "Earlier adds a specific SMR roadmap; later is only a general aim to expand nuclear power.",
-      "same": false
+      "same": false,
+      "input": "ba7915c2a94a616e",
+      "model": "opus"
     },
     {
       "earlier": "val2022-sd-minska-bistandet-till-forman-for-svensk-valfard",
       "later": "val2026-sd-dra-ned-pa-bistandet",
       "reason": "Both promise to cut Swedish foreign aid; only the stated reason differs (welfare vs fiscal housekeeping).",
-      "same": true
+      "same": true,
+      "input": "3aa41f9f1d840cfb",
+      "model": "opus"
     },
     {
       "earlier": "val2022-sd-kunskapsfokuserad-skola-med-beprovad-pedagogik",
       "later": "val2026-sd-faktainlarning-i-de-tidiga-skolaren",
       "reason": "Earlier adds equal conditions at all schools; later focuses narrowly on fact learning in early years. Scope differs.",
-      "same": false
+      "same": false,
+      "input": "8434f60028b118e1",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-mindre-byrakrati-naturbruk",
       "later": "val2026-sd-mindre-byrakrati-for-bonder",
       "reason": "The 2018 promise covers all land and nature use (farming, forestry, fishing). The 2026 one covers only farmers, so it is narrower.",
-      "same": false
+      "same": false,
+      "input": "38e8f32ec33a7351",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-nationellt-tiggeriforbud",
       "later": "val2026-sd-nationellt-tiggeriforbud",
       "reason": "Both promise a national begging ban across the whole country; same measure, scope and direction.",
-      "same": true
+      "same": true,
+      "input": "6767530977e89123",
+      "model": "opus"
     },
     {
       "earlier": "val2022-sd-fordjupa-det-nordiska-forsvars-och-sakerhetssamarbetet",
       "later": "val2026-sd-stark-nordiskt-forsvarssamarbete",
       "reason": "Both aim to deepen/strengthen Nordic defence cooperation; 2022 adds \"security\" but is essentially the same aim.",
-      "same": true
+      "same": true,
+      "input": "f24fcd0d8a086f66",
+      "model": "opus"
     },
     {
       "earlier": "val2018-sd-statligt-huvudmannaskap-skolan",
       "later": "val2026-sd-statligt-huvudmannaskap-for-skolan",
       "reason": "Both promise state ownership (statligt huvudmannaskap) of schools; same commitment and same scope.",
-      "same": true
+      "same": true,
+      "input": "00773bc6ce44e73e",
+      "model": "opus"
     },
     {
       "earlier": "val2022-sd-slopa-straffrabatter-och-avtjana-hela-straffet",
       "later": "val2026-sd-ta-bort-billighetsskal",
       "reason": "Earlier targets repeat-offence and youth discounts plus full-term serving; later vaguely removes several billighetsskäl, a different category.",
-      "same": false
+      "same": false,
+      "input": "aea69dddf499a4df",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-full-sysselsattning",
       "later": "val2026-v-full-sysselsattning",
       "reason": "Both commit to making full employment the central aim of economic policy; same general commitment, different wording.",
-      "same": true
+      "same": true,
+      "input": "85de4b29d866429b",
+      "model": "opus"
     },
     {
       "earlier": "val2022-v-forsvara-asylratten",
       "later": "val2026-v-human-politik-som-varnar-asylratten",
       "reason": "Earlier adds international action and refugees' rights; later is only a vague humane asylum policy aim.",
-      "same": false
+      "same": false,
+      "input": "12c85ba773b1a531",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-forsta-jamstallda-generationen",
       "later": "val2026-v-politik-som-okar-jamstalldheten",
       "reason": "Earlier sets a specific deadline goal (full equality within a generation); later is a vague general aim.",
-      "same": false
+      "same": false,
+      "input": "d17a2fc55adfc69d",
+      "model": "opus"
     },
     {
       "earlier": "val2018-v-avhopparverksamhet-utan-ko",
       "later": "val2026-v-satsa-pa-avhopparstod",
       "reason": "The later promise is a general aim to invest in defector support. The earlier one is a specific no-queue, immediate-help guarantee.",
-      "same": false
+      "same": false,
+      "input": "9c390bf3e4d2bbee",
+      "model": "opus"
     },
     {
       "earlier": "val2022-v-effektivt-avhopparprogram",
       "later": "val2026-v-satsa-pa-avhopparstod",
       "reason": "Both commit to supporting people leaving criminal gangs; a program versus investing in support is essentially the same measure.",
-      "same": true
+      "same": true,
+      "input": "234f85c3932dd818",
+      "model": "opus"
     },
     {
       "earlier": "val2022-v-forstarkt-socialtjanst",
       "later": "val2026-v-starka-socialtjansten",
       "reason": "Both promise generally strengthening social services; earlier adds purpose (prevention, child protection) but same commitment.",
-      "same": true
+      "same": true,
+      "input": "8c4200b20a1f38e2",
+      "model": "opus"
     },
     {
       "earlier": "val2022-v-statligt-ansvar-for-att-bygga-bort-bostadsbristen",
       "later": "val2026-v-staten-tar-ansvar-for-bostadsbristen",
       "reason": "Both ask for greater state responsibility to build away the housing shortage. Only the wording differs.",
-      "same": true
+      "same": true,
+      "input": "46d49e6b4782f066",
+      "model": "opus"
     }
   ]
 }
