@@ -4,11 +4,12 @@ import {
   agreementSplitText,
   buildStartModel,
   formatDate,
-  mostLinkedDecisions,
+  latestDecisions,
   previousEndedTerm,
   type SourceInfo,
   type StartPromise,
 } from './start-page';
+import type { DecisionRowData } from './decision-filter';
 
 const roles = {
   S: 'opposition',
@@ -156,34 +157,54 @@ describe('start page source', () => {
   });
 });
 
-describe('mostLinkedDecisions', () => {
-  const row = (id: string, promises: number, date = '2024-01-01') => ({
+describe('latestDecisions', () => {
+  const row = (id: string, date: string, over: Partial<DecisionRowData> = {}): DecisionRowData => ({
     id,
     title: id,
     date,
     committee: 'JuU',
     designation: `2023/24:${id}`,
-    outcome: 'adopted' as const,
-    promises,
-    votes: 0,
+    outcome: 'adopted',
+    promises: 0,
+    votes: 1,
     text: '',
+    ...over,
   });
-  const ids = (rows: ReturnType<typeof row>[]) => mostLinkedDecisions(rows).map((r) => r.id);
+  const ids = (rows: DecisionRowData[]) => latestDecisions(rows).map((r) => r.id);
 
-  it('takes the three with the most promises, newest first on ties', () => {
+  it('takes the five newest, whatever their number of promises', () => {
     const rows = [
-      row('a', 1, '2025-01-01'),
-      row('b', 5),
-      row('c', 2, '2023-01-01'),
-      row('d', 2, '2024-05-01'),
-      row('e', 0, '2026-01-01'),
+      row('a', '2024-01-01', { promises: 9 }),
+      row('b', '2024-02-01'),
+      row('c', '2024-03-01'),
+      row('d', '2024-04-01'),
+      row('e', '2024-05-01'),
+      row('f', '2024-06-01'),
     ];
-    expect(ids(rows)).toEqual(['b', 'd', 'c']);
-    expect(rows.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(ids(rows)).toEqual(['f', 'e', 'd', 'c', 'b']);
+    expect(rows.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd', 'e', 'f']);
   });
 
-  it('is empty with fewer than three linked decisions', () => {
+  it('needs a recorded vote or a promise', () => {
+    const rows = [
+      row('a', '2024-01-01'),
+      row('b', '2024-02-01', { votes: 0, promises: 1 }),
+      row('c', '2024-03-01', { votes: 0 }),
+    ];
+    expect(ids(rows)).toEqual(['b', 'a']);
+  });
+
+  it('leaves out single budget areas but keeps the budget frame', () => {
+    const rows = [
+      row('a', '2024-12-01', { title: 'Statens budget 2025 – Rambeslutet' }),
+      row('b', '2024-12-18', { title: 'Utgiftsområde 4 Rättsväsendet', promises: 3 }),
+      row('c', '2024-12-02', { title: 'Indelning i utgiftsområden' }),
+    ];
+    expect(ids(rows)).toEqual(['c', 'a']);
+  });
+
+  it('is empty without a qualifying decision', () => {
     expect(ids([])).toEqual([]);
-    expect(ids([row('a', 3), row('b', 1), row('c', 0)])).toEqual([]);
+    expect(ids([row('a', '2024-01-01', { votes: 0 })])).toEqual([]);
   });
 });

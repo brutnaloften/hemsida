@@ -18,7 +18,7 @@ import {
 import { isTermEnded, sortTerms, termParties, type TermInfo } from '@/lib/terms';
 import { isAgreement, isRiksdag } from '@/lib/timeline';
 import { manifestoOnly, outcomeCountsText } from '@/lib/manifesto';
-import { mostPromisesFirst, type DecisionRowData } from '@/lib/decision-filter';
+import { newestFirst, type DecisionRowData } from '@/lib/decision-filter';
 
 type Role = (typeof ROLES)[number];
 
@@ -200,16 +200,19 @@ export function buildStartModel(
   };
 }
 
-/** The start page shows the decision section only with this many linked decisions, and this many rows. */
-export const START_DECISIONS = 3;
+/** How many decisions the start page shows. */
+export const START_DECISIONS = 5;
+
+/** A budget decision on a single expenditure area; they arrive by the dozen on one or two days. */
+const BUDGET_AREA = /^Utgiftsområde \d/;
 
 /**
- * The linked decisions with the most promises, newest first on ties. Empty when the term has too
- * few linked decisions for the section.
+ * The latest decisions that have a recorded vote or touch a promise, newest first. Single budget
+ * areas are left out; the decision on the budget frame stays.
  */
-export function mostLinkedDecisions(rows: readonly DecisionRowData[]): DecisionRowData[] {
-  const linked = rows.filter((r) => r.promises > 0);
-  return linked.length < START_DECISIONS
-    ? []
-    : linked.sort(mostPromisesFirst).slice(0, START_DECISIONS);
+export function latestDecisions(rows: readonly DecisionRowData[]): DecisionRowData[] {
+  return rows
+    .filter((r) => (r.votes > 0 || r.promises > 0) && !BUDGET_AREA.test(r.title))
+    .sort(newestFirst)
+    .slice(0, START_DECISIONS);
 }
