@@ -412,6 +412,17 @@ export function lostContent(next: Decision, prev: Decision): string[] {
 }
 
 /**
+ * `adopted -> rejected` when a published definite outcome turns into another definite one (going to
+ * `other` is a loss, see `lostContent`). Not held back, but reported.
+ */
+export function outcomeChange(next: Decision, prev: Decision): string | null {
+  if (next.outcome === prev.outcome || next.outcome === 'other' || prev.outcome === 'other') {
+    return null;
+  }
+  return `${prev.outcome} -> ${next.outcome}`;
+}
+
+/**
  * `build-decisions --keep-published`: `found`, or all of `existing` when `found` would lose anything
  * of it (`lost`), so that two parses are never mixed. Laws are merged either way.
  */

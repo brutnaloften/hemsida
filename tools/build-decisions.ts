@@ -7,16 +7,31 @@
  * <out-dir>/riksdag-text and the laws of every store in <out-dir>/sfs-store (<out-dir> defaults to
  * <root>/tools/out). It never deletes a file, and it keeps a file's laws when an SFS store that
  * could hold them is missing. `--keep-published` (the CI pipeline) also never removes a law, and
- * keeps the rest of a file as it is when the cached document would give less (`lostContent`).
+ * keeps the rest of a file as it is when the cached document would give less (`lostContent`). Kept
+ * files and changed outcomes also go to the GitHub job summary.
  * `--check` writes nothing and exits 1 when a file differs from what
  * the caches give; a betänkande the caches cannot read is reported, not counted as a difference.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { format } from 'oxfmt';
-import { keepLaws, keepPublished, parseDecision, sfsTermsFor, termOfRm } from './lib/decisions.ts';
+import {
+  keepLaws,
+  keepPublished,
+  outcomeChange,
+  parseDecision,
+  sfsTermsFor,
+  termOfRm,
+} from './lib/decisions.ts';
 import { loadJson, writeFileAtomic } from './lib/json.ts';
 import { loadStore } from './lib/riksdag-ingest.ts';
 import { decisionSchema, type Decision } from './lib/schema.ts';
@@ -82,6 +97,7 @@ const undecided: string[] = [];
 const noText: string[] = [];
 const errors: string[] = [];
 const keptAsIs: string[] = [];
+const changedOutcomes: string[] = [];
 const otherTerm = new Map<string, string[]>();
 const missingSfs = new Set<string>();
 const ids = new Map<string, string>(); // term/id -> dok_id
@@ -123,6 +139,8 @@ for (const [dokId, rm] of [...bets].sort(([a], [b]) => a.localeCompare(b))) {
       const kept = keepPublished(decision, before);
       decision = kept.decision;
       if (kept.lost.length > 0) keptAsIs.push(`${key}: ${kept.lost.join(', ')}`);
+      const changed = outcomeChange(decision, before);
+      if (changed) changedOutcomes.push(`${key}: ${changed}`);
     } else if (before) decision.laws = keepLaws(decision.laws, before.laws);
     // Formatted by oxfmt itself, so that `fmt:check` accepts what is written.
     const out = await format(`${decision.id}.json`, JSON.stringify(decision, null, 2) + '\n');
@@ -176,7 +194,17 @@ for (const t of [...missingSfs].sort()) {
   console.log(`no SFS store for ${t}: laws already in the files are kept`);
 }
 for (const k of keptAsIs) console.log(`kept, the cached document has less: ${k}`);
+for (const c of changedOutcomes) console.log(`outcome changed: ${c}`);
 for (const e of errors) console.error(`error: ${e}`);
+const summaryFile = process.env['GITHUB_STEP_SUMMARY'];
+if (summaryFile) {
+  const section = (title: string, items: string[]) =>
+    items.length > 0 ? `### ${title}\n\n${items.map((i) => `- ${i}`).join('\n')}\n\n` : '';
+  const text =
+    section('Decision files kept, the cached document has less', keptAsIs) +
+    section('Decisions whose outcome changed', changedOutcomes);
+  if (text) appendFileSync(summaryFile, text);
+}
 const size = dataSize();
 console.log(`decision files: ${size.files}, ${(size.bytes / 1e6).toFixed(1)} MB`);
 process.exitCode = errors.length > 0 || (values.check && written.length > 0) ? 1 : 0;

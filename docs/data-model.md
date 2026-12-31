@@ -546,6 +546,8 @@ node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check
 - `--keep-published` never removes a law or a law's in-force date, and keeps the rest of a file unchanged when the cached document would give less (`lostContent`). The weekly pipeline uses it (`docs/riksdag-linking.md`, step 9c).
 - `--check` writes nothing and exits 1 when a file differs from what the caches give. It does not report files the caches cannot rebuild.
 - `src/data/decisions.test.ts` validates every file and that every betänkande of a closed riksmöte cited as evidence has one.
+- A published definite `outcome` that becomes another one (`adopted` -> `rejected`) is written, and listed with the kept files in the run's output and the GitHub job summary.
+- `tools/check-invariants.ts` checks the committed files against the promises (report only, `ci.yml` job summary and the weekly `invariants.yml` issue): `decision-missing` (a cited betänkande without a file, the open riksmöte included), `decision-law-missing` (a law linked together with a decision that no decision lists), `decision-vote-missing` (a point without a tally that was not decided by acclamation) and `decision-votes-disagree` (evidence `votes` that differ from the file's vote on the same point).
 
 ## Edge cases
 
