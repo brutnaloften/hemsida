@@ -154,6 +154,8 @@ export const decisionSchema = z
         party: partySchema.nullable(),
         /** The committee points whose text cites the motion. */
         points: z.array(punkt),
+        /** A följdmotion: filed "med anledning av" a proposal this betänkande handles. */
+        follow_up: z.literal(true).optional(),
       }),
     ),
   })

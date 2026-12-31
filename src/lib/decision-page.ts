@@ -1,0 +1,198 @@
+/** View logic of /beslut/<id>/, pure so it can be tested without Astro. */
+import { isRiksdagEvidence, PARTIES } from '@/schema/promise';
+import type { PromiseRecord, RiksdagEvidence, VoteValue } from '@/schema/promise';
+import type { Decision, DecisionPoint, VoteRow } from '@/schema/decision';
+import type { Term } from '@/schema/term';
+import { partyRole, type Role } from '@/lib/terms';
+
+type Party = (typeof PARTIES)[number];
+type Relevance = RiksdagEvidence['relevance'];
+
+/** What the pages need of a promise. */
+export type LinkedPromiseData = Pick<
+  PromiseRecord,
+  'id' | 'title' | 'parties' | 'roles' | 'verdict' | 'evidence'
+>;
+
+interface Link {
+  promise: LinkedPromiseData;
+  kind: 'bet' | 'prop' | 'sfs';
+  relevance: Relevance;
+}
+
+/** dok_id (and `sfs-<year>-<number>`) to the promise evidence that cites it. */
+export type PromiseIndex = Map<string, Link[]>;
+
+/** Built once for all pages: the pages look their documents up, they do not scan the promises. */
+export function buildPromiseIndex(promises: readonly LinkedPromiseData[]): PromiseIndex {
+  const index: PromiseIndex = new Map();
+  for (const promise of promises) {
+    for (const e of promise.evidence) {
+      if (!isRiksdagEvidence(e)) continue;
+      if (e.kind !== 'bet' && e.kind !== 'prop' && e.kind !== 'sfs') continue;
+      let list = index.get(e.dok_id);
+      if (!list) index.set(e.dok_id, (list = []));
+      list.push({ promise, kind: e.kind, relevance: e.relevance });
+    }
+  }
+  return index;
+}
+
+export interface TouchedPromise {
+  promise: LinkedPromiseData;
+  /** The bet entry's when there is one, else the strongest. */
+  relevance: Relevance;
+}
+
+const STRENGTH: Record<Relevance, number> = { full: 2, partial: 1, contradicts: 0 };
+
+/** The keys a decision's documents have in the index. */
+function documentKeys(d: Decision): [string, Link['kind']][] {
+  return [
+    [d.dok_id, 'bet'],
+    ...d.proposals.map((p): [string, Link['kind']] => [p.dok_id, 'prop']),
+    ...d.laws.map((l): [string, Link['kind']] => [`sfs-${l.sfs.replace(':', '-')}`, 'sfs']),
+  ];
+}
+
+/**
+ * The promises that cite the betänkande, one of its proposals or one of its laws, split on whether
+ * any of those entries says the document works against the promise. Full links come first.
+ */
+export function touchedPromises(
+  d: Decision,
+  index: PromiseIndex,
+): { same: TouchedPromise[]; against: TouchedPromise[] } {
+  const byId = new Map<string, Link[]>();
+  for (const [key, kind] of documentKeys(d)) {
+    for (const link of index.get(key) ?? []) {
+      if (link.kind !== kind) continue;
+      let list = byId.get(link.promise.id);
+      if (!list) byId.set(link.promise.id, (list = []));
+      list.push(link);
+    }
+  }
+  const same: TouchedPromise[] = [];
+  const against: TouchedPromise[] = [];
+  for (const links of byId.values()) {
+    const bet = links.find((l) => l.kind === 'bet');
+    const strongest = [...links].sort((a, b) => STRENGTH[b.relevance] - STRENGTH[a.relevance])[0]!;
+    const entry = { promise: links[0]!.promise, relevance: (bet ?? strongest).relevance };
+    (links.some((l) => l.relevance === 'contradicts') ? against : same).push(entry);
+  }
+  const order = (a: TouchedPromise, b: TouchedPromise) =>
+    STRENGTH[b.relevance] - STRENGTH[a.relevance] ||
+    a.promise.parties.join().localeCompare(b.promise.parties.join(), 'sv') ||
+    a.promise.id.localeCompare(b.promise.id);
+  return { same: same.sort(order), against: against.sort(order) };
+}
+
+/** How a party's members vote: the single largest of yes, no, abstain, else undefined. */
+export function partyStance(row: VoteRow | undefined): VoteValue | undefined {
+  if (!row) return undefined;
+  const [yes, no, abstain, absent] = row;
+  const top = Math.max(yes, no, abstain);
+  if (top === 0) return absent > 0 ? 'absent' : undefined;
+  if ([yes, no, abstain].filter((n) => n === top).length > 1) return undefined;
+  return yes === top ? 'yes' : no === top ? 'no' : 'abstain';
+}
+
+export interface PartyRef {
+  party: Party;
+  role: Role | undefined;
+}
+
+/**
+ * The parties in the order they are listed: government, support, opposition, each as the term
+ * record has them; parties without a role (pending) last, in the canonical order.
+ */
+export function orderedParties(term: Pick<Term, 'roles'> | undefined): PartyRef[] {
+  const rank: Record<Role, number> = { government: 0, support: 1, opposition: 2 };
+  const listed = Object.keys(term?.roles ?? {}) as Party[];
+  const all = [...listed, ...PARTIES.filter((p) => !listed.includes(p))];
+  return all
+    .map((party) => ({ party, role: term ? partyRole(term, party) : undefined }))
+    .sort((a, b) => (a.role ? rank[a.role] : 3) - (b.role ? rank[b.role] : 3));
+}
+
+/** The parties on each side of a vote; a party split evenly is on none. */
+export function voteSides(
+  rows: Partial<Record<Party, VoteRow>>,
+  parties: readonly PartyRef[],
+): { value: VoteValue; parties: PartyRef[] }[] {
+  return (['yes', 'no', 'abstain'] as const).flatMap((value) => {
+    const on = parties.filter((p) => partyStance(rows[p.party]) === value);
+    return on.length > 0 ? [{ value, parties: on }] : [];
+  });
+}
+
+export function mainPoint(d: Decision): DecisionPoint | undefined {
+  return d.points.find((p) => p.punkt === d.main_point);
+}
+
+/** Every other point the chamber voted on, with or without a tally. */
+export function otherVotedPoints(d: Decision): DecisionPoint[] {
+  return d.points.filter((p) => p.punkt !== d.main_point && p.method === 'vote');
+}
+
+/** The följdmotioner and how many other motions the committee handles. */
+export function splitMotions(d: Decision) {
+  const followUps = d.motions.filter((m) => m.follow_up);
+  const parties = [...new Set(followUps.flatMap((m) => (m.party ? [m.party] : [])))];
+  return { followUps, parties, others: d.motions.length - followUps.length };
+}
+
+export function documentUrl(dokId: string): string {
+  return `https://data.riksdagen.se/dokument/${encodeURIComponent(dokId)}.html`;
+}
+
+export const voteUrl = (voteId: string) =>
+  `https://data.riksdagen.se/votering/${voteId.toUpperCase()}`;
+
+export const lawUrl = (sfs: string) =>
+  `https://svenskforfattningssamling.se/doc/${sfs.replace(':', '')}.html`;
+
+export interface LawGroup {
+  inForce: string | null;
+  laws: Decision['laws'];
+}
+
+/** Laws by the day they start to apply, earliest first, unknown dates last. */
+export function lawGroups(laws: Decision['laws']): LawGroup[] {
+  const groups = new Map<string | null, Decision['laws']>();
+  for (const law of laws) {
+    let list = groups.get(law.in_force);
+    if (!list) groups.set(law.in_force, (list = []));
+    list.push(law);
+  }
+  return [...groups]
+    .sort(([a], [b]) => (a ?? '9999').localeCompare(b ?? '9999'))
+    .map(([inForce, list]) => ({ inForce, laws: list }));
+}
+
+/** "SFS 2024:535–556" for one unbroken run within a year, else each number. */
+export function sfsRange(laws: Decision['laws']): string {
+  const numbers = laws.map((l) => l.sfs.split(':').map(Number) as [number, number]);
+  const [year, start] = numbers[0]!;
+  const run = numbers.every(([y, n], i) => y === year && n === start + i);
+  return run && laws.length > 2
+    ? `SFS ${year}:${start}–${start + laws.length - 1}`
+    : `SFS ${laws.map((l) => l.sfs).join(', ')}`;
+}
+
+/** Who puts the matter before the Riksdag. */
+export function proposedBy(d: Decision): string {
+  const kinds = new Set(d.proposals.map((p) => p.kind));
+  if (kinds.has('proposition') || kinds.has('skrivelse')) return 'Regeringen';
+  if (kinds.size > 0) return 'Ett riksdagsorgan';
+  return d.motions.length > 0 ? 'Riksdagsledamöter' : 'Utskottet';
+}
+
+export function decisionType(d: Decision): string {
+  if (d.laws.length > 0) return 'Lagändring';
+  const first = d.proposals[0]?.kind;
+  if (first === 'proposition') return 'Proposition';
+  if (first === 'skrivelse') return 'Skrivelse';
+  if (first) return 'Redogörelse eller framställning';
+  return d.motions.length > 0 ? 'Motioner' : 'Betänkande';
+}

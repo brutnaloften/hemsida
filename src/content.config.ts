@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { fileURLToPath } from 'node:url';
 import { collectionPatterns } from './lib/unpublished-terms.mjs';
 import { promiseSchema, statisticSeriesSchema, sourceSchema } from './schema/promise';
+import { decisionSchema } from './schema/decision';
 import { termSchema } from './schema/term';
 
 // Unpublished terms are never loaded, so nothing on the site can show or link them. Always go
@@ -38,4 +39,10 @@ const statistics = defineCollection({
   schema: statisticSeriesSchema,
 });
 
-export const collections = { promises, sources, terms, statistics };
+// What the Riksdag decided, one betänkande each: src/data/<term>/decisions/<id>.json
+const decisions = defineCollection({
+  loader: glob({ pattern: patterns.decisions, base: 'src/data' }),
+  schema: decisionSchema,
+});
+
+export const collections = { promises, sources, terms, statistics, decisions };

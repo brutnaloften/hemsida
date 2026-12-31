@@ -139,35 +139,40 @@
       "designation": "2025/26:4149",
       "by": "Tony Haddou m.fl.",
       "party": "V",
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     },
     {
       "dok_id": "HD024154",
       "designation": "2025/26:4154",
       "by": "Ida Karkiainen m.fl.",
       "party": "S",
-      "points": [2, 3, 6]
+      "points": [2, 3, 6],
+      "follow_up": true
     },
     {
       "dok_id": "HD024161",
       "designation": "2025/26:4161",
       "by": "Niels Paarup-Petersen m.fl.",
       "party": "C",
-      "points": [2, 3, 4]
+      "points": [2, 3, 4],
+      "follow_up": true
     },
     {
       "dok_id": "HD024168",
       "designation": "2025/26:4168",
       "by": "Malcolm Momodou Jallow m.fl.",
       "party": null,
-      "points": [1, 3, 5]
+      "points": [1, 3, 5],
+      "follow_up": true
     },
     {
       "dok_id": "HD024175",
       "designation": "2025/26:4175",
       "by": "Annika Hirvonen m.fl.",
       "party": "MP",
-      "points": [1, 6]
+      "points": [1, 6],
+      "follow_up": true
     }
   ]
 }

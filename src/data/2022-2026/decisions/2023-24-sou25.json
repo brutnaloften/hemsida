@@ -189,28 +189,32 @@
       "designation": "2023/24:2830",
       "by": "Fredrik Lundh Sammeli m.fl.",
       "party": "S",
-      "points": [3]
+      "points": [3],
+      "follow_up": true
     },
     {
       "dok_id": "HB022834",
       "designation": "2023/24:2834",
       "by": "Maj Karlsson m.fl.",
       "party": "V",
-      "points": [1, 2, 5, 6, 7, 9, 10, 12]
+      "points": [1, 2, 5, 6, 7, 9, 10, 12],
+      "follow_up": true
     },
     {
       "dok_id": "HB022837",
       "designation": "2023/24:2837",
       "by": "Martina Johansson m.fl.",
       "party": "C",
-      "points": [8, 13]
+      "points": [8, 13],
+      "follow_up": true
     },
     {
       "dok_id": "HB022838",
       "designation": "2023/24:2838",
       "by": "Ulrika Westerlund m.fl.",
       "party": "MP",
-      "points": [11, 12, 13]
+      "points": [11, 12, 13],
+      "follow_up": true
     }
   ]
 }

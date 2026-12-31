@@ -590,3 +590,84 @@
   --verdict-expired-bar: #94a3b8;
   --verdict-unassessed-bar: transparent;
 }
+
+/* Decision pages (/beslut/<id>/): the vote bar, the party table and the result tag. Short class
+   names, because some 1 400 pages repeat them. */
+@layer components {
+  .vote-bar {
+    @apply flex h-3 w-full border border-foreground;
+  }
+  .vote-bar > [data-vote="yes"] {
+    background-color: var(--vote-yes-border);
+  }
+  .vote-bar > [data-vote="no"] {
+    background-color: var(--vote-no-border);
+  }
+  .vote-bar > [data-vote="abstain"] {
+    background-color: var(--vote-abstain-border);
+  }
+  /* Absent members: stripes, so the segment is not told apart by colour alone. */
+  .vote-bar > [data-vote="absent"] {
+    background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--dashed) 3px 4px);
+  }
+  .result-tag {
+    @apply inline-flex min-h-8 items-center border-2 px-3 text-sm font-semibold;
+  }
+  .result-tag[data-tone="yes"] {
+    background-color: var(--vote-yes-bg);
+    color: var(--vote-yes-fg);
+    border-color: var(--vote-yes-border);
+  }
+  .result-tag[data-tone="no"] {
+    background-color: var(--vote-no-bg);
+    color: var(--vote-no-fg);
+    border-color: var(--vote-no-border);
+  }
+  .result-tag[data-tone="mixed"] {
+    background-color: var(--vote-abstain-bg);
+    color: var(--vote-abstain-fg);
+    border-color: var(--vote-abstain-border);
+  }
+  .result-tag[data-tone="neutral"] {
+    @apply border-foreground;
+  }
+  .vote-table {
+    @apply mt-3 w-full border-collapse text-sm md:text-[0.9375rem];
+  }
+  .vote-table :is(th, td) {
+    @apply border-t border-border px-1.5 py-1.5 text-right md:px-2;
+  }
+  .vote-table thead th {
+    @apply text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+  }
+  .vote-table tr > th:first-child {
+    @apply text-left;
+  }
+  .vote-table tbody th {
+    @apply font-medium;
+  }
+  .vote-table td {
+    @apply w-[3.25rem] font-mono md:w-[4.5rem];
+  }
+  .vote-table td[data-n="0"] {
+    @apply text-muted-foreground;
+  }
+  .vote-table td:not([data-n="0"]):is([data-vote="yes"], [data-vote="no"], [data-vote="abstain"]) {
+    @apply font-semibold;
+  }
+  .vote-table td:not([data-n="0"])[data-vote="yes"] {
+    background-color: var(--vote-yes-bg);
+    color: var(--vote-yes-fg);
+  }
+  .vote-table td:not([data-n="0"])[data-vote="no"] {
+    background-color: var(--vote-no-bg);
+    color: var(--vote-no-fg);
+  }
+  .vote-table td:not([data-n="0"])[data-vote="abstain"] {
+    background-color: var(--vote-abstain-bg);
+    color: var(--vote-abstain-fg);
+  }
+  .vote-table tfoot :is(th, td) {
+    @apply border-t-2 border-foreground font-bold;
+  }
+}

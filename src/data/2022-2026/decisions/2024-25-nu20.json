@@ -159,28 +159,32 @@
       "designation": "2024/25:3389",
       "by": "Birger Lahti m.fl.",
       "party": "V",
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     },
     {
       "dok_id": "HC023392",
       "designation": "2024/25:3392",
       "by": "Rickard Nordin m.fl.",
       "party": "C",
-      "points": [1, 2, 4]
+      "points": [1, 2, 4],
+      "follow_up": true
     },
     {
       "dok_id": "HC023394",
       "designation": "2024/25:3394",
       "by": "Fredrik Olovsson m.fl.",
       "party": "S",
-      "points": [1, 4]
+      "points": [1, 4],
+      "follow_up": true
     },
     {
       "dok_id": "HC023395",
       "designation": "2024/25:3395",
       "by": "Linus Lakso m.fl.",
       "party": "MP",
-      "points": [1, 2, 3, 4]
+      "points": [1, 2, 3, 4],
+      "follow_up": true
     }
   ]
 }

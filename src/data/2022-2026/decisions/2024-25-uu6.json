@@ -109,28 +109,32 @@
       "designation": "2024/25:192",
       "by": "Håkan Svenneling m.fl.",
       "party": "V",
-      "points": [1, 2, 3]
+      "points": [1, 2, 3],
+      "follow_up": true
     },
     {
       "dok_id": "HC02576",
       "designation": "2024/25:576",
       "by": "Kerstin Lundgren och Anna Lasses",
       "party": "C",
-      "points": [1, 2, 5]
+      "points": [1, 2, 5],
+      "follow_up": true
     },
     {
       "dok_id": "HC02586",
       "designation": "2024/25:586",
       "by": "Morgan Johansson m.fl.",
       "party": "S",
-      "points": [2, 4, 5]
+      "points": [2, 4, 5],
+      "follow_up": true
     },
     {
       "dok_id": "HC02626",
       "designation": "2024/25:626",
       "by": "Jacob Risberg m.fl.",
       "party": "MP",
-      "points": [5]
+      "points": [5],
+      "follow_up": true
     }
   ]
 }

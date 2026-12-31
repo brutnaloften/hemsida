@@ -165,28 +165,32 @@
       "designation": "2025/26:4160",
       "by": "Niels Paarup-Petersen m.fl.",
       "party": "C",
-      "points": [3]
+      "points": [3],
+      "follow_up": true
     },
     {
       "dok_id": "HD024167",
       "designation": "2025/26:4167",
       "by": "Malcolm Momodou Jallow m.fl.",
       "party": null,
-      "points": [1, 2, 4]
+      "points": [1, 2, 4],
+      "follow_up": true
     },
     {
       "dok_id": "HD024172",
       "designation": "2025/26:4172",
       "by": "Annika Hirvonen m.fl.",
       "party": "MP",
-      "points": [1, 2, 4]
+      "points": [1, 2, 4],
+      "follow_up": true
     },
     {
       "dok_id": "HD024182",
       "designation": "2025/26:4182",
       "by": "Tony Haddou m.fl.",
       "party": "V",
-      "points": [1, 2]
+      "points": [1, 2],
+      "follow_up": true
     }
   ]
 }

@@ -1,0 +1,296 @@
+/**
+ * Every Swedish string on a decision page that says what a decision does, in the present tense
+ * (owner: what is decided is in the present when it is decided). The past tense for decisions that
+ * no longer apply (hemsida-5l60.14) is chosen here and nowhere else.
+ */
+import { partyName } from '@/lib/promise-labels';
+import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
+
+export const SECTION_TITLES = {
+  decision: 'Beslutet',
+  what: 'Vad riksdagen beslutar',
+  promises: 'Löften som beslutet rör',
+  votes: 'Så röstar partierna',
+  counter: 'Motförslag',
+  motions: 'Motioner',
+  path: 'Från förslag till lag',
+  pathNoLaw: 'Så går ärendet till',
+  about: 'Om beslutet',
+  sources: 'Källor hos riksdagen',
+  suggest: 'Föreslå ett löfte',
+} as const;
+
+export const SAME_DIRECTION_TITLE = 'Beslutet går i löftets riktning';
+export const AGAINST_TITLE = 'Beslutet motverkar löftet';
+export const VOTE_NOTE = 'Röstmarkeringen visar hur löftets parti röstar om beslutet.';
+export const NO_PROMISE_TAG = 'Inget kopplat löfte';
+export const NO_PROMISE_TEXT = 'Vi har inte kopplat något löfte till beslutet.';
+export const SUMMARY_LABEL = 'Ur riksdagens egen sammanfattning';
+export const YES_MEANS =
+  'Ett ja är ett ja till utskottets förslag, vilket kan vara att anta eller att avslå något.';
+
+export type ResultTone = 'yes' | 'no' | 'mixed' | 'neutral';
+
+const RESULTS: Record<Decision['outcome'], { label: string; tone: ResultTone }> = {
+  adopted: { label: 'Riksdagen säger ja', tone: 'yes' },
+  rejected: { label: 'Riksdagen säger nej', tone: 'no' },
+  partly: { label: 'Riksdagen säger ja till en del', tone: 'mixed' },
+  motions_rejected: { label: 'Riksdagen säger nej till motionerna', tone: 'no' },
+  motions_supported: { label: 'Riksdagen ger stöd åt motionsförslag', tone: 'yes' },
+  filed: { label: 'Riksdagen avslutar ärendet', tone: 'neutral' },
+  other: { label: 'Riksdagen avgör ärendet', tone: 'neutral' },
+};
+
+export const resultOf = (d: Pick<Decision, 'outcome'>) => RESULTS[d.outcome];
+
+const COUNT_WORDS = [
+  'noll',
+  'en',
+  'två',
+  'tre',
+  'fyra',
+  'fem',
+  'sex',
+  'sju',
+  'åtta',
+  'nio',
+  'tio',
+  'elva',
+  'tolv',
+];
+
+/** A count that can open a sentence; larger numbers stay digits and get a word before them. */
+export function countWord(n: number, neuter = false): string {
+  if (n === 1 && neuter) return 'ett';
+  return COUNT_WORDS[n] ?? String(n);
+}
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** "148 ja, 147 nej, 0 avstår, 54 frånvarande", the vote bar's text alternative. */
+export function tallyLabel([yes, no, abstain, absent]: readonly number[]): string {
+  return `${yes} ja, ${no} nej, ${abstain} avstår, ${absent} frånvarande`;
+}
+
+export function joinNames(names: readonly string[]): string {
+  return names.length < 2
+    ? (names[0] ?? '')
+    : `${names.slice(0, -1).join(', ')} och ${names.at(-1)}`;
+}
+
+/** The sentence under the main vote, or where the box has no tally, instead of it. */
+export function mainPointNote(d: Decision, point: DecisionPoint | undefined): string {
+  if (!point) {
+    const voted = d.points.filter((p) => p.method === 'vote').length;
+    if (voted > 0) return 'Riksdagen röstar om delar av ärendet. Rösterna finns längre ned.';
+    return d.points.every((p) => p.method === 'acclamation')
+      ? 'Riksdagen beslutar utan omröstning.'
+      : 'Riksdagens öppna data visar ingen omröstning.';
+  }
+  const where = `punkt ${point.punkt} i betänkandet, ”${point.rubrik}”`;
+  if (point.vote) {
+    return point.vote.about === 'reasoning'
+      ? `Omröstningen gäller motiveringen i ${where}.`
+      : `Omröstningen gäller ${where}.`;
+  }
+  if (point.method === 'acclamation') return `Riksdagen beslutar utan omröstning om ${where}.`;
+  if (point.method === 'vote') {
+    return `Riksdagen röstar om ${where}, men rösterna saknas i riksdagens öppna data. De finns i kammarens protokoll från den ${longDate(d.date)}.`;
+  }
+  return `Riksdagens öppna data säger inte hur riksdagen beslutar om ${where}.`;
+}
+
+/** Said in the box when the committee did not get its way. */
+export function winnerNote(point: DecisionPoint | undefined): string | undefined {
+  switch (point?.winner) {
+    case 'reservation':
+      return point.reservation === undefined
+        ? 'Riksdagen går emot utskottet och säger ja till en reservation.'
+        : `Riksdagen går emot utskottet och säger ja till reservation ${point.reservation}.`;
+    case 'other':
+      return 'Riksdagen går emot utskottet och säger ja till ett annat förslag.';
+    case 'rejected':
+      return 'Riksdagen säger nej till utskottets förslag.';
+    case 'unknown':
+      return 'Riksdagens öppna data visar inte vilket förslag som vinner.';
+    default:
+      return undefined;
+  }
+}
+
+export const VILANDE_NOTE =
+  'Grundlagsändringen är vilande. Riksdagen måste besluta en gång till efter nästa val.';
+
+/** One sentence about a vote that is not the main one. */
+export function otherVoteSentence(point: DecisionPoint): string {
+  const vote: DecisionVote | undefined = point.vote;
+  if (!vote) {
+    if (point.method === 'vote') {
+      return 'Riksdagen röstar om punkten, men rösterna saknas i riksdagens öppna data.';
+    }
+    return '';
+  }
+  const [yes, no, abstain] = vote.totals;
+  const from = vote.against.length > 0 ? ` från ${joinNames(vote.against.map(partyName))}` : '';
+  const members = abstain === 1 ? 'ledamot' : 'ledamöter';
+  const abstained =
+    abstain === 0
+      ? ''
+      : abstain <= 12
+        ? ` ${capitalize(countWord(abstain))} ${members} avstår.`
+        : ` Dessutom avstår ${abstain} ${members}.`;
+  const reasoning = vote.about === 'reasoning' ? 'Om motiveringen: ' : '';
+  let text: string;
+  switch (point.winner) {
+    case 'committee':
+      text = `Utskottets förslag vinner över motförslaget${from} med ${yes} röster mot ${no}.`;
+      break;
+    case 'reservation':
+      text = `Reservationen${from} vinner över utskottets förslag med ${no} röster mot ${yes}.`;
+      break;
+    case 'other':
+      text = `Ett annat förslag vinner över utskottets. Ja till utskottets förslag: ${yes}, nej: ${no}.`;
+      break;
+    case 'rejected':
+      text = `Utskottets förslag faller. Ja: ${yes}, nej: ${no}.`;
+      break;
+    default:
+      text = `Ja: ${yes}, nej: ${no}. Vilket förslag som vinner framgår inte av riksdagens öppna data.`;
+  }
+  return `${reasoning}${text}${abstained}`;
+}
+
+export function moreVotesSummary(n: number, hasMain: boolean): string {
+  const word = capitalize(countWord(n));
+  const noun = n === 1 ? 'omröstning' : 'omröstningar';
+  if (n > 12) return `Fler ${noun} i ärendet (${n})`;
+  return hasMain ? `${word} ${noun} till i ärendet` : `${word} ${noun} i ärendet`;
+}
+
+/** Sentence above the följdmotioner. */
+export function followUpIntro(parties: readonly string[], count: number): string {
+  const noun = count === 1 ? 'följdmotion' : 'följdmotioner';
+  const from = parties.length > 0 ? ` från ${joinNames(parties.map(partyName))}` : '';
+  return `Utskottet behandlar ${countWord(count)} ${noun}${from}.`;
+}
+
+export function otherMotionsNote(count: number, hasFollowUps: boolean): string {
+  const noun = count === 1 ? 'motion' : 'motioner';
+  const n = countWord(count);
+  return hasFollowUps
+    ? `Utskottet behandlar också ${n} ${count === 1 ? 'annan' : 'andra'} ${noun} i ärendet.`
+    : `Utskottet behandlar ${n} ${noun} i ärendet.`;
+}
+
+export function followUpTitle(party: string | null): string {
+  return party ? `Följdmotion från ${partyName(party)}` : 'Följdmotion';
+}
+
+export function proposalStep(kind: Decision['proposals'][number]['kind']): string {
+  switch (kind) {
+    case 'proposition':
+      return 'Regeringen lämnar en proposition';
+    case 'skrivelse':
+      return 'Regeringen lämnar en skrivelse';
+    case 'redogorelse':
+      return 'Riksdagen får en redogörelse';
+    case 'framstallning':
+      return 'Riksdagen får en framställning';
+  }
+}
+
+export const PROPOSAL_KIND_LABELS: Record<Decision['proposals'][number]['kind'], string> = {
+  proposition: 'Proposition',
+  skrivelse: 'Skrivelse',
+  redogorelse: 'Redogörelse',
+  framstallning: 'Framställning',
+};
+
+export function motionsStep(count: number): string {
+  if (count > 12) return `Sammanlagt ${count} följdmotioner kommer in`;
+  return `${capitalize(countWord(count))} ${count === 1 ? 'följdmotion' : 'följdmotioner'} kommer in`;
+}
+
+export const COMMITTEE_STEP = (committee: string) => `${committee} lämnar sitt förslag`;
+
+export function decisionStep(d: Decision, point: DecisionPoint | undefined): string {
+  const label = resultOf(d).label;
+  const totals = point?.vote?.totals;
+  return totals ? `${label}, ${totals[0]} mot ${totals[1]}` : label;
+}
+
+/** A step with several laws; one law reads "SFS 2023:823 börjar gälla" in the page itself. */
+export function lawsStep(count: number, inForce: string | null): string {
+  const laws = count > 12 ? `Sammanlagt ${count} lagar` : `${capitalize(countWord(count))} lagar`;
+  return inForce === null ? laws : `${laws} börjar gälla`;
+}
+
+export const ONE_LAW_STARTS = 'börjar gälla';
+
+/** "30 november 2023". */
+export function longDate(iso: string): string {
+  return new Intl.DateTimeFormat('sv-SE', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+export function metaDescription(d: Decision, point: DecisionPoint | undefined): string {
+  return `${decisionStep(d, point)}. Se hur partierna röstar om ”${d.title}” och vilka löften beslutet rör.`;
+}
+
+// --- the Riksdag's own summary ------------------------------------------------------------------
+
+/** Text the riksdagen.se page carries around the summary (party vote lists, links), not part of it. */
+const PAGE_CHROME =
+  /^(Så röstade partierna|Omröstning om |Ärendet (beslutades|avgjordes) genom|Voteringsresultat|Ja – \d+ röster)/;
+
+const YES_NO =
+  /^Riksdagen (?:(?:sa|sade|säger|röstade|röstar) (ja|nej)\b(?: till)?|(godkände|godkänner))\s+(.*)$/s;
+/** The object only names what was voted on: a proposal or an agreement. */
+const NAMES_PROPOSAL = /^(?:(?:regeringens|framställningens) (?:förslag|proposition)\b|avtalet\b)/;
+/** A clause that says what the proposal does: then the sentence tells more than yes or no. */
+const HAS_CONTENT = /\b(?:att|som)\b/;
+
+const ABBREVIATION = /\b(?:bl\.a|t\.ex|s\.k|dvs|ca|kap|inkl|resp)\.$/i;
+
+/** The first sentence of `text` and the rest, which is empty when there is only one. */
+function splitFirstSentence(text: string): [string, string] {
+  const boundary = /[.!?](?=\s+[A-ZÅÄÖ0-9]|$)/g;
+  for (let m = boundary.exec(text); m; m = boundary.exec(text)) {
+    const first = text.slice(0, m.index + 1);
+    if (!ABBREVIATION.test(first)) return [first, text.slice(m.index + 1).trim()];
+  }
+  return [text, ''];
+}
+
+/**
+ * The Riksdag's summary as it is quoted: without the page text around it and, when the first
+ * sentence only says yes or no to the proposal (the result line says that), without that sentence.
+ * `omitted` tells the page to mark it "[...]". Nothing is ever reworded, and a summary is never
+ * emptied.
+ */
+export function quotedSummary(d: Pick<Decision, 'summary' | 'outcome'>): {
+  paragraphs: string[];
+  omitted: boolean;
+} {
+  const end = d.summary.findIndex((p) => PAGE_CHROME.test(p));
+  const paragraphs = end === -1 ? d.summary : d.summary.slice(0, end);
+  const [head, ...rest] = paragraphs;
+  if (head === undefined) return { paragraphs, omitted: false };
+  const [first, after] = splitFirstSentence(head);
+  const match = YES_NO.exec(first);
+  if (!match) return { paragraphs, omitted: false };
+  const [, answer, approves, object] = match;
+  const agrees =
+    (d.outcome === 'adopted' && (answer === 'ja' || approves !== undefined)) ||
+    (d.outcome === 'rejected' && answer === 'nej');
+  if (!agrees || !NAMES_PROPOSAL.test(object!) || HAS_CONTENT.test(object!)) {
+    return { paragraphs, omitted: false };
+  }
+  const remaining = after === '' ? rest : [after, ...rest];
+  if (remaining.length === 0) return { paragraphs, omitted: false };
+  return { paragraphs: remaining, omitted: true };
+}

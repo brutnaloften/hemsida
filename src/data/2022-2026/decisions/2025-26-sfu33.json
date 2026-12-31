@@ -109,21 +109,24 @@
       "designation": "2025/26:4090",
       "by": "Tony Haddou m.fl.",
       "party": "V",
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     },
     {
       "dok_id": "HD024095",
       "designation": "2025/26:4095",
       "by": "Niels Paarup-Petersen m.fl.",
       "party": "C",
-      "points": [1, 2, 3, 5]
+      "points": [1, 2, 3, 5],
+      "follow_up": true
     },
     {
       "dok_id": "HD024097",
       "designation": "2025/26:4097",
       "by": "Annika Hirvonen m.fl.",
       "party": "MP",
-      "points": [1, 2, 3, 4]
+      "points": [1, 2, 3, 4],
+      "follow_up": true
     }
   ]
 }

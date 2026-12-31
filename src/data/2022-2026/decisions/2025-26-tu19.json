@@ -88,21 +88,24 @@
       "designation": "2025/26:4103",
       "by": "Malin Östh m.fl.",
       "party": "V",
-      "points": [1, 2]
+      "points": [1, 2],
+      "follow_up": true
     },
     {
       "dok_id": "HD024125",
       "designation": "2025/26:4125",
       "by": "Aylin Nouri m.fl.",
       "party": "S",
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     },
     {
       "dok_id": "HD024135",
       "designation": "2025/26:4135",
       "by": "Malcolm Momodou Jallow m.fl.",
       "party": null,
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     }
   ]
 }

@@ -67,6 +67,7 @@ export function collectionPatterns(dataDir) {
     promises: ['*/promises/*.json', ...skip],
     terms: ['*/term.json', ...skip],
     statistics: ['*/statistics/*.json', ...skip],
+    decisions: ['*/decisions/*.json', ...skip],
     sources: ['*.json', ...hiddenSourceFiles(dataDir).map((file) => `!${file}`)],
   };
 }
