@@ -74,6 +74,17 @@ describe('write-card-analysis with the fake judge', () => {
     promise(2018, 'a18', 'fulfilled');
     expect(run('--stale-only')).toContain('1 written');
 
+    // A hand-entered text is checked and kept when its card changes, in an ordinary run too.
+    const record = read('tools/promised-before-analysis-record.json');
+    write('tools/promised-before-analysis-record.json', {
+      a22: { ...record.a22, note: 'by hand' },
+    });
+    write('src/data/promised-before-analysis.json', { a22: { headline: 'Kravet', text: 'Nej.' } });
+    promise(2018, 'a18', 'expired');
+    expect(run()).toContain('failed the re-check: a22 (hand-entered, kept)');
+    expect(texts().a22.headline).toBe('Kravet');
+    expect(read('tools/promised-before-analysis-record.json').a22.note).toBe('by hand');
+
     write('src/data/promised-before.json', {});
     expect(run()).toContain('1 gone');
     expect(texts()).toEqual({});

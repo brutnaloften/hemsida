@@ -84,7 +84,7 @@ const read = <T>(path: string, fallback: T): T =>
     : fallback;
 
 type Outcome =
-  /** `note` marks a text entered by hand: it is checked and reported, never rewritten by --recheck. */
+  /** `note` marks a text entered by hand: it is checked and reported; only --feedback rewrites it. */
   | { input: string; status: 'written' | 'no_conclusion'; note?: string }
   | { input: string; status: 'dropped'; rejected: Failure[] };
 const texts = read<Record<string, { headline: string; text: string }>>(TEXTS, {});
@@ -254,13 +254,14 @@ try {
     const { id } = c.material;
     if (id in feedback) {
       items.push({ ...c, rejected: { draft: committed(c), failures: feedback[id]! } });
-    } else if (args.recheck && id in texts) {
+    } else if (id in texts && (args.recheck || 'note' in (record[id] ?? {}))) {
       toCheck.push({ ...c, draft: committed(c) });
     } else {
       items.push(c);
     }
   }
-  // --recheck: the committed texts first, and only those found wrong are written again.
+  // The committed texts first (--recheck, and every hand-entered one): only those found wrong are
+  // written again, and a hand-entered one never is.
   for (const [c, failures] of await check(toCheck)) {
     const before = record[c.material.id];
     const note = before && 'note' in before ? before.note : undefined;

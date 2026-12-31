@@ -142,11 +142,19 @@ export function claudeAsk(env: Record<string, string | undefined> = process.env)
 export const API_MAX_TOKENS = 8192;
 const TOOL = 'answer';
 
-/** Upper estimate of one `api` call: the whole prompt as input and the full output allowance. */
+/**
+ * Upper estimate of one `api` call: the whole prompt as input, the instructions at the price of a cache
+ * write, and the full output allowance.
+ */
 export function estimateCostUsd(r: Request): number {
   const price = priceForModel(r.model);
-  const chars = r.instructions.length + r.prompt.length + JSON.stringify(r.schema).length;
-  return ((chars / 3) * price.inputPerMTok + API_MAX_TOKENS * price.outputPerMTok) / 1e6;
+  const chars = r.prompt.length + JSON.stringify(r.schema).length;
+  return (
+    ((chars / 3) * price.inputPerMTok +
+      (r.instructions.length / 3) * price.cacheWritePerMTok +
+      API_MAX_TOKENS * price.outputPerMTok) /
+    1e6
+  );
 }
 
 /**
@@ -165,7 +173,14 @@ export function apiAsk(opts: {
     const response = await (client ??= createClient()).messages.create({
       model,
       max_tokens: API_MAX_TOKENS,
-      system: `${instructions}\n\nAlways call the \`${TOOL}\` tool with your answer; never reply with plain text.`,
+      // Cached: a run sends the same instructions, for the card texts with whole agreements, many times.
+      system: [
+        {
+          type: 'text',
+          text: `${instructions}\n\nAlways call the \`${TOOL}\` tool with your answer; never reply with plain text.`,
+          cache_control: { type: 'ephemeral' },
+        },
+      ],
       tools: [
         {
           name: TOOL,
