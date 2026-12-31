@@ -16,6 +16,7 @@ import {
   jobSummaryLines,
   lastEndedTerm,
   MOTIONS_STEP,
+  subprocessTimeoutMs,
   DECISIONS_STEP,
   newlyIssuedLaws,
   advanceConsideredLaws,
@@ -788,5 +789,13 @@ describe('motion files', () => {
     expect(
       interruptedOutcome(MOTIONS_STEP, 'r', 'incomplete', { committed: true }).annotation,
     ).toContain('takes the motions that are missing');
+  });
+});
+
+describe('subprocessTimeoutMs', () => {
+  it('gives the smallest limit as a whole number of at least 1', () => {
+    expect(subprocessTimeoutMs(720_000, 101_234.56)).toBe(101_234);
+    expect(subprocessTimeoutMs(720_000, 4_500_000)).toBe(720_000);
+    expect(subprocessTimeoutMs(720_000, -5.5)).toBe(1);
   });
 });

@@ -247,6 +247,14 @@ export const ANALYSIS_STEP = 'rewrite-analysis';
 /** Step name of the decision files (`tools/build-decisions.ts`, hemsida-5l60.6). */
 export const DECISIONS_STEP = 'build-decisions';
 
+/**
+ * The `timeout` of a subprocess with these limits in milliseconds: the smallest of them, as the
+ * whole number of at least 1 that `execFileSync` requires (0 would mean no limit).
+ */
+export function subprocessTimeoutMs(...limits: number[]): number {
+  return Math.max(1, Math.floor(Math.min(...limits)));
+}
+
 /** Step name of the motion files (`tools/ingest-motions.ts`, hemsida-5l60.25). */
 export const MOTIONS_STEP = 'ingest-motions';
 

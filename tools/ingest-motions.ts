@@ -113,11 +113,13 @@ const existingMotion = (c: Candidate): Motion | undefined =>
 const cachePath = (dokId: string) => resolve(cacheDir, `${dokId}.json`);
 
 let requests = 0;
+/** One hung request must not use up the run's time; the client retries it. */
+const REQUEST_TIMEOUT_MS = 30_000;
 const client = createRiksdagClient({
   userAgent: 'riksdag-open-data-client',
-  fetch: (...args) => {
+  fetch: (url, init) => {
     requests++;
-    return fetch(...args);
+    return fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   },
 });
 /** Candidates a later run takes: the requests of this one are used up. */
@@ -185,7 +187,9 @@ if (!values['match-only']) {
   console.log(`candidates: ${candidates.length} (evidence or answered in a point with a vote)`);
   console.log(`selected: ${selected.length} new party or committee motions`);
   console.log(`already in git: ${withFile.length}, of which awaiting an answer: ${pending.length}`);
-  console.log(`not a party or committee motion: ${unknown.length - selected.length}`);
+  console.log(
+    `not a party or committee motion: ${unknown.length - selected.length - notListed.length}`,
+  );
   for (const c of individual) {
     console.log(`evidence motion without a page: ${c.designation} (${c.dok_id})`);
   }
@@ -208,17 +212,26 @@ function cachedMotion(dokId: string): Motion | null | undefined {
   }
 }
 
-/** Fetches a motion; the response is cached, without the full text, only when it can be read. */
-async function fetchMotion(dokId: string): Promise<Motion | null> {
+/**
+ * Fetches a motion. The response is cached, without the full text, only when it is a motion that
+ * says no less than `before`, the committed file: a cached one with every answer is not fetched
+ * again.
+ */
+async function fetchMotion(dokId: string, before: Motion | undefined): Promise<Motion | null> {
   const json = (await client.getDocumentStatusJson(dokId)) as {
     dokumentstatus?: { dokument?: { html?: unknown } };
   } | null;
   delete json?.dokumentstatus?.dokument?.html;
   const motion = parseMotion(json);
-  mkdirSync(cacheDir, { recursive: true });
-  writeFileAtomic(cachePath(dokId), JSON.stringify(json));
+  if (motion && !isLesser(motion, before)) {
+    mkdirSync(cacheDir, { recursive: true });
+    writeFileAtomic(cachePath(dokId), JSON.stringify(json));
+  }
   return motion;
 }
+
+const isLesser = (motion: Motion, before: Motion | undefined): boolean =>
+  before !== undefined && lostMotionContent(motion, before).length > 0;
 
 function withPointsOf(motion: Motion, before: Motion | undefined): Motion {
   return {
@@ -251,14 +264,14 @@ if (!values['dry-run'] && !values['match-only']) {
     if (i > 0 && i % 100 === 0) console.log(`${i}/${todo.length}`);
     try {
       const before = existingMotion(c);
-      // A cached response with an answer still missing is stale.
+      // A cached response that is unusable, says less than the file or lacks an answer is stale.
       let motion = cachedMotion(c.dok_id);
-      if (motion === undefined || (motion && isPending(motion, today))) {
+      if (!motion || isLesser(motion, before) || isPending(motion, today)) {
         if (requests >= maxRequests) {
           deferred.add(c.dok_id);
           continue;
         }
-        motion = await fetchMotion(c.dok_id);
+        motion = await fetchMotion(c.dok_id, before);
       }
       if (!motion) {
         errors.push(`${c.designation}: the document is not a party or committee motion`);

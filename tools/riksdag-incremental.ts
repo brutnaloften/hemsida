@@ -173,6 +173,7 @@ import {
   jobSummaryLines,
   lastEndedTerm,
   MOTIONS_STEP,
+  subprocessTimeoutMs,
   advanceConsideredLaws,
   consideredLawsPath,
   consideredLawsSchema,
@@ -1202,7 +1203,7 @@ try {
       execFileSync('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args], {
         cwd: scriptRoot,
         stdio: 'inherit',
-        timeout: Math.max(1, deadline - Date.now()),
+        timeout: subprocessTimeoutMs(deadline - Date.now()),
       });
     };
     attempt(`refresh of ${endedTerm}`, () => {
@@ -1238,12 +1239,9 @@ try {
         {
           cwd: scriptRoot,
           stdio: 'inherit',
-          timeout: Math.max(
-            1,
-            Math.min(
-              REPEAL_REFRESH_TIMEOUT_MS,
-              ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
-            ),
+          timeout: subprocessTimeoutMs(
+            REPEAL_REFRESH_TIMEOUT_MS,
+            ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
           ),
         },
       );
@@ -1281,9 +1279,9 @@ try {
       {
         cwd: scriptRoot,
         stdio: 'inherit',
-        timeout: Math.max(
-          1,
-          Math.min(MOTION_TIMEOUT_MS, ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000),
+        timeout: subprocessTimeoutMs(
+          MOTION_TIMEOUT_MS,
+          ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
         ),
       },
     );

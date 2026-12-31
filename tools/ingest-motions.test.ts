@@ -163,6 +163,28 @@ describe('ingest-motions.ts', () => {
     expect(readFileSync(file('2'), 'utf8')).toBe(before);
   }, 60_000);
 
+  it('does not cache a response that says less than the file', () => {
+    const { run, file } = setup();
+    run({ M1: status('M1', '1', 'Avslag'), M2: status('M2', '2', '', 2) });
+    const lesser = run({ M2: status('M2', '2', 'Avslag', 1) });
+    expect(lesser.output).toContain('kept, the response has less: 2022-2026/2023-24-2');
+
+    const full = run({ M2: status('M2', '2', 'Avslag', 2) });
+    expect(full.requests).toHaveLength(1);
+    expect(readFileSync(file('2'), 'utf8')).toContain('Avslag');
+  }, 60_000);
+
+  it('does not cache a response that is no motion with a page', () => {
+    const { run, file } = setup();
+    const unusable = { dokumentstatus: { dokument: { dok_id: 'M2', subtyp: '' } } };
+    expect(run({ M1: status('M1', '1', 'Avslag'), M2: unusable }).status).toBe(1);
+
+    const good = run({ M2: status('M2', '2', 'Avslag') });
+    expect(good.status, good.output).toBe(0);
+    expect(good.requests).toHaveLength(1);
+    expect(existsSync(file('2'))).toBe(true);
+  }, 60_000);
+
   it('fails on an unreadable response without writing or caching it, and writes the rest', () => {
     const { root, run, file } = setup();
     const result = run({ M1: status('M1', '1', 'Avslag') });
