@@ -49,7 +49,7 @@ describe('promisedBefore', () => {
 describe('promisedBeforeText', () => {
   it('names one election and its verdict', () => {
     expect(promisedBeforeText('X', [promise('a', 2018, 'expired')], VERDICT_LABELS)).toEqual({
-      lead: 'X lovade samma sak i valmanifestet 2018.',
+      lead: 'X lovade samma sak inför valet 2018.',
       outcome: `Det löftet fick bedömningen ${VERDICT_LABELS.expired}.`,
     });
   });
@@ -57,7 +57,7 @@ describe('promisedBeforeText', () => {
   it('names both elections', () => {
     const cited = [promise('a', 2018, 'expired'), promise('b', 2022, 'expired')];
     expect(promisedBeforeText('X', cited, VERDICT_LABELS)).toEqual({
-      lead: 'X lovade samma sak i valmanifesten 2018 och 2022.',
+      lead: 'X lovade samma sak inför valen 2018 och 2022.',
       outcome: `Båda löftena fick bedömningen ${VERDICT_LABELS.expired}.`,
     });
   });
