@@ -18,6 +18,7 @@ import {
 import { isTermEnded, sortTerms, termParties, type TermInfo } from '@/lib/terms';
 import { isAgreement, isRiksdag } from '@/lib/timeline';
 import { manifestoOnly, outcomeCountsText } from '@/lib/manifesto';
+import { mostPromisesFirst, type DecisionRowData } from '@/lib/decision-filter';
 
 type Role = (typeof ROLES)[number];
 
@@ -197,4 +198,18 @@ export function buildStartModel(
     agreements,
     cardGroups: shownGroups,
   };
+}
+
+/** The start page shows the decision section only with this many linked decisions, and this many rows. */
+export const START_DECISIONS = 3;
+
+/**
+ * The linked decisions with the most promises, newest first on ties. Empty when the term has too
+ * few linked decisions for the section.
+ */
+export function mostLinkedDecisions(rows: readonly DecisionRowData[]): DecisionRowData[] {
+  const linked = rows.filter((r) => r.promises > 0);
+  return linked.length < START_DECISIONS
+    ? []
+    : linked.sort(mostPromisesFirst).slice(0, START_DECISIONS);
 }

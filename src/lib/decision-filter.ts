@@ -114,13 +114,18 @@ export function newestFirst(a: DecisionRowData, b: DecisionRowData): number {
   );
 }
 
+/** Most linked promises first, newest first on ties. */
+export function mostPromisesFirst(a: DecisionRowData, b: DecisionRowData): number {
+  return b.promises - a.promises || newestFirst(a, b);
+}
+
 const compare: Record<
   Exclude<DecisionSort, ''>,
   (a: DecisionRowData, b: DecisionRowData) => number
 > = {
   senaste: newestFirst,
   aldst: (a, b) => newestFirst(b, a),
-  loften: (a, b) => b.promises - a.promises || newestFirst(a, b),
+  loften: mostPromisesFirst,
   titel: (a, b) => a.title.localeCompare(b.title, 'sv') || newestFirst(a, b),
 };
 
