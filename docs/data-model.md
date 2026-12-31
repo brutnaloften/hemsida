@@ -537,7 +537,7 @@ node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check
 - It reads every store in `tools/out/riksdag-store` and parses the betänkanden of the requested terms (default `2022-2026,2026-2030`) from the cached XML in `tools/out/riksdag-text`; laws come from every store in `tools/out/sfs-store`. No network, no model. `--out-dir` points at another `tools/out`.
 - A betänkande without a recorded decision or without cached text is listed and gets no file. A file is never deleted.
 - When the SFS store of the decision's term or of the term before it is missing, the laws already in the file are kept.
-- `--keep-published` never removes a law, a law's in-force date, the summary or a vote table from a file, whatever the caches hold. The weekly pipeline uses it (`docs/riksdag-linking.md`, step 9c).
+- `--keep-published` never removes a law or a law's in-force date, and keeps the rest of a file unchanged when the cached document would give less (`lostContent`). The weekly pipeline uses it (`docs/riksdag-linking.md`, step 9c).
 - `--check` writes nothing and exits 1 when a file differs from what the caches give. It does not report files the caches cannot rebuild.
 - `src/data/decisions.test.ts` validates every file and that every betänkande of a closed riksmöte cited as evidence has one.
 

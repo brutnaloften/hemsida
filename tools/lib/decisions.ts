@@ -373,19 +373,44 @@ export function keepLaws(found: DecisionLaw[], existing: DecisionLaw[]): Decisio
 }
 
 /**
- * `found` without losing anything `existing` already has that a stale or partial cache can lack:
- * laws, the Riksdag's summary and the points' vote tables (`build-decisions --keep-published`).
+ * What `next` says less about than `prev` (laws apart, see `keepLaws`): empty when nothing is
+ * lost. A decided betänkande never shrinks, so anything here comes from an incomplete document.
  */
-export function keepPublished(found: Decision, existing: Decision): Decision {
-  const old = new Map(existing.points.map((p) => [p.punkt, p]));
+export function lostContent(next: Decision, prev: Decision): string[] {
+  const lost: string[] = [];
+  for (const key of ['summary', 'proposals', 'points', 'motions'] as const) {
+    if (next[key].length < prev[key].length) {
+      lost.push(`${key} ${prev[key].length} -> ${next[key].length}`);
+    }
+  }
+  const after = new Map(next.points.map((p) => [p.punkt, p]));
+  for (const before of prev.points) {
+    const point = after.get(before.punkt);
+    if (before.vote && !point?.vote) lost.push(`the vote of point ${before.punkt}`);
+    if (before.winner !== 'unknown' && point?.winner === 'unknown') {
+      lost.push(`the winner of point ${before.punkt}`);
+    }
+  }
+  if (prev.main_point !== null && next.main_point === null) lost.push('the main point');
+  if (prev.outcome !== 'other' && next.outcome === 'other') lost.push(`outcome ${prev.outcome}`);
+  return lost;
+}
+
+/**
+ * `build-decisions --keep-published`: `found`, or all of `existing` when `found` would lose anything
+ * of it (`lost`), so that two parses are never mixed. Laws are merged either way.
+ */
+export function keepPublished(
+  found: Decision,
+  existing: Decision,
+): { decision: Decision; lost: string[] } {
+  const lost = lostContent(found, existing);
   return {
-    ...found,
-    laws: keepLaws(found.laws, existing.laws),
-    summary: found.summary.length > 0 ? found.summary : existing.summary,
-    points: found.points.map((p) => {
-      const before = old.get(p.punkt);
-      return p.vote || !before?.vote ? p : { ...p, method: before.method, vote: before.vote };
-    }),
+    decision: {
+      ...(lost.length > 0 ? existing : found),
+      laws: keepLaws(found.laws, existing.laws),
+    },
+    lost,
   };
 }
 

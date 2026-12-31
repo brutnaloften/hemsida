@@ -40,7 +40,7 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/\d{4}-\d{4}\/sfs-considered-laws\.json$/,
 ];
 
-/** The subset of `paths` that is NOT one of the two allowed shapes above. */
+/** The subset of `paths` that matches none of the allowed patterns above. */
 export function disallowedStagingPaths(paths: readonly string[]): string[] {
   return paths.filter((p) => !ALLOWED_STAGING_PATTERNS.some((re) => re.test(p)));
 }
@@ -55,8 +55,8 @@ export function assertStagingGuard(paths: readonly string[]): void {
   const bad = disallowedStagingPaths(paths);
   if (bad.length > 0) {
     throw new Error(
-      `riksdag-incremental: staging guard refused ${bad.length} path(s) outside the allowed ` +
-        `promise files and freshness.json — candidates and tools/out/ run output must never be ` +
+      `riksdag-incremental: staging guard refused ${bad.length} path(s) outside the allow-list ` +
+        `(ALLOWED_STAGING_PATTERNS) — candidates and tools/out/ run output must never be ` +
         `committed: ${bad.join(', ')}`,
     );
   }

@@ -874,6 +874,28 @@ describe('runPrChecks: decision files', () => {
     expect(check(text)).toEqual([]);
   });
 
+  it.each([
+    ['points', { points: decision.points.slice(1), main_point: null }],
+    ['motions', { motions: [] }],
+    ['proposals', { proposals: [] }],
+    ['summary', { summary: [] }],
+    ['the vote of point', { points: decision.points.map(({ vote: _, ...p }) => p) }],
+    [
+      'the winner of point',
+      {
+        points: decision.points.map(({ reservation: _, ...p }) => ({
+          ...p,
+          winner: 'unknown' as const,
+        })),
+      },
+    ],
+    ['outcome adopted', { outcome: 'other' as const }],
+  ])('rejects a file that lost %s', (what, change) => {
+    expect(check(JSON.stringify({ ...decision, ...change }))).toEqual([
+      expect.stringContaining(what),
+    ]);
+  });
+
   it('rejects a deleted, broken, misfiled or law-dropping file', () => {
     expect(check(undefined)).toEqual([expect.stringContaining('was deleted')]);
     expect(check('{')).toEqual([expect.stringContaining('not valid JSON')]);
@@ -882,7 +904,7 @@ describe('runPrChecks: decision files', () => {
       expect.stringContaining('does not match'),
     ]);
     expect(check(JSON.stringify({ ...decision, laws: [] }))).toEqual([
-      expect.stringContaining('dropped law(s): 2023:738'),
+      expect.stringContaining('dropped law(s) 2023:738'),
     ]);
   });
 });

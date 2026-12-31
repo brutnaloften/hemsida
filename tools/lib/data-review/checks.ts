@@ -12,7 +12,7 @@
  * PR #326's review comments (the spec source for every check below).
  */
 import { wrongDecisionMonths } from '../decided-by.ts';
-import { decisionId, termOfRm } from '../decisions.ts';
+import { decisionId, lostContent, termOfRm } from '../decisions.ts';
 import type { DocumentStatus } from '../riksdag.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
 import {
@@ -580,8 +580,8 @@ function checkConsideredLaws(consideredLaws: PrCheckInput['consideredLaws']): Fi
 
 /**
  * A changed decision file (hemsida-5l60.6) must still exist, parse against the schema, sit under the
- * id and term its own riksmöte and beteckning give, and keep every law it had. Facts only, so no
- * model judges it.
+ * id and term its own riksmöte and beteckning give, and keep every law and everything else it had
+ * (`lostContent`). Facts only, so no model judges it.
  */
 function checkDecisions(decisions: PrCheckInput['decisions']): Finding[] {
   const problem = (path: string, detail: string): Finding => ({
@@ -611,15 +611,21 @@ function checkDecisions(decisions: PrCheckInput['decisions']): Finding[] {
     ) {
       return [problem(path, `does not match its own id ${d.id} and riksmöte ${d.rm}`)];
     }
-    let before: { laws?: { sfs: string }[] } | undefined;
+    if (base === undefined) return [];
+    let before: ReturnType<typeof decisionSchema.safeParse>;
     try {
-      before = base === undefined ? undefined : (JSON.parse(base) as typeof before);
+      before = decisionSchema.safeParse(JSON.parse(base));
     } catch {
       return [];
     }
+    if (!before.success) return [];
     const laws = new Set(d.laws.map((l) => l.sfs));
-    const dropped = (before?.laws ?? []).map((l) => l.sfs).filter((sfs) => !laws.has(sfs));
-    return dropped.length > 0 ? [problem(path, `dropped law(s): ${dropped.join(', ')}`)] : [];
+    const dropped = before.data.laws.map((l) => l.sfs).filter((sfs) => !laws.has(sfs));
+    const lost = [
+      ...(dropped.length > 0 ? [`law(s) ${dropped.join(', ')}`] : []),
+      ...lostContent(d, before.data),
+    ];
+    return lost.length > 0 ? [problem(path, `dropped ${lost.join(', ')}`)] : [];
   });
 }
 

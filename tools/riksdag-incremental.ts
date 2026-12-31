@@ -86,7 +86,7 @@
  *      No promise nobody touched ever gets a list (no backfill). Then `pnpm fmt`.
  *  9c. (hemsida-5l60.6) Refresh the most recently ended term (its decisions still get laws):
  *      `ingest-riksdag --doktyp prop,bet`, `fetch-riksdag-text --types bet` and `ingest-sfs`, under
- *      one time limit, then `build-decisions.ts --keep-published` for that term and `--term`. No
+ *      one time limit (shorter when the run is already long), then `build-decisions.ts --keep-published` for that term and `--term`. No
  *      model, no cost. A failure is recorded as `incomplete` and never loses the run.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
@@ -227,6 +227,9 @@ const endedTerm = lastEndedTerm(today);
 const decisionTerms = [...new Set([endedTerm, term])].sort();
 /** All three network steps that refresh the ended term, together. */
 const ENDED_TERM_REFRESH_TIMEOUT_MS = 20 * 60 * 1000;
+/** The refresh never runs past this much of the whole run: the commit comes after it, inside the
+ * workflow step's own 85-minute timeout. */
+const ENDED_TERM_REFRESH_END_MS = 75 * 60 * 1000;
 
 // --- --dry-run: a plan, not a partial real run. No network, no credentials, no state change. ------
 if (dryRun) {
@@ -1175,9 +1178,10 @@ try {
     }
   };
   if (!fake && endedTerm !== term) {
-    // Nothing else ingests the ended term. `--doktyp` also keeps its freshness entry untouched. A
-    // run cut off by the time limit keeps its cached pages, so a later run gets further.
-    const deadline = Date.now() + ENDED_TERM_REFRESH_TIMEOUT_MS;
+    // Nothing else ingests the ended term. `--doktyp` also keeps its freshness entry untouched.
+    const deadline =
+      Date.now() +
+      Math.min(ENDED_TERM_REFRESH_TIMEOUT_MS, ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000);
     const bounded = (script: string, args: string[]): void => {
       console.error(`$ node ${script} ${args.join(' ')}`);
       execFileSync('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args], {

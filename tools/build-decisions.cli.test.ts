@@ -135,6 +135,23 @@ describe('build-decisions', () => {
     expect(readFileSync(at(file), 'utf8')).not.toBe(full);
   });
 
+  it.each([
+    ['points', /<utskottsforslag>[\s\S]*?<\/utskottsforslag>/g, ''],
+    ['winner', /<vinnare>[^<]*<\/vinnare>/g, '<vinnare></vinnare>'],
+    ['motions', /<referens>[\s\S]*?<\/referens>/g, ''],
+  ])('with --keep-published keeps the file when the cache lacks its %s', (_, pattern, to) => {
+    run();
+    const full = readFileSync(at(file), 'utf8');
+    const xml = readFileSync(at(textFile), 'utf8');
+    const poorer = xml.replace(pattern, to);
+    expect(poorer).not.toBe(xml);
+    writeFileSync(at(textFile), poorer);
+    const kept = run('--keep-published');
+    expect(kept.status).toBe(0);
+    expect(kept.stdout).toContain('kept, the cached document has less: 2022-2026/2023-24-mju5');
+    expect(readFileSync(at(file), 'utf8')).toBe(full);
+  });
+
   it('drops a law the present stores no longer cite', () => {
     run();
     sfsStore('2022-2026');
