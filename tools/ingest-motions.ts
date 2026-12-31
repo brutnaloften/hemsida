@@ -30,7 +30,7 @@ import { parseArgs } from 'node:util';
 import { format } from 'oxfmt';
 import { decisionId, termOfRm } from './lib/decisions.ts';
 import { loadJson, writeFileAtomic } from './lib/json.ts';
-import { matchMotion, parseReportText, type Report } from './lib/motion-points.ts';
+import { isCurrentText, matchMotion, parseReportText, type Report } from './lib/motion-points.ts';
 import {
   isPending,
   lostMotionContent,
@@ -253,10 +253,8 @@ function report(designation: string): Report | null | undefined {
   if (!texts.has(designation)) {
     const path = resolve(outDir, 'riksdag-text', `${decision.dok_id}.xml`);
     const text = existsSync(path) ? parseReportText(readFileSync(path, 'utf8')) : undefined;
-    // A copy cached before the decision lacks its points: the same as no copy.
-    const punkter = new Set(text?.points.map((p) => p.punkt));
-    const found =
-      text && decision.points.every((p) => punkter.has(p.punkt)) ? { decision, text } : undefined;
+    // A copy cached before the decision is the same as no copy.
+    const found = text && isCurrentText(text, decision) ? { decision, text } : undefined;
     if (!found) uncached.add(designation);
     texts.set(designation, found);
   }

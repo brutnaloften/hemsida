@@ -7,7 +7,7 @@
 import { htmlParagraphs } from './decisions.ts';
 import { normalizeAnswers } from './motions.ts';
 import { decodeEntities } from './riksdag-text.ts';
-import type { Decision, Motion, Yrkande, YrkandePoint } from './schema.ts';
+import { PARTIES, type Decision, type Motion, type Yrkande, type YrkandePoint } from './schema.ts';
 
 type Verb = YrkandePoint['proposed'];
 
@@ -34,6 +34,8 @@ export interface ReportText {
     citations: Citation[];
     /** The reservation the point's vote was held against, or null. */
     against: number | null;
+    /** The copy holds the point's vote table. */
+    voted: boolean;
   }[];
   reservations: Map<number, Reservation>;
 }
@@ -150,19 +152,35 @@ export function citationsOf(
 const raw = (block: string, tag: string): string =>
   block.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1] ?? '';
 
-const HEADING = /^(?:(\d+)\.\s*)?.*, punkt (\d+) \(([^()]*)\)$/;
+// `..., punkt 2 (S, V)`; a betänkande with one point leaves out the point.
+const HEADING = /^(?:(\d+)\.\s*)?.*?(?:, punkt (\d+))? \(([^()]*)\)$/;
+const PARTY_LIST = new RegExp(`^(?:(?:${PARTIES.join('|')}|-)(?:\\s*,\\s*|\\s+och\\s+|$))+$`);
 
-/** The reservations by number, from the betänkande's running text. */
-function reservationsOf(paragraphs: string[]): Map<number, Reservation> {
+function headingOf(paragraph: string): RegExpExecArray | null {
+  if (paragraph.startsWith('av ')) return null;
+  const heading = HEADING.exec(paragraph);
+  return heading && PARTY_LIST.test(heading[3]!) ? heading : null;
+}
+
+/**
+ * The reservations by number, from the betänkande's running text. A sole reservation is printed
+ * without a number (under `Reservation`) and is number 1. `only` is the point of a betänkande with
+ * one point, whose headings name none.
+ */
+function reservationsOf(paragraphs: string[], only: number | null): Map<number, Reservation> {
   const found = new Map<number, Reservation | null>();
-  for (const [i, p] of paragraphs.entries()) {
-    if (p !== 'Förslag till riksdagsbeslut') continue;
+  const starts = paragraphs.flatMap((p, i) => (p === 'Förslag till riksdagsbeslut' ? [i] : []));
+  for (const i of starts) {
+    // The heading stands just above, usually with a line of names (`av ...`) in between.
     let at = i - 1;
-    while (at >= Math.max(0, i - 4) && !HEADING.test(paragraphs[at]!)) at--;
-    const heading = HEADING.exec(paragraphs[at] ?? '');
+    while (at >= Math.max(1, i - 4) && !headingOf(paragraphs[at]!)) at--;
+    const heading = headingOf(paragraphs[at] ?? '');
     if (!heading) continue;
-    const number = Number(heading[1] ?? /^(\d+)\.$/.exec(paragraphs[at - 1] ?? '')?.[1]);
-    if (!number) continue;
+    const before = paragraphs[at - 1] ?? '';
+    const sole = starts.length === 1 && /^Reservation(?:er)?$/.test(before);
+    const number = Number(heading[1] ?? /^(\d+)\.$/.exec(before)?.[1] ?? (sole ? 1 : 0));
+    const punkt = Number(heading[2] ?? only ?? 0);
+    if (!number || !punkt) continue;
     let end = i + 1;
     while (end < paragraphs.length && paragraphs[end] !== 'Ställningstagande') end++;
     // Without its end the proposal cannot be told from the text around it.
@@ -173,7 +191,7 @@ function reservationsOf(paragraphs: string[]): Map<number, Reservation> {
       found.has(number)
         ? null
         : {
-            punkt: Number(heading[2]),
+            punkt,
             parties: heading[3]!.split(/[\s,]+|\boch\b/).filter(Boolean),
             citations: citations(paragraphs.slice(i + 1, end).join(' ')),
           },
@@ -283,10 +301,22 @@ export function parseReportText(xml: string): ReportText {
             ...(listed && letters(listed.title) === letters(rubrik) ? listed.citations : []),
           ],
           against: caption && Number(caption) !== named ? null : named,
+          voted: raw(block, 'votering_sammanfattning_html').includes('caption'),
         },
       ];
     });
-  return { points, reservations: reservationsOf(htmlParagraphs(raw(xml, 'html'))) };
+  const only = points.length === 1 ? points[0]!.punkt : null;
+  return { points, reservations: reservationsOf(htmlParagraphs(raw(xml, 'html')), only) };
+}
+
+/**
+ * False for a copy saved before the chamber decided: it lacks a point of the decision, or the vote
+ * table of a point that was voted on. Such a copy counts as no copy.
+ */
+export function isCurrentText(text: ReportText, decision: Decision): boolean {
+  return decision.points.every((p) =>
+    text.points.some((t) => t.punkt === p.punkt && (!p.vote || t.voted)),
+  );
 }
 
 // --- matching -----------------------------------------------------------------------------------

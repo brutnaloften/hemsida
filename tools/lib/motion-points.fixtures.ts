@@ -20,9 +20,10 @@ export const point = (punkt: number, rubrik: string, lines: string[], against = 
   }</votering_sammanfattning_html>
 </utskottsforslag>`;
 
-export const reservation = (number: number, heading: string, lines: string[]) =>
+/** Number null: a sole reservation, printed under `Reservation` without one. */
+export const reservation = (number: number | null, heading: string, lines: string[]) =>
   paragraphs([
-    `${number}.`,
+    number === null ? 'Reservation' : `${number}.`,
     heading,
     'av Anna-Caren Sätherberg (S).',
     'Förslag till riksdagsbeslut',

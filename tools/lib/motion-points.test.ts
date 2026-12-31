@@ -2,7 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { motionVote } from '../../src/lib/motion-vote.ts';
 import { ANNEX, MJU5, point, report, reservation } from './motion-points.fixtures.ts';
-import { citations, matchMotion, parseReportText, type Report } from './motion-points.ts';
+import {
+  citations,
+  isCurrentText,
+  matchMotion,
+  parseReportText,
+  type Report,
+} from './motion-points.ts';
 import { normalizeAnswers } from './motions.ts';
 import { decisionSchema, motionSchema, type Motion } from './schema.ts';
 
@@ -171,6 +177,52 @@ describe('a motion the committee supports', () => {
     expect(points(match(sd, text('avslår')))).toEqual([
       [{ punkt: 1, proposed: 'bifall', support: 'ja' }],
     ]);
+  });
+});
+
+describe('the reservation voted on', () => {
+  const xml = (number: number | null, heading: string, takes = 'bifaller') =>
+    report(
+      [point(2, 'x', ['Riksdagen avslår motion 2023/24:2761 av A (S) yrkandena 2-4.'], 1)],
+      [
+        reservation(number, heading, [
+          `Därmed ${takes} riksdagen motion 2023/24:2761 av A (S) yrkandena 2-4.`,
+        ]),
+      ],
+    );
+  const one = motion(['2']);
+  const s = { ...decision, points: decision.points.filter((p) => p.punkt === 2) };
+  const found = (text: string, m = one, d = s) =>
+    match(m, text, { decision: d }).yrkanden[0]!.points![0]!.support;
+
+  it('reads a sole reservation without a number, and a heading without a point', () => {
+    expect(found(xml(null, 'x, punkt 2 (S)'))).toBe('nej');
+    expect(found(xml(null, 'x (S)'))).toBe('nej');
+    expect(found(xml(1, 'x (S)'))).toBe('nej');
+    expect(parseReportText(xml(null, 'x (mnkr)')).reservations.size).toBe(0);
+  });
+
+  it('claims no support when only some of the signers’ parties are behind it', () => {
+    const joint = motion(['2'], {
+      signers: [
+        { name: 'A', party: 'S' },
+        { name: 'B', party: 'SD' },
+      ],
+    });
+    expect(found(xml(null, 'x, punkt 2 (S)'), joint)).toBeUndefined();
+  });
+
+  it('claims no support when the reservation takes the yrkande up only delvis', () => {
+    expect(found(xml(null, 'x, punkt 2 (S)', 'bifaller delvis'))).toBeUndefined();
+  });
+});
+
+describe('isCurrentText', () => {
+  it('rejects a copy saved before the vote', () => {
+    const voted = { ...decision, points: decision.points.filter((p) => p.vote && p.punkt <= 2) };
+    expect(isCurrentText(parseReportText(MJU5), voted)).toBe(true);
+    const before = MJU5.replaceAll('caption', 'div');
+    expect(isCurrentText(parseReportText(before), voted)).toBe(false);
   });
 });
 
