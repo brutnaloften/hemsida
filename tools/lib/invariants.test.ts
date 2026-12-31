@@ -145,6 +145,11 @@ describe('decision-missing', () => {
       [],
     );
   });
+
+  it('flags a designation it cannot read a riksmöte from', () => {
+    const p = [promise('a', { evidence: [bet('B2', { designation: 'JuU1' })] })];
+    expect(ids(withDecisions(p, [decision()]), 'decision-missing')).toEqual(['B2']);
+  });
 });
 
 describe('decision-law-missing', () => {
@@ -184,6 +189,18 @@ describe('decision-votes-disagree', () => {
 
   it('accepts the same votes', () => {
     expect(ids(withDecisions(cites({ L: 'yes' }), list), 'decision-votes-disagree')).toEqual([]);
+  });
+
+  it('flags another votering_id and a file with only the motivfråga', () => {
+    const reason = (over: Record<string, unknown>) => {
+      const points = [{ punkt: 1, rubrik: 'a', method: 'vote', vote: { ...vote, ...over } }];
+      const report = runRules([withDecisions(cites({ L: 'yes' }), [decision({ points })])]);
+      return report.rules.find((r) => r.id === 'decision-votes-disagree')!.findings[0]?.reason;
+    };
+    expect(reason({ id: 'def' })).toBe('2024-25-juu1 point 1: another votering_id');
+    expect(reason({ about: 'reasoning' })).toBe(
+      '2024-25-juu1 point 1: the file has only the motivfråga',
+    );
   });
 
   it('flags another stance, a party without a row and a point without a vote', () => {

@@ -45,10 +45,13 @@ const law = {
   url: 'https://example.invalid',
 };
 
-const run = (...args: string[]) =>
+// The job summary of the CI run that executes this test must not get the fixture's findings.
+const runWith = (summary: string, ...args: string[]) =>
   spawnSync(process.execPath, ['--experimental-strip-types', cli, '--root', root, ...args], {
     encoding: 'utf8',
+    env: { ...process.env, GITHUB_STEP_SUMMARY: summary },
   });
+const run = (...args: string[]) => runWith('', ...args);
 const laws = () =>
   (JSON.parse(readFileSync(at(file), 'utf8')) as { laws: { sfs: string }[] }).laws.map(
     (l) => l.sfs,
@@ -150,6 +153,25 @@ describe('build-decisions', () => {
     expect(kept.status).toBe(0);
     expect(kept.stdout).toContain('kept, the cached document has less: 2022-2026/2023-24-mju5');
     expect(readFileSync(at(file), 'utf8')).toBe(full);
+  });
+
+  it('writes kept files and changed outcomes to the job summary', () => {
+    run();
+    const full = readFileSync(at(file), 'utf8');
+    const summary = () => readFileSync(at('summary.md'), 'utf8');
+
+    writeFileSync(at(file), full.replace('"outcome": "adopted"', '"outcome": "rejected"'));
+    expect(runWith(at('summary.md'), '--keep-published').status).toBe(0);
+    expect(summary()).toBe(
+      '### Decisions whose outcome changed\n\n- 2022-2026/2023-24-mju5: rejected -> adopted\n\n',
+    );
+
+    rmSync(at('summary.md'));
+    const xml = readFileSync(at(textFile), 'utf8');
+    writeFileSync(at(textFile), xml.replace(/<referens>[\s\S]*?<\/referens>/g, ''));
+    expect(runWith(at('summary.md'), '--keep-published').status).toBe(0);
+    expect(summary()).toContain('### Decision files kept, the cached document has less');
+    expect(summary()).toContain('- 2022-2026/2023-24-mju5: ');
   });
 
   it('drops a law the present stores no longer cite', () => {
