@@ -259,7 +259,7 @@ export function TimeSeriesChart({ title, lines, extra = [], note, tableNote, gov
           )}
         </div>
       )}
-      <details className="mt-3 rounded-md border">
+      <details className="mt-3 border">
         <summary className="cursor-pointer px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring">
           Visa diagrammet som tabell
         </summary>

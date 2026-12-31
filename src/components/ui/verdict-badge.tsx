@@ -13,8 +13,9 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * Assessment badge: rounded pill. Unassessed and no_evidence get a dashed border (see globals.css)
- * so they never read as a finding; shape and border carry meaning, not only colour.
+ * Assessment badge: square, 1 px border. Unassessed and no_evidence get a dashed border (see
+ * globals.css) so they never read as a finding; border style and weight carry meaning, not only
+ * colour.
  */
 export function VerdictBadge({ verdict, suffix, size = 'list', className, ...rest }: Props) {
   return (

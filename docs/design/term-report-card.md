@@ -296,9 +296,9 @@ Existing tokens and primitives only.
 | Outcome row             | min height 44px, `border-t`, badge left, count `text-lg font-semibold tabular-nums`    |
 | Sub-row ("varav")       | `pl-6 text-sm`, count `tabular-nums`, no badge                                         |
 | Explanation             | `text-sm text-muted-foreground max-w-[60ch]`                                           |
-| AI notice               | `rounded-lg border border-foreground p-4`, `AiTag` + text `text-sm`; no colour fill    |
+| AI notice               | `border border-foreground p-4`, `AiTag` + text `text-sm`; no colour fill               |
 | Bars                    | `VerdictBar`; headline `h-4`, area rows `h-2.5`, cards `h-2.5`                         |
-| Cards                   | `rounded-lg border p-4`, as Start party cards                                          |
+| Cards                   | `border p-4`, as Start party cards                                                     |
 | Links in rows           | underline on the count/name, `min-h-11` tap target, visible `focus-visible` outline    |
 
 - **Colour meaning** is the existing verdict palette (`--verdict-*-bar`, `--verdict-*-bg/fg`), already contrast-tested. No new colour. Colour is never the only carrier: every bar has the counts as text next to it, every row has its label.
