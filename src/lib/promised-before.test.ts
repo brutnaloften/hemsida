@@ -45,7 +45,7 @@ describe('promisedBeforeText', () => {
     });
   });
 
-  it.each(['fulfilled', 'partially_fulfilled', 'in_progress', 'unassessed'] as const)(
+  it.each(['fulfilled', 'partially_fulfilled', 'in_progress'] as const)(
     'states a %s verdict',
     (value) => {
       expect(promisedBeforeText('X', [promise('a', 2018, value)], VERDICT_LABELS).outcome).toBe(
@@ -53,6 +53,11 @@ describe('promisedBeforeText', () => {
       );
     },
   );
+
+  it('leaves the verdict sentence out when the cited promise is unassessed', () => {
+    const cited = [promise('a', 2018, 'unassessed')];
+    expect(promisedBeforeText('X', cited, VERDICT_LABELS).outcome).toBe('');
+  });
 
   it('leaves the verdict sentence out when the verdicts differ', () => {
     const cited = [promise('a', 2018, 'expired'), promise('b', 2022, 'broken')];

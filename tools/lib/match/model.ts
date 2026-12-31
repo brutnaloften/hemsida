@@ -6,7 +6,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
+import { assertCiApiBilling, costUsdFromUsage, priceForModel } from '../api-billing.ts';
+import { createClient } from '../claude.ts';
 import { isolatedQuery } from '../isolated-query.ts';
 import { writeJsonAtomic } from '../json.ts';
 import { JudgeError } from '../link/judge.ts';
@@ -135,6 +138,99 @@ export function claudeAsk(env: Record<string, string | undefined> = process.env)
   };
 }
 
+/** Output allowance of one `api` call, and so the worst case the cap reserves for it. */
+export const API_MAX_TOKENS = 8192;
+const TOOL = 'answer';
+
+/** Upper estimate of one `api` call: the whole prompt as input and the full output allowance. */
+export function estimateCostUsd(r: Request): number {
+  const price = priceForModel(r.model);
+  const chars = r.instructions.length + r.prompt.length + JSON.stringify(r.schema).length;
+  return ((chars / 3) * price.inputPerMTok + API_MAX_TOKENS * price.outputPerMTok) / 1e6;
+}
+
+/**
+ * The billed Messages API, for CI only (`assertCiApiBilling`). A response without the tool call is
+ * returned with an empty output, so that it is billed against the cap before it fails to parse.
+ */
+export function apiAsk(opts: {
+  flag: boolean;
+  env?: Record<string, string | undefined>;
+  client?: Anthropic;
+}): Ask {
+  assertCiApiBilling({ flag: opts.flag, env: opts.env });
+  let client = opts.client;
+  return async ({ model, instructions, prompt, schema }) => {
+    priceForModel(model);
+    const response = await (client ??= createClient()).messages.create({
+      model,
+      max_tokens: API_MAX_TOKENS,
+      system: `${instructions}\n\nAlways call the \`${TOOL}\` tool with your answer; never reply with plain text.`,
+      tools: [
+        {
+          name: TOOL,
+          description: 'Record the answer.',
+          input_schema: schema as unknown as Anthropic.Tool.InputSchema,
+          strict: true,
+        },
+      ],
+      tool_choice: { type: 'auto' },
+      messages: [{ role: 'user', content: prompt }],
+    });
+    const block = response.content.find((b) => b.type === 'tool_use' && b.name === TOOL);
+    const u = response.usage;
+    return {
+      output: block && 'input' in block ? block.input : null,
+      tokens:
+        u.input_tokens +
+        u.output_tokens +
+        (u.cache_read_input_tokens ?? 0) +
+        (u.cache_creation_input_tokens ?? 0),
+      cost_usd: costUsdFromUsage(model, u),
+    };
+  };
+}
+
+const titleOf = (line: string | undefined): string | undefined =>
+  line?.replace(/^.*?\(\d{4}\) /, '').split(' | ')[0];
+
+/**
+ * Offline stand-in for tests and smoke runs: two promises are the same only when their titles are.
+ * Free; no network and no login.
+ */
+export function fakeAsk(): Ask {
+  return async ({ instructions, prompt }) => {
+    let output: unknown;
+    const lines = prompt.split('\n');
+    if (instructions === SCREEN_INSTRUCTIONS) {
+      const of = (letter: string) => lines.filter((l) => new RegExp(`^${letter}\\d+ `).test(l));
+      output = {
+        pairs: of('L').flatMap((l) =>
+          of('E')
+            .filter((e) => titleOf(e) === titleOf(l))
+            .map((e) => ({ later: l.split(' ')[0], earlier: e.split(' ')[0] })),
+        ),
+      };
+    } else if (instructions === CONFIRM_INSTRUCTIONS) {
+      output = {
+        results: prompt.split('\n\n').map((pair, i) => {
+          const [, earlier, later] = pair.split('\n');
+          return {
+            n: i + 1,
+            relation: titleOf(earlier) === titleOf(later) ? 'same' : 'different',
+            maybe_delivered: false,
+            note: 'fake judge',
+          };
+        }),
+      };
+    } else {
+      const [a, b] = lines.filter((l) => l.startsWith('Title: '));
+      output = { reason: 'fake judge', same: a === b };
+    }
+    return { output, tokens: Math.ceil(prompt.length / 3), cost_usd: 0 };
+  };
+}
+
 export const requestKey = (r: Request): string =>
   createHash('sha256')
     .update(JSON.stringify([r.model, r.instructions, r.prompt, r.schema]))
@@ -174,7 +270,26 @@ export interface RunOptions {
   maxTokens?: number;
   maxCostUsd?: number;
   log?: (line: string) => void;
+  /** Cap on what this run itself spends, whatever the cache holds; shared through the meter. */
+  run?: RunCap;
 }
+
+export interface RunCap {
+  maxUsd: number;
+  /** Upper estimate of a request, reserved while it is in flight. */
+  estimateUsd: (r: Request) => number;
+  meter: Meter;
+}
+export interface Meter {
+  spentUsd: number;
+  reservedUsd: number;
+  sent: number;
+  cached: number;
+}
+export const newMeter = (): Meter => ({ spentUsd: 0, reservedUsd: 0, sent: 0, cached: 0 });
+
+/** A cap was reached: not a failure, a re-run with the same cache goes on from here. */
+export class CapReachedError extends Error {}
 
 /**
  * Answers the requests, from the cache where possible. A failed request (rate limit, turns, an answer
@@ -195,6 +310,8 @@ export async function runRequests<T>(
   let skipped = 0;
   let failures = 0;
   let stop: string | undefined;
+  let capped = false;
+  const meter = opts.run?.meter;
   const worker = async () => {
     while (next < requests.length && !stop) {
       const i = next++;
@@ -202,15 +319,33 @@ export async function runRequests<T>(
       const path = resolve(opts.cacheDir, `${requestKey(r)}.json`);
       try {
         if (existsSync(path)) {
+          if (meter) meter.cached++;
           answers[i] = parse(entrySchema.parse(JSON.parse(readFileSync(path, 'utf8'))).output);
         } else {
           if (tokens >= (opts.maxTokens ?? Infinity) || cost >= (opts.maxCostUsd ?? Infinity)) {
             stop = `cap reached after ${tokens} tokens ($${cost.toFixed(2)})`;
+            capped = true;
             break;
           }
-          const a = await opts.ask(r);
+          const reserve = opts.run?.estimateUsd(r) ?? 0;
+          if (meter && meter.spentUsd + meter.reservedUsd + reserve > opts.run!.maxUsd) {
+            stop = `cap of $${opts.run!.maxUsd.toFixed(2)} reached after $${meter.spentUsd.toFixed(2)}`;
+            capped = true;
+            break;
+          }
+          if (meter) meter.reservedUsd += reserve;
+          let a: Answer;
+          try {
+            a = await opts.ask(r);
+          } finally {
+            if (meter) meter.reservedUsd -= reserve;
+          }
           tokens += a.tokens;
           cost += a.cost_usd;
+          if (meter) {
+            meter.spentUsd += a.cost_usd;
+            meter.sent++;
+          }
           const parsed = parse(a.output); // a bad answer is not cached
           writeJsonAtomic(path, { model: r.model, ...a });
           answers[i] = parsed;
@@ -227,6 +362,7 @@ export async function runRequests<T>(
     }
   };
   await Promise.all(Array.from({ length: opts.concurrency ?? 4 }, worker));
+  if (capped) throw new CapReachedError(`matching stopped: ${stop}`);
   if (stop) throw new Error(`matching stopped: ${stop}`);
   return { answers, skipped };
 }

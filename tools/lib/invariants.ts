@@ -8,6 +8,15 @@
 import { isRiksdagEvidence } from './schema.ts';
 import type { PromiseRecord } from './schema.ts';
 import { termHasEnded } from './apply-links.ts';
+import { manifestoYear, matchHash, type MatchRecord } from './match/record.ts';
+import {
+  checkInput,
+  checkRequest,
+  disagreements,
+  pairKey,
+  pairsToCheck,
+  type Check,
+} from './match/recurrence.ts';
 import { predatesTerm, termStartYear } from './sfs-law-text.ts';
 import type { SfsStore } from './sfs-register.ts';
 
@@ -34,6 +43,17 @@ export interface InvariantInput {
   ruledOut?: ReadonlySet<string>;
   /** Withdrawn propositions by designation (`tools/withdrawn-props.json`). */
   withdrawn?: Readonly<Record<string, { skr: string }>>;
+  /** The committed cross-year matching and its second check (all terms). */
+  matching?: MatchingData;
+}
+
+export interface MatchingData {
+  record: MatchRecord;
+  pairs: readonly { earlier: string; later: string; relation: string }[];
+  checks: readonly Check[];
+  exclusions: Readonly<Record<string, string>>;
+  /** Every manifesto promise of every term, by id. */
+  promises: ReadonlyMap<string, PromiseRecord>;
 }
 
 export interface RuleResult {
@@ -53,7 +73,9 @@ export type RuleId =
   | 'missing-law'
   | 'unassessed-with-documents'
   | 'twin-verdicts'
-  | 'withdrawn-bill';
+  | 'withdrawn-bill'
+  | 'never-matched'
+  | 'recurrence-disagreement';
 
 type Draft = Pick<Finding, 'ids' | 'reason' | 'pairs'>;
 
@@ -249,6 +271,68 @@ function withdrawnBill({ term, promises, withdrawn }: InvariantInput): RuleResul
   return found('withdrawn-bill', term, drafts);
 }
 
+const checked = (p: PromiseRecord) => ({
+  id: p.id,
+  year: manifestoYear(p.source.id)!,
+  party: p.parties[0]!,
+  title: p.title,
+  description: p.description,
+  quote: p.source.quote ?? '',
+});
+
+/**
+ * A manifesto promise that the cross-year matching has not seen as it reads now, or a `same` pair
+ * without a second check of the current text (hemsida-gx7d.6). promise-matching.yml fixes both.
+ */
+function neverMatched({ term, promises, matching }: InvariantInput): RuleResult {
+  if (!matching) return { findings: [], skipped: 'no tools/promise-match-record.json' };
+  const drafts: Draft[] = [];
+  for (const p of promises) {
+    const year = manifestoYear(p.source.id);
+    if (!year) continue;
+    const hash = matchHash({
+      ...checked(p),
+      area: p.area,
+      keywords: p.keywords ?? [],
+    });
+    if (matching.record[p.id] !== hash) {
+      const reason = p.id in matching.record ? 'changed since it was matched' : 'never matched';
+      drafts.push({ ids: [p.id], reason });
+    }
+  }
+  const answered = new Map(matching.checks.map((c) => [pairKey(c), c.input]));
+  const inTerm = new Set(promises.map((p) => p.id));
+  for (const pair of pairsToCheck(matching.pairs, matching.exclusions)) {
+    if (!inTerm.has(pair.later)) continue;
+    const [a, b] = [matching.promises.get(pair.earlier), matching.promises.get(pair.later)];
+    const input = a && b && checkInput(checkRequest(checked(a), checked(b), ''));
+    if (input === undefined || answered.get(pairKey(pair)) !== input) {
+      drafts.push({ ids: [pair.earlier, pair.later], reason: 'same pair without a second check' });
+    }
+  }
+  return found('never-matched', term, drafts);
+}
+
+/** Second-check answers that contradict each other within a thread. */
+function recurrenceDisagreement({ term, promises, matching }: InvariantInput): RuleResult {
+  if (!matching) return { findings: [], skipped: 'no tools/promise-match-record.json' };
+  const inTerm = new Set(promises.map((p) => p.id));
+  const drafts: Draft[] = disagreements(matching.checks, matching.pairs)
+    .filter((d) => inTerm.has(d.rejected.later))
+    .map((d) => {
+      const third = [d.accepted.earlier, d.accepted.later].find(
+        (id) => id !== d.rejected.earlier && id !== d.rejected.later,
+      )!;
+      return {
+        ids: [d.rejected.earlier, d.rejected.later, third],
+        reason:
+          `rejected ${d.rejected.earlier} / ${d.rejected.later}, accepted ` +
+          `${d.accepted.earlier} / ${d.accepted.later}, and the other ends are matched as ${d.link.relation}`,
+      };
+    });
+  return found('recurrence-disagreement', term, drafts);
+}
+
 export const RULES: readonly Rule[] = [
   {
     id: 'stuck-in-progress',
@@ -267,6 +351,16 @@ export const RULES: readonly Rule[] = [
     run: twinVerdicts,
   },
   { id: 'withdrawn-bill', title: 'A withdrawn bill shown as live', run: withdrawnBill },
+  {
+    id: 'never-matched',
+    title: 'Manifesto promises not matched across election years',
+    run: neverMatched,
+  },
+  {
+    id: 'recurrence-disagreement',
+    title: "'Lovat förut' answers that disagree within a thread",
+    run: recurrenceDisagreement,
+  },
 ];
 
 export interface InvariantReport {

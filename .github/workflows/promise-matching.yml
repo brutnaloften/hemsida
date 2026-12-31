@@ -1,0 +1,182 @@
+name: Promise matching
+
+# Matches new and changed manifesto promises across election years and second-checks the `same`
+# pairs behind the "Lovat förut" card (hemsida-gx7d.6; docs/promise-threads.md, "In CI"), with the
+# billed Messages API (`--ci-api-billing`) under one cost cap, and opens ONE PR of the result. A run
+# with nothing new makes no model call and opens nothing. The PR is reviewed like any data PR; nothing
+# here merges.
+on:
+  # Weekly, after riksdag-incremental.yml (Monday 05:17 UTC).
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print what would be matched and checked. No credential, no file changed."
+        type: boolean
+        default: false
+      max_cost_usd:
+        description: "Cap for both steps together (USD). Leave empty to use vars.MATCHING_MAX_COST_USD, or 5 if that is also unset."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: promise-matching
+  cancel-in-progress: false
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    # ANTHROPIC_API_KEY is set on this environment, not as a repo-level secret.
+    environment: pipeline
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          # A PAT lets the opened PR trigger ci.yml (see riksdag-incremental.yml).
+          token: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Check for an already-open PR
+        id: existing_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT=$(gh pr list --state open --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("data/promise-matching-"))] | length')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          if [ "$COUNT" != "0" ]; then
+            echo "::notice::a promise-matching PR is already open; nothing to do until it is merged or closed"
+          fi
+
+      # The model answers, so a run stopped by the cap or a failure is not paid for twice.
+      - name: Restore answer caches
+        if: steps.existing_pr.outputs.count == '0'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/match-cache
+            tools/out/recurrence-cache
+          key: promise-matching-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: promise-matching-
+
+      - name: Match promises
+        id: match
+        if: steps.existing_pr.outputs.count == '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
+          MAX_COST_USD: ${{ inputs.max_cost_usd || vars.MATCHING_MAX_COST_USD || '5' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          node --experimental-strip-types tools/match-promises.ts \
+            --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
+            --summary-out tools/out/match-summary.json ${DRY_RUN:+"$DRY_RUN"}
+          if [ -z "$DRY_RUN" ]; then
+            node -e 'const s = require("./tools/out/match-summary.json");
+              console.log(`status=${s.status}`);
+              console.log(`remaining_usd=${Math.max(0, process.env.MAX_COST_USD - s.cost_usd)}`)' \
+              >> "$GITHUB_OUTPUT"
+          fi
+
+      # Runs on what the step above wrote, with what it left of the cap. Skipped when matching hit the
+      # cap: it then wrote nothing, and the next run goes on from the cache.
+      - name: Second-check the same pairs
+        id: check
+        if: steps.existing_pr.outputs.count == '0' && (inputs.dry_run || steps.match.outputs.status == 'complete')
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
+          MAX_COST_USD: ${{ steps.match.outputs.remaining_usd || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          node --experimental-strip-types tools/check-recurrences.ts \
+            --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
+            --summary-out tools/out/check-summary.json ${DRY_RUN:+"$DRY_RUN"} | tee tools/out/check.log
+          if [ -z "$DRY_RUN" ]; then
+            node -e 'console.log(`status=${require("./tools/out/check-summary.json").status}`)' \
+              >> "$GITHUB_OUTPUT"
+          fi
+        shell: bash
+
+      - name: Save answer caches
+        if: always() && steps.existing_pr.outputs.count == '0' && !inputs.dry_run
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/match-cache
+            tools/out/recurrence-cache
+          key: promise-matching-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Report a reached cap
+        if: steps.match.outputs.status == 'budget_exceeded' || steps.check.outputs.status == 'budget_exceeded'
+        run: echo "::warning::the cost cap was reached; no PR this run, the next one goes on from the cache"
+
+      - name: Format and find changes
+        id: diff
+        if: steps.check.outputs.status == 'complete'
+        run: |
+          pnpm fmt
+          if [ -n "$(git status --porcelain -- src/data tools/promise-match-record.json tools/promised-before-checks.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm build
+
+      - name: Format check
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm fmt:check
+
+      - name: Test
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm test
+
+      - name: Open PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          # .husky/post-checkout needs the `bd` binary, which this runner lacks.
+          HUSKY: "0"
+        run: |
+          BRANCH="data/promise-matching-$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -- src/data/promise-threads.json src/data/promised-before.json \
+            tools/promise-match-record.json tools/promised-before-checks.json
+          git commit -m "chore(data): match new and changed manifesto promises"
+          git push -u origin "$BRANCH"
+          {
+            echo "Automated run of \`promise-matching.yml\` (hemsida-gx7d.6). Review the new pairs before merging."
+            echo ""
+            echo '```'
+            cat tools/out/check.log
+            echo '```'
+          } | head -c 60000 > tools/out/pr-body.md
+          gh pr create --title "chore(data): match new and changed manifesto promises" \
+            --body-file tools/out/pr-body.md
