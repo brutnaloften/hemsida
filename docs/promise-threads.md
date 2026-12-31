@@ -63,12 +63,13 @@ A committed answer in `tools/promised-before-checks.json` stands while the text 
 ```sh
 node --experimental-strip-types tools/write-card-analysis.ts --dry-run          # cards without a current answer
 node --experimental-strip-types tools/write-card-analysis.ts --ids <id,...>     # write these
-node --experimental-strip-types tools/write-card-analysis.ts --stale-only       # rewrite changed ones
+node --experimental-strip-types tools/write-card-analysis.ts                    # all new and changed ones
+node --experimental-strip-types tools/write-card-analysis.ts --stale-only       # changed ones only
 ```
 
-The writer gets the promise, the earlier promises with their verdicts, reasoning and documents, the linked agreement points, other promises on the same subject, the parties' roles per term and passages from the government agreements of those terms (`tools/lib/card-analysis/`). It may also use its own knowledge of Swedish politics for context and reasons. A second call checks every sentence: quotes, figures, verdicts and "nämns inte" claims against the material and the agreements' full text, other claims from the model's own knowledge, rejected unless certain. A rejected text is rewritten once, then dropped. The writer may also answer that there is no conclusion to draw.
+Three calls per card. Sonnet names search strings (with synonyms) for the subject. Opus writes the card from the promise, the earlier promises with their verdicts, reasoning and documents, the linked agreement points, other promises on the same subject, the parties' roles per term and every passage a search of the government agreements of those terms finds. It states the conclusion before the text, and may use its own knowledge of Swedish politics for context and reasons. Sonnet (`--check-model`) checks every sentence: quotes, figures, verdicts and "nämns inte" claims against the material and the passages, other claims from its own knowledge, rejected unless certain. A rejected text is rewritten once. After that it is dropped if something in it is wrong or unclear, and kept if the only objection is a detail the point does not need. The writer may also answer that there is no conclusion to draw.
 
-The agreement text is read from `tools/out/<source-id>.txt` (`--docs-dir`), or with `--fetch-docs` from the source's PDF (pypdf). `tools/promised-before-analysis-record.json` holds each card's input hash and outcome, with the rejected sentences of a dropped one; a card is written again only when the hash changes (its data, or the prompts). The CI workflow runs with `--stale-only`, so it writes no card that has not been tried before.
+The agreement text is read from `tools/out/<source-id>.txt` (`--docs-dir`), or with `--fetch-docs` from the source's PDF (pypdf). `tools/promised-before-analysis-record.json` holds each card's input hash and outcome, with the rejected sentences of a dropped one. A card is written again only when the hash changes: the prompts, or the promise, its earlier wordings, their verdicts and documents, or the term records. A change to another party's promise on the subject does not rewrite it.
 
 ## Incremental matching
 
@@ -80,4 +81,4 @@ The second check judges each pair alone, so its answers can contradict each othe
 
 ## In CI
 
-`.github/workflows/promise-matching.yml` (weekly and `workflow_dispatch`, with a `dry_run` input) runs both tools, then `write-card-analysis.ts --stale-only`, with `--judge api --ci-api-billing` under one cap (the dispatch input, else the repository variable `MATCHING_MAX_COST_USD`, else 5 USD; the second step gets what the first left) and opens one PR of the result, on a `data/promise-matching-*` branch, after the quality gates. It is reviewed like any data PR; nothing merges by itself. A run that reaches the cap writes no data; its answers are kept in the Actions cache and the next run goes on from them. `--judge fake` runs both tools offline.
+`.github/workflows/promise-matching.yml` (weekly and `workflow_dispatch`, with a `dry_run` input) runs both tools, then `write-card-analysis.ts`, with `--judge api --ci-api-billing` under one cap (the dispatch input, else the repository variable `MATCHING_MAX_COST_USD`, else 5 USD; the second step gets what the first left) and opens one PR of the result, on a `data/promise-matching-*` branch, after the quality gates. It is reviewed like any data PR; nothing merges by itself. A run that reaches the cap writes no data; its answers are kept in the Actions cache and the next run goes on from them. `--judge fake` runs both tools offline.

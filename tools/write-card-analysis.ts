@@ -5,8 +5,9 @@
  *   node --experimental-strip-types tools/write-card-analysis.ts --ids <id,...>     these cards
  *   node --experimental-strip-types tools/write-card-analysis.ts --stale-only       rewrite changed ones
  *
- * One model call writes each card from the committed data and the government agreements, a second one
- * checks every sentence; a rejected text is rewritten once, checked again, or dropped. --judge claude
+ * A Sonnet call names search strings for the card's subject; one call (Opus) writes the card from the
+ * committed data and the passages of the government agreements the search finds, a second one (Sonnet,
+ * --check-model) checks every sentence; a rejected text is rewritten once, checked again, or dropped. --judge claude
  * (default) runs on the local subscription login and refuses ANTHROPIC_API_KEY; `api` is billed and
  * for CI only (--ci-api-billing); `fake` is offline. --max-cost (USD) caps what this run spends.
  * Cached in tools/out/card-analysis-cache and resumable. A card is written again only when its input
@@ -30,6 +31,8 @@ import {
   fakeAsk,
   parseCheck,
   parseDraft,
+  parseTerms,
+  termsRequest,
   writeRequest,
   type Draft,
   type Failure,
@@ -55,6 +58,7 @@ const { values: args } = parseArgs({
     judge: { type: 'string', default: 'claude' },
     'ci-api-billing': { type: 'boolean', default: false },
     model: { type: 'string' },
+    'check-model': { type: 'string' },
     concurrency: { type: 'string', default: '3' },
     'max-cost': { type: 'string', default: '10' },
     'docs-dir': { type: 'string' },
@@ -67,6 +71,8 @@ const root = resolve(args.root ?? resolve(dirname(fileURLToPath(import.meta.url)
 const judge = args.judge!;
 if (!['claude', 'api', 'fake'].includes(judge)) throw new Error(`unknown judge kind: ${judge}`);
 const model = args.model ?? (judge === 'api' ? 'claude-opus-5-5' : 'opus');
+const sonnet = judge === 'api' ? 'claude-sonnet-5-5' : 'sonnet';
+const checkModel = args['check-model'] ?? sonnet;
 const maxCostUsd = Number(args['max-cost']);
 if (!(maxCostUsd >= 0)) throw new Error('--max-cost must not be negative');
 
@@ -111,7 +117,7 @@ if (args['dry-run']) {
   process.exit(0);
 }
 
-if (judge === 'api') priceForModel(model);
+if (judge === 'api') [model, checkModel, sonnet].forEach(priceForModel);
 const meter = newMeter();
 const summary = (status: 'complete' | 'budget_exceeded' | 'failed', skipped: number) => {
   if (!args['summary-out']) return;
@@ -178,48 +184,60 @@ async function phase<C, T>(
 }
 
 type Card = (typeof cards)[number];
-type Written = Card & { draft: Draft };
 const done = new Map<string, { input: string; outcome: Outcome; draft?: Draft }>();
 const settle = (c: Card, outcome: Outcome, draft?: Draft) =>
   done.set(c.material.id, { input: c.input, outcome, draft });
 
+type Searched = Card & { search: string[] };
+
 /** Writes (or rewrites) and checks; returns what was rejected. */
 async function round(
-  items: (Card & { rejected?: { draft: Draft; failures: Failure[] } })[],
-): Promise<(Written & { failures: Failure[] })[]> {
+  items: (Searched & { rejected?: { draft: Draft; failures: Failure[] } })[],
+  last: boolean,
+): Promise<(Searched & { draft: Draft; failures: Failure[] })[]> {
   const drafts = await phase(
     items,
-    (c) => writeRequest(c.material, docs, model, c.rejected),
+    (c) => writeRequest(c.material, docs, c.search, model, c.rejected),
     (_c, output) => parseDraft(output),
   );
-  const written: Written[] = [];
+  const written: (Searched & { draft: Draft })[] = [];
   for (const [c, draft] of drafts) {
     if (draft.conclusion) written.push({ ...c, draft });
     else settle(c, { input: c.input, status: 'no_conclusion' });
   }
   const checked = await phase(
     written,
-    (c) => checkRequest(c.material, docs, c.draft, model),
+    (c) => checkRequest(c.material, docs, c.search, c.draft, checkModel),
     (c, output) => [
       ...deterministicFailures(c.material as CardMaterial, docs, c.draft),
       ...parseCheck(c.draft, output),
     ],
   );
   return checked.flatMap(([c, failures]) => {
-    if (failures.length) return [{ ...c, failures }];
+    // A rewrite that is true and clear is kept, whatever it could have left out.
+    if (last ? failures.some((f) => !f.style) : failures.length) return [{ ...c, failures }];
     settle(c, { input: c.input, status: 'written' }, c.draft);
     return [];
   });
 }
 
 try {
-  const rejected = await round(ready);
+  const searched = await phase(
+    ready,
+    (c) => termsRequest(c.material, sonnet),
+    (_c, output) => parseTerms(output),
+  );
+  const rejected = await round(
+    searched.map(([c, search]) => ({ ...c, search })),
+    false,
+  );
   for (const r of rejected) {
     console.log(`rewriting ${r.material.id}`);
     for (const f of r.failures) console.log(`  "${f.sentence}": ${f.reason}`);
   }
   const still = await round(
     rejected.map((r) => ({ ...r, rejected: { draft: r.draft, failures: r.failures } })),
+    true,
   );
   for (const r of still) {
     settle(r, { input: r.input, status: 'dropped', rejected: r.failures });

@@ -1,66 +1,843 @@
 {
+  "val2022-c-minska-den-administrativa-bordan-i-varden": {
+    "input": "73af259f876fe5e8",
+    "status": "written"
+  },
+  "val2022-c-rusta-civilforsvaret": {
+    "input": "72a9ff6db8da1172",
+    "status": "written"
+  },
+  "val2022-c-tillat-gardsforsaljning-av-alkohol": {
+    "input": "dc70b02c3d6a9fcb",
+    "status": "written"
+  },
+  "val2022-kd-fler-vardplatser": {
+    "input": "2d0af30cad1375ac",
+    "status": "written"
+  },
   "val2022-kd-infor-anonyma-vittnen": {
-    "input": "1f1a95fc7ab78a7b",
+    "input": "668835fa03b29bd0",
+    "status": "written"
+  },
+  "val2022-kd-staten-tar-over-sjukvarden": {
+    "input": "82eee6d50809285b",
+    "status": "written"
+  },
+  "val2022-l-asylratten-varnas-den-med-skal-ska-stanna": {
+    "input": "25123fc55eb2de03",
+    "status": "written"
+  },
+  "val2022-l-bygg-ut-utbildningar-med-hogst-kvalitet": {
+    "input": "43ff2f68ee1a0c33",
+    "status": "written"
+  },
+  "val2022-l-digital-valfrihetsreform-och-vardgaranti": {
+    "input": "83c1b681fb604a2c",
+    "status": "written"
+  },
+  "val2022-l-forstatliga-skolan": {
+    "input": "ee736b9a607ea421",
+    "status": "written"
+  },
+  "val2022-l-fri-hyressattning-i-nybyggda-hyresratter": {
+    "input": "a6a30b2aa8907517",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Tidöavtalet, överenskommelsen mellan regeringspartierna och SD, nämner inte hyressättning alls.",
+        "reason": "Absolute claim 'nämner inte alls' rests on a few search strings; passages are cut off and Tidö may touch rents or presumption rents. Not certain.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-l-korta-overklagandeprocesserna-i-byggande": {
+    "input": "1ea2ca84cc0fc6dc",
+    "status": "written"
+  },
+  "val2022-l-migrationspolitik-i-linje-med-andra-eu-lander": {
+    "input": "55a4b761ec8b4088",
+    "status": "written"
+  },
+  "val2022-l-obligatorisk-sprakforskola-nyanlanda": {
+    "input": "37a572ec0fae50b7",
+    "status": "written"
+  },
+  "val2022-l-regelverk-och-upphandlingar-som-oppnar-for-ideburna-aktorer": {
+    "input": "145412f58c7bfdfb",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Idéburna får redan förtur i vissa upphandlingar när L upprepar kravet",
+        "reason": "Reserved procurement means only registered organisations may compete, not 'förtur'; headline wording misleads about the rule.",
+        "style": false
+      },
+      {
+        "sentence": "Inför valet 2022 vill L att regelverk och upphandlingar oftare ska öppna för idéburna aktörer, men partiet säger inte vilka regler som ska ändras utöver de nya.",
+        "reason": "'utöver de nya' is unclear: which new rules? The manifest was written before they took effect, so the referent is ambiguous.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-l-skarpta-straffen-for-hedersrelaterade-brott": {
+    "input": "a2c889d9aa67328f",
+    "status": "written"
+  },
+  "val2022-l-starkt-hbtqi-kompetens-i-vard-skola-omsorg": {
+    "input": "f8b2b9d59cc131d4",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Liberalernas krav på hbtqi-kompetens kommer in i avtalet bara för skolan",
+        "reason": "Headline implies the hbtqi-competence demand gets in for school, but the agreement only has anti-harassment measures, not hbtqi-competence; overstated.",
+        "style": false
+      },
+      {
+        "sentence": "Liberalernas krav på mer hbtqi-kompetens i vård, skola och omsorg kommer bara in för skolan i Tidöavtalet, överenskommelsen mellan M, KD, L och SD som regeringen bygger på.",
+        "reason": "Says the demand comes in for school, but the agreement has no hbtqi-competence point, only measures against harassment; overstates the result.",
+        "style": false
+      },
+      {
+        "sentence": "I januariavtalet, överenskommelsen som L stödde S-regeringen med under förra mandatperioden, finns kravet inte med alls.",
+        "reason": "Januariavtalet belongs to 2018-2022, which is two terms back, not 'förra mandatperioden' (2022-2026); also L backed a S-MP government.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-l-sverige-deltar-fullt-ut-i-eus-brottsbekampning": {
+    "input": "7748231d8fb2b8b1",
     "status": "written"
   },
   "val2022-l-sverige-gar-med-i-nato": {
-    "input": "c9a302f6cd2f8b6e",
+    "input": "87520d5bee01d9b1",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Liberalernas Natokrav går igenom först när S byter linje",
+        "reason": "Headline implies L's demand only succeeded once S changed line; L had promised Nato in 2022 manifest, but 'Natokrav' and causal claim are misleading; L had pushed Nato earlier and S changed in 2022.",
+        "style": false
+      },
+      {
+        "sentence": "Sverige blir medlem i Nato, men det avgörande steget tar Socialdemokraterna.",
+        "reason": "'Det avgörande steget tar S' is misleading: the decisive steps were the government's application and the riksdag approval; also membership came in 2024, not stated as such. Overstates S's role.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-altruistiskt-surrogatmoderskap": {
+    "input": "4b69ae9e1a3ef7e2",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Moderaterna kräver i tre val i rad att altruistiskt surrogatmoderskap ska tillåtas, men kravet kommer inte närmare en lag.",
+        "reason": "'Tre val i rad' is wrong or unsupported: M promised in 2018, 2022 and 2026, so it holds, but 'kräver' misstates 2022 'verka för'. 'Kravet kommer inte närmare en lag' is asserted without knowing no law.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-bidragstak": {
+    "input": "c94c7bfee7e06968",
+    "status": "written"
+  },
+  "val2022-m-forbjuda-moralpoliser": {
+    "input": "2eb9ca9b7c47315a",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Något särskilt brott mot moralpoliser som begränsar flickors och kvinnors vardag blir det inte.",
+        "reason": "'Blir det inte' claims no such crime will ever come; material only shows none exists in the 2022 law, and the 2022 promise is expired, not shown dead.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-fordjupa-inre-marknaden": {
+    "input": "d48c6e16760f5719",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "I riksdagen syns kravet bara när EU-regler förs in i svensk lag, till exempel upphovsrätten på den digitala inre marknaden och den nya regleringen av marknader för kryptotillgångar.",
+        "reason": "'Syns kravet bara' overstates: the two bills are partial, and the copyright directive and crypto regulation are not shown to be the promise's doing; 'bara' is unsupported. Also NU6 is a 2022 committee report, plausible, but 'bara' claims too much.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-konsneutral-familjelagstiftning": {
+    "input": "b5f3e7d6d1fc114a",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Sedan 2022 är föräldraskapspresumtionen i föräldrabalken könsneutral, men begrepp som far och mor finns kvar och övrig familjelagstiftning ändras inte.",
+        "reason": "'Övrig familjelagstiftning ändras inte' is too strong: 2022 international parentage laws also changed; material only says the law didn't change other rules.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-kortare-handlaggning-vapenlicenser": {
+    "input": "bbd0fbb66501857f",
+    "status": "written"
+  },
+  "val2022-m-kvalificering-valfarden-nyanlanda": {
+    "input": "25d0d76bc661746d",
+    "status": "written"
+  },
+  "val2022-m-minska-ofrivilligt-deltidsarbete": {
+    "input": "e8235534037c5154",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Moderaterna lovar att minska det ofrivilliga deltidsarbetet, men medan partiet sitter i regeringen ökar deltidsarbetet i stället.",
+        "reason": "Says 'deltidsarbetet ökar' instead of involuntary part-time/undersysselsatta; the statistic measures underemployment, not part-time work overall, so this is misleading.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-nationellt-sakerhetsrad": {
+    "input": "6a6d9f465a25e87a",
+    "status": "written"
+  },
+  "val2022-m-renodla-polisens-uppdrag": {
+    "input": "6598bbdade3ce657",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Renodlingen av polisen stannar vid utredningarnas förslag",
+        "reason": "Headline claims renovation stops at proposals; material shows only proposals, but 'löpt ut' alone doesn't prove nothing else happened; also JuU3 partial exists. Conclusion overstated.",
+        "style": false
+      },
+      {
+        "sentence": "När M sitter i regeringen låter partiet utreda vilka uppgifter polisen kan lämna över till andra, och under mandatperioden når arbetet fram till två förslag.",
+        "reason": "Directive in Aug 2024 ordered an inquiry; 'two proposals' fits. But 'när M sitter i regeringen' is fine. Yet the second inquiry (SOU 2025:102) isn't clearly from the directive 2024:75; implies one process.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-m-resursfordelning-hogskolan-kvalitet-genomstromning": {
+    "input": "e3bfc51e55019e9e",
+    "status": "written"
+  },
+  "val2022-m-starka-armen-flygvapnet-marinen": {
+    "input": "c14c08e75fe00458",
+    "status": "written"
+  },
+  "val2022-m-starka-jordbruket-livsmedelsproduktion": {
+    "input": "43691741b7bb7ab2",
+    "status": "written"
+  },
+  "val2022-m-stoppa-bidrag-till-organisationer-demokratiska-varderingar": {
+    "input": "a2807630179caa68",
     "status": "written"
   },
   "val2022-m-stoppa-kompetensutvisningar": {
-    "input": "c4d611808f3602ac",
+    "input": "52d7e278b58990fd",
     "status": "written"
   },
-  "val2022-sd-sarskilt-hedersbrott": {
-    "input": "d35bafd407d4ac90",
+  "val2022-mp-fasa-ut-fossila-subventioner": {
+    "input": "0e9f9aa399fba67a",
     "status": "written"
   },
-  "val2022-v-nytt-pensionssystem": {
-    "input": "5bc934d841cfcd0c",
+  "val2022-mp-forbjud-burhallning-av-honor": {
+    "input": "56aacb63ec1f6295",
+    "status": "written"
+  },
+  "val2022-mp-forbjud-produkter-som-gar-sonder-i-fortid": {
+    "input": "f20724932e4ed311",
     "status": "dropped",
     "rejected": [
       {
-        "sentence": "Alla tre förändringarna gäller delar av det nuvarande systemet, medan V kräver ett nytt.",
-        "reason": "Calls a directive and an inquiry proposal 'förändringar', which overstates them. The verdict says only the surplus distribution is a change within the current system."
+        "sentence": "Januariavtalet nämner varken planerat åldrande, reparationer eller produkters livslängd och lovar i stället en utredning om produktpass, som ska visa vad en vara innehåller och hur den återvinns.",
+        "reason": "Claims agreement mentions no 'reparationer'; that word wasn't searched and the agreement has tax relief for rental and possibly repairs, passages cut off. Uncertain.",
+        "style": false
       }
     ]
   },
+  "val2022-mp-kortare-arbetstid": {
+    "input": "2e14d4572fbe74ee",
+    "status": "written"
+  },
+  "val2022-mp-kortare-handlaggningstider-for-arbetstillstand-och-asyl": {
+    "input": "8d35283c2b27e778",
+    "status": "written"
+  },
+  "val2022-mp-samtyckeskultur-och-likvardig-sex-och-samlevnadsundervisning": {
+    "input": "1096b8903a5152d6",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Januariavtalet gör sex och samlevnad till en obligatorisk del av lärarutbildningen men säger inget om vad eleverna ska få lära sig i skolan.",
+        "reason": "a disclaimer, or a remark about our documents, that a reader does not need"
+      }
+    ]
+  },
+  "val2022-mp-skatt-pa-kott-med-hog-antibiotikaanvandning": {
+    "input": "7748537892c30c40",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Under mandatperioden 2022–2026 blir det ingen skatt på kött från djurhållning med hög antibiotikaanvändning. Regeringen av M, KD och L skärper 2023 övervakningen av hur mycket antibiotika djur behandlas med. Lagändringarna ger regeringen rätt att senare begränsa användningen, men riksdagen beslutar inte om någon minskning.",
+        "reason": "the text names more than two years: a logbook"
+      }
+    ]
+  },
+  "val2022-s-fast-omsorgskontakt-i-hemtjansten": {
+    "input": "2ec13b5642c49881",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "S-regeringen har själv drivit igenom regeln, som också är en punkt i januariavtalet, överenskommelsen med C, L och MP som gör att S kan regera.",
+        "reason": "Januariavtalet ended in 2021 (C, L left); present 'gör att S kan regera' is misleading, and 'själv' ignores the shared agreement.",
+        "style": false
+      },
+      {
+        "sentence": "Medan S sitter i opposition gäller det steg som riksdagen tar 2026 inte hemtjänsten.",
+        "reason": "'Medan' links S being in opposition to the 2026 step with no real relation; clauses do not fit together.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-sd-forbjud-heltackande-slojor-i-offentliga-rummet": {
+    "input": "5f5dd2623452a85f",
+    "status": "written"
+  },
+  "val2022-sd-forsvaret-ska-kunna-bista-polisen": {
+    "input": "17d5d70571803c4c",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Kravet på militärt stöd till polisen leder till en utredning",
+        "reason": "'Leder till' claims SD's demand caused the inquiry; material shows no such link, and the agreement lacks it.",
+        "style": false
+      },
+      {
+        "sentence": "Utredaren ska lämna lagförslag, men underlaget visar inget beslut om nya befogenheter.",
+        "reason": "Saying no decision exists understates the outcome; Sweden I believe later legislated military support to police, so this is misleading.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-sd-gemensam-nordisk-gransbevakning": {
+    "input": "ac94d332d7e7d401",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Tidöavtalet nämner ändå varken Norden, Schengen eller Nordens yttre gräns.",
+        "reason": "Says Tidö mentions neither Norden, Schengen nor outer border; searches show 0 hits for those, but the passages shown are partial and 'yttre gräns' search could miss wording like 'EU:s yttre gränser'. 'ändå' is also a poor connector.",
+        "style": true
+      },
+      {
+        "sentence": "Även den här gången löper kravet ut med mandatperioden.",
+        "reason": "'Även den här gången' is vague; the 2018 verdict was expired without assessment, and 'löper ut' is not shown to mean nothing happened. Implies failure and 'kravet' is unclear.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-sd-hoj-hastighetsgransen-for-a-traktorer-till-45": {
+    "input": "4527bc250bbaaee8",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Efter valet 2026 hamnar SD i opposition och driver kravet därifrån.",
+        "reason": "Opposition role is right, but 'driver kravet därifrån' is unsupported: the 2026 manifesto was written before the election, and nothing shows SD pushes it in opposition.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-sd-infor-larlingsanstallningar": {
+    "input": "47e83f0bf26728d2",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Tidöavtalet nämner varken lärlingar, praktik eller någon ny anställningsform.",
+        "reason": "Says Tidö mentions no praktik, but passages mention arbetsplatsförlagd utbildningstid and arbetsplatsnära erfarenhet, which is practice in other wording. The absolute claim is misleading.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-sd-sarskilt-hedersbrott": {
+    "input": "b9cbac40e3a6a5de",
+    "status": "written"
+  },
+  "val2022-sd-satsa-pa-atgarder-som-minskar-utslappen-mest-per-krona": {
+    "input": "794d8adfe1a03d38",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "SD får in principen i Tidöavtalet och exemplet får mer pengar",
+        "reason": "Headline claims SD gets the principle in Tidöavtalet; the agreement has cost-effectiveness language, but the principle is not clearly SD's, and the verdict is 'weakened'. Conclusion is not carried.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-sd-snabbspar-for-aldre-patienter-pa-akuten": {
+    "input": "e89af38460546e78",
+    "status": "written"
+  },
+  "val2022-sd-stoppa-statligt-stod-till-extremistiska-organisationer": {
+    "input": "62fac10c3d8462dc",
+    "status": "written"
+  },
+  "val2022-v-kollektivavtal-vid-offentliga-upphandlingar": {
+    "input": "53c83f4d014de197",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Vänsterpartiet sitter i opposition båda mandatperioderna, och kravet på kollektivavtal vid offentlig upphandling kommer inte längre än till förslag och utredningar.",
+        "reason": "V was in opposition in both terms, fine. But 'kommer inte längre än till förslag och utredningar' overstates: verdict 'löpt ut' alone doesn't show nothing else happened; I can't be certain no law or rule existed (e.g. 2022 upphandling rules).",
+        "style": false
+      }
+    ]
+  },
+  "val2022-v-nytt-pensionssystem": {
+    "input": "33fb64eed3bf3496",
+    "status": "written"
+  },
+  "val2022-v-oka-bistandet": {
+    "input": "6cdcf2b9677b4fdd",
+    "status": "written"
+  },
+  "val2022-v-riv-upp-vardlandsavtalet-med-nato": {
+    "input": "29e34a12a0915b97",
+    "status": "written"
+  },
+  "val2022-v-skriv-under-karnvapenkonventionen": {
+    "input": "5a0c715fbe17f814",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Riksdagen har sagt nej till V:s krav redan under förra mandatperioden.",
+        "reason": "The riksdag decision (UU11, March 2022) fell in 2018-2022, but now 'förra mandatperioden' means 2022-2026, so time is wrong or ambiguous. Past event also needs present tense.",
+        "style": false
+      }
+    ]
+  },
+  "val2022-v-tandvardsforsakring-med-hogkostnadsskydd": {
+    "input": "fe015d848c06ca8e",
+    "status": "written"
+  },
+  "val2026-c-alla-ska-ha-en-fast-lakarkontakt-som-samordnar-varden": {
+    "input": "00517f9e5b8f67e3",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "C sitter i regeringen men avtalet säger inget om fast läkarkontakt",
+        "reason": "a disclaimer, or a remark about our documents, that a reader does not need"
+      },
+      {
+        "sentence": "C går in i regeringen med M, KD och L efter valet 2026, men regeringsavtalet mellan de fyra partierna nämner varken fast läkarkontakt eller primärvård.",
+        "reason": "Agreement signed 2026-11-27 by M, C, KD, L; zero hits for both terms. But 'nämner varken' repeats item 0, redundant; also 'efter valet' fine.",
+        "style": true
+      }
+    ]
+  },
+  "val2026-c-bygg-ut-robust-mobil-och-bredbandstackning": {
+    "input": "f88b6f269471ee7a",
+    "status": "written"
+  },
+  "val2026-c-driv-pa-for-hogre-klimatambitioner-i-eu": {
+    "input": "71a9a929c833bffa",
+    "status": "written"
+  },
+  "val2026-c-infor-en-konstitutionsdomstol": {
+    "input": "267280b2ce937596",
+    "status": "written"
+  },
+  "val2026-c-korta-koerna-till-barn-och-ungdomspsykiatrin": {
+    "input": "5fb050f68b8c0051",
+    "status": "written"
+  },
+  "val2026-c-lat-fler-eu-lander-dela-pa-ansvaret-for-manniskor-pa-flykt": {
+    "input": "435fbbf4e09cd58b",
+    "status": "written"
+  },
+  "val2026-c-lat-skolpengen-ta-hansyn-till-olika-behov-och-det-ansvar": {
+    "input": "96980a35c48d62fa",
+    "status": "written"
+  },
   "val2026-c-reformera-reglerna-kring-strandskydd": {
-    "input": "61c20fa6007c1d6b",
+    "input": "87254363b904bb00",
+    "status": "written"
+  },
+  "val2026-c-sexualbrott-mot-barn-ska-kunna-utredas-och-straffas-oavsett": {
+    "input": "f38f15eec63ef70b",
+    "status": "written"
+  },
+  "val2026-c-stoppa-kompetensutvisningarna": {
+    "input": "99deaefa44ee33d9",
+    "status": "written"
+  },
+  "val2026-kd-foraldrastodsprogram": {
+    "input": "118846c67c716d3e",
     "status": "written"
   },
   "val2026-kd-max-12-barn-smabarnsgrupper": {
-    "input": "fc9b3f833ef81665",
+    "input": "ea7cdcafda2b43db",
+    "status": "written"
+  },
+  "val2026-kd-nationellt-ansvar-for-varden": {
+    "input": "bc0359349024e576",
+    "status": "written"
+  },
+  "val2026-l-en-kraftfull-europeisk-polis-som-kan-utreda-brott": {
+    "input": "20c05fa2728bdb22",
+    "status": "written"
+  },
+  "val2026-l-fler-speciallarare": {
+    "input": "c1fc63abadbe4602",
     "status": "dropped",
     "rejected": [
       {
-        "sentence": "KD får in minskade barngrupper i avtalet men inget tak på tolv barn",
-        "reason": "Agreement point is joint M/C/KD/L; material does not show KD secured it. 'KD får in' implies causal influence unsupported by material."
+        "sentence": "Anslaget visar inte hur många nya speciallärare som har anställts.",
+        "reason": "a claim from how much we have linked (\"det enda\", \"finns bara en\"), a disclaimer, or obvious context"
+      },
+      {
+        "sentence": "Anslaget visar inte hur många nya speciallärare som har anställts.",
+        "reason": "Matches material: the appropriation shows money, not how many specialists were hired. But 'Anslaget' is used without introduction in the text (the earlier item says budget), so the referent is unclear.",
+        "style": true
       }
     ]
   },
+  "val2026-l-fler-spetsklasser": {
+    "input": "23a566c7c2f006a3",
+    "status": "written"
+  },
+  "val2026-l-forhandla-fram-frihandelsavtal-med-fler-lander-i-varlden": {
+    "input": "32ec608fbb41360a",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Regeringen lovar frihandel men inga nya frihandelsavtal",
+        "reason": "Headline says government promises no new FTAs; agreement says 'frihandel' but absence of FTAs is not a promise; also L, M, C all promised more FTAs, so 'inga nya' is misleading.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-l-gemensamt-eu-gransskydd-som-pa-sikt-tar-over-kontrollen-av": {
+    "input": "ca203d3434ce020c",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Liberalerna sitter i regeringen sedan 2022, men kravet på att EU ska ta över kontrollen av de yttre gränserna finns inte i Tidöavtalet, överenskommelsen mellan M, KD, L och SD.",
+        "reason": "L has been in government since Oct 2022; Tidöavtalet parties M, KD, L, SD correct. But 'kravet' absence: 0 hits for yttre gränser, though 'more hits not shown' for Tidö, so cut-off passages could contain it.",
+        "style": false
+      },
+      {
+        "sentence": "I dag ansvarar medlemsländerna själva för att kontrollera de yttre gränserna, och EU:s gränsbyrå Frontex stöttar dem.",
+        "reason": "Factual claim about current border control is true generally, but it is unsourced background and not needed; also Frontex has a standing corps. Mildly unneeded.",
+        "style": true
+      }
+    ]
+  },
+  "val2026-l-hoj-lararlonerna": {
+    "input": "1a25d8a5b246b132",
+    "status": "written"
+  },
+  "val2026-l-infor-behovsbostader-en-kvot-av-vanliga-lagenheter-som": {
+    "input": "15d05192e890052f",
+    "status": "written"
+  },
+  "val2026-l-infor-en-nationell-skolpeng": {
+    "input": "1b1f384c0a97fb9b",
+    "status": "written"
+  },
+  "val2026-l-infor-start-up-visum": {
+    "input": "f3ed02377e326697",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Genom januariavtalet, överenskommelsen som gör att S kan regera, får L 2022 igenom en del av kravet.",
+        "reason": "January agreement ran 2019 to 2021 and L left support in July 2021. The law came in 2022, so 'gör att S kan regera' and 'får L 2022 igenom' mislead on time and credit. MP was also in government.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-l-inratta-en-forfattningsdomstol-som-kan-stoppa-lagar-som": {
+    "input": "f0e178620d36e004",
+    "status": "written"
+  },
+  "val2026-l-korta-de-orimliga-vantetiderna-till-bup": {
+    "input": "6bc70876d9aa29d4",
+    "status": "written"
+  },
+  "val2026-l-lararen-bestammer-over-undervisningen-och-det-ska-skrivas": {
+    "input": "8fd28f1f6092f8a9",
+    "status": "written"
+  },
+  "val2026-l-mer-resurser-till-framgangsrika-forskare": {
+    "input": "d6872304804b959c",
+    "status": "written"
+  },
+  "val2026-l-rensa-i-sjukvardsbyrakratin": {
+    "input": "4812c172ef80f632",
+    "status": "written"
+  },
+  "val2026-l-satsa-pa-mer-solkraft-och-vindkraft": {
+    "input": "c15321ea07257540",
+    "status": "written"
+  },
+  "val2026-l-skydda-den-akademiska-friheten-i-grundlagen": {
+    "input": "7293b60e62d72b82",
+    "status": "written"
+  },
+  "val2026-l-slapp-fram-fler-bostader-genom-enklare-byggregler": {
+    "input": "02364d3da53f8dda",
+    "status": "written"
+  },
+  "val2026-l-stark-arbetet-mot-hedersfortryck-i-skolan": {
+    "input": "e675439c4ea6873e",
+    "status": "written"
+  },
+  "val2026-l-staten-ska-ta-over-ansvaret-for-personlig-assistans-sa-att": {
+    "input": "726830510e478553",
+    "status": "written"
+  },
+  "val2026-l-staten-ska-ta-over-ansvaret-for-skolan-fran-kommunerna": {
+    "input": "089cd914c7847caa",
+    "status": "written"
+  },
+  "val2026-l-tillat-altruistiskt-vardmoderskap": {
+    "input": "fd6e50c6a2c55d3d",
+    "status": "written"
+  },
   "val2026-l-tillat-fri-hyressattning-i-nyproduktion": {
-    "input": "05b00393054c61d9",
+    "input": "d600ef35c845625e",
+    "status": "written",
+    "note": "the text the owner approved (bead hemsida-gx7d.8), entered by hand"
+  },
+  "val2026-l-varna-public-service-bolagens-oberoende-i-grundlagen": {
+    "input": "8a4ec73bcc0ad14b",
+    "status": "written"
+  },
+  "val2026-m-asylrelaterad-migrationspolitik-pa-eus-miniminiva": {
+    "input": "e22ce182614da5ba",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "De reformerna kommer från Tidöavtalet, M:s överenskommelse med SD under förra mandatperioden.",
+        "reason": "Claims the reforms come from Tidöavtalet; the passage doesn't say which reforms. Unsupported inference, and the reforms cited are broader (incl. criminal policy). Likely misleading.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige": {
+    "input": "682aa07a5f86b075",
+    "status": "written"
+  },
+  "val2026-m-generosare-personaloptioner": {
+    "input": "0e37675ac54e5643",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Därför har kravet inte det stöd som det har haft tidigare.",
+        "reason": "Vague and unclear: 'kravet' and 'det stöd' is unclear; M's promise is a manifesto pledge, not a demand. Also a reasoning step not needed.",
+        "style": true
+      },
+      {
+        "sentence": "Både januariavtalet, som låter S regera med stöd av C och L, och Tidöavtalet, som M:s förra regering bygger på, lovar bättre villkor för personaloptioner.",
+        "reason": "Januariavtalet: S governs with MP, supported by C and L; text omits MP, and C/L support ended in 2021. 'Låter S regera' is misleading; Tidöavtalet 'M:s förra regering' fine.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-m-minska-regelbordan-for-foretagen": {
+    "input": "47f02719a3326b2f",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "M får in regelförenklingen i avtalet men lika allmänt som förut",
+        "reason": "Credits M alone, but C and L promised the same general thing (less red tape), so 'M får in' is misleading.",
+        "style": false
+      },
+      {
+        "sentence": "Moderaterna får in kravet på mindre regelbörda i avtalet för samarbetsregeringen, överenskommelsen som M, C, KD och L regerar på från 2026.",
+        "reason": "C and L made essentially the same general promise, so crediting M with getting it in is not allowed.",
+        "style": false
+      },
+      {
+        "sentence": "Avtalet är lika allmänt som M:s manifest och lovar bara att förenklingsagendan för företag ska accelereras.",
+        "reason": "'Lovar bara' is false: the agreement also says that onödig byråkrati and regelkrångel ska minskas and mentions regelförenklingar.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-m-obligatorisk-sprakforskola": {
+    "input": "11c36ac8d6d0516c",
+    "status": "written"
+  },
+  "val2026-m-prioritera-kvinnor-flickor-och-hbtqi": {
+    "input": "a58e3f1d5686c5c3",
+    "status": "written"
+  },
+  "val2026-m-sanka-skatten-for-den-som-arbetar-efter-pensionsaldern": {
+    "input": "40ab35b0d43a4018",
+    "status": "written"
+  },
+  "val2026-m-se-over-flyttskatterna": {
+    "input": "82f26987a719fe50",
+    "status": "written"
+  },
+  "val2026-m-slopa-mangdrabatten": {
+    "input": "7ffb8c6c3c9dabb7",
+    "status": "written"
+  },
+  "val2026-m-tillat-altruistiskt-surrogatmoderskap": {
+    "input": "b89c2b9cd2ec730f",
+    "status": "written"
+  },
+  "val2026-mp-bevara-starkt-strandskydd": {
+    "input": "be75af3312c35044",
+    "status": "written"
+  },
+  "val2026-mp-energieffektivisera-mer": {
+    "input": "6b58bea0ab0c0ff9",
+    "status": "written"
+  },
+  "val2026-mp-feministisk-utrikespolitik": {
+    "input": "f078449462222e5a",
     "status": "written"
   },
   "val2026-mp-fler-nattag": {
-    "input": "66ef1cf3ad6724c9",
+    "input": "63232ca8865cb1d0",
+    "status": "written"
+  },
+  "val2026-mp-korta-vardkoerna": {
+    "input": "9eda2e0e4ef8f524",
+    "status": "written"
+  },
+  "val2026-mp-slopa-karensavdraget": {
+    "input": "4481dcc60a333872",
+    "status": "written"
+  },
+  "val2026-mp-stoppa-barnvrakningar": {
+    "input": "93f35b897445b7ad",
     "status": "dropped",
     "rejected": [
       {
-        "sentence": "Miljöpartiet är i opposition och har bara riksdagen att driva frågan i.",
-        "reason": "The material does not support 'bara riksdagen'. Opposition parties have other channels too, so this is an unsupported overstatement and editorialising."
+        "sentence": "Liberalerna vill ändå att betydligt mer görs mot vräkningar av barnfamiljer och kan därför driva frågan inifrån regeringen.",
+        "reason": "'Därför kan driva frågan inifrån regeringen' is an inferred reason; L being in government doesn't follow from wanting more. Speculative, and 'ändå' sits oddly.",
+        "style": true
+      },
+      {
+        "sentence": "När MP satt i regeringen kom kravet inte med i januariavtalet, överenskommelsen från 2019 som gör att S och MP kan regera.",
+        "reason": "January agreement was between S, C, L, MP, not just S and MP; 'gör att S och MP kan regera' is misleading. Also MP's 2018 promise was 'inga barn ska vräkas'.",
+        "style": false
       }
     ]
   },
+  "val2026-mp-stoppa-plagsamma-djurforsok": {
+    "input": "c1944a5d603e5b21",
+    "status": "written"
+  },
+  "val2026-s-en-behovsstyrd-arbetsmarknadsprovning-for-arbetskraftsinvand": {
+    "input": "b10d51fddd4a6e13",
+    "status": "written"
+  },
+  "val2026-s-ett-gemensamt-skolval-i-stallet-for-separata-koer": {
+    "input": "9455655ea6c6d55d",
+    "status": "written"
+  },
+  "val2026-s-grundlagsskydda-public-service": {
+    "input": "faf151e34d108db5",
+    "status": "written"
+  },
   "val2026-s-inga-religiosa-friskolor": {
-    "input": "5050418b36037f12",
+    "input": "c7e732459273b433",
+    "status": "written"
+  },
+  "val2026-s-kortare-koer-till-bup": {
+    "input": "ea2e85b8b006afb7",
     "status": "dropped",
     "rejected": [
       {
-        "sentence": "När S regerar med MP och stöd av C och L blir förbudet i januariavtalet ett etableringsstopp för nya konfessionella friskolor och bättre kontroll av de befintliga. Etableringsstoppet skjuter regeringen upp, och riksdagen beslutar 2022 i stället om tillståndskrav och demokrativillkor för skolorna medan ett förbud avslås. I opposition nöjer sig S sedan med att vilja förbjuda nya religiösa friskolor, men nu kräver partiet åter att inga ska finnas. Avtalet bakom regeringen som M, C, KD och L bildar 2026 nämner inte religiösa friskolor.",
-        "reason": "hand review: says the prohibition is already in januariavtalet, and that S is in opposition when it narrows the demand in the 2022 manifesto, when S still governed"
+        "sentence": "Regeringen delar kravet på kortare BUP-köer men skriver det allmänt",
+        "reason": "Agreement never mentions BUP or shorter queues; 'delar kravet' is not carried by the material, which shows only general psychiatry and youth mental health points.",
+        "style": false
+      },
+      {
+        "sentence": "M, C och KD går till val på samma krav på kortare köer till barn- och ungdomspsykiatrin (BUP), och de tre partierna regerar nu tillsammans med L.",
+        "reason": "KD promised sharper vårdgaranti rules, not the same demand for shorter BUP queues; so 'samma krav' is wrong for KD.",
+        "style": false
       }
     ]
+  },
+  "val2026-s-nej-till-marknadshyror": {
+    "input": "f0982138729b312c",
+    "status": "written"
+  },
+  "val2026-s-oka-inbetalningarna-till-pensionssystemet": {
+    "input": "a3903691f6b54ef8",
+    "status": "written"
+  },
+  "val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids": {
+    "input": "de6685dfed1dfac8",
+    "status": "written"
+  },
+  "val2026-sd-a-traktorer-45-kilometer-i-timmen": {
+    "input": "4cbcd151eb36ddb1",
+    "status": "written"
+  },
+  "val2026-sd-dra-ned-pa-bistandet": {
+    "input": "4d6bddda6f590612",
+    "status": "written"
+  },
+  "val2026-sd-nationellt-tiggeriforbud": {
+    "input": "995d5727a09d2bac",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "SD får in ett nationellt tiggeriförbud i Tidöavtalet, överenskommelsen som gör att SD stöder regeringen med M, KD och L.",
+        "reason": "Tidöavtalet only says a ban is to be investigated, not introduced; and M also promised a national ban in 2018, so crediting SD with getting it in is wrong.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-sd-stark-nordiskt-forsvarssamarbete": {
+    "input": "569f4bf2168bb680",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Det nordiska försvarssamarbetet nämner avtalet inte, och SD står nu i opposition.",
+        "reason": "Repeats headline claim; redundant with item 0. SD in opposition is correct.",
+        "style": true
+      },
+      {
+        "sentence": "Under förra mandatperioden, när SD stöder regeringen, går kravet delvis igenom.",
+        "reason": "'Kravet' is wrong for a manifesto promise, and 'när SD stöder regeringen' is the earlier term; the 2022 promise came from the earlier platform. The 'delvis igenom' claim overstates, since the verdict is Löpt ut and the agreement did not address it.",
+        "style": false
+      }
+    ]
+  },
+  "val2026-sd-statligt-huvudmannaskap-for-skolan": {
+    "input": "d258f7ffb087e1a7",
+    "status": "written"
+  },
+  "val2026-v-full-sysselsattning": {
+    "input": "457a58f76c4055d8",
+    "status": "written"
+  },
+  "val2026-v-satsa-pa-avhopparstod": {
+    "input": "fce07138196a2504",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Från förra mandatperioden finns bara en utredning att bygga vidare på.",
+        "reason": "a claim from how much we have linked (\"det enda\", \"finns bara en\"), a disclaimer, or obvious context"
+      },
+      {
+        "sentence": "Från förra mandatperioden finns bara en utredning att bygga vidare på.",
+        "reason": "'Bara en utredning' is a sweeping claim; material shows only one directive but not that nothing else exists or the inquiry's status.",
+        "style": true
+      },
+      {
+        "sentence": "Regeringen med M, KD och L tillsätter den 2025, och utredaren ska bland annat ta ställning till om kommunernas ansvar för stöd till avhoppare ska skrivas in i socialtjänstlagen.",
+        "reason": "Facts match Dir. 2025:53, but 'tillsätter den 2025' is awkward, with 'den' ambiguous against a date; should name the date or month.",
+        "style": true
+      }
+    ]
+  },
+  "val2026-v-starka-socialtjansten": {
+    "input": "b353ec3b8c41fd70",
+    "status": "written"
+  },
+  "val2026-v-staten-tar-ansvar-for-bostadsbristen": {
+    "input": "0c1db3853d5760f5",
+    "status": "written"
   }
 }

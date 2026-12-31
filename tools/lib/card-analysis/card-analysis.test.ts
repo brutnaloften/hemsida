@@ -30,14 +30,15 @@ describe('card material', () => {
     ]);
   });
 
-  it('gives the writer passages and hit counts, and the checker the full text', () => {
-    expect(passages('Ett. Om hyror. Tre. Fyra. Fem.', ['hyror', 'skola'])).toBe(
+  it('gives writer and checker the passages a search of the whole agreement finds', () => {
+    expect(passages('Ett. Om hyror. Tre. Fyra. Fem.', ['hyror', 'skola'], 100)).toBe(
       'Hits in the whole document: hyror: 1, skola: 0\n[...] Ett. Om hyror. Tre.',
     );
-    expect(writeRequest(material, docs, 'm').prompt).toContain('Hits in the whole document');
-    const absent = draft('Avtalet nämner inte hyrorna.');
-    expect(checkRequest(material, docs, absent, 'm').prompt).toContain('tidoavtalet: full text');
-    expect(checkRequest(material, docs, draft('A.'), 'm').prompt).not.toContain('full text');
+    expect(passages('Om hyror. Ja.', ['hyror'], 5)).toContain('[more hits not shown]');
+    const search = ['presumtionshyra'];
+    const write = writeRequest(material, docs, search, 'm').prompt;
+    const check = checkRequest(material, docs, search, draft('A.'), 'm').prompt;
+    for (const prompt of [write, check]) expect(prompt).toContain('presumtionshyra: 0');
   });
 });
 
@@ -68,9 +69,14 @@ describe('checks without a model', () => {
   it('numbers the headline and each sentence, and needs an answer for every one', () => {
     const d = draft('L lovar det. Lagen dröjer.');
     expect(sentences(d)).toEqual(['L når en bit på vägen', 'L lovar det.', 'Lagen dröjer.']);
-    const ok = (n: number, value = true) => ({ n, reason: 'r', ok: value });
+    const ok = (n: number, value = true) => ({
+      n,
+      reason: 'r',
+      ok: value,
+      kind: value ? 'none' : 'style',
+    });
     expect(parseCheck(d, { items: [ok(0), ok(1, false), ok(2)] })).toEqual([
-      { sentence: 'L lovar det.', reason: 'r' },
+      { sentence: 'L lovar det.', reason: 'r', style: true },
     ]);
     expect(() => parseCheck(d, { items: [ok(0), ok(1)] })).toThrow('no answer for item 2');
   });

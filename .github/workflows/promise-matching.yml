@@ -1,8 +1,8 @@
 name: Promise matching
 
 # Matches new and changed manifesto promises across election years and second-checks the `same`
-# pairs behind the "Lovat förut" card (hemsida-gx7d.6; docs/promise-threads.md, "In CI") and rewrites
-# the card texts whose input has changed (hemsida-gx7d.8), with the
+# pairs behind the "Lovat förut" card (hemsida-gx7d.6; docs/promise-threads.md, "In CI") and writes
+# the card texts that are new or whose input has changed (hemsida-gx7d.8), with the
 # billed Messages API (`--ci-api-billing`) under one cost cap, and opens ONE PR of the result. A run
 # with nothing new makes no model call and opens nothing. The PR is reviewed like any data PR; nothing
 # here merges.
@@ -136,9 +136,8 @@ jobs:
           "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
           echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
 
-      # --stale-only: rewrites the texts whose input changed and writes none for the other cards,
-      # until the writing guidelines are settled (hemsida-gx7d.8).
-      - name: Rewrite changed card texts
+      # Writes the texts of new cards and rewrites those whose input changed (hemsida-gx7d.8).
+      - name: Write card texts
         id: texts
         if: steps.existing_pr.outputs.count == '0' && (inputs.dry_run || steps.check.outputs.status == 'complete')
         env:
@@ -147,7 +146,7 @@ jobs:
           MAX_COST_USD: ${{ steps.check.outputs.remaining_usd || '0' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
-          node --experimental-strip-types tools/write-card-analysis.ts --stale-only --fetch-docs \
+          node --experimental-strip-types tools/write-card-analysis.ts --fetch-docs \
             --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
             --summary-out tools/out/texts-summary.json ${DRY_RUN:+"$DRY_RUN"} | tee tools/out/texts.log
           if [ -z "$DRY_RUN" ]; then
@@ -172,7 +171,7 @@ jobs:
 
       - name: Report a reached cap in the card texts
         if: steps.texts.outputs.status == 'budget_exceeded'
-        run: echo "::warning::the cost cap was reached; no card text rewritten this run, the next one goes on from the cache"
+        run: echo "::warning::the cost cap was reached; no card text written this run, the next one goes on from the cache"
 
       - name: Format and find changes
         id: diff

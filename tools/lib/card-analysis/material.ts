@@ -102,6 +102,17 @@ function evidenceLine(data: Data, e: PromiseRecord['evidence'][number]): string 
   return `- ${e.date} ${e.designation} "${e.title}" (${e.relevance})${e.note ? `. ${e.note}` : ''}${votes}`;
 }
 
+/** A party's role when it wrote its manifesto: the one at the end of the term before. */
+function roleWhenWritten(data: Data, p: PromiseRecord): string {
+  const before = data.terms.find((t) => t.id.slice(-4) === p.term.slice(0, 4));
+  if (!before || data.sources.get(p.source.id)?.kind !== 'manifesto') return '';
+  const roles = p.parties.map((party) => {
+    const role = (before.role_changes ?? []).findLast((c) => c.party === party)?.role;
+    return `${party} was ${ROLE[role ?? before.roles[party] ?? ''] ?? 'in an unknown role'}`;
+  });
+  return `Written before the ${p.term.slice(0, 4)} election, when ${roles.join(', ')} (not the role below)`;
+}
+
 function promiseBlock(data: Data, p: PromiseRecord): string {
   const source = data.sources.get(p.source.id);
   const roles = p.parties
@@ -109,7 +120,8 @@ function promiseBlock(data: Data, p: PromiseRecord): string {
     .join(', ');
   return [
     `### ${p.title} (term ${p.term}; ${p.parties.join(', ')}; ${source?.shortTitle ?? source?.title ?? p.source.id})`,
-    `Roles at the start of the term: ${roles}`,
+    roleWhenWritten(data, p),
+    `Roles in the term, after the election: ${roles}`,
     `Summary: ${p.description}`,
     p.source.quote ? `Verbatim: ${p.source.quote}` : '',
     `Verdict: ${VERDICT_LABELS[p.verdict.value]}${p.verdict.reasoning ? `. ${p.verdict.reasoning}` : ''}`,
@@ -121,10 +133,17 @@ function promiseBlock(data: Data, p: PromiseRecord): string {
 
 export interface CardMaterial {
   id: string;
-  /** Everything from the committed data: hashed, so a change rewrites the card. */
+  /** What the writer and the checker read of the committed data. */
   record: string;
-  /** Words to look for in the agreements. */
+  /**
+   * The record less the other promises on the subject: hashed, so a change rewrites the card. A new
+   * verdict on a related promise does not, or one pipeline run would rewrite a large part of them.
+   */
+  core: string;
+  /** The card's keywords, searched for in the agreements. */
   terms: string[];
+  /** The promise and its earlier wordings, for the call that names more search strings. */
+  subject: string;
   /** Ids of the agreements whose full text the card needs. */
   agreements: string[];
 }
@@ -163,25 +182,30 @@ export function cardMaterial(data: Data, id: string): CardMaterial {
     ].join('\n');
   const section = (title: string, list: PromiseRecord[]) =>
     list.length ? `## ${title}\n${list.map((p) => promiseBlock(data, p)).join('\n\n')}` : '';
-  const record = [
-    section('THE PROMISE (the page the text is on)', [card]),
-    section('THE SAME COMMITMENT EARLIER (listed under the text, behind a fold)', earlier),
-    section('AGREEMENT POINTS LINKED FROM THESE', linked),
-    section('OTHER PROMISES ON THE SAME SUBJECT', related),
-    `## TERMS AND ROLES\n${terms.map(termBlock).join('\n\n')}`,
-  ]
-    .filter(Boolean)
-    .join('\n\n');
+  const render = (others: PromiseRecord[]) =>
+    [
+      section('THE PROMISE (the page the text is on)', [card]),
+      section('THE SAME COMMITMENT EARLIER (listed under the text, behind a fold)', earlier),
+      section('AGREEMENT POINTS LINKED FROM THESE', linked),
+      section('OTHER PROMISES ON THE SAME SUBJECT', others),
+      `## TERMS AND ROLES\n${terms.map(termBlock).join('\n\n')}`,
+    ]
+      .filter(Boolean)
+      .join('\n\n');
   return {
     id,
-    record,
+    record: render(related),
+    core: render([]),
     terms: [...new Set(own.flatMap(keywordsOf))],
     agreements,
+    subject: own
+      .map((p) => `${p.title}. ${p.description}${p.source.quote ? ` "${p.source.quote}"` : ''}`)
+      .join('\n'),
   };
 }
 
 /** Sentences of `text` around each hit of `words`, with the number of hits per word. */
-export function passages(text: string, words: string[], maxChars = 3500): string {
+export function passages(text: string, words: string[], maxChars: number): string {
   const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?]) /);
   const lower = sentences.map((s) => s.toLowerCase());
   const counts = words.map((w) => `${w}: ${lower.join(' ').split(w).length - 1}`);
@@ -194,7 +218,10 @@ export function passages(text: string, words: string[], maxChars = 3500): string
   for (const i of [...keep].sort((a, b) => a - b)) {
     if (i < 0 || i >= sentences.length) continue;
     const next = `${i === last + 1 ? ' ' : '\n[...] '}${sentences[i]}`;
-    if (out.length + next.length > maxChars) break;
+    if (out.length + next.length > maxChars) {
+      out += '\n[more hits not shown]';
+      break;
+    }
     out += next;
     last = i;
   }

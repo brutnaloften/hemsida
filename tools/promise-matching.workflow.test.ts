@@ -22,7 +22,7 @@ describe('promise-matching.yml', () => {
     expect(model.map((s) => s.name)).toEqual([
       'Match promises',
       'Second-check the same pairs',
-      'Rewrite changed card texts',
+      'Write card texts',
     ]);
     for (const step of model) {
       expect(step.run).toContain('--judge api --ci-api-billing --max-cost "$MAX_COST_USD"');
@@ -32,7 +32,5 @@ describe('promise-matching.yml', () => {
     // Each later step gets what the one before left of the cap.
     expect(model[1]!.env!['MAX_COST_USD']).toContain('steps.match.outputs.remaining_usd');
     expect(model[2]!.env!['MAX_COST_USD']).toContain('steps.check.outputs.remaining_usd');
-    // No new card texts from CI yet.
-    expect(model[2]!.run).toContain('--stale-only');
   });
 });
