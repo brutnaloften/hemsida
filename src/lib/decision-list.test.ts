@@ -113,22 +113,24 @@ describe('decisionRow', () => {
 describe('list texts', () => {
   it('is true for every count', () => {
     expect(listCountSentence({ total: 1, withPromises: 0 })).toBe(
-      'Ärendet har inget kopplat löfte.',
+      'Beslutet har inget kopplat löfte.',
     );
-    expect(listCountSentence({ total: 1, withPromises: 1 })).toBe('Ärendet rör minst ett löfte.');
+    expect(listCountSentence({ total: 1, withPromises: 1 })).toBe('Beslutet rör minst ett löfte.');
     expect(listCountSentence({ total: 8, withPromises: 0 })).toBe(
-      'Inget av de 8 ärendena har ett kopplat löfte.',
+      'Inget av de 8 besluten har ett kopplat löfte.',
     );
     expect(listCountSentence({ total: 8, withPromises: 1 })).toBe(
-      'Ett av 8 ärenden rör minst ett löfte.',
+      'Ett av 8 beslut rör minst ett löfte.',
     );
     expect(listCountSentence({ total: 8, withPromises: 3 })).toBe(
-      'Av 8 ärenden rör 3 minst ett löfte.',
+      'Av 8 beslut rör 3 minst ett löfte.',
     );
     expect(listDescription('2018–2022', { total: 0, withPromises: 0 })).toBe(
-      'Här finns inga beslut för mandatperioden 2018–2022.',
+      'Vi har inte lagt in besluten från mandatperioden 2018–2022 ännu.',
     );
-    expect(listDescription('2026–2030', { total: 8, withPromises: 0 })).not.toContain('löften');
+    expect(listDescription('2026–2030', { total: 8, withPromises: 0 })).toBe(
+      'Se vad riksdagen beslutar 2026–2030 och hur partierna röstar.',
+    );
     expect(promiseCountLabel(0)).toBe('Inget kopplat löfte');
     expect(promiseCountLabel(1)).toBe('1 löfte');
     expect(promiseCountLabel(2)).toBe('2 löften');

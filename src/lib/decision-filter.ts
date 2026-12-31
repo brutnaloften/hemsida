@@ -150,7 +150,9 @@ export function searchRows(
   haystack: readonly string[],
   f: DecisionFilters,
 ): DecisionRowData[] {
-  const words = f.q.toLocaleLowerCase('sv').split(/\s+/).filter(Boolean);
+  // "Bet. 2022/23:KrU2" and "prop. 2022/23:1" are how the site writes the designations.
+  const q = f.q.toLocaleLowerCase('sv').replace(/^\s*(bet|prop)\./, '');
+  const words = q.split(/\s+/).filter(Boolean);
   const found = rows.filter(
     (r, i) => words.every((w) => haystack[i]!.includes(w)) && matchesFilters(r, f),
   );

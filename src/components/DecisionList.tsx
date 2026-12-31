@@ -171,7 +171,7 @@ export default function DecisionList({
           onSelect={(promises) => update({ promises })}
           options={[
             { value: '', label: `Alla ${num(total)}` },
-            { value: 'med', label: `Med löften ${num(withPromises)}` },
+            { value: 'med', label: `Med kopplat löfte ${num(withPromises)}` },
             { value: 'utan', label: `Utan kopplat löfte ${num(total - withPromises)}` },
           ]}
         />

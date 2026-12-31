@@ -71,6 +71,8 @@ describe('searchRows', () => {
     expect(ids({ q: 'skärpta STRAFF' })).toEqual(['a']);
     expect(ids({ q: '2024/25:28' })).toEqual(['c']);
     expect(ids({ q: '2022/23:b' })).toEqual(['b']);
+    expect(ids({ q: 'Bet. 2022/23:b' })).toEqual(['b']);
+    expect(ids({ q: 'prop.2024/25:28' })).toEqual(['c']);
   });
 
   it('does not match a row only through its committee name', () => {

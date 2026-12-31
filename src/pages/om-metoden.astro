@@ -183,20 +183,20 @@ const stages = [
         Under Beslut finns ärenden som riksdagen avgör under {decisionTerms.length === 1 ? "mandatperioden" : "mandatperioderna"}{" "}
         {joinSwedish(decisionTerms.map(termYears))}. Varje ärende har ett betänkande från ett utskott
         och en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
-        riksdagens öppna data, och lagarna från registret över svensk författningssamling. Ingen AI-modell skriver
-        de uppgifterna. Vi hämtar nya beslut varje vecka.
+        riksdagens öppna data. Lagarna hämtar vi från registret över svensk författningssamling. Vi
+        hämtar nya beslut varje vecka.
       </p>
       <p>
-        Ett kopplat löfte betyder att något av löftets belägg är ärendets betänkande, eller en lag som
-        bara det beslutet tar upp. En proposition räknas också när riksdagen säger ja till den, bara
-        ett betänkande behandlar den och den inte är budgetpropositionen. Det är en AI-modell (Claude)
-        som väljer beläggen. Ett beslut kan gå i löftets riktning eller motverka löftet.
+        Ett löfte är kopplat till ett beslut när ärendets betänkande finns bland löftets belägg, eller
+        en lag som inte hör till något annat beslut. Löftet är också kopplat när belägget är en
+        proposition som riksdagen säger ja till och som inget annat betänkande behandlar.
+        Budgetpropositionen räknas inte. Ett beslut kan gå i löftets riktning eller motverka löftet.
       </p>
       <p>
         Omröstningen som visas först gäller den första punkten i betänkandet där riksdagen antar eller
-        avslår ett förslag eller en lag. Har ärendet ingen sådan punkt, beslutar riksdagen den utan
-        omröstning eller saknas rösterna i riksdagens öppna data, visar vi ingen omröstning överst.
-        Omröstningar om andra punkter står längre ned på beslutets sida. {YES_MEANS}
+        avslår ett förslag eller en lag. Vi visar ingen omröstning överst om ärendet saknar en sådan
+        punkt, om riksdagen avgör punkten utan omröstning eller om rösterna saknas i riksdagens öppna
+        data. Omröstningar om andra punkter står längre ned på beslutets sida. {YES_MEANS}
       </p>
       <p>
         I listan betyder &quot;Partierna röstar olika&quot; att partierna inte röstar lika i minst en

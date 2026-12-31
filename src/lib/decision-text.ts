@@ -357,9 +357,10 @@ export const termYears = (term: string) => term.replace('-', '–');
 export const LIST_TITLE = 'Beslut i riksdagen';
 
 export const LIST_INTRO =
-  'Här finns ärenden som riksdagen avgör under mandatperioden, med vad riksdagen beslutar och hur partierna röstar när det blir omröstning.';
+  'Här ser du vad riksdagen beslutar under mandatperioden och hur partierna röstar när det blir omröstning.';
 
-export const noDecisions = (years: string) => `Här finns inga beslut för mandatperioden ${years}.`;
+export const noDecisions = (years: string) =>
+  `Vi har inte lagt in besluten från mandatperioden ${years} ännu.`;
 
 const num = (n: number) => n.toLocaleString('sv-SE');
 
@@ -372,11 +373,13 @@ export function listCountSentence({
   withPromises: number;
 }): string {
   if (total === 1) {
-    return withPromises === 0 ? 'Ärendet har inget kopplat löfte.' : 'Ärendet rör minst ett löfte.';
+    return withPromises === 0
+      ? 'Beslutet har inget kopplat löfte.'
+      : 'Beslutet rör minst ett löfte.';
   }
-  if (withPromises === 0) return `Inget av de ${num(total)} ärendena har ett kopplat löfte.`;
-  if (withPromises === 1) return `Ett av ${num(total)} ärenden rör minst ett löfte.`;
-  return `Av ${num(total)} ärenden rör ${num(withPromises)} minst ett löfte.`;
+  if (withPromises === 0) return `Inget av de ${num(total)} besluten har ett kopplat löfte.`;
+  if (withPromises === 1) return `Ett av ${num(total)} beslut rör minst ett löfte.`;
+  return `Av ${num(total)} beslut rör ${num(withPromises)} minst ett löfte.`;
 }
 
 export function listDescription(
@@ -384,8 +387,11 @@ export function listDescription(
   { total, withPromises }: { total: number; withPromises: number },
 ): string {
   if (total === 0) return noDecisions(years);
-  const promises = withPromises > 0 ? ' och vilka löften besluten rör' : '';
-  return `Se vad riksdagen beslutar ${years}, hur partierna röstar${promises}.`;
+  const votes =
+    withPromises > 0
+      ? ', hur partierna röstar och vilka löften besluten rör'
+      : ' och hur partierna röstar';
+  return `Se vad riksdagen beslutar ${years}${votes}.`;
 }
 
 export function promiseCountLabel(n: number): string {
