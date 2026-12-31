@@ -344,13 +344,13 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
           analysis && (
             <a
               href={`${base}${analysisPath(promise.id)}`}
-              class="mt-4 flex min-h-11 items-center justify-between gap-3 border-2 border-foreground p-4 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="mt-4 flex min-h-11 items-center justify-between gap-3 border-2 border-analysis p-4 hover:bg-analysis-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span class="min-w-0">
-                <span class="block font-semibold">Analys av löftet</span>
+                <span class="block font-semibold text-analysis">Djupare analys av löftet</span>
                 <span class="block text-sm text-muted-foreground">{linkCardSummary(analysis)}</span>
               </span>
-              <span aria-hidden="true" class="text-xl">&rarr;</span>
+              <span aria-hidden="true" class="text-xl text-analysis">&rarr;</span>
             </a>
           )
         }
