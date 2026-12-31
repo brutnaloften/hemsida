@@ -57,13 +57,57 @@ describe('answers', () => {
 
   it('separates not decided from an answer the data lacks', () => {
     expect(page.commonAnswer(withYrkanden([null]), decisions)).toBe('missing');
-    expect(page.commonAnswer(withYrkanden([null], '2099/00:X1'), decisions)).toBe('pending');
-    expect(page.commonAnswer(withYrkanden([null], null), decisions)).toBe('pending');
+    const during = '2026-09-30';
+    expect(page.commonAnswer(withYrkanden([null], '2099/00:X1'), decisions, during)).toBe(
+      'pending',
+    );
+    expect(page.commonAnswer(withYrkanden([null], null), decisions, during)).toBe('pending');
     const m = withYrkanden(['Avslag', null], null);
-    expect(page.answerSentence(m, decisions)).toBe(
+    expect(page.answerSentence(m, decisions, during)).toBe(
       'Riksdagen avslår ett yrkande. Ett yrkande är inte avgjort',
     );
   });
+});
+
+it('calls no yrkande undecided in a finished term', () => {
+  for (const report of [null, '2099/00:X1']) {
+    expect(page.commonAnswer(withYrkanden([null], report), decisions, '2026-10-01')).toBe(
+      'missing',
+    );
+  }
+});
+
+describe('a point that handles part of a yrkande', () => {
+  const motion = (id: string) => motions.find((m) => m.id === id)!;
+
+  it('says so over the table', () => {
+    const [table] = page.motionTables(page.groupYrkanden(motion('2022-23-182'), decisions));
+    expect(page.tableCaption(table!)).toBe(
+      'Yrkande 1 · punkt 3, Infrastruktur för cykling · gäller en del av yrkandet',
+    );
+  });
+
+  it('says so over every such table', () => {
+    for (const m of motions) {
+      const groups = page.groupYrkanden(m, decisions);
+      const part = groups.some((g) => g.votes.some((v) => v.motion && v.ref.part));
+      const said = page
+        .motionTables(groups)
+        .some((t) => page.tableCaption(t).includes('gäller en del av'));
+      expect(said, m.id).toBe(part);
+    }
+  });
+});
+
+it('explains a rejected yrkande beside a vote the committee loses', () => {
+  const groups = page.groupYrkanden(
+    motions.find((m) => m.id === '2022-23-1233')!,
+    decisions,
+  );
+  const group = groups.find((g) => g.yrkanden.some((y) => y.number === '4'))!;
+  expect(page.lostPointNote(group.votes[0]!, group.answer, group.yrkanden.length)).toBe(
+    'Riksdagen går emot utskottet och säger ja till en reservation från Socialdemokraterna. Yrkandena avslås även med den.',
+  );
 });
 
 it('writes yrkande numbers as runs', () => {

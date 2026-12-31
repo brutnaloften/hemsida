@@ -15,11 +15,11 @@ import * as decisionText from '@/lib/decision-text';
 import * as text from '@/lib/motion-page';
 import { partyName } from '@/lib/promise-labels';
 import { suggestPromiseUrl } from '@/lib/promise-page';
-import { partyRoleAt } from '@/lib/role-changes';
+import { roleHistoryText } from '@/lib/role-changes';
 import { breadcrumbLd, SITE_NAME, truncate } from '@/lib/seo';
 import { siteBase } from '@/lib/site-base';
 import { getTerms } from '@/lib/term-data';
-import { ROLE_LABELS, termPagePath } from '@/lib/terms';
+import { partyRole, ROLE_LABELS, termPagePath } from '@/lib/terms';
 import { promisePath } from '@/lib/timeline';
 import { webSubmissions } from '@/lib/web-submission-site';
 import { COMMITTEE_NAMES } from '@/schema/promise';
@@ -72,7 +72,9 @@ const reports = new Map(entries);
 const decisions = entries.map(([, d]) => d);
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const own = text.motionParties(m);
-const role = own.length === 1 && term ? partyRoleAt(term, own[0]!, m.filed) : undefined;
+// The role over the term, not on the day of filing: a motion can precede the government.
+const startRole = own.length === 1 && term ? partyRole(term, own[0]!) : undefined;
+const role = startRole && (roleHistoryText(term!, own[0]!) ?? ROLE_LABELS[startRole]);
 const heading = text.motionHeading(m);
 const answer = text.commonAnswer(m, reports);
 const sentence = text.answerSentence(m, reports);
@@ -82,7 +84,7 @@ const single =
     ? decisions[0]
     : undefined;
 // "den <date>" can only follow a sentence about answers that are all given.
-const decided = m.yrkanden.every((y) => !['pending', 'missing'].includes(text.answerOf(y, reports)));
+const decided = m.yrkanden.every((y) => !['pending', 'missing'].includes(text.answerOf(y, reports, m.term)));
 const groups = text.groupYrkanden(m, reports);
 const votes = groups.flatMap((g) => g.votes);
 const [table, ...moreTables] = text.motionTables(groups);
@@ -93,8 +95,6 @@ const submitHref = webSubmissions.enabled ? `${base}skicka-in/` : suggestPromise
 const full = `${heading.title} (${designation})`;
 const branded = `${full} – ${SITE_NAME}`;
 const headers = { yes: text.MOTION_VOTE_LABELS.yes, no: text.MOTION_VOTE_LABELS.no };
-const caption = (t: text.MotionTable) =>
-  `${text.yrkandeLabel(t.numbers)} · punkt ${t.point.punkt}, ${t.point.rubrik}`;
 const h2 = 'font-serif text-2xl font-semibold';
 const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 const step = 'relative pb-7 pl-6 last:pb-0';
@@ -152,7 +152,7 @@ const sourceLinks = decisions.map((d) => ({
           <p class="[overflow-wrap:anywhere]">
             {sentence}{single ? (
               <>
-                {!decided ? '. Beslutet: ' : ` den ${decisionText.longDate(single.date)}, i beslutet `}<a href={`${base}beslut/${single.id}/`} class="underline underline-offset-2">{single.title}</a>.
+                {!decided ? '. Beslutet: ' : ` den ${decisionText.longDate(single.date)}, i beslutet `}<a href={`${base}beslut/${single.id}/`} class="underline underline-offset-2">{single.title}</a>{single.title.endsWith('.') ? '' : '.'}
               </>
             ) : (
               `${decided && decisions.length > 1 ? text.inDecisions(decisions.length) : ''}.`
@@ -181,7 +181,7 @@ const sourceLinks = decisions.map((d) => ({
                   <p>
                     <span class="result-tag" data-tone={text.ANSWERS[g.answer].tone}>{text.ANSWERS[g.answer].label}</span>
                   </p>
-                  <YrkandeVotes votes={g.votes} parties={parties} count={g.yrkanden.length} />
+                  <YrkandeVotes votes={g.votes} parties={parties} count={g.yrkanden.length} answer={g.answer} />
                 </div>
               </li>
             ))}
@@ -235,12 +235,12 @@ const sourceLinks = decisions.map((d) => ({
         {table && (
           <section class="mt-10" aria-labelledby="roster">
             <h2 id="roster" class={h2}>{text.SECTION_TITLES.votes}</h2>
-            <VoteTable point={table.point} vote={table.vote} parties={parties} caption={caption(table)} headers={headers} />
+            <VoteTable point={table.point} vote={table.vote} parties={parties} caption={text.tableCaption(table)} headers={headers} />
             {moreTables.length > 0 && (
               <details class="mt-4 border-t border-border">
                 <summary class="min-h-11 cursor-pointer py-3 text-sm font-medium">{text.moreTablesSummary(moreTables.length)}</summary>
                 {moreTables.map((t) => (
-                  <VoteTable point={t.point} vote={t.vote} parties={parties} caption={caption(t)} headers={headers} />
+                  <VoteTable point={t.point} vote={t.vote} parties={parties} caption={text.tableCaption(t)} headers={headers} />
                 ))}
               </details>
             )}
@@ -299,8 +299,8 @@ const sourceLinks = decisions.map((d) => ({
             )}
             {role && (
               <>
-                <dt class="text-muted-foreground">Roll</dt>
-                <dd>{ROLE_LABELS[role]}</dd>
+                <dt class="text-muted-foreground">Roll i perioden</dt>
+                <dd>{role}</dd>
               </>
             )}
             <dt class="text-muted-foreground">Period</dt>

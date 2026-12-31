@@ -4,7 +4,7 @@ import type { RiksdagEvidence } from '@/schema/promise';
 import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
 import type { Motion, Yrkande, YrkandePoint } from '@/schema/motion';
 import type { LinkedPromiseData } from '@/lib/decision-page';
-import { countWord, joinNames } from '@/lib/decision-text';
+import { countWord, joinNames, winnerNote } from '@/lib/decision-text';
 import { motionVote } from '@/lib/motion-vote';
 import { partyName } from '@/lib/promise-labels';
 
@@ -38,11 +38,21 @@ export const ANSWERS: Record<Answer, { label: string; tone: 'yes' | 'no' | 'mixe
     missing: { label: 'Svar saknas', tone: 'neutral' },
   };
 
+const todayDate = () => new Date().toISOString().slice(0, 10);
+
+/** A term's last Riksdag business is in September of its end year, as in `termHasEnded` in tools. */
+const termEnded = (term: string, today: string) => today >= `${term.split('-')[1]}-10-01`;
+
 /**
- * The chamber's answer. Without one, a yrkande whose betänkande is decided lacks it in the data;
- * any other one is not decided.
+ * The chamber's answer. Without one, it is missing from the data when the betänkande is decided or
+ * the term is over; else the yrkande is not decided yet.
  */
-export function answerOf(y: Yrkande, decisions: DecisionsByReport): Answer {
+export function answerOf(
+  y: Yrkande,
+  decisions: DecisionsByReport,
+  term: string,
+  today = todayDate(),
+): Answer {
   switch (y.chamber) {
     case 'Avslag':
       return 'rejected';
@@ -52,15 +62,21 @@ export function answerOf(y: Yrkande, decisions: DecisionsByReport): Answer {
     case 'BifallDelvis':
       return 'partly';
     case null:
-      return reportsOf(y).some((r) => decisions.has(r)) ? 'missing' : 'pending';
+      return termEnded(term, today) || reportsOf(y).some((r) => decisions.has(r))
+        ? 'missing'
+        : 'pending';
     default:
       return 'missing';
   }
 }
 
 /** The one answer every yrkande has, or null when they differ. */
-export function commonAnswer(m: Motion, decisions: DecisionsByReport): Answer | null {
-  const answers = new Set(m.yrkanden.map((y) => answerOf(y, decisions)));
+export function commonAnswer(
+  m: Motion,
+  decisions: DecisionsByReport,
+  today = todayDate(),
+): Answer | null {
+  const answers = new Set(m.yrkanden.map((y) => answerOf(y, decisions, m.term, today)));
   return answers.size === 1 ? [...answers][0]! : null;
 }
 
@@ -73,9 +89,13 @@ const allOf = (n: number) =>
  * What the Riksdag does with the yrkanden, without the full stop: the page may add the date and
  * the decision after it. One answer for all, or each answer with its count.
  */
-export function answerSentence(m: Motion, decisions: DecisionsByReport): string {
+export function answerSentence(
+  m: Motion,
+  decisions: DecisionsByReport,
+  today = todayDate(),
+): string {
   const n = m.yrkanden.length;
-  switch (commonAnswer(m, decisions)) {
+  switch (commonAnswer(m, decisions, today)) {
     case 'rejected':
       return `Riksdagen avslår ${allOf(n)}`;
     case 'adopted':
@@ -87,7 +107,8 @@ export function answerSentence(m: Motion, decisions: DecisionsByReport): string 
     case 'missing':
       return `Riksdagens öppna data visar inget svar på ${n === 1 ? 'yrkandet' : 'yrkandena'}`;
   }
-  const count = (a: Answer) => m.yrkanden.filter((y) => answerOf(y, decisions) === a).length;
+  const count = (a: Answer) =>
+    m.yrkanden.filter((y) => answerOf(y, decisions, m.term, today) === a).length;
   const said = (
     [
       ['rejected', (c: number) => `avslår ${yrkanden(c)}`],
@@ -141,10 +162,14 @@ export interface YrkandeGroup {
 }
 
 /** Yrkanden that follow each other and share the answer and the points, so also the votes. */
-export function groupYrkanden(m: Motion, decisions: DecisionsByReport): YrkandeGroup[] {
+export function groupYrkanden(
+  m: Motion,
+  decisions: DecisionsByReport,
+  today = todayDate(),
+): YrkandeGroup[] {
   const groups: (YrkandeGroup & { key: string })[] = [];
   for (const y of m.yrkanden) {
-    const answer = answerOf(y, decisions);
+    const answer = answerOf(y, decisions, m.term, today);
     const key = JSON.stringify([answer, y.report, y.points ?? null]);
     const last = groups.at(-1);
     if (last?.key === key) last.yrkanden.push(y);
@@ -173,6 +198,8 @@ export interface MotionTable {
   point: DecisionPoint;
   vote: Tally;
   numbers: string[];
+  /** Those of `numbers` of which the point handles only a part. */
+  partNumbers: string[];
 }
 
 /** One table per vote seen from the motion's side; the one on the most yrkanden first. */
@@ -184,15 +211,52 @@ export function motionTables(groups: readonly YrkandeGroup[]): MotionTable[] {
       const key = `${v.decision.id} ${v.point.punkt} ${v.ref.support}`;
       let table = tables.get(key);
       if (!table) {
-        table = { decision: v.decision, point: v.point, vote: v.motion, numbers: [] };
+        table = {
+          decision: v.decision,
+          point: v.point,
+          vote: v.motion,
+          numbers: [],
+          partNumbers: [],
+        };
         tables.set(key, table);
       }
-      table.numbers.push(...g.yrkanden.map((y) => y.number));
+      const numbers = g.yrkanden.map((y) => y.number);
+      table.numbers.push(...numbers);
+      if (v.ref.part) table.partNumbers.push(...numbers);
     }
   }
   const list = [...tables.values()];
   const most = list.reduce((a, b) => (b.numbers.length > a.numbers.length ? b : a), list[0]!);
   return list.length === 0 ? [] : [most, ...list.filter((t) => t !== most)];
+}
+
+export function tableCaption({ numbers, partNumbers, point }: MotionTable): string {
+  const caption = `${yrkandeLabel(numbers)} · punkt ${point.punkt}, ${point.rubrik}`;
+  if (partNumbers.length === 0) return caption;
+  const part =
+    numbers.length === 1
+      ? PART_NOTE
+      : `gäller en del av ${yrkandeLabel(partNumbers).toLowerCase()}`;
+  return `${caption} · ${part}`;
+}
+
+/**
+ * Why a yrkande is rejected although the committee's proposal loses the vote on the point: the
+ * winner is another counter-proposal. Said only beside a vote that is not for or against the yrkande.
+ */
+export function lostPointNote(
+  { point, motion }: Pick<YrkandeVote, 'point' | 'motion'>,
+  answer: Answer,
+  count: number,
+): string | undefined {
+  if (motion || !point.vote || point.winner === 'committee') return undefined;
+  const from = point.vote.against.map(partyName);
+  const said =
+    point.winner === 'reservation'
+      ? `Riksdagen går emot utskottet och säger ja till en reservation${from.length > 0 ? ` från ${joinNames(from)}` : ''}.`
+      : winnerNote(point);
+  if (answer !== 'rejected') return said;
+  return `${said} ${count === 1 ? 'Yrkandet' : 'Yrkandena'} avslås även med den.`;
 }
 
 /** What is said of a vote that cannot be shown as for or against the yrkande, or of no vote. */
@@ -249,10 +313,14 @@ export const KIND_LABELS: Record<Motion['kind'], string> = {
 export const answersShort = (answers: string) =>
   answers.replace(/^Proposition /, 'Prop. ').replace(/^Skrivelse /, 'Skr. ');
 
-export function metaDescription(m: Motion, decisions: DecisionsByReport): string {
+export function metaDescription(
+  m: Motion,
+  decisions: DecisionsByReport,
+  today = todayDate(),
+): string {
   const names = motionParties(m).map(partyName);
   const from = names.length > 0 ? ` från ${joinNames(names)}` : '';
-  return `${answerSentence(m, decisions)}. Motion ${m.rm}:${m.number}${from}.`;
+  return `${answerSentence(m, decisions, today)}. Motion ${m.rm}:${m.number}${from}.`;
 }
 
 // --- linked promises ----------------------------------------------------------------------------

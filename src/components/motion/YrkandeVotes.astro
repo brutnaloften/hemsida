@@ -13,8 +13,9 @@ interface Props {
   parties: PartyRef[];
   /** How many yrkanden the votes are about. */
   count: number;
+  answer: text.Answer;
 }
-const { votes, parties, count } = Astro.props;
+const { votes, parties, count, answer } = Astro.props;
 // With several points, each line names its own.
 const several = votes.length > 1;
 ---
@@ -29,11 +30,13 @@ const several = votes.length > 1;
     ].filter(Boolean);
     if (!v.motion) {
       const said = text.pointVoteText(v);
+      const lost = text.lostPointNote(v, answer, count);
       return (
         said && (
-          <p class="text-sm text-muted-foreground">
-            {[said.charAt(0).toUpperCase() + said.slice(1), ...notes].join(' · ')}
-          </p>
+          <div class="space-y-1 text-sm text-muted-foreground">
+            <p>{[said.charAt(0).toUpperCase() + said.slice(1), ...notes].join(' · ')}</p>
+            {lost && <p>{lost}</p>}
+          </div>
         )
       );
     }
