@@ -14,9 +14,9 @@ export const SECTION_TITLES = {
   counter: 'Motförslag',
   motions: 'Motioner',
   path: 'Från förslag till lag',
-  pathNoLaw: 'Så går ärendet till',
+  pathNoLaw: 'Från förslag till beslut',
   about: 'Om beslutet',
-  sources: 'Källor hos riksdagen',
+  sources: 'Källor',
   suggest: 'Föreslå ett löfte',
 } as const;
 
@@ -41,7 +41,7 @@ const RESULTS: Record<Decision['outcome'], { label: string; tone: ResultTone }> 
   rejected: { label: 'Riksdagen säger nej', tone: 'no' },
   partly: { label: 'Riksdagen säger ja till en del', tone: 'mixed' },
   motions_rejected: { label: 'Riksdagen säger nej till motionerna', tone: 'no' },
-  motions_supported: { label: 'Riksdagen ger stöd åt motionsförslag', tone: 'yes' },
+  motions_supported: { label: 'Riksdagen säger ja till förslag i motioner', tone: 'yes' },
   filed: { label: 'Riksdagen avslutar ärendet', tone: 'neutral' },
   other: { label: 'Riksdagen avgör ärendet', tone: 'neutral' },
 };
@@ -87,7 +87,7 @@ export function joinNames(names: readonly string[]): string {
 export function mainPointNote(d: Decision, point: DecisionPoint | undefined): string {
   if (!point) {
     const voted = d.points.filter((p) => p.method === 'vote').length;
-    if (voted > 0) return 'Riksdagen röstar om delar av ärendet. Rösterna finns längre ned.';
+    if (voted > 0) return 'Partiernas röster i ärendet finns längre ned.';
     return d.points.every((p) => p.method === 'acclamation')
       ? 'Riksdagen beslutar utan omröstning.'
       : 'Riksdagens öppna data visar ingen omröstning.';
@@ -116,7 +116,7 @@ const fallsShort = (point: DecisionPoint) =>
 export function winnerNote(point: DecisionPoint | undefined, hasLaws = false): string | undefined {
   if (point && fallsShort(point)) {
     const rest = hasLaws ? ' Andra delar av ärendet blir lag.' : '';
-    return `Fler röstar ja än nej, men det räcker inte här. Utskottets förslag i punkt ${point.punkt} kräver en särskild majoritet och går inte igenom.${rest}`;
+    return `Fler röstar ja än nej, men det räcker inte här. Utskottets förslag i punkt ${point.punkt} kräver en särskild majoritet och går inte igenom den här gången.${rest}`;
   }
   switch (point?.winner) {
     case 'reservation':
@@ -135,7 +135,7 @@ export function winnerNote(point: DecisionPoint | undefined, hasLaws = false): s
 }
 
 export const VILANDE_NOTE =
-  'Grundlagsändringen är vilande. Riksdagen måste besluta en gång till efter nästa val.';
+  'Riksdagen antar grundlagsändringen som vilande. Den börjar gälla först om riksdagen säger ja en gång till efter ett riksdagsval.';
 
 /** One sentence about a vote that is not the main one. */
 export function otherVoteSentence(point: DecisionPoint): string {
@@ -155,7 +155,8 @@ export function otherVoteSentence(point: DecisionPoint): string {
       : abstain <= 12
         ? ` ${capitalize(countWord(abstain))} ${members} avstår.`
         : ` Dessutom avstår ${abstain} ${members}.`;
-  const reasoning = vote.about === 'reasoning' ? 'Om motiveringen: ' : '';
+  const reasoning = vote.about === 'reasoning' ? 'Omröstningen gäller motiveringen. ' : '';
+  const counts = `Av ledamöterna röstar ${yes} ja till utskottets förslag och ${no} nej.`;
   let text: string;
   switch (point.winner) {
     case 'committee':
@@ -165,13 +166,13 @@ export function otherVoteSentence(point: DecisionPoint): string {
       text = `Reservationen${from} vinner över utskottets förslag med ${no} röster mot ${yes}.`;
       break;
     case 'other':
-      text = `Ett annat förslag vinner över utskottets. Ja till utskottets förslag: ${yes}, nej: ${no}.`;
+      text = `Ett annat förslag vinner över utskottets. ${counts}`;
       break;
     case 'rejected':
-      text = `Utskottets förslag faller. Ja: ${yes}, nej: ${no}.`;
+      text = `Utskottets förslag faller. ${counts}`;
       break;
     default:
-      text = `Ja: ${yes}, nej: ${no}. Vilket förslag som vinner framgår inte av riksdagens öppna data.`;
+      text = `${counts} Vilket förslag som vinner framgår inte av riksdagens öppna data.`;
   }
   return `${reasoning}${text}${abstained}`;
 }
@@ -187,7 +188,7 @@ export function moreVotesSummary(n: number, hasMain: boolean): string {
 export function followUpIntro(parties: readonly string[], count: number): string {
   const noun = count === 1 ? 'följdmotion' : 'följdmotioner';
   const from = parties.length > 0 ? ` från ${joinNames(parties.map(partyName))}` : '';
-  return `Utskottet behandlar ${countWord(count)} ${noun}${from}.`;
+  return `Utskottet behandlar ${countWord(count)} ${noun}${from}. En följdmotion är ett svar på ett förslag från till exempel regeringen.`;
 }
 
 export function otherMotionsNote(count: number, hasFollowUps: boolean): string {
@@ -242,10 +243,12 @@ export function decisionStep(d: Decision, point: DecisionPoint | undefined): str
 
 /** Said above the tally when a yes in the vote is not a yes to what the result line says. */
 export function tallyNote(d: Decision, point: DecisionPoint): string | undefined {
-  if (point.vote?.about === 'reasoning') {
-    return 'Siffrorna gäller en omröstning om motiveringen, inte om själva beslutet.';
-  }
-  if (d.outcome === 'rejected' && point.winner === 'committee') {
+  // A vote on the reasoning is said by `mainPointNote`, under the tally.
+  if (
+    point.vote?.about === 'decision' &&
+    d.outcome === 'rejected' &&
+    point.winner === 'committee'
+  ) {
     return 'Utskottet föreslår nej, så ett ja i omröstningen är ett nej till förslaget.';
   }
   return undefined;
@@ -269,8 +272,25 @@ export function longDate(iso: string): string {
   }).format(new Date(`${iso}T00:00:00Z`));
 }
 
-export function metaDescription(d: Decision, point: DecisionPoint | undefined): string {
-  return `${decisionStep(d, point)}. Se hur partierna röstar om ”${d.title}” och vilka löften beslutet rör.`;
+/** The result and then what the page shows: the party votes, the linked promises, both or neither. */
+export function metaDescription(
+  d: Decision,
+  point: DecisionPoint | undefined,
+  hasPromises: boolean,
+): string {
+  const hasVotes = d.points.some((p) => p.vote);
+  const title = `”${d.title}”`;
+  const shows = hasVotes
+    ? `Se hur partierna röstar om ${title}${hasPromises ? ' och vilka löften beslutet rör' : ''}.`
+    : hasPromises
+      ? `Se vilka löften beslutet om ${title} rör.`
+      : `Beslutet gäller ${title}.`;
+  return `${decisionStep(d, point)}. ${shows}`;
+}
+
+/** The summary line that opens the list of a decision's many laws among the sources. */
+export function moreLawsSummary(firstSfs: string, total: number): string {
+  return `SFS ${firstSfs} och ${total - 1} lagar till`;
 }
 
 // --- the Riksdag's own summary ------------------------------------------------------------------

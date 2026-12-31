@@ -4,6 +4,7 @@ import { DECISION_OUTCOMES, type Decision, type DecisionPoint } from '@/schema/d
 import {
   decisionStep,
   mainPointNote,
+  metaDescription,
   moreVotesSummary,
   otherVoteSentence,
   quotedSummary,
@@ -43,7 +44,7 @@ describe('result line', () => {
   });
 
   it('says which points are voted on when no point decides a proposal', () => {
-    expect(mainPointNote(mju5, undefined)).toContain('Rösterna finns längre ned');
+    expect(mainPointNote(mju5, undefined)).toBe('Partiernas röster i ärendet finns längre ned.');
   });
 
   it('says when a reservation wins', () => {
@@ -67,7 +68,8 @@ describe('tallies', () => {
     const point = main(sku22);
     expect(point.vote!.about).toBe('reasoning');
     expect(decisionStep(sku22, point)).toBe('Riksdagen säger ja');
-    expect(tallyNote(sku22, point)).toContain('motiveringen');
+    expect(tallyNote(sku22, point)).toBeUndefined();
+    expect(mainPointNote(sku22, point)).toContain('motiveringen');
     expect(tableCaption(point)).toContain(', motiveringen.');
   });
 
@@ -89,10 +91,32 @@ describe('tallies', () => {
   });
 });
 
+describe('metaDescription', () => {
+  const withVotes = mju5;
+  const without = { ...mju5, points: mju5.points.map((p) => ({ ...p, vote: undefined })) };
+  const title = `”${mju5.title}”`;
+
+  it.each([
+    [withVotes, true, `Se hur partierna röstar om ${title} och vilka löften beslutet rör.`],
+    [withVotes, false, `Se hur partierna röstar om ${title}.`],
+    [without, true, `Se vilka löften beslutet om ${title} rör.`],
+    [without, false, `Beslutet gäller ${title}.`],
+  ])('promises only what the page shows (%#)', (d, promises, second) => {
+    expect(metaDescription(d, undefined, promises)).toBe(`Riksdagen säger ja. ${second}`);
+  });
+});
+
 describe('other votes', () => {
   it('names the counter-proposal and the abstentions', () => {
     expect(otherVoteSentence(mju5.points[1]!)).toBe(
       'Utskottets förslag vinner över motförslaget från Socialdemokraterna med 183 röster mot 92. Dessutom avstår 20 ledamöter.',
+    );
+  });
+
+  it('says the counts in a sentence when no side can be named', () => {
+    const point = { ...mju5.points[0]!, winner: 'other' as const };
+    expect(otherVoteSentence(point)).toBe(
+      'Ett annat förslag vinner över utskottets. Av ledamöterna röstar 148 ja till utskottets förslag och 147 nej.',
     );
   });
 

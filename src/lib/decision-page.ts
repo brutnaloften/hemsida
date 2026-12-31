@@ -246,7 +246,7 @@ export function proposedBy(d: Decision): string {
 }
 
 export function decisionType(d: Decision): string {
-  if (d.laws.length > 0) return 'Lagändring';
+  if (d.laws.length > 0) return 'Lag';
   const first = d.proposals[0]?.kind;
   if (first === 'proposition') return 'Proposition';
   if (first === 'skrivelse') return 'Skrivelse';

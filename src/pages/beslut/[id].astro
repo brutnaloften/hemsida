@@ -84,7 +84,7 @@ const meta = 'text-sm text-muted-foreground';
 
 <Layout
   title={branded.length <= 65 ? branded : `${d.title} (${designation})`}
-  description={truncate(text.metaDescription(d, main), 155)}
+  description={truncate(text.metaDescription(d, main, promiseCount > 0), 155)}
   term={d.term}
   jsonLd={[breadcrumbLd([[d.title, path]], Astro.site!)]}
 >
@@ -326,7 +326,7 @@ const meta = 'text-sm text-muted-foreground';
             {d.laws.length > 3 ? (
               <li>
                 <details>
-                  <summary class="min-h-11 cursor-pointer py-3">{sfsRange(d.laws.slice(0, 1))} och fler lagar</summary>
+                  <summary class="min-h-11 cursor-pointer py-3">{text.moreLawsSummary(d.laws[0]!.sfs, d.laws.length)}</summary>
                   <ul class="space-y-1">
                     {d.laws.map((l) => <li><ExtLink href={lawUrl(l.sfs)}>SFS {l.sfs}</ExtLink></li>)}
                   </ul>
