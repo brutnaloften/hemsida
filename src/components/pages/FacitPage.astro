@@ -34,8 +34,8 @@ const path = (kind: Parameters<typeof termPagePath>[0], param?: string) =>
 const num = (n: number) => n.toLocaleString('sv-SE');
 const title = `${model.ended ? 'Facit' : 'Läget hittills'} ${term}`;
 const lead = model.ended
-  ? 'Mandatperioden är slut. Här ser du vad som hände med partiernas vallöften, enligt riksdagens dokument.'
-  : 'Mandatperioden pågår. Här ser du hur långt partiernas vallöften har kommit hittills. Siffrorna ändras när nya dokument kommer in.';
+  ? 'Här ser du vad som hände med partiernas vallöften, enligt riksdagens dokument.'
+  : 'Här ser du hur långt partiernas vallöften har kommit hittills. Siffrorna ändras när nya dokument kommer in.';
 ---
 
 <Layout

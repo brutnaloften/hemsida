@@ -199,7 +199,7 @@ describe('shares and share text', () => {
       'Moderaterna hade 1 vallöfte under mandatperioden 2022-2026: 1 uppfyllt. Bedömningarna är gjorda av en AI-modell eller efter fasta regler och inte granskade av en människa. Källa: Brutna Löften, 21 december 2026.',
     );
     expect(shareText({ ...base, ended: false })).toContain(
-      'Mandatperioden pågår, så siffrorna kan fortfarande ändras.',
+      'Siffrorna ändras när nya dokument kommer in.',
     );
   });
 });

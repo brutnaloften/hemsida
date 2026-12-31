@@ -188,8 +188,7 @@ export function outcomeGroups(
   const whenAny = (verdict: VerdictValue, extra?: Omit<OutcomeRow, 'verdict' | 'n'>) =>
     counts[verdict] > 0 ? [row(verdict, extra)] : [];
   const expiredRow = row('expired', {
-    explanation:
-      'Mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det säger inte att löftet har svikits.',
+    explanation: 'Mandatperioden tog slut utan att löftet fick en avgörande bedömning.',
     sub: [
       {
         label: 'varav med riksdagsdokument som talar för löftet, men utan beslutad lag',
@@ -198,7 +197,7 @@ export function outcomeGroups(
       { label: 'varav utan kopplade riksdagsdokument', n: expired.withoutDocuments },
     ],
     subNote:
-      'Att inga dokument är kopplade betyder inte säkert att inget gjordes. Vissa löften gäller sådant som inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.',
+      'Vissa löften gäller sådant som inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.',
   });
   const groups: OutcomeGroup[] = [
     { heading: 'Genomfört', rows: [row('fulfilled'), row('partially_fulfilled')] },
@@ -236,7 +235,7 @@ export function outcomeGroups(
       heading: 'Återstår',
       rows: [
         ...whenAny('unassessed', {
-          explanation: 'Löftet har inte bedömts ännu. Det säger inget om löftet hålls eller inte.',
+          explanation: 'Löftet har inte bedömts ännu.',
         }),
         ...whenAny('no_evidence'),
       ],
@@ -259,7 +258,7 @@ export function shareText(
   const ai = `Bedömningarna är gjorda av en AI-modell${rules} och inte granskade av en människa.`;
   return f.ended
     ? `${name} hade ${count} under mandatperioden ${f.term}: ${breakdown}. ${ai} Källa: Brutna Löften, ${date}.`
-    : `${name} har ${count} under mandatperioden ${f.term}. Läget den ${date}: ${breakdown}. Mandatperioden pågår, så siffrorna kan fortfarande ändras. ${ai} Källa: Brutna Löften.`;
+    : `${name} har ${count} under mandatperioden ${f.term}. Läget den ${date}: ${breakdown}. Siffrorna ändras när nya dokument kommer in. ${ai} Källa: Brutna Löften.`;
 }
 
 const csvCell = (v: string | number): string => {

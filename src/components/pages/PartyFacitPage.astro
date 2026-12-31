@@ -104,8 +104,8 @@ const listHref = (filter: Parameters<typeof partyListHref>[1]) =>
         <>
           <p class="mt-4">
             {f.ended
-              ? `Mandatperioden är slut. Partiet hade ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}.`
-              : `Partiet har ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}. Mandatperioden pågår, så siffrorna kan fortfarande ändras.`}
+              ? `Partiet hade ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}.`
+              : `Partiet har ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}. Siffrorna ändras när nya dokument kommer in.`}
           </p>
           <AiNotice ended={f.ended} />
 

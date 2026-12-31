@@ -131,8 +131,7 @@ const keyList = [
     <section class="border-b" aria-labelledby="facit-rubrik">
       <div class="container mx-auto px-4 py-8 md:px-6">
         <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Facit</p>
-        <h2 id="facit-rubrik" class="mt-1 font-serif text-2xl font-semibold">Mandatperioden {term} är slut</h2>
-        <p class="mt-2 text-muted-foreground">Se vad som hände med varje partis vallöften.</p>
+        <h2 id="facit-rubrik" class="mt-1 font-serif text-2xl font-semibold">Så gick det med vallöftena {term}</h2>
         <a
           href={path('facit')}
           class="mt-4 inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90"
@@ -149,8 +148,7 @@ const keyList = [
     <div class="rounded-lg border p-5">
       <h2 id="regering-rubrik" class="font-serif text-xl font-semibold">Regeringen är inte bildad</h2>
       <p class="mt-3 text-muted-foreground">
-        Valet har hållits, men ingen regering har bildats ännu. Vi visar partiernas roller och
-        eventuella överenskommelser när regeringsfrågan är avgjord.
+        Vi visar partiernas roller och eventuella överenskommelser när regeringsfrågan är avgjord.
       </p>
     </div>
   </section>
@@ -228,20 +226,16 @@ const keyList = [
       </h2>
       {previousTerm && (
         <p class="mt-2 max-w-3xl font-semibold">
-          Förra mandatperioden är slut.{' '}
           <a href={`${base}${termPagePath('facit', previousTerm)}`} class="underline underline-offset-2">
             Se facit för {previousTerm}
           </a>
         </p>
       )}
       <p class="mt-2 max-w-3xl">
-        {ended && 'Mandatperioden är slut. '}
         {complete
           ? `Alla ${num(k.promises)} löften har gåtts igenom. `
           : `Vi har bedömt ${num(k.assessed)} av ${num(k.promises)} löften mot riksdagens dokument. `}
         Siffran omfattar alla löften under perioden, alltså {countScope}.{' '}
-        {k.verdicts.unassessed > 0 && <><strong>Inte bedömt</strong> betyder bara att löftet inte har
-        bedömts ännu. Det säger inget om löftet hålls eller inte.{' '}</>}
         {k.verdicts.not_assessable > 0 && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.{' '}</>}
         <a href={`${base}om-metoden/`} class="underline underline-offset-2">Så arbetar vi</a>
       </p>
@@ -250,8 +244,8 @@ const keyList = [
           <p>
             <strong>Löpt ut:</strong> {num(k.verdicts.expired)} {k.verdicts.expired === 1 ? 'löfte' : 'löften'}.{' '}
             {k.verdicts.expired === 1
-              ? 'Mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att det har svikits.'
-              : 'Mandatperioden tog slut utan att löftena fick en avgörande bedömning. Det betyder inte att de har svikits.'}
+              ? 'Mandatperioden tog slut utan att löftet fick en avgörande bedömning.'
+              : 'Mandatperioden tog slut utan att löftena fick en avgörande bedömning.'}
           </p>
           <ul class="mt-1 list-disc pl-5">
             <li>För {num(k.expired.withDocuments)} finns riksdagsdokument som talar för löftet, men ingen beslutad lag.</li>
@@ -259,8 +253,7 @@ const keyList = [
           </ul>
           {k.expired.withoutDocuments > 0 && (
             <p class="mt-1 text-sm text-muted-foreground">
-              Att inga dokument är kopplade betyder inte säkert att inget gjordes. Vissa löften gäller sådant som
-              inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.
+              Vissa löften gäller sådant som inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.
             </p>
           )}
         </div>

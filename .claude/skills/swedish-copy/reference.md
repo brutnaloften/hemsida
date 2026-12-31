@@ -56,23 +56,29 @@ General tells (Wikipedia "Signs of AI writing", research surveys on AI-generated
 
 Swedish-specific tells observed in this site's copy (December 2026 audit):
 
-| Tell                                 | Example on the site                                                                      | Better                                                    |
-| ------------------------------------ | ---------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Verbless sentence fragments in prose | "106 punkter." "120 vallöften."                                                          | "Överenskommelsen har 106 punkter."                       |
-| Sentence starting with a digit       | "76 motsvaras av …"                                                                      | "Av dem motsvarar 76 …"                                   |
-| Passive -s with no actor             | "Löften för perioden samlas in." "Bevisen och bedömningen hålls isär." "Här redovisas …" | "Vi samlar in …", "Vi håller isär …", "Här ser du …"      |
-| Noun headings / calques              | "Spårning mot riksdagens dokument"                                                       | "Så följer vi löftena genom riksdagens dokument"          |
-| Calques from English                 | "spårar" (track), "Var vi står just nu" (where we stand), "import av valmanifestet"      | "följer", "Läget just nu", "inläsningen av valmanifestet" |
-| Officialese                          | "huruvida", "i förekommande fall", "Detta är …"                                          | "om", "när det finns", "Det här är …"                     |
-| Trailing "vilket"-clause             | "…, vilket inte säger att något har svikits."                                            | Split into a new sentence                                 |
-| Telegraphic stats lines              | "57 med · 67 urvattnade · 3 motsägs" used inside a sentence                              | Write it out in prose; keep the dot list for badges       |
-| Inconsistent capitals                | "Riksdagens dokument" next to "riksdagens dokument"                                      | lowercase                                                 |
-| Em dash in titles                    | "Löften 2022–2026 — Brutna Löften"                                                       | "Löften 2022–2026 – Brutna Löften"                        |
-| Non-standard abbreviations           | "3 000 mn kr"                                                                            | "3 miljarder kronor"                                      |
-| Parenthesis doing a sentence's job   | "(−66,3 procent)"                                                                        | ", en minskning med 66,3 procent"                         |
-| Marketing filler / editorialising    | "Se vilka partier som lever upp till sina ord."                                          | Describe what the site does                               |
+| Tell                                 | Example on the site                                                                      | Better                                                        |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Verbless sentence fragments in prose | "106 punkter." "120 vallöften."                                                          | "Överenskommelsen har 106 punkter."                           |
+| Sentence starting with a digit       | "76 motsvaras av …"                                                                      | "Av dem motsvarar 76 …"                                       |
+| Passive -s with no actor             | "Löften för perioden samlas in." "Bevisen och bedömningen hålls isär." "Här redovisas …" | "Vi samlar in …", "Vi håller isär …", "Här ser du …"          |
+| Noun headings / calques              | "Spårning mot riksdagens dokument"                                                       | "Så följer vi löftena genom riksdagens dokument"              |
+| Calques from English                 | "spårar" (track), "Var vi står just nu" (where we stand), "import av valmanifestet"      | "följer", "Läget just nu", "inläsningen av valmanifestet"     |
+| Officialese                          | "huruvida", "i förekommande fall", "Detta är …"                                          | "om", "när det finns", "Det här är …"                         |
+| Trailing "vilket"-clause             | "…, vilket inte säger att något har svikits."                                            | Split into a new sentence                                     |
+| Telegraphic stats lines              | "57 med · 67 urvattnade · 3 motsägs" used inside a sentence                              | Write it out in prose; keep the dot list for badges           |
+| Inconsistent capitals                | "Riksdagens dokument" next to "riksdagens dokument"                                      | lowercase                                                     |
+| Em dash in titles                    | "Löften 2022–2026 — Brutna Löften"                                                       | "Löften 2022–2026 – Brutna Löften"                            |
+| Non-standard abbreviations           | "3 000 mn kr"                                                                            | "3 miljarder kronor"                                          |
+| Parenthesis doing a sentence's job   | "(−66,3 procent)"                                                                        | ", en minskning med 66,3 procent"                             |
+| Marketing filler / editorialising    | "Se vilka partier som lever upp till sina ord."                                          | Describe what the site does                                   |
+| Defensive disclaimers                | "Det säger inget om löftet hålls eller inte." "Det betyder inte att de har svikits."     | Delete; keep a warning only if it changes how a verdict reads |
+| Stating the obvious                  | "Förra mandatperioden är slut." "Valet har hållits, men …"                               | Delete; give the link or the fact the reader lacks            |
 
-What the site already does well and should keep: short concrete sentences in the verdict explanations (`src/lib/promise-labels.ts`), explicit caveats ("Det betyder inte att …"), "du" in the submission help, plain everyday words in the budget explanations.
+What the site already does well and should keep: short concrete sentences in the verdict explanations (`src/lib/promise-labels.ts`), "du" in the submission help, plain everyday words in the budget explanations.
+
+## Hedging and the obvious (owner feedback, December 2026)
+
+The owner read a batch of drafts and wrote that the hedging was so bad that the repo needed a rule. His example was a definition followed by its denial ("Nämns inte betyder att ordet … inte finns någonstans i manifestet. Det betyder inte att partiet saknar en linje i frågan."), and he called out sentences that tell readers what everybody knows, such as that the previous term has ended (the start page said "Förra mandatperioden är slut." above its link). Models hedge because each sentence is written to survive a hostile reading on its own; a page is read as a whole, by someone who is not hostile. Hard limit 2 still holds: a caveat that changes how a verdict reads stays, once.
 
 ## Swedish UI microcopy
 

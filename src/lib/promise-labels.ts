@@ -68,7 +68,7 @@ export const SPEAKER_ROLE_LABELS: Record<EvidenceFigure['speaker']['role'], stri
 
 /** One-sentence Swedish explanation per verdict value, shown on om-metoden. */
 export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
-  unassessed: 'Löftet har inte bedömts ännu. Det betyder inte att det är uppfyllt eller brutet.',
+  unassessed: 'Löftet har inte bedömts ännu.',
   no_evidence:
     'Det finns dokument från riksdagen om löftet, men inget av dem visar att arbetet med det har kommit i gång. Motiveringen säger vad dokumenten gör och varför det inte räcker.',
   in_progress:
@@ -82,8 +82,7 @@ export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
   abandoned: 'De partier som gav löftet har uttryckligen släppt det.',
   broken: 'Partierna har gjort tvärtemot löftet eller röstat emot det.',
   not_assessable: 'Löftet är för vagt för att kunna bedömas.',
-  expired:
-    'Mandatperioden löpte ut utan att det gick att göra en avgörande bedömning. Det säger inte att löftet har svikits.',
+  expired: 'Mandatperioden löpte ut utan att det gick att göra en avgörande bedömning.',
 };
 
 interface TaggedVerdict {
