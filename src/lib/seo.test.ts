@@ -56,7 +56,7 @@ describe('titles and descriptions', () => {
         verdict: 'unassessed',
         ai: false,
       }),
-    ).toBe('Inte bedömt. S lovade: Fler poliser.');
+    ).toBe('Väntar. S lovade: Fler poliser.');
   });
 
   it('counts a party’s verdicts', () => {

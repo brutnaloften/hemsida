@@ -7,6 +7,7 @@ import {
   sourceRefSchema,
   VERDICTS,
   VERDICT_LABELS,
+  verdictLabel,
   AGREEMENT_OUTCOMES,
   agreementOutcomeLabel,
   agreementName,
@@ -970,9 +971,12 @@ describe('promiseSchema', () => {
     expect(promiseSchema.safeParse({ ...valid, parties: ['M'] }).success).toBe(false);
   });
 
-  it('lists unassessed first, labelled Inte bedömt', () => {
+  it('lists unassessed first, labelled Väntar while the term runs', () => {
     expect(VERDICTS[0]).toBe('unassessed');
-    expect(VERDICT_LABELS.unassessed).toBe('Inte bedömt');
+    expect(VERDICT_LABELS.unassessed).toBe('Väntar');
+    expect(verdictLabel('unassessed')).toBe('Väntar');
+    expect(verdictLabel('unassessed', true)).toBe('Inte bedömt');
+    expect(verdictLabel('expired', true)).toBe(VERDICT_LABELS.expired);
   });
 
   it('has a Swedish label for every verdict', () => {

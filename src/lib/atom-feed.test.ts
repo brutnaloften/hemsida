@@ -36,7 +36,7 @@ describe('atom feed', () => {
     const xml = buildAtomFeed(opts([change('a', '2026-12-01', 'Skatt & <moms>')]));
     expect(xml).toContain('xml:lang="sv"');
     expect(xml).toContain('<author><name>Brutna Löften</name><uri>https://x.se/</uri></author>');
-    expect(xml).toContain('<title>Skatt &amp; &lt;moms&gt;: Inte bedömt → Pågår</title>');
+    expect(xml).toContain('<title>Skatt &amp; &lt;moms&gt;: Väntar → Pågår</title>');
     expect(xml).toContain('<id>https://x.se/lofte/a#2026-12-01</id>');
     expect(xml).toContain('<updated>2026-12-01T00:00:00Z</updated>');
   });

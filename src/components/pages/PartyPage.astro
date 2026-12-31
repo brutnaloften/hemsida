@@ -184,7 +184,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
                 </h2>
                 {agreement.points > 0 && (
                   <p class="mt-2 text-sm text-muted-foreground">
-                    {agreement.points} {agreement.points === 1 ? 'punkt' : 'punkter'}, {agreement.pointsAssessed} bedömda mot riksdagens dokument
+                    {agreement.points} {agreement.points === 1 ? 'punkt' : 'punkter'}, {agreement.pointsRaised} {ended ? 'kom upp' : 'uppe'} i riksdagsarbetet
                   </p>
                 )}
                 <div class="mt-3">

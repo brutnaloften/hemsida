@@ -11,7 +11,7 @@ import type { Term } from '@/schema/term';
 import {
   agreementOutcomeCounts,
   agreementPointStats,
-  assessedCount,
+  raisedCount,
   expiredSplit,
   verdictCounts,
 } from '@/lib/party-stats';
@@ -54,11 +54,11 @@ export interface PartyCardData {
   role: Role | undefined;
   /** The party's manifesto promises ("vallöften"). */
   promises: number;
-  assessed: number;
+  raised: number;
   /** The party's manifesto promises per verdict value (every value present). */
   verdicts: ReturnType<typeof verdictCounts>;
-  /** Per agreement the party stands behind: its points in the agreement and how many are assessed. */
-  agreementPoints: { agreement: AgreementInfo; points: number; assessed: number }[];
+  /** Per agreement the party stands behind: its points in the agreement and how many have come up in the Riksdag. */
+  agreementPoints: { agreement: AgreementInfo; points: number; raised: number }[];
   /** Per agreement the party stands behind: its manifesto promises split by outcome. */
   agreementSplits: {
     agreement: AgreementInfo;
@@ -72,7 +72,7 @@ export interface StartModel {
   keyNumbers: {
     promises: number;
     parties: number;
-    assessed: number;
+    raised: number;
     riksdagDocuments: number;
     verdicts: ReturnType<typeof verdictCounts>;
     /** The `expired` promises by whether Riksdag documents are linked to them. */
@@ -148,7 +148,7 @@ export function buildStartModel(
       party,
       role,
       promises: mine.length,
-      assessed: assessedCount(mine),
+      raised: raisedCount(mine),
       verdicts: verdictCounts(mine),
       agreementPoints: agreements
         .filter((a) => a.parties.includes(party))
@@ -182,7 +182,7 @@ export function buildStartModel(
     keyNumbers: {
       promises: promises.length,
       parties: partiesInTerm.length,
-      assessed: assessedCount(promises),
+      raised: raisedCount(promises),
       verdicts: verdictCounts(promises),
       expired: expiredSplit(promises),
       riksdagDocuments: riksdagDocs.size,

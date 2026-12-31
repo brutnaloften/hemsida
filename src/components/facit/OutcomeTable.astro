@@ -46,7 +46,7 @@ const num = (n: number) => n.toLocaleString('sv-SE');
           <>
             <tr class="border-t">
               <th scope="row" class="h-11 py-2 pr-2 font-normal">
-                <VerdictBadge verdict={r.verdict} />
+                <VerdictBadge verdict={r.verdict} ended={ended} />
               </th>
               <td class="px-2 text-right text-lg font-semibold tabular-nums">
                 {countHref && r.n > 0 ? (
