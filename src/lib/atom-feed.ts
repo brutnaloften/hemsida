@@ -2,7 +2,7 @@
  * Atom 1.0 feeds of recent verdict changes. Pure functions: the pages pass in the changes and the
  * site origin, so the output is deterministic and testable without Astro.
  */
-import { VERDICT_LABELS } from '@/schema/promise';
+import { verdictLabel } from '@/schema/promise';
 import type { RecentChange } from '@/lib/recent-changes';
 
 export const FEED_LIMIT = 50;
@@ -37,6 +37,8 @@ export interface FeedOptions {
   /** Changes, newest first (as `buildRecentChanges` returns them). */
   changes: readonly RecentChange[];
   limit?: number;
+  /** The term has ended (see `verdictLabel`). */
+  ended?: boolean;
 }
 
 const stamp = (date: string) => `${date}T00:00:00Z`;
@@ -57,7 +59,7 @@ export function buildAtomFeed(opts: FeedOptions): string {
   ];
   for (const c of entries) {
     const url = opts.promiseUrl(c.id);
-    const title = `${c.title}: ${VERDICT_LABELS[c.from]} → ${VERDICT_LABELS[c.to]}`;
+    const title = `${c.title}: ${verdictLabel(c.from, opts.ended)} → ${verdictLabel(c.to, opts.ended)}`;
     lines.push(
       '  <entry>',
       `    <title>${escapeXml(title)}</title>`,
@@ -66,7 +68,7 @@ export function buildAtomFeed(opts: FeedOptions): string {
       `    <id>${escapeXml(`${url.replace(/\/$/, '')}#${c.date}`)}</id>`,
       `    <link rel="alternate" type="text/html" href="${escapeXml(url)}"/>`,
       `    <updated>${stamp(c.date)}</updated>`,
-      `    <summary>${escapeXml(`Bedömningen ändrades från ”${VERDICT_LABELS[c.from]}” till ”${VERDICT_LABELS[c.to]}”.`)}</summary>`,
+      `    <summary>${escapeXml(`Bedömningen ändrades från ”${verdictLabel(c.from, opts.ended)}” till ”${verdictLabel(c.to, opts.ended)}”.`)}</summary>`,
       '  </entry>',
     );
   }

@@ -50,7 +50,7 @@ describe('buildPartierRows', () => {
   it('counts promises, assessed and agreement outcomes', () => {
     const m = rows[0];
     expect(m.promiseCount).toBe(3); // excludes tido-1
-    expect(m.assessed).toBe(1);
+    expect(m.raised).toBe(1);
     expect(m.agreements[0].counts.included).toBe(1);
     expect(m.agreements[0].counts.weakened).toBe(1);
     // the contradicted entry belongs to another agreement source
@@ -59,13 +59,13 @@ describe('buildPartierRows', () => {
   });
   it('counts the agreement own points and how many are assessed', () => {
     const m = rows[0].agreements[0];
-    expect(m).toMatchObject({ points: 0, pointsAssessed: 0 }); // 'avt' has no points of its own
+    expect(m).toMatchObject({ points: 0, pointsRaised: 0 }); // 'avt' has no points of its own
     const t = buildPartierRows(
       { ...(term as object), agreements: ['tidoavtalet'] } as never,
       promises,
       sources,
     );
-    expect(t[0].agreements[0]).toMatchObject({ points: 1, pointsAssessed: 1 });
+    expect(t[0].agreements[0]).toMatchObject({ points: 1, pointsRaised: 1 });
     expect(t.find((r) => r.party === 'S')?.agreements[0]).toMatchObject({ points: 0 });
   });
   it('marks parties outside the agreement', () => {
@@ -100,8 +100,6 @@ describe('partyStatusText', () => {
     expect(t).not.toContain('inte bedömt');
   });
   it('shows unassessed when present', () => {
-    expect(partyStatusText({ promiseCount: 3, verdicts: v({ unassessed: 3 }) })).toBe(
-      '3 inte bedömda',
-    );
+    expect(partyStatusText({ promiseCount: 3, verdicts: v({ unassessed: 3 }) })).toBe('3 väntar');
   });
 });

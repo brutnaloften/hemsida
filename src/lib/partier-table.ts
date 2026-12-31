@@ -3,7 +3,7 @@ import type { Term } from '@/schema/term';
 import {
   agreementOutcomeCounts,
   agreementPointStats,
-  assessedCount,
+  raisedCount,
   outcomeBreakdownText,
   promisesForParty,
   verdictCounts,
@@ -25,9 +25,9 @@ export interface AgreementCell {
   stands: boolean;
   counts: Record<AgreementOutcome, number>;
   total: number;
-  /** The agreement's own points that list the party, and how many of them are assessed. */
+  /** The agreement's own points that list the party, and how many of them have come up in the Riksdag. */
   points: number;
-  pointsAssessed: number;
+  pointsRaised: number;
 }
 
 export interface PartierRow {
@@ -35,7 +35,7 @@ export interface PartierRow {
   /** Undefined while the term's roles are pending. */
   role: Role | undefined;
   promiseCount: number;
-  assessed: number;
+  raised: number;
   verdicts: ReturnType<typeof verdictCounts>;
   agreements: AgreementCell[];
 }
@@ -61,14 +61,14 @@ export function buildPartierRows(
       party,
       role,
       promiseCount: own.length,
-      assessed: assessedCount(own),
+      raised: raisedCount(own),
       verdicts: verdictCounts(own),
       agreements: agreements.map((a) => ({
         agreementId: a.id,
         stands: (a.parties as readonly string[]).includes(party),
         ...(() => {
           const s = agreementPointStats(promises, a.id, party);
-          return { points: s.points, pointsAssessed: s.assessed };
+          return { points: s.points, pointsRaised: s.raised };
         })(),
         ...agreementOutcomeCounts(
           own.map((p) => ({
@@ -92,5 +92,5 @@ export function rolesPresent(rows: readonly PartierRow[]): Role[] {
 /** Status text for the Partier table: the same outcome phrases and order as the bar and the Start cards. */
 export function partyStatusText(row: Pick<PartierRow, 'promiseCount' | 'verdicts'>): string {
   if (row.promiseCount === 0) return 'Inga löften insamlade';
-  return outcomeBreakdownText(row.verdicts) || 'Inte bedömt ännu';
+  return outcomeBreakdownText(row.verdicts) || 'Väntar';
 }

@@ -68,7 +68,7 @@ export const SPEAKER_ROLE_LABELS: Record<EvidenceFigure['speaker']['role'], stri
 
 /** One-sentence Swedish explanation per verdict value, shown on om-metoden. */
 export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
-  unassessed: 'Löftet har inte bedömts ännu.',
+  unassessed: 'Löftet har inte kommit upp i riksdagsarbetet ännu.',
   no_evidence:
     'Det finns dokument från riksdagen om löftet, men inget av dem visar att arbetet med det har kommit i gång. Motiveringen säger vad dokumenten gör och varför det inte räcker.',
   in_progress:

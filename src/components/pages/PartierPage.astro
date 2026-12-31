@@ -39,7 +39,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
 
 <Layout
   title={`Partier ${term} – Brutna Löften`}
-  description={`Jämför partiernas ${rolesPending ? '' : 'roller, '}antal löften och ${ended ? 'utfall' : 'hur många av löftena som har bedömts'} under mandatperioden ${term}.`}
+  description={`Jämför partiernas ${rolesPending ? '' : 'roller, '}antal löften och ${ended ? 'utfall' : 'hur många av löftena som är uppe i riksdagsarbetet'} under mandatperioden ${term}.`}
   period={{ kind: 'partier', term }}
 >
   <div class="container mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-12">
@@ -48,7 +48,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
       {[
         'Här kan du jämföra partierna sida vid sida. Ett löfte som flera partier står bakom räknas för varje parti.',
         hasExpired && '"Löpt ut" betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning.',
-        hasNotAssessable && '"Ej bedömbart" gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.',
+        hasNotAssessable && '"Ej bedömbart" gäller löften som är för vaga för att kunna bedömas.',
       ].filter(Boolean).join(' ')}
     </p>
 
@@ -118,7 +118,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                           <span class="text-sm text-muted-foreground">Står inte bakom överenskommelsen</span>
                         ) : cell.total === 0 ? (cell.points > 0 ? (
                           <p class="text-sm text-muted-foreground">
-                            {cell.points} {cell.points === 1 ? 'punkt' : 'punkter'}, {cell.pointsAssessed} bedömda mot riksdagens dokument
+                            {cell.points} {cell.points === 1 ? 'punkt' : 'punkter'}, {cell.pointsRaised} {ended ? 'kom upp' : 'uppe'} i riksdagsarbetet
                           </p>
                         ) : (
                           <span class="text-sm text-muted-foreground">
@@ -136,7 +136,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                             </p>
                             {cell.points > 0 && (
                               <p class="mt-1 text-sm text-muted-foreground">
-                                {cell.points} {cell.points === 1 ? 'punkt' : 'punkter'}, {cell.pointsAssessed} bedömda mot riksdagens dokument
+                                {cell.points} {cell.points === 1 ? 'punkt' : 'punkter'}, {cell.pointsRaised} {ended ? 'kom upp' : 'uppe'} i riksdagsarbetet
                               </p>
                             )}
                           </>

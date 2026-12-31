@@ -5,7 +5,8 @@ import { absoluteUrl, buildAtomFeed } from '@/lib/atom-feed';
 import { partyName } from '@/lib/promise-labels';
 import { buildRecentChanges } from '@/lib/recent-changes';
 import { promisePath } from '@/lib/timeline';
-import { termOfFilePath, termPagePath } from '@/lib/terms';
+import { getTerms } from '@/lib/term-data';
+import { isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 
 type Party = z.infer<typeof partySchema>;
 
@@ -45,5 +46,6 @@ export async function renderTermFeed(site: URL, term: string, party?: Party): Pr
     ),
     promiseUrl: (id) => absoluteUrl(origin, base, promisePath(id)),
     changes: await getTermChanges(term, party),
+    ended: isTermEnded({ id: term }, await getTerms()),
   });
 }

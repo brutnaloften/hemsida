@@ -7,7 +7,7 @@ import { PartyChip } from '@/components/ui/party-chip';
 import VerdictBar from '@/components/VerdictBar.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { buildRecentChanges } from '@/lib/recent-changes';
-import { isTermComplete, outcomeBreakdownText } from '@/lib/party-stats';
+import { outcomeBreakdownText } from '@/lib/party-stats';
 import { organizationLd, pageUrl } from '@/lib/seo';
 import { getTerms } from '@/lib/term-data';
 import { partyName } from '@/lib/promise-labels';
@@ -53,12 +53,6 @@ const newDecisions = latestDecisions(decisions.rows);
 const decisionCounts = countRows(decisions.rows);
 const ended = isTermEnded(termRecord, terms);
 const previousTerm = ended ? undefined : previousEndedTerm(term, terms);
-// Every promise has been looked at: only then may the page say so.
-const complete = isTermComplete(k.verdicts);
-// No agreement points to mention while the term's roles (and so its agreements) are pending.
-const countScope = model.rolesPending
-  ? 'vallöften och utfästelser'
-  : 'vallöften, punkter i överenskommelser och utfästelser';
 const latestTerm = defaultTerm(terms);
 // Mid-term role changes; the role groups and cards show each party's role at the start of the term.
 const roleChanges = roleChangeSentences(termRecord);
@@ -67,7 +61,7 @@ const canonical = !home && term === latestTerm ? pageUrl('', Astro.site!) : unde
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
   { n: k.parties, label: 'partier' },
-  { n: k.assessed, label: 'bedömda mot riksdagens dokument' },
+  { n: k.raised, label: ended ? 'kom upp i riksdagsarbetet' : 'uppe i riksdagsarbetet' },
   { n: k.riksdagDocuments, label: 'kopplade riksdagsdokument' },
 ];
 ---
@@ -240,11 +234,7 @@ const keyList = [
         </p>
       )}
       <p class="mt-2 max-w-3xl">
-        {complete
-          ? `Alla ${num(k.promises)} löften har gåtts igenom. `
-          : `Vi har bedömt ${num(k.assessed)} av ${num(k.promises)} löften mot riksdagens dokument. `}
-        Siffran omfattar alla löften under perioden, alltså {countScope}.{' '}
-        {k.verdicts.not_assessable > 0 && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.{' '}</>}
+        {num(k.raised)} av {num(k.promises)} löften {ended ? 'kom upp' : 'har hittills kommit upp'} i riksdagsarbetet.{' '}
         <a href={`${base}om-metoden/`} class="underline underline-offset-2">Så arbetar vi</a>
       </p>
       {k.verdicts.expired > 0 && (
@@ -283,7 +273,7 @@ const keyList = [
       <a href={path('senaste')} class="text-sm underline underline-offset-2">Se alla ändringar ({num(recentChanges.length)})</a>
     </div>
     <ul class="mt-4 space-y-3">
-      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} showDate />)}
+      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} showDate ended={ended} />)}
     </ul>
   </section>
   )}
@@ -337,7 +327,7 @@ const keyList = [
                     .filter((s) => s.points > 0)
                     .map((s) => (
                       <span class="text-sm text-muted-foreground">
-                        {s.agreement.name}: {num(s.points)} {s.points === 1 ? 'punkt' : 'punkter'}, {num(s.assessed)} bedömda mot riksdagens dokument
+                        {s.agreement.name}: {num(s.points)} {s.points === 1 ? 'punkt' : 'punkter'}, {num(s.raised)} {ended ? 'kom upp' : 'uppe'} i riksdagsarbetet
                       </span>
                     ))}
                   {c.agreementSplits

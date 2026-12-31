@@ -5,7 +5,8 @@ import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { groupByDate, type RecentChange } from '@/lib/recent-changes';
 import { feedPath, feedTitle } from '@/lib/feed-pages';
 import { formatDate } from '@/lib/start-page';
-import { termPagePath } from '@/lib/terms';
+import { isTermEnded, termPagePath } from '@/lib/terms';
+import { getTerms } from '@/lib/term-data';
 
 interface Props {
   term: string;
@@ -16,6 +17,7 @@ interface Props {
 }
 const { term, changes, page, lastPage } = Astro.props;
 const base = siteBase();
+const ended = isTermEnded({ id: term }, await getTerms());
 const groups = groupByDate(changes);
 const pageHref = (n: number) => `${base}${termPagePath('senaste', term)}${n > 1 ? `${n}/` : ''}`;
 const pageSuffix = page > 1 ? `, sida ${page}` : '';
@@ -46,7 +48,7 @@ const pageSuffix = page > 1 ? `, sida ${page}` : '';
               <time datetime={g.date}>{formatDate(g.date)}</time>
             </h2>
             <ul class="mt-3 space-y-3">
-              {g.changes.map((c) => <RecentChangeRow change={c} />)}
+              {g.changes.map((c) => <RecentChangeRow change={c} ended={ended} />)}
             </ul>
           </div>
         ))

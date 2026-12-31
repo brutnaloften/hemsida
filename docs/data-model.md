@@ -168,7 +168,7 @@ Set by Claude, with reasoning that cites evidence. A verdict set by a model carr
 
 | Value                 | Swedish label   | Meaning                                                                      |
 | --------------------- | --------------- | ---------------------------------------------------------------------------- |
-| `unassessed`          | Inte bedömt     | Nobody has looked yet; makes no claim about the world. The default           |
+| `unassessed`          | Väntar          | Nobody has looked yet; makes no claim about the world. The default           |
 | `no_evidence`         | Inga framsteg   | The documents on the promise were read and none moves it forward (below)     |
 | `in_progress`         | Pågår           | Action under way (inquiry, proposal, bill), not yet decided or in force      |
 | `fulfilled`           | Uppfyllt        | Done as promised                                                             |
@@ -178,6 +178,8 @@ Set by Claude, with reasoning that cites evidence. A verdict set by a model carr
 | `broken`              | Brutet          | They did the opposite, or voted against it                                   |
 | `not_assessable`      | Ej bedömbart    | Too vague to assess                                                          |
 | `expired`             | Löpt ut         | The term ended without a decisive verdict (term-end sweep only)              |
+
+The label of `unassessed` is "Väntar" while the term runs and "Inte bedömt" once it has ended (`verdictLabel`, decision by Andreas 2026-12-31, `hemsida-l5mn`): the word is about the politics, not about our backlog.
 
 `unassessed` and `no_evidence` are deliberately different. `unassessed` only says the promise has not been judged. `no_evidence` (redefined by decision of Andreas 2026-12-26, `hemsida-chul`) means that the promise has Riksdag documents, they were read, and none of them moves it forward under the rules below: a betänkande on its own, a budget-bill chapter on its own, a document that works against the promise, a proposal that only restores the level in force when the promise was made, or, for an outcome promise, documents about action rather than the result. It is a statement about those documents, not about what the government did or will do, and it is allowed while the term runs. Its reasoning opens with a sentence that stands alone on the page: what the document is or does and why that is not enough, citing its designation. It claims nothing about documents it did not read (opposition motions and other documents exist). A promise with no Riksdag document stays `unassessed`. The older meaning, a positive finding that a search of the whole record found nothing, is still accepted by the schema when the reasoning records the search (committee or keyword and date). The Swedish label is "Inga framsteg" (decision by Andreas 2026-12-26, replacing "Inga belägg funna"). New promises and extraction candidates default to `unassessed`.
 

@@ -34,9 +34,9 @@ export interface PartyAgreement {
   counts: Record<AgreementOutcome, number>;
   /** Manifesto promises with an entry for this agreement. */
   total: number;
-  /** The agreement's own points that list the party, and how many are assessed. */
+  /** The agreement's own points that list the party, and how many have come up in the Riksdag. */
   points: number;
-  pointsAssessed: number;
+  pointsRaised: number;
   /**
    * True once any term promise (any party) has this agreement as its source, i.e. the
    * `[term]/overenskommelse/[agreement]` page will actually be built (see
@@ -96,7 +96,7 @@ export function buildPartyModel<T extends PartyPagePromise>(
         name: agreementName(source),
         ...agreementOutcomeCounts(forAgreement),
         points: pts.points,
-        pointsAssessed: pts.assessed,
+        pointsRaised: pts.raised,
         pageExists: hasAgreementPoints(id, promises),
       },
     ];

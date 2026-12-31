@@ -32,14 +32,22 @@ export function verdictCounts(
   return counts;
 }
 
-/** Promises with a real verdict: everything except `unassessed`, `not_assessable` and `expired` (the term ended without a verdict). */
-export function assessedCount(promises: readonly Pick<PartyPromise, 'verdict'>[]): number {
-  return promises.filter(
-    (p) =>
-      p.verdict.value !== 'unassessed' &&
-      p.verdict.value !== 'not_assessable' &&
-      p.verdict.value !== 'expired',
-  ).length;
+type Raisable = Pick<PartyPromise, 'verdict'> & { evidence?: readonly Evidence[] };
+
+/** A Riksdag document speaking for the promise is linked. */
+const hasSupportingDocument = (p: Raisable): boolean =>
+  (p.evidence ?? []).some((e) => isRiksdag(e) && e.relevance !== 'contradicts');
+
+/**
+ * Promises that have come up in the Riksdag's work: every real verdict (not `unassessed` or
+ * `not_assessable`), and the `expired` ones with a document speaking for them.
+ */
+export function raisedCount(promises: readonly Raisable[]): number {
+  return promises.filter((p) => {
+    const v = p.verdict.value;
+    if (v === 'expired') return hasSupportingDocument(p);
+    return v !== 'unassessed' && v !== 'not_assessable';
+  }).length;
 }
 
 /**
@@ -54,23 +62,22 @@ export function expiredSplit(
   const split = { withDocuments: 0, withoutDocuments: 0 };
   for (const p of promises) {
     if (p.verdict.value !== 'expired') continue;
-    const linked = p.evidence.some((e) => isRiksdag(e) && e.relevance !== 'contradicts');
-    split[linked ? 'withDocuments' : 'withoutDocuments']++;
+    split[hasSupportingDocument(p) ? 'withDocuments' : 'withoutDocuments']++;
   }
   return split;
 }
 
 /**
  * Agreement points a party stands behind: promises whose own source is the agreement and that
- * list the party. `assessed` counts those with a real verdict.
+ * list the party. `raised` counts those that have come up in the Riksdag's work.
  */
 export function agreementPointStats(
-  promises: readonly (Pick<PartyPromise, 'verdict' | 'parties'> & { source: { id: string } })[],
+  promises: readonly (Raisable & Pick<PartyPromise, 'parties'> & { source: { id: string } })[],
   agreementId: string,
   party: string,
-): { points: number; assessed: number } {
+): { points: number; raised: number } {
   const mine = promises.filter((p) => p.source.id === agreementId && p.parties.includes(party));
-  return { points: mine.length, assessed: assessedCount(mine) };
+  return { points: mine.length, raised: raisedCount(mine) };
 }
 
 /**
@@ -125,12 +132,12 @@ const OUTCOME_PHRASES: Record<VerdictValue, readonly [string, string]> = {
   broken: ['brutet', 'brutna'],
   not_assessable: ['ej bedömbart', 'ej bedömbara'],
   expired: ['löpte ut', 'löpte ut'],
-  unassessed: ['inte bedömt', 'inte bedömda'],
+  unassessed: ['väntar', 'väntar'],
 };
 
 /**
  * The term is complete for a set of promises when it has promises and none is `unassessed`. Data
- * driven, so a term that still has unjudged promises keeps the "inte bedömda" framing.
+ * driven, so a term that still has unjudged promises keeps the "väntar" framing.
  */
 export function isTermComplete(counts: Counts): boolean {
   return counts.unassessed === 0 && VERDICTS.some((v) => counts[v] > 0);
@@ -141,7 +148,7 @@ export function verdictBarSegments(counts: Counts): { verdict: VerdictValue; n: 
   return BAR_ORDER.filter((v) => counts[v] > 0).map((v) => ({ verdict: v, n: counts[v] }));
 }
 
-/** "5 uppfyllda, 3 pågår, 2 inte bedömda": outcome phrases in bar order, zero counts left out. */
+/** "5 uppfyllda, 3 pågår, 2 väntar": outcome phrases in bar order, zero counts left out. */
 export function outcomeBreakdownText(counts: Counts, skip: readonly VerdictValue[] = []): string {
   return BAR_ORDER.filter((v) => counts[v] > 0 && !skip.includes(v))
     .map(
@@ -171,9 +178,9 @@ export function verdictSummaryText(total: number, counts: Counts): string {
       ? ''
       : counts.unassessed === total
         ? total === 1
-          ? 'Vi har inte bedömt löftet ännu.'
-          : `Vi har inte bedömt något av de ${num(total)} löftena ännu.`
-        : `Vi har inte bedömt ${promises(counts.unassessed)} ännu.`;
+          ? 'Löftet väntar fortfarande.'
+          : `Alla ${num(total)} löften väntar fortfarande.`
+        : `Dessutom väntar ${promises(counts.unassessed)}.`;
   return [lead, expired, unassessed].filter(Boolean).join(' ');
 }
 

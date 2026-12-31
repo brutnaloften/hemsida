@@ -8,7 +8,13 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import satori, { type Font } from 'satori';
 import sharp from 'sharp';
-import { VERDICT_LABELS, type VERDICTS, type PARTIES, type ROLES } from '@/schema/promise';
+import {
+  VERDICT_LABELS,
+  verdictLabel,
+  type VERDICTS,
+  type PARTIES,
+  type ROLES,
+} from '@/schema/promise';
 import { partyName } from '@/lib/promise-labels';
 
 export const CARD_WIDTH = 1200;
@@ -201,7 +207,7 @@ export function facitCardTree(card: FacitShareCard, css: string): Node {
           verdictPill(
             css,
             r.verdict,
-            `${VERDICT_LABELS[r.verdict]} ${r.n.toLocaleString('sv-SE')}`,
+            `${verdictLabel(r.verdict, card.ended)} ${r.n.toLocaleString('sv-SE')}`,
             28,
           ),
         ),

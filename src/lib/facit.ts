@@ -10,7 +10,7 @@ import type { Term } from '@/schema/term';
 import { manifestoOnly } from '@/lib/manifesto';
 import { expiredSplit, outcomeBreakdownText, verdictCounts } from '@/lib/party-stats';
 import { ROLE_GROUP_LABELS, formatDate } from '@/lib/start-page';
-import { partyName } from '@/lib/promise-labels';
+import { partyName, VERDICT_DESCRIPTIONS } from '@/lib/promise-labels';
 import { isTermEnded, partyRole, termParties, type Role, type TermInfo } from '@/lib/terms';
 
 type VerdictValue = (typeof VERDICTS)[number];
@@ -235,7 +235,7 @@ export function outcomeGroups(
       heading: 'Återstår',
       rows: [
         ...whenAny('unassessed', {
-          explanation: 'Löftet har inte bedömts ännu.',
+          explanation: ended ? 'Löftet har inte bedömts ännu.' : VERDICT_DESCRIPTIONS.unassessed,
         }),
         ...whenAny('no_evidence'),
       ],

@@ -48,7 +48,7 @@ describe('Start page and Partier table on real data', () => {
       const row = rows.find((r) => r.party === card.party);
       expect(row, card.party).toBeDefined();
       expect(card.promises, card.party).toBe(row!.promiseCount);
-      expect(card.assessed, card.party).toBe(row!.assessed);
+      expect(card.raised, card.party).toBe(row!.raised);
     }
   });
 

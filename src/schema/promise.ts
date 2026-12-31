@@ -46,7 +46,7 @@ export const VERDICTS = [
 
 /** Swedish display labels for verdict values. */
 export const VERDICT_LABELS: Record<(typeof VERDICTS)[number], string> = {
-  unassessed: 'Inte bedömt',
+  unassessed: 'Väntar',
   no_evidence: 'Inga framsteg',
   in_progress: 'Pågår',
   fulfilled: 'Uppfyllt',
@@ -57,6 +57,14 @@ export const VERDICT_LABELS: Record<(typeof VERDICTS)[number], string> = {
   not_assessable: 'Ej bedömbart',
   expired: 'Löpt ut',
 };
+
+/**
+ * The label for a verdict shown in a given term: `unassessed` reads "Väntar" while the term runs
+ * and "Inte bedömt" once it has ended.
+ */
+export function verdictLabel(value: (typeof VERDICTS)[number], ended = false): string {
+  return ended && value === 'unassessed' ? 'Inte bedömt' : VERDICT_LABELS[value];
+}
 
 /**
  * Evidence kinds in pipeline order (dir -> sou/ds -> prop -> bet -> sfs); mot sits outside it. `skr`

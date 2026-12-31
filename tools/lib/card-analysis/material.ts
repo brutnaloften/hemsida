@@ -6,7 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { VERDICT_LABELS, type PromiseRecord, type Source } from '../schema.ts';
+import { verdictLabel, type PromiseRecord, type Source } from '../schema.ts';
 
 export interface Term {
   id: string;
@@ -125,7 +125,8 @@ function promiseBlock(data: Data, p: PromiseRecord): string {
     `Roles in the term, after the election: ${roles}`,
     `Summary: ${p.description}`,
     p.source.quote ? `Verbatim: ${p.source.quote}` : '',
-    `Verdict: ${VERDICT_LABELS[p.verdict.value]}${p.verdict.reasoning ? `. ${p.verdict.reasoning}` : ''}`,
+    // Model input, and part of the card's hash: keep the label that says it is not judged.
+    `Verdict: ${verdictLabel(p.verdict.value, true)}${p.verdict.reasoning ? `. ${p.verdict.reasoning}` : ''}`,
     p.evidence.length ? p.evidence.map((e) => evidenceLine(data, e)).join('\n') : 'No documents.',
   ]
     .filter(Boolean)

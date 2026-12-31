@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AgreementOutcome, Evidence } from '@/schema/promise';
 import {
   agreementOutcomeCounts,
-  assessedCount,
+  raisedCount,
   expiredSplit,
   isTermComplete,
   outcomeBreakdownText,
@@ -44,7 +44,10 @@ describe('party-stats', () => {
     expect(c.in_progress).toBe(0);
     expect(c.not_assessable).toBe(1);
     expect(c.expired).toBe(1);
-    expect(assessedCount(all)).toBe(2);
+    expect(raisedCount(all)).toBe(2);
+    const doc = { kind: 'prop', relevance: 'partial' } as never;
+    expect(raisedCount([{ verdict: { value: 'expired' }, evidence: [doc] }])).toBe(1);
+    expect(raisedCount([{ verdict: { value: 'expired' }, evidence: [] }])).toBe(0);
   });
 });
 
@@ -111,18 +114,18 @@ describe('verdict count texts', () => {
   it('keeps the unjudged framing when unassessed promises remain', () => {
     const counts = c({ unassessed: 2 });
     expect(isTermComplete(counts)).toBe(false);
-    expect(verdictSummaryText(2, counts)).toBe('Vi har inte bedömt något av de 2 löftena ännu.');
-    expect(verdictSummaryText(2, counts)).not.toContain('Alla');
-    expect(verdictAriaLabel(2, counts)).toBe('2 löften: 2 inte bedömda');
+    expect(verdictSummaryText(2, counts)).toBe('Alla 2 löften väntar fortfarande.');
+    expect(verdictSummaryText(2, counts)).not.toContain('gåtts igenom');
+    expect(verdictAriaLabel(2, counts)).toBe('2 löften: 2 väntar');
   });
   it('writes partial progress and singular forms as full sentences', () => {
     expect(verdictSummaryText(5, c({ fulfilled: 2, unassessed: 2, expired: 1 }))).toBe(
-      'Läget för de 5 löftena: 2 uppfyllda. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Vi har inte bedömt 2 löften ännu.',
+      'Läget för de 5 löftena: 2 uppfyllda. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Dessutom väntar 2 löften.',
     );
     expect(verdictSummaryText(1, c({ fulfilled: 1 }))).toBe('Löftet har gåtts igenom: 1 uppfyllt.');
-    expect(verdictSummaryText(1, c({ unassessed: 1 }))).toBe('Vi har inte bedömt löftet ännu.');
+    expect(verdictSummaryText(1, c({ unassessed: 1 }))).toBe('Löftet väntar fortfarande.');
     expect(verdictSummaryText(3, c({ expired: 1, unassessed: 2 }))).toBe(
-      'Det finns 3 löften. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Vi har inte bedömt 2 löften ännu.',
+      'Det finns 3 löften. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Dessutom väntar 2 löften.',
     );
   });
   it('mentions not assessable promises in summary and aria label', () => {
