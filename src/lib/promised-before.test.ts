@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { VERDICT_LABELS, type PromiseRecord, type VERDICTS } from '@/schema/promise';
 import { electionYear, promisedBefore, promisedBeforeText } from '@/lib/promised-before';
 import accepted from '@/data/promised-before.json';
+import cardTexts from '@/data/promised-before-analysis.json';
 import { pairs } from '@/data/promise-threads.json';
 import { checks } from '../../tools/promised-before-checks.json';
 import exclusions from '../../tools/promised-before-exclusions.json';
@@ -97,5 +98,15 @@ describe('src/data/promised-before.json', () => {
     );
     expect(listed.length).toBeGreaterThan(0);
     expect(listed.filter((k) => !same.has(k) || !passed.has(k) || k in exclusions)).toEqual([]);
+  });
+});
+
+describe('promised-before-analysis.json', () => {
+  it('has a headline and a text only for pages that have a card', () => {
+    for (const [id, card] of Object.entries(cardTexts)) {
+      expect(Object.keys(accepted), id).toContain(id);
+      expect(card.headline.length, id).toBeGreaterThan(0);
+      expect(card.text.length, id).toBeGreaterThan(0);
+    }
   });
 });

@@ -44,6 +44,38 @@ describe('apiAsk', () => {
   });
 });
 
+describe('apiAsk prompt cache', () => {
+  it('marks the instructions for caching and prices a cache write and read', async () => {
+    let sent: Anthropic.MessageCreateParamsNonStreaming | undefined;
+    const client = {
+      messages: {
+        create: async (params: Anthropic.MessageCreateParamsNonStreaming) => {
+          sent = params;
+          return {
+            content: [],
+            usage: {
+              input_tokens: 0,
+              output_tokens: 0,
+              cache_creation_input_tokens: 1e6,
+              cache_read_input_tokens: 1e6,
+            },
+          };
+        },
+      },
+    } as unknown as Anthropic;
+    const answer = await apiAsk({ flag: true, env, client })(request('p'));
+    expect(sent!.system).toEqual([
+      {
+        type: 'text',
+        text: expect.stringMatching(/^i\n\nAlways call/),
+        cache_control: { type: 'ephemeral' },
+      },
+    ]);
+    // Sonnet: 2.5 for the write, 0.2 for the read.
+    expect(answer.cost_usd).toBeCloseTo(2.7);
+  });
+});
+
 describe('per-run cap', () => {
   it('stops before a call whose estimate does not fit, and resumes free from the cache', async () => {
     const cacheDir = mkdtempSync(resolve(tmpdir(), 'cap-'));

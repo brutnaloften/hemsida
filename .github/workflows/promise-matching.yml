@@ -1,7 +1,8 @@
 name: Promise matching
 
 # Matches new and changed manifesto promises across election years and second-checks the `same`
-# pairs behind the "Lovat förut" card (hemsida-gx7d.6; docs/promise-threads.md, "In CI"), with the
+# pairs behind the "Lovat förut" card (hemsida-gx7d.6; docs/promise-threads.md, "In CI") and writes
+# the card texts that are new or whose input has changed (hemsida-gx7d.8), with the
 # billed Messages API (`--ci-api-billing`) under one cost cap, and opens ONE PR of the result. A run
 # with nothing new makes no model call and opens nothing. The PR is reviewed like any data PR; nothing
 # here merges.
@@ -16,7 +17,7 @@ on:
         type: boolean
         default: false
       max_cost_usd:
-        description: "Cap for both steps together (USD). Leave empty to use vars.MATCHING_MAX_COST_USD, or 5 if that is also unset."
+        description: "Cap for the model steps together (USD). Leave empty to use vars.MATCHING_MAX_COST_USD, or 5 if that is also unset."
         type: string
         default: ""
 
@@ -80,6 +81,7 @@ jobs:
           path: |
             tools/out/match-cache
             tools/out/recurrence-cache
+            tools/out/card-analysis-cache
           key: promise-matching-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: promise-matching-
 
@@ -118,7 +120,37 @@ jobs:
             --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
             --summary-out tools/out/check-summary.json ${DRY_RUN:+"$DRY_RUN"} | tee tools/out/check.log
           if [ -z "$DRY_RUN" ]; then
-            node -e 'console.log("status=" + require("./tools/out/check-summary.json").status)' \
+            node -e 'const s = require("./tools/out/check-summary.json");
+              console.log("status=" + s.status);
+              console.log("remaining_usd=" + Math.max(0, process.env.MAX_COST_USD - s.cost_usd))' \
+              >> "$GITHUB_OUTPUT"
+          fi
+        shell: bash
+
+      # The card texts need the agreements' full text, read from their PDFs. The runner's system
+      # python has no pypdf and the extractor runs `python3 -I`, hence a venv on PATH.
+      - name: Install pypdf
+        if: steps.check.outputs.status == 'complete'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdfvenv"
+          "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
+          echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
+
+      # Writes the texts of new cards and rewrites those whose input changed (hemsida-gx7d.8).
+      - name: Write card texts
+        id: texts
+        if: steps.existing_pr.outputs.count == '0' && (inputs.dry_run || steps.check.outputs.status == 'complete')
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
+          MAX_COST_USD: ${{ steps.check.outputs.remaining_usd || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          node --experimental-strip-types tools/write-card-analysis.ts --fetch-docs \
+            --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
+            --summary-out tools/out/texts-summary.json ${DRY_RUN:+"$DRY_RUN"} | tee tools/out/texts.log
+          if [ -z "$DRY_RUN" ]; then
+            node -e 'console.log("status=" + require("./tools/out/texts-summary.json").status)' \
               >> "$GITHUB_OUTPUT"
           fi
         shell: bash
@@ -130,18 +162,23 @@ jobs:
           path: |
             tools/out/match-cache
             tools/out/recurrence-cache
+            tools/out/card-analysis-cache
           key: promise-matching-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Report a reached cap
         if: steps.match.outputs.status == 'budget_exceeded' || steps.check.outputs.status == 'budget_exceeded'
         run: echo "::warning::the cost cap was reached; no PR this run, the next one goes on from the cache"
 
+      - name: Report a reached cap in the card texts
+        if: steps.texts.outputs.status == 'budget_exceeded'
+        run: echo "::warning::the cost cap was reached; no card text written this run, the next one goes on from the cache"
+
       - name: Format and find changes
         id: diff
         if: steps.check.outputs.status == 'complete'
         run: |
           pnpm fmt
-          if [ -n "$(git status --porcelain -- src/data tools/promise-match-record.json tools/promised-before-checks.json)" ]; then
+          if [ -n "$(git status --porcelain -- src/data tools/promise-match-record.json tools/promised-before-checks.json tools/promised-before-analysis-record.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -169,7 +206,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add -- src/data/promise-threads.json src/data/promised-before.json \
-            tools/promise-match-record.json tools/promised-before-checks.json
+            tools/promise-match-record.json tools/promised-before-checks.json \
+            src/data/promised-before-analysis.json tools/promised-before-analysis-record.json
           git commit -m "chore(data): match new and changed manifesto promises"
           git push -u origin "$BRANCH"
           {
@@ -177,6 +215,7 @@ jobs:
             echo ""
             echo '```'
             cat tools/out/check.log
+            cat tools/out/texts.log
             echo '```'
           } | head -c 60000 > tools/out/pr-body.md
           gh pr create --title "chore(data): match new and changed manifesto promises" \

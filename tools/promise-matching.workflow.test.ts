@@ -17,15 +17,20 @@ describe('promise-matching.yml', () => {
     expect(yaml).not.toMatch(/gh pr merge|--admin|automerge/i);
   });
 
-  it('bills both tools through the gated api judge under a cap', () => {
+  it('bills every tool through the gated api judge under a cap', () => {
     const model = steps.filter((s) => s.env?.['ANTHROPIC_API_KEY']);
-    expect(model.map((s) => s.name)).toEqual(['Match promises', 'Second-check the same pairs']);
+    expect(model.map((s) => s.name)).toEqual([
+      'Match promises',
+      'Second-check the same pairs',
+      'Write card texts',
+    ]);
     for (const step of model) {
       expect(step.run).toContain('--judge api --ci-api-billing --max-cost "$MAX_COST_USD"');
       expect(step.env!['BRUTNA_CI_API_BILLING']).toBe('1');
       expect(Object.keys(step.env!)).not.toContain('GH_TOKEN');
     }
-    // The second step gets what the first left of the cap.
+    // Each later step gets what the one before left of the cap.
     expect(model[1]!.env!['MAX_COST_USD']).toContain('steps.match.outputs.remaining_usd');
+    expect(model[2]!.env!['MAX_COST_USD']).toContain('steps.check.outputs.remaining_usd');
   });
 });
