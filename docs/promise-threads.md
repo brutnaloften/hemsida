@@ -56,6 +56,20 @@ It takes every `same` pair (changed versions are not shown), less the hand exclu
 
 A committed answer in `tools/promised-before-checks.json` stands while the text asked about is the same (its `input` hash), so only new and changed pairs cost anything; each answer records the `model` that gave it. A cited promise with the verdict `unassessed` leaves the card's verdict sentence out.
 
+## Card texts
+
+`tools/write-card-analysis.ts` (bead `hemsida-gx7d.8`) writes a headline and a short running text for a card. The card shows them above the fold; a card without a text keeps the two sentences above.
+
+```sh
+node --experimental-strip-types tools/write-card-analysis.ts --dry-run          # cards without a current answer
+node --experimental-strip-types tools/write-card-analysis.ts --ids <id,...>     # write these
+node --experimental-strip-types tools/write-card-analysis.ts --stale-only       # rewrite changed ones
+```
+
+The writer gets the promise, the earlier promises with their verdicts, reasoning and documents, the linked agreement points, other promises on the same subject, the parties' roles per term and passages from the government agreements of those terms (`tools/lib/card-analysis/`). It may also use its own knowledge of Swedish politics for context and reasons. A second call checks every sentence: quotes, figures, verdicts and "nämns inte" claims against the material and the agreements' full text, other claims from the model's own knowledge, rejected unless certain. A rejected text is rewritten once, then dropped. The writer may also answer that there is no conclusion to draw.
+
+The agreement text is read from `tools/out/<source-id>.txt` (`--docs-dir`), or with `--fetch-docs` from the source's PDF (pypdf). `tools/promised-before-analysis-record.json` holds each card's input hash and outcome, with the rejected sentences of a dropped one; a card is written again only when the hash changes (its data, or the prompts). The CI workflow runs with `--stale-only`, so it writes no card that has not been tried before.
+
 ## Incremental matching
 
 `tools/promise-match-record.json` holds, for every manifesto promise that has been matched, a hash of the text either step reads (party, year, area, title, description, keywords, quote). `match-promises.ts` asks only about promises that are missing from it or changed, keeps the earlier answers about the others, and writes nothing when there is nothing new. `--full` asks about everything again.
@@ -66,4 +80,4 @@ The second check judges each pair alone, so its answers can contradict each othe
 
 ## In CI
 
-`.github/workflows/promise-matching.yml` (weekly and `workflow_dispatch`, with a `dry_run` input) runs both tools with `--judge api --ci-api-billing` under one cap (the dispatch input, else the repository variable `MATCHING_MAX_COST_USD`, else 5 USD; the second step gets what the first left) and opens one PR of the result, on a `data/promise-matching-*` branch, after the quality gates. It is reviewed like any data PR; nothing merges by itself. A run that reaches the cap writes no data; its answers are kept in the Actions cache and the next run goes on from them. `--judge fake` runs both tools offline.
+`.github/workflows/promise-matching.yml` (weekly and `workflow_dispatch`, with a `dry_run` input) runs both tools, then `write-card-analysis.ts --stale-only`, with `--judge api --ci-api-billing` under one cap (the dispatch input, else the repository variable `MATCHING_MAX_COST_USD`, else 5 USD; the second step gets what the first left) and opens one PR of the result, on a `data/promise-matching-*` branch, after the quality gates. It is reviewed like any data PR; nothing merges by itself. A run that reaches the cap writes no data; its answers are kept in the Actions cache and the next run goes on from them. `--judge fake` runs both tools offline.

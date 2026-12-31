@@ -22,6 +22,7 @@ import ProgressLists from '@/components/ProgressLists.astro';
 import PromisedBefore from '@/components/PromisedBefore.astro';
 import { promisedBefore } from '@/lib/promised-before';
 import acceptedPairs from '@/data/promised-before.json';
+import cardTexts from '@/data/promised-before-analysis.json';
 import { evidenceAnchor, progressView } from '@/lib/progress-view';
 import { analysisState, linkCardSummary } from '@/lib/analysis-view';
 import { TYPE_LABELS, aiTagKind, partyName } from '@/lib/promise-labels';
@@ -329,7 +330,14 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
         </section>
         {
           cited.length > 0 && mainParty && (
-            <PromisedBefore party={mainParty} cited={cited} sources={sources} />
+            <PromisedBefore
+              party={mainParty}
+              cited={cited}
+              analysis={(cardTexts as Record<string, { headline: string; text: string }>)[
+                promise.id
+              ]}
+              sources={sources}
+            />
           )
         }
         {

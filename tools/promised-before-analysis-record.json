@@ -1,0 +1,66 @@
+{
+  "val2022-kd-infor-anonyma-vittnen": {
+    "input": "1f1a95fc7ab78a7b",
+    "status": "written"
+  },
+  "val2022-l-sverige-gar-med-i-nato": {
+    "input": "c9a302f6cd2f8b6e",
+    "status": "written"
+  },
+  "val2022-m-stoppa-kompetensutvisningar": {
+    "input": "c4d611808f3602ac",
+    "status": "written"
+  },
+  "val2022-sd-sarskilt-hedersbrott": {
+    "input": "d35bafd407d4ac90",
+    "status": "written"
+  },
+  "val2022-v-nytt-pensionssystem": {
+    "input": "5bc934d841cfcd0c",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Alla tre förändringarna gäller delar av det nuvarande systemet, medan V kräver ett nytt.",
+        "reason": "Calls a directive and an inquiry proposal 'förändringar', which overstates them. The verdict says only the surplus distribution is a change within the current system."
+      }
+    ]
+  },
+  "val2026-c-reformera-reglerna-kring-strandskydd": {
+    "input": "61c20fa6007c1d6b",
+    "status": "written"
+  },
+  "val2026-kd-max-12-barn-smabarnsgrupper": {
+    "input": "fc9b3f833ef81665",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "KD får in minskade barngrupper i avtalet men inget tak på tolv barn",
+        "reason": "Agreement point is joint M/C/KD/L; material does not show KD secured it. 'KD får in' implies causal influence unsupported by material."
+      }
+    ]
+  },
+  "val2026-l-tillat-fri-hyressattning-i-nyproduktion": {
+    "input": "05b00393054c61d9",
+    "status": "written"
+  },
+  "val2026-mp-fler-nattag": {
+    "input": "66ef1cf3ad6724c9",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "Miljöpartiet är i opposition och har bara riksdagen att driva frågan i.",
+        "reason": "The material does not support 'bara riksdagen'. Opposition parties have other channels too, so this is an unsupported overstatement and editorialising."
+      }
+    ]
+  },
+  "val2026-s-inga-religiosa-friskolor": {
+    "input": "5050418b36037f12",
+    "status": "dropped",
+    "rejected": [
+      {
+        "sentence": "När S regerar med MP och stöd av C och L blir förbudet i januariavtalet ett etableringsstopp för nya konfessionella friskolor och bättre kontroll av de befintliga. Etableringsstoppet skjuter regeringen upp, och riksdagen beslutar 2022 i stället om tillståndskrav och demokrativillkor för skolorna medan ett förbud avslås. I opposition nöjer sig S sedan med att vilja förbjuda nya religiösa friskolor, men nu kräver partiet åter att inga ska finnas. Avtalet bakom regeringen som M, C, KD och L bildar 2026 nämner inte religiösa friskolor.",
+        "reason": "hand review: says the prohibition is already in januariavtalet, and that S is in opposition when it narrows the demand in the 2022 manifesto, when S still governed"
+      }
+    ]
+  }
+}
