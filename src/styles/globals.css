@@ -406,6 +406,9 @@
   .party-chip[data-letters]::before {
     content: attr(data-letters);
   }
+  .party-chip-compact {
+    @apply h-6 w-[30px] border text-[11px];
+  }
   .party-chip-inline {
     @apply h-7 w-8 border-[1.5px] text-xs;
   }
@@ -609,6 +612,14 @@
   /* Absent members: stripes, so the segment is not told apart by colour alone. */
   .vote-bar > [data-vote="absent"] {
     background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--dashed) 3px 4px);
+  }
+  /* The bar in VoteSummary: no frame, a gap between the sides, absent members a plain track. */
+  .vote-bar-slim {
+    @apply h-2 gap-0.5 border-0;
+  }
+  .vote-bar-slim > [data-vote="absent"] {
+    background-color: hsl(var(--border));
+    background-image: none;
   }
   .result-tag {
     @apply inline-flex min-h-8 items-center border-2 px-3 text-sm font-semibold;

@@ -246,7 +246,7 @@ export default function DecisionList({
           Kunde inte ladda alla beslut. Ladda om sidan för att söka, filtrera, sortera och se fler.
         </p>
       )}
-      <ul className="mt-2 divide-y border-y">
+      <ul className="mt-2 divide-y">
         {visible.map((r) => (
           <DecisionRow key={r.id} row={r} href={`${base}beslut/${r.id}/`} roles={roles} />
         ))}

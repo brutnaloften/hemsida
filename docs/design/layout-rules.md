@@ -1,0 +1,36 @@
+# Layout rules
+
+How rows, cards and boxes are laid out on the site. The owner picked this direction on 2026-12-31
+(bead `hemsida-kw8y`, alternative A). Reference implementation: `src/components/DecisionRow.tsx`.
+
+## Do not put everything inline
+
+A row of facts, badges, figures and chips that wrap into each other reads as thrown together. Give
+each kind of fact its own line or column.
+
+1. One fact per line. At most two short facts joined by a dot ("13 augusti 2026 · Socialutskottet").
+2. The title comes first, at one fixed left edge.
+3. The outcome sits in one fixed-width column on the right (decision rows: 20rem from 768px). On
+   narrower screens it stacks under the title.
+4. Labels and figures go in an aligned grid, never in a sentence of counts.
+5. One filled or boxed signal per row, besides party chips. Everything else is text.
+6. Lists have dividers between items, not boxes around them.
+7. 4-8px within a group, 16-24px between groups.
+8. One link per destination. A whole row may be that one link.
+9. One vote display everywhere: `VoteSummary` in `src/components/ui/vote-summary.tsx`.
+
+Leave out what the reader does not need in a list: identifiers such as document numbers, and lines
+that say something is missing ("no linked promise").
+
+## Also
+
+- No lines under headings, including a top border on the list that follows a heading.
+- AI is marked only with the small `AiTag`, never with sentences about it.
+- Visible text is Swedish, in the present tense.
+
+## The vote block
+
+`VoteSummary` takes the totals (yes, no, abstain, absent), the parties on each side and their roles.
+It draws an 8px bar, then one row per side that has votes: label, figure, party chips. Absent
+members are in the bar and its spoken label, not in a row. The result ("Riksdagen säger ja") goes
+above it and any note about the vote below.

@@ -299,7 +299,7 @@ const keyList = [
       <a href={path('beslut')} class="text-sm underline underline-offset-2">Se alla beslut ({num(decisionCounts.total)})</a>
     </div>
     <div class="mt-4" data-nosnippet>
-      <ul class="divide-y border-y">
+      <ul class="divide-y">
         {newDecisions.map((r) => (
           <DecisionRow row={r} href={`${base}beslut/${r.id}/`} roles={decisions.roles} />
         ))}

@@ -433,9 +433,10 @@ export function listDescription(
   return `Se vad riksdagen beslutar ${years}${votes}.`;
 }
 
-export function promiseCountLabel(n: number): string {
-  if (n === 0) return NO_PROMISE_TAG;
-  return n === 1 ? '1 löfte' : `${num(n)} löften`;
+/** The line of a decision row that says how many promises it touches; nothing when none. */
+export function touchedLine(n: number): string | undefined {
+  if (n === 0) return undefined;
+  return n === 1 ? 'Rör 1 löfte' : `Rör ${num(n)} löften`;
 }
 
 export const ENDED_LABEL = 'Gäller inte längre';
