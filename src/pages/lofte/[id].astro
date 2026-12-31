@@ -21,8 +21,7 @@ import StatisticEntry from '@/components/StatisticEntry.astro';
 import ProgressLists from '@/components/ProgressLists.astro';
 import PromisedBefore from '@/components/PromisedBefore.astro';
 import { promisedBefore } from '@/lib/promised-before';
-import reviewedPairs from '@/data/promised-before.json';
-import { threads } from '@/data/promise-threads.json';
+import acceptedPairs from '@/data/promised-before.json';
 import { evidenceAnchor, progressView } from '@/lib/progress-view';
 import { analysisState, linkCardSummary } from '@/lib/analysis-view';
 import { TYPE_LABELS, aiTagKind, partyName } from '@/lib/promise-labels';
@@ -75,7 +74,7 @@ export const getStaticPaths = (async () => {
           .map((e) => [e.data.id, e.data]),
       ),
       titles,
-      cited: promisedBefore(promise, reviewedPairs, threads, byId),
+      cited: promisedBefore(promise, acceptedPairs, byId),
       linkedTimelines: withoutShownDocuments(
         promise.evidence,
         linkedRiksdagTimelines(promise, byId),
