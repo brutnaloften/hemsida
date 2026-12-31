@@ -1,6 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { decisionId, disposition, htmlParagraphs, parseDecision, termOfRm } from './decisions.ts';
+import {
+  decisionId,
+  disposition,
+  htmlParagraphs,
+  parseDecision,
+  termOfRm,
+  outcomeChange,
+} from './decisions.ts';
 import type { SfsLaw } from './sfs-register.ts';
 
 /** Trimmed real dokumentstatus payloads: body html, attachments and some points and motions removed. */
@@ -194,5 +201,16 @@ describe('helpers', () => {
       'Första.',
       'Andra',
     ]);
+  });
+});
+
+describe('outcomeChange', () => {
+  const of = (outcome: string) => ({ outcome }) as Parameters<typeof outcomeChange>[0];
+
+  it('reports a definite outcome turning into another only', () => {
+    expect(outcomeChange(of('rejected'), of('adopted'))).toBe('adopted -> rejected');
+    expect(outcomeChange(of('adopted'), of('adopted'))).toBeNull();
+    expect(outcomeChange(of('adopted'), of('other'))).toBeNull();
+    expect(outcomeChange(of('other'), of('adopted'))).toBeNull();
   });
 });

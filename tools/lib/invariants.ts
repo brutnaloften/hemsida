@@ -1,12 +1,16 @@
 /**
- * Deterministic invariant checks over every promise (hemsida-vr32). Report only: a finding is a
+ * Deterministic invariant checks over every promise (hemsida-vr32) and the decision files
+ * (hemsida-5l60.7). Report only: a finding is a
  * question for a human or a session, filed as a bead, never a build failure. Each new class of
  * problem the owner reports adds a rule to `RULES`.
  *
  * Pure logic; tools/check-invariants.ts loads the files and prints the report.
  */
 import { isRiksdagEvidence } from './schema.ts';
-import type { PromiseRecord } from './schema.ts';
+import type { Decision, PromiseRecord } from './schema.ts';
+import { termOfRm } from './decisions.ts';
+import { betRef } from './fill-votes.ts';
+import { partyChoice } from './votes.ts';
 import { termHasEnded } from './apply-links.ts';
 import { manifestoYear, matchHash, type MatchRecord } from './match/record.ts';
 import {
@@ -23,7 +27,10 @@ import type { SfsStore } from './sfs-register.ts';
 export interface Finding {
   rule: RuleId;
   term: string;
-  /** Promise ids, one or, for a pair rule, several. */
+  /**
+   * What the finding is about: a promise id (several for a pair rule); for the decision rules a
+   * betänkande's dok_id, an sfs evidence key or `<decision id>#<point>`.
+   */
   ids: string[];
   /** Stable key for `tools/invariant-exceptions.json`: `<rule>:<ids joined by +>`. */
   key: string;
@@ -45,6 +52,13 @@ export interface InvariantInput {
   withdrawn?: Readonly<Record<string, { skr: string }>>;
   /** The committed cross-year matching and its second check (all terms). */
   matching?: MatchingData;
+  /** The committed decision files and the promises of all terms. */
+  decisions?: DecisionData;
+}
+
+export interface DecisionData {
+  decisions: readonly Decision[];
+  promises: readonly PromiseRecord[];
 }
 
 export interface MatchingData {
@@ -75,7 +89,11 @@ export type RuleId =
   | 'twin-verdicts'
   | 'withdrawn-bill'
   | 'never-matched'
-  | 'recurrence-disagreement';
+  | 'recurrence-disagreement'
+  | 'decision-missing'
+  | 'decision-law-missing'
+  | 'decision-vote-missing'
+  | 'decision-votes-disagree';
 
 type Draft = Pick<Finding, 'ids' | 'reason' | 'pairs'>;
 
@@ -333,6 +351,150 @@ function recurrenceDisagreement({ term, promises, matching }: InvariantInput): R
   return found('recurrence-disagreement', term, drafts);
 }
 
+const NO_DECISIONS = 'no decision files (tools/build-decisions.ts)';
+
+/** `a, b, c +2` */
+const listed = (items: readonly string[]) =>
+  items.slice(0, 3).join(', ') + (items.length > 3 ? ` +${items.length - 3}` : '');
+
+const betsOf = (p: PromiseRecord) =>
+  p.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'bet');
+
+/**
+ * A betänkande that a promise cites has no decision file. Only betänkanden of a term that has
+ * decision files at all are asked for (2018-2022 has none yet). A designation that names no
+ * riksmöte is reported under the citing promise's term.
+ */
+function decisionMissing({ term, promises, decisions }: InvariantInput): RuleResult {
+  if (!decisions) return { findings: [], skipped: NO_DECISIONS };
+  if (!decisions.decisions.some((d) => d.term === term)) return { findings: [] };
+  const have = new Set(decisions.decisions.map((d) => d.dok_id));
+  const missing = new Map<string, { designation: string; promises: Set<string> }>();
+  const own = new Set(promises.map((p) => p.id));
+  for (const p of decisions.promises) {
+    for (const e of betsOf(p)) {
+      const rm = betRef(e.designation)?.rm;
+      if (have.has(e.dok_id) || (rm ? termOfRm(rm) !== term : !own.has(p.id))) continue;
+      let entry = missing.get(e.dok_id);
+      if (!entry) {
+        missing.set(e.dok_id, (entry = { designation: e.designation, promises: new Set() }));
+      }
+      entry.promises.add(p.id);
+    }
+  }
+  return found(
+    'decision-missing',
+    term,
+    [...missing].map(([dokId, m]) => ({
+      ids: [dokId],
+      reason: `${m.designation} has no decision file; cited by ${listed([...m.promises].sort())}`,
+    })),
+  );
+}
+
+/**
+ * A promise links a betänkande and a law, and no decision file lists that law, so the decision page
+ * it belongs on shows neither the law nor, through it, the promise.
+ */
+function decisionLawMissing({ term, decisions }: InvariantInput): RuleResult {
+  if (!decisions) return { findings: [], skipped: NO_DECISIONS };
+  const inLaws = new Set(
+    decisions.decisions.flatMap((d) => d.laws.map((l) => `sfs-${l.sfs.replace(':', '-')}`)),
+  );
+  const byDok = new Map(decisions.decisions.map((d) => [d.dok_id, d]));
+  const missing = new Map<string, { promises: Set<string>; bets: Set<string>; terms: string[] }>();
+  for (const p of decisions.promises) {
+    const linked = betsOf(p).flatMap((e) => byDok.get(e.dok_id) ?? []);
+    if (linked.length === 0) continue;
+    for (const e of p.evidence.filter(isRiksdagEvidence)) {
+      if (e.kind !== 'sfs' || inLaws.has(e.dok_id)) continue;
+      let entry = missing.get(e.dok_id);
+      if (!entry) {
+        missing.set(e.dok_id, (entry = { promises: new Set(), bets: new Set(), terms: [] }));
+      }
+      entry.promises.add(p.id);
+      for (const d of linked) {
+        entry.bets.add(d.id);
+        entry.terms.push(d.term);
+      }
+    }
+  }
+  return found(
+    'decision-law-missing',
+    term,
+    [...missing]
+      // Once per law, in the earliest term of the decisions it is linked with.
+      .filter(([, m]) => [...m.terms].sort()[0] === term)
+      .map(([key, m]) => ({
+        ids: [key],
+        reason:
+          `no decision lists the law; ${listed([...m.promises].sort())} links it together with ` +
+          listed([...m.bets].sort()),
+      })),
+  );
+}
+
+/**
+ * A point that was not decided by acclamation and has no tally: a vote under special rules, which
+ * the API leaves without a table (hemsida-5l60.10 reads those from the protocols).
+ */
+function decisionVoteMissing({ term, decisions }: InvariantInput): RuleResult {
+  if (!decisions) return { findings: [], skipped: NO_DECISIONS };
+  return found(
+    'decision-vote-missing',
+    term,
+    decisions.decisions
+      .filter((d) => d.term === term)
+      .flatMap((d) =>
+        d.points
+          .filter((pt) => pt.method !== 'acclamation' && !pt.vote)
+          .map((pt) => ({
+            ids: [`${d.id}#${pt.punkt}`],
+            reason: `${pt.method === 'vote' ? 'decided by vote' : 'method unknown'}, no tally: ${pt.rubrik}`,
+          })),
+      ),
+  );
+}
+
+/** The party votes on bet evidence against the decision file's vote on the same point. */
+function decisionVotesDisagree({ term, promises, decisions }: InvariantInput): RuleResult {
+  if (!decisions) return { findings: [], skipped: NO_DECISIONS };
+  const byDok = new Map(decisions.decisions.map((d) => [d.dok_id, d]));
+  const drafts: Draft[] = [];
+  for (const p of promises) {
+    const wrong: string[] = [];
+    for (const e of betsOf(p)) {
+      const d = byDok.get(e.dok_id);
+      if (!d || !e.votes || !e.vote_point) continue;
+      const where = `${d.id} point ${e.vote_point.punkt}`;
+      const vote = d.points.find((pt) => String(pt.punkt) === e.vote_point!.punkt)?.vote;
+      if (!vote) {
+        wrong.push(`${where}: the decision file has no vote`);
+        continue;
+      }
+      if (vote.id && vote.id !== e.vote_point.votering_id.toLowerCase()) {
+        wrong.push(`${where}: another votering_id`);
+      }
+      if (vote.about !== 'decision') wrong.push(`${where}: the file has only the motivfråga`);
+      for (const [party, value] of Object.entries(e.votes)) {
+        const row = vote.parties[party as keyof typeof vote.parties];
+        const file =
+          row &&
+          partyChoice({
+            parti: party,
+            Ja: row[0],
+            Nej: row[1],
+            Avstår: row[2],
+            Frånvarande: row[3],
+          });
+        if (file !== value) wrong.push(`${where}: ${party} ${value}, file ${file ?? 'none'}`);
+      }
+    }
+    if (wrong.length > 0) drafts.push({ ids: [p.id], reason: listed(wrong) });
+  }
+  return found('decision-votes-disagree', term, drafts);
+}
+
 export const RULES: readonly Rule[] = [
   {
     id: 'stuck-in-progress',
@@ -360,6 +522,22 @@ export const RULES: readonly Rule[] = [
     id: 'recurrence-disagreement',
     title: "'Lovat förut' answers that disagree within a thread",
     run: recurrenceDisagreement,
+  },
+  {
+    id: 'decision-missing',
+    title: 'A cited betänkande without a decision file',
+    run: decisionMissing,
+  },
+  {
+    id: 'decision-law-missing',
+    title: 'A linked law that no decision lists',
+    run: decisionLawMissing,
+  },
+  { id: 'decision-vote-missing', title: 'A voted point without a tally', run: decisionVoteMissing },
+  {
+    id: 'decision-votes-disagree',
+    title: "Evidence votes that differ from the decision file's",
+    run: decisionVotesDisagree,
   },
 ];
 

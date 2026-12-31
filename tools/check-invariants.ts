@@ -1,5 +1,6 @@
 /**
- * Report-only invariant checks over every promise of every term (hemsida-vr32).
+ * Report-only invariant checks over every promise of every term (hemsida-vr32) and the committed
+ * decision files (hemsida-5l60.7).
  *   node --experimental-strip-types tools/check-invariants.ts [--today YYYY-MM-DD] [--out report.md]
  *     [--json report.json] [--limit N] [--root <dir>] [--out-dir <tools/out>] [--write-judged-none]
  *
@@ -17,13 +18,14 @@ import { z } from 'zod';
 import {
   renderReport,
   runRules,
+  type DecisionData,
   type InvariantInput,
   type MatchingData,
 } from './lib/invariants.ts';
 import { manifestoYear, RECORD_FILE } from './lib/match/record.ts';
 import { withdrawnPropsSchema } from './lib/withdrawn-props.ts';
 import { loadJson, writeJsonAtomic } from './lib/json.ts';
-import { promiseSchema } from './lib/schema.ts';
+import { decisionSchema, promiseSchema } from './lib/schema.ts';
 import {
   applySfsPropCorrections,
   sfsPropCorrectionsSchema,
@@ -111,6 +113,19 @@ const matching: MatchingData | undefined = record && {
   ),
 };
 
+const decisionFiles = terms.flatMap((term) => {
+  const dir = resolve(root, 'src/data', term, 'decisions');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => decisionSchema.parse(loadJson(resolve(dir, f))));
+});
+const decisions: DecisionData | undefined =
+  decisionFiles.length > 0
+    ? { decisions: decisionFiles, promises: [...byTerm.values()].flat() }
+    : undefined;
+
 const inputs: InvariantInput[] = terms.map((term) => {
   const promises = byTerm.get(term)!;
 
@@ -139,6 +154,7 @@ const inputs: InvariantInput[] = terms.map((term) => {
     ruledOut,
     withdrawn,
     matching,
+    decisions,
     ...(store && {
       sfs: { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
     }),

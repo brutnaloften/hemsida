@@ -6,7 +6,7 @@ import {
   titleTokens,
   type InvariantInput,
 } from './invariants.ts';
-import type { PromiseRecord } from './schema.ts';
+import type { Decision, PromiseRecord } from './schema.ts';
 
 const prop = { kind: 'prop', dok_id: 'P1', designation: 'Prop. 2024/25:1a', relevance: 'full' };
 
@@ -110,6 +110,103 @@ describe('withdrawn-bill', () => {
       evidence: [{ ...prop, note: 'Regeringen drog tillbaka den (Skr. 2024/25:2).' }],
     });
     expect(ids(input([promise('a'), marked], { withdrawn }), 'withdrawn-bill')).toEqual(['a']);
+  });
+});
+
+const bet = (dok_id: string, over: Record<string, unknown> = {}) => ({
+  kind: 'bet',
+  dok_id,
+  designation: 'Bet. 2024/25:JuU1',
+  relevance: 'full',
+  ...over,
+});
+const sfsEntry = { kind: 'sfs', dok_id: 'sfs-2025-9', designation: 'SFS 2025:9' };
+
+function decision(over: Record<string, unknown> = {}) {
+  return {
+    id: '2024-25-juu1',
+    term: '2022-2026',
+    dok_id: 'B1',
+    laws: [{ sfs: '2025:9' }],
+    points: [{ punkt: 1, rubrik: 'Lagförslaget', method: 'acclamation' }],
+    ...over,
+  } as unknown as Decision;
+}
+
+const withDecisions = (promises: PromiseRecord[], list: Decision[]) =>
+  input(promises, { decisions: { decisions: list, promises } });
+
+describe('decision-missing', () => {
+  it('flags a cited betänkande without a file, in a term that has files', () => {
+    const p = [promise('a', { evidence: [bet('B2')] })];
+    expect(ids(withDecisions(p, [decision()]), 'decision-missing')).toEqual(['B2']);
+    expect(ids(withDecisions(p, [decision({ dok_id: 'B2' })]), 'decision-missing')).toEqual([]);
+    expect(ids(withDecisions(p, [decision({ term: '2026-2030' })]), 'decision-missing')).toEqual(
+      [],
+    );
+  });
+
+  it('flags a designation it cannot read a riksmöte from', () => {
+    const p = [promise('a', { evidence: [bet('B2', { designation: 'JuU1' })] })];
+    expect(ids(withDecisions(p, [decision()]), 'decision-missing')).toEqual(['B2']);
+  });
+});
+
+describe('decision-law-missing', () => {
+  it('flags a law linked with a decision that no decision lists', () => {
+    const p = [promise('a', { evidence: [bet('B1'), sfsEntry] })];
+    const none = withDecisions(p, [decision({ laws: [] })]);
+    expect(ids(none, 'decision-law-missing')).toEqual(['sfs-2025-9']);
+    expect(ids(withDecisions(p, [decision()]), 'decision-law-missing')).toEqual([]);
+    const elsewhere = [decision({ laws: [] }), decision({ id: 'x', dok_id: 'B9' })];
+    expect(ids(withDecisions(p, elsewhere), 'decision-law-missing')).toEqual([]);
+  });
+});
+
+describe('decision-vote-missing', () => {
+  it('flags a point without a tally unless it was decided by acclamation', () => {
+    const points = [
+      { punkt: 1, rubrik: 'a', method: 'vote' },
+      { punkt: 2, rubrik: 'b', method: 'unknown' },
+      { punkt: 3, rubrik: 'c', method: 'vote', vote: {} },
+    ];
+    expect(ids(withDecisions([], [decision({ points })]), 'decision-vote-missing')).toEqual([
+      '2024-25-juu1#1',
+      '2024-25-juu1#2',
+    ]);
+    expect(ids(withDecisions([], [decision()]), 'decision-vote-missing')).toEqual([]);
+  });
+});
+
+describe('decision-votes-disagree', () => {
+  const vote = { id: 'abc', about: 'decision', parties: { L: [10, 0, 0, 2] } };
+  const list = [decision({ points: [{ punkt: 1, rubrik: 'a', method: 'vote', vote }] })];
+  const cites = (votes: Record<string, string>, punkt = '1') => [
+    promise('a', {
+      evidence: [bet('B1', { votes, vote_point: { punkt, rubrik: 'a', votering_id: 'ABC' } })],
+    }),
+  ];
+
+  it('accepts the same votes', () => {
+    expect(ids(withDecisions(cites({ L: 'yes' }), list), 'decision-votes-disagree')).toEqual([]);
+  });
+
+  it('flags another votering_id and a file with only the motivfråga', () => {
+    const reason = (over: Record<string, unknown>) => {
+      const points = [{ punkt: 1, rubrik: 'a', method: 'vote', vote: { ...vote, ...over } }];
+      const report = runRules([withDecisions(cites({ L: 'yes' }), [decision({ points })])]);
+      return report.rules.find((r) => r.id === 'decision-votes-disagree')!.findings[0]?.reason;
+    };
+    expect(reason({ id: 'def' })).toBe('2024-25-juu1 point 1: another votering_id');
+    expect(reason({ about: 'reasoning' })).toBe(
+      '2024-25-juu1 point 1: the file has only the motivfråga',
+    );
+  });
+
+  it('flags another stance, a party without a row and a point without a vote', () => {
+    for (const p of [cites({ L: 'no' }), cites({ S: 'yes' }), cites({ L: 'yes' }, '2')]) {
+      expect(ids(withDecisions(p, list), 'decision-votes-disagree')).toEqual(['a']);
+    }
   });
 });
 
