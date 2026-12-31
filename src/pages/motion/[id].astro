@@ -160,6 +160,7 @@ const sourceLinks = decisions.map((d) => ({
           </p>
         </section>
 
+        {groups.length > 0 && (
         <section class="mt-10" aria-labelledby="yrkanden">
           <h2 id="yrkanden" class={h2}>{text.SECTION_TITLES.proposes}</h2>
           <ol class="mt-3">
@@ -183,6 +184,7 @@ const sourceLinks = decisions.map((d) => ({
             ))}
           </ol>
         </section>
+        )}
 
         <section class="mt-10" aria-labelledby="loften">
           <div class="flex flex-wrap items-center justify-between gap-2">

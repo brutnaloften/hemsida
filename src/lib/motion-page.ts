@@ -76,6 +76,8 @@ export function commonAnswer(
   decisions: DecisionsByReport,
   today = todayDate(),
 ): Answer | null {
+  // The Riksdag can publish a motion before it has registered its yrkanden.
+  if (m.yrkanden.length === 0) return termEnded(m.term, today) ? 'missing' : 'pending';
   const answers = new Set(m.yrkanden.map((y) => answerOf(y, decisions, m.term, today)));
   return answers.size === 1 ? [...answers][0]! : null;
 }

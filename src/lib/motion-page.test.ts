@@ -124,6 +124,14 @@ it('explains a rejected yrkande beside a vote the committee loses', () => {
   );
 });
 
+it('has a sentence for a motion without registered yrkanden', () => {
+  const m = withYrkanden([]);
+  expect(page.commonAnswer(m, decisions, '2026-09-30')).toBe('pending');
+  expect(page.answerSentence(m, decisions, '2026-09-30')).toBe(
+    'Riksdagen har inte avgjort motionen än',
+  );
+});
+
 it('writes yrkande numbers as runs', () => {
   expect(page.yrkandeLabel(['2', '3', '4', '7'])).toBe('Yrkandena 2–4 och 7');
   expect(page.yrkandeLabel(['1', '2'])).toBe('Yrkandena 1 och 2');
@@ -133,7 +141,9 @@ it('writes yrkande numbers as runs', () => {
 it('every committed motion gives a page: an answer, a decision and no false support', () => {
   for (const m of motions) {
     expect(page.answerSentence(m, decisions), m.id).not.toBe('');
-    expect(page.motionDecisions(m, decisions).length, m.id).toBeGreaterThan(0);
+    if (m.yrkanden.some((y) => y.chamber !== null)) {
+      expect(page.motionDecisions(m, decisions).length, m.id).toBeGreaterThan(0);
+    }
     for (const g of page.groupYrkanden(m, decisions)) {
       // A vote for the yrkande never ends in a no, or the other way round.
       const [vote, ...more] = g.votes;

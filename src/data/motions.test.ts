@@ -36,10 +36,12 @@ describe('motion files', () => {
     expect(bad).toEqual([]);
   });
 
-  it('link to a decision that exists', () => {
+  // A motion that only a promise cites can still be waiting for its betänkande.
+  it('link every answered yrkande to a decision that exists', () => {
     const reports = new Set(
       TERMS.flatMap((term) => {
         const path = fileURLToPath(new URL(`./${term}/decisions`, import.meta.url));
+        if (!existsSync(path)) return [];
         return readdirSync(path).map((f) => {
           const d = JSON.parse(readFileSync(`${path}/${f}`, 'utf8')) as Decision;
           return `${d.rm}:${d.beteckning}`;
@@ -47,9 +49,11 @@ describe('motion files', () => {
       }),
     );
     const without = motions.flatMap(({ name, data }) =>
-      (data as Motion).yrkanden.some((y) => y.report?.split(',').some((r) => reports.has(r)))
-        ? []
-        : [name],
+      (data as Motion).yrkanden.some(
+        (y) => y.chamber !== null && !y.report?.split(',').some((r) => reports.has(r)),
+      )
+        ? [name]
+        : [],
     );
     expect(without).toEqual([]);
   });
