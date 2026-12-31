@@ -1124,12 +1124,6 @@
       "same": false
     },
     {
-      "earlier": "val2018-m-infor-ett-bidragstak",
-      "later": "val2026-m-sakerstall-att-bidragstaket-trader-i-kraft",
-      "reason": "Both commit to the same benefit cap so work always pays; the later one just ensures it fully takes effect.",
-      "same": true
-    },
-    {
       "earlier": "val2022-m-bidragstak",
       "later": "val2026-m-sakerstall-att-bidragstaket-trader-i-kraft",
       "reason": "Earlier promises introducing cap; later promises ensuring an already-decided cap fully takes effect, an implementation follow-up.",
@@ -1170,12 +1164,6 @@
       "later": "val2026-m-slopa-mangdrabatten",
       "reason": "Earlier also removes all sentencing discounts for adults over 18, a substantial second commitment beyond volume discount.",
       "same": false
-    },
-    {
-      "earlier": "val2022-m-nationell-vardformedling",
-      "later": "val2026-m-slutfor-nationell-vardformedling",
-      "reason": "Both promise the same national care referral service letting patients get care elsewhere; 2026 finishes the 2022 commitment.",
-      "same": true
     },
     {
       "earlier": "val2018-m-tillat-altruistiskt-surrogatmoderskap",
