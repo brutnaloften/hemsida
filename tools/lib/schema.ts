@@ -6,3 +6,4 @@ export * from '../../src/schema/basis.ts';
 export * from '../../src/schema/perspectives.ts';
 export * from '../../src/schema/progress.ts';
 export * from '../../src/schema/analysis.ts';
+export * from '../../src/schema/decision.ts';

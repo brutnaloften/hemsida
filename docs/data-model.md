@@ -510,6 +510,22 @@ Rules enforced by the writer's checks (`tools/lib/analysis/`): quotes verbatim i
 
 The file is a flat array, one per term rather than one per promise: it is small, the matcher loads all of it at once, and a rejection is a one-line PR diff. A pair appears at most once. Accepting a previously rejected pair means deleting its row and adding the evidence.
 
+## Decisions
+
+A **decision** is a betänkande the chamber has decided: everything the Riksdag did in one matter, as deterministic facts. The schema is `src/schema/decision.ts` (strict, never holds model text); `parseDecision` in `tools/lib/decisions.ts` builds it from the cached dokumentstatus XML (`tools/out/riksdag-text/<dok_id>.xml`) and the SFS store's laws, without file or network access. It returns null for anything that is not a betänkande with a recorded decision (`isBetDecided`).
+
+- `id` is `<rm>-<beteckning>` lowercased, without diacritics (`2023-24-ufou1`). `term` is the term the riksmöte starts in, not the one the decision date falls in.
+- `date` is the chamber's decision date (`betDecisionDate`), `published` the betänkande's own date.
+- `summary` is the Riksdag's "Beslut i korthet" (`notis`) as plain-text paragraphs, unchanged.
+- `proposals` are the propositions, skrivelser, redogörelser and framställningar the betänkande handles; `laws` are the SFS store's laws that cite it.
+- `outcome`: `adopted`, `rejected`, `partly`, `motions_rejected`, `motions_supported`, `filed` (a skrivelse, redogörelse or utlåtande laid to the handlingar; it wins over a motion that got support in the same betänkande) or `other`. It is read from what each committee point's text does and whether that text stood in the chamber. Anything that cannot be read safely is `other`, including a betänkande partly sent back to the committee (återförvisning) and a budget point that grants the funds as proposed and rejects the same proposal.
+- `points` (point 0, a procedural yrkande, is skipped): `kind` is `proposal`, `announcement`, `motions` or `other`; `winner` is `committee`, `reservation` (with its number), `other`, `rejected` or `unknown` (the chamber's decision text and the point data disagree).
+- `vilande: true` marks a point that adopts a constitutional amendment as vilande (first reading): `adopted`, but not yet law. A page must say so.
+- `method` is `vote`, `acclamation` or `unknown`. A point with a vote table is a vote even when the API says acklamation. A `vote` without a `vote` object means the API has no tally (special rules): never show it as acclamation or invent one.
+- `vote` is the sakfråga; the motivfråga only when it is the only table. With `about: reasoning` the matter itself was decided by acclamation, so a page must check `about` before showing the vote as a vote on the bill. Rows are `[ja, nej, avstår, frånvarande]`, `other` is the `-` row (members without a party), and `totals` must equal the sum of the rows.
+- `main_point` is the first point that adopts or rejects a proposal or a law, whether or not it was voted on, else null. A vote on another point is never promoted to it.
+- `motions`: signer, party (null for no or several parties) and the points whose text cites the motion. It is empty for motions the committee disposes of through a list of rejected yrkanden (an annex, often called "utskottets förteckning över avstyrkta motionsyrkanden").
+
 ## Edge cases
 
 - **The promise is an inquiry.** Use type `inquiry`. It is `fulfilled` once the inquiry directive exists (a `dir` evidence entry judged `match` at `high` confidence); a later SOU is shown as evidence only. See "Inquiry promises" under the verdict rules (bead `hemsida-02a`).
