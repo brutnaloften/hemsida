@@ -30,14 +30,27 @@
       "text": "Riksdagen antar regeringens förslag till lag om tilläggsskatt med den ändringen att 2 kap. 20 § ska ha den lydelse som föreslås i bilaga 1 i motionen.",
       "committee": "Bifall",
       "chamber": "Bifall",
-      "report": "2023/24:SkU6"
+      "report": "2023/24:SkU6",
+      "points": [
+        {
+          "punkt": 1,
+          "proposed": "bifall"
+        }
+      ]
     },
     {
       "number": "2",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att regeringen skyndsamt ska genomföra en nödvändig översyn med förbättringar av lagtext och motivtexter och tillkännager detta för regeringen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2023/24:SkU6"
+      "report": "2023/24:SkU6",
+      "points": [
+        {
+          "punkt": 3,
+          "proposed": "avslag",
+          "support": "nej"
+        }
+      ]
     }
   ]
 }

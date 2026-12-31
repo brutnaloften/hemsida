@@ -36,16 +36,28 @@
     {
       "number": "1",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att regeringen bör utreda en mer långtgående skyldighet att ta emot kontanter, inklusive för offentligrättsliga tjänster samt tjänster av offentligrättslig karaktär, och tillkännager detta för regeringen.",
-      "committee": "BifallDelvis",
+      "committee": "Bifall delvis",
       "chamber": "Bifall delvis",
-      "report": "2025/26:FiU39"
+      "report": "2025/26:FiU39",
+      "points": [
+        {
+          "punkt": 2,
+          "proposed": "delvis"
+        }
+      ]
     },
     {
       "number": "2",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att regeringen bör återkomma med en plan för hur skyldigheten att ta emot kontanter kan förenas med ändamålsenlig tillsyn och sanktioner och tillkännager detta för regeringen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2025/26:FiU39"
+      "report": "2025/26:FiU39",
+      "points": [
+        {
+          "punkt": 3,
+          "proposed": "avslag"
+        }
+      ]
     }
   ]
 }

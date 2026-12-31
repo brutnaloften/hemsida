@@ -5,7 +5,14 @@
 import { z } from 'zod';
 import { decisionId, termOfRm } from './decisions.ts';
 import { decodeEntities } from './riksdag-text.ts';
-import { motionSchema, PARTIES, type Decision, type Motion, type PromiseRecord } from './schema.ts';
+import {
+  motionSchema,
+  PARTIES,
+  type Decision,
+  type Motion,
+  type PromiseRecord,
+  type Yrkande,
+} from './schema.ts';
 
 /** A motion that may get a page; whether it does is decided by its `subtyp`. */
 export interface Candidate {
@@ -133,6 +140,30 @@ const statusSchema = z.object({
 
 const PARTY_SET: ReadonlySet<string> = new Set(PARTIES);
 
+const spelled = (answer: string) => answer.trim().replace(/^Bifall ?delvis$/i, 'Bifall delvis');
+
+/**
+ * One spelling of an answer: `BifallDelvis` -> `Bifall delvis`, `Avslag,Avslag` -> `Avslag` (the
+ * count is kept in `split`). Answers that differ stay listed: `Avslag, Bifall`.
+ */
+export function normalizeAnswers<T extends Pick<Yrkande, 'committee' | 'chamber' | 'split'>>(
+  yrkande: T,
+): T {
+  const parts = (v: string | null) => (v === null ? [] : v.split(',').map(spelled));
+  const committee = parts(yrkande.committee);
+  const chamber = parts(yrkande.chamber);
+  const join = (v: string[]) => (v.length === 0 ? null : [...new Set(v)].join(', '));
+  // `, ` is what `join` writes for differing answers: already counted.
+  const raw = [yrkande.committee, yrkande.chamber].some((v) => v !== null && /,(?! )/.test(v));
+  const split = raw ? Math.max(committee.length, chamber.length) : yrkande.split;
+  return {
+    ...yrkande,
+    committee: join(committee),
+    chamber: join(chamber),
+    ...(split ? { split } : {}),
+  };
+}
+
 /** A motion from its `dokumentstatus` JSON, or null when it is an individual member's motion. */
 export function parseMotion(json: unknown): Motion | null {
   const s = statusSchema.parse(json).dokumentstatus;
@@ -154,13 +185,15 @@ export function parseMotion(json: unknown): Motion | null {
       .filter((i) => i.roll === 'undertecknare')
       .map((i) => ({ name: i.namn, party: PARTY_SET.has(i.partibet) ? i.partibet : null })),
     answers: s.dokuppgift?.uppgift.find((u) => u.kod === 'motgrund')?.text || null,
-    yrkanden: (s.dokforslag?.forslag ?? []).map((f) => ({
-      number: f.nummer || '1',
-      text: [f.lydelse, f.lydelse2].filter(Boolean).join(' '),
-      committee: f.utskottet || null,
-      chamber: f.kammaren || null,
-      report: f.behandlas_i || null,
-    })),
+    yrkanden: (s.dokforslag?.forslag ?? []).map((f) =>
+      normalizeAnswers({
+        number: f.nummer || '1',
+        text: [f.lydelse, f.lydelse2].filter(Boolean).join(' '),
+        committee: f.utskottet || null,
+        chamber: f.kammaren || null,
+        report: f.behandlas_i || null,
+      }),
+    ),
   });
   if (!parsed.success) throw new Error(`${d.dok_id}: ${parsed.error.message}`);
   return parsed.data;
