@@ -5,6 +5,7 @@ import {
   cardRelevance,
   cardVotes,
   documentTrail,
+  trailParts,
   groupEvidence,
   groupSteps,
   ruledOutPairs,
@@ -259,4 +260,16 @@ describe('every promise', () => {
     }
     expect(cards).toBeGreaterThan(0);
   });
+});
+
+it('splits a trail document into a label and a value', () => {
+  const d = decision('a', {
+    laws: [{ sfs: '2023:823', title: '', base_sfs: '2017:1201', in_force: null }],
+  });
+  const trail = documentTrail({ decision: d, entries: [] }, buildDecisionIndex([d]), { id: 'p' });
+  expect(trail.map((t) => trailParts(t, d))).toEqual([
+    { term: 'Proposition', value: '2023/24:28' },
+    { term: 'Betänkande', value: '2023/24:a' },
+    { term: 'Lag', value: 'SFS 2023:823' },
+  ]);
 });

@@ -19,6 +19,8 @@ each kind of fact its own line or column.
 7. 4-8px within a group, 16-24px between groups.
 8. One link per destination. A whole row may be that one link.
 9. One vote display everywhere: `VoteSummary` in `src/components/ui/vote-summary.tsx`.
+10. A box about one thing with several documents lists them as a label grid (label left, value
+    right), one per line, as in the decision card of a promise's timeline.
 
 Leave out what the reader does not need in a list: identifiers such as document numbers, and lines
 that say something is missing ("no linked promise").

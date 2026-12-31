@@ -138,11 +138,9 @@ it('says what a vote on the point is about', () => {
     decisions,
   );
   const [vote] = groups.find((g) => g.yrkanden.some((y) => y.number === '4'))!.votes;
-  expect(page.pointVoteText(vote!)).toBe(
-    'Omröstning om utskottets förslag i punkt 4: 89 ja, 91 nej, 119 avstår',
-  );
+  expect(page.pointVoteText(vote!)).toBe('Omröstning om utskottets förslag i punkt 4');
   const point = { ...vote!.point, vote: { ...vote!.point.vote!, about: 'reasoning' as const } };
-  expect(page.pointVoteText({ point })).toMatch(/^Omröstning om utskottets motivering i punkt 4: /);
+  expect(page.pointVoteText({ point })).toBe('Omröstning om utskottets motivering i punkt 4');
 });
 
 it('writes yrkande numbers as runs', () => {

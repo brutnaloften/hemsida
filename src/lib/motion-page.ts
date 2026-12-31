@@ -272,10 +272,8 @@ export function lostPointNote(
 export function pointVoteText({ point }: Pick<YrkandeVote, 'point'>): string {
   const { vote } = point;
   if (vote) {
-    const [yes, no, abstain] = vote.totals;
     const what = vote.about === 'reasoning' ? 'utskottets motivering' : 'utskottets förslag';
-    const abstained = abstain > 0 ? `, ${abstain} avstår` : '';
-    return `Omröstning om ${what} i punkt ${point.punkt}: ${yes} ja, ${no} nej${abstained}`;
+    return `Omröstning om ${what} i punkt ${point.punkt}`;
   }
   if (point.method === 'acclamation') return 'utan omröstning';
   if (point.method === 'vote') return 'rösterna saknas i riksdagens öppna data';

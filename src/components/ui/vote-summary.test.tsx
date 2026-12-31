@@ -15,6 +15,19 @@ describe('VoteSummary', () => {
     expect(out).not.toContain('Frånvarande</dt>');
   });
 
+  it('takes other words for the sides, also in the bar label', () => {
+    const out = renderToStaticMarkup(
+      <VoteSummary
+        totals={[3, 2, 0, 0]}
+        sides={[[], [], []]}
+        roles={{}}
+        labels={['För', 'Emot', 'Avstår']}
+      />,
+    );
+    expect(out).toContain('aria-label="3 för, 2 emot, 0 avstår, 0 frånvarande"');
+    expect(out).toContain('Emot</dt>');
+  });
+
   it('keeps absent members in the bar', () => {
     expect(html([1, 0, 0, 2], [[], [], []])).toContain('data-vote="absent"');
   });

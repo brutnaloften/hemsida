@@ -1,11 +1,7 @@
 ---
-/** The vote bar, the count line and which parties are on which side. */
-import { PartyChip } from '@/components/ui/party-chip';
-import { voteSides, type PartyRef } from '@/lib/decision-page';
-import { tallyLabel } from '@/lib/decision-text';
-import { VOTE_LABELS } from '@/lib/promise-page';
-import { partyName } from '@/lib/promise-labels';
-import { VOTE_VALUES } from '@/schema/promise';
+/** The main vote of a decision: the shared vote block, with what a yes means under it. */
+import { VoteSummary } from '@/components/ui/vote-summary';
+import { roleRecord, sideParties, type PartyRef } from '@/lib/decision-page';
 import type { DecisionVote } from '@/schema/decision';
 
 interface Props {
@@ -15,27 +11,7 @@ interface Props {
   note?: string | undefined;
 }
 const { vote, parties, note } = Astro.props;
-const [yes, no, abstain, absent] = vote.totals;
-const sides = voteSides(vote.parties, parties);
 ---
 
-{note && <p class="mb-2 text-sm font-medium">{note}</p>}
-<div class="vote-bar" role="img" aria-label={tallyLabel(vote.totals)}>
-  {VOTE_VALUES.map((v, i) => vote.totals[i]! > 0 && <span data-vote={v} style={`flex:${vote.totals[i]} 0 0`} />)}
-</div>
-<p class="mt-2 text-lg">
-  <strong>{yes}</strong> ja &middot; <strong>{no}</strong> nej
-  {abstain > 0 && <> &middot; <strong>{abstain}</strong> avstår</>} &middot; {absent} frånvarande
-</p>
-<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
-  {
-    sides.map((side) => (
-      <li class="flex flex-wrap items-center gap-1">
-        <span class="mr-1 text-xs text-muted-foreground">{VOTE_LABELS[side.value]}</span>
-        {side.parties.map(({ party, role }) => (
-          <PartyChip party={party} role={role} size="inline" title={partyName(party)} />
-        ))}
-      </li>
-    ))
-  }
-</ul>
+<VoteSummary totals={vote.totals} sides={sideParties(vote.parties, parties)} roles={roleRecord(parties)} />
+{note && <p class="mt-2 text-sm font-medium">{note}</p>}

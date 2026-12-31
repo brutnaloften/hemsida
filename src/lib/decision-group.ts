@@ -10,6 +10,7 @@ import {
   mainPoint,
   ownVotes,
 } from '@/lib/decision-page';
+import { PROPOSAL_KIND_LABELS } from '@/lib/decision-text';
 import type { TimelineStep } from '@/lib/promise-page';
 import type { Decision, DecisionPoint } from '@/schema/decision';
 import type { PARTIES, RiksdagEvidence, VoteValue } from '@/schema/promise';
@@ -251,4 +252,13 @@ export function trailMark(
   if (!t.linked) return 'unlinked';
   const relevance = t.entry?.relevance;
   return mixed && relevance !== 'full' ? relevance : undefined;
+}
+
+/** A trail document as a label and a value: "Proposition" and "2025/26:301". */
+export function trailParts(t: TrailDocument, d: Decision): { term: string; value: string } {
+  if (t.kind === 'sfs') return { term: 'Lag', value: t.label };
+  const value = t.label.replace(/^(Prop|Bet|Skr|Redog|Framst)\.\s*/, '');
+  if (t.kind === 'bet') return { term: 'Betänkande', value };
+  const kind = d.proposals.find((p) => p.dok_id === t.dokId)?.kind ?? 'proposition';
+  return { term: PROPOSAL_KIND_LABELS[kind], value };
 }
