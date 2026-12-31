@@ -433,6 +433,23 @@ function changedFilesText(paths: readonly string[]): string {
   return [...listed, ...counts].join(', ');
 }
 
+/** The body of the PR a run with a failed billed step opens for its free files (hemsida-xuhh). */
+export function buildFreeFilesPrBody(input: {
+  bead: string;
+  term: string;
+  changedPaths: readonly string[];
+}): string {
+  return [
+    `Bead: ${input.bead}`,
+    '',
+    `Incremental Riksdag pipeline for ${input.term}: a step before the decision files failed, so this ` +
+      'PR holds only the decision and motion files, which are written without a model. No promise, ' +
+      'verdict or freshness date changed; the next run takes the same window again.',
+    '',
+    `Changed files: ${changedFilesText(input.changedPaths)}`,
+  ].join('\n');
+}
+
 /**
  * The PR body the bead's acceptance criteria require: the window, document and pair counts, every
  * promise this run changed with its verdict transition, spend per step and total against the cap,
@@ -508,7 +525,7 @@ export interface StepReport {
 export function jobSummaryLines(
   reports: readonly StepReport[],
   outcomeStatus: string,
-  opts: { committed?: boolean } = {},
+  opts: { committed?: boolean; freeFiles?: boolean } = {},
 ): string[] {
   const committed = opts.committed ?? false;
   return [
@@ -533,7 +550,11 @@ export function jobSummaryLines(
         : 'This run committed what it DID finish instead of discarding it (see the PR). Only steps ' +
           'that write text about promises this run changed did not finish, so the freshness ' +
           'watermark advanced as usual; the annotations name what each of them left undone.'
-      : 'No commit and no PR were made this run. Every judgement already sent is cached ' +
+      : (opts.freeFiles
+          ? 'Nothing the billed steps wrote was committed; the decision and motion files have a PR of ' +
+            'their own, which must be merged or closed before a re-run. '
+          : 'No commit and no PR were made this run. ') +
+        'Every judgement already sent is cached ' +
         '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
         'and only pays for what is still remaining above.',
   ];
@@ -660,7 +681,7 @@ export function interruptedOutcome(
   step: string,
   runName: string,
   status: string,
-  opts: { committed?: boolean } = {},
+  opts: { committed?: boolean; freeFiles?: boolean } = {},
 ): InterruptedOutcome {
   const committed = opts.committed ?? false;
   if (status === 'budget_exceeded') {
@@ -688,6 +709,10 @@ export function interruptedOutcome(
     exitCode: 1,
     annotation:
       `::error::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
-      `"${status}"; no commit, no PR. Re-run to recover from the cache.`,
+      `"${status}"; ` +
+      (opts.freeFiles
+        ? 'only the decision and motion files were committed, in a PR of their own. Re-run once it ' +
+          'is merged or closed to recover from the cache.'
+        : 'no commit, no PR. Re-run to recover from the cache.'),
   };
 }

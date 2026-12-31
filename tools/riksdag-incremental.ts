@@ -103,7 +103,11 @@
  *
  * Recovery (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` — a genuine
  * unrecovered error, not a budget cap or an exhausted validator — still aborts the whole run before
- * step 10: no commit, no PR either way, and the run exits 1. A step reporting `failed` includes one
+ * step 10: nothing it judged or wrote is committed, and the run exits 1. The free decision and motion
+ * files are not lost with it (hemsida-xuhh): after putting `src/data` back, the run builds them (9c,
+ * 9d, after ingest-sfs for the term if step 7 was not reached) and opens a PR with those files only,
+ * which the review job merges like any other. The same happens when scoring or anything else after
+ * step 3 and before 9c throws. A step reporting `failed` includes one
  * whose own finalizing write (its results/manifest file, or — for write-reasoning — a promise file
  * itself) throws partway through; `link.ts`/`judge-sfs.ts`/`write-reasoning.ts` all force `failed` in
  * that case rather than keep reporting whatever judging status they had reached, so a caller never
@@ -165,6 +169,7 @@ import {
   assertStagingGuard,
   isTermRunning,
   PROGRESS_STEP,
+  buildFreeFilesPrBody,
   buildPrBody,
   buildPrTitle,
   DECISIONS_STEP,
@@ -452,7 +457,7 @@ function runBilled(
 function writeJobSummary(
   reports: readonly StepReport[],
   outcomeStatus: string,
-  opts: { committed?: boolean } = {},
+  opts: { committed?: boolean; freeFiles?: boolean } = {},
 ): void {
   const text = jobSummaryLines(reports, outcomeStatus, opts).join('\n') + '\n';
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
@@ -479,6 +484,245 @@ function writeGithubOutput(values: Record<string, string>): void {
     appendFileSync(outputPath, text);
   } else {
     console.error(text);
+  }
+}
+
+/**
+ * Steps 9c and 9d: the decision and motion files. Offline or plain open data, no model, no cost.
+ * Failures are reported as `incomplete` steps and never thrown.
+ */
+function writeFreeFiles(linkRunName: string): void {
+  // --- 9c. Decision files (hemsida-5l60.6): offline and free, after every billed step. ------------
+  const decisionFailures: string[] = [];
+  const attempt = (what: string, fn: () => void): void => {
+    try {
+      fn();
+    } catch (err) {
+      decisionFailures.push(what);
+      console.error(`${what} failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+  if (!fake && endedTerm !== term) {
+    // Nothing else ingests the ended term. `--doktyp` also keeps its freshness entry untouched.
+    const deadline =
+      Date.now() +
+      Math.min(ENDED_TERM_REFRESH_TIMEOUT_MS, ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000);
+    const bounded = (script: string, args: string[]): void => {
+      console.error(`$ node ${script} ${args.join(' ')}`);
+      execFileSync('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args], {
+        cwd: scriptRoot,
+        stdio: 'inherit',
+        timeout: subprocessTimeoutMs(deadline - Date.now()),
+      });
+    };
+    attempt(`refresh of ${endedTerm}`, () => {
+      bounded('tools/ingest-riksdag.ts', ['--term', endedTerm, '--doktyp', 'prop,bet']);
+      bounded('tools/fetch-riksdag-text.ts', ['--term', endedTerm, '--types', 'bet']);
+      bounded(
+        'tools/ingest-sfs.ts',
+        ingestSfsArgs(endedTerm, resolve(scoreOutDir, 'sfs-store', `${endedTerm}.json`)),
+      );
+    });
+  }
+  // Also after a failed refresh: what the caches hold is built, and no file loses anything.
+  attempt('build-decisions', () =>
+    nodeRun('tools/build-decisions.ts', [
+      '--root',
+      root,
+      '--out-dir',
+      scoreOutDir,
+      '--term',
+      decisionTerms.join(','),
+      '--keep-published',
+    ]),
+  );
+  // The repeal date of the acts in the decision files of every term (hemsida-5l60.13), a bounded
+  // number a run, longest unchecked first. It writes as it goes, so a cut-off run keeps its work.
+  if (!fake) {
+    attempt('refresh-repeals', () => {
+      const args = ['--root', root, '--cache', resolve(scoreOutDir, 'sfsr-cache')];
+      console.error(`$ node tools/refresh-repeals.ts ${args.join(' ')}`);
+      execFileSync(
+        'node',
+        ['--experimental-strip-types', resolve(scriptRoot, 'tools/refresh-repeals.ts'), ...args],
+        {
+          cwd: scriptRoot,
+          stdio: 'inherit',
+          timeout: subprocessTimeoutMs(
+            REPEAL_REFRESH_TIMEOUT_MS,
+            ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
+          ),
+        },
+      );
+    });
+  }
+  if (decisionFailures.length > 0) {
+    stepReports.push(
+      reportOf(DECISIONS_STEP, linkRunName, {
+        status: 'incomplete',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: decisionFailures.length,
+      }),
+    );
+  }
+
+  // --- 9d. Motion files (hemsida-5l60.25): after the decision files they are selected from. --------
+  // Free; a bounded number of requests a run. It writes file by file, so a failed or cut-off run
+  // keeps what it has and the next one takes the rest.
+  try {
+    const args = [
+      '--root',
+      root,
+      '--out-dir',
+      scoreOutDir,
+      '--term',
+      decisionTerms.join(','),
+      ...(fake ? ['--offline'] : ['--max-requests', String(MOTION_MAX_REQUESTS)]),
+    ];
+    console.error(`$ node tools/ingest-motions.ts ${args.join(' ')}`);
+    execFileSync(
+      'node',
+      ['--experimental-strip-types', resolve(scriptRoot, 'tools/ingest-motions.ts'), ...args],
+      {
+        cwd: scriptRoot,
+        stdio: 'inherit',
+        timeout: subprocessTimeoutMs(
+          MOTION_TIMEOUT_MS,
+          ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
+        ),
+      },
+    );
+  } catch (err) {
+    console.error(`ingest-motions failed: ${err instanceof Error ? err.message : String(err)}`);
+    stepReports.push(
+      reportOf(MOTIONS_STEP, linkRunName, {
+        status: 'incomplete',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: 1,
+      }),
+    );
+  }
+}
+
+/**
+ * hemsida-xuhh: a billed step that fails must not lose the free files. Puts back everything this run
+ * wrote under `src/data` (unjudged evidence, the watermark, the ledger, candidates), builds the
+ * decision and motion files again from what is left, and opens a PR with those only. Returns whether
+ * it did; never throws, so the failure that brought the run here is what gets reported.
+ */
+function publishFreeFiles(linkRunName: string): boolean {
+  try {
+    const written = changedPathsAt(root, ['src/data']).filter((p) => !dirtyAtStart.has(p));
+    const untracked = new Set(
+      parseNameList(gitAt(root, 'ls-files', '--others', '--exclude-standard', '--', 'src/data')),
+    );
+    const tracked = written.filter((p) => !untracked.has(p));
+    if (tracked.length > 0) gitAt(root, 'checkout', 'HEAD', '--', ...tracked);
+    for (const p of written.filter((path) => untracked.has(path))) rmSync(resolve(root, p));
+
+    // The term's SFS store, if the run stopped before step 7: the decision files take laws from it.
+    if (!fake && !sfsIngested) {
+      try {
+        const args = ingestSfsArgs(term, resolve(scoreOutDir, 'sfs-store', `${term}.json`));
+        console.error(`$ node tools/ingest-sfs.ts ${args.join(' ')}`);
+        execFileSync(
+          'node',
+          ['--experimental-strip-types', resolve(scriptRoot, 'tools/ingest-sfs.ts'), ...args],
+          {
+            cwd: scriptRoot,
+            stdio: 'inherit',
+            timeout: subprocessTimeoutMs(
+              ENDED_TERM_REFRESH_TIMEOUT_MS,
+              ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
+            ),
+          },
+        );
+      } catch (err) {
+        console.error(`ingest-sfs failed: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+    writeFreeFiles(linkRunName);
+
+    const paths = changedPathsAt(root, ['src/data']).filter(
+      (p) => !dirtyAtStart.has(p) && /\/(decisions|motions)\//.test(p),
+    );
+    if (paths.length === 0) return false;
+    assertStagingGuard(paths);
+    openPr(
+      paths,
+      `feat(data): Riksdag decision and motion files ${today}`,
+      buildFreeFilesPrBody({ bead, term, changedPaths: paths }),
+    );
+    return true;
+  } catch (err) {
+    console.error(
+      `::warning::riksdag-incremental: could not publish the decision and motion files: ` +
+        (err instanceof Error ? err.message : String(err)),
+    );
+    return false;
+  }
+}
+
+// --- 11. One PR for the whole run. -----------------------------------------------------------------
+/** Commits `paths` on a fresh branch, pushes it, opens the PR and goes back to the current branch. */
+function openPr(paths: string[], title: string, body: string, beforePush?: () => void): void {
+  const branch = `data/riksdag-incremental-${term}-${stamp}`;
+  const baseBranch = gitAt(root, 'rev-parse', '--abbrev-ref', 'HEAD');
+  gitAt(root, 'checkout', '-B', branch);
+  try {
+    gitAt(root, 'add', '--', ...paths);
+    // Re-check exactly what was staged, not just what this run intended to add: a bug upstream that
+    // also dirtied something outside the allow-list must never slip through via `git add -A` drift.
+    assertStagingGuard(parseNameList(gitAt(root, 'diff', '--cached', '--name-only')));
+    gitAt(root, 'commit', '-m', title);
+    beforePush?.();
+    if (fake) {
+      console.error(
+        `--fake: committed on scratch branch ${branch} (not pushed, no PR). Would-be PR title: ${title}`,
+      );
+      console.error(body);
+    } else {
+      gitAt(root, 'push', '-u', 'origin', branch);
+      try {
+        execFileSync('gh', ['label', 'create', PR_LABEL, '--color', '0E8A16', '--force'], {
+          cwd: root,
+          stdio: 'ignore',
+        });
+      } catch {
+        // Best-effort: an existing label (or no `gh` label-admin rights) must never block the PR.
+      }
+      const pr = execFileSync(
+        'gh',
+        ['pr', 'create', '--title', title, '--body', body, '--label', PR_LABEL],
+        { cwd: root, encoding: 'utf-8' },
+      ).trim();
+      console.error(`PR: ${pr}`);
+      // hemsida-bss6.6: the head sha this PR was opened at — captured HERE, on the branch itself,
+      // right after `git push` above, not derived from `baseBranch`/`HEAD` once this script checks
+      // back out below. The PR number is parsed from `gh pr create`'s own stdout, a URL ending in
+      // `/pull/<n>` (never re-derived by re-querying `gh pr list`, which this run already paid the
+      // round-trip for once above in step 1).
+      const prNumber = parsePrNumberFromGhPrCreateOutput(pr);
+      if (!prNumber) {
+        throw new Error(
+          `riksdag-incremental: could not parse a PR number out of 'gh pr create' output: ${pr}`,
+        );
+      }
+      writeGithubOutput({
+        pr_number: prNumber,
+        head_sha: gitAt(root, 'rev-parse', 'HEAD'),
+      });
+    }
+  } finally {
+    try {
+      gitAt(root, 'checkout', baseBranch);
+    } catch {
+      // Best-effort cleanup; don't mask a real failure above.
+    }
   }
 }
 
@@ -525,99 +769,106 @@ const completenessPath = defaultCompletenessPath(root, term);
 const previousCompleteThrough = loadCompleteThrough(completenessPath);
 console.error(`Previous watermark: ${previous.latestPeriod}; scoring documents dated >= ${since}.`);
 
+const scoreOutDir = resolve(root, 'tools/out');
+const linkRunName = `${term}-${since}-${process.env.GITHUB_RUN_ID ?? 'local'}`;
+/** What `src/data` held before this run wrote anything: never reverted by `publishFreeFiles`. */
+const dirtyAtStart = new Set(changedPathsAt(root, ['src/data']));
+let sfsIngested = false;
+/** Set once the success path reaches step 9c: a failure after that is not a billed step's. */
+let freeFilesStarted = false;
+
 // --- 4. Ingest, fetch text, score (Jev), link scores to candidates. See #311. --------------------
 if (!fake) {
   nodeRun('tools/ingest-riksdag.ts', ['--term', term]);
   nodeRun('tools/fetch-riksdag-text.ts', ['--term', term]);
 }
 
-const scoreTemplatePath = resolve(scriptRoot, `tools/score-configs/incremental-${term}-v1.json`);
-const scoreTemplate = JSON.parse(readFileSync(scoreTemplatePath, 'utf8')) as Record<
-  string,
-  unknown
-> & {
-  inputs: { documents: Record<string, unknown> };
-  budget: { max_cost_usd: number; usd_per_million_tokens: number };
-};
-if (!fake && scoreTemplate.scorer && (scoreTemplate.scorer as { kind: string }).kind !== 'jev') {
-  // Belt and suspenders: this pipeline must never run anything but the jev scorer unattended.
-  throw new Error(
-    `${scoreTemplatePath} must use the jev scorer kind in CI, got ${JSON.stringify(scoreTemplate.scorer)}`,
-  );
-}
-const scoreRunName = `incremental-${term}-${stamp}`;
-const generatedScoreConfig = {
-  ...scoreTemplate,
-  name: scoreRunName,
-  inputs: { ...scoreTemplate.inputs, documents: { ...scoreTemplate.inputs.documents, since } },
-};
-const generatedConfigDir = resolve(root, 'tools/out/score-configs-generated');
-mkdirSync(generatedConfigDir, { recursive: true });
-const generatedScoreConfigPath = resolve(generatedConfigDir, `${scoreRunName}.json`);
-writeFileSync(generatedScoreConfigPath, JSON.stringify(generatedScoreConfig, null, 2));
-console.error(`Generated scoring config: ${generatedScoreConfigPath}`);
-
-const scoreOutDir = resolve(root, 'tools/out');
-const scoreArgs = [
-  generatedScoreConfigPath,
-  '--store-file',
-  resolve(scoreOutDir, 'riksdag-store', `${term}.json`),
-  '--cache-dir',
-  resolve(scoreOutDir, 'score-cache'),
-  '--runs-dir',
-  resolve(scoreOutDir, 'runs'),
-  '--text-dir',
-  resolve(scoreOutDir, 'riksdag-text'),
-  '--promises-root',
-  root,
-  ...(fake ? ['--scorer', 'fake'] : []),
-];
-run('node', [
-  '--max-old-space-size=4096',
-  '--experimental-strip-types',
-  resolve(scriptRoot, 'tools/score.ts'),
-  ...scoreArgs,
-]);
-const scoreRunActualName = fake ? `${scoreRunName}-fake` : scoreRunName;
-const scoreManifest = JSON.parse(
-  readFileSync(resolve(scoreOutDir, 'runs', scoreRunActualName, 'manifest.json'), 'utf8'),
-) as { status: string };
-if (scoreManifest.status !== 'complete') {
-  throw new Error(
-    `Score run ${scoreRunActualName} did not complete (status: ${scoreManifest.status}). Nothing ` +
-      'was linked, judged or opened as a PR; investigate and re-run (results already sent are cached).',
-  );
-}
-
-nodeRun('tools/link-scores.ts', [
-  '--run',
-  scoreRunActualName,
-  '--term',
-  term,
-  '--store',
-  resolve(scoreOutDir, 'riksdag-store', `${term}.json`),
-  '--results',
-  resolve(scoreOutDir, 'runs', scoreRunActualName, 'results.json'),
-  '--root',
-  root,
-]);
-
 // --- The shared CI budget: link-pairs, judge-sfs and write-reasoning each get remaining(). --------
 const budget = createBudget(capUsd);
 
-// Steps 5-11 (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` throws a
-// BilledStepInterrupted, caught below — no commit, no PR either way, exit 1. `budget_exceeded` and
+// Steps 4-11 (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` throws a
+// BilledStepInterrupted, caught below — nothing the billed steps wrote is committed, only the free
+// decision and motion files (`publishFreeFiles`, hemsida-xuhh), exit 1. `budget_exceeded` and
 // `incomplete` do NOT throw any more: `runBilled` returns their summary so the steps below can carry
 // whatever partial results they produced through to a commit; the final partial-run reporting
 // (warning annotation, job summary, PR body note) happens once, near the end of this `try`.
 try {
+  const scoreTemplatePath = resolve(scriptRoot, `tools/score-configs/incremental-${term}-v1.json`);
+  const scoreTemplate = JSON.parse(readFileSync(scoreTemplatePath, 'utf8')) as Record<
+    string,
+    unknown
+  > & {
+    inputs: { documents: Record<string, unknown> };
+    budget: { max_cost_usd: number; usd_per_million_tokens: number };
+  };
+  if (!fake && scoreTemplate.scorer && (scoreTemplate.scorer as { kind: string }).kind !== 'jev') {
+    // Belt and suspenders: this pipeline must never run anything but the jev scorer unattended.
+    throw new Error(
+      `${scoreTemplatePath} must use the jev scorer kind in CI, got ${JSON.stringify(scoreTemplate.scorer)}`,
+    );
+  }
+  const scoreRunName = `incremental-${term}-${stamp}`;
+  const generatedScoreConfig = {
+    ...scoreTemplate,
+    name: scoreRunName,
+    inputs: { ...scoreTemplate.inputs, documents: { ...scoreTemplate.inputs.documents, since } },
+  };
+  const generatedConfigDir = resolve(root, 'tools/out/score-configs-generated');
+  mkdirSync(generatedConfigDir, { recursive: true });
+  const generatedScoreConfigPath = resolve(generatedConfigDir, `${scoreRunName}.json`);
+  writeFileSync(generatedScoreConfigPath, JSON.stringify(generatedScoreConfig, null, 2));
+  console.error(`Generated scoring config: ${generatedScoreConfigPath}`);
+
+  const scoreArgs = [
+    generatedScoreConfigPath,
+    '--store-file',
+    resolve(scoreOutDir, 'riksdag-store', `${term}.json`),
+    '--cache-dir',
+    resolve(scoreOutDir, 'score-cache'),
+    '--runs-dir',
+    resolve(scoreOutDir, 'runs'),
+    '--text-dir',
+    resolve(scoreOutDir, 'riksdag-text'),
+    '--promises-root',
+    root,
+    ...(fake ? ['--scorer', 'fake'] : []),
+  ];
+  run('node', [
+    '--max-old-space-size=4096',
+    '--experimental-strip-types',
+    resolve(scriptRoot, 'tools/score.ts'),
+    ...scoreArgs,
+  ]);
+  const scoreRunActualName = fake ? `${scoreRunName}-fake` : scoreRunName;
+  const scoreManifest = JSON.parse(
+    readFileSync(resolve(scoreOutDir, 'runs', scoreRunActualName, 'manifest.json'), 'utf8'),
+  ) as { status: string };
+  if (scoreManifest.status !== 'complete') {
+    throw new Error(
+      `Score run ${scoreRunActualName} did not complete (status: ${scoreManifest.status}). Nothing ` +
+        'was linked, judged or opened as a PR; investigate and re-run (results already sent are cached).',
+    );
+  }
+
+  nodeRun('tools/link-scores.ts', [
+    '--run',
+    scoreRunActualName,
+    '--term',
+    term,
+    '--store',
+    resolve(scoreOutDir, 'riksdag-store', `${term}.json`),
+    '--results',
+    resolve(scoreOutDir, 'runs', scoreRunActualName, 'results.json'),
+    '--root',
+    root,
+  ]);
+
   // --- 5. Judge the candidates (link-pairs). -------------------------------------------------------
   const linkTemplatePath = resolve(scriptRoot, `tools/link-configs/ci-incremental-${term}-v1.json`);
   const linkTemplate = JSON.parse(readFileSync(linkTemplatePath, 'utf8')) as Record<
     string,
     unknown
   > & { inputs: { pairs: Record<string, unknown> } };
-  const linkRunName = `${term}-${since}-${process.env.GITHUB_RUN_ID ?? 'local'}`;
   const generatedLinkConfig = {
     ...linkTemplate,
     name: linkRunName,
@@ -719,6 +970,7 @@ try {
   // With a previous store, --refresh searches again for propositions that had no law in it: without
   // it the cached search pages never show a law issued since.
   if (!fake) nodeRun('tools/ingest-sfs.ts', ingestSfsArgs(term, sfsStorePath));
+  sfsIngested = true;
   let lawsNow: string[] = [];
   try {
     lawsNow = Object.keys(
@@ -1183,120 +1435,8 @@ try {
   if (!fake && (reasoningIds.length > 0 || ledgerWritten || analysisRan))
     run('pnpm', ['fmt'], root);
 
-  // --- 9c. Decision files (hemsida-5l60.6): offline and free, after every billed step. ------------
-  const decisionFailures: string[] = [];
-  const attempt = (what: string, fn: () => void): void => {
-    try {
-      fn();
-    } catch (err) {
-      decisionFailures.push(what);
-      console.error(`${what} failed: ${err instanceof Error ? err.message : String(err)}`);
-    }
-  };
-  if (!fake && endedTerm !== term) {
-    // Nothing else ingests the ended term. `--doktyp` also keeps its freshness entry untouched.
-    const deadline =
-      Date.now() +
-      Math.min(ENDED_TERM_REFRESH_TIMEOUT_MS, ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000);
-    const bounded = (script: string, args: string[]): void => {
-      console.error(`$ node ${script} ${args.join(' ')}`);
-      execFileSync('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args], {
-        cwd: scriptRoot,
-        stdio: 'inherit',
-        timeout: subprocessTimeoutMs(deadline - Date.now()),
-      });
-    };
-    attempt(`refresh of ${endedTerm}`, () => {
-      bounded('tools/ingest-riksdag.ts', ['--term', endedTerm, '--doktyp', 'prop,bet']);
-      bounded('tools/fetch-riksdag-text.ts', ['--term', endedTerm, '--types', 'bet']);
-      bounded(
-        'tools/ingest-sfs.ts',
-        ingestSfsArgs(endedTerm, resolve(scoreOutDir, 'sfs-store', `${endedTerm}.json`)),
-      );
-    });
-  }
-  // Also after a failed refresh: what the caches hold is built, and no file loses anything.
-  attempt('build-decisions', () =>
-    nodeRun('tools/build-decisions.ts', [
-      '--root',
-      root,
-      '--out-dir',
-      scoreOutDir,
-      '--term',
-      decisionTerms.join(','),
-      '--keep-published',
-    ]),
-  );
-  // The repeal date of the acts in the decision files of every term (hemsida-5l60.13), a bounded
-  // number a run, longest unchecked first. It writes as it goes, so a cut-off run keeps its work.
-  if (!fake) {
-    attempt('refresh-repeals', () => {
-      const args = ['--root', root, '--cache', resolve(scoreOutDir, 'sfsr-cache')];
-      console.error(`$ node tools/refresh-repeals.ts ${args.join(' ')}`);
-      execFileSync(
-        'node',
-        ['--experimental-strip-types', resolve(scriptRoot, 'tools/refresh-repeals.ts'), ...args],
-        {
-          cwd: scriptRoot,
-          stdio: 'inherit',
-          timeout: subprocessTimeoutMs(
-            REPEAL_REFRESH_TIMEOUT_MS,
-            ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
-          ),
-        },
-      );
-    });
-  }
-  if (decisionFailures.length > 0) {
-    stepReports.push(
-      reportOf(DECISIONS_STEP, linkRunName, {
-        status: 'incomplete',
-        cost_usd: 0,
-        sent: 0,
-        cached: 0,
-        skipped: decisionFailures.length,
-      }),
-    );
-  }
-
-  // --- 9d. Motion files (hemsida-5l60.25): after the decision files they are selected from. --------
-  // Free; a bounded number of requests a run. It writes file by file, so a failed or cut-off run
-  // keeps what it has and the next one takes the rest.
-  try {
-    const args = [
-      '--root',
-      root,
-      '--out-dir',
-      scoreOutDir,
-      '--term',
-      decisionTerms.join(','),
-      ...(fake ? ['--offline'] : ['--max-requests', String(MOTION_MAX_REQUESTS)]),
-    ];
-    console.error(`$ node tools/ingest-motions.ts ${args.join(' ')}`);
-    execFileSync(
-      'node',
-      ['--experimental-strip-types', resolve(scriptRoot, 'tools/ingest-motions.ts'), ...args],
-      {
-        cwd: scriptRoot,
-        stdio: 'inherit',
-        timeout: subprocessTimeoutMs(
-          MOTION_TIMEOUT_MS,
-          ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
-        ),
-      },
-    );
-  } catch (err) {
-    console.error(`ingest-motions failed: ${err instanceof Error ? err.message : String(err)}`);
-    stepReports.push(
-      reportOf(MOTIONS_STEP, linkRunName, {
-        status: 'incomplete',
-        cost_usd: 0,
-        sent: 0,
-        cached: 0,
-        skipped: 1,
-      }),
-    );
-  }
+  freeFilesStarted = true;
+  writeFreeFiles(linkRunName);
 
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
@@ -1450,15 +1590,7 @@ try {
     partialSteps,
   });
 
-  const branch = `data/riksdag-incremental-${term}-${stamp}`;
-  const baseBranch = gitAt(root, 'rev-parse', '--abbrev-ref', 'HEAD');
-  gitAt(root, 'checkout', '-B', branch);
-  try {
-    gitAt(root, 'add', '--', ...allChanged);
-    // Re-check exactly what was staged, not just what this run intended to add: a bug upstream that
-    // also dirtied something outside the allow-list must never slip through via `git add -A` drift.
-    assertStagingGuard(parseNameList(gitAt(root, 'diff', '--cached', '--name-only')));
-    gitAt(root, 'commit', '-m', title);
+  openPr(allChanged, title, body, () => {
     // hemsida-hmf2: this run committed real, already safe-to-publish work despite one or more billed
     // steps not fully finishing — report that plainly (job summary + warning annotations), rather
     // than the old "no commit, no PR" wording, which would now be false.
@@ -1470,54 +1602,12 @@ try {
         );
       }
     }
-    if (fake) {
-      console.error(
-        `--fake: committed on scratch branch ${branch} (not pushed, no PR). Would-be PR title: ${title}`,
-      );
-      console.error(body);
-    } else {
-      gitAt(root, 'push', '-u', 'origin', branch);
-      try {
-        execFileSync('gh', ['label', 'create', PR_LABEL, '--color', '0E8A16', '--force'], {
-          cwd: root,
-          stdio: 'ignore',
-        });
-      } catch {
-        // Best-effort: an existing label (or no `gh` label-admin rights) must never block the PR.
-      }
-      const pr = execFileSync(
-        'gh',
-        ['pr', 'create', '--title', title, '--body', body, '--label', PR_LABEL],
-        { cwd: root, encoding: 'utf-8' },
-      ).trim();
-      console.error(`PR: ${pr}`);
-      // hemsida-bss6.6: the head sha this PR was opened at — captured HERE, on the branch itself,
-      // right after `git push` above, not derived from `baseBranch`/`HEAD` once this script checks
-      // back out below. The PR number is parsed from `gh pr create`'s own stdout, a URL ending in
-      // `/pull/<n>` (never re-derived by re-querying `gh pr list`, which this run already paid the
-      // round-trip for once above in step 1).
-      const prNumber = parsePrNumberFromGhPrCreateOutput(pr);
-      if (!prNumber) {
-        throw new Error(
-          `riksdag-incremental: could not parse a PR number out of 'gh pr create' output: ${pr}`,
-        );
-      }
-      writeGithubOutput({
-        pr_number: prNumber,
-        head_sha: gitAt(root, 'rev-parse', 'HEAD'),
-      });
-    }
-  } finally {
-    try {
-      gitAt(root, 'checkout', baseBranch);
-    } catch {
-      // Best-effort cleanup; don't mask a real failure above.
-    }
-  }
+  });
 } catch (err) {
+  const freeFiles = !freeFilesStarted && publishFreeFiles(linkRunName);
   if (err instanceof BilledStepInterrupted) {
-    writeJobSummary(stepReports, err.summary.status);
-    const outcome = interruptedOutcome(err.step, err.runName, err.summary.status);
+    writeJobSummary(stepReports, err.summary.status, { freeFiles });
+    const outcome = interruptedOutcome(err.step, err.runName, err.summary.status, { freeFiles });
     console.error(outcome.annotation);
     process.exit(outcome.exitCode);
   }

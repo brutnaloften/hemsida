@@ -292,6 +292,50 @@ function addStraggler(
 // GITHUB_STEP_SUMMARY is explicitly unset: this test itself runs inside a real GitHub Actions job
 // when CI runs it, which sets that env var for the whole job (including this spawned child) — left
 // as is, the job summary table would go to that real file instead of this test's captured output.
+const MOTION = 'src/data/2022-2026/motions/2023-24-2761.json';
+
+/** Makes the fixture promise cite a motion that the motion cache holds. */
+function seedMotion(root: string): void {
+  const write = (rel: string, data: unknown) => {
+    mkdirSync(join(root, rel, '..'), { recursive: true });
+    writeFileSync(join(root, rel), JSON.stringify(data));
+  };
+  const path = join(
+    root,
+    `src/data/${TERM_FIXTURES[0]!.term}/promises/${TERM_FIXTURES[0]!.promiseId}.json`,
+  );
+  const promise = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+  promise['evidence'] = [
+    {
+      kind: 'mot',
+      dok_id: 'MOT1',
+      designation: '2023/24:2761',
+      title: 'En motion',
+      date: '2023-11-01',
+      url: 'https://data.riksdagen.se/dokument/MOT1.html',
+      relevance: 'partial',
+      note: null,
+    },
+  ];
+  writeFileSync(path, JSON.stringify(promise, null, 2));
+  git(root, 'commit', '-q', '-am', 'cite a motion');
+  write('tools/out/motions/list-2023-24.json', { MOT1: 'Partimotion' });
+  write('tools/out/motions/MOT1.json', {
+    dokumentstatus: {
+      dokument: {
+        dok_id: 'MOT1',
+        rm: '2023/24',
+        beteckning: '2761',
+        subtyp: 'Partimotion',
+        titel: 'En motion',
+        subtitel: 'av A (S)',
+        organ: 'MJU',
+        datum: '2023-11-01',
+      },
+    },
+  });
+}
+
 function runPipeline(
   root: string,
   term: string,
@@ -709,7 +753,7 @@ describe('riksdag-incremental.ts --fake: write-reasoning ending incomplete with 
 // report `failed` by making that step's own FINALIZING WRITE throw (the exact defensive fix review
 // flagged in tools/link.ts/judge-sfs.ts/write-reasoning.ts: a crash while writing output must never
 // be reported as a lesser status).
-describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the whole run, no commit at all', () => {
+describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the run, nothing it judged is committed', () => {
   const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
 
   it('link-pairs: forces LinkWriteError by pre-occupying its own output path with a plain file', () => {
@@ -737,6 +781,36 @@ describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the whole
     // its own output write failed.
     expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
     expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
+  });
+
+  // hemsida-xuhh: the free files survive a failed step, alone.
+  it.each([
+    ['link-pairs', `tools/out/link-runs/${term}-2026-08-14-local`],
+    ['scoring', 'tools/out/runs'],
+  ])('%s failing still commits the motion file, and nothing else', (_step, blocked) => {
+    const fixture = TERM_FIXTURES[0]!;
+    const root = setup(fixture);
+    seedMotion(root);
+    // A plain file where the step needs a directory.
+    mkdirSync(join(root, blocked, '..'), { recursive: true });
+    writeFileSync(join(root, blocked), 'not a directory');
+    const headBefore = git(root, 'rev-parse', 'HEAD');
+
+    const result = runPipeline(root, term, ['--max-cost', '5'], {
+      GITHUB_RUN_ID: undefined,
+      GITHUB_RUN_ATTEMPT: undefined,
+    });
+    expect(result.status, result.output).not.toBe(0);
+    const branch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(git(root, 'diff', '--name-only', headBefore, branch), result.output).toBe(MOTION);
+    expect(git(root, 'rev-parse', 'HEAD')).toBe(headBefore);
+    expect(git(root, 'status', '--porcelain', '--', 'src/data')).toBe('');
   });
 
   it('write-reasoning: forces a per-file write crash with a read-only straggler promise file', () => {
@@ -1487,49 +1561,9 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
 // hemsida-5l60.25: step 9d runs ingest-motions offline under `--fake`, from a seeded cache.
 describe('riksdag-incremental.ts --fake: motion files', () => {
   const fixture = TERM_FIXTURES[0]!;
-  const MOTION = 'src/data/2022-2026/motions/2023-24-2761.json';
-
-  function seed(root: string): void {
-    const write = (rel: string, data: unknown) => {
-      mkdirSync(join(root, rel, '..'), { recursive: true });
-      writeFileSync(join(root, rel), JSON.stringify(data));
-    };
-    const path = join(root, `src/data/${fixture.term}/promises/${fixture.promiseId}.json`);
-    const promise = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
-    promise['evidence'] = [
-      {
-        kind: 'mot',
-        dok_id: 'MOT1',
-        designation: '2023/24:2761',
-        title: 'En motion',
-        date: '2023-11-01',
-        url: 'https://data.riksdagen.se/dokument/MOT1.html',
-        relevance: 'partial',
-        note: null,
-      },
-    ];
-    writeFileSync(path, JSON.stringify(promise, null, 2));
-    git(root, 'commit', '-q', '-am', 'cite a motion');
-    write('tools/out/motions/list-2023-24.json', { MOT1: 'Partimotion' });
-    write('tools/out/motions/MOT1.json', {
-      dokumentstatus: {
-        dokument: {
-          dok_id: 'MOT1',
-          rm: '2023/24',
-          beteckning: '2761',
-          subtyp: 'Partimotion',
-          titel: 'En motion',
-          subtitel: 'av A (S)',
-          organ: 'MJU',
-          datum: '2023-11-01',
-        },
-      },
-    });
-  }
-
   it('commits the motion file of the new evidence', () => {
     const root = setup(fixture);
-    seed(root);
+    seedMotion(root);
     const { status, output } = runPipeline(root, fixture.term);
     expect(status, output).toBe(0);
     const changed = git(root, 'log', '--all', '--name-only', '--format=');
@@ -1538,7 +1572,7 @@ describe('riksdag-incremental.ts --fake: motion files', () => {
 
   it('a failing step is incomplete and the rest of the run is committed', () => {
     const root = setup(fixture);
-    seed(root);
+    seedMotion(root);
     // A motion file that does not parse stops ingest-motions before it writes anything.
     mkdirSync(join(root, MOTION, '..'), { recursive: true });
     writeFileSync(join(root, MOTION), '{}');
