@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseDecision } from '../decisions.ts';
 import type { DocumentStatus, RiksdagDocument, RiksdagReference } from '../riksdag.ts';
-import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
+import { motionSchema, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 import { runPreflight, runPrChecks, type DocMeta, type PreflightInput } from './checks.ts';
 
 // ---------------------------------------------------------------------------
@@ -906,5 +906,68 @@ describe('runPrChecks: decision files', () => {
     expect(check(JSON.stringify({ ...decision, laws: [] }))).toEqual([
       expect.stringContaining('dropped law(s) 2023:738'),
     ]);
+  });
+});
+
+describe('motion file checks', () => {
+  const motion = motionSchema.parse({
+    id: '2023-24-2761',
+    term: '2022-2026',
+    dok_id: 'HB022761',
+    rm: '2023/24',
+    number: '2761',
+    kind: 'committee',
+    title: 'Motion',
+    committee: 'MJU',
+    filed: '2023-11-01',
+    by: 'A (S)',
+    signers: [{ name: 'A', party: 'S' }],
+    answers: 'Proposition 2023/24:28',
+    yrkanden: [
+      {
+        number: '1',
+        text: 'Riksdagen avslår.',
+        committee: 'Avslag',
+        chamber: 'Avslag',
+        report: '2023/24:MJU5',
+        points: [{ punkt: 1, proposed: 'avslag' }],
+      },
+    ],
+  });
+  const path = 'src/data/2022-2026/motions/2023-24-2761.json';
+  const text = JSON.stringify(motion);
+  const check = (head: string | undefined, base: string | undefined = text, at = path) =>
+    runPrChecks({
+      changedPaths: [at],
+      term: '',
+      motions: [{ path: at, base, head }],
+    }).map((f) => f.detail);
+  const { points: _, ...yrkande } = motion.yrkanden[0]!;
+
+  it('accepts a new and an unchanged file', () => {
+    expect(check(text, undefined)).toEqual([]);
+    expect(check(text)).toEqual([]);
+  });
+
+  it.each([
+    ['yrkanden', { yrkanden: [] }],
+    ['signers', { signers: [] }],
+    ['answers', { answers: null }],
+    ['committee', { committee: null }],
+    ['chamber answers', { yrkanden: [{ ...motion.yrkanden[0]!, chamber: null }] }],
+    ['report answers', { yrkanden: [{ ...motion.yrkanden[0]!, report: null }] }],
+    ['points 1 -> 0', { yrkanden: [yrkande] }],
+  ])('rejects a file that lost %s', (what, change) => {
+    expect(check(JSON.stringify({ ...motion, ...change }))).toEqual([
+      expect.stringContaining(what),
+    ]);
+  });
+
+  it('rejects a deleted, broken or misfiled file', () => {
+    expect(check(undefined)).toEqual([expect.stringContaining('was deleted')]);
+    expect(check('{')).toEqual([expect.stringContaining('not valid JSON')]);
+    expect(check('{}')).toEqual([expect.stringContaining('motion schema')]);
+    const other = 'src/data/2026-2030/motions/2023-24-2761.json';
+    expect(check(text, undefined, other)).toEqual([expect.stringContaining('does not match')]);
   });
 });

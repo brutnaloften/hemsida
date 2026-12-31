@@ -221,24 +221,42 @@ describe('assertHeadMatches', () => {
 
 describe('runApplyLoop — a PR with no promise file', () => {
   const xml = readFileSync(new URL('../fixtures/decisions/hb01mju5.xml', import.meta.url), 'utf8');
-  const path = 'src/data/2022-2026/decisions/2023-24-mju5.json';
-  const run = async (content: string) => {
+  const decision = JSON.stringify(parseDecision(xml));
+  const motion = JSON.stringify({
+    id: '2023-24-2761',
+    term: '2022-2026',
+    dok_id: 'HB022761',
+    rm: '2023/24',
+    number: '2761',
+    kind: 'committee',
+    title: 'Motion',
+    committee: 'MJU',
+    filed: '2023-11-01',
+    by: 'A (S)',
+    signers: [{ name: 'A', party: 'S' }],
+    answers: null,
+    yrkanden: [],
+  });
+  const run = async (path: string, content: string) => {
     const root = setupClean();
     write(root, path, content);
     git(root, 'add', path);
-    git(root, 'commit', '-q', '-m', 'decision file');
+    git(root, 'commit', '-q', '-m', 'facts file');
     const sha = git(root, 'rev-parse', 'HEAD');
     return runApplyLoop({ ...baseLoopOpts(root, sha), shadow: true });
   };
 
-  it('merges valid decision files without judging anything', async () => {
-    const outcome = await run(JSON.stringify(parseDecision(xml)));
-    expect(outcome.action).toBe('merge');
-  });
+  describe.each([
+    ['decision', 'src/data/2022-2026/decisions/2023-24-mju5.json', decision],
+    ['motion', 'src/data/2022-2026/motions/2023-24-2761.json', motion],
+  ])('%s files', (_, path, valid) => {
+    it('merges valid ones without judging anything', async () => {
+      expect((await run(path, valid)).action).toBe('merge');
+    });
 
-  it('escalates a broken decision file', async () => {
-    const outcome = await run('{}');
-    expect(outcome.action).toBe('escalate');
+    it('escalates a broken one', async () => {
+      expect((await run(path, '{}')).action).toBe('escalate');
+    });
   });
 });
 

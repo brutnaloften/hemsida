@@ -1483,3 +1483,70 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
     expect(result.output).toContain('9c. Decision files');
   });
 });
+
+// hemsida-5l60.25: step 9d runs ingest-motions offline under `--fake`, from a seeded cache.
+describe('riksdag-incremental.ts --fake: motion files', () => {
+  const fixture = TERM_FIXTURES[0]!;
+  const MOTION = 'src/data/2022-2026/motions/2023-24-2761.json';
+
+  function seed(root: string): void {
+    const write = (rel: string, data: unknown) => {
+      mkdirSync(join(root, rel, '..'), { recursive: true });
+      writeFileSync(join(root, rel), JSON.stringify(data));
+    };
+    const path = join(root, `src/data/${fixture.term}/promises/${fixture.promiseId}.json`);
+    const promise = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    promise['evidence'] = [
+      {
+        kind: 'mot',
+        dok_id: 'MOT1',
+        designation: '2023/24:2761',
+        title: 'En motion',
+        date: '2023-11-01',
+        url: 'https://data.riksdagen.se/dokument/MOT1.html',
+        relevance: 'partial',
+        note: null,
+      },
+    ];
+    writeFileSync(path, JSON.stringify(promise, null, 2));
+    git(root, 'commit', '-q', '-am', 'cite a motion');
+    write('tools/out/motions/list-2023-24.json', { MOT1: 'Partimotion' });
+    write('tools/out/motions/MOT1.json', {
+      dokumentstatus: {
+        dokument: {
+          dok_id: 'MOT1',
+          rm: '2023/24',
+          beteckning: '2761',
+          subtyp: 'Partimotion',
+          titel: 'En motion',
+          subtitel: 'av A (S)',
+          organ: 'MJU',
+          datum: '2023-11-01',
+        },
+      },
+    });
+  }
+
+  it('commits the motion file of the new evidence', () => {
+    const root = setup(fixture);
+    seed(root);
+    const { status, output } = runPipeline(root, fixture.term);
+    expect(status, output).toBe(0);
+    const changed = git(root, 'log', '--all', '--name-only', '--format=');
+    expect(changed).toContain(MOTION);
+  });
+
+  it('a failing step is incomplete and the rest of the run is committed', () => {
+    const root = setup(fixture);
+    seed(root);
+    // A motion file that does not parse stops ingest-motions before it writes anything.
+    mkdirSync(join(root, MOTION, '..'), { recursive: true });
+    writeFileSync(join(root, MOTION), '{}');
+    git(root, 'add', MOTION);
+    git(root, 'commit', '-q', '-m', 'a broken motion file');
+    const { status, output } = runPipeline(root, fixture.term);
+    expect(status, output).toBe(0);
+    expect(output).toContain('step "ingest-motions"');
+    expect(output).toContain('committed on scratch branch');
+  });
+});

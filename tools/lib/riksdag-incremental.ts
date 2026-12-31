@@ -9,7 +9,7 @@ import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
 // ---- staging guard (the single most important correctness property of this pipeline) -----------
 
 /**
- * The ONLY paths this pipeline may ever stage or commit: promise files, decision files, the shared
+ * The ONLY paths this pipeline may ever stage or commit: promise files, decision and motion files, the shared
  * freshness manifest and a few per-term bookkeeping files. Everything else this run touches — `riksdag-candidates/`, `tools/out/` (score
  * runs, link runs, sfs-judge runs, the generated configs, caches) — is local/ephemeral working state
  * that must never reach git, even by accident. An allow-list (rather than a deny-list of
@@ -22,6 +22,8 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/freshness\.json$/,
   // hemsida-5l60.6: the facts files tools/build-decisions.ts writes, `<rm>-<beteckning>.json`.
   /^src\/data\/\d{4}-\d{4}\/decisions\/\d{4}-\d{2}-[a-z0-9-]+\.json$/,
+  // hemsida-5l60.25: the facts files tools/ingest-motions.ts writes, `<rm>-<number>.json`.
+  /^src\/data\/\d{4}-\d{4}\/motions\/\d{4}-\d{2}-[a-z0-9]+\.json$/,
   // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
   // itself reports (`--skipped-out`), one per term — see "write-reasoning stragglers" below.
   /^src\/data\/\d{4}-\d{4}\/reasoning-pending\.json$/,
@@ -246,6 +248,17 @@ export const ANALYSIS_STEP = 'rewrite-analysis';
 export const DECISIONS_STEP = 'build-decisions';
 
 /**
+ * The `timeout` of a subprocess with these limits in milliseconds: the smallest of them, as the
+ * whole number of at least 1 that `execFileSync` requires (0 would mean no limit).
+ */
+export function subprocessTimeoutMs(...limits: number[]): number {
+  return Math.max(1, Math.floor(Math.min(...limits)));
+}
+
+/** Step name of the motion files (`tools/ingest-motions.ts`, hemsida-5l60.25). */
+export const MOTIONS_STEP = 'ingest-motions';
+
+/**
  * The term that ended most recently on `today` (`YYYY-MM-DD`). Its decisions still get laws after it
  * ends, so the pipeline keeps refreshing its decision files. Terms begin 1 September 2018 + 4n.
  */
@@ -265,6 +278,7 @@ export function lastEndedTerm(today: string): string {
 const OUTSIDE_WINDOW_STEPS: ReadonlySet<string> = new Set([
   'write-reasoning',
   DECISIONS_STEP,
+  MOTIONS_STEP,
   PROGRESS_STEP,
   ANALYSIS_STEP,
 ]);
@@ -374,7 +388,7 @@ export interface PrBodyInput {
 }
 
 /**
- * Whether this run is worth a PR: a promise file or a decision file changed, OR the freshness watermark's
+ * Whether this run is worth a PR: a promise, decision or motion file changed, OR the freshness watermark's
  * `latestPeriod` itself advanced (not just `fetchedAt`). Either alone is enough — a promise change
  * always matters regardless of the watermark, and a watermark advance with zero promise changes
  * still has to be committed, or the window this pipeline scores from next time never grows and the
@@ -385,9 +399,12 @@ export interface PrBodyInput {
 export function shouldOpenPr(opts: {
   promiseChanged: boolean;
   decisionsChanged: boolean;
+  motionsChanged: boolean;
   watermarkAdvanced: boolean;
 }): boolean {
-  return opts.promiseChanged || opts.decisionsChanged || opts.watermarkAdvanced;
+  return (
+    opts.promiseChanged || opts.decisionsChanged || opts.motionsChanged || opts.watermarkAdvanced
+  );
 }
 
 // hemsida-4np.6: `buildPrTitle`/`buildPrBody` below build this pipeline's PR title/body from its
@@ -402,14 +419,18 @@ export function buildPrTitle(input: { windowStart: string; windowEnd: string }):
   return `feat(data): Riksdag incremental run ${input.windowStart}..${input.windowEnd}`;
 }
 
-/** Decision files are counted, not listed: one run can write more than a PR body holds. */
+/** Decision and motion files are counted, not listed: a run can write more than a body holds. */
 function changedFilesText(paths: readonly string[]): string {
-  const isDecision = (p: string) => p.includes('/decisions/');
-  const decisions = paths.filter(isDecision).length;
-  return [
-    ...paths.filter((p) => !isDecision(p)),
-    ...(decisions > 0 ? [`${decisions} decision file(s)`] : []),
-  ].join(', ');
+  let listed = [...paths];
+  const counts: string[] = [];
+  for (const kind of ['decision', 'motion']) {
+    const rest = listed.filter((p) => !p.includes(`/${kind}s/`));
+    if (rest.length < listed.length) {
+      counts.push(`${listed.length - rest.length} ${kind} file(s)`);
+    }
+    listed = rest;
+  }
+  return [...listed, ...counts].join(', ');
 }
 
 /**
@@ -612,6 +633,12 @@ function committedFollowUp(step: string, status: string): string {
     return (
       'This step does not hold the freshness watermark back; the next run builds the decision ' +
       'files again. See the step log for what failed.'
+    );
+  }
+  if (step === MOTIONS_STEP) {
+    return (
+      'This step does not hold the freshness watermark back; the next run takes the motions that ' +
+      'are missing. See the step log for what failed.'
     );
   }
   if (step === 'write-reasoning') {

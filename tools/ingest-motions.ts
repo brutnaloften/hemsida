@@ -2,7 +2,7 @@
  * Write one facts file per motion that gets a page to src/data/<term>/motions/<id>.json
  * (docs/data-model.md, "Motions").
  *   node --experimental-strip-types tools/ingest-motions.ts [--term T[,T]] [--since D] [--dry-run]
- *     [--root <dir>] [--out-dir <dir>]
+ *     [--max-requests N] [--offline] [--root <dir>] [--out-dir <dir>]
  * No model. Candidates come from the committed decision and promise files; `subtyp` from
  * dokumentlista and each selected motion from dokumentstatus, 1 request/s, cached without the full
  * text in <out-dir>/motions (<out-dir> defaults to <root>/tools/out). A file whose yrkanden all
@@ -10,6 +10,11 @@
  * motions answered by a decision on or after D (evidence motions are always considered).
  * `--dry-run` lists (to count the selection) but fetches no motion and writes no data file.
  * It never deletes a data file.
+ *
+ * `--max-requests N` bounds the requests of the run (a started dokumentlista is read to its end):
+ * new motions are fetched first (evidence, then the latest decisions), then those awaiting an
+ * answer, longest unfetched first; what is left is taken by a later run. `--offline` makes no
+ * request at all and works from the cache.
  *
  * Afterwards every motion file of the terms gets the points that handle its yrkanden, from the
  * decision files and the betänkandenas cached text in <out-dir>/riksdag-text (lib/motion-points.ts);
@@ -52,6 +57,8 @@ const { values } = parseArgs({
     since: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     'match-only': { type: 'boolean', default: false },
+    'max-requests': { type: 'string' },
+    offline: { type: 'boolean', default: false },
     root: { type: 'string', default: resolve(dirname(fileURLToPath(import.meta.url)), '..') },
     'out-dir': { type: 'string' },
   },
@@ -66,6 +73,8 @@ for (const t of terms) {
 if (values.since && !/^\d{4}-\d{2}-\d{2}$/.test(values.since)) {
   throw new Error(`--since: "${values.since}" is not YYYY-MM-DD`);
 }
+const maxRequests = values.offline ? 0 : Number(values['max-requests'] ?? Infinity);
+if (!(maxRequests >= 0)) throw new Error(`--max-requests: "${values['max-requests']}" is not >= 0`);
 const today = new Date().toISOString().slice(0, 10);
 
 /** Parsed JSON files of `src/data/<term>/<name>` for every term in git. */
@@ -103,7 +112,19 @@ const existingMotion = (c: Candidate): Motion | undefined =>
   existsSync(motionPath(c)) ? motionSchema.parse(loadJson(motionPath(c))) : undefined;
 const cachePath = (dokId: string) => resolve(cacheDir, `${dokId}.json`);
 
-const client = createRiksdagClient({ userAgent: 'riksdag-open-data-client' });
+let requests = 0;
+/** One hung request must not use up the run's time; the client retries it. */
+const REQUEST_TIMEOUT_MS = 30_000;
+const client = createRiksdagClient({
+  userAgent: 'riksdag-open-data-client',
+  fetch: (url, init) => {
+    requests++;
+    return fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+  },
+});
+/** Candidates a later run takes: the requests of this one are used up. */
+const deferred = new Set<string>();
+const errors: string[] = [];
 
 // --- which of the candidates are party or committee motions ------------------------------------
 
@@ -115,7 +136,7 @@ const unknown = candidates.filter((c) => !existsSync(motionPath(c)) && inSince(c
 async function subtypes(rm: string, wanted: string[]): Promise<Record<string, string>> {
   const path = resolve(cacheDir, `list-${rm.replace('/', '-')}.json`);
   const cached = existsSync(path) ? (loadJson(path) as Record<string, string>) : {};
-  if (wanted.every((id) => id in cached)) return cached;
+  if (wanted.every((id) => id in cached) || requests >= maxRequests) return cached;
   let n = 0;
   for await (const d of client.listAllDocuments({
     doktyp: 'mot',
@@ -134,16 +155,30 @@ async function subtypes(rm: string, wanted: string[]): Promise<Record<string, st
 const listed = new Map<string, string>();
 for (const rm of values['match-only'] ? [] : [...new Set(unknown.map((c) => c.rm))].sort()) {
   const wanted = unknown.filter((c) => c.rm === rm).map((c) => c.dok_id);
-  for (const [id, subtyp] of Object.entries(await subtypes(rm, wanted))) listed.set(id, subtyp);
+  try {
+    for (const [id, subtyp] of Object.entries(await subtypes(rm, wanted))) listed.set(id, subtyp);
+  } catch (err) {
+    errors.push(`dokumentlista ${rm}: ${err instanceof Error ? err.message : String(err)}`);
+  }
 }
-const selected = unknown.filter((c) => motionKind(listed.get(c.dok_id) ?? ''));
+const selected = unknown
+  .filter((c) => motionKind(listed.get(c.dok_id) ?? ''))
+  .sort(
+    (a, b) =>
+      Number(b.evidence) - Number(a.evidence) || (b.decided ?? '').localeCompare(a.decided ?? ''),
+  );
 const notListed = unknown.filter((c) => !listed.has(c.dok_id));
 /** Evidence motions that keep their link to riksdagen.se. */
 const individual = unknown.filter(
   (c) => c.evidence && listed.has(c.dok_id) && !motionKind(listed.get(c.dok_id)!),
 );
 const withFile = candidates.filter((c) => existsSync(motionPath(c)));
-const pending = withFile.filter((c) => isPending(existingMotion(c)!, today));
+const fetchedAt = (c: Candidate) =>
+  existsSync(cachePath(c.dok_id)) ? statSync(cachePath(c.dok_id)).mtimeMs : 0;
+/** Longest unfetched first, so that a bounded run reaches every one in turn. */
+const pending = withFile
+  .filter((c) => isPending(existingMotion(c)!, today))
+  .sort((a, b) => fetchedAt(a) - fetchedAt(b));
 /** Rebuilt from the cache at no cost, so a parser change reaches every cached file. */
 const cached = withFile.filter((c) => !pending.includes(c) && existsSync(cachePath(c.dok_id)));
 const todo = [...selected, ...pending, ...cached];
@@ -152,28 +187,51 @@ if (!values['match-only']) {
   console.log(`candidates: ${candidates.length} (evidence or answered in a point with a vote)`);
   console.log(`selected: ${selected.length} new party or committee motions`);
   console.log(`already in git: ${withFile.length}, of which awaiting an answer: ${pending.length}`);
-  console.log(`not a party or committee motion: ${unknown.length - selected.length}`);
+  console.log(
+    `not a party or committee motion: ${unknown.length - selected.length - notListed.length}`,
+  );
   for (const c of individual) {
     console.log(`evidence motion without a page: ${c.designation} (${c.dok_id})`);
   }
   for (const m of outsideTerms) console.log(`outside the terms, no page: ${m}`);
   if (notListed.length > 0) {
-    console.log(`not in dokumentlista: ${notListed.map((c) => c.designation).join(', ')}`);
+    const first = notListed.slice(0, 20).map((c) => c.designation);
+    console.log(`not in dokumentlista: ${notListed.length}, e.g. ${first.join(', ')}`);
   }
 }
 
 // --- fetch and write ----------------------------------------------------------------------------
 
-/** The response without the motion's full text. */
-async function fetchStatus(dokId: string): Promise<unknown> {
+/** The motion from the cached response; undefined when there is none that can be read. */
+function cachedMotion(dokId: string): Motion | null | undefined {
+  if (!existsSync(cachePath(dokId))) return undefined;
+  try {
+    return parseMotion(loadJson(cachePath(dokId)));
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Fetches a motion. The response is cached, without the full text, only when it is a motion that
+ * says no less than `before`, the committed file: a cached one with every answer is not fetched
+ * again.
+ */
+async function fetchMotion(dokId: string, before: Motion | undefined): Promise<Motion | null> {
   const json = (await client.getDocumentStatusJson(dokId)) as {
     dokumentstatus?: { dokument?: { html?: unknown } };
   } | null;
   delete json?.dokumentstatus?.dokument?.html;
-  mkdirSync(cacheDir, { recursive: true });
-  writeFileAtomic(cachePath(dokId), JSON.stringify(json));
-  return json;
+  const motion = parseMotion(json);
+  if (motion && !isLesser(motion, before)) {
+    mkdirSync(cacheDir, { recursive: true });
+    writeFileAtomic(cachePath(dokId), JSON.stringify(json));
+  }
+  return motion;
 }
+
+const isLesser = (motion: Motion, before: Motion | undefined): boolean =>
+  before !== undefined && lostMotionContent(motion, before).length > 0;
 
 function withPointsOf(motion: Motion, before: Motion | undefined): Motion {
   return {
@@ -200,18 +258,21 @@ async function writeMotion(path: string, motion: Motion): Promise<void> {
 
 const written: string[] = [];
 const kept: string[] = [];
-const errors: string[] = [];
 let unchanged = 0;
 if (!values['dry-run'] && !values['match-only']) {
   for (const [i, c] of todo.entries()) {
     if (i > 0 && i % 100 === 0) console.log(`${i}/${todo.length}`);
     try {
       const before = existingMotion(c);
-      // A cached response with an answer still missing is stale.
-      let motion = existsSync(cachePath(c.dok_id))
-        ? parseMotion(loadJson(cachePath(c.dok_id)))
-        : null;
-      if (!motion || isPending(motion, today)) motion = parseMotion(await fetchStatus(c.dok_id));
+      // A cached response that is unusable, says less than the file or lacks an answer is stale.
+      let motion = cachedMotion(c.dok_id);
+      if (!motion || isLesser(motion, before) || isPending(motion, today)) {
+        if (requests >= maxRequests) {
+          deferred.add(c.dok_id);
+          continue;
+        }
+        motion = await fetchMotion(c.dok_id, before);
+      }
       if (!motion) {
         errors.push(`${c.designation}: the document is not a party or committee motion`);
         continue;
@@ -299,6 +360,8 @@ if (uncached.size > 0) {
 }
 
 console.log(`${written.length} files written, ${unchanged} unchanged`);
+for (const c of notListed) if (requests >= maxRequests) deferred.add(c.dok_id);
+console.log(`${requests} requests, ${deferred.size} motions left for a later run`);
 for (const k of kept) console.log(`kept, the response has less: ${k}`);
 for (const e of errors) console.error(`error: ${e}`);
 const summaryFile = process.env['GITHUB_STEP_SUMMARY'];
