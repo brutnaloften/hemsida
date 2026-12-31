@@ -35,6 +35,7 @@ const several = votes.length > 1;
         said && (
           <div class="space-y-1 text-sm text-muted-foreground">
             <p>{[said.charAt(0).toUpperCase() + said.slice(1), ...notes].join(' · ')}</p>
+            {v.point.vote && <p>{text.POINT_VOTE_EXPLAINED}</p>}
             {lost && <p>{lost}</p>}
           </div>
         )

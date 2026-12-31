@@ -109,18 +109,25 @@ export function answerSentence(
   }
   const count = (a: Answer) =>
     m.yrkanden.filter((y) => answerOf(y, decisions, m.term, today) === a).length;
-  const said = (
-    [
-      ['rejected', (c: number) => `avslår ${yrkanden(c)}`],
-      ['adopted', (c: number) => `bifaller ${yrkanden(c)}`],
-      ['partly', (c: number) => `bifaller ${yrkanden(c)} delvis`],
-    ] as const
-  ).flatMap(([answer, say]) => (count(answer) > 0 ? [say(count(answer))] : []));
+  const [rejected, adopted, partly] = [count('rejected'), count('adopted'), count('partly')];
+  const said: string[] = [];
+  if (rejected > 0) said.push(`avslår ${yrkanden(rejected)}`);
+  if (adopted > 0 && partly > 0) {
+    said.push(`bifaller ${yrkanden(adopted)} helt och ${countWord(partly, true)} delvis`);
+  } else if (adopted > 0) {
+    said.push(`bifaller ${yrkanden(adopted)}`);
+  } else if (partly > 0) {
+    said.push(`bifaller ${yrkanden(partly)} delvis`);
+  }
   const parts = said.length > 0 ? [`Riksdagen ${joinNames(said)}`] : [];
   const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   const pending = count('pending');
   if (pending > 0) {
-    parts.push(capital(`${yrkanden(pending)} är inte ${pending === 1 ? 'avgjort' : 'avgjorda'}`));
+    parts.push(
+      pending === 1
+        ? capital(`${yrkanden(pending)} är inte avgjort`)
+        : `Av yrkandena är ${countWord(pending)} inte avgjorda`,
+    );
   }
   const missing = count('missing');
   if (missing > 0) {
@@ -241,8 +248,8 @@ export function tableCaption({ numbers, partNumbers, point }: MotionTable): stri
 }
 
 /**
- * Why a yrkande is rejected although the committee's proposal loses the vote on the point: the
- * winner is another counter-proposal. Said only beside a vote that is not for or against the yrkande.
+ * What wins when the committee's proposal loses the vote on the point, and for a rejected yrkande
+ * that a winning reservation rejects it too. Said only beside a vote that is not for or against the yrkande.
  */
 export function lostPointNote(
   { point, motion }: Pick<YrkandeVote, 'point' | 'motion'>,
@@ -255,8 +262,8 @@ export function lostPointNote(
     point.winner === 'reservation'
       ? `Riksdagen går emot utskottet och säger ja till en reservation${from.length > 0 ? ` från ${joinNames(from)}` : ''}.`
       : winnerNote(point);
-  if (answer !== 'rejected') return said;
-  return `${said} ${count === 1 ? 'Yrkandet' : 'Yrkandena'} avslås även med den.`;
+  if (point.winner !== 'reservation' || answer !== 'rejected') return said;
+  return `${said} Även reservationen säger nej till ${count === 1 ? 'yrkandet' : 'yrkandena'}.`;
 }
 
 /** What is said of a vote that cannot be shown as for or against the yrkande, or of no vote. */
@@ -274,9 +281,7 @@ export function pointVoteText({ point }: Pick<YrkandeVote, 'point'>): string {
 }
 
 export const MOTION_VOTE_LABELS = { yes: 'För', no: 'Emot', abstain: 'Avstår' } as const;
-export const VOTE_EXPLAINED = 'För är en röst för yrkandet och emot är en röst mot det.';
-export const POINT_VOTE_EXPLAINED =
-  'När omröstningen gäller punkten och inte yrkandet är ja ett ja till utskottets förslag.';
+export const POINT_VOTE_EXPLAINED = 'Ja och nej är röster om utskottets förslag, inte om yrkandet.';
 export const PART_NOTE = 'gäller en del av yrkandet';
 
 export function moreTablesSummary(n: number): string {

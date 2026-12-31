@@ -51,7 +51,7 @@ describe('answers', () => {
     const m = withYrkanden(['Avslag', 'Avslag', 'Bifall', 'Bifall delvis']);
     expect(page.commonAnswer(m, decisions)).toBeNull();
     expect(page.answerSentence(m, decisions)).toBe(
-      'Riksdagen avslår två yrkanden, bifaller ett yrkande och bifaller ett yrkande delvis',
+      'Riksdagen avslår två yrkanden och bifaller ett yrkande helt och ett delvis',
     );
   });
 
@@ -65,6 +65,13 @@ describe('answers', () => {
     const m = withYrkanden(['Avslag', null], null);
     expect(page.answerSentence(m, decisions, during)).toBe(
       'Riksdagen avslår ett yrkande. Ett yrkande är inte avgjort',
+    );
+  });
+
+  it('counts several undecided yrkanden', () => {
+    const m = withYrkanden(['Avslag', null, null], null);
+    expect(page.answerSentence(m, decisions, '2026-09-30')).toBe(
+      'Riksdagen avslår ett yrkande. Av yrkandena är två inte avgjorda',
     );
   });
 });
@@ -106,7 +113,14 @@ it('explains a rejected yrkande beside a vote the committee loses', () => {
   );
   const group = groups.find((g) => g.yrkanden.some((y) => y.number === '4'))!;
   expect(page.lostPointNote(group.votes[0]!, group.answer, group.yrkanden.length)).toBe(
-    'Riksdagen går emot utskottet och säger ja till en reservation från Socialdemokraterna. Yrkandena avslås även med den.',
+    'Riksdagen går emot utskottet och säger ja till en reservation från Socialdemokraterna. Även reservationen säger nej till yrkandena.',
+  );
+  const [vote] = group.votes;
+  expect(page.lostPointNote(vote!, 'rejected', 1)).toMatch(/nej till yrkandet\.$/);
+  // Only a winning reservation is said to reject the yrkande.
+  const fallen = { ...vote!, point: { ...vote!.point, winner: 'rejected' as const } };
+  expect(page.lostPointNote(fallen, 'rejected', 1)).toBe(
+    'Riksdagen säger nej till utskottets förslag.',
   );
 });
 

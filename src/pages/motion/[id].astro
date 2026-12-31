@@ -152,7 +152,7 @@ const sourceLinks = decisions.map((d) => ({
           <p class="[overflow-wrap:anywhere]">
             {sentence}{single ? (
               <>
-                {!decided ? '. Beslutet: ' : ` den ${decisionText.longDate(single.date)}, i beslutet `}<a href={`${base}beslut/${single.id}/`} class="underline underline-offset-2">{single.title}</a>{single.title.endsWith('.') ? '' : '.'}
+                {!decided ? '. Riksdagen behandlar motionen i beslutet ' : ` den ${decisionText.longDate(single.date)}, i beslutet `}<a href={`${base}beslut/${single.id}/`} class="underline underline-offset-2">{single.title}</a>{single.title.endsWith('.') ? '' : '.'}
               </>
             ) : (
               `${decided && decisions.length > 1 ? text.inDecisions(decisions.length) : ''}.`
@@ -162,10 +162,6 @@ const sourceLinks = decisions.map((d) => ({
 
         <section class="mt-10" aria-labelledby="yrkanden">
           <h2 id="yrkanden" class={h2}>{text.SECTION_TITLES.proposes}</h2>
-          {votes.some((v) => v.motion) && <p class="mt-2 text-sm text-muted-foreground">{text.VOTE_EXPLAINED}</p>}
-          {votes.some((v) => !v.motion && v.point.vote) && (
-            <p class="mt-2 text-sm text-muted-foreground">{text.POINT_VOTE_EXPLAINED}</p>
-          )}
           <ol class="mt-3">
             {groups.map((g) => (
               <li class="space-y-2 border-t border-border py-4">
@@ -304,7 +300,7 @@ const sourceLinks = decisions.map((d) => ({
               </>
             )}
             <dt class="text-muted-foreground">Period</dt>
-            <dd><a href={`${base}${termPagePath('start', m.term)}`} class="underline underline-offset-2">{m.term}</a></dd>
+            <dd><a href={`${base}${termPagePath('start', m.term)}`} class="underline underline-offset-2">{decisionText.termYears(m.term)}</a></dd>
           </dl>
         </section>
         <section>
