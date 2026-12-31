@@ -12,9 +12,11 @@
  * PR #326's review comments (the spec source for every check below).
  */
 import { wrongDecisionMonths } from '../decided-by.ts';
+import { decisionId, termOfRm } from '../decisions.ts';
 import type { DocumentStatus } from '../riksdag.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
 import {
+  decisionSchema,
   isRiksdagEvidence,
   type Evidence,
   type PromiseRecord,
@@ -447,11 +449,13 @@ export interface PrCheckInput {
   /** Parsed base vs head `sfs-considered-laws.json` (hemsida-8acj), when it changed. A missing base
    * file is `[]`. */
   consideredLaws?: { base: unknown; head: unknown };
+  /** Every changed decision file: its text at base and head (`undefined` where it does not exist). */
+  decisions?: readonly { path: string; base: string | undefined; head: string | undefined }[];
 }
 
 /**
- * Every changed path must be one promise file, `freshness.json` or `reasoning-pending.json`
- * (`assertStagingGuard`'s own allow-list) — no candidates/, no tools/out/.
+ * Every changed path must be in `assertStagingGuard`'s own allow-list: no candidates/, no
+ * tools/out/.
  */
 function checkStagingGuard(changedPaths: readonly string[]): Finding[] {
   try {
@@ -574,6 +578,51 @@ function checkConsideredLaws(consideredLaws: PrCheckInput['consideredLaws']): Fi
   return [];
 }
 
+/**
+ * A changed decision file (hemsida-5l60.6) must still exist, parse against the schema, sit under the
+ * id and term its own riksmöte and beteckning give, and keep every law it had. Facts only, so no
+ * model judges it.
+ */
+function checkDecisions(decisions: PrCheckInput['decisions']): Finding[] {
+  const problem = (path: string, detail: string): Finding => ({
+    category: 'other_rule_violation',
+    severity: 'hard',
+    detail: `${path} ${detail}`,
+  });
+  return (decisions ?? []).flatMap(({ path, base, head }) => {
+    if (head === undefined) {
+      return [problem(path, 'was deleted; this pipeline never deletes a decision file')];
+    }
+    let parsed: ReturnType<typeof decisionSchema.safeParse>;
+    try {
+      parsed = decisionSchema.safeParse(JSON.parse(head));
+    } catch {
+      return [problem(path, 'is not valid JSON on head')];
+    }
+    if (!parsed.success) {
+      return [problem(path, `does not parse against the decision schema: ${parsed.error.message}`)];
+    }
+    const d = parsed.data;
+    const term = termOfRm(d.rm);
+    if (
+      d.id !== decisionId(d.rm, d.beteckning) ||
+      d.term !== term ||
+      path !== `src/data/${term}/decisions/${d.id}.json`
+    ) {
+      return [problem(path, `does not match its own id ${d.id} and riksmöte ${d.rm}`)];
+    }
+    let before: { laws?: { sfs: string }[] } | undefined;
+    try {
+      before = base === undefined ? undefined : (JSON.parse(base) as typeof before);
+    } catch {
+      return [];
+    }
+    const laws = new Set(d.laws.map((l) => l.sfs));
+    const dropped = (before?.laws ?? []).map((l) => l.sfs).filter((sfs) => !laws.has(sfs));
+    return dropped.length > 0 ? [problem(path, `dropped law(s): ${dropped.join(', ')}`)] : [];
+  });
+}
+
 /** Runs every PR-level check and returns every finding (not tied to one promise file). */
 export function runPrChecks(input: PrCheckInput): Finding[] {
   return [
@@ -581,5 +630,6 @@ export function runPrChecks(input: PrCheckInput): Finding[] {
     ...checkFreshness(input.term, input.freshness),
     ...checkReasoningPending(input.reasoningPending),
     ...checkConsideredLaws(input.consideredLaws),
+    ...checkDecisions(input.decisions),
   ];
 }

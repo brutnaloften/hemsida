@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parseDecision } from '../decisions.ts';
 import type { DocumentStatus, RiksdagDocument, RiksdagReference } from '../riksdag.ts';
 import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 import { runPreflight, runPrChecks, type DocMeta, type PreflightInput } from './checks.ts';
@@ -849,5 +851,38 @@ describe('decision month (hemsida-vq7f)', () => {
 
   it('stays quiet when the decision date is unknown', () => {
     expect(monthFindings({})).toEqual([]);
+  });
+});
+
+describe('runPrChecks: decision files', () => {
+  const xml = readFileSync(new URL('../fixtures/decisions/hb01mju5.xml', import.meta.url), 'utf8');
+  const decision = {
+    ...parseDecision(xml)!,
+    laws: [{ sfs: '2023:738', title: 'Lag', base_sfs: '2017:1201', in_force: null }],
+  };
+  const path = 'src/data/2022-2026/decisions/2023-24-mju5.json';
+  const text = JSON.stringify(decision);
+  const check = (head: string | undefined, base: string | undefined = text, at = path) =>
+    runPrChecks({
+      changedPaths: [at],
+      term: '',
+      decisions: [{ path: at, base, head }],
+    }).map((f) => f.detail);
+
+  it('accepts a new and an unchanged file', () => {
+    expect(check(text, undefined)).toEqual([]);
+    expect(check(text)).toEqual([]);
+  });
+
+  it('rejects a deleted, broken, misfiled or law-dropping file', () => {
+    expect(check(undefined)).toEqual([expect.stringContaining('was deleted')]);
+    expect(check('{')).toEqual([expect.stringContaining('not valid JSON')]);
+    expect(check('{}')).toEqual([expect.stringContaining('decision schema')]);
+    expect(check(text, text, 'src/data/2026-2030/decisions/2023-24-mju5.json')).toEqual([
+      expect.stringContaining('does not match'),
+    ]);
+    expect(check(JSON.stringify({ ...decision, laws: [] }))).toEqual([
+      expect.stringContaining('dropped law(s): 2023:738'),
+    ]);
   });
 });

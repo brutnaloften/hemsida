@@ -5,7 +5,8 @@
  * Renamed and reworked from the earlier, unmerged `tools/score-new-riksdag-documents.ts` (PR #311)
  * to also run the judge/reasoning steps added since: the `api` judge kind behind `--ci-api-billing`,
  * `apply-links --incremental`, `judge-sfs --since`, `write-reasoning --judge api`, and one shared
- * `tools/lib/run-budget.ts` ledger across all three billed steps.
+ * `tools/lib/run-budget.ts` ledger across all three billed steps. It also writes the decision files
+ * (hemsida-5l60.6), free of charge.
  *
  *   node --experimental-strip-types tools/riksdag-incremental.ts [--term 2026-2030]
  *     [--max-cost <usd>] [--analysis-max-cost <usd>] [--ci-api-billing] [--dry-run]
@@ -83,13 +84,17 @@
  *      recorded as `incomplete` and never loses the run. A promise whose evidence has no text in CI
  *      (`--doc-text-dir`, no `--allow-missing-text`) gets no list and makes the step `incomplete`.
  *      No promise nobody touched ever gets a list (no backfill). Then `pnpm fmt`.
+ *  9c. (hemsida-5l60.6) Refresh the most recently ended term (its decisions still get laws):
+ *      `ingest-riksdag --doktyp prop,bet`, `fetch-riksdag-text --types bet` and `ingest-sfs`, under
+ *      one time limit, then `build-decisions.ts --keep-published` for that term and `--term`. No
+ *      model, no cost. A failure is recorded as `incomplete` and never loses the run.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
  *      `freshness.json`, before any `git add`. The same check runs again against what was actually
  *      staged, after `git add`, so an `-A`-style mistake could never slip past it either.
  *  11. Open ONE PR (`tools/lib/pr.ts`), labelled `riksdag-incremental`, never auto-merged; no PR when
- *      nothing besides `fetchedAt` changed.
+ *      nothing besides `fetchedAt` changed (a decision file alone is enough for a PR).
  *
  * Recovery (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` — a genuine
  * unrecovered error, not a budget cap or an exhausted validator — still aborts the whole run before
@@ -157,9 +162,11 @@ import {
   PROGRESS_STEP,
   buildPrBody,
   buildPrTitle,
+  DECISIONS_STEP,
   githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
+  lastEndedTerm,
   advanceConsideredLaws,
   consideredLawsPath,
   consideredLawsSchema,
@@ -214,6 +221,12 @@ if (fake && ciApiBilling) {
     '--fake and --ci-api-billing are mutually exclusive (fake runs are never billed)',
   );
 }
+
+/** The terms whose decision files a run writes: the one it runs for and the last ended one. */
+const endedTerm = lastEndedTerm(today);
+const decisionTerms = [...new Set([endedTerm, term])].sort();
+/** All three network steps that refresh the ended term, together. */
+const ENDED_TERM_REFRESH_TIMEOUT_MS = 20 * 60 * 1000;
 
 // --- --dry-run: a plan, not a partial real run. No network, no credentials, no state change. ------
 if (dryRun) {
@@ -277,8 +290,16 @@ if (dryRun) {
             '; then pnpm fmt.'
         : `9b. Skipped: term ${term} has ended, so no progress lists or analyses are written; then pnpm fmt.`,
     );
+    console.log(
+      `9c. Decision files (build-decisions --keep-published, free) for ${decisionTerms.join(' and ')}` +
+        (endedTerm === term
+          ? '.'
+          : `, after ingest-riksdag, fetch-riksdag-text and ingest-sfs for the ended term ${endedTerm}.`),
+    );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
-    console.log(`11. One PR labelled "${PR_LABEL}", only if a promise or freshness.json changed.`);
+    console.log(
+      `11. One PR labelled "${PR_LABEL}", only if a promise, a decision file or freshness.json changed.`,
+    );
   }
   console.log('Dry run: no network call made, no credential needed, no file changed. Exiting 0.');
   process.exit(0);
@@ -305,6 +326,9 @@ function run(cmd: string, args: string[], cwd = scriptRoot): void {
 }
 function nodeRun(script: string, args: string[] = []): void {
   run('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args]);
+}
+function ingestSfsArgs(sfsTerm: string, storeFile: string): string[] {
+  return ['--term', sfsTerm, ...(existsSync(storeFile) ? ['--refresh'] : [])];
 }
 /** Reads a `--summary-out` file (tools/lib/run-budget.ts's StepSummary), printing it either way. */
 function readSummary(path: string, step: string): StepSummary {
@@ -673,7 +697,9 @@ try {
   // reaches `main` only inside this run's PR, like `freshness.json`.
   const sfsStorePath = resolve(scoreOutDir, 'sfs-store', `${term}.json`);
   const ledgerPath = resolve(root, consideredLawsPath(term));
-  if (!fake) nodeRun('tools/ingest-sfs.ts', ['--term', term]);
+  // With a previous store, --refresh searches again for propositions that had no law in it: without
+  // it the cached search pages never show a law issued since.
+  if (!fake) nodeRun('tools/ingest-sfs.ts', ingestSfsArgs(term, sfsStorePath));
   let lawsNow: string[] = [];
   try {
     lawsNow = Object.keys(
@@ -1138,6 +1164,61 @@ try {
   if (!fake && (reasoningIds.length > 0 || ledgerWritten || analysisRan))
     run('pnpm', ['fmt'], root);
 
+  // --- 9c. Decision files (hemsida-5l60.6): offline and free, after every billed step. ------------
+  const decisionFailures: string[] = [];
+  const attempt = (what: string, fn: () => void): void => {
+    try {
+      fn();
+    } catch (err) {
+      decisionFailures.push(what);
+      console.error(`${what} failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+  if (!fake && endedTerm !== term) {
+    // Nothing else ingests the ended term. `--doktyp` also keeps its freshness entry untouched. A
+    // run cut off by the time limit keeps its cached pages, so a later run gets further.
+    const deadline = Date.now() + ENDED_TERM_REFRESH_TIMEOUT_MS;
+    const bounded = (script: string, args: string[]): void => {
+      console.error(`$ node ${script} ${args.join(' ')}`);
+      execFileSync('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args], {
+        cwd: scriptRoot,
+        stdio: 'inherit',
+        timeout: Math.max(1, deadline - Date.now()),
+      });
+    };
+    attempt(`refresh of ${endedTerm}`, () => {
+      bounded('tools/ingest-riksdag.ts', ['--term', endedTerm, '--doktyp', 'prop,bet']);
+      bounded('tools/fetch-riksdag-text.ts', ['--term', endedTerm, '--types', 'bet']);
+      bounded(
+        'tools/ingest-sfs.ts',
+        ingestSfsArgs(endedTerm, resolve(scoreOutDir, 'sfs-store', `${endedTerm}.json`)),
+      );
+    });
+  }
+  // Also after a failed refresh: what the caches hold is built, and no file loses anything.
+  attempt('build-decisions', () =>
+    nodeRun('tools/build-decisions.ts', [
+      '--root',
+      root,
+      '--out-dir',
+      scoreOutDir,
+      '--term',
+      decisionTerms.join(','),
+      '--keep-published',
+    ]),
+  );
+  if (decisionFailures.length > 0) {
+    stepReports.push(
+      reportOf(DECISIONS_STEP, linkRunName, {
+        status: 'incomplete',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: decisionFailures.length,
+      }),
+    );
+  }
+
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
   // `BilledStepInterrupted`, caught at the bottom of this file, before this point) leaves real
@@ -1225,8 +1306,15 @@ try {
   // grows and the site's Riksdag freshness date goes stale forever on every quiet run — so PR #311's
   // gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
   const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
+  const decisionsChanged = allChanged.some((p) => p.includes('/decisions/'));
 
-  if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
+  if (
+    !shouldOpenPr({
+      promiseChanged: promiseChanges.length > 0,
+      decisionsChanged,
+      watermarkAdvanced,
+    })
+  ) {
     // A capped/incomplete step that produced literally nothing usable (acceptance criterion 8): same
     // outward result as the old full-abort path (no commit, no PR), so report it the same way —
     // `committed: false` (the default), per-step annotations via `interruptedOutcome`. Exit code
@@ -1244,7 +1332,9 @@ try {
     }
     // An advanced considered-laws ledger is reverted with freshness.json below: it changed no
     // promise, so the next run plans the same laws again and judges them from the cache.
-    console.error('No promise changes and the watermark did not advance; no PR to open.');
+    console.error(
+      'No promise or decision changes and the watermark did not advance; no PR to open.',
+    );
     try {
       gitAt(root, 'checkout', '--', 'src/data/freshness.json');
     } catch {

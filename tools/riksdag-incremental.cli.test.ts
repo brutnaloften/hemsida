@@ -1385,3 +1385,101 @@ describe('riksdag-incremental.ts --fake: Klart / Återstår lists and stale anal
     expect(result.output).toContain('--analysis-max-cost $0.5');
   });
 });
+
+describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () => {
+  const term = '2022-2026';
+  const file = `src/data/${term}/decisions/2023-24-mju5.json`;
+
+  /** A repo with no promise and one decided betänkande in the store and the text cache. */
+  function setupDecision(xml: string): string {
+    const root = mkdtempSync(join(tmpdir(), 'riksdag-incremental-root-'));
+    tmpDirs.push(root);
+    const write = (rel: string, data: unknown) => {
+      const path = join(root, rel);
+      mkdirSync(join(path, '..'), { recursive: true });
+      writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+    };
+    write('src/data/freshness.json', {
+      datasets: {
+        [`riksdag-${term}`]: {
+          source: 'https://data.riksdagen.se/',
+          fetchedAt: '2026-08-28',
+          latestPeriod: '2026-08-28',
+        },
+      },
+    });
+    mkdirSync(join(root, `src/data/${term}/riksdag-candidates`), { recursive: true });
+    // Scoring needs a promise; this one shares no word with the betänkande.
+    write(`src/data/${term}/promises/tido-unrelated.json`, {
+      id: 'tido-unrelated',
+      term,
+      title: 'Zebraparker i fjällen',
+      description: 'Zebraparker inrättas.',
+      source: { id: 'tidoavtalet' },
+      parties: ['M'],
+      roles: { M: 'government' },
+      type: 'legislative',
+      area: 'Arbetsmarknad',
+      verdict: { value: 'unassessed', reasoning: '', date: '2022-10-14' },
+    });
+    write(`src/data/${term}/rejected-candidates.json`, []);
+    write(`src/data/${term}/sfs-considered-laws.json`, []);
+    write('tools/contradicts-overrides.json', {});
+    write(`tools/out/riksdag-store/${term}.json`, {
+      version: 1,
+      term,
+      cursors: {},
+      next_seq: 2,
+      documents: {
+        HB01MJU5: {
+          seq: 1,
+          dok_id: 'HB01MJU5',
+          doktyp: 'bet',
+          rm: '2023/24',
+          beteckning: 'MJU5',
+          titel: 't',
+          datum: '2023-11-01',
+          organ: 'MJU',
+          url: 'https://example.invalid',
+          text: '',
+        },
+      },
+    });
+    write('tools/out/riksdag-text/HB01MJU5.xml', xml);
+    git(root, 'init', '-q');
+    git(root, 'config', 'user.email', 'test@example.com');
+    git(root, 'config', 'user.name', 'test');
+    git(root, 'add', 'src', 'tools/contradicts-overrides.json');
+    git(root, 'commit', '-q', '-m', 'baseline');
+    return root;
+  }
+  const xml = readFileSync(
+    join(import.meta.dirname, 'lib/fixtures/decisions/hb01mju5.xml'),
+    'utf8',
+  );
+
+  it('commits a run whose only change is a decision file', () => {
+    const root = setupDecision(xml);
+    const result = runPipeline(root, term);
+    expect(result.status, result.output).toBe(0);
+    const branch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(git(root, 'diff', '--name-only', 'HEAD', branch)).toBe(file);
+  });
+
+  it('records a betänkande it cannot read as incomplete', () => {
+    const root = setupDecision(xml.replace(/class="totalt">/g, 'class="x">'));
+    const result = runPipeline(root, term);
+    expect(result.output).toMatch(/step "build-decisions".*ended with status "incomplete"/);
+  });
+
+  it('--dry-run names the step', () => {
+    const result = runPipeline(setupDecision(xml), term, ['--dry-run']);
+    expect(result.output).toContain('9c. Decision files');
+  });
+});

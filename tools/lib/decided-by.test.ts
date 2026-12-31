@@ -4,7 +4,9 @@ import {
   betDecisionDate,
   hasVilandeDecision,
   isAbandonedUndecidedBet,
+  INCOMPLETE_DECIDED_BET_DAYS,
   isBetDecided,
+  isIncompleteDecidedBet,
   isUndecidedBet,
   MAX_UNDECIDED_BET_AGE_DAYS,
   shouldRefetchBet,
@@ -253,5 +255,36 @@ describe('wrongDecisionMonths', () => {
 
   it('flags any decision month when none is known', () => {
     expect(wrongDecisionMonths('Riksdagen beslutade i juni.', [])).toEqual(['juni']);
+  });
+});
+
+describe('a decided bet the source is still filling in', () => {
+  const now = new Date('2026-12-31');
+  const decidedOn = (date: string, notis: string, point = '') =>
+    `<dokumentstatus><dokument><doktyp>bet</doktyp></dokument>` +
+    `<dokaktivitet><aktivitet><kod>BES</kod><status>inträffat</status><datum>${date}</datum></aktivitet></dokaktivitet>` +
+    `<dokuppgift>${uppgift('rdbeslut', 'Bifall.')}${notis}</dokuppgift>${point}</dokumentstatus>`;
+  const notis = uppgift('notis', 'Riksdagen sa ja.');
+  const point = (punkt: string, table: string) =>
+    `<utskottsforslag><punkt>${punkt}</punkt><votering_id>ABC</votering_id>` +
+    `<votering_sammanfattning_html>${table}</votering_sammanfattning_html></utskottsforslag>`;
+
+  it('lacks the summary or the table of a point with a votering_id', () => {
+    expect(isIncompleteDecidedBet(decidedOn('2026-12-20', ''))).toBe(true);
+    expect(isIncompleteDecidedBet(decidedOn('2026-12-20', notis, point('1', '')))).toBe(true);
+    expect(
+      isIncompleteDecidedBet(decidedOn('2026-12-20', notis, point('1', '&lt;table&gt;'))),
+    ).toBe(false);
+    expect(isIncompleteDecidedBet(decidedOn('2026-12-20', notis, point('0', '')))).toBe(false);
+    expect(isIncompleteDecidedBet(bet(''))).toBe(false);
+  });
+
+  it('is refetched only for a limited time after the decision', () => {
+    expect(shouldRefetchBet(decidedOn('2026-12-20', ''), '2026-12-01', now)).toBe(true);
+    const old = new Date(now.getTime() - (INCOMPLETE_DECIDED_BET_DAYS + 1) * 86_400_000);
+    expect(shouldRefetchBet(decidedOn(old.toISOString().slice(0, 10), ''), '2026-11-01', now)).toBe(
+      false,
+    );
+    expect(shouldRefetchBet(decidedOn('2026-12-20', notis), '2026-12-01', now)).toBe(false);
   });
 });

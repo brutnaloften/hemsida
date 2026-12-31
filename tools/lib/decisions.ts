@@ -232,7 +232,8 @@ function parsePoint(
   const against = partyList(field(block, 'motforslag_partier'));
   const votes = (tables ?? []).map((t) => voteOfTable(t, against, where));
   const vote = votes.find((v) => v.about === 'decision') ?? votes[0];
-  const id = field(block, 'votering_id');
+  // The API writes some ids in upper case.
+  const id = field(block, 'votering_id').toLowerCase();
   const type = field(block, 'beslutstyp').toLowerCase();
   const method: DecisionPoint['method'] =
     vote || type === 'röstning' ? 'vote' : type === 'acklamation' ? 'acclamation' : 'unknown';
@@ -358,10 +359,34 @@ export function sfsTermsFor(term: string): string[] {
   return start > 2018 ? [`${start - 4}-${start}`, term] : [term];
 }
 
-/** `found` plus the laws of `existing` that `found` lacks: for when an SFS store is missing. */
+/**
+ * `found` plus the laws of `existing` that `found` lacks, and the known in-force date of a law that
+ * `found` has none for: for when the SFS store is missing or knows less than the file.
+ */
 export function keepLaws(found: DecisionLaw[], existing: DecisionLaw[]): DecisionLaw[] {
+  const old = new Map(existing.map((l) => [l.sfs, l]));
   const have = new Set(found.map((l) => l.sfs));
-  return sortLaws([...found, ...existing.filter((l) => !have.has(l.sfs))]);
+  return sortLaws([
+    ...found.map((l) => ({ ...l, in_force: l.in_force ?? old.get(l.sfs)?.in_force ?? null })),
+    ...existing.filter((l) => !have.has(l.sfs)),
+  ]);
+}
+
+/**
+ * `found` without losing anything `existing` already has that a stale or partial cache can lack:
+ * laws, the Riksdag's summary and the points' vote tables (`build-decisions --keep-published`).
+ */
+export function keepPublished(found: Decision, existing: Decision): Decision {
+  const old = new Map(existing.points.map((p) => [p.punkt, p]));
+  return {
+    ...found,
+    laws: keepLaws(found.laws, existing.laws),
+    summary: found.summary.length > 0 ? found.summary : existing.summary,
+    points: found.points.map((p) => {
+      const before = old.get(p.punkt);
+      return p.vote || !before?.vote ? p : { ...p, method: before.method, vote: before.vote };
+    }),
+  };
 }
 
 // --- entry point --------------------------------------------------------------------------------

@@ -6,7 +6,6 @@ import { decisionSchema, type Decision } from '../schema/decision.ts';
 
 /** Terms with committed decision files (2018-2022 is hemsida-5l60.22). */
 const TERMS = ['2022-2026', '2026-2030'];
-const CLOSED_RM = /\b(2022\/23|2023\/24|2024\/25|2025\/26):/;
 
 const jsonFiles = (dir: string): [string, unknown][] => {
   const path = fileURLToPath(new URL(dir, import.meta.url));
@@ -42,9 +41,13 @@ describe('decision files', () => {
     expect(ids.length).toBe(new Set(ids).size);
   });
 
-  // The threshold holds for the closed riksmöten only: new evidence on a betänkande of the running
-  // one would otherwise fail data PRs until the weekly pipeline writes its file (hemsida-5l60.6).
-  it('cover at least 95 percent of the betänkanden cited as evidence', () => {
+  // A riksmöte is closed once a later one has decisions. The running one may cite a betänkande
+  // whose file the weekly pipeline has not written yet, so it is only reported.
+  it('cover every betänkande of a closed riksmöte cited as evidence', () => {
+    const latestRm = decisions
+      .map(({ data }) => (data as Decision).rm)
+      .sort()
+      .at(-1)!;
     const covered = new Set(decisions.map(({ data }) => (data as Decision).dok_id));
     type Evidence = { kind: string; dok_id?: string; designation?: string };
     const cited = new Map(
@@ -61,9 +64,10 @@ describe('decision files', () => {
       `bet evidence without a decision file: ${missing.length} of ${cited.size}`,
       missing,
     );
-    const closed = [...cited].filter(([, designation]) => CLOSED_RM.test(designation));
+    const closed = [...cited].filter(
+      ([, designation]) => (/(\d{4}\/\d{2}):/.exec(designation)?.[1] ?? '') < latestRm,
+    );
     expect(closed.length).toBeGreaterThan(0);
-    const unresolved = closed.filter(([id]) => !covered.has(id));
-    expect(unresolved.length / closed.length).toBeLessThanOrEqual(0.05);
+    expect(closed.filter(([id]) => !covered.has(id))).toEqual([]);
   });
 });

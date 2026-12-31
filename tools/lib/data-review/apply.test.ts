@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { assertHeadMatches, runApplyLoop, sanitizeRetryStatus } from './apply.ts';
+import { parseDecision } from '../decisions.ts';
 import { createFakeFileJudge } from './judge.ts';
 
 const tmpDirs: string[] = [];
@@ -215,6 +216,29 @@ describe('assertHeadMatches', () => {
     const root = setupOneFlagged();
     const sha = git(root, 'rev-parse', 'HEAD');
     expect(() => assertHeadMatches(root, sha)).not.toThrow();
+  });
+});
+
+describe('runApplyLoop — a PR with no promise file', () => {
+  const xml = readFileSync(new URL('../fixtures/decisions/hb01mju5.xml', import.meta.url), 'utf8');
+  const path = 'src/data/2022-2026/decisions/2023-24-mju5.json';
+  const run = async (content: string) => {
+    const root = setupClean();
+    write(root, path, content);
+    git(root, 'add', path);
+    git(root, 'commit', '-q', '-m', 'decision file');
+    const sha = git(root, 'rev-parse', 'HEAD');
+    return runApplyLoop({ ...baseLoopOpts(root, sha), shadow: true });
+  };
+
+  it('merges valid decision files without judging anything', async () => {
+    const outcome = await run(JSON.stringify(parseDecision(xml)));
+    expect(outcome.action).toBe('merge');
+  });
+
+  it('escalates a broken decision file', async () => {
+    const outcome = await run('{}');
+    expect(outcome.action).toBe('escalate');
   });
 });
 

@@ -121,6 +121,20 @@ describe('build-decisions', () => {
     expect(readFileSync(at(file), 'utf8')).toBe(before);
   });
 
+  it('with --keep-published never loses a law, the summary or a vote', () => {
+    run();
+    const full = readFileSync(at(file), 'utf8');
+    sfsStore('2022-2026');
+    const xml = readFileSync(at(textFile), 'utf8')
+      .replaceAll('<kod>notis</kod>', '<kod>x</kod>')
+      .replace(/<votering_sammanfattning_html>[\s\S]*?<\/votering_sammanfattning_html>/g, '');
+    writeFileSync(at(textFile), xml);
+    expect(run('--keep-published').status).toBe(0);
+    expect(readFileSync(at(file), 'utf8')).toBe(full);
+    run();
+    expect(readFileSync(at(file), 'utf8')).not.toBe(full);
+  });
+
   it('drops a law the present stores no longer cite', () => {
     run();
     sfsStore('2022-2026');

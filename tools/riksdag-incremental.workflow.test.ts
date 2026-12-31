@@ -63,6 +63,12 @@ describe('riksdag-incremental.yml', () => {
     );
   });
 
+  // hemsida-5l60.6: the scheduled run also refreshes the ended term's decision files.
+  it('leaves room in the pipeline step for the ended-term refresh and keeps its SFS caches', () => {
+    expect(yaml).toMatch(/timeout-minutes: 85/);
+    expect(yaml).toMatch(/tools\/out\/sfsr-cache\s*\n\s*tools\/out\/sfs-store/);
+  });
+
   // Recovery (hemsida-4np.21.9): an interrupted run (cost cap, timeout, transient API errors) must be
   // picked up by the next run without re-judging. See docs/riksdag-linking.md, "Recovery".
   describe('recovery (hemsida-4np.21.9)', () => {

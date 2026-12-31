@@ -9,8 +9,9 @@
  * forever: a decision is permanent) OR until it is older than `MAX_UNDECIDED_BET_AGE_DAYS`
  * (`isAbandonedUndecidedBet`, hemsida-yyut), at which point it is treated as abandoned and stops being
  * refetched -- without this cutoff, a bet whose vote never actually happens stays undecided and gets
- * refetched forever, so the refetched set does not reliably shrink over time even though a DECIDED bet
- * always drops out of it for good. An interrupted run resumes where it stopped. Writes one stats row per
+ * refetched forever, so the refetched set does not reliably shrink over time. A decided bet whose
+ * summary or a vote table is not published yet is also refetched, for 30 days after the decision
+ * (`isIncompleteDecidedBet`). An interrupted run resumes where it stopped. Writes one stats row per
  * document (raw bytes, plain-text characters, estimated tokens at 3 characters per token) so the cost of
  * reading the corpus can be estimated. Nothing but the stats file is derived from the text, and none of it
  * is committed.
