@@ -637,6 +637,12 @@
   .vote-table :is(th, td) {
     @apply border-t border-border px-1.5 py-1.5 text-right md:px-2;
   }
+  /* The narrowest phones: "För" and "Emot" are wider than "Ja" and "Nej". */
+  @media (max-width: 22.5rem) {
+    .vote-table :is(th, td) {
+      @apply px-1;
+    }
+  }
   .vote-table thead th {
     @apply text-xs font-semibold uppercase tracking-wide text-muted-foreground;
   }

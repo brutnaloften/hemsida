@@ -5,26 +5,30 @@ import type { PartyRef } from '@/lib/decision-page';
 import { partyName } from '@/lib/promise-labels';
 import { tableCaption } from '@/lib/decision-text';
 import { VOTE_VALUES } from '@/schema/promise';
-import type { DecisionPoint } from '@/schema/decision';
+import type { DecisionPoint, DecisionVote } from '@/schema/decision';
 
 interface Props {
   point: DecisionPoint;
   parties: PartyRef[];
+  /** The motion page shows the vote from the motion's side, with its own words. */
+  vote?: Pick<DecisionVote, 'parties' | 'other' | 'totals'>;
+  caption?: string;
+  headers?: { yes: string; no: string };
 }
-const { point, parties } = Astro.props;
-const vote = point.vote!;
+const { point, parties, caption, headers = { yes: 'Ja', no: 'Nej' } } = Astro.props;
+const vote = Astro.props.vote ?? point.vote!;
 const rows = parties.filter((p) => vote.parties[p.party] !== undefined);
 ---
 
 <table class="vote-table">
   <caption class="text-left text-sm text-muted-foreground">
-    {tableCaption(point)}
+    {caption ?? tableCaption(point)}
   </caption>
   <thead>
     <tr>
       <th scope="col">Parti</th>
-      <th scope="col">Ja</th>
-      <th scope="col">Nej</th>
+      <th scope="col">{headers.yes}</th>
+      <th scope="col">{headers.no}</th>
       <th scope="col"><abbr title="Avstår" class="no-underline">Avst.</abbr></th>
       <th scope="col"><abbr title="Frånvarande" class="no-underline">Frånv.</abbr></th>
     </tr>
