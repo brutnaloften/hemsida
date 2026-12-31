@@ -208,11 +208,18 @@ const BUDGET_AREA = /^Utgiftsområde \d/;
 
 /**
  * The latest decisions that have a recorded vote or touch a promise, newest first. Single budget
- * areas are left out; the decision on the budget frame stays.
+ * areas are left out; the decision on the budget frame stays. Within one day, the decisions that
+ * touch the most promises, then those with the most votes, come first.
  */
 export function latestDecisions(rows: readonly DecisionRowData[]): DecisionRowData[] {
   return rows
     .filter((r) => (r.votes > 0 || r.promises > 0) && !BUDGET_AREA.test(r.title))
-    .sort(newestFirst)
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) ||
+        b.promises - a.promises ||
+        b.votes - a.votes ||
+        newestFirst(a, b),
+    )
     .slice(0, START_DECISIONS);
 }

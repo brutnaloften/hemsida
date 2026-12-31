@@ -185,6 +185,17 @@ describe('latestDecisions', () => {
     expect(rows.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd', 'e', 'f']);
   });
 
+  it('orders one day by promises, then votes, then designation', () => {
+    const rows = [
+      row('a', '2024-01-01'),
+      row('b', '2024-01-01', { votes: 2 }),
+      row('c', '2024-01-01', { promises: 1, votes: 0 }),
+      row('d', '2024-01-02'),
+      row('e', '2024-01-01'),
+    ];
+    expect(ids(rows)).toEqual(['d', 'c', 'b', 'a', 'e']);
+  });
+
   it('needs a recorded vote or a promise', () => {
     const rows = [
       row('a', '2024-01-01'),
