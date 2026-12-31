@@ -178,9 +178,9 @@ export function verdictSummaryText(total: number, counts: Counts): string {
       ? ''
       : counts.unassessed === total
         ? total === 1
-          ? 'Löftet väntar fortfarande.'
-          : `Alla ${num(total)} löften väntar fortfarande.`
-        : `Dessutom väntar ${promises(counts.unassessed)}.`;
+          ? 'Löftet har inte kommit upp i riksdagsarbetet ännu.'
+          : `Inget av de ${num(total)} löftena har kommit upp i riksdagsarbetet ännu.`
+        : `Av löftena väntar ${num(counts.unassessed)} fortfarande.`;
   return [lead, expired, unassessed].filter(Boolean).join(' ');
 }
 
