@@ -65,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          COUNT=$(gh pr list --state open --json headRefName \
+          COUNT=$(gh pr list --state open --limit 1000 --json headRefName \
             --jq '[.[] | select(.headRefName | startswith("data/promise-matching-"))] | length')
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           if [ "$COUNT" != "0" ]; then

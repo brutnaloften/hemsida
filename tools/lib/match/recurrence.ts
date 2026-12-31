@@ -66,6 +66,8 @@ export const pairKey = (p: PairIds): string => `${p.earlier} ${p.later}`;
 export interface Check extends PairIds, CheckAnswer {
   /** `checkInput` of the request answered: a committed answer stands while it is the same. */
   input?: string;
+  /** The model that gave this answer. */
+  model?: string;
 }
 
 /** What was asked, whatever model answered it. */

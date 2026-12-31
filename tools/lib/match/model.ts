@@ -297,7 +297,7 @@ export class CapReachedError extends Error {}
  */
 export async function runRequests<T>(
   requests: Request[],
-  parse: (output: unknown) => T,
+  parse: (output: unknown, index: number) => T,
   opts: RunOptions,
 ): Promise<{ answers: Array<T | undefined>; skipped: number }> {
   mkdirSync(opts.cacheDir, { recursive: true });
@@ -320,7 +320,7 @@ export async function runRequests<T>(
       try {
         if (existsSync(path)) {
           if (meter) meter.cached++;
-          answers[i] = parse(entrySchema.parse(JSON.parse(readFileSync(path, 'utf8'))).output);
+          answers[i] = parse(entrySchema.parse(JSON.parse(readFileSync(path, 'utf8'))).output, i);
         } else {
           if (tokens >= (opts.maxTokens ?? Infinity) || cost >= (opts.maxCostUsd ?? Infinity)) {
             stop = `cap reached after ${tokens} tokens ($${cost.toFixed(2)})`;
@@ -346,7 +346,7 @@ export async function runRequests<T>(
             meter.spentUsd += a.cost_usd;
             meter.sent++;
           }
-          const parsed = parse(a.output); // a bad answer is not cached
+          const parsed = parse(a.output, i); // a bad answer is not cached
           writeJsonAtomic(path, { model: r.model, ...a });
           answers[i] = parsed;
           failures = 0;

@@ -175,17 +175,14 @@ const chunk = <T>(list: T[], n: number): T[][] =>
 
 async function screen(indices: number[]): Promise<PairIds[]> {
   const requests = indices.map((i) => screenRequests[i]!);
-  // The parser needs the block, so parse after the run; the run only checks the shape.
   const { answers, skipped } = await runRequests(
     requests,
-    (o) => (parseScreen(blocks[0]!, o), o),
+    (o, k) => parseScreen(blocks[indices[k]!]!, o),
     run,
   );
   if (skipped) throw new Error(`${skipped} screen requests failed; re-run to retry them`);
   const pairs = new Map<string, PairIds>();
-  indices.forEach((i, k) => {
-    for (const p of parseScreen(blocks[i]!, answers[k])) pairs.set(`${p.earlier} ${p.later}`, p);
-  });
+  for (const p of answers.flatMap((a) => a!)) pairs.set(`${p.earlier} ${p.later}`, p);
   return [...pairs.values()];
 }
 
@@ -195,10 +192,14 @@ async function confirm(pairs: PairIds[]): Promise<ConfirmedPair[]> {
   );
   const batches = chunk(sorted, 20);
   const requests = batches.map((b) => confirmRequest(b, promises, confirmModel));
-  const byRequest = new Map(requests.map((r, i) => [r.prompt, batches[i]!]));
-  const { answers, skipped } = await runRequests(requests, (o) => o, run);
+  // Checked inside the run: an incomplete answer is billed, not cached, and asked again next time.
+  const { answers, skipped } = await runRequests(
+    requests,
+    (o, i) => parseConfirm(batches[i]!, o),
+    run,
+  );
   if (skipped) throw new Error(`${skipped} confirm requests failed; re-run to retry them`);
-  return requests.flatMap((r, i) => parseConfirm(byRequest.get(r.prompt)!, answers[i]));
+  return answers.flatMap((a) => a!);
 }
 
 if (args.measure) {

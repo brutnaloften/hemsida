@@ -52,7 +52,7 @@ const { values: args } = parseArgs({
     'ci-api-billing': { type: 'boolean', default: false },
     model: { type: 'string' },
     concurrency: { type: 'string', default: '3' },
-    'max-cost': { type: 'string', default: '10' },
+    'max-cost': { type: 'string' },
     'summary-out': { type: 'string' },
     root: { type: 'string' },
   },
@@ -71,10 +71,7 @@ const threadPairs = json<{ pairs: (PairIds & { relation: string })[] }>(
   'src/data/promise-threads.json',
 ).pairs;
 const exclusions = json<Record<string, string>>('tools/promised-before-exclusions.json', {});
-const previous = json<{ model: string; checks: Check[] }>('tools/promised-before-checks.json', {
-  model,
-  checks: [],
-});
+const previous = json<{ checks: Check[] }>('tools/promised-before-checks.json', { checks: [] });
 const committed = new Map(previous.checks.map((c) => [pairKey(c), c]));
 const pairs: PairIds[] = pairsToCheck(threadPairs, exclusions);
 const items = pairs.map((p) => {
@@ -102,7 +99,10 @@ if (args['dry-run']) {
   process.exit(0);
 }
 
-const maxCostUsd = Number(args['max-cost']);
+if (judge === 'api' && args['max-cost'] === undefined) {
+  throw new Error('--judge api needs --max-cost');
+}
+const maxCostUsd = Number(args['max-cost'] ?? 10);
 if (!(maxCostUsd >= 0)) throw new Error('--max-cost must not be negative');
 if (judge === 'api') priceForModel(model);
 const meter = newMeter();
@@ -163,16 +163,13 @@ if (asked.length) {
 const fresh = new Map(asked.map((i, k) => [pairKey(i.pair), answers[k]!]));
 const checks: Check[] = items.map((i) => {
   const { reason, same } = i.old ?? fresh.get(pairKey(i.pair))!;
-  return { ...i.pair, reason, same, input: i.input };
+  return { ...i.pair, reason, same, input: i.input, model: i.old ? i.old.model : model };
 });
 const accepted = acceptedPairs(checks);
 const write = (path: string, data: unknown) =>
   writeFileSync(resolve(root, path), `${JSON.stringify(data, null, 2)}\n`);
 write('src/data/promised-before.json', accepted);
-write('tools/promised-before-checks.json', {
-  model: asked.length ? model : previous.model,
-  checks,
-});
+write('tools/promised-before-checks.json', { checks });
 summary('complete');
 console.log(
   `${checks.filter((c) => c.same).length} accepted, ${checks.filter((c) => !c.same).length} rejected, ` +

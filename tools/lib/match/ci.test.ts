@@ -3,7 +3,14 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import type Anthropic from '@anthropic-ai/sdk';
 import { describe, expect, it } from 'vitest';
-import { apiAsk, CapReachedError, newMeter, runRequests, type Request } from './model.ts';
+import {
+  apiAsk,
+  CapReachedError,
+  newMeter,
+  parseConfirm,
+  runRequests,
+  type Request,
+} from './model.ts';
 import { disagreements } from './recurrence.ts';
 import { restrictBlocks } from './record.ts';
 import type { Block } from './candidates.ts';
@@ -55,6 +62,34 @@ describe('per-run cap', () => {
       await run(second);
       expect(second.cached).toBe(first.sent);
       expect(second.sent).toBe(3 - first.sent);
+    } finally {
+      rmSync(cacheDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('a bad answer', () => {
+  const pairs = [
+    { earlier: 'a', later: 'b' },
+    { earlier: 'c', later: 'd' },
+  ];
+  const result = (n: number) => ({ n, relation: 'same', maybe_delivered: false, note: '' });
+
+  it.each([
+    ['no tool call', null],
+    ['a pair left out', { results: [result(1)] }],
+  ])('(%s) is not cached and is asked again on the rerun', async (_, bad) => {
+    const cacheDir = mkdtempSync(resolve(tmpdir(), 'bad-'));
+    try {
+      const run = (output: unknown) =>
+        runRequests([request('a')], (o) => parseConfirm(pairs, o), {
+          cacheDir,
+          ask: async () => ({ output, tokens: 1, cost_usd: 0 }),
+        });
+      expect((await run(bad)).skipped).toBe(1);
+      const good = await run({ results: [result(1), result(2)] });
+      expect(good.skipped).toBe(0);
+      expect(good.answers[0]).toHaveLength(2);
     } finally {
       rmSync(cacheDir, { recursive: true, force: true });
     }

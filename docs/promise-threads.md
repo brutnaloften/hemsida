@@ -54,7 +54,7 @@ node --experimental-strip-types tools/check-recurrences.ts             # check, 
 
 It takes every `same` pair (changed versions are not shown), less the hand exclusions in `tools/promised-before-exclusions.json` (`"<earlier id> <later id>": reason`, for pairs that are not the same commitment), and asks one model call per pair whether "the party promised the same thing" is true, with its own stricter prompt and without the first pass's note; unsure means no. A local run uses the subscription login, refuses `ANTHROPIC_API_KEY`, caches in `tools/out/recurrence-cache`, resumes, and stops at `--max-cost` (default 10 USD list price). Every answer is committed in `tools/promised-before-checks.json`. A test fails if the card list holds a pair that is not `same`, did not pass or is excluded, so after a matching run that changes a listed pair, run the check again.
 
-A committed answer in `tools/promised-before-checks.json` stands while the text asked about is the same (its `input` hash), so only new and changed pairs cost anything. A cited promise with the verdict `unassessed` leaves the card's verdict sentence out.
+A committed answer in `tools/promised-before-checks.json` stands while the text asked about is the same (its `input` hash), so only new and changed pairs cost anything; each answer records the `model` that gave it. A cited promise with the verdict `unassessed` leaves the card's verdict sentence out.
 
 ## Incremental matching
 
