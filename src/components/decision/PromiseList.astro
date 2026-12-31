@@ -1,0 +1,64 @@
+---
+/** The promises on one side of the decision, with their own parties' votes (`ownVotes`). */
+import { PartyChip } from '@/components/ui/party-chip';
+import { VerdictBadge } from '@/components/ui/verdict-badge';
+import { VoteBadge } from '@/components/ui/vote-badge';
+import { ownVotes, type PartyRef, type TouchedPromise } from '@/lib/decision-page';
+import { partyName } from '@/lib/promise-labels';
+import { siteBase } from '@/lib/site-base';
+import { promisePath } from '@/lib/timeline';
+import type { DecisionVote } from '@/schema/decision';
+
+interface Props {
+  title: string;
+  promises: TouchedPromise[];
+  parties: PartyRef[];
+  vote?: DecisionVote | undefined;
+  against?: boolean;
+}
+const { title, promises, parties, vote, against = false } = Astro.props;
+const base = siteBase();
+const roles = new Map(parties.map((p) => [p.party, p.role]));
+
+---
+
+<h3 class="mt-5 flex items-center gap-2 font-sans text-base font-semibold">
+  {title}
+  <span class="border border-foreground px-1.5 font-mono text-xs font-medium">{promises.length}</span>
+</h3>
+<ul class="mt-2">
+  {
+    promises.map(({ promise }) => {
+      const list = ownVotes(promise.parties, vote, against);
+      const agreed = list.every((v) => v.stance === list[0]?.stance);
+      return (
+        <li class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border py-3">
+          <span class="flex gap-1">
+            {promise.parties.map((p) => (
+              <PartyChip party={p} role={roles.get(p)} size="inline" title={partyName(p)} />
+            ))}
+          </span>
+          <a
+            href={`${base}${promisePath(promise.id)}`}
+            class="min-w-0 flex-[1_1_14rem] font-medium underline underline-offset-2 [overflow-wrap:anywhere]"
+          >
+            {promise.title}
+          </a>
+          {list.length > 0 &&
+            (agreed ? (
+              <VoteBadge vote={list[0]!.stance} />
+            ) : (
+              <span class="flex flex-wrap gap-2">
+                {list.map((v) => (
+                  <span class="inline-flex items-center gap-1 text-xs font-medium">
+                    {v.party} <VoteBadge vote={v.stance} />
+                  </span>
+                ))}
+              </span>
+            ))}
+          <VerdictBadge verdict={promise.verdict.value} />
+        </li>
+      );
+    })
+  }
+</ul>

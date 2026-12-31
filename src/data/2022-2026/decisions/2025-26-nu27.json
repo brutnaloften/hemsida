@@ -180,21 +180,24 @@
       "designation": "2025/26:3959",
       "by": "Birger Lahti m.fl.",
       "party": "V",
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     },
     {
       "dok_id": "HD023973",
       "designation": "2025/26:3973",
       "by": "Fredrik Olovsson m.fl.",
       "party": "S",
-      "points": [2, 3, 6]
+      "points": [2, 3, 6],
+      "follow_up": true
     },
     {
       "dok_id": "HD023982",
       "designation": "2025/26:3982",
       "by": "Katarina Luhr m.fl.",
       "party": "MP",
-      "points": [1, 4, 5, 6]
+      "points": [1, 4, 5, 6],
+      "follow_up": true
     }
   ]
 }

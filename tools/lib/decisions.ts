@@ -323,7 +323,19 @@ function proposalKind(type: string, subtype: string): Decision['proposals'][numb
   return subtype === 'redogorelse' ? 'redogorelse' : 'framstallning';
 }
 
-function motionsOf(refs: ReturnType<typeof handled>, points: ParsedPoint[]): Decision['motions'] {
+/** True when the motion's title says it answers one of the proposals ("med anledning av ..."). */
+function isFollowUp(title: string, proposals: Decision['proposals']): boolean {
+  return (
+    /^med anledning av\b/i.test(title) &&
+    proposals.some((p) => new RegExp(`(?<!\\d)${p.designation}(?!\\d)`).test(title))
+  );
+}
+
+function motionsOf(
+  refs: ReturnType<typeof handled>,
+  points: ParsedPoint[],
+  proposals: Decision['proposals'],
+): Decision['motions'] {
   return refs
     .filter((r) => r.type === 'mot')
     .map(({ block }) => {
@@ -339,6 +351,9 @@ function motionsOf(refs: ReturnType<typeof handled>, points: ParsedPoint[]): Dec
         by: group ? signed.slice(0, group.index) : signed,
         party,
         points: points.filter((p) => cited.test(p.forslag)).map((p) => p.point.punkt),
+        ...(isFollowUp(field(block, 'ref_dok_titel'), proposals)
+          ? { follow_up: true as const }
+          : {}),
       };
     });
 }
@@ -468,7 +483,7 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
     ),
     points: points.map((p) => p.point),
     main_point: main?.point.punkt ?? null,
-    motions: motionsOf(refs, points),
+    motions: motionsOf(refs, points, proposals),
   });
   if (!parsed.success) throw new Error(`${dokId}: ${parsed.error.message}`);
   return parsed.data;

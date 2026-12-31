@@ -1,0 +1,349 @@
+---
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Layout from '@/layouts/Layout.astro';
+import ExtLink from '@/components/decision/ExtLink.astro';
+import PromiseList from '@/components/decision/PromiseList.astro';
+import VoteTable from '@/components/decision/VoteTable.astro';
+import VoteTally from '@/components/decision/VoteTally.astro';
+import { AiTag } from '@/components/ui/ai-tag';
+import { PartyChip } from '@/components/ui/party-chip';
+import { TimelineMarker } from '@/components/ui/timeline-marker';
+import {
+  buildPromiseIndex,
+  countHandlers,
+  decisionType,
+  documentUrl,
+  lawGroups,
+  lawUrl,
+  mainPoint,
+  orderedParties,
+  otherVotedPoints,
+  ownVotes,
+  proposedBy,
+  sfsRange,
+  splitMotions,
+  touchedPromises,
+  voteUrl,
+} from '@/lib/decision-page';
+import * as text from '@/lib/decision-text';
+import { partyName } from '@/lib/promise-labels';
+import { suggestPromiseUrl } from '@/lib/promise-page';
+import { breadcrumbLd, SITE_NAME, truncate } from '@/lib/seo';
+import { siteBase } from '@/lib/site-base';
+import { getTerms } from '@/lib/term-data';
+import { termPagePath } from '@/lib/terms';
+import { webSubmissions } from '@/lib/web-submission-site';
+import { COMMITTEE_NAMES } from '@/schema/promise';
+
+export const getStaticPaths = (async () => {
+  const terms = await getTerms();
+  // Once for all pages: each page looks its documents up here.
+  const index = buildPromiseIndex((await getCollection('promises')).map((e) => e.data));
+  const decisions = (await getCollection('decisions')).map((e) => e.data);
+  const handlers = countHandlers(decisions);
+  return decisions.map((decision) => {
+    const term = terms.find((t) => t.id === decision.term);
+    return {
+      params: { id: decision.id },
+      props: {
+        decision,
+        parties: orderedParties(term),
+        touched: touchedPromises(decision, index, handlers),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { decision: d, parties, touched } = Astro.props;
+const base = siteBase();
+const roles = new Map(parties.map((p) => [p.party, p.role]));
+const main = mainPoint(d);
+const result = text.resultOf(d);
+const winner = text.winnerNote(main, d.laws.length > 0);
+const summary = text.quotedSummary(d);
+const promiseCount = touched.same.length + touched.against.length;
+const showsVotes = [
+  ...touched.same.map((t) => ownVotes(t.promise.parties, main?.vote, false)),
+  ...touched.against.map((t) => ownVotes(t.promise.parties, main?.vote, true)),
+].some((v) => v.length > 0);
+const others = otherVotedPoints(d);
+const { followUps, parties: followUpParties, others: otherMotions } = splitMotions(d);
+const committee = COMMITTEE_NAMES[d.committee] ?? d.committee;
+const designation = `${d.rm}:${d.beteckning}`;
+const betUrl = documentUrl(d.dok_id);
+const laws = lawGroups(d.laws);
+const submitHref = webSubmissions.enabled ? `${base}skicka-in/` : suggestPromiseUrl();
+const path = `beslut/${d.id}/`;
+const branded = `${d.title} – ${SITE_NAME}`;
+const h2 = 'font-serif text-2xl font-semibold';
+const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
+const step = 'relative pb-7 pl-6 last:pb-0';
+const meta = 'text-sm text-muted-foreground';
+---
+
+<Layout
+  title={branded.length <= 65 ? branded : `${d.title} (${designation})`}
+  description={truncate(text.metaDescription(d, main, promiseCount > 0), 155)}
+  term={d.term}
+  jsonLd={[breadcrumbLd([[d.title, path]], Astro.site!)]}
+>
+  <article class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <a href={`${base}${termPagePath('start', d.term)}`} class="text-sm text-muted-foreground hover:text-foreground">
+      &larr; Mandatperioden {d.term}
+    </a>
+
+    <div class="mt-5 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <span class="border-[1.5px] border-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-foreground">
+            Riksdagsbeslut
+          </span>
+          <span>{text.longDate(d.date)}</span>
+          <span>{committee}</span>
+        </p>
+        <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
+          {d.title}
+        </h1>
+
+        <section class="mt-8 border-2 border-foreground p-5" aria-labelledby="beslutet">
+          <div class="mb-3 flex flex-wrap items-center gap-3">
+            <h2 id="beslutet" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.decision}</h2>
+            <span class="result-tag" data-tone={result.tone}>{result.label}</span>
+            {promiseCount === 0 && (
+              <span class="inline-flex min-h-[26px] items-center border-[1.5px] border-dashed border-[var(--dashed)] px-2.5 text-[0.8125rem] font-medium text-muted-foreground">
+                {text.NO_PROMISE_TAG}
+              </span>
+            )}
+          </div>
+          {main?.vote && <VoteTally vote={main.vote} parties={parties} note={text.tallyNote(d, main)} />}
+          {winner && <p class="mt-2 text-sm font-medium">{winner}</p>}
+          <p class="mt-2 text-sm text-muted-foreground">{text.mainPointNote(d, main)}</p>
+          {d.points.some((p) => p.vilande) && <p class="mt-2 text-sm">{text.VILANDE_NOTE}</p>}
+        </section>
+
+        {
+          summary.paragraphs.length > 0 && (
+            <section class="mt-10" aria-labelledby="vad">
+              <h2 id="vad" class={h2}>{text.SECTION_TITLES.what}</h2>
+              <blockquote class="mt-3 space-y-2 border-l-4 border-foreground bg-muted py-3 pl-4 pr-4">
+                {summary.omitted && <p>[...]</p>}
+                {summary.paragraphs.map((p) => <p>{p}</p>)}
+              </blockquote>
+              <p class="mt-2 text-sm text-muted-foreground">
+                {text.SUMMARY_LABEL} &middot; <ExtLink href={betUrl}>Bet. {designation}</ExtLink>
+              </p>
+            </section>
+          )
+        }
+
+        <section class="mt-10" aria-labelledby="loften">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="loften" class={h2}>{text.SECTION_TITLES.promises}</h2>
+            {promiseCount > 0 && <AiTag />}
+          </div>
+          {
+            promiseCount === 0 ? (
+              <p class="mt-3 border-[1.5px] border-dashed border-[var(--dashed)] p-4 text-muted-foreground">
+                {text.NO_PROMISE_TEXT} <a href={submitHref} class="underline underline-offset-2">{text.SECTION_TITLES.suggest}</a>
+              </p>
+            ) : (
+              <>
+                {touched.same.length > 0 && (
+                  <PromiseList title={text.SAME_DIRECTION_TITLE} promises={touched.same} parties={parties} vote={main?.vote} />
+                )}
+                {touched.against.length > 0 && (
+                  <PromiseList title={text.AGAINST_TITLE} promises={touched.against} parties={parties} vote={main?.vote} against />
+                )}
+                {showsVotes && (
+                  <p class="mt-2 text-sm text-muted-foreground">{text.VOTE_NOTE}</p>
+                )}
+              </>
+            )
+          }
+        </section>
+
+        {
+          (main?.vote || others.length > 0) && (
+            <section class="mt-10" aria-labelledby="roster">
+              <h2 id="roster" class={h2}>{text.SECTION_TITLES.votes}</h2>
+              {main?.vote && <VoteTable point={main} parties={parties} />}
+              {others.length > 0 && (
+                <details class="mt-4 border-t border-border" open={!main?.vote}>
+                  <summary class="min-h-11 cursor-pointer py-3 text-sm font-medium">
+                    {text.moreVotesSummary(others.length, main?.method === 'vote')}
+                  </summary>
+                  <ul class="list-disc space-y-2 pl-5 text-sm">
+                    {others.map((p) => (
+                      <li>
+                        <strong>{p.rubrik}</strong> (punkt {p.punkt}). {text.otherVoteSentence(p)}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </section>
+          )
+        }
+
+        {
+          d.motions.length > 0 && (
+            <section class="mt-10" aria-labelledby="motforslag">
+              <h2 id="motforslag" class={h2}>
+                {followUps.length > 0 ? text.SECTION_TITLES.counter : text.SECTION_TITLES.motions}
+              </h2>
+              {followUps.length > 0 && (
+                <>
+                  <p class="mt-2 text-sm text-muted-foreground">{text.followUpIntro(followUpParties, followUps.length)}</p>
+                  <ul class="mt-3">
+                    {followUps.map((m) => (
+                      <li class="flex items-start gap-3 border-t border-border py-3">
+                        {m.party && <PartyChip party={m.party} role={roles.get(m.party)} size="inline" title={partyName(m.party)} />}
+                        <div class="min-w-0">
+                          <p class="font-medium">
+                            <ExtLink href={documentUrl(m.dok_id)}>{text.followUpTitle(m.party)}</ExtLink>
+                          </p>
+                          <p class={meta}>
+                            <span class="font-mono">Mot. {m.designation}</span>
+                            {m.by && <> &middot; {m.by}{m.party && ` (${m.party})`}</>}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {otherMotions > 0 && (
+                <p class="mt-2 text-sm text-muted-foreground">
+                  {text.otherMotionsNote(otherMotions, followUps.length > 0)}
+                </p>
+              )}
+            </section>
+          )
+        }
+
+        <section class="mt-10" aria-labelledby="gang">
+          <h2 id="gang" class={h2}>
+            {d.laws.length > 0 ? text.SECTION_TITLES.path : text.SECTION_TITLES.pathNoLaw}
+          </h2>
+          <ol class="mt-5 ml-1.5 border-l-2 border-foreground/80">
+            {
+              d.proposals.map((p) => (
+                <li class={step}>
+                  <TimelineMarker step="document" />
+                  <p class={meta}>{text.PROPOSAL_KIND_LABELS[p.kind]}</p>
+                  <p class="font-medium [overflow-wrap:anywhere]">
+                    {text.proposalStep(p.kind)}: <ExtLink href={documentUrl(p.dok_id)}>{p.designation}</ExtLink>
+                  </p>
+                </li>
+              ))
+            }
+            {
+              followUps.length > 0 && (
+                <li class={step}>
+                  <TimelineMarker step="document" />
+                  <p class={meta}>Motioner</p>
+                  <p class="font-medium">{text.motionsStep(followUps.length)}</p>
+                </li>
+              )
+            }
+            <li class={step}>
+              <TimelineMarker step="document" />
+              <p class={meta}><span class="font-mono">{d.published}</span> &middot; Betänkande</p>
+              <p class="font-medium">
+                {text.COMMITTEE_STEP(committee)}: <ExtLink href={betUrl}>Bet. {designation}</ExtLink>
+              </p>
+            </li>
+            <li class={step}>
+              <TimelineMarker step="promise" />
+              <p class={meta}><span class="font-mono">{d.date}</span> &middot; Beslut</p>
+              <p class="font-semibold">{text.decisionStep(d, main)}</p>
+            </li>
+            {
+              laws.map((g) => (
+                <li class={step}>
+                  <TimelineMarker step="document" />
+                  <p class={meta}>
+                    {g.inForce && <><span class="font-mono">{g.inForce}</span> &middot; </>}
+                    {g.laws.length === 1 ? 'Lag' : 'Lagar'}
+                  </p>
+                  <p class="font-medium [overflow-wrap:anywhere]">
+                    {g.laws.length === 1 ? (
+                      <>
+                        {g.inForce === null && 'Lagen '}
+                        <ExtLink href={lawUrl(g.laws[0]!.sfs)}>SFS {g.laws[0]!.sfs}</ExtLink>{' '}
+                        {g.inForce !== null && text.ONE_LAW_STARTS}
+                      </>
+                    ) : (
+                      <>{text.lawsStep(g.laws.length, g.inForce)}, {sfsRange(g.laws)}</>
+                    )}
+                  </p>
+                  {g.laws.length > 1 && (
+                    <details class="text-sm">
+                      <summary class="min-h-11 cursor-pointer py-3 font-medium">Alla lagar</summary>
+                      <ul class="list-disc space-y-1 pl-5">
+                        {g.laws.map((l) => (
+                          <li class="[overflow-wrap:anywhere]">
+                            <ExtLink href={lawUrl(l.sfs)}>{l.title}</ExtLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      </div>
+
+      <aside class="min-w-0 space-y-7 text-sm lg:pt-1" aria-label={text.SECTION_TITLES.about}>
+        <section>
+          <h2 class={sideTitle}>{text.SECTION_TITLES.about}</h2>
+          <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+            <dt class="text-muted-foreground">Typ</dt>
+            <dd>{decisionType(d)}</dd>
+            <dt class="text-muted-foreground">Förslag från</dt>
+            <dd>{proposedBy(d)}</dd>
+            <dt class="text-muted-foreground">Utskott</dt>
+            <dd>{d.committee}</dd>
+            <dt class="text-muted-foreground">Period</dt>
+            <dd><a href={`${base}${termPagePath('start', d.term)}`} class="underline underline-offset-2">{d.term}</a></dd>
+            <dt class="text-muted-foreground">Löften</dt>
+            <dd>{promiseCount}</dd>
+          </dl>
+        </section>
+        <section>
+          <h2 class={sideTitle}>{text.SECTION_TITLES.sources}</h2>
+          <ul class="mt-2 space-y-1">
+            {d.proposals.map((p) => (
+              <li><ExtLink href={documentUrl(p.dok_id)}>{`${text.PROPOSAL_KIND_LABELS[p.kind]} ${p.designation}`}</ExtLink></li>
+            ))}
+            <li><ExtLink href={betUrl}>Bet. {designation}</ExtLink></li>
+            {main?.vote?.id && (
+              <li><ExtLink href={voteUrl(main.vote.id)}>Omröstningen, punkt {main.punkt}</ExtLink></li>
+            )}
+            {d.laws.length > 3 ? (
+              <li>
+                <details>
+                  <summary class="min-h-11 cursor-pointer py-3">{text.moreLawsSummary(d.laws[0]!.sfs, d.laws.length)}</summary>
+                  <ul class="space-y-1">
+                    {d.laws.map((l) => <li><ExtLink href={lawUrl(l.sfs)}>SFS {l.sfs}</ExtLink></li>)}
+                  </ul>
+                </details>
+              </li>
+            ) : (
+              d.laws.map((l) => <li><ExtLink href={lawUrl(l.sfs)}>SFS {l.sfs}</ExtLink></li>)
+            )}
+          </ul>
+        </section>
+        <section>
+          <h2 class={sideTitle}>{text.SECTION_TITLES.suggest}</h2>
+          <p class="mt-2 text-muted-foreground">
+            Känner du till ett löfte som gäller det här beslutet? <a href={submitHref} class="underline underline-offset-2">Skicka in det</a>.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Layout>

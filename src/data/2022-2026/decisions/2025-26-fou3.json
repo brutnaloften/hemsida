@@ -203,28 +203,32 @@
       "designation": "2025/26:124",
       "by": "Mikael Larsson och Kerstin Lundgren",
       "party": "C",
-      "points": [2]
+      "points": [2],
+      "follow_up": true
     },
     {
       "dok_id": "HD0254",
       "designation": "2025/26:54",
       "by": "Hanna Gunnarsson m.fl.",
       "party": "V",
-      "points": [3, 6, 7, 8, 9]
+      "points": [3, 6, 7, 8, 9],
+      "follow_up": true
     },
     {
       "dok_id": "HD0276",
       "designation": "2025/26:76",
       "by": "Peter Hultqvist m.fl.",
       "party": "S",
-      "points": [3, 5, 6, 7, 9]
+      "points": [3, 5, 6, 7, 9],
+      "follow_up": true
     },
     {
       "dok_id": "HD0279",
       "designation": "2025/26:79",
       "by": "Emma Berginger m.fl.",
       "party": "MP",
-      "points": [4, 6, 10]
+      "points": [4, 6, 10],
+      "follow_up": true
     }
   ]
 }

@@ -79,7 +79,10 @@ describe('parseDecision', () => {
       by: 'Anna-Caren Sätherberg',
       party: 'S',
       points: [1, 2, 4],
+      follow_up: true,
     });
+    // A motion from the general motion time answers no proposal.
+    expect(d.motions.find((m) => m.designation === '2023/24:893')?.follow_up).toBeUndefined();
   });
 
   it('keeps a vote with no table as a vote, never as acclamation', () => {

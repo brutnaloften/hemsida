@@ -1,0 +1,9 @@
+---
+/** A link out of the site, marked with an arrow. */
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2"><slot /><span aria-hidden="true">&nbsp;↗</span></a>

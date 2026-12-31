@@ -130,21 +130,24 @@
       "designation": "2023/24:2770",
       "by": "Niklas Karlsson m.fl.",
       "party": "S",
-      "points": [1, 2, 3]
+      "points": [1, 2, 3],
+      "follow_up": true
     },
     {
       "dok_id": "HB022772",
       "designation": "2023/24:2772",
       "by": "Per Söderlund m.fl.",
       "party": null,
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     },
     {
       "dok_id": "HB022775",
       "designation": "2023/24:2775",
       "by": "Helena Lindahl m.fl.",
       "party": "C",
-      "points": [1, 3]
+      "points": [1, 3],
+      "follow_up": true
     }
   ]
 }

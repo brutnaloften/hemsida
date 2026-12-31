@@ -296,28 +296,32 @@
       "designation": "2025/26:4218",
       "by": "Fredrik Lundh Sammeli m.fl.",
       "party": "S",
-      "points": [2, 3]
+      "points": [2, 3],
+      "follow_up": true
     },
     {
       "dok_id": "HD024221",
       "designation": "2025/26:4221",
       "by": "Ulrika Westerlund m.fl.",
       "party": "MP",
-      "points": [1, 6]
+      "points": [1, 6],
+      "follow_up": true
     },
     {
       "dok_id": "HD024231",
       "designation": "2025/26:4231",
       "by": "Maj Karlsson m.fl.",
       "party": "V",
-      "points": [2, 4, 5]
+      "points": [2, 4, 5],
+      "follow_up": true
     },
     {
       "dok_id": "HD024233",
       "designation": "2025/26:4233",
       "by": "Lorena Delgado Varas m.fl.",
       "party": null,
-      "points": [1]
+      "points": [1],
+      "follow_up": true
     }
   ]
 }

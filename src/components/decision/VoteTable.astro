@@ -1,0 +1,65 @@
+---
+/** Every party's members, split on how they vote. */
+import { PartyChip } from '@/components/ui/party-chip';
+import type { PartyRef } from '@/lib/decision-page';
+import { partyName } from '@/lib/promise-labels';
+import { tableCaption } from '@/lib/decision-text';
+import { VOTE_VALUES } from '@/schema/promise';
+import type { DecisionPoint } from '@/schema/decision';
+
+interface Props {
+  point: DecisionPoint;
+  parties: PartyRef[];
+}
+const { point, parties } = Astro.props;
+const vote = point.vote!;
+const rows = parties.filter((p) => vote.parties[p.party] !== undefined);
+---
+
+<table class="vote-table">
+  <caption class="text-left text-sm text-muted-foreground">
+    {tableCaption(point)}
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Parti</th>
+      <th scope="col">Ja</th>
+      <th scope="col">Nej</th>
+      <th scope="col"><abbr title="Avstår" class="no-underline">Avst.</abbr></th>
+      <th scope="col"><abbr title="Frånvarande" class="no-underline">Frånv.</abbr></th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(({ party, role }) => (
+        <tr>
+          <th scope="row">
+            <span class="flex items-center gap-2">
+              <PartyChip party={party} role={role} size="inline" decorative />
+              <span class="max-sm:sr-only">{partyName(party)}</span>
+            </span>
+          </th>
+          {vote.parties[party]!.map((n, i) => (
+            <td data-vote={VOTE_VALUES[i]} data-n={n}>{n}</td>
+          ))}
+        </tr>
+      ))
+    }
+    {
+      vote.other && (
+        <tr>
+          <th scope="row">Utan partibeteckning</th>
+          {vote.other.map((n, i) => (
+            <td data-vote={VOTE_VALUES[i]} data-n={n}>{n}</td>
+          ))}
+        </tr>
+      )
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row">Totalt</th>
+      {vote.totals.map((n) => <td>{n}</td>)}
+    </tr>
+  </tfoot>
+</table>
