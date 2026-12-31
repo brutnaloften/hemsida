@@ -1,6 +1,6 @@
 /** Shown on hover, keyboard focus and tap, and read out as the tag's description. */
 export const ANALYSIS_TAG_TEXT =
-  'En analys är vår tolkning av vad som har hänt och varför. Den är inte ett citat ur något dokument.';
+  'En analys är vår tolkning av vad som har hänt med löftet och varför.';
 
 /** Id of the element holding the text, rendered by Layout.astro on pages that ask for it. */
 export const ANALYSIS_TAG_TEXT_ID = 'analysis-explanation';
