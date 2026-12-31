@@ -42,5 +42,71 @@
     "bets": ["2023/24:NU5"],
     "rskr": ["2023/24:45"],
     "reason": "The register entry has Förarbeten but no Ikraft: the act only repeals 17 kap. 6 a § miljöbalken, which its print says shall cease to apply 'vid utgången av december 2023', so it takes effect on 2024-01-01 (the date of its sibling SFS 2023:867 of the same bill). Without a date apply-links drops it as evidence (hemsida-8xp4)."
+  },
+  "sfs-2024-237": {
+    "sfs": "2024:237",
+    "title": "Lag (2024:237) om vissa kirurgiska ingrepp i könsorganen",
+    "base_sfs": "2024:237",
+    "omfattning": null,
+    "ikraft": "2025-07-01",
+    "props": [],
+    "bets": ["2023/24:SoU22"],
+    "rskr": ["2023/24:159"],
+    "reason": "A committee bill: no proposition, so no SFS store indexes it. Its print's footnote cites Bet. 2023/24:SoU22, rskr. 2023/24:159."
+  },
+  "sfs-2024-238": {
+    "sfs": "2024:238",
+    "title": "Lag (2024:238) om fastställande av kön i vissa fall",
+    "base_sfs": "2024:238",
+    "omfattning": null,
+    "ikraft": "2025-07-01",
+    "props": [],
+    "bets": ["2023/24:SoU22"],
+    "rskr": ["2023/24:159"],
+    "reason": "A committee bill: no proposition, so no SFS store indexes it. Its print's footnote cites Bet. 2023/24:SoU22, rskr. 2023/24:159."
+  },
+  "sfs-2026-952": {
+    "sfs": "2026:952",
+    "title": "Lag (2026:952) om ändring i lagen (1904:26 s. 1) om vissa internationella rättsförhållanden rörande äktenskap och förmynderskap",
+    "base_sfs": "1904:26 s.1",
+    "omfattning": "ändr. 1 kap. 8 a §",
+    "ikraft": "2026-07-02",
+    "props": ["HD03213"],
+    "bets": ["2025/26:JuU43"],
+    "rskr": ["2025/26:289"],
+    "reason": "ingest-sfs cut the base act's number \"1904:26 s.1\" to \"1904:26\" and found no register page; the parser is fixed, this entry covers stores built before that. The print's footnote cites Prop. 2025/26:213, bet. 2025/26:JuU43, rskr. 2025/26:289."
+  },
+  "sfs-2026-1894": {
+    "sfs": "2026:1894",
+    "title": "Lag (2026:1894) om ändring i regeringsformen",
+    "base_sfs": "1974:152",
+    "omfattning": "ändr. 2 kap. 7, 12, 13, 24, 25 §§, punkt 2 i ikraftträdande- och övergångsbest. till 1976:871; ny rubr. närmast före 2 kap. 13 §",
+    "ikraft": "2027-01-01",
+    "props": ["HD0378"],
+    "bets": ["2025/26:KU34", "2026/27:KU9"],
+    "rskr": ["2025/26:266", "2026/27:14"],
+    "reason": "Issued 19 November 2026, after the register was last read for its proposition. Its print's footnote cites Prop. 2025/26:78, bet. 2025/26:KU34, rskr. 2025/26:266, bet. 2026/27:KU9, rskr. 2026/27:14."
+  },
+  "sfs-2026-1895": {
+    "sfs": "2026:1895",
+    "title": "Lag (2026:1895) om ändring i regeringsformen",
+    "base_sfs": "1974:152",
+    "omfattning": "ändr. 1 kap. 8 §, 8 kap. 14, 17, 18, 21 §§, 10 kap. 6 §, 11 kap. 1-3, 6-10 §§, 12 kap. 5 §, rubr. närmast före 8 kap. 14 §, punkt 4 i ikraftträdande- och övergångsbest. till 1976:871; nya 11 kap. 15, 16 §§, nya rubr. närmast före 8 kap. 17 § och 11 kap. 10, 15, 16 §§",
+    "ikraft": "2027-04-01",
+    "props": ["HC03165"],
+    "bets": ["2025/26:KU2", "2026/27:KU4"],
+    "rskr": ["2025/26:3", "2026/27:8"],
+    "reason": "Issued 19 November 2026, after the register was last read for its proposition. Its print's footnote cites Prop. 2024/25:165, bet. 2025/26:KU2, rskr. 2025/26:3, bet. 2026/27:KU4, rskr. 2026/27:8."
+  },
+  "sfs-2026-1896": {
+    "sfs": "2026:1896",
+    "title": "Lag (2026:1896) om ändring i riksdagsordningen",
+    "base_sfs": "2014:801",
+    "omfattning": "ändr. 9 kap. 24 §, 11 kap. 21 §, 13 kap. 1 §; ny 13 kap. 25 §, rubr. närmast före 13 kap. 25 §",
+    "ikraft": "2027-04-01",
+    "props": ["HC03165"],
+    "bets": ["2025/26:KU2", "2026/27:KU4"],
+    "rskr": ["2025/26:3", "2026/27:8"],
+    "reason": "Issued 19 November 2026, after the register was last read for its proposition. Its print's footnote cites Prop. 2024/25:165, bet. 2025/26:KU2, rskr. 2025/26:3, bet. 2026/27:KU4, rskr. 2026/27:8."
   }
 }

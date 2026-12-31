@@ -495,6 +495,12 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
     ];
   });
   const committeeSummary = tidy(decode(uppgift(xml, 'beslutssammanfattningusk')));
+  // Adopts only as vilande: a first reading, which makes nothing law yet.
+  const firstReading =
+    points.some((p) => p.point.vilande) &&
+    !points.some(
+      (p) => p.disposition === 'adopt' && p.point.winner === 'committee' && !p.point.vilande,
+    );
   const main = points.find((p) => p.disposition && p.disposition !== 'file');
   const proposer = proposals.length === 0 ? proposerOf(xml, points) : undefined;
 
@@ -513,7 +519,8 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
     proposals,
     laws: sortLaws(
       laws
-        .filter((l) => l.bets.includes(designation))
+        // A constitutional amendment's law cites both its betänkanden; the second one decided it.
+        .filter((l) => l.bets.includes(designation) && !(firstReading && l.bets.length > 1))
         .map((l) => ({ sfs: l.sfs, title: l.title, base_sfs: l.base_sfs, in_force: l.ikraft })),
     ),
     points: points.map((p) => p.point),

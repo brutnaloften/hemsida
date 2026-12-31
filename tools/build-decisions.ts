@@ -5,7 +5,7 @@
  *     [--keep-published] [--root <dir>] [--out-dir <dir>]
  * Offline, no model. Reads every store in <out-dir>/riksdag-store, the cached XML in
  * <out-dir>/riksdag-text and the laws of every store in <out-dir>/sfs-store (<out-dir> defaults to
- * <root>/tools/out). It never deletes a file, and it keeps a file's laws when an SFS store that
+ * <root>/tools/out), plus <root>/tools/sfs-supplements.json. It never deletes a file, and it keeps a file's laws when an SFS store that
  * could hold them is missing. `--keep-published` (the CI pipeline) also never removes a law, and
  * keeps the rest of a file as it is when the cached document would give less (`lostContent`). Kept
  * files and changed outcomes also go to the GitHub job summary.
@@ -35,7 +35,12 @@ import {
 import { loadJson, writeFileAtomic } from './lib/json.ts';
 import { loadStore } from './lib/riksdag-ingest.ts';
 import { decisionSchema, type Decision } from './lib/schema.ts';
-import { sfsStoreSchema, type SfsLaw } from './lib/sfs-register.ts';
+import {
+  addSupplementLaws,
+  sfsStoreSchema,
+  sfsSupplementsSchema,
+  type SfsLaw,
+} from './lib/sfs-register.ts';
 
 /** 2018-2022 is added by its own bead (hemsida-5l60.22). */
 const DEFAULT_TERMS = '2022-2026,2026-2030';
@@ -91,6 +96,11 @@ for (const path of sfsStores.values()) {
     // The same law in two stores: cite every betänkande either of them names.
     laws.set(law.sfs, have ? { ...law, bets: [...new Set([...have.bets, ...law.bets])] } : law);
   }
+}
+// Laws no store can give: committee bills (no proposition) and laws the register lacks.
+const supplementsFile = resolve(root, 'tools/sfs-supplements.json');
+if (existsSync(supplementsFile)) {
+  addSupplementLaws(laws, sfsSupplementsSchema.parse(loadJson(supplementsFile)));
 }
 const lawList = [...laws.values()];
 
