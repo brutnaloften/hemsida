@@ -123,6 +123,42 @@ describe('proposition links', () => {
   });
 });
 
+describe('law links', () => {
+  const ubu27 = load('2025-26-ubu27');
+  const shared = ubu27.laws.filter((l) => handlers.get(`sfs-${l.sfs.replace(':', '-')}`)! > 1);
+  const sfsId = (sfs: string) => `sfs-${sfs.replace(':', '-')}`;
+
+  it('claim nothing for a law that several decisions list', () => {
+    expect(shared.length).toBeGreaterThan(0);
+    const index = buildPromiseIndex([
+      promise('shared-law', [['sfs', sfsId(shared[0]!.sfs), 'full']]),
+      promise('bet-and-shared-law', [
+        ['bet', ubu27.dok_id, 'partial'],
+        ['sfs', sfsId(shared[0]!.sfs), 'contradicts'],
+      ]),
+    ]);
+    const { same, against } = touchedPromises(ubu27, index, handlers);
+    expect(same.map((t) => t.promise.id)).toEqual(['bet-and-shared-law']);
+    expect(against).toEqual([]);
+  });
+
+  it('keep UbU27 to the promises that cite it, not those of its sister decisions', () => {
+    const { same, against } = touchedPromises(ubu27, buildPromiseIndex(promises), handlers);
+    const listed = [...same, ...against];
+    expect(listed.length).toBeGreaterThan(0);
+    const own = new Set([
+      ubu27.dok_id,
+      ...ubu27.laws.filter((l) => !shared.includes(l)).map((l) => sfsId(l.sfs)),
+    ]);
+    for (const { promise: p } of listed) {
+      expect(
+        p.evidence.some((e) => 'dok_id' in e && own.has(e.dok_id)),
+        p.id,
+      ).toBe(true);
+    }
+  });
+});
+
 describe('ownVotes', () => {
   const vote = mju5.points[0]!.vote!;
 

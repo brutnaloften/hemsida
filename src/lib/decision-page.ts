@@ -46,13 +46,17 @@ export interface TouchedPromise {
 
 const STRENGTH: Record<Relevance, number> = { full: 2, partial: 1, contradicts: 0 };
 
-/** How many decisions handle each proposal. */
+const lawKey = (sfs: string) => `sfs-${sfs.replace(':', '-')}`;
+
+/** How many decisions handle each proposal and list each law, by the index's keys. */
 export function countHandlers(
-  decisions: readonly Pick<Decision, 'proposals'>[],
+  decisions: readonly Pick<Decision, 'proposals' | 'laws'>[],
 ): Map<string, number> {
   const handlers = new Map<string, number>();
   for (const d of decisions) {
-    for (const p of d.proposals) handlers.set(p.dok_id, (handlers.get(p.dok_id) ?? 0) + 1);
+    for (const key of [...d.proposals.map((p) => p.dok_id), ...d.laws.map((l) => lawKey(l.sfs))]) {
+      handlers.set(key, (handlers.get(key) ?? 0) + 1);
+    }
   }
   return handlers;
 }
@@ -70,7 +74,10 @@ function telling(d: Decision, handlers: ReadonlyMap<string, number>): Decision['
   return d.proposals.filter((p) => handlers.get(p.dok_id) === 1 && !isBudgetBill(p.designation));
 }
 
-/** The keys a decision's documents have in the index. */
+/**
+ * The keys of the documents whose promise links count for a decision. A law that several decisions
+ * list carries contents from several bills, so a link to it says nothing about any one of them.
+ */
 function documentKeys(
   d: Decision,
   handlers: ReadonlyMap<string, number>,
@@ -78,13 +85,16 @@ function documentKeys(
   return [
     [d.dok_id, 'bet'],
     ...telling(d, handlers).map((p): [string, Link['kind']] => [p.dok_id, 'prop']),
-    ...d.laws.map((l): [string, Link['kind']] => [`sfs-${l.sfs.replace(':', '-')}`, 'sfs']),
+    ...d.laws
+      .map((l) => lawKey(l.sfs))
+      .filter((key) => handlers.get(key) === 1)
+      .map((key): [string, Link['kind']] => [key, 'sfs']),
   ];
 }
 
 /**
- * The promises that cite the betänkande, one of its laws or a proposal that says something about it
- * (`telling`), split on whether any of those entries says the document works against the promise.
+ * The promises that cite the betänkande, a law only it lists or a proposal that says something about
+ * it (`telling`), split on whether any of those entries says the document works against the promise.
  * Full links come first.
  */
 export function touchedPromises(
