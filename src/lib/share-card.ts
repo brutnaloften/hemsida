@@ -81,6 +81,7 @@ function chip(party: Party, role: Role | undefined): Node {
       alignItems: 'center',
       justifyContent: 'center',
       border: `3px ${role === undefined ? 'dashed' : 'solid'} ${INK}`,
+      borderRadius: 4,
       backgroundColor: filled ? INK : '#ffffff',
       color: filled ? '#ffffff' : INK,
       fontSize: 26,
@@ -126,6 +127,7 @@ function verdictPill(css: string, verdict: Verdict, text: string, fontSize: numb
     {
       padding: fontSize > 30 ? '14px 32px' : '10px 22px',
       border: `3px ${dashed ? 'dashed' : 'solid'} ${colors.border}`,
+      borderRadius: 4,
       backgroundColor: colors.bg,
       color: colors.fg,
       fontSize,

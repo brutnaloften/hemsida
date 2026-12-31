@@ -15,7 +15,7 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * Assessment badge: square, 1 px border. Unassessed and no_evidence get a dashed border (see
+ * Assessment badge: 1 px border. Unassessed and no_evidence get a dashed border (see
  * globals.css) so they never read as a finding; border style and weight carry meaning, not only
  * colour.
  */

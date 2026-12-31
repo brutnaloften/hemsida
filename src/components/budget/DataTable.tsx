@@ -40,7 +40,7 @@ export function DataTable({
   const extra = adv?.columns ?? [];
   const cols = 3 + (personal ? 1 : 0) + extra.length + (adv ? 1 : 0);
   return (
-    <details className="mt-6 border" open={adv ? true : undefined}>
+    <details className="mt-6 rounded border" open={adv ? true : undefined}>
       <summary className="cursor-pointer px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring">
         Visa som tabell
       </summary>

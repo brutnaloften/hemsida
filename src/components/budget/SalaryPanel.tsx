@@ -85,7 +85,7 @@ type Props = {
 };
 
 const FIELD =
-  'h-9 border border-input bg-background px-2 text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-ring';
+  'h-9 rounded border border-input bg-background px-2 text-sm tabular-nums focus-visible:outline-2 focus-visible:outline-ring';
 
 /**
  * The disclosure button "Vad betalar jag?" and its panel (P8). Rendered inside the controls row:
@@ -123,11 +123,11 @@ export function SalaryPanel({ state, onChange, estimate, year }: Props) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => onChange({ ...state, open: !open })}
-        className="h-9 border border-input bg-background px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
+        className="h-9 rounded border border-input bg-background px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
       >
         Vad betalar jag?
       </button>
-      <div id={panelId} hidden={!open} className="basis-full border p-4">
+      <div id={panelId} hidden={!open} className="basis-full rounded border p-4">
         <h2 className="text-base font-semibold">Vad betalar jag till staten?</h2>
         <form onSubmit={submit} className="mt-3 flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
@@ -153,7 +153,7 @@ export function SalaryPanel({ state, onChange, estimate, year }: Props) {
           </div>
           <button
             type="submit"
-            className="h-9 bg-primary px-4 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="h-9 rounded bg-primary px-4 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Räkna
           </button>
@@ -264,7 +264,7 @@ export function SalaryPanel({ state, onChange, estimate, year }: Props) {
           <button
             type="button"
             onClick={clear}
-            className="h-9 border border-input bg-background px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
+            className="h-9 rounded border border-input bg-background px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
           >
             Rensa
           </button>

@@ -1,6 +1,7 @@
 import { VoteSummary } from '@/components/ui/vote-summary';
 import { noTallyText, type DecisionRowData } from '@/lib/decision-filter';
 import { longDate, resultOf, touchedLine } from '@/lib/decision-text';
+import { cn } from '@/lib/utils';
 import { COMMITTEE_NAMES, type ROLES } from '@/schema/promise';
 
 interface Props {
@@ -8,21 +9,31 @@ interface Props {
   href: string;
   /** Role per party in the selected term, from the term record. */
   roles: Record<string, (typeof ROLES)[number]>;
+  /** A bordered card, as on the start page; otherwise a row in a divided list. */
+  card?: boolean;
 }
 
 /**
  * One decision in a list: what it is about on the left, how it went on the right, stacked on
- * phones (`docs/design/layout-rules.md`). The whole row is one link.
+ * phones (`docs/design/layout-rules.md`). The whole row or card is one link.
  */
-export function DecisionRow({ row, href, roles }: Props) {
+export function DecisionRow({ row, href, roles, card }: Props) {
   const touched = touchedLine(row.promises);
   return (
-    <li className="relative grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 py-6 hover:bg-accent md:grid-cols-[minmax(0,1fr)_20rem]">
+    <li
+      className={cn(
+        'relative grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 hover:bg-accent md:grid-cols-[minmax(0,1fr)_20rem]',
+        card ? 'rounded border p-4' : 'py-6',
+      )}
+    >
       <div className="min-w-0 space-y-1">
         <p>
           <a
             href={href}
-            className="text-pretty break-words text-lg font-semibold leading-snug focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+            className={cn(
+              'text-pretty break-words text-lg font-semibold leading-snug focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring',
+              card && 'after:rounded',
+            )}
           >
             {row.title}
           </a>

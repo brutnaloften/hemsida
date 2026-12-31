@@ -132,7 +132,7 @@ const sourceLinks = decisions.map((d) => ({
               {own.map((p) => <PartyChip party={p} role={roles.get(p)} size="inline" title={partyName(p)} />)}
             </span>
           )}
-          <span class="border-[1.5px] border-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-foreground">
+          <span class="rounded border-[1.5px] border-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-foreground">
             Motion
           </span>
           <span>{decisionText.longDate(m.filed)}</span>
@@ -142,7 +142,7 @@ const sourceLinks = decisions.map((d) => ({
         </h1>
         {heading.formal && <p class="mt-3 text-lg text-muted-foreground [overflow-wrap:anywhere]">{heading.formal}</p>}
 
-        <section class="mt-8 border-2 border-foreground p-5" aria-labelledby="svar">
+        <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="svar">
           <div class="mb-3 flex flex-wrap items-center gap-3">
             <h2 id="svar" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.answer}</h2>
             {answer && (
@@ -168,7 +168,7 @@ const sourceLinks = decisions.map((d) => ({
               <li class="space-y-2 border-t border-border py-4">
                 {g.yrkanden.map((y) => (
                   <div class="flex items-start gap-3">
-                    <span class="min-w-8 shrink-0 border border-foreground px-1 text-center font-mono text-xs font-medium leading-6">
+                    <span class="min-w-8 shrink-0 rounded border border-foreground px-1 text-center font-mono text-xs font-medium leading-6">
                       <span class="sr-only">Yrkande </span>{y.number}
                     </span>
                     <p class="min-w-0 [overflow-wrap:anywhere]">{y.text}</p>
@@ -192,7 +192,7 @@ const sourceLinks = decisions.map((d) => ({
             {linked.length > 0 && <AiTag />}
           </div>
           {linked.length === 0 ? (
-            <p class="mt-3 border-[1.5px] border-dashed border-[var(--dashed)] p-4 text-muted-foreground">
+            <p class="mt-3 rounded border-[1.5px] border-dashed border-[var(--dashed)] p-4 text-muted-foreground">
               {text.NO_PROMISE_TEXT} <a href={submitHref} class="underline underline-offset-2">{decisionText.SECTION_TITLES.suggest}</a>
             </p>
           ) : (

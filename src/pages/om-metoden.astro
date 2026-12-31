@@ -89,7 +89,7 @@ const stages = [
       <ul class="space-y-2">
         {
           terms.map((t) => (
-            <li class="border p-3">
+            <li class="rounded border p-3">
               <p class="font-medium">
                 Mandatperioden {years(t.id)} ({number(t.promiseCount)} löften)
               </p>
@@ -155,7 +155,7 @@ const stages = [
       <ol class="space-y-2">
         {
           stages.map((s) => (
-            <li class="border p-3">
+            <li class="rounded border p-3">
               <span class="font-medium">{s.label}</span>
               <span class="text-muted-foreground text-sm"> ({s.code})</span>
               <p class="text-sm text-muted-foreground">{s.text}</p>
@@ -274,7 +274,7 @@ const stages = [
       <dl class="space-y-3">
         {
           VERDICTS.map((v) => (
-            <div class="border p-3">
+            <div class="rounded border p-3">
               <dt class="font-medium">
                 {VERDICT_LABELS[v]}
                 <span class="text-sm font-normal text-muted-foreground"> ({number(usage[v])} {usage[v] === 1 ? "löfte" : "löften"})</span>
@@ -307,7 +307,7 @@ const stages = [
       <dl class="space-y-3">
         {
           facitGroups.map((g) => (
-            <div class="border p-3">
+            <div class="rounded border p-3">
               <dt class="font-medium">{g.heading}</dt>
               <dd class="text-sm text-muted-foreground">
                 {joinSwedish(g.rows.map((r) => `"${VERDICT_LABELS[r.verdict]}"`))}

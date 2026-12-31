@@ -169,7 +169,7 @@ export function LeafView({
           <div
             role="img"
             aria-label={`${node.name} är ${formatPercentWords(ofParent)} av ${parentLabel(parent)}`}
-            className="mt-1 h-6 w-full overflow-hidden bg-budget-other"
+            className="rounded mt-1 h-6 w-full overflow-hidden bg-budget-other"
           >
             <div
               className={`h-full min-w-0.5 ${side === 'utgifter' ? 'bg-budget-out-2' : 'bg-budget-in-2'}`}

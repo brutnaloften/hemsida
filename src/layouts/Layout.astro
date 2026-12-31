@@ -133,7 +133,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     <a
       id="skip-link"
       href={inPageHref(Astro.url.pathname, 'innehall')}
-      class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:border-2 focus:border-foreground focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold"
+      class="rounded sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:border-2 focus:border-foreground focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold"
     >
       Hoppa till innehållet
     </a>
@@ -149,7 +149,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
       id={AI_WARNING_ID}
       role="tooltip"
       hidden
-      class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+      class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] rounded border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
     >
       {AI_TAG_WARNING}
     </div>
@@ -159,7 +159,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
           id={AI_REASONING_WARNING_ID}
           role="tooltip"
           hidden
-          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] rounded border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
         >
           {AI_REASONING_WARNING}
         </div>
@@ -171,7 +171,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
           id={AI_TEXT_WARNING_ID}
           role="tooltip"
           hidden
-          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] rounded border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
         >
           {AI_TEXT_WARNING}
         </div>
@@ -183,7 +183,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
           id={ANALYSIS_TAG_TEXT_ID}
           role="tooltip"
           hidden
-          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-analysis bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] rounded border border-analysis bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
         >
           {ANALYSIS_TAG_TEXT}
         </div>

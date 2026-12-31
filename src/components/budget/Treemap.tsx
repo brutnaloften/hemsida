@@ -148,7 +148,7 @@ export function Treemap({ label, boxes, side, aspect, onOpen }: TreemapProps) {
           '--lh': pct(l.h),
         };
         const boxClass = cn(
-          'absolute inset-px flex flex-col overflow-hidden text-left text-budget-box-foreground',
+          'rounded absolute inset-px flex flex-col overflow-hidden text-left text-budget-box-foreground',
           fillFor(node, index, side),
         );
         const labelled = tiers.portrait !== 'none' || tiers.landscape !== 'none';

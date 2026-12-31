@@ -32,18 +32,18 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
-  /* Square corners everywhere (docs/design/frontend-overhaul.md, section 4). The default
-     (bare `rounded`) and every step are 0. `rounded-full` ignores these tokens;
-     square-corners.test.ts rejects it. */
-  --radius: 0px;
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  /* One radius, 4px (docs/design/layout-rules.md, "Corners"). The default (bare `rounded`) and
+     every step are the same. `rounded-full` ignores these tokens; corner-radius.test.ts
+     rejects it. */
+  --radius: 4px;
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
 
   --font-sans: "Inter Variable", sans-serif;
   --font-serif: "Source Serif 4 Variable", Georgia, serif;
@@ -216,9 +216,10 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
-  /* Chromium forces a 50% radius on native radios, so they are drawn here: a square with a filled
-     inner square when checked. The browser's own control returns in forced-colors mode. */
+  /* Chromium forces a 50% radius on native radios, so they are drawn here: a box with the site's
+     radius and a filled inner box when checked. The browser's own control returns in forced-colors mode. */
   input[type="radio"] {
+    @apply rounded;
     appearance: none;
     flex-shrink: 0;
     width: 1rem;
@@ -392,7 +393,7 @@
   /* PartyChip: short class names instead of a dozen utilities, since agreement pages render
      more than a thousand chips. Government and support parties are filled; the rest outlined. */
   .party-chip {
-    @apply inline-flex shrink-0 items-center justify-center border-foreground bg-transparent font-mono font-medium text-foreground;
+    @apply inline-flex shrink-0 items-center justify-center rounded border-foreground bg-transparent font-mono font-medium text-foreground;
   }
   .party-chip:is([data-role="government"], [data-role="support"]) {
     @apply bg-foreground text-background;
@@ -435,6 +436,7 @@
   }
   .verdict-badge,
   .agreement-badge {
+    @apply rounded;
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
@@ -445,6 +447,7 @@
     border-style: solid;
   }
   .vote-badge {
+    @apply rounded;
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
@@ -490,6 +493,7 @@
     border-style: dashed;
   }
   .evidence-against {
+    @apply rounded;
     background-color: var(--evidence-contradicts-bg);
     color: var(--evidence-contradicts-fg);
     border: 1px dashed var(--evidence-contradicts-border);
@@ -598,7 +602,7 @@
    names, because some 1 400 pages repeat them. */
 @layer components {
   .vote-bar {
-    @apply flex h-3 w-full border border-foreground;
+    @apply flex h-3 w-full overflow-hidden rounded border border-foreground;
   }
   .vote-bar > [data-vote="yes"] {
     background-color: var(--vote-yes-border);
@@ -622,7 +626,7 @@
     background-image: none;
   }
   .result-tag {
-    @apply inline-flex min-h-8 items-center border-2 px-3 text-sm font-semibold;
+    @apply inline-flex min-h-8 items-center rounded border-2 px-3 text-sm font-semibold;
   }
   .result-tag[data-tone="yes"] {
     background-color: var(--vote-yes-bg);
