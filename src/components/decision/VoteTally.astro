@@ -11,12 +11,15 @@ import type { DecisionVote } from '@/schema/decision';
 interface Props {
   vote: DecisionVote;
   parties: PartyRef[];
+  /** What a yes means, when it is not what the result line suggests. */
+  note?: string | undefined;
 }
-const { vote, parties } = Astro.props;
+const { vote, parties, note } = Astro.props;
 const [yes, no, abstain, absent] = vote.totals;
 const sides = voteSides(vote.parties, parties);
 ---
 
+{note && <p class="mb-2 text-sm font-medium">{note}</p>}
 <div class="vote-bar" role="img" aria-label={tallyLabel(vote.totals)}>
   {VOTE_VALUES.map((v, i) => vote.totals[i]! > 0 && <span data-vote={v} style={`flex:${vote.totals[i]} 0 0`} />)}
 </div>

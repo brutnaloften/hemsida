@@ -1,13 +1,9 @@
 ---
-/**
- * The promises on one side of the decision. The vote of a promise's own parties is shown where it
- * says something: on every promise the decision works against, and elsewhere when a party does not
- * vote yes.
- */
+/** The promises on one side of the decision, with their own parties' votes (`ownVotes`). */
 import { PartyChip } from '@/components/ui/party-chip';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { VoteBadge } from '@/components/ui/vote-badge';
-import { partyStance, type PartyRef, type TouchedPromise } from '@/lib/decision-page';
+import { ownVotes, type PartyRef, type TouchedPromise } from '@/lib/decision-page';
 import { partyName } from '@/lib/promise-labels';
 import { siteBase } from '@/lib/site-base';
 import { promisePath } from '@/lib/timeline';
@@ -24,14 +20,6 @@ const { title, promises, parties, vote, against = false } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 
-function votes(own: string[]) {
-  if (!vote || vote.about !== 'decision') return [];
-  const list = own.flatMap((party) => {
-    const stance = partyStance(vote.parties[party as PartyRef['party']]);
-    return stance ? [{ party, stance }] : [];
-  });
-  return against || list.some((v) => v.stance !== 'yes') ? list : [];
-}
 ---
 
 <h3 class="mt-5 flex items-center gap-2 font-sans text-base font-semibold">
@@ -41,7 +29,7 @@ function votes(own: string[]) {
 <ul class="mt-2">
   {
     promises.map(({ promise }) => {
-      const list = votes(promise.parties);
+      const list = ownVotes(promise.parties, vote, against);
       const agreed = list.every((v) => v.stance === list[0]?.stance);
       return (
         <li class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border py-3">

@@ -1,7 +1,7 @@
 /** View logic of /beslut/<id>/, pure so it can be tested without Astro. */
 import { isRiksdagEvidence, PARTIES } from '@/schema/promise';
 import type { PromiseRecord, RiksdagEvidence, VoteValue } from '@/schema/promise';
-import type { Decision, DecisionPoint, VoteRow } from '@/schema/decision';
+import type { Decision, DecisionPoint, DecisionVote, VoteRow } from '@/schema/decision';
 import type { Term } from '@/schema/term';
 import { partyRole, type Role } from '@/lib/terms';
 
@@ -46,25 +46,54 @@ export interface TouchedPromise {
 
 const STRENGTH: Record<Relevance, number> = { full: 2, partial: 1, contradicts: 0 };
 
+/** How many decisions handle each proposal. */
+export function countHandlers(
+  decisions: readonly Pick<Decision, 'proposals'>[],
+): Map<string, number> {
+  const handlers = new Map<string, number>();
+  for (const d of decisions) {
+    for (const p of d.proposals) handlers.set(p.dok_id, (handlers.get(p.dok_id) ?? 0) + 1);
+  }
+  return handlers;
+}
+
+/** Prop. 20xx/yy:1, which every committee handles a part of. */
+const isBudgetBill = (designation: string) => designation.endsWith(':1');
+
+/**
+ * The proposals whose promise links say something about this decision. A proposal's evidence
+ * describes the bill, so it counts only when the decision adopts (after a no, or a part yes, its
+ * direction does not carry over) and when no other decision handles a part of the same bill.
+ */
+function telling(d: Decision, handlers: ReadonlyMap<string, number>): Decision['proposals'] {
+  if (d.outcome !== 'adopted') return [];
+  return d.proposals.filter((p) => handlers.get(p.dok_id) === 1 && !isBudgetBill(p.designation));
+}
+
 /** The keys a decision's documents have in the index. */
-function documentKeys(d: Decision): [string, Link['kind']][] {
+function documentKeys(
+  d: Decision,
+  handlers: ReadonlyMap<string, number>,
+): [string, Link['kind']][] {
   return [
     [d.dok_id, 'bet'],
-    ...d.proposals.map((p): [string, Link['kind']] => [p.dok_id, 'prop']),
+    ...telling(d, handlers).map((p): [string, Link['kind']] => [p.dok_id, 'prop']),
     ...d.laws.map((l): [string, Link['kind']] => [`sfs-${l.sfs.replace(':', '-')}`, 'sfs']),
   ];
 }
 
 /**
- * The promises that cite the betänkande, one of its proposals or one of its laws, split on whether
- * any of those entries says the document works against the promise. Full links come first.
+ * The promises that cite the betänkande, one of its laws or a proposal that says something about it
+ * (`telling`), split on whether any of those entries says the document works against the promise.
+ * Full links come first.
  */
 export function touchedPromises(
   d: Decision,
   index: PromiseIndex,
+  handlers: ReadonlyMap<string, number>,
 ): { same: TouchedPromise[]; against: TouchedPromise[] } {
   const byId = new Map<string, Link[]>();
-  for (const [key, kind] of documentKeys(d)) {
+  for (const [key, kind] of documentKeys(d, handlers)) {
     for (const link of index.get(key) ?? []) {
       if (link.kind !== kind) continue;
       let list = byId.get(link.promise.id);
@@ -95,6 +124,24 @@ export function partyStance(row: VoteRow | undefined): VoteValue | undefined {
   if (top === 0) return absent > 0 ? 'absent' : undefined;
   if ([yes, no, abstain].filter((n) => n === top).length > 1) return undefined;
   return yes === top ? 'yes' : no === top ? 'no' : 'abstain';
+}
+
+/**
+ * How a listed promise's own parties vote, where that says something: on every promise the decision
+ * works against, and elsewhere when one of them does not vote yes. Nothing without a vote on the
+ * decision itself.
+ */
+export function ownVotes(
+  promiseParties: readonly Party[],
+  vote: DecisionVote | undefined,
+  against: boolean,
+): { party: Party; stance: VoteValue }[] {
+  if (vote?.about !== 'decision') return [];
+  const list = promiseParties.flatMap((party) => {
+    const stance = partyStance(vote.parties[party]);
+    return stance ? [{ party, stance }] : [];
+  });
+  return against || list.some((v) => v.stance !== 'yes') ? list : [];
 }
 
 export interface PartyRef {

@@ -3,7 +3,7 @@
 import { PartyChip } from '@/components/ui/party-chip';
 import type { PartyRef } from '@/lib/decision-page';
 import { partyName } from '@/lib/promise-labels';
-import { YES_MEANS } from '@/lib/decision-text';
+import { tableCaption } from '@/lib/decision-text';
 import { VOTE_VALUES } from '@/schema/promise';
 import type { DecisionPoint } from '@/schema/decision';
 
@@ -18,7 +18,7 @@ const rows = parties.filter((p) => vote.parties[p.party] !== undefined);
 
 <table class="vote-table">
   <caption class="text-left text-sm text-muted-foreground">
-    Punkt {point.punkt}, {point.rubrik}. {YES_MEANS}
+    {tableCaption(point)}
   </caption>
   <thead>
     <tr>

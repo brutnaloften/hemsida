@@ -29,6 +29,11 @@ export const SUMMARY_LABEL = 'Ur riksdagens egen sammanfattning';
 export const YES_MEANS =
   'Ett ja är ett ja till utskottets förslag, vilket kan vara att anta eller att avslå något.';
 
+export function tableCaption(point: DecisionPoint): string {
+  const about = point.vote?.about === 'reasoning' ? ', motiveringen' : '';
+  return `Punkt ${point.punkt}, ${point.rubrik}${about}. ${YES_MEANS}`;
+}
+
 export type ResultTone = 'yes' | 'no' | 'mixed' | 'neutral';
 
 const RESULTS: Record<Decision['outcome'], { label: string; tone: ResultTone }> = {
@@ -100,8 +105,19 @@ export function mainPointNote(d: Decision, point: DecisionPoint | undefined): st
   return `Riksdagens öppna data säger inte hur riksdagen beslutar om ${where}.`;
 }
 
-/** Said in the box when the committee did not get its way. */
-export function winnerNote(point: DecisionPoint | undefined): string | undefined {
+/**
+ * The committee's proposal falls although more members vote yes than no: the point needs a special
+ * majority.
+ */
+const fallsShort = (point: DecisionPoint) =>
+  point.winner === 'rejected' && !!point.vote && point.vote.totals[0] > point.vote.totals[1];
+
+/** Said in the box when the committee did not get its way. `hasLaws`: the decision enacts laws. */
+export function winnerNote(point: DecisionPoint | undefined, hasLaws = false): string | undefined {
+  if (point && fallsShort(point)) {
+    const rest = hasLaws ? ' Andra delar av ärendet blir lag.' : '';
+    return `Fler röstar ja än nej, men det räcker inte här. Utskottets förslag i punkt ${point.punkt} kräver en särskild majoritet och går inte igenom.${rest}`;
+  }
   switch (point?.winner) {
     case 'reservation':
       return point.reservation === undefined
@@ -213,10 +229,26 @@ export function motionsStep(count: number): string {
 
 export const COMMITTEE_STEP = (committee: string) => `${committee} lämnar sitt förslag`;
 
+/**
+ * The result with its tally. The tally is left out where it is not a tally of the result: a vote on
+ * the reasoning, or one the committee's proposal does not win.
+ */
 export function decisionStep(d: Decision, point: DecisionPoint | undefined): string {
   const label = resultOf(d).label;
-  const totals = point?.vote?.totals;
-  return totals ? `${label}, ${totals[0]} mot ${totals[1]}` : label;
+  const vote = point?.vote;
+  if (vote?.about !== 'decision' || point?.winner !== 'committee') return label;
+  return `${label}, ${vote.totals[0]} mot ${vote.totals[1]}`;
+}
+
+/** Said above the tally when a yes in the vote is not a yes to what the result line says. */
+export function tallyNote(d: Decision, point: DecisionPoint): string | undefined {
+  if (point.vote?.about === 'reasoning') {
+    return 'Siffrorna gäller en omröstning om motiveringen, inte om själva beslutet.';
+  }
+  if (d.outcome === 'rejected' && point.winner === 'committee') {
+    return 'Utskottet föreslår nej, så ett ja i omröstningen är ett nej till förslaget.';
+  }
+  return undefined;
 }
 
 /** A step with several laws; one law reads "SFS 2023:823 börjar gälla" in the page itself. */

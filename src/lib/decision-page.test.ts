@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { decisionSchema, type Decision } from '@/schema/decision';
 import {
   buildPromiseIndex,
+  countHandlers,
   lawGroups,
   orderedParties,
+  ownVotes,
   partyStance,
   sfsRange,
   splitMotions,
@@ -16,6 +18,8 @@ import {
 const load = (id: string): Decision =>
   decisionSchema.parse(JSON.parse(readFileSync(`src/data/2022-2026/decisions/${id}.json`, 'utf8')));
 const mju5 = load('2023-24-mju5');
+const all = readdirSync('src/data/2022-2026/decisions').map((f) => load(f.replace(/\.json$/, '')));
+const handlers = countHandlers(all);
 const promises = readdirSync('src/data/2022-2026/promises').map(
   (f) => JSON.parse(readFileSync(`src/data/2022-2026/promises/${f}`, 'utf8')) as LinkedPromiseData,
 );
@@ -39,7 +43,7 @@ describe('touchedPromises', () => {
       promise('sfs', [['sfs', 'sfs-2023-823', 'partial']]),
       promise('other', [['bet', 'HB01MJU6', 'full']]),
     ]);
-    const { same, against } = touchedPromises(mju5, index);
+    const { same, against } = touchedPromises(mju5, index, handlers);
     expect(same.map((t) => t.promise.id)).toEqual(['prop', 'bet', 'sfs']);
     expect(against).toEqual([]);
   });
@@ -55,19 +59,81 @@ describe('touchedPromises', () => {
         ['sfs', 'sfs-2023-823', 'contradicts'],
       ]),
     ]);
-    const { same, against } = touchedPromises(mju5, index);
+    const { same, against } = touchedPromises(mju5, index, handlers);
     expect(same).toMatchObject([{ relevance: 'partial' }]);
     expect(against.map((t) => t.promise.id)).toEqual(['contra']);
   });
 
   it('gives the mockup split for the reduction obligation: five along, three against', () => {
-    const { same, against } = touchedPromises(mju5, buildPromiseIndex(promises));
+    const { same, against } = touchedPromises(mju5, buildPromiseIndex(promises), handlers);
     expect(same).toHaveLength(5);
     expect(against).toHaveLength(3);
     const own = against.map((t) =>
       partyStance(mju5.points[0]!.vote!.parties[t.promise.parties[0]!]),
     );
     expect(own).toEqual(['yes', 'yes', 'no']);
+  });
+});
+
+describe('proposition links', () => {
+  const index = buildPromiseIndex([
+    promise('prop-along', [['prop', 'HB0328', 'full']]),
+    promise('prop-against', [['prop', 'HB0328', 'contradicts']]),
+    promise('bet-and-prop', [
+      ['bet', 'HB01MJU5', 'partial'],
+      ['prop', 'HB0328', 'contradicts'],
+    ]),
+  ]);
+  const ids = (t: ReturnType<typeof touchedPromises>) =>
+    [...t.same, ...t.against].map((p) => p.promise.id).sort();
+
+  it.each(['rejected', 'partly', 'other'] as const)('claim nothing when the outcome is %s', (o) => {
+    const touched = touchedPromises({ ...mju5, outcome: o }, index, handlers);
+    expect(ids(touched)).toEqual(['bet-and-prop']);
+    expect(touched.against).toEqual([]);
+  });
+
+  it('claim nothing when several decisions handle the proposition', () => {
+    const shared = new Map([['HB0328', 2]]);
+    const touched = touchedPromises(mju5, index, shared);
+    expect(ids(touched)).toEqual(['bet-and-prop']);
+    expect(touched.against).toEqual([]);
+  });
+
+  it('claim nothing for the budget bill, even before its other parts are decided', () => {
+    const budget = {
+      ...mju5,
+      proposals: [{ ...mju5.proposals[0]!, designation: '2026/27:1' }],
+    };
+    expect(ids(touchedPromises(budget, index, handlers))).toEqual(['bet-and-prop']);
+  });
+
+  it('keep a budget betänkande to the promises that cite it or its laws', () => {
+    const kru1 = load('2024-25-kru1');
+    const real = buildPromiseIndex(promises);
+    const own = new Set([kru1.dok_id, ...kru1.laws.map((l) => `sfs-${l.sfs.replace(':', '-')}`)]);
+    const { same, against } = touchedPromises(kru1, real, handlers);
+    for (const { promise: p } of [...same, ...against]) {
+      expect(
+        p.evidence.some((e) => 'dok_id' in e && own.has(e.dok_id)),
+        p.id,
+      ).toBe(true);
+    }
+    expect(handlers.get(kru1.proposals[0]!.dok_id)).toBeGreaterThan(1);
+  });
+});
+
+describe('ownVotes', () => {
+  const vote = mju5.points[0]!.vote!;
+
+  it('shows a yes only against the promise, a no on either side', () => {
+    expect(ownVotes(['L'], vote, false)).toEqual([]);
+    expect(ownVotes(['L'], vote, true)).toEqual([{ party: 'L', stance: 'yes' }]);
+    expect(ownVotes(['S'], vote, false)).toEqual([{ party: 'S', stance: 'no' }]);
+  });
+
+  it('shows nothing for a vote on the reasoning', () => {
+    expect(ownVotes(['S'], { ...vote, about: 'reasoning' }, true)).toEqual([]);
   });
 });
 

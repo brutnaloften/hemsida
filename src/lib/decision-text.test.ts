@@ -2,11 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DECISION_OUTCOMES, type Decision, type DecisionPoint } from '@/schema/decision';
 import {
+  decisionStep,
   mainPointNote,
   moreVotesSummary,
   otherVoteSentence,
   quotedSummary,
   resultOf,
+  tableCaption,
+  tallyNote,
   winnerNote,
 } from './decision-text';
 
@@ -48,6 +51,41 @@ describe('result line', () => {
       'reservation 2',
     );
     expect(winnerNote(mju5.points[0])).toBeUndefined();
+  });
+});
+
+describe('tallies', () => {
+  const main = (d: Decision) => d.points.find((p) => p.punkt === d.main_point)!;
+
+  it('give the numbers with the result when they are the result', () => {
+    expect(decisionStep(mju5, main(mju5))).toBe('Riksdagen säger ja, 148 mot 147');
+    expect(tallyNote(mju5, main(mju5))).toBeUndefined();
+  });
+
+  it('do not present a vote on the reasoning as a vote on the bill', () => {
+    const sku22 = load('2022-23-sku22');
+    const point = main(sku22);
+    expect(point.vote!.about).toBe('reasoning');
+    expect(decisionStep(sku22, point)).toBe('Riksdagen säger ja');
+    expect(tallyNote(sku22, point)).toContain('motiveringen');
+    expect(tableCaption(point)).toContain(', motiveringen.');
+  });
+
+  it('explain a proposal that falls with more yes than no', () => {
+    const sfu31 = JSON.parse(
+      readFileSync('src/data/2022-2026/decisions/2025-26-sfu31.json', 'utf8'),
+    ) as Decision;
+    const point = main(sfu31);
+    expect(decisionStep(sfu31, point)).toBe('Riksdagen avgör ärendet');
+    const note = winnerNote(point, true)!;
+    expect(note).toContain('kräver en särskild majoritet');
+    expect(note).toContain('Andra delar av ärendet blir lag.');
+    expect(note).not.toContain('säger nej');
+  });
+
+  it('say what a yes means when the committee proposes rejection', () => {
+    const sku2 = load('2022-23-sku2');
+    expect(tallyNote(sku2, main(sku2))).toContain('ett nej till förslaget');
   });
 });
 
