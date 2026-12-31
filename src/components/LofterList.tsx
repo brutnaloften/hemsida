@@ -48,7 +48,7 @@ interface Props {
 }
 
 const selectClass =
-  'h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'h-10 w-full border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 function CheckGroup<T extends string>({
   legend,
@@ -68,7 +68,7 @@ function CheckGroup<T extends string>({
         {options.map((o) => (
           <label
             key={o.value}
-            className="flex min-h-9 cursor-pointer items-center gap-2 rounded px-1 text-sm hover:bg-accent"
+            className="flex min-h-9 cursor-pointer items-center gap-2 px-1 text-sm hover:bg-accent"
           >
             <input
               type="checkbox"
@@ -268,7 +268,7 @@ export default function LofterList({
         {active && (
           <button
             type="button"
-            className="h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
+            className="h-10 border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
             onClick={() => {
               setInput('');
               setFilters((f) => ({ ...EMPTY_FILTERS, sort: f.sort }));
@@ -324,7 +324,7 @@ export default function LofterList({
             fler.
           </p>
         )}
-        <ul className="mt-2 divide-y rounded-md border">
+        <ul className="mt-2 divide-y border">
           {visible.map((r) => (
             <PromiseRow
               key={r.id}
@@ -361,7 +361,7 @@ export default function LofterList({
         {!waiting && !failed && visible.length < matchCount && (
           <button
             type="button"
-            className="mt-4 h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
+            className="mt-4 h-10 border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
             onClick={() => setShown((n) => n + PAGE_SIZE)}
           >
             Visa fler

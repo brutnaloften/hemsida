@@ -9,7 +9,7 @@ const { ended } = Astro.props;
 const guide = inPageHref(Astro.url.pathname, 'lasanvisning');
 ---
 
-<div class="mt-6 flex items-start gap-3 rounded-lg border border-foreground p-4">
+<div class="mt-6 flex items-start gap-3 border border-foreground p-4">
   <AiTag className="mt-0.5" />
   <p class="text-sm">
     Bedömningarna är gjorda av en AI-modell{ended && ' eller efter fasta regler'} och har inte

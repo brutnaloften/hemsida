@@ -8,14 +8,14 @@ export function AdvancedSwitch({ on, onChange }: { on: boolean; onChange: (on: b
       role="switch"
       aria-checked={on}
       onClick={() => onChange(!on)}
-      className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
+      className="inline-flex h-9 items-center gap-2 border border-input bg-background px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
     >
       <span
         aria-hidden="true"
-        className={`relative inline-block h-4 w-7 rounded-full transition-colors ${on ? 'bg-foreground' : 'bg-muted-foreground/40'}`}
+        className={`relative inline-block h-4 w-7 transition-colors ${on ? 'bg-foreground' : 'bg-muted-foreground/40'}`}
       >
         <span
-          className={`absolute top-0.5 h-3 w-3 rounded-full bg-background transition-all ${on ? 'left-3.5' : 'left-0.5'}`}
+          className={`absolute top-0.5 h-3 w-3 bg-background transition-all ${on ? 'left-3.5' : 'left-0.5'}`}
         />
       </span>
       Avancerat läge
@@ -45,7 +45,7 @@ export function PriceToggle({
       <span className="font-medium" aria-hidden="true">
         Priser
       </span>
-      <div className="inline-flex overflow-hidden rounded-md border border-input">
+      <div className="inline-flex overflow-hidden border border-input">
         {options.map((o) => (
           <label
             key={o.label}

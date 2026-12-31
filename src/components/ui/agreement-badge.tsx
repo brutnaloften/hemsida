@@ -12,8 +12,8 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * Agreement badge: square corners and a 2 px violet border keep it apart from the rounded
- * verdict pills. `contradicted` has a dashed border; `not_addressed` is an outline only.
+ * Agreement badge: a 2 px violet border keeps it apart from the verdict badges' 1 px
+ * border. `contradicted` has a dashed border; `not_addressed` is an outline only.
  */
 export function AgreementBadge({
   outcome,

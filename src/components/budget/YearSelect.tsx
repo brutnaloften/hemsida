@@ -38,7 +38,7 @@ export function YearSelect({
         id={id}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+        className="h-9 border border-input bg-background px-2 text-sm"
       >
         {[...years]
           .sort((a, b) => b.year - a.year)

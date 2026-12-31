@@ -512,7 +512,7 @@ export default function BudgetExplorer({ initial, years, drill }: Props) {
       {notice && (
         <p
           role="status"
-          className="mb-3 flex items-start justify-between gap-3 rounded-md border bg-muted px-3 py-2 text-sm"
+          className="mb-3 flex items-start justify-between gap-3 border bg-muted px-3 py-2 text-sm"
         >
           <span>{notice}</span>
           <button
@@ -525,7 +525,7 @@ export default function BudgetExplorer({ initial, years, drill }: Props) {
         </p>
       )}
       {failed && (
-        <p role="alert" className="mb-3 rounded-md border border-destructive px-3 py-2 text-sm">
+        <p role="alert" className="mb-3 border border-destructive px-3 py-2 text-sm">
           Det gick inte att hämta siffrorna för det året. Försök igen.
         </p>
       )}

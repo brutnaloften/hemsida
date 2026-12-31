@@ -104,7 +104,7 @@ All text/background pairs must reach 4.5:1 in both themes (acceptance criterion 
 
 ### Assessment badges (VerdictBadge)
 
-Rounded (pill), 26 px in lists, 32-34 px in the assessment box. Neutral states have a **dashed border** so they never read as a finding; shape and border carry meaning, not only colour.
+Square corners, 1 px border, 26 px in lists, 32-34 px in the assessment box. Neutral states have a **dashed border** so they never read as a finding; border style carries meaning, not only colour. Agreement badges differ from verdict badges by their 2 px violet border.
 
 | Verdict          | Label           | Light (bg / text)     | Dark (bg / text)      | Notes         |
 | ---------------- | --------------- | --------------------- | --------------------- | ------------- |
@@ -118,11 +118,11 @@ Rounded (pill), 26 px in lists, 32-34 px in the assessment box. Neutral states h
 | `abandoned`      | Övergivet       | `#FEF3C7` / `#78350F` | `#451A03` / `#FDE68A` | solid         |
 | `broken`         | Brutet          | `#991B1B` / `#FFFFFF` | `#450A0A` / `#FECACA` | solid         |
 
-The enum keys above are indicative: map to the real verdict values in `src/schema/promise.ts` and replace `VERDICT_STYLES` in `src/lib/promise-labels.ts`. The canvas does not show a "not_assessable" pill beyond the table above; the same grey solid pill is used wherever it appears (162 promises today).
+The enum keys above are indicative: map to the real verdict values in `src/schema/promise.ts` and replace `VERDICT_STYLES` in `src/lib/promise-labels.ts`. The canvas does not show a "not_assessable" pill beyond the table above; the same grey solid badge is used wherever it appears (162 promises today).
 
 ### Agreement badges (AgreementBadge)
 
-Square corners (no radius), 26 px in lists, 32 px on the system board, violet. Label from the name-aware helper. Distinguishable without colour by fill, border style and weight.
+Square corners, 2 px border, 26 px in lists, 32 px on the system board, violet. Label from the name-aware helper. Distinguishable without colour by fill, border style and weight.
 
 | Outcome       | Light                                          | Dark                                                     |
 | ------------- | ---------------------------------------------- | -------------------------------------------------------- |
@@ -136,7 +136,7 @@ Dark values for included, weakened and contradicted are not on the canvas (it on
 
 ### Party chip (PartyChip)
 
-Neutral letters in IBM Plex Mono: 44 px square on the system board, 40 px on cards, 72 px in the party header, 32 x 28 px inline on the promise page. Radius 8 px (6 px inline).
+Neutral letters in IBM Plex Mono: 44 px square on the system board, 40 px on cards, 72 px in the party header, 32 x 28 px inline on the promise page.
 
 - **Filled** (`--foreground` background, `--background` text): government and support party in the selected term.
 - **Outline** (2 px `--foreground` border): opposition.
@@ -153,16 +153,17 @@ Vertical rule (2 px ink) with a marker per step, in date order:
 
 | Step                                                 | Marker                                                      |
 | ---------------------------------------------------- | ----------------------------------------------------------- |
-| Promise (valmanifest)                                | filled circle, 16 px, ink                                   |
+| Promise (valmanifest)                                | filled square, 16 px, ink                                   |
 | Agreement (only if present)                          | violet square, 14 px, 2 px `#5B21B6` border, `#EDE9FE` fill |
-| Riksdag document (dir, SOU, Ds, prop, bet, SFS, mot) | ringed circle, 14 px, 3 px ink ring, ground fill            |
-| Missing step ("ingen ... kopplad ännu")              | dashed circle, 12 px, 2 px dashed `#8A8A84`                 |
+| Riksdag document (dir, SOU, Ds, prop, bet, SFS, mot) | outlined square, 14 px, 3 px ink border, ground fill        |
+| Missing step ("ingen ... kopplad ännu")              | dashed square, 12 px, 2 px dashed `#8A8A84`                 |
 
 Each item has a mono meta line (`2022-04-11 · Valmanifest`), a title (`h3`), optional badge and description. Markers are decorative (`aria-hidden`); the meta line carries the type.
 
 ### Other components
 
-- **Layout:** content max width 1200 px, 24 px side gutter (16 px on mobile). Cards: 1 px `--border`, radius 12 px. Primary button: ink fill, white text, 48-52 px high, radius 8 px. Inputs 44 px high, 1 px `#A9A9A2` border.
+- **Corners:** square everywhere on the site and on the share cards: cards, buttons, inputs, badges, party chips, filter chips, bars, toggles and timeline markers. No `border-radius` above 0 and no `rounded-*` class (other than `rounded-none`); `src/styles/square-corners.test.ts` fails CI otherwise. Radio buttons are drawn as squares with a filled inner square when checked (`globals.css`); checkboxes keep the browser's own drawing.
+- **Layout:** content max width 1200 px, 24 px side gutter (16 px on mobile). Cards: 1 px `--border`. Primary button: ink fill, white text, 48-52 px high. Inputs 44 px high, 1 px `#A9A9A2` border.
 - **Header:** serif wordmark "Brutna Löften" with the yellow highlight on "Löften"; nav links with a 3 px ink underline on the current page; wrap, do not truncate (keeps the `hemsida-ea0` fix).
 - **Quote block:** serif italic, `--highlight` background behind the quote text, quote marks inside the highlight; caption with page, PDF link and archive link.
 - **Footer:** surface background, one-line description, links to Om metoden and the source repository.

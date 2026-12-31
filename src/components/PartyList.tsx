@@ -41,7 +41,7 @@ interface Props {
 }
 
 const selectClass =
-  'h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'h-10 w-full border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 function CheckGroup<T extends string>({
   legend,
@@ -61,7 +61,7 @@ function CheckGroup<T extends string>({
         {options.map((o) => (
           <label
             key={o.value}
-            className="flex min-h-9 cursor-pointer items-center gap-2 rounded px-1 text-sm hover:bg-accent"
+            className="flex min-h-9 cursor-pointer items-center gap-2 px-1 text-sm hover:bg-accent"
           >
             <input
               type="checkbox"
@@ -209,7 +209,7 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
         {active && (
           <button
             type="button"
-            className="h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
+            className="h-10 border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
             onClick={() => {
               setFilter(EMPTY_PARTY_FILTER);
               setShown(PAGE_SIZE);
@@ -253,7 +253,7 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
                 Utfästelser som partiet gjort utanför valmanifestet.
               </p>
             )}
-            <ul className="divide-y rounded-md border">
+            <ul className="divide-y border">
               {g.rows.map((r) => (
                 <PromiseRow
                   key={r.id}
@@ -271,14 +271,14 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
           </section>
         ))}
         {matched.length === 0 && (
-          <p className="mt-4 rounded-md border px-3 py-6 text-center text-sm text-muted-foreground">
+          <p className="mt-4 border px-3 py-6 text-center text-sm text-muted-foreground">
             Inga löften matchar filtren.
           </p>
         )}
         {shownCount < matched.length && (
           <button
             type="button"
-            className="mt-4 h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
+            className="mt-4 h-10 border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
             onClick={() => setShown(shownCount + PAGE_SIZE)}
           >
             Visa fler ({matched.length - shownCount} kvar)
