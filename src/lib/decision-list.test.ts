@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Decision, DecisionPoint, VoteRow } from '@/schema/decision';
 import { decisionRow } from './decision-list';
-import { listCountSentence, listDescription, promiseCountLabel, YES_MEANS } from './decision-text';
+import { listCountSentence, listDescription, touchedLine, YES_MEANS } from './decision-text';
 import { orderedParties } from './decision-page';
 
 const vote = (rows: { M: VoteRow; S: VoteRow }, about: 'decision' | 'reasoning' = 'decision') => ({
@@ -131,8 +131,8 @@ describe('list texts', () => {
     expect(listDescription('2026–2030', { total: 8, withPromises: 0 })).toBe(
       'Se vad riksdagen beslutar 2026–2030 och hur partierna röstar.',
     );
-    expect(promiseCountLabel(0)).toBe('Inget kopplat löfte');
-    expect(promiseCountLabel(1)).toBe('1 löfte');
-    expect(promiseCountLabel(2)).toBe('2 löften');
+    expect(touchedLine(0)).toBeUndefined();
+    expect(touchedLine(1)).toBe('Rör 1 löfte');
+    expect(touchedLine(2)).toBe('Rör 2 löften');
   });
 });

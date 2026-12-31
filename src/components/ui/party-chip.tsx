@@ -10,6 +10,7 @@ export function isFilledRole(role: Role | undefined): boolean {
 
 /** Size classes, defined in globals.css (`.party-chip-*`). */
 const SIZES = {
+  compact: 'party-chip-compact',
   inline: 'party-chip-inline',
   card: 'party-chip-card',
   board: 'party-chip-board',
