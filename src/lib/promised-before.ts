@@ -63,7 +63,7 @@ export function promisedBeforeText(
   verdictLabels: Record<Value, string>,
 ): { lead: string; outcome: string } {
   const years = [...new Set(cited.map(electionYear))];
-  const lead = `${party} lovade samma sak i inför ${years.length > 1 ? 'valen' : 'valet'} ${list(years)}.`;
+  const lead = `${party} lovade samma sak inför ${years.length > 1 ? 'valen' : 'valet'} ${list(years)}.`;
   const verdicts = new Set(cited.map((p) => p.verdict.value));
   if (verdicts.size !== 1) return { lead, outcome: '' };
   const label = verdictLabels[cited[0].verdict.value];
