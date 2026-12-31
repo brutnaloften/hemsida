@@ -161,7 +161,7 @@ describe('build-decisions', () => {
     const summary = () => readFileSync(at('summary.md'), 'utf8');
 
     writeFileSync(at(file), full.replace('"outcome": "adopted"', '"outcome": "rejected"'));
-    expect(runWith(at('summary.md'), '--keep-published').status).toBe(0);
+    expect(runWith(at('summary.md'), '--term', '2022-2026', '--keep-published').status).toBe(0);
     expect(summary()).toBe(
       '### Decisions whose outcome changed\n\n- 2022-2026/2023-24-mju5: rejected -> adopted\n\n',
     );
@@ -169,9 +169,17 @@ describe('build-decisions', () => {
     rmSync(at('summary.md'));
     const xml = readFileSync(at(textFile), 'utf8');
     writeFileSync(at(textFile), xml.replace(/<referens>[\s\S]*?<\/referens>/g, ''));
-    expect(runWith(at('summary.md'), '--keep-published').status).toBe(0);
+    expect(runWith(at('summary.md'), '--term', '2022-2026', '--keep-published').status).toBe(0);
     expect(summary()).toContain('### Decision files kept, the cached document has less');
     expect(summary()).toContain('- 2022-2026/2023-24-mju5: ');
+  });
+
+  it('reports a requested term that has no Riksdag store', () => {
+    const out = runWith(at('summary.md'), '--term', '2022-2026,2026-2030');
+    expect(out.status).toBe(0);
+    expect(out.stdout).toContain('no Riksdag store for 2026-2030');
+    expect(out.stdout).not.toContain('no Riksdag store for 2022-2026');
+    expect(readFileSync(at('summary.md'), 'utf8')).toContain('no Riksdag store\n\n- 2026-2030\n');
   });
 
   it('drops a law the present stores no longer cite', () => {

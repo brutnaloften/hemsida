@@ -1,0 +1,68 @@
+{
+  "id": "2026-27-fou2",
+  "term": "2026-2030",
+  "dok_id": "HE01FöU2",
+  "rm": "2026/27",
+  "beteckning": "FöU2",
+  "title": "Personalförsörjning av det militära försvaret",
+  "committee": "FöU",
+  "date": "2026-11-04",
+  "published": "2026-10-22",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om att förbättra tillgången till personal inom det militära försvaret i syfte att stärka dess uthållighet. Exempelvis ska värnplikten bli förlängd och antalet beredskapstjänstgöringsdagar utökas, vid höjd beredskap. Det innebär bland annat att värnpliktiga som nått den övre åldersgränsen för värnplikt, som är 47 år, ska fortsatt ha tjänstgöringsplikt om de har blivit inkallade till beredskapstjänstgöring eller krigstjänstgöring före slutet av det kalenderår när han eller hon fyller 47 år.",
+    "Lagändringarna börjar gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03279",
+      "designation": "2025/26:279",
+      "title": "Personalförsörjning av det militära försvaret",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Villkor för förlängd värnplikt för tidigare yrkes- och reservofficerare",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "d41fd97a-5f61-4320-a5ae-b64af39d8cbc",
+        "about": "decision",
+        "against": ["V"],
+        "parties": {
+          "S": [99, 0, 0, 0],
+          "M": [70, 0, 0, 0],
+          "SD": [61, 0, 0, 1],
+          "V": [0, 30, 0, 0],
+          "C": [25, 0, 0, 0],
+          "KD": [19, 0, 0, 3],
+          "MP": [22, 0, 0, 0],
+          "L": [19, 0, 0, 0]
+        },
+        "totals": [315, 30, 0, 4]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HE029",
+      "designation": "2026/27:9",
+      "by": "Nooshi Dadgostar m.fl.",
+      "party": "V",
+      "points": [2],
+      "follow_up": true
+    }
+  ]
+}
