@@ -1,0 +1,73 @@
+---
+import { siteBase } from '@/lib/site-base';
+import Layout from '../../layouts/Layout.astro';
+import DecisionList from '../DecisionList';
+import { AiTag } from '@/components/ui/ai-tag';
+import { getDecisionData, termsWithDecisions } from '@/lib/decision-data';
+import { committeeOptions, countRows, DECISION_PAGE_SIZE } from '@/lib/decision-filter';
+import * as text from '@/lib/decision-text';
+import { getDefaultTerm } from '@/lib/term-data';
+import { termPagePath } from '@/lib/terms';
+
+interface Props {
+  term: string;
+}
+const { term } = Astro.props;
+
+const base = siteBase();
+const { rows, roles } = await getDecisionData(term);
+const counts = countRows(rows);
+const withRows = (await termsWithDecisions()).filter((t) => t !== term);
+const defaultTerm = await getDefaultTerm();
+const other = withRows.includes(defaultTerm) ? defaultTerm : withRows.at(-1);
+const years = text.termYears(term);
+// Only the first page is rendered into the HTML; the island fetches the rest.
+const initialRows = rows.slice(0, DECISION_PAGE_SIZE).map((r) => ({ ...r, text: '' }));
+---
+
+<Layout
+  title={`Beslut i riksdagen ${years} – Brutna Löften`}
+  description={text.listDescription(years, counts)}
+  term={term}
+  period={{ kind: 'beslut', term }}
+>
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="font-serif text-3xl font-bold tracking-tight md:text-4xl">Beslut i riksdagen <span class="whitespace-nowrap">{years}</span></h1>
+    {
+      rows.length === 0 ? (
+        <div class="mt-6">
+          <p>{text.noDecisions(years)}</p>
+          {other && (
+            <p class="mt-2">
+              <a href={`${base}${termPagePath('beslut', other)}`} class="underline underline-offset-2">
+                Se besluten för {text.termYears(other)}
+              </a>
+            </p>
+          )}
+        </div>
+      ) : (
+        <>
+          <p class="mt-3 max-w-prose">{text.LIST_INTRO}</p>
+          <p class="mt-2 flex flex-wrap items-center gap-2">
+            <span>{text.listCountSentence(counts)}</span>
+            {counts.withPromises > 0 && <AiTag />}
+          </p>
+          <p class="mt-2 text-sm">
+            <a href={`${base}om-metoden/#beslut`} class="underline underline-offset-2">Så visar vi besluten</a>
+          </p>
+          <div class="mt-6">
+            <DecisionList
+              client:load
+              initialRows={initialRows}
+              counts={counts}
+              committees={committeeOptions(rows)}
+              roles={roles}
+              base={base}
+              dataUrl={`${base}${term}/beslut.json`}
+            />
+          </div>
+        </>
+      )
+    }
+  </div>
+</Layout>

@@ -13,6 +13,7 @@ export type PageKind =
   | 'partier'
   | 'party'
   | 'lofter'
+  | 'beslut'
   | 'agreement'
   | 'senaste'
   | 'facit'
@@ -93,6 +94,8 @@ export function termPagePath(kind: PageKind, term: string, param?: string): stri
       return `${term}/partier/${(param ?? '').toLowerCase()}/`;
     case 'lofter':
       return `${term}/lofter/`;
+    case 'beslut':
+      return `${term}/beslut/`;
     case 'agreement':
       return `${term}/overenskommelse/${param ?? ''}/`;
     case 'senaste':
@@ -112,12 +115,13 @@ export function navTermHrefs(
   base: string,
   pageTerm: string | undefined,
   defaultTermId: string,
-): { start: string; partier: string; lofter: string } {
+): { start: string; partier: string; lofter: string; beslut: string } {
   const term = pageTerm ?? defaultTermId;
   return {
     start: term === defaultTermId ? base : `${base}${term}/`,
     partier: `${base}${termPagePath('partier', term)}`,
     lofter: `${base}${termPagePath('lofter', term)}`,
+    beslut: `${base}${termPagePath('beslut', term)}`,
   };
 }
 

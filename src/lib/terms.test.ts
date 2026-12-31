@@ -134,6 +134,7 @@ describe('navTermHrefs', () => {
       start: '/2022-2026/',
       partier: '/2022-2026/partier/',
       lofter: '/2022-2026/lofter/',
+      beslut: '/2022-2026/beslut/',
     });
   });
 
@@ -142,6 +143,7 @@ describe('navTermHrefs', () => {
       start: '/x/',
       partier: '/x/2026-2030/partier/',
       lofter: '/x/2026-2030/lofter/',
+      beslut: '/x/2026-2030/beslut/',
     });
   });
 });

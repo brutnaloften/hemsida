@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'vitest';
+import type { Decision, DecisionPoint, VoteRow } from '@/schema/decision';
+import { decisionRow } from './decision-list';
+import { listCountSentence, listDescription, promiseCountLabel } from './decision-text';
+import { orderedParties } from './decision-page';
+
+const vote = (rows: { M: VoteRow; S: VoteRow }, about: 'decision' | 'reasoning' = 'decision') => ({
+  about,
+  against: [],
+  parties: rows,
+  totals: [0, 1, 2, 3].map((i) => rows.M[i]! + rows.S[i]!) as VoteRow,
+});
+
+const point = (patch: Partial<DecisionPoint>): DecisionPoint => ({
+  punkt: 1,
+  rubrik: 'Lagförslaget',
+  kind: 'proposal',
+  winner: 'committee',
+  method: 'acclamation',
+  ...patch,
+});
+
+const decision = (patch: Partial<Decision>): Decision => ({
+  id: '2023-24-juu1',
+  term: '2022-2026',
+  dok_id: 'HB01JuU1',
+  rm: '2023/24',
+  beteckning: 'JuU1',
+  title: 'Titel',
+  committee: 'JuU',
+  date: '2023-11-30',
+  published: '2023-11-23',
+  outcome: 'adopted',
+  summary: [],
+  proposals: [],
+  laws: [],
+  points: [point({})],
+  main_point: 1,
+  motions: [],
+  ...patch,
+});
+
+const parties = orderedParties(undefined);
+const row = (d: Decision) => decisionRow(d, parties, new Map(), new Map());
+
+describe('decisionRow', () => {
+  it('is quiet when every point is decided without a vote', () => {
+    expect(row(decision({}))).toMatchObject({ quiet: true, votes: 0, promises: 0 });
+    expect(row(decision({ points: [point({ method: 'unknown' })] })).quiet).toBeUndefined();
+  });
+
+  it('has the main vote with its sides', () => {
+    const points = [point({ method: 'vote', vote: vote({ M: [10, 0, 0, 0], S: [0, 8, 0, 1] }) })];
+    const r = row(decision({ points }));
+    expect(r).toMatchObject({ totals: [10, 8, 0, 1], votes: 1, split: true });
+    expect(r.sides).toEqual([['M'], ['S'], []]);
+    expect(r.note).toBeUndefined();
+  });
+
+  it('does not promote another vote to the main one', () => {
+    const points = [
+      point({}),
+      point({
+        punkt: 2,
+        method: 'vote',
+        vote: vote({ M: [10, 0, 0, 0], S: [9, 0, 0, 0] }),
+      }),
+    ];
+    const r = row(decision({ points }));
+    expect(r.totals).toBeUndefined();
+    expect(r.votes).toBe(1);
+    expect(r.quiet).toBeUndefined();
+    expect(r.split).toBeUndefined();
+  });
+
+  it('says what a yes means when it is not the result', () => {
+    const points = [point({ method: 'vote', vote: vote({ M: [10, 0, 0, 0], S: [0, 8, 0, 0] }) })];
+    expect(row(decision({ points, outcome: 'rejected' })).note).toContain('Utskottet föreslår nej');
+    const reasoning = [
+      point({
+        method: 'vote',
+        vote: vote({ M: [10, 0, 0, 0], S: [0, 8, 0, 0] }, 'reasoning'),
+      }),
+    ];
+    expect(row(decision({ points: reasoning })).note).toBe('Omröstningen gäller motiveringen.');
+  });
+
+  it('counts the promises that cite the betänkande', () => {
+    const promise = {
+      id: 'p',
+      title: 'P',
+      parties: ['M' as const],
+      roles: {},
+      verdict: { value: 'unassessed' as const, reasoning: '', date: '2023-01-01', history: [] },
+      evidence: [],
+    };
+    const index = new Map([
+      ['HB01JuU1', [{ promise, kind: 'bet' as const, relevance: 'contradicts' as const }]],
+    ]);
+    expect(decisionRow(decision({}), parties, index, new Map()).promises).toBe(1);
+  });
+});
+
+describe('list texts', () => {
+  it('is true for every count', () => {
+    expect(listCountSentence({ total: 1, withPromises: 0 })).toBe(
+      'Ärendet har inget kopplat löfte.',
+    );
+    expect(listCountSentence({ total: 1, withPromises: 1 })).toBe('Ärendet rör minst ett löfte.');
+    expect(listCountSentence({ total: 8, withPromises: 0 })).toBe(
+      'Inget av de 8 ärendena har ett kopplat löfte.',
+    );
+    expect(listCountSentence({ total: 8, withPromises: 1 })).toBe(
+      'Ett av 8 ärenden rör minst ett löfte.',
+    );
+    expect(listCountSentence({ total: 8, withPromises: 3 })).toBe(
+      'Av 8 ärenden rör 3 minst ett löfte.',
+    );
+    expect(listDescription('2018–2022', { total: 0, withPromises: 0 })).toBe(
+      'Här finns inga beslut för mandatperioden 2018–2022.',
+    );
+    expect(listDescription('2026–2030', { total: 8, withPromises: 0 })).not.toContain('löften');
+    expect(promiseCountLabel(0)).toBe('Inget kopplat löfte');
+    expect(promiseCountLabel(1)).toBe('1 löfte');
+    expect(promiseCountLabel(2)).toBe('2 löften');
+  });
+});

@@ -22,6 +22,7 @@ const hrefs = navTermHrefs(base, Astro.props.term, await getDefaultTerm());
 const links = [
   { href: hrefs.partier, label: 'Partier', section: 'partier' },
   { href: hrefs.lofter, label: 'Löften', section: 'lofter' },
+  { href: hrefs.beslut, label: 'Beslut', section: 'beslut' },
   { href: `${base}budget/`, label: 'Budget', section: 'budget' },
   { href: `${base}om-metoden/`, label: 'Om metoden', section: 'om-metoden' },
 ];

@@ -86,11 +86,19 @@ const meta = 'text-sm text-muted-foreground';
   title={branded.length <= 65 ? branded : `${d.title} (${designation})`}
   description={truncate(text.metaDescription(d, main, promiseCount > 0), 155)}
   term={d.term}
-  jsonLd={[breadcrumbLd([[d.title, path]], Astro.site!)]}
+  jsonLd={[
+    breadcrumbLd(
+      [
+        [`${text.LIST_TITLE} ${text.termYears(d.term)}`, termPagePath('beslut', d.term)],
+        [d.title, path],
+      ],
+      Astro.site!,
+    ),
+  ]}
 >
   <article class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
-    <a href={`${base}${termPagePath('start', d.term)}`} class="text-sm text-muted-foreground hover:text-foreground">
-      &larr; Mandatperioden {d.term}
+    <a href={`${base}${termPagePath('beslut', d.term)}`} class="text-sm text-muted-foreground hover:text-foreground">
+      &larr; {text.LIST_TITLE} {text.termYears(d.term)}
     </a>
 
     <div class="mt-5 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
