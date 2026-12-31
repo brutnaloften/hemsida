@@ -14,19 +14,20 @@ From Anthropic's prompting best practices (platform.claude.com/docs/en/build-wit
 
 ## Klarspråk (plain Swedish)
 
-Språklagen (2009:600) § 11: public language shall be "vårdat, enkelt och begripligt". The site is not an authority, but the same standard is what readers expect from a serious Swedish source. The klarspråk advice from Språkrådet/Isof (Myndigheternas skrivregler, Klarspråkstestet) and the guides built on it agree on:
+Språklagen (2009:600) § 11: public language shall be "vårdat, enkelt och begripligt". The site is not an authority, but readers expect the same standard. Språkrådet's Klarspråkshjälpen (isof.se, "Skriv klarspråk", read December 2026) says:
 
-- Put the most important first: the result before the road there. The first sentence decides whether the reader goes on.
-- Active verbs that show who does what. 1177's guide: "Ditt blodprov tas av sjuksköterskan" → "Sjuksköterskan tar ditt blodprov."
-- Verbs instead of nouns (substantivsjuka): "Vi genomför en utvärdering" → "Vi utvärderar".
-- Short sentences, one thought each, but connected; avoid long inserted subordinate clauses.
-- Informative headings: "Behandling" → "Så behandlas öroninflammation hos barn".
-- Common words over jargon; explain the terms that must stay (proposition, betänkande).
-- Address the reader as "du" in instructions.
+- **Most important first**, in the text and in the sentence, with the verb early. Hold back openings such as "för att", "eftersom" and "när det gäller".
+- **One thought per sentence.** Split off a trailing "vilket"-clause: "…, vilket gör att många restauranger har gått i konkurs" → "Det gör att många restauranger har gått i konkurs."
+- **Show how sentences connect** ("därför", "dessutom", "däremot"), so the reader does not have to guess.
+- **Concrete words, and explain technical terms** in a clause, in parentheses or in a sentence of their own.
+- **Active verbs**, so the reader sees who does what.
+- **Headings that carry the message:** "Fisket i Östersjön minskade år 2021 trots ökade kvoter", not "Fisket 2021".
+- **Lists for steps and enumerations**, with every item in the same form.
+- **Short is not always easy.** Its bulletin (4/2024, "Skala bort textens onödiga lager") warns against cutting until the logic has gaps. That is what happened to "30 av inget".
 
-Caveat: the rules are heuristics, not laws. "Avoid the passive" is right most of the time, wrong when the actor is unknown or beside the point. Judge by whether the reader understands at first read.
+These are heuristics. The passive is fine when the actor is unknown or beside the point, and connectives help only when they state a real relation: "Dessutom" or "Vidare" as a habitual opener is listed as a machine tell below. Judge by whether the reader understands at first read.
 
-Sources: 1177 "Skriv klarspråk på 1177" (1177.se, riktlinjer och material, språkliga riktlinjer); Uppsala universitet "Stilguide på svenska"; Riksdagen and Länsstyrelsen klarspråk guides (via search; not all read in full); Myndigheternas skrivregler (Ds 2009:38 and later editions).
+Other sources: 1177 "Skriv klarspråk på 1177"; Uppsala universitet "Stilguide på svenska"; Myndigheternas skrivregler.
 
 ## Number and typography conventions (Svenska skrivregler, TT-språket)
 
@@ -76,18 +77,25 @@ Swedish-specific tells observed in this site's copy (December 2026 audit):
 
 What the site already does well and should keep: short concrete sentences in the verdict explanations (`src/lib/promise-labels.ts`), "du" in the submission help, plain everyday words in the budget explanations.
 
-## Hedging and the obvious (owner feedback, December 2026)
+## Where the rules come from (owner feedback, December 2026)
 
-The owner read a batch of drafts and wrote that the hedging was so bad that the repo needed a rule. His example was a definition followed by its denial ("Nämns inte betyder att ordet … inte finns någonstans i manifestet. Det betyder inte att partiet saknar en linje i frågan."), and he called out sentences that tell readers what everybody knows, such as that the previous term has ended (the start page said "Förra mandatperioden är slut." above its link). Models hedge because each sentence is written to survive a hostile reading on its own; a page is read as a whole, by someone who is not hostile. Hard limit 2 still holds: a caveat that changes how a verdict reads stays, once.
+| The owner wrote                                                                                       | About                                                                | Rule                                     |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------- |
+| "Nobody writes like this."                                                                            | "106 punkter. 76 motsvaras av minst ett vallöfte, 30 av inget."      | Stats lines                              |
+| "you hedge a lot and it's so bad that we need to make a rule", "You also say things that are obvious" | definitions followed by their denial, "Förra mandatperioden är slut" | Say it once, then stop                   |
+| "everything that gets decided is in the present when it is decided"                                   | past tense in histories                                              | Present tense                            |
+| "It's not much of an analysis", "Doesn't have to be a summary for every year like that"               | a year-by-year card                                                  | Analysis                                 |
+| "mentions unrelated parties?"                                                                         | a list of what S, SD, MP and KD say                                  | Keep to the subject                      |
+| "Is also confusing", "You can say that V takes credit"                                                | "partiet som stoppar den"                                            | Clear references; a party's claim is its |
+| "What new avtal?"                                                                                     | "det nya regeringsavtalet"                                           | Introduce everything you mention         |
+| "You can depend on you own knowledge. That's why it's an analysis"                                    | a rule that every reason needs a source                              | Analysis: use what you know              |
+| "What does that actually mean?"                                                                       | "Modellversion: Inte registrerad för enskilda bedömningar"           | UI labels                                |
+| "extremely confusing"                                                                                 | "Ett dokument användes som belägg för ett beslut …"                  | Decision texts                           |
 
-## Swedish UI microcopy
-
-- Buttons say what happens: "Föreslå ett löfte", "Visa alla 12 områden", not "Klicka här".
-- Empty states say what is missing and, if possible, why or what to do: "Vi har inte samlat in några löften för partiet ännu."
-- Error messages: what went wrong, then what the reader can do. "Det gick inte att hämta siffrorna. Försök igen." is already good.
-- Labels and table headers may be fragments; sentences on the page may not.
-- Same word for the same thing everywhere (one term per concept).
+Models hedge because each sentence is written to survive a hostile reading on its own. A page is read as a whole, by someone who is not hostile.
 
 ## Verifying a rewrite
 
 A rewrite is good when a fresh Swedish reader, who has not seen the rules, (a) cannot tell which version a machine wrote, or prefers the new one, and (b) extracts exactly the same facts from both. Test (b) separately: ask the reader to list the numbers and claims in each version and compare.
+
+A smoother sentence can be false. "Mandatperioden tog slut innan löftet kunde bedömas" reads better than "utan att löftet fick en avgörande bedömning", but many of those promises had been assessed, for example as "Pågår".

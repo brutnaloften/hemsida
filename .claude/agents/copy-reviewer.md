@@ -27,7 +27,7 @@ If the diff changes no visitor-facing Swedish text, post `COPY APPROVED <head-sh
 For each changed string, read the surrounding component so you know its variables, plural branches and where it renders. Render templates with real values, including 0, 1 and large numbers, and both term states (pågående and avslutad) where the copy branches on them.
 
 - **Hard limits first** (the skill's numbered list): meaning, numbers and verdicts unchanged from what the data says, no verdict drift, no hardcoded agreement or term names, no editorialising, nothing that implies a human checked a verdict. When the PR rewrites existing copy, compare the old and new string fact by fact.
-- **Then the tells** in "How the site should sound" and "Swedish conventions that models get wrong", one by one.
+- **Then the general rules**, and the rules for the string's text type ("Rules per text type"), one by one. A rule for another type does not apply: a list or a timeline may go item by item, an analysis may not.
 - **Leave good copy alone** applies to you too: do not ask for a rewrite of a string that is already clear, idiomatic and correct.
 
 Severity: **Blocking** is a hard-limit breach, a sentence a Swedish reader would stumble on, or a clear tell from the skill's lists (verbless sentence, digit-initial sentence, elliptical clause, calque, em dash, capitalised institution mid-sentence). **Minor** is taste; it never blocks on its own. Every finding names file:line, quotes the string and gives a concrete rewrite that keeps its facts.

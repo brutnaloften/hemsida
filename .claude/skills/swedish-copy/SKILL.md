@@ -1,135 +1,171 @@
 ---
 name: swedish-copy
-description: Write or rewrite Swedish text shown on the site (UI labels, page intros, stats lines, empty states, meta descriptions, verdict reasoning) so it reads like a careful Swedish editor wrote it, not a model. Use for any new or changed Swedish copy, for copy reviews, and for the site-wide copy sweep.
+description: Write or rewrite Swedish text shown on the site (UI labels, page intros, stats lines, empty states, meta descriptions, explanations, analyses, verdict reasoning) so it reads like a careful Swedish editor wrote it, not a model. Use for any new or changed Swedish copy, for copy reviews, and for the site-wide copy sweep.
 ---
 
 # Swedish copy for Brutna Löften
 
-The site's Swedish is written by models, and it shows: telegraphic fragments, passive -s verbs, nouns where verbs belong, numbers that open sentences. The goal is the voice of a good Swedish news desk or a careful public-sector web team: plain, warm enough, exact. A reader should never stop and think "a machine wrote this".
+The goal is the voice of a good Swedish news desk: plain, exact, written for someone who has not seen our data. A reader should never have to ask "who?", "which one?" or "what does that mean?".
 
-Background, sources and longer notes: `reference.md` in this folder.
+The hard limits and the general rules apply to all Swedish on the site. After them come the rules for each text type; read the one you are writing. Sources and longer notes are in `reference.md`.
 
 ## Hard limits (style never overrides these)
 
-1. **Meaning stays put.** A rewrite may not add, drop or soften a claim. Every number, date, party, document and verdict in the original is in the rewrite, with the same value.
-2. **Verdict honesty.** Never make a verdict sound stronger or weaker than its label (`docs/data-model.md`, "Rules for setting a verdict from evidence"). "Inte bedömt" is not "inget har hänt"; "Löpt ut" is not "brutet"; a law that covers part of a promise is "en del av löftet", not "löftet". Keep the caveats a reader needs (AI-made, not reviewed by a human, can be wrong), said once in the place built for it (the AI tag, the AI notice, the method page), not repeated in every paragraph. Which other caveats count as needed is the next section.
-3. **No hardcoded agreement or term names.** Names come from the `sources` data (`{name}`, `agreementName(source)`); generic wording is "överenskommelsen", "avtalet", "uppgörelser". Keep template variables and their order of meaning intact.
-4. **No editorialising.** No "lever upp till sina ord", "sviker", "lyckas", "tyvärr". The site describes; the reader judges.
-5. **Who did the work.** "Vi" is the site's voice, but do not write anything that implies a human read, checked or approved a verdict. The model did.
+1. **Meaning stays put.** A rewrite may not add, drop or soften a claim. Every number, date, party, document and verdict keeps its value. Never round or recompute a number for style.
+2. **Verdict honesty.** Never make a verdict sound stronger or weaker than its label (`docs/data-model.md`, "Rules for setting a verdict from evidence"). "Inte bedömt" is not "inget har hänt"; "Löpt ut" is not "brutet"; a law that covers part of a promise is "en del av löftet".
+3. **No hardcoded agreement or term names in UI copy and templates.** Names come from the `sources` data (`{name}`, `agreementName(source)`); the generic words are "överenskommelsen", "avtalet", "uppgörelser". A text written about one promise names its agreement.
+4. **No grading of parties.** No "sviker", "lyckas", "lever upp till sina ord", "tyvärr". The site says what happens; the reader judges.
+5. **Who did the work.** "Vi" is the site's voice, but never imply that a human read, checked or approved a verdict. The model did.
 
-## How the site should sound
+## General rules for Swedish text
 
-- **Full sentences with a verb.** "Partiet har 120 vallöften." not "120 vallöften." A label, button or table header can be a fragment; a sentence on a page cannot.
-- **Active voice, named actor.** "Riksdagen beslutade", "vi samlar in", "regeringen lade fram". Passive -s forms ("samlas in", "redovisas", "motsvaras av", "hålls isär") hide who acts and read as officialese. Use them only when the actor is truly unknown or irrelevant.
-- **Verbs over nouns.** "Så följer vi löftena genom riksdagens dokument", not "Spårning mot riksdagens dokument". Watch for -ning, -else, -het, -tion doing a verb's job.
-- **Most important first.** Lead with the answer, then the reservation. One idea per sentence, but link sentences so they read as prose ("Av dem", "Resten", "Det betyder"), not as a list of clipped statements.
-- **Plain words.** "om" not "huruvida", "när det finns" not "i förekommande fall", "visar" not "redovisas", "den här" not "denna/detta" in running text.
-- **Talk to the reader where it helps.** "Du kan föreslå ett löfte." Instructions and help text address "du".
-- **Vary rhythm.** Mix a short sentence with a longer one. Three equally long sentences in a row, or three parallel clauses, read as generated.
+### Make it possible to follow
 
-## No hedging, no stating the obvious
+- **Start with the point.** The first sentence says what the reader came for. Background and reservations come after.
+- **Introduce everything you mention.** Say what a thing is the first time it appears. "Det nya avtalet", "den regeringen" and "förslaget" only work once the text has named them. Explain a technical term in the same sentence.
+- **Make every reference clear.** If "den", "det" or "partiet" could point to two things, repeat the noun.
+- **Keep to the subject.** A party, person or event is there because of what it does to the thing the text is about, and the sentence says what that is.
+- **Show how sentences connect.** Use "därför", "men", "av dem", "i stället" when the relation is real. A row of clipped statements makes the reader do that work.
+- **A party's claim about itself is the party's.** Write "Vänsterpartiet räknar det som sin seger", not that the party did it.
 
-The owner's rule, after too many drafts that defended themselves sentence by sentence: say what is true, once, and trust the reader. A reader of a political site knows what "not assessed" means, knows which term is the current one and knows that the last one has ended.
+<example>
+Before: … och Vänsterpartiet uppger att det är partiet som stoppar den.
+After: Vänsterpartiet räknar det som sin seger att ha stoppat marknadshyrorna.
+Why: "partiet" and "den" can each mean two things. Name what is stopped, and let the party take the credit.
+</example>
+<example>
+Before: … och i det nya regeringsavtalet som L har skrivit under nämns inte hyrorna alls.
+After: När L går in i en ny regering 2026, med M, C och KD, finns hyrorna inte med i avtalet.
+Why: the reader has not heard of a new agreement. The government comes first, then its agreement.
+</example>
 
-- **No defensive disclaimers.** Do not follow a statement or a label with a sentence about what it does not mean ("Det betyder inte att …", "Det säger inget om …", "… betyder inte säkert att …", "Detta är ingen dom över …"). If a label needs a definition, give the definition and stop. The test: would a careful reader actually draw the wrong conclusion, and would that change how they read a verdict? Only then keep the warning, once, where the wrong conclusion would be drawn, and prefer a positive fact to a denial ("Vissa löften gäller sådant som inte syns i riksdagens dokument" rather than "Att inga dokument är kopplade betyder inte att inget gjordes").
-- **One caveat per point.** Two sentences that both say "this is not a verdict" become one. The AI caveat lives in the AI tag and the AI notice; a paragraph next to them does not add "och den kan vara fel".
-- **No obvious context.** Do not tell the reader that a past term has ended, that the current one is under way, that an election has been held, or which year it is. A heading that already says "Regeringen är inte bildad" needs no sentence saying no government has been formed. Keep time context only when it changes what the numbers mean, and then say what it changes ("Siffrorna ändras när nya dokument kommer in"), not the date on the calendar.
-- **No restating.** A sentence that repeats the heading, the label or the sentence before it ("Många förslag var alltså fel") goes.
+### Write sentences people say
 
-What stays: caveats that change how a verdict reads and that the label alone cannot carry. "Uppfyllt" for an opposition party's money promise means the party proposed it, not that it was carried out; "brutet" needs evidence of a contrary act, so a promise that simply did not happen is not broken. Those are facts about the method, not insurance.
+- **Full sentences with a verb**, and each sentence carries its own. Do not let a second clause borrow from the first ("30 av inget").
+- **Name who acts.** "Riksdagen beslutar", "vi samlar in". Use the passive only when the actor is unknown or beside the point.
+- **Verbs over nouns, plain words over official ones.** "Så följer vi", not "Spårning". "Om", "visar", "den här", not "huruvida", "redovisas", "denna".
+- **Present tense for decisions and events**, also with a date: "I juni 2022 beslutar riksdagen om hårdare krav." What is decided is in the present when it is decided. Keep one tense through a text; go back in time with "har" ("avtalet som L har skrivit under"). Quotes keep their tense.
+- **One idea per sentence**, short and long mixed.
 
-<examples>
+<example>
+Before: Löften för perioden samlas in.
+After: Vi håller på att samla in löftena för den här perioden.
+Why: the passive hides who does it and reads like a status code.
+</example>
+
+### Say it once, then stop
+
+- **No hedging.** Do not follow a statement with what it does not mean ("Det betyder inte att …", "Det säger inget om …"). Not sure of a claim? Check it or leave it out; do not wrap it in "möjligen" or "verkar".
+- **Nothing obvious.** The reader knows that the last term is over, that an election has been held and what "inte bedömt" means.
+- **No repeats.** Cut a sentence that restates the heading, the label or the sentence before it, and any closing summary.
+- **A caveat stays only if a careful reader would otherwise misread a verdict.** Then say it once, as a fact, where the misreading would happen. "Uppfyllt" for an opposition party's money promise means that the party proposed it: that stays. The AI caveat lives in the AI tag and the AI notice.
+
 <example>
 Before: Nämns inte betyder att ordet kärnkraft eller reaktor inte finns någonstans i manifestet. Det betyder inte att partiet saknar en linje i frågan.
 After: Nämns inte: orden kärnkraft och reaktor finns inte i manifestet.
-Why: the second sentence defends the first against a reading nobody makes. Define the label and stop.
-</example>
-<example>
-Before: Förra mandatperioden är slut. Se facit för 2022–2026
-After: Se facit för 2022–2026
-Why: everybody knows the previous term has ended; the link is the information.
-</example>
-<example>
-Before: Inte bedömt betyder bara att löftet inte har bedömts ännu. Det säger inget om löftet hålls eller inte.
-After: (deleted)
-Why: the label says it all, and the second sentence is a disclaimer. On a promise's own page, "Vi har inte bedömt det här löftet ännu. Det gör vi när riksdagsdokument har kopplats till löftet." stays: the second sentence says when it will happen, which the label does not.
+Why: the second sentence defends the first against a reading nobody makes.
 </example>
 <example>
 Before: Att inga dokument är kopplade betyder inte säkert att inget gjordes. Vissa löften gäller sådant som inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.
 After: Vissa löften gäller sådant som inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.
 Why: the positive fact carries the warning on its own.
 </example>
-</examples>
 
-## Swedish conventions that models get wrong
+### Swedish conventions
 
-- **Don't open a sentence with a digit.** "Av dem motsvarar 76 …", "Överenskommelsen har 106 punkter." not "106 punkter. 76 motsvaras …".
-- **No elliptical second clause.** A clause that drops its verb or noun and leans on the previous one ("76 motsvaras av minst ett vallöfte, 30 av inget", "För 76 av dem finns minst ett motsvarande vallöfte, för de övriga 30 inget.") reads as a ledger, even when the first half is fine. Give the remainder its own full sentence with its own verb: "Av dem motsvarar 76 minst ett vallöfte. För de övriga 30 finns inget motsvarande vallöfte." Check that the new sentence makes the same claim as the data: the site counts a point as unmatched when no vallöfte in its data points at it, so "finns inget motsvarande vallöfte" is right, while "De övriga 30 finns inte bland vallöftena" or "inget parti har lovat dem" claims more than the data shows.
-- **Numbers:** space as thousands separator (`num()`/`toLocaleString('sv-SE')` already does it), decimal comma, "procent" in running text (% is fine in tables and charts). Write "miljoner kronor"/"miljarder kronor" in prose; "mnkr"/"mdkr" only in tables. Never "mn kr".
-- **Dashes:** Swedish uses the en dash with spaces ("Löften – Brutna Löften") as tankstreck, and an unspaced en dash in ranges ("2022–2026"). The em dash (—) is an English habit; avoid it.
-- **Lowercase institutions:** "riksdagen", "regeringen", "riksdagens dokument" mid-sentence. Capital only at a sentence start or in a proper name. The site currently mixes "Riksdagens dokument" and "riksdagens dokument"; lowercase is right.
-- **Headings in sentence case**, no colon tricks ("Bevis och bedömning", not "Bevis & Bedömning: Så funkar det"). Prefer headings that say something ("Så följer vi löftena genom riksdagens dokument").
-- **No calques from English:** "spåra" (track) → "följa"; "adressera" → "ta upp"; "var vi står" → "läget"; "ta plats" → "äga rum/hållas"; "import" (of data) → "inläsning"; "matcha" → "stämma med/motsvara" (UI "Inga löften matchar sökningen" is accepted usage, leave it).
-- **No AI tics translated into Swedish:** "inte bara X utan också Y", "det är viktigt att notera", "spelar en avgörande roll", "i takt med att", tidy triads, a closing summary sentence that restates the paragraph, colon-led reveals ("Resultatet: …").
+- **Never open a sentence with a digit.**
+- **Numbers:** space between thousands, decimal comma. In prose "procent", "miljoner kronor", "miljarder kronor"; "%", "mnkr" and "mdkr" only in tables and charts. Never "mn kr".
+- **Dashes:** en dash with spaces ( – ), unspaced in ranges (2022–2026). Never an em dash.
+- **Lowercase** "riksdagen", "regeringen", "utskottet" mid-sentence. Sentence case in headings.
+- **No calques:** "spåra" → "följa", "adressera" → "ta upp", "var vi står" → "läget", "ta plats" → "äga rum", "matcha" → "motsvara" ("Inga löften matchar sökningen" is fine).
+- **No AI tics:** "inte bara X utan också Y", "det är viktigt att notera", "spelar en avgörande roll", tidy triads, colon reveals ("Resultatet: …").
 
-## Before and after (real site strings)
+## Rules per text type
 
-<examples>
+### UI labels, headings and short messages
+
+- A label, button or table header may be a fragment. A sentence on the page may not.
+- A heading says what the section tells ("Så följer vi löftena genom riksdagens dokument"), not its category ("Spårning mot riksdagens dokument").
+- A label answers a question the visitor has. If it only makes sense to someone who knows the database, remove the row.
+- Empty states say what is missing and, if it helps, when or why. Errors say what went wrong and what to do. Address the reader as "du" in instructions.
+- Meta descriptions stay under about 155 characters.
+
+<example>
+Before: Modellversion: Inte registrerad för enskilda bedömningar
+After: (the row is removed)
+Why: it reports an empty field in our data. No visitor can use it.
+</example>
+
+### Stats lines
+
+- Write a sentence with a subject: who has how many of what. Give the remainder its own sentence with its own verb.
+- Say only what the count shows. The site counts a point as unmatched when no vallöfte in its data points at it, so "finns inget motsvarande vallöfte" is right and "inget parti har lovat dem" is not.
+- Say that numbers will change only where they will, and why. Dot lists ("57 med · 67 urvattnade") are for badges.
+- Measured changes keep the past tense ("sjönk från … till …").
+
 <example>
 Before: 106 punkter. 76 motsvaras av minst ett vallöfte, 30 av inget.
-After: Överenskommelsen har 106 punkter. Av dem motsvarar 76 minst ett vallöfte. För de övriga 30 finns inget motsvarande vallöfte.
-Why: verbless opener, digit-initial sentence, passive, elliptical "30 av inget".
-</example>
-<example>
-Before: Mandatperioden pågår. 120 vallöften. Detta är inget slutresultat.
-After: Partiet har 120 vallöften. Siffrorna ändras när nya dokument kommer in.
-Why: three clipped sentences, one without a verb; "Detta" is stiff. The reader knows the term is under way; what they need is that the numbers will move, and why.
-</example>
-<example>
-Before: Löften för perioden samlas in.
-After: Vi håller på att samla in löftena för den här perioden.
-Why: passive -s with no actor; reads like a status code.
-</example>
-<example>
-Before: Löpt ut: 41 löften. Mandatperioden tog slut utan avgörande bedömning, vilket inte säger att något har svikits.
-After: Löpt ut: 41 löften. Mandatperioden tog slut utan att löftena fick en avgörande bedömning.
-After (singular branch): Löpt ut: 1 löfte. Mandatperioden tog slut utan att löftet fick en avgörande bedömning.
-Why: the trailing "vilket"-clause is a disclaimer, and the page says what "Brutet" takes in its own paragraph. Note what is NOT allowed: "tog slut innan löftet kunde bedömas" reads smoother but is false, since many of these promises were assessed (for example as "Pågår") without a decisive verdict.
-</example>
-<example>
-Before: Inte bedömt säger ingenting om huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.
-After: Löftet har inte bedömts ännu.
-Why: "huruvida" is officialese, and the disclaimer goes (see "No hedging, no stating the obvious"). Where a definition is needed, as in the list of verdicts on the method page, the definition is enough.
-</example>
-<example>
-Before: Spårning mot riksdagens dokument
-After: Så följer vi löftena genom riksdagens dokument
-Why: noun heading built on a calque ("tracking"); a verb heading says what happens. A blind reader caught an earlier draft, "Så följer vi löftena i riksdagen", for shifting the claim from documents to the parliamentary process: headings drift too.
+After: Avtalet har 106 punkter. Av dem motsvarar 76 minst ett vallöfte. För de övriga 30 finns inget motsvarande vallöfte.
+Why: nobody talks like the first one: no verb, a digit first, and "30 av inget" leans on the sentence before.
 </example>
 <example>
 Before: Anslaget gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent)
 After: Utfallet på anslaget sjönk från 32 000 miljoner kronor 2022 till 10 798 miljoner kronor 2025, en minskning med 66,3 procent.
-Why: "mn kr" is not Swedish; the parenthesis does a sentence's job. Spell out the unit but keep every figure exactly as written: never round, convert or recompute a number for style (hard limit 1).
+Why: units are spelled out and the parenthesis becomes part of the sentence. The figures are untouched.
 </example>
+
+### Explanations (method page, definitions, help text)
+
+- Define the term, give an example if it helps, and stop.
+- Steps, rules and cases that the reader looks up one by one may be a list. Shape the items alike.
+- Facts come from how the site works (code, `docs/data-model.md`), not from what is likely.
+
 <example>
-Before: En databas som spårar och analyserar politiska löften i Sverige. Se vilka partier som lever upp till sina ord.
-After: En databas över svenska partiers politiska löften. Vi följer dem genom riksdagens dokument och ser om de blir av.
-Why: the calque "spårar" goes, and "lever upp till sina ord" editorialises (hard limit 4), so it is replaced with a neutral description. Keep the original's facts (a database, Swedish parties) instead of writing a new pitch.
+Before: Inte bedömt säger ingenting om huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.
+After: Löftet har inte bedömts ännu.
+Why: a definition, without the defence.
 </example>
-</examples>
+
+### Analysis (sections marked "Analys")
+
+An analysis argues one point: what the record adds up to, how far a demand gets, what stands in its way, what has changed.
+
+- **Decide the conclusion first.** If you cannot say it in one sentence, you have a summary. Leave out whatever does not support it.
+- **Running text, not a logbook.** No sentence or heading per year, term, party or verdict. Give a date or a term where the point needs it. Documents, verdicts and the full list go behind the fold; a timeline or list there may go item by item.
+- **Use what you know.** Political context, why something stalls and who a government depends on may come from your own knowledge when you are certain of it. If you are not certain, leave it out.
+- **Check what can be checked.** Quotes, figures, verdicts and claims that something is missing ("finns inte med i avtalet") come from the material. For a missing thing, search the whole document, not a summary of it.
+- **A conclusion about events, not a grade.** "Någon lag blir det inte" is analysis; "L sviker sina väljare" breaks hard limit 4.
+
+<example>
+Before: 2018–2022, stödparti. Löftet tas in i januariavtalet 2019. En utredning föreslår 2021 … Det blir ingen lag. 2022–2026, i regeringen. … Motståndet finns i båda blocken. Inför 2026 säger S, SD och MP nej. KD vill …
+After: L får in fri hyressättning i januariavtalet, överenskommelsen som gör att S kan regera, men någon lag blir det inte. Vänsterpartiet, som regeringen också är beroende av, räknar det som sin seger att ha stoppat marknadshyrorna. I nästa regering räcker det till en mer flexibel presumtionshyra, där hyran fortfarande förhandlas. SD, som den regeringen behöver, säger nu nej till marknadshyror. När L går in i en ny regering 2026, med M, C och KD, finns hyrorna inte med i avtalet.
+Why: approved by the owner. One line of argument, each party there for its effect on the demand, januariavtalet explained in passing, present tense throughout.
+</example>
+
+### Decision texts (verdict reasoning, review notes)
+
+- Say what was decided, by whom and when, then what it means for the promise: all of it, or which part.
+- Only the cited documents count. Your own knowledge does not belong here, and neither does a reason the documents do not give.
+- Name the document and the decision. Use our internal words ("belägg", "koppling") only if the sentence is clear without knowing the system.
+
+<example>
+Before: Ett dokument användes som belägg för ett beslut, men riksdagen hade ännu inte fattat det.
+After: Bedömningen byggde på ett betänkande som riksdagen ännu inte hade röstat om.
+Why: which document, which decision, and what does "det" point to? Past tense is right here: the note is about an earlier, corrected verdict.
+</example>
 
 ## Leave good copy alone
 
-Not every string needs a rewrite. In the blind test for this skill a reader preferred the original "Ett ja är ett ja till utskottets förslag, vilket kan vara att anta eller att avslå något." over the rewrite. If a string is already clear, idiomatic and correct, keep it; churn is a cost, and a sweep that changes everything changes some things for the worse.
+If a string is already clear, idiomatic and correct, keep it. In a blind test a reader preferred the original "Ett ja är ett ja till utskottets förslag, vilket kan vara att anta eller att avslå något." over the rewrite.
 
 ## Procedure
 
-1. **Read the context.** Find where the string renders (component, page, template variables, singular/plural branches) and what it must say. For verdict text, read the verdict rules in `docs/data-model.md`.
-2. **List the facts** in the original: numbers, names, verdict, caveats. This is your checklist for step 5.
-3. **Write it the way you would say it** to an interested reader at a kitchen table, then tighten. Do not translate from an English draft in your head; write Swedish first.
-4. **Check the tells** in the lists above, one by one, and then read each sentence and ask whether the reader would miss it. Delete disclaimers and obvious context (see "No hedging, no stating the obvious").
-5. **Check the facts** from step 2 against the rewrite. Everything is still there, nothing new, no verdict drift.
-6. **Read it aloud** (or as if aloud). If a sentence would sound odd on Swedish radio, rewrite it.
-7. **Fit the slot.** Buttons and labels stay short; meta descriptions under ~155 characters; mobile width matters for headings. Plural and singular branches must both read well (render both in your head with real values, including 0 and 1).
+1. **Read the context:** where the text renders, its variables and its singular and plural branches. Note the text type.
+2. **List the facts** it must carry: numbers, names, verdict, needed caveats. For an analysis, write the conclusion in one sentence.
+3. **Write it in Swedish from the start**, the way you would say it to an interested friend. Do not translate from an English draft.
+4. **Read it as a stranger**, sentence by sentence. Who? Which one? Did I know that already? Would I miss it? Fix or delete.
+5. **Check the facts** against step 2. In a rewrite, nothing is new and nothing is gone.
+6. **Read it aloud.** If it would sound odd on Swedish radio, rewrite it.
+7. **Fit the slot:** render it with 0, 1 and large numbers, and at mobile width.
 
-When rewriting many strings, keep terms consistent across the site: one word per concept (vallöfte, utfästelse, punkt, belägg, bedömning, mandatperiod), as already used in `src/lib/promise-labels.ts`.
+Use one word per concept across the site (vallöfte, utfästelse, punkt, belägg, bedömning, mandatperiod), as in `src/lib/promise-labels.ts`.
