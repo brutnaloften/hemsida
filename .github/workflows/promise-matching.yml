@@ -97,8 +97,8 @@ jobs:
             --summary-out tools/out/match-summary.json ${DRY_RUN:+"$DRY_RUN"}
           if [ -z "$DRY_RUN" ]; then
             node -e 'const s = require("./tools/out/match-summary.json");
-              console.log(`status=${s.status}`);
-              console.log(`remaining_usd=${Math.max(0, process.env.MAX_COST_USD - s.cost_usd)}`)' \
+              console.log("status=" + s.status);
+              console.log("remaining_usd=" + Math.max(0, process.env.MAX_COST_USD - s.cost_usd))' \
               >> "$GITHUB_OUTPUT"
           fi
 
@@ -117,7 +117,7 @@ jobs:
             --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
             --summary-out tools/out/check-summary.json ${DRY_RUN:+"$DRY_RUN"} | tee tools/out/check.log
           if [ -z "$DRY_RUN" ]; then
-            node -e 'console.log(`status=${require("./tools/out/check-summary.json").status}`)' \
+            node -e 'console.log("status=" + require("./tools/out/check-summary.json").status)' \
               >> "$GITHUB_OUTPUT"
           fi
         shell: bash
