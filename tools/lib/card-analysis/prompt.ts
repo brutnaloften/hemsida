@@ -149,7 +149,7 @@ export function writeRequest(
   docs: ReadonlyMap<string, string>,
   search: string[],
   model: string,
-  rejected?: { draft: Draft; failures: Failure[] },
+  rejected?: { draft: Draft; failures: Failure[]; final?: boolean },
 ): Request {
   const parts = [m.record, `## GOVERNMENT AGREEMENTS\n${agreementPassages(m, docs, search, 4000)}`];
   if (rejected) {
@@ -160,6 +160,11 @@ export function writeRequest(
         `text: ${rejected.draft.text}`,
         ...rejected.failures.map((f) => `Rejected: "${f.sentence}" because ${f.reason}`),
         'Write it again. Leave out what cannot be supported or is not needed instead of rewording it, and do not put other details in its place. If no conclusion is left, answer "conclusion": false.',
+        ...(rejected.final
+          ? [
+              'This is the last attempt. Deleting a rejected sentence is fine when what is left still argues the point; keep the sentences that were not rejected where they still hold.',
+            ]
+          : []),
       ].join('\n'),
     );
   }

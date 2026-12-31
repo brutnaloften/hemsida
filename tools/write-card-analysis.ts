@@ -7,7 +7,8 @@
  *
  * A Sonnet call names search strings for the card's subject; one call (Opus) writes the card from the
  * committed data and the passages of the government agreements the search finds, a second one (Sonnet,
- * --check-model) checks every sentence; a rejected text is rewritten once, checked again, or dropped. --judge claude
+ * --check-model) checks every sentence; a rejected text is rewritten, at most twice, and then
+ * dropped. --feedback <f.json> rewrites committed texts that a reader objects to. --judge claude
  * (default) runs on the local subscription login and refuses ANTHROPIC_API_KEY; `api` is billed and
  * for CI only (--ci-api-billing); `fake` is offline. --max-cost (USD) caps what this run spends.
  * Cached in tools/out/card-analysis-cache and resumable. A card is written again only when its input
@@ -54,6 +55,7 @@ const { values: args } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     ids: { type: 'string' },
     'ids-file': { type: 'string' },
+    feedback: { type: 'string' },
     'stale-only': { type: 'boolean', default: false },
     judge: { type: 'string', default: 'claude' },
     'ci-api-billing': { type: 'boolean', default: false },
@@ -94,16 +96,26 @@ const listed = [
   ...(args.ids?.split(',') ?? []),
   ...(args['ids-file'] ? JSON.parse(readFileSync(args['ids-file'], 'utf8')) : []),
 ] as string[];
+/** Objections to committed texts, from a reader: {"<id>": [{"sentence": ..., "reason": ...}]}. */
+const feedback: Record<string, Failure[]> = args.feedback
+  ? JSON.parse(readFileSync(args.feedback, 'utf8'))
+  : {};
+for (const id of Object.keys(feedback)) {
+  if (!texts[id]) throw new Error(`no text to object to for ${id}`);
+  listed.push(id);
+}
 for (const id of listed) if (!(id in data.cards)) throw new Error(`no card for ${id}`);
 const cards = Object.keys(data.cards).map((id) => {
   const material = cardMaterial(data, id);
   return { material, input: cardInput(material) };
 });
 const changed = cards.filter(({ material: { id }, input }) => record[id]?.input !== input);
-const pending = changed.filter(
-  ({ material: { id } }) =>
-    (!listed.length || listed.includes(id)) && (!args['stale-only'] || id in record),
-);
+const pending = cards
+  .filter((c) => c.material.id in feedback || changed.includes(c))
+  .filter(
+    ({ material: { id } }) =>
+      (!listed.length || listed.includes(id)) && (!args['stale-only'] || id in record),
+  );
 /** Cards that are gone, and their texts with them. */
 const gone = [...new Set([...Object.keys(record), ...Object.keys(texts)])].filter(
   (id) => !(id in data.cards),
@@ -189,12 +201,13 @@ const settle = (c: Card, outcome: Outcome, draft?: Draft) =>
   done.set(c.material.id, { input: c.input, outcome, draft });
 
 type Searched = Card & { search: string[] };
+type Rejected = { draft: Draft; failures: Failure[] };
 
 /** Writes (or rewrites) and checks; returns what was rejected. */
 async function round(
-  items: (Searched & { rejected?: { draft: Draft; failures: Failure[] } })[],
-  last: boolean,
-): Promise<(Searched & { draft: Draft; failures: Failure[] })[]> {
+  items: (Searched & { rejected?: Rejected & { final?: boolean } })[],
+  lenient: boolean,
+): Promise<(Searched & Rejected)[]> {
   const drafts = await phase(
     items,
     (c) => writeRequest(c.material, docs, c.search, model, c.rejected),
@@ -215,7 +228,7 @@ async function round(
   );
   return checked.flatMap(([c, failures]) => {
     // A rewrite that is true and clear is kept, whatever it could have left out.
-    if (last ? failures.some((f) => !f.style) : failures.length) return [{ ...c, failures }];
+    if (lenient ? failures.some((f) => !f.style) : failures.length) return [{ ...c, failures }];
     settle(c, { input: c.input, status: 'written' }, c.draft);
     return [];
   });
@@ -227,22 +240,35 @@ try {
     (c) => termsRequest(c.material, sonnet),
     (_c, output) => parseTerms(output),
   );
-  const rejected = await round(
-    searched.map(([c, search]) => ({ ...c, search })),
-    false,
-  );
-  for (const r of rejected) {
-    console.log(`rewriting ${r.material.id}`);
-    for (const f of r.failures) console.log(`  "${f.sentence}": ${f.reason}`);
-  }
-  const still = await round(
-    rejected.map((r) => ({ ...r, rejected: { draft: r.draft, failures: r.failures } })),
-    true,
-  );
-  for (const r of still) {
-    settle(r, { input: r.input, status: 'dropped', rejected: r.failures });
-    console.log(`dropped ${r.material.id}`);
-    for (const f of r.failures) console.log(`  "${f.sentence}": ${f.reason}`);
+  // The first attempt, then at most two rewrites; a rewrite may keep a detail the point does not need.
+  const rewrites = 2;
+  let items: Parameters<typeof round>[0] = searched.map(([c, search]) => {
+    const objections = feedback[c.material.id];
+    return objections
+      ? {
+          ...c,
+          search,
+          rejected: {
+            draft: { conclusion: true, ...texts[c.material.id]! },
+            failures: objections,
+          },
+        }
+      : { ...c, search };
+  });
+  for (let attempt = 0; attempt <= rewrites; attempt++) {
+    const rejected = await round(items, attempt > 0);
+    for (const r of rejected) {
+      console.log(`${attempt < rewrites ? 'rewriting' : 'dropped'} ${r.material.id}`);
+      for (const f of r.failures) console.log(`  "${f.sentence}": ${f.reason}`);
+      if (attempt === rewrites) {
+        settle(r, { input: r.input, status: 'dropped', rejected: r.failures });
+      }
+    }
+    items = rejected.map((r) => ({
+      ...r,
+      rejected: { draft: r.draft, failures: r.failures, final: attempt === rewrites - 1 },
+    }));
+    if (attempt === rewrites) break;
   }
 } catch (err) {
   if (!(err instanceof CapReachedError)) {
