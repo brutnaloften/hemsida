@@ -273,9 +273,9 @@ export function pointVoteText({ point }: Pick<YrkandeVote, 'point'>): string {
   const { vote } = point;
   if (vote) {
     const [yes, no, abstain] = vote.totals;
-    const what = vote.about === 'reasoning' ? 'motiveringen i punkt' : 'punkt';
+    const what = vote.about === 'reasoning' ? 'utskottets motivering' : 'utskottets förslag';
     const abstained = abstain > 0 ? `, ${abstain} avstår` : '';
-    return `Omröstning om ${what} ${point.punkt}: ${yes} ja till utskottets förslag, ${no} nej${abstained}`;
+    return `Omröstning om ${what} i punkt ${point.punkt}: ${yes} ja, ${no} nej${abstained}`;
   }
   if (point.method === 'acclamation') return 'utan omröstning';
   if (point.method === 'vote') return 'rösterna saknas i riksdagens öppna data';
@@ -283,7 +283,6 @@ export function pointVoteText({ point }: Pick<YrkandeVote, 'point'>): string {
 }
 
 export const MOTION_VOTE_LABELS = { yes: 'För', no: 'Emot', abstain: 'Avstår' } as const;
-export const POINT_VOTE_EXPLAINED = 'Ja och nej är röster om utskottets förslag, inte om yrkandet.';
 export const PART_NOTE = 'gäller en del av yrkandet';
 
 export function moreTablesSummary(n: number): string {

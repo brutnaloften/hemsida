@@ -132,6 +132,19 @@ it('has a sentence for a motion without registered yrkanden', () => {
   );
 });
 
+it('says what a vote on the point is about', () => {
+  const groups = page.groupYrkanden(
+    motions.find((m) => m.id === '2022-23-1233')!,
+    decisions,
+  );
+  const [vote] = groups.find((g) => g.yrkanden.some((y) => y.number === '4'))!.votes;
+  expect(page.pointVoteText(vote!)).toBe(
+    'Omröstning om utskottets förslag i punkt 4: 89 ja, 91 nej, 119 avstår',
+  );
+  const point = { ...vote!.point, vote: { ...vote!.point.vote!, about: 'reasoning' as const } };
+  expect(page.pointVoteText({ point })).toMatch(/^Omröstning om utskottets motivering i punkt 4: /);
+});
+
 it('writes yrkande numbers as runs', () => {
   expect(page.yrkandeLabel(['2', '3', '4', '7'])).toBe('Yrkandena 2–4 och 7');
   expect(page.yrkandeLabel(['1', '2'])).toBe('Yrkandena 1 och 2');
