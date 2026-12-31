@@ -598,3 +598,20 @@ A motion gets a file, `src/data/<term>/motions/<id>.json`, when it is a party or
 `tools/ingest-motions.ts` (logic in `tools/lib/motions.ts`) writes the files: the candidates from the committed decision and promise files, `subtyp` from `dokumentlista`, then one `dokumentstatus` request per selected motion for its yrkanden (the text, the committee's proposal, the chamber's decision, the betänkande) and signers. It runs without a local cache. A file whose yrkanden all have the chamber's answer is final; one that lacks an answer is fetched again for 500 days after filing. A response with less than the file holds is not written, and no file is ever deleted. `--since D` takes on only motions answered by a decision on or after D (evidence motions are always considered); `--dry-run` lists to count the selection but fetches no motion and writes no data file.
 
 A motion cited by no point's text (some are disposed of through an annex) is only selected when it is evidence.
+
+### Which points handle a yrkande
+
+After fetching, `ingest-motions` gives every yrkande `points` (`tools/lib/motion-points.ts`), read from the cached betänkande (`tools/out/riksdag-text/<dok_id>.xml`) and the decision file: the point's proposal text ("avslår motionerna ... yrkandena 2-4"), and, where the point rejects "de motionsyrkanden som finns upptagna" in a list, the annex table `Motion | Motionärer | Yrkanden` under the group with the point's number and heading. `--match-only` does just this, with no network. A betänkande whose text is not cached (or was cached before the decision) leaves the points in the file as they were. No file holds vote figures: they are the decision file's.
+
+A yrkande has no `points` whenever anything does not add up: no point names it, the text's "bifaller"/"avslår" differs from the committee's proposal in the Riksdag's register, a split yrkande has fewer points than answers, or it was handled by more than one betänkande. The site then says only what the Riksdag answered. `part` means "i denna del".
+
+`support` says which vote option of the point's vote was for the yrkande (`src/lib/motion-vote.ts` turns the counts around). It is set only from the text of the reservation the vote was held against:
+
+- `nej`: the point rejects the yrkande, and the reservation is by the motion's party (all signers' parties) and lists the yrkande under "bifaller" (not "bifaller delvis");
+- `ja`: the point approves the yrkande, and the reservation, by other parties, lists it under "avslår".
+
+Without `support` the vote is shown as the vote on the point, never as support for the motion.
+
+The Riksdag's answers are stored in one spelling: `BifallDelvis` becomes `Bifall delvis`, `Avslag,Avslag` becomes `Avslag` with `split: 2`.
+
+The invariant `motion-yrkanden-unmatched` reports a riksmöte where under 95 % of the answered yrkanden have points.

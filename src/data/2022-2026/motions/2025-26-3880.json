@@ -54,7 +54,25 @@
       "text": "Riksdagen avslår regeringens förslag till lag om ändring i utlänningslagen (2005:716) i de delar det avser 6 kap. 2 § första stycket 1, 6 kap. 9 § första stycket 2 och 6 c kap. 9 § samt antar övriga lagförslag i propositionen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2025/26:SfU12"
+      "report": "2025/26:SfU12",
+      "points": [
+        {
+          "punkt": 1,
+          "proposed": "avslag",
+          "part": true,
+          "support": "nej"
+        },
+        {
+          "punkt": 3,
+          "proposed": "avslag",
+          "part": true
+        },
+        {
+          "punkt": 5,
+          "proposed": "avslag",
+          "part": true
+        }
+      ]
     }
   ]
 }

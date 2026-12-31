@@ -20,16 +20,28 @@
     {
       "number": "1",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att det ska inrättas ett skuld- och kreditregister och tillkännager detta för regeringen.",
-      "committee": "BifallDelvis",
+      "committee": "Bifall delvis",
       "chamber": "Bifall delvis",
-      "report": "2024/25:CU5"
+      "report": "2024/25:CU5",
+      "points": [
+        {
+          "punkt": 4,
+          "proposed": "delvis"
+        }
+      ]
     },
     {
       "number": "2",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att huvudregeln för avräkningsordningen ska ändras enligt utredningens förslag och tillkännager detta för regeringen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2024/25:CU5"
+      "report": "2024/25:CU5",
+      "points": [
+        {
+          "punkt": 3,
+          "proposed": "avslag"
+        }
+      ]
     }
   ]
 }

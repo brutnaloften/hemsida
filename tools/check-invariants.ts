@@ -25,7 +25,7 @@ import {
 import { manifestoYear, RECORD_FILE } from './lib/match/record.ts';
 import { withdrawnPropsSchema } from './lib/withdrawn-props.ts';
 import { loadJson, writeJsonAtomic } from './lib/json.ts';
-import { decisionSchema, promiseSchema } from './lib/schema.ts';
+import { decisionSchema, motionSchema, promiseSchema } from './lib/schema.ts';
 import {
   applySfsPropCorrections,
   sfsPropCorrectionsSchema,
@@ -126,6 +126,16 @@ const decisions: DecisionData | undefined =
     ? { decisions: decisionFiles, promises: [...byTerm.values()].flat() }
     : undefined;
 
+/** The term's motion files, or undefined when it has none. */
+const motionsOf = (term: string) => {
+  const dir = resolve(root, 'src/data', term, 'motions');
+  if (!existsSync(dir)) return undefined;
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => motionSchema.parse(loadJson(resolve(dir, f))));
+};
+
 const inputs: InvariantInput[] = terms.map((term) => {
   const promises = byTerm.get(term)!;
 
@@ -155,6 +165,7 @@ const inputs: InvariantInput[] = terms.map((term) => {
     withdrawn,
     matching,
     decisions,
+    motions: motionsOf(term),
     ...(store && {
       sfs: { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
     }),

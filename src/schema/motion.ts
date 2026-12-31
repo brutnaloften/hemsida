@@ -14,6 +14,23 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD');
 /** The Riksdag's `subtyp`: `Partimotion` and `Kommittémotion`. */
 export const MOTION_KINDS = ['party', 'committee'] as const;
 
+/** A committee point that handles a yrkande, read from the betänkande's text. */
+export const yrkandePointSchema = z.strictObject({
+  punkt: z.number().int().positive(),
+  /** What the committee proposes for the yrkande in this point. */
+  proposed: z.enum(['bifall', 'delvis', 'avslag']),
+  /** Only part of the yrkande is handled here (`i denna del`). */
+  part: z.literal(true).optional(),
+  /**
+   * The vote option of this point's vote that was for the yrkande: `nej` when the counter-proposal
+   * is the reservation that supports it, `ja` when the committee supports it and the reservation
+   * voted against rejects it. Absent: the vote says nothing about the yrkande and is shown only as
+   * the vote on the point.
+   */
+  support: z.enum(['ja', 'nej']).optional(),
+});
+export type YrkandePoint = z.infer<typeof yrkandePointSchema>;
+
 export const yrkandeSchema = z.strictObject({
   /** The yrkande's number as the Riksdag writes it (`1` also for a motion with one, unnumbered). */
   number: z.string().min(1),
@@ -25,6 +42,10 @@ export const yrkandeSchema = z.strictObject({
   chamber: z.string().min(1).nullable(),
   /** The betänkande that handles it, `2023/24:MJU5`. */
   report: z.string().min(1).nullable(),
+  /** How many answers the Riksdag gave (`Avslag,Avslag`): the yrkande is split over points. */
+  split: z.number().int().min(2).optional(),
+  /** The points of `report` that handle it; absent when they cannot be told safely. */
+  points: z.array(yrkandePointSchema).min(1).optional(),
 });
 export type Yrkande = z.infer<typeof yrkandeSchema>;
 

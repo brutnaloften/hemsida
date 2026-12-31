@@ -42,14 +42,33 @@
       "text": "Riksdagen avslår proposition 2025/26:185 Tillfällig verkställighet av svenska fängelsestraff utomlands.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2025/26:JuU35"
+      "report": "2025/26:JuU35",
+      "points": [
+        {
+          "punkt": 1,
+          "proposed": "avslag",
+          "part": true
+        },
+        {
+          "punkt": 2,
+          "proposed": "avslag",
+          "part": true,
+          "support": "nej"
+        }
+      ]
     },
     {
       "number": "2",
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att den föreslagna lagen bör tidsbegränsas och utvärderas och tillkännager detta för regeringen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2025/26:JuU35"
+      "report": "2025/26:JuU35",
+      "points": [
+        {
+          "punkt": 3,
+          "proposed": "avslag"
+        }
+      ]
     }
   ]
 }

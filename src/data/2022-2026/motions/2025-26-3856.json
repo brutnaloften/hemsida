@@ -46,7 +46,30 @@
       "text": "Riksdagen ställer sig bakom det som anförs i motionen om att regeringen bör uppmärksamma och genomföra samtliga av Riksrevisionens rekommendationer i skrivelse 2025/26:56 Riksrevisionens rapport om statens arbete med att förbättra förutsättningarna för cykeltrafiken och tillkännager detta för regeringen.",
       "committee": "Avslag",
       "chamber": "Avslag",
-      "report": "2025/26:TU13"
+      "report": "2025/26:TU13",
+      "points": [
+        {
+          "punkt": 2,
+          "proposed": "avslag",
+          "part": true
+        },
+        {
+          "punkt": 5,
+          "proposed": "avslag",
+          "part": true,
+          "support": "nej"
+        },
+        {
+          "punkt": 7,
+          "proposed": "avslag",
+          "part": true
+        },
+        {
+          "punkt": 12,
+          "proposed": "avslag",
+          "part": true
+        }
+      ]
     }
   ]
 }

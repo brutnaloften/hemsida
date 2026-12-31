@@ -7,7 +7,7 @@
  * Pure logic; tools/check-invariants.ts loads the files and prints the report.
  */
 import { isRiksdagEvidence } from './schema.ts';
-import type { Decision, PromiseRecord } from './schema.ts';
+import type { Decision, Motion, PromiseRecord } from './schema.ts';
 import { termOfRm } from './decisions.ts';
 import { betRef } from './fill-votes.ts';
 import { partyChoice } from './votes.ts';
@@ -54,6 +54,8 @@ export interface InvariantInput {
   matching?: MatchingData;
   /** The committed decision files and the promises of all terms. */
   decisions?: DecisionData;
+  /** The term's committed motion files. */
+  motions?: readonly Motion[];
 }
 
 export interface DecisionData {
@@ -93,7 +95,8 @@ export type RuleId =
   | 'decision-missing'
   | 'decision-law-missing'
   | 'decision-vote-missing'
-  | 'decision-votes-disagree';
+  | 'decision-votes-disagree'
+  | 'motion-yrkanden-unmatched';
 
 type Draft = Pick<Finding, 'ids' | 'reason' | 'pairs'>;
 
@@ -495,6 +498,43 @@ function decisionVotesDisagree({ term, promises, decisions }: InvariantInput): R
   return found('decision-votes-disagree', term, drafts);
 }
 
+/**
+ * Share of a riksmöte's answered yrkanden that have their points (99 % and more in 2022-2026 when
+ * the matching was written): below it, the text of the betänkanden has likely changed form.
+ */
+export const MATCHED_YRKANDEN_FLOOR = 0.95;
+/** A riksmöte with fewer answered yrkanden says nothing about the share. */
+const MATCHED_YRKANDEN_MIN = 100;
+
+/** Motion yrkanden that could not be tied to a committee point, per riksmöte of the report. */
+function motionYrkandenUnmatched({ term, motions }: InvariantInput): RuleResult {
+  if (!motions) return { findings: [], skipped: 'no motion files' };
+  const years = new Map<string, { answered: number; missed: Map<string, number> }>();
+  for (const y of motions.flatMap((m) => m.yrkanden)) {
+    if (y.chamber === null || !y.report) continue;
+    const rm = y.report.split(':')[0]!;
+    let year = years.get(rm);
+    if (!year) years.set(rm, (year = { answered: 0, missed: new Map() }));
+    year.answered++;
+    if (!y.points) year.missed.set(y.report, (year.missed.get(y.report) ?? 0) + 1);
+  }
+  const drafts: Draft[] = [];
+  for (const [rm, { answered, missed }] of years) {
+    const unmatched = [...missed.values()].reduce((a, b) => a + b, 0);
+    const share = (answered - unmatched) / answered;
+    if (answered < MATCHED_YRKANDEN_MIN || share >= MATCHED_YRKANDEN_FLOOR) continue;
+    const worst = [...missed].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    drafts.push({
+      ids: [rm],
+      reason:
+        `${answered - unmatched} of ${answered} answered yrkanden have a point ` +
+        `(${(100 * share).toFixed(1)} %, under ${100 * MATCHED_YRKANDEN_FLOOR} %); unmatched in ` +
+        listed(worst.map(([report, n]) => `${report} (${n})`)),
+    });
+  }
+  return found('motion-yrkanden-unmatched', term, drafts);
+}
+
 export const RULES: readonly Rule[] = [
   {
     id: 'stuck-in-progress',
@@ -538,6 +578,11 @@ export const RULES: readonly Rule[] = [
     id: 'decision-votes-disagree',
     title: "Evidence votes that differ from the decision file's",
     run: decisionVotesDisagree,
+  },
+  {
+    id: 'motion-yrkanden-unmatched',
+    title: 'Fewer motion yrkanden matched to a point than usual',
+    run: motionYrkandenUnmatched,
   },
 ];
 

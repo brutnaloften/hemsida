@@ -10,14 +10,27 @@
  * motions answered by a decision on or after D (evidence motions are always considered).
  * `--dry-run` lists (to count the selection) but fetches no motion and writes no data file.
  * It never deletes a data file.
+ *
+ * Afterwards every motion file of the terms gets the points that handle its yrkanden, from the
+ * decision files and the betänkandenas cached text in <out-dir>/riksdag-text (lib/motion-points.ts);
+ * a yrkande whose text is not cached keeps what the file says. `--match-only` does just that step,
+ * with no network.
  */
-import { appendFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { format } from 'oxfmt';
 import { decisionId, termOfRm } from './lib/decisions.ts';
 import { loadJson, writeFileAtomic } from './lib/json.ts';
+import { matchMotion, parseReportText, type Report } from './lib/motion-points.ts';
 import {
   isPending,
   lostMotionContent,
@@ -38,12 +51,14 @@ const { values } = parseArgs({
     term: { type: 'string', default: DEFAULT_TERMS },
     since: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
+    'match-only': { type: 'boolean', default: false },
     root: { type: 'string', default: resolve(dirname(fileURLToPath(import.meta.url)), '..') },
     'out-dir': { type: 'string' },
   },
 });
 const root = resolve(values.root!);
-const cacheDir = resolve(values['out-dir'] ?? resolve(root, 'tools/out'), 'motions');
+const outDir = resolve(values['out-dir'] ?? resolve(root, 'tools/out'));
+const cacheDir = resolve(outDir, 'motions');
 const terms = new Set(values.term!.split(',').map((t) => t.trim()));
 for (const t of terms) {
   if (!/^\d{4}-\d{4}$/.test(t)) throw new Error(`--term: "${t}" is not YYYY-YYYY`);
@@ -69,8 +84,9 @@ function dataFiles(name: string, only?: ReadonlySet<string>): unknown[] {
 }
 
 // Every term's promises: an older term's promise can cite a motion of a later one.
+const decisions = dataFiles('decisions').map((d) => decisionSchema.parse(d));
 const { candidates, outsideTerms } = selectCandidates(
-  dataFiles('decisions').map((d) => decisionSchema.parse(d)),
+  decisions,
   dataFiles('promises').map((p) => promiseSchema.parse(p)),
   terms,
 );
@@ -116,7 +132,7 @@ async function subtypes(rm: string, wanted: string[]): Promise<Record<string, st
 }
 
 const listed = new Map<string, string>();
-for (const rm of [...new Set(unknown.map((c) => c.rm))].sort()) {
+for (const rm of values['match-only'] ? [] : [...new Set(unknown.map((c) => c.rm))].sort()) {
   const wanted = unknown.filter((c) => c.rm === rm).map((c) => c.dok_id);
   for (const [id, subtyp] of Object.entries(await subtypes(rm, wanted))) listed.set(id, subtyp);
 }
@@ -132,16 +148,18 @@ const pending = withFile.filter((c) => isPending(existingMotion(c)!, today));
 const cached = withFile.filter((c) => !pending.includes(c) && existsSync(cachePath(c.dok_id)));
 const todo = [...selected, ...pending, ...cached];
 
-console.log(`candidates: ${candidates.length} (evidence or answered in a point with a vote)`);
-console.log(`selected: ${selected.length} new party or committee motions`);
-console.log(`already in git: ${withFile.length}, of which awaiting an answer: ${pending.length}`);
-console.log(`not a party or committee motion: ${unknown.length - selected.length}`);
-for (const c of individual) {
-  console.log(`evidence motion without a page: ${c.designation} (${c.dok_id})`);
-}
-for (const m of outsideTerms) console.log(`outside the terms, no page: ${m}`);
-if (notListed.length > 0) {
-  console.log(`not in dokumentlista: ${notListed.map((c) => c.designation).join(', ')}`);
+if (!values['match-only']) {
+  console.log(`candidates: ${candidates.length} (evidence or answered in a point with a vote)`);
+  console.log(`selected: ${selected.length} new party or committee motions`);
+  console.log(`already in git: ${withFile.length}, of which awaiting an answer: ${pending.length}`);
+  console.log(`not a party or committee motion: ${unknown.length - selected.length}`);
+  for (const c of individual) {
+    console.log(`evidence motion without a page: ${c.designation} (${c.dok_id})`);
+  }
+  for (const m of outsideTerms) console.log(`outside the terms, no page: ${m}`);
+  if (notListed.length > 0) {
+    console.log(`not in dokumentlista: ${notListed.map((c) => c.designation).join(', ')}`);
+  }
 }
 
 // --- fetch and write ----------------------------------------------------------------------------
@@ -157,11 +175,34 @@ async function fetchStatus(dokId: string): Promise<unknown> {
   return json;
 }
 
+function withPointsOf(motion: Motion, before: Motion | undefined): Motion {
+  return {
+    ...motion,
+    yrkanden: motion.yrkanden.map((y) => {
+      const points = before?.yrkanden.find(
+        (o) => o.number === y.number && o.report === y.report,
+      )?.points;
+      return points ? { ...y, points } : y;
+    }),
+  };
+}
+
+/** Formatted by oxfmt itself, so that `fmt:check` accepts what is written. */
+async function writeMotion(path: string, motion: Motion): Promise<void> {
+  const out = await format(
+    `${motion.id}.json`,
+    JSON.stringify(motionSchema.parse(motion), null, 2) + '\n',
+  );
+  if (out.errors.length > 0) throw new Error(`oxfmt: ${out.errors[0]!.message}`);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileAtomic(path, out.code);
+}
+
 const written: string[] = [];
 const kept: string[] = [];
 const errors: string[] = [];
 let unchanged = 0;
-if (!values['dry-run']) {
+if (!values['dry-run'] && !values['match-only']) {
   for (const [i, c] of todo.entries()) {
     if (i > 0 && i % 100 === 0) console.log(`${i}/${todo.length}`);
     try {
@@ -186,20 +227,77 @@ if (!values['dry-run']) {
       if (resolve(root, 'src/data', motion.term, 'motions', `${motion.id}.json`) !== path) {
         throw new Error(`the document is ${motion.rm}:${motion.number}`);
       }
-      // Formatted by oxfmt itself, so that `fmt:check` accepts what is written.
-      const out = await format(`${motion.id}.json`, JSON.stringify(motion, null, 2) + '\n');
-      if (out.errors.length > 0) throw new Error(`oxfmt: ${out.errors[0]!.message}`);
+      // The points are read again below; until then the file keeps the ones it has.
+      motion = withPointsOf(motion, before);
       if (before && JSON.stringify(before) === JSON.stringify(motion)) {
         unchanged++;
         continue;
       }
-      mkdirSync(dirname(path), { recursive: true });
-      writeFileAtomic(path, out.code);
+      await writeMotion(path, motion);
       written.push(`${motion.term}/${motion.id}`);
     } catch (err) {
       errors.push(`${c.designation}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
+}
+
+// --- which points handle each yrkande -----------------------------------------------------------
+
+const byReport = new Map(decisions.map((d) => [`${d.rm}:${d.beteckning}`, d]));
+const texts = new Map<string, Report | undefined>();
+const uncached = new Set<string>();
+
+function report(designation: string): Report | null | undefined {
+  const decision = byReport.get(designation);
+  if (!decision) return null;
+  if (!texts.has(designation)) {
+    const path = resolve(outDir, 'riksdag-text', `${decision.dok_id}.xml`);
+    const text = existsSync(path) ? parseReportText(readFileSync(path, 'utf8')) : undefined;
+    // A copy cached before the decision lacks its points: the same as no copy.
+    const punkter = new Set(text?.points.map((p) => p.punkt));
+    const found =
+      text && decision.points.every((p) => punkter.has(p.punkt)) ? { decision, text } : undefined;
+    if (!found) uncached.add(designation);
+    texts.set(designation, found);
+  }
+  return texts.get(designation);
+}
+
+let matched = 0;
+let answered = 0;
+let supported = 0;
+let rematched = 0;
+for (const term of terms) {
+  const dir = resolve(root, 'src/data', term, 'motions');
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()) {
+    const path = resolve(dir, f);
+    const before = motionSchema.parse(loadJson(path));
+    const after = matchMotion(before, report);
+    for (const y of after.yrkanden) {
+      if (y.chamber === null) continue;
+      answered++;
+      if (y.points) matched++;
+      if (y.points?.some((p) => p.support)) supported++;
+    }
+    if (JSON.stringify(before) === JSON.stringify(after)) continue;
+    rematched++;
+    if (!values['dry-run']) await writeMotion(path, after);
+  }
+}
+const share = answered > 0 ? ((100 * matched) / answered).toFixed(1) : '-';
+console.log(
+  `${rematched} motion files with new points${values['dry-run'] ? ' (not written)' : ''}`,
+);
+console.log(`yrkanden matched to a point: ${matched} of ${answered} answered (${share} %)`);
+console.log(`of which with a vote about the yrkande: ${supported}`);
+if (uncached.size > 0) {
+  console.log(
+    `betänkanden without a current cached text, points kept as they were: ${uncached.size}: ` +
+      [...uncached].sort().join(' '),
+  );
 }
 
 console.log(`${written.length} files written, ${unchanged} unchanged`);
