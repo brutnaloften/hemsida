@@ -187,11 +187,46 @@ export function isAbandonedUndecidedBet(datum: string, now: Date = new Date()): 
   return ageMs > MAX_UNDECIDED_BET_AGE_DAYS * 24 * 60 * 60 * 1000;
 }
 
-/** `tools/fetch-riksdag-text.ts`'s `refetchIf`: still undecided and not yet given up on. */
+/** How long after its decision a betänkande is refetched while the source is still filling it in. */
+export const INCOMPLETE_DECIDED_BET_DAYS = 30;
+
+/**
+ * Whether a decided betänkande's XML lacks something the Riksdag publishes after the decision: its
+ * own summary (`notis`), or the vote table of a point that names a `votering_id`.
+ */
+export function isIncompleteDecidedBet(xml: string): boolean {
+  if (!isBetDecided(xml)) return false;
+  const hasNotis = xml
+    .split('<uppgift>')
+    .slice(1)
+    .some((block) => {
+      const body = block.split('</uppgift>')[0] ?? '';
+      return body.includes('<kod>notis</kod>') && /<text>\s*[^<\s]/.test(body);
+    });
+  if (!hasNotis) return true;
+  return xml
+    .split('<utskottsforslag>')
+    .slice(1)
+    .some((block) => {
+      const body = block.split('</utskottsforslag>')[0] ?? '';
+      // Point 0 is a procedural yrkande, which `parseDecision` skips.
+      if (Number(body.match(/<punkt>([^<]*)<\/punkt>/)?.[1]) === 0) return false;
+      if (!/<votering_id>[^<\s]/.test(body)) return false;
+      return !/<votering_sammanfattning_html>[\s\S]*?(?:&lt;|<)table/.test(body);
+    });
+}
+
+/**
+ * `tools/fetch-riksdag-text.ts`'s `refetchIf`: still undecided and not yet given up on, or decided
+ * less than `INCOMPLETE_DECIDED_BET_DAYS` ago with its summary or a vote table still missing.
+ */
 export function shouldRefetchBet(
   cachedXml: string,
   datum: string,
   now: Date = new Date(),
 ): boolean {
-  return isUndecidedBet(cachedXml) && !isAbandonedUndecidedBet(datum, now);
+  if (isUndecidedBet(cachedXml)) return !isAbandonedUndecidedBet(datum, now);
+  if (!isIncompleteDecidedBet(cachedXml)) return false;
+  const decided = new Date(betDecisionDate(cachedXml) ?? datum).getTime();
+  return now.getTime() - decided < INCOMPLETE_DECIDED_BET_DAYS * 24 * 60 * 60 * 1000;
 }

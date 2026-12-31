@@ -232,7 +232,8 @@ function parsePoint(
   const against = partyList(field(block, 'motforslag_partier'));
   const votes = (tables ?? []).map((t) => voteOfTable(t, against, where));
   const vote = votes.find((v) => v.about === 'decision') ?? votes[0];
-  const id = field(block, 'votering_id');
+  // The API writes some ids in upper case.
+  const id = field(block, 'votering_id').toLowerCase();
   const type = field(block, 'beslutstyp').toLowerCase();
   const method: DecisionPoint['method'] =
     vote || type === 'röstning' ? 'vote' : type === 'acklamation' ? 'acclamation' : 'unknown';
@@ -358,10 +359,59 @@ export function sfsTermsFor(term: string): string[] {
   return start > 2018 ? [`${start - 4}-${start}`, term] : [term];
 }
 
-/** `found` plus the laws of `existing` that `found` lacks: for when an SFS store is missing. */
+/**
+ * `found` plus the laws of `existing` that `found` lacks, and the known in-force date of a law that
+ * `found` has none for: for when the SFS store is missing or knows less than the file.
+ */
 export function keepLaws(found: DecisionLaw[], existing: DecisionLaw[]): DecisionLaw[] {
+  const old = new Map(existing.map((l) => [l.sfs, l]));
   const have = new Set(found.map((l) => l.sfs));
-  return sortLaws([...found, ...existing.filter((l) => !have.has(l.sfs))]);
+  return sortLaws([
+    ...found.map((l) => ({ ...l, in_force: l.in_force ?? old.get(l.sfs)?.in_force ?? null })),
+    ...existing.filter((l) => !have.has(l.sfs)),
+  ]);
+}
+
+/**
+ * What `next` says less about than `prev` (laws apart, see `keepLaws`): empty when nothing is
+ * lost. A decided betänkande never shrinks, so anything here comes from an incomplete document.
+ */
+export function lostContent(next: Decision, prev: Decision): string[] {
+  const lost: string[] = [];
+  for (const key of ['summary', 'proposals', 'points', 'motions'] as const) {
+    if (next[key].length < prev[key].length) {
+      lost.push(`${key} ${prev[key].length} -> ${next[key].length}`);
+    }
+  }
+  const after = new Map(next.points.map((p) => [p.punkt, p]));
+  for (const before of prev.points) {
+    const point = after.get(before.punkt);
+    if (before.vote && !point?.vote) lost.push(`the vote of point ${before.punkt}`);
+    if (before.winner !== 'unknown' && point?.winner === 'unknown') {
+      lost.push(`the winner of point ${before.punkt}`);
+    }
+  }
+  if (prev.main_point !== null && next.main_point === null) lost.push('the main point');
+  if (prev.outcome !== 'other' && next.outcome === 'other') lost.push(`outcome ${prev.outcome}`);
+  return lost;
+}
+
+/**
+ * `build-decisions --keep-published`: `found`, or all of `existing` when `found` would lose anything
+ * of it (`lost`), so that two parses are never mixed. Laws are merged either way.
+ */
+export function keepPublished(
+  found: Decision,
+  existing: Decision,
+): { decision: Decision; lost: string[] } {
+  const lost = lostContent(found, existing);
+  return {
+    decision: {
+      ...(lost.length > 0 ? existing : found),
+      laws: keepLaws(found.laws, existing.laws),
+    },
+    lost,
+  };
 }
 
 // --- entry point --------------------------------------------------------------------------------

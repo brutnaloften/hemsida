@@ -9,8 +9,8 @@ import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
 // ---- staging guard (the single most important correctness property of this pipeline) -----------
 
 /**
- * The ONLY paths this pipeline may ever stage or commit: one promise file per term, or the shared
- * freshness manifest. Everything else this run touches — `riksdag-candidates/`, `tools/out/` (score
+ * The ONLY paths this pipeline may ever stage or commit: promise files, decision files, the shared
+ * freshness manifest and a few per-term bookkeeping files. Everything else this run touches — `riksdag-candidates/`, `tools/out/` (score
  * runs, link runs, sfs-judge runs, the generated configs, caches) — is local/ephemeral working state
  * that must never reach git, even by accident. An allow-list (rather than a deny-list of
  * `riksdag-candidates/`/`tools/out/`) is deliberate: a NEW kind of run output the pipeline starts
@@ -20,6 +20,8 @@ import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
 const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/\d{4}-\d{4}\/promises\/[^/]+\.json$/,
   /^src\/data\/freshness\.json$/,
+  // hemsida-5l60.6: the facts files tools/build-decisions.ts writes, `<rm>-<beteckning>.json`.
+  /^src\/data\/\d{4}-\d{4}\/decisions\/\d{4}-\d{2}-[a-z0-9-]+\.json$/,
   // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
   // itself reports (`--skipped-out`), one per term — see "write-reasoning stragglers" below.
   /^src\/data\/\d{4}-\d{4}\/reasoning-pending\.json$/,
@@ -38,14 +40,13 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/\d{4}-\d{4}\/sfs-considered-laws\.json$/,
 ];
 
-/** The subset of `paths` that is NOT one of the two allowed shapes above. */
+/** The subset of `paths` that matches none of the allowed patterns above. */
 export function disallowedStagingPaths(paths: readonly string[]): string[] {
   return paths.filter((p) => !ALLOWED_STAGING_PATTERNS.some((re) => re.test(p)));
 }
 
 /**
- * Throws, naming every offending path, unless every path is a promise file
- * (`src/data/<term>/promises/<id>.json`) or `src/data/freshness.json`. Call this AFTER reverting
+ * Throws, naming every offending path, unless every path is in `ALLOWED_STAGING_PATTERNS`. Call this AFTER reverting
  * `riksdag-candidates/` on disk (`git checkout --`) and BEFORE `git add`, on the full changed-path
  * list — not just the ones the pipeline meant to add — so a bug upstream that also dirtied
  * `tools/out/` or a candidates file can never be committed by this pipeline.
@@ -54,8 +55,8 @@ export function assertStagingGuard(paths: readonly string[]): void {
   const bad = disallowedStagingPaths(paths);
   if (bad.length > 0) {
     throw new Error(
-      `riksdag-incremental: staging guard refused ${bad.length} path(s) outside the allowed ` +
-        `promise files and freshness.json — candidates and tools/out/ run output must never be ` +
+      `riksdag-incremental: staging guard refused ${bad.length} path(s) outside the allow-list ` +
+        `(ALLOWED_STAGING_PATTERNS) — candidates and tools/out/ run output must never be ` +
         `committed: ${bad.join(', ')}`,
     );
   }
@@ -241,6 +242,20 @@ export const PROGRESS_STEP = 'write-progress';
 /** Step name of the stale-analysis rewrite (`write-analysis.ts --stale-only`, its own cap). */
 export const ANALYSIS_STEP = 'rewrite-analysis';
 
+/** Step name of the decision files (`tools/build-decisions.ts`, hemsida-5l60.6). */
+export const DECISIONS_STEP = 'build-decisions';
+
+/**
+ * The term that ended most recently on `today` (`YYYY-MM-DD`). Its decisions still get laws after it
+ * ends, so the pipeline keeps refreshing its decision files. Terms begin 1 September 2018 + 4n.
+ */
+export function lastEndedTerm(today: string): string {
+  const year = Number(today.slice(0, 4));
+  let start = 2018 + 4 * Math.floor((year - 2018) / 4);
+  if (today < `${start}-09-01`) start -= 4;
+  return `${start - 4}-${start}`;
+}
+
 /**
  * Steps that write text about promises this run already changed and have nothing to do with which
  * documents the scored window covered, so their ending capped or incomplete never holds the
@@ -249,6 +264,7 @@ export const ANALYSIS_STEP = 'rewrite-analysis';
  */
 const OUTSIDE_WINDOW_STEPS: ReadonlySet<string> = new Set([
   'write-reasoning',
+  DECISIONS_STEP,
   PROGRESS_STEP,
   ANALYSIS_STEP,
 ]);
@@ -358,7 +374,7 @@ export interface PrBodyInput {
 }
 
 /**
- * Whether this run is worth a PR: a promise file changed, OR the freshness watermark's
+ * Whether this run is worth a PR: a promise file or a decision file changed, OR the freshness watermark's
  * `latestPeriod` itself advanced (not just `fetchedAt`). Either alone is enough — a promise change
  * always matters regardless of the watermark, and a watermark advance with zero promise changes
  * still has to be committed, or the window this pipeline scores from next time never grows and the
@@ -368,9 +384,10 @@ export interface PrBodyInput {
  */
 export function shouldOpenPr(opts: {
   promiseChanged: boolean;
+  decisionsChanged: boolean;
   watermarkAdvanced: boolean;
 }): boolean {
-  return opts.promiseChanged || opts.watermarkAdvanced;
+  return opts.promiseChanged || opts.decisionsChanged || opts.watermarkAdvanced;
 }
 
 // hemsida-4np.6: `buildPrTitle`/`buildPrBody` below build this pipeline's PR title/body from its
@@ -383,6 +400,16 @@ export function shouldOpenPr(opts: {
 // specific to its own run.
 export function buildPrTitle(input: { windowStart: string; windowEnd: string }): string {
   return `feat(data): Riksdag incremental run ${input.windowStart}..${input.windowEnd}`;
+}
+
+/** Decision files are counted, not listed: one run can write more than a PR body holds. */
+function changedFilesText(paths: readonly string[]): string {
+  const isDecision = (p: string) => p.includes('/decisions/');
+  const decisions = paths.filter(isDecision).length;
+  return [
+    ...paths.filter((p) => !isDecision(p)),
+    ...(decisions > 0 ? [`${decisions} decision file(s)`] : []),
+  ].join(', ');
 }
 
 /**
@@ -412,7 +439,7 @@ export function buildPrBody(input: PrBodyInput): string {
       input.spend.map((s) => `- ${s.step}: $${s.cost_usd.toFixed(4)}`).join('\n') +
       `\n- Total: $${totalSpend.toFixed(4)} of a $${input.capUsd.toFixed(2)} cap`,
     '',
-    `Changed files: ${input.changedPaths.join(', ')}`,
+    `Changed files: ${changedFilesText(input.changedPaths)}`,
     '',
     // hemsida-hmf2: this run is PARTIAL — one or more billed steps hit the cost cap or a transient
     // error before judging/writing everything they could have. What they DID finish is in this PR;
@@ -581,6 +608,12 @@ function committedFollowUp(step: string, status: string): string {
       : step === ANALYSIS_STEP
         ? 'Its own cap is vars.ANALYSIS_MAX_COST_USD (or the analysis_max_cost_usd input). '
         : 'Raise vars.JUDGE_MAX_COST_USD (or the max_cost_usd input) to give it more. ';
+  if (step === DECISIONS_STEP) {
+    return (
+      'This step does not hold the freshness watermark back; the next run builds the decision ' +
+      'files again. See the step log for what failed.'
+    );
+  }
   if (step === 'write-reasoning') {
     return (
       cap +

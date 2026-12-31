@@ -7,6 +7,11 @@ name: Riksdag incremental pipeline
 # full step list and the staging guard that keeps `riksdag-candidates/` and `tools/out/` run output
 # out of every commit this workflow makes.
 #
+# The run also writes the decision files (src/data/<term>/decisions/, no model, no cost) for its own
+# term and for the term that ended last, whose decisions still get laws (step 9c). The ended term's
+# refresh has its own 20-minute limit; its first runs on a cold tools/out/sfsr-cache may hit it,
+# keep what they fetched in the recovery cache below, and report `build-decisions` as incomplete.
+#
 # Runs on a weekly `schedule` (Monday 05:17 UTC -- off the hour, less likely to be delayed/dropped
 # under GitHub's scheduled-workflow load than a top-of-hour cron -- hemsida-fzi.2) for the current open term
 # (2026-2030, below), plus `workflow_dispatch` for a manual run or to target a different term. The

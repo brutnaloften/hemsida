@@ -14,6 +14,8 @@ import {
   githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
+  lastEndedTerm,
+  DECISIONS_STEP,
   newlyIssuedLaws,
   advanceConsideredLaws,
   consideredLawsPath,
@@ -252,16 +254,30 @@ describe('shouldOpenPr', () => {
   // dropping PR #311's "or the watermark advanced" half of the gate — which would leave the scored
   // window growing forever on any run that found nothing to judge.
   it('opens a PR when a promise changed, regardless of the watermark', () => {
-    expect(shouldOpenPr({ promiseChanged: true, watermarkAdvanced: false })).toBe(true);
-    expect(shouldOpenPr({ promiseChanged: true, watermarkAdvanced: true })).toBe(true);
+    expect(
+      shouldOpenPr({ promiseChanged: true, decisionsChanged: false, watermarkAdvanced: false }),
+    ).toBe(true);
+    expect(
+      shouldOpenPr({ promiseChanged: true, decisionsChanged: false, watermarkAdvanced: true }),
+    ).toBe(true);
   });
 
   it('opens a PR when the watermark advanced, even with zero promise changes', () => {
-    expect(shouldOpenPr({ promiseChanged: false, watermarkAdvanced: true })).toBe(true);
+    expect(
+      shouldOpenPr({ promiseChanged: false, decisionsChanged: false, watermarkAdvanced: true }),
+    ).toBe(true);
+  });
+
+  it('opens a PR when only decision files changed', () => {
+    expect(
+      shouldOpenPr({ promiseChanged: false, decisionsChanged: true, watermarkAdvanced: false }),
+    ).toBe(true);
   });
 
   it('opens no PR when neither happened (a fetchedAt-only bump is never worth one)', () => {
-    expect(shouldOpenPr({ promiseChanged: false, watermarkAdvanced: false })).toBe(false);
+    expect(
+      shouldOpenPr({ promiseChanged: false, decisionsChanged: false, watermarkAdvanced: false }),
+    ).toBe(false);
   });
 });
 
@@ -672,5 +688,41 @@ describe('resolveRetryMode', () => {
     const r = resolveRetryMode('ON');
     expect(r.mode).toBe('off');
     expect(r.warning).toContain('"ON"');
+  });
+});
+
+describe('decision files', () => {
+  it('may be staged, and nothing else under a decisions directory', () => {
+    expect(disallowedStagingPaths(['src/data/2022-2026/decisions/2023-24-ufou1.json'])).toEqual([]);
+    const bad = [
+      'src/data/2022-2026/decisions/notes.json',
+      'src/data/2022-2026/decisions/x/2023-24-mju5.json',
+      'src/data/2022-2026/decision-texts/2023-24-mju5.json',
+      'src/data/2022-2026/motions/2023-24-1.json',
+    ];
+    expect(disallowedStagingPaths(bad)).toEqual(bad);
+  });
+
+  it('finds the term that ended last', () => {
+    expect(lastEndedTerm('2026-08-31')).toBe('2018-2022');
+    expect(lastEndedTerm('2026-09-01')).toBe('2022-2026');
+    expect(lastEndedTerm('2030-03-01')).toBe('2022-2026');
+    expect(lastEndedTerm('2030-09-01')).toBe('2026-2030');
+  });
+
+  it('a failed step does not hold the watermark back', () => {
+    const report: StepReport = {
+      step: DECISIONS_STEP,
+      run_name: 'r',
+      status: 'incomplete',
+      sent: 0,
+      cached: 0,
+      skipped: 1,
+      cost_usd: 0,
+    };
+    expect(shouldHoldBackWatermark([report])).toBe(false);
+    expect(
+      interruptedOutcome(DECISIONS_STEP, 'r', 'incomplete', { committed: true }).annotation,
+    ).toContain('builds the decision files again');
   });
 });

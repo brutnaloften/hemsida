@@ -30,12 +30,16 @@ import type { Finding } from './types.ts';
 import type { FileReviewResult, ReviewRunReport } from './report.ts';
 
 const PROMISE_PATH_RE = /^src\/data\/(\d{4}-\d{4})\/promises\/([^/]+)\.json$/;
+const DECISION_PATH_RE = /^src\/data\/\d{4}-\d{4}\/decisions\/[^/]+\.json$/;
 
 /** Every path the base/head diff touched, `git diff --name-only <base>...<head>` (the standard
  * three-dot "what did head add on top of base's merge base" diff a PR review wants, not a plain
  * two-dot diff of two arbitrary points). */
 export function diffPaths(root: string, baseRef: string, headRef: string): string[] {
-  return parseNameList(gitAt(root, 'diff', '--name-only', `${baseRef}...${headRef}`));
+  // --no-renames: a renamed file is a deletion plus a new file, and both must be listed.
+  return parseNameList(
+    gitAt(root, 'diff', '--name-only', '--no-renames', `${baseRef}...${headRef}`),
+  );
 }
 
 /** `git show <ref>:<path>`, or `undefined` when the path does not exist at that ref (a new file on
@@ -319,11 +323,25 @@ export async function prepareReviewFiles(opts: PrepareOptions): Promise<PrepareR
   return { headSha, changedPaths, promiseFiles, prFindings, terms };
 }
 
+/** The term of the first `riksdag-<term>` dataset that differs between two freshness manifests. */
+function changedFreshnessTerm(
+  base: string | undefined,
+  head: string | undefined,
+): string | undefined {
+  type Manifest = { datasets?: Record<string, unknown> } | undefined;
+  const before = (safeJsonParse(base) as Manifest)?.datasets ?? {};
+  const after = (safeJsonParse(head) as Manifest)?.datasets ?? {};
+  for (const [key, value] of Object.entries(after)) {
+    const term = /^riksdag-(\d{4}-\d{4})$/.exec(key)?.[1];
+    if (term && JSON.stringify(before[key]) !== JSON.stringify(value)) return term;
+  }
+  return undefined;
+}
+
 /**
- * The PR-level checks (hemsida-bss6.1's `runPrChecks`): every changed path must be a promise file,
- * `freshness.json` or `reasoning-pending.json` (`assertStagingGuard`'s own allow-list) — this is what
- * flags a non-allow-listed path, AND checks `freshness.json`/`reasoning-pending.json`'s own content
- * when either changed. `term` is the single term inferred/given for this run; when more than one term
+ * The PR-level checks (hemsida-bss6.1's `runPrChecks`): flags a path outside
+ * `assertStagingGuard`'s allow-list, AND checks the content of changed decision files,
+ * `freshness.json`, `reasoning-pending.json` and `sfs-considered-laws.json`. `term` is the single term inferred/given for this run; when more than one term
  * appears in `terms` and none was given explicitly, the freshness/reasoning-pending checks are
  * skipped for every term but the first (a PR touching more than one term's dataset in one run has
  * never happened in this pipeline; this is a defensive fallback, not an expected case).
@@ -336,18 +354,37 @@ export function runPrLevelChecks(
   terms: readonly string[],
   explicitTerm: string | undefined,
 ): Finding[] {
-  const term = explicitTerm ?? terms[0];
-  if (term === undefined) {
-    // No promise file changed and no explicit --term: still run the staging-guard/other-path check,
-    // just with no freshness/reasoning-pending content to validate.
-    return runPrChecks({ changedPaths, term: '' });
-  }
   const freshnessPath = 'src/data/freshness.json';
+  const decisions = changedPaths
+    .filter((path) => DECISION_PATH_RE.test(path))
+    .map((path) => ({
+      path,
+      base: showAt(root, baseRef, path),
+      head: showAt(root, headRef, path),
+    }));
+  // A run with no promise change (decision files, a quiet week) still names its term in the
+  // freshness dataset it moved or in a per-term file.
+  const term =
+    explicitTerm ??
+    terms[0] ??
+    changedPaths
+      .map((p) => /^src\/data\/(\d{4}-\d{4})\/(?:reasoning|sfs-considered)[^/]*$/.exec(p)?.[1])
+      .find((t) => t !== undefined) ??
+    (changedPaths.includes(freshnessPath)
+      ? changedFreshnessTerm(
+          showAt(root, baseRef, freshnessPath),
+          showAt(root, headRef, freshnessPath),
+        )
+      : undefined);
+  if (term === undefined) {
+    return runPrChecks({ changedPaths, term: '', decisions });
+  }
   const pendingPath = `src/data/${term}/reasoning-pending.json`;
   const ledgerPath = `src/data/${term}/sfs-considered-laws.json`;
   const input: PrCheckInput = {
     changedPaths,
     term,
+    decisions,
     freshness: changedPaths.includes(freshnessPath)
       ? {
           base: safeJsonParse(showAt(root, baseRef, freshnessPath)) ?? {},

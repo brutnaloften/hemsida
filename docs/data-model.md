@@ -531,14 +531,15 @@ A **decision** is a betänkande the chamber has decided: everything the Riksdag 
 `src/data/<term>/decisions/<id>.json` holds one decision each, written only by `tools/build-decisions.ts` (never by hand, never with model text). The files are formatted by oxfmt's own formatter, so a rerun on the same caches writes nothing.
 
 ```text
-node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check] [--dry-run] [--root <dir>] [--out-dir <dir>]
+node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check] [--dry-run] [--keep-published] [--root <dir>] [--out-dir <dir>]
 ```
 
 - It reads every store in `tools/out/riksdag-store` and parses the betänkanden of the requested terms (default `2022-2026,2026-2030`) from the cached XML in `tools/out/riksdag-text`; laws come from every store in `tools/out/sfs-store`. No network, no model. `--out-dir` points at another `tools/out`.
 - A betänkande without a recorded decision or without cached text is listed and gets no file. A file is never deleted.
 - When the SFS store of the decision's term or of the term before it is missing, the laws already in the file are kept.
+- `--keep-published` never removes a law or a law's in-force date, and keeps the rest of a file unchanged when the cached document would give less (`lostContent`). The weekly pipeline uses it (`docs/riksdag-linking.md`, step 9c).
 - `--check` writes nothing and exits 1 when a file differs from what the caches give. It does not report files the caches cannot rebuild.
-- `src/data/decisions.test.ts` validates every file and that the betänkanden cited as evidence have one.
+- `src/data/decisions.test.ts` validates every file and that every betänkande of a closed riksmöte cited as evidence has one.
 
 ## Edge cases
 

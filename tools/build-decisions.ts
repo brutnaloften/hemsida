@@ -2,11 +2,13 @@
  * Write one facts file per decided betänkande to src/data/<term>/decisions/<id>.json
  * (docs/data-model.md, "Decisions").
  *   node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check] [--dry-run]
- *     [--root <dir>] [--out-dir <dir>]
+ *     [--keep-published] [--root <dir>] [--out-dir <dir>]
  * Offline, no model. Reads every store in <out-dir>/riksdag-store, the cached XML in
  * <out-dir>/riksdag-text and the laws of every store in <out-dir>/sfs-store (<out-dir> defaults to
  * <root>/tools/out). It never deletes a file, and it keeps a file's laws when an SFS store that
- * could hold them is missing. `--check` writes nothing and exits 1 when a file differs from what
+ * could hold them is missing. `--keep-published` (the CI pipeline) also never removes a law, and
+ * keeps the rest of a file as it is when the cached document would give less (`lostContent`).
+ * `--check` writes nothing and exits 1 when a file differs from what
  * the caches give; a betänkande the caches cannot read is reported, not counted as a difference.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -14,7 +16,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { format } from 'oxfmt';
-import { keepLaws, parseDecision, sfsTermsFor, termOfRm } from './lib/decisions.ts';
+import { keepLaws, keepPublished, parseDecision, sfsTermsFor, termOfRm } from './lib/decisions.ts';
 import { loadJson, writeFileAtomic } from './lib/json.ts';
 import { loadStore } from './lib/riksdag-ingest.ts';
 import { decisionSchema, type Decision } from './lib/schema.ts';
@@ -28,6 +30,7 @@ const { values } = parseArgs({
     term: { type: 'string', default: DEFAULT_TERMS },
     check: { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
+    'keep-published': { type: 'boolean', default: false },
     root: { type: 'string', default: resolve(dirname(fileURLToPath(import.meta.url)), '..') },
     'out-dir': { type: 'string' },
   },
@@ -78,6 +81,7 @@ const unchanged: string[] = [];
 const undecided: string[] = [];
 const noText: string[] = [];
 const errors: string[] = [];
+const keptAsIs: string[] = [];
 const otherTerm = new Map<string, string[]>();
 const missingSfs = new Set<string>();
 const ids = new Map<string, string>(); // term/id -> dok_id
@@ -85,9 +89,8 @@ const ids = new Map<string, string>(); // term/id -> dok_id
 const decisionPath = (term: string, id: string) =>
   resolve(root, 'src/data', term, 'decisions', `${id}.json`);
 
-function existingLaws(path: string): Decision['laws'] {
-  if (!existsSync(path)) return [];
-  return decisionSchema.shape.laws.parse((loadJson(path) as Decision).laws);
+function existingDecision(path: string): Decision | undefined {
+  return existsSync(path) ? decisionSchema.parse(loadJson(path)) : undefined;
 }
 
 for (const [dokId, rm] of [...bets].sort(([a], [b]) => a.localeCompare(b))) {
@@ -102,7 +105,7 @@ for (const [dokId, rm] of [...bets].sort(([a], [b]) => a.localeCompare(b))) {
     continue;
   }
   try {
-    const decision = parseDecision(readFileSync(textPath, 'utf8'), lawList);
+    let decision = parseDecision(readFileSync(textPath, 'utf8'), lawList);
     if (!decision) {
       undecided.push(dokId);
       continue;
@@ -113,10 +116,14 @@ for (const [dokId, rm] of [...bets].sort(([a], [b]) => a.localeCompare(b))) {
     ids.set(key, dokId);
     const path = decisionPath(decision.term, decision.id);
     const missing = sfsTermsFor(decision.term).filter((t) => !sfsStores.has(t));
-    if (missing.length > 0) {
-      for (const t of missing) missingSfs.add(t);
-      decision.laws = keepLaws(decision.laws, existingLaws(path));
-    }
+    for (const t of missing) missingSfs.add(t);
+    const before =
+      missing.length > 0 || values['keep-published'] ? existingDecision(path) : undefined;
+    if (before && values['keep-published']) {
+      const kept = keepPublished(decision, before);
+      decision = kept.decision;
+      if (kept.lost.length > 0) keptAsIs.push(`${key}: ${kept.lost.join(', ')}`);
+    } else if (before) decision.laws = keepLaws(decision.laws, before.laws);
     // Formatted by oxfmt itself, so that `fmt:check` accepts what is written.
     const out = await format(`${decision.id}.json`, JSON.stringify(decision, null, 2) + '\n');
     if (out.errors.length > 0) throw new Error(`${dokId}: oxfmt: ${out.errors[0]!.message}`);
@@ -168,6 +175,7 @@ if (noText.length) console.log(`no cached text: ${noText.length} (${noText.join(
 for (const t of [...missingSfs].sort()) {
   console.log(`no SFS store for ${t}: laws already in the files are kept`);
 }
+for (const k of keptAsIs) console.log(`kept, the cached document has less: ${k}`);
 for (const e of errors) console.error(`error: ${e}`);
 const size = dataSize();
 console.log(`decision files: ${size.files}, ${(size.bytes / 1e6).toFixed(1)} MB`);

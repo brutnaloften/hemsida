@@ -15,7 +15,7 @@ import { reviewTotalsSchema, type ReviewTotals } from './report.ts';
 /** `merge`: the final round was clean, ready for the workflow to merge (hemsida-bss6.6's job).
  * `escalate`: some round's report tripped an escalation condition (design D-7); the workflow must
  * leave the PR open and surface it loudly, never merge. `nothing_to_do`: round 1 reviewed zero
- * promise files and found zero PR-level findings — nothing in this PR needed a data review at all
+ * promise files, changed no decision file and found zero PR-level findings — nothing in this PR needed a data review at all
  * (e.g. a run that only touched `freshness.json`), so there is nothing for the workflow to act on
  * either way; distinct from `merge` so a later report of "how many runs did this ever actually
  * review" is not inflated by these. */
