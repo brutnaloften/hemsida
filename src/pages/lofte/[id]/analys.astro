@@ -61,7 +61,7 @@ const crumbs = [
       ] as const)
     : []),
   [promise.title, promisePath(promise.id)] as const,
-  ['Analys', analysisPath(promise.id)] as const,
+  ['Djupare analys', analysisPath(promise.id)] as const,
 ];
 const description = truncate(
   current && analysis.meaning ? firstSentence(analysis.meaning.text) : promise.description,
@@ -108,7 +108,7 @@ const ai = sections.some((k) =>
       }
       {source?.kind === 'manifesto' && term && <span>Vallöfte {term.slice(0, 4)}</span>}
       <VerdictBadge verdict={promise.verdict.value} />
-      <span>Analys</span>
+      <span>Djupare analys</span>
     </div>
     <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
       {promise.title}
