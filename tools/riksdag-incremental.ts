@@ -87,7 +87,9 @@
  *  9c. (hemsida-5l60.6) Refresh the most recently ended term (its decisions still get laws):
  *      `ingest-riksdag --doktyp prop,bet`, `fetch-riksdag-text --types bet` and `ingest-sfs`, under
  *      one time limit (shorter when the run is already long), then `build-decisions.ts --keep-published` for that term and `--term`. No
- *      model, no cost. A failure is recorded as `incomplete` and never loses the run.
+ *      model, no cost. A failure is recorded as `incomplete` and never loses the run. Then
+ *      `refresh-repeals.ts` rereads the register pages of 400 of the base acts in the decision files of
+ *      all terms (1 request/s) and writes their repeal dates.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -227,6 +229,8 @@ const endedTerm = lastEndedTerm(today);
 const decisionTerms = [...new Set([endedTerm, term])].sort();
 /** All three network steps that refresh the ended term, together. */
 const ENDED_TERM_REFRESH_TIMEOUT_MS = 20 * 60 * 1000;
+/** 400 register pages at one a second, with room for slow answers. */
+const REPEAL_REFRESH_TIMEOUT_MS = 12 * 60 * 1000;
 /** The refresh never runs past this much of the whole run: the commit comes after it, inside the
  * workflow step's own 85-minute timeout. */
 const ENDED_TERM_REFRESH_END_MS = 75 * 60 * 1000;
@@ -1211,6 +1215,29 @@ try {
       '--keep-published',
     ]),
   );
+  // The repeal date of the acts in the decision files of every term (hemsida-5l60.13), a bounded
+  // number a run, longest unchecked first. It writes as it goes, so a cut-off run keeps its work.
+  if (!fake) {
+    attempt('refresh-repeals', () => {
+      const args = ['--root', root, '--cache', resolve(scoreOutDir, 'sfsr-cache')];
+      console.error(`$ node tools/refresh-repeals.ts ${args.join(' ')}`);
+      execFileSync(
+        'node',
+        ['--experimental-strip-types', resolve(scriptRoot, 'tools/refresh-repeals.ts'), ...args],
+        {
+          cwd: scriptRoot,
+          stdio: 'inherit',
+          timeout: Math.max(
+            1,
+            Math.min(
+              REPEAL_REFRESH_TIMEOUT_MS,
+              ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
+            ),
+          ),
+        },
+      );
+    });
+  }
   if (decisionFailures.length > 0) {
     stepReports.push(
       reportOf(DECISIONS_STEP, linkRunName, {

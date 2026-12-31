@@ -222,6 +222,25 @@ describe('report', () => {
   });
 });
 
+describe('decision-repeal-unsupported', () => {
+  const law = (over: Record<string, unknown> = {}) => ({
+    sfs: '2025:9',
+    base_sfs: '2000:1',
+    title: 'Lag',
+    in_force: '2025-01-01',
+    ...over,
+  });
+
+  it('flags decision files that disagree on the repeal of an act', () => {
+    const list = [
+      decision({ laws: [law({ repealed: '2026-01-01' })] }),
+      decision({ id: 'x', dok_id: 'B9', laws: [law()] }),
+    ];
+    expect(ids(withDecisions([], list), 'decision-repeal-unsupported')).toEqual(['sfs-2000-1']);
+    expect(ids(withDecisions([], [list[0]!]), 'decision-repeal-unsupported')).toEqual([]);
+  });
+});
+
 describe('motion-yrkanden-unmatched', () => {
   const motions = (matched: number, unmatched: number) =>
     [

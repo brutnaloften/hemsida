@@ -397,6 +397,29 @@ export function sfsTermsFor(term: string): string[] {
 }
 
 /**
+ * `found` with what only the file may know about its laws: the repeal date, which
+ * tools/refresh-repeals.ts reads fresh from the register while the SFS store can be built from
+ * cached pages (so the file's date wins), and an Omfattning the store lacks.
+ */
+export function carryRegisterFacts(found: DecisionLaw[], existing: DecisionLaw[]): DecisionLaw[] {
+  const old = new Map(existing.map((l) => [l.sfs, l]));
+  return found.map((l) => {
+    const before = old.get(l.sfs);
+    const omfattning = l.omfattning ?? before?.omfattning;
+    // The file's date and repealing act belong together.
+    const register = before?.repealed ? before : l;
+    const { repealed, repealed_by } = register;
+    const { repealed: _repealed, repealed_by: _by, ...law } = l;
+    return {
+      ...law,
+      ...(omfattning ? { omfattning } : {}),
+      ...(repealed ? { repealed } : {}),
+      ...(repealed_by ? { repealed_by } : {}),
+    };
+  });
+}
+
+/**
  * `found` plus the laws of `existing` that `found` lacks, and the known in-force date of a law that
  * `found` has none for: for when the SFS store is missing or knows less than the file.
  */
@@ -404,7 +427,10 @@ export function keepLaws(found: DecisionLaw[], existing: DecisionLaw[]): Decisio
   const old = new Map(existing.map((l) => [l.sfs, l]));
   const have = new Set(found.map((l) => l.sfs));
   return sortLaws([
-    ...found.map((l) => ({ ...l, in_force: l.in_force ?? old.get(l.sfs)?.in_force ?? null })),
+    ...carryRegisterFacts(found, existing).map((l) => ({
+      ...l,
+      in_force: l.in_force ?? old.get(l.sfs)?.in_force ?? null,
+    })),
     ...existing.filter((l) => !have.has(l.sfs)),
   ]);
 }
@@ -521,7 +547,15 @@ export function parseDecision(xml: string, laws: readonly SfsLaw[] = []): Decisi
       laws
         // A constitutional amendment's law cites both its betänkanden; the second one decided it.
         .filter((l) => l.bets.includes(designation) && !(firstReading && l.bets.length > 1))
-        .map((l) => ({ sfs: l.sfs, title: l.title, base_sfs: l.base_sfs, in_force: l.ikraft })),
+        .map((l) => ({
+          sfs: l.sfs,
+          title: l.title,
+          base_sfs: l.base_sfs,
+          in_force: l.ikraft,
+          ...(l.omfattning ? { omfattning: l.omfattning } : {}),
+          ...(l.repealed ? { repealed: l.repealed } : {}),
+          ...(l.repealed_by ? { repealed_by: l.repealed_by } : {}),
+        })),
     ),
     points: points.map((p) => p.point),
     ...(proposer ? { proposer } : {}),
