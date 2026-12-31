@@ -10,6 +10,7 @@ import {
   AI_TEXT_WARNING_ID,
   AI_WARNING_ID,
 } from '../components/ui/ai-tag';
+import { ANALYSIS_TAG_TEXT, ANALYSIS_TAG_TEXT_ID } from '../components/ui/analysis-tag';
 import { inPageHref } from '../lib/in-page-link';
 import { serializeJsonLd, type JsonLd } from '../lib/seo';
 import type { PageKind } from '../lib/terms';
@@ -44,11 +45,14 @@ interface Props {
   aiText?: boolean;
   /** Renders the popup for AI tags on swept verdicts (`<AiTag kind="reasoning" />`). */
   aiReasoning?: boolean;
+  /** Renders the popup for the Analys tag (`<AnalysisTag />`). */
+  analysisTag?: boolean;
 }
 
 const {
   aiText = false,
   aiReasoning = false,
+  analysisTag = false,
   canonical = new URL(Astro.url.pathname, Astro.site).href,
   feed,
   image,
@@ -170,6 +174,18 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
           class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
         >
           {AI_TEXT_WARNING}
+        </div>
+      )
+    }
+    {
+      analysisTag && (
+        <div
+          id={ANALYSIS_TAG_TEXT_ID}
+          role="tooltip"
+          hidden
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-analysis bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+        >
+          {ANALYSIS_TAG_TEXT}
         </div>
       )
     }

@@ -1,5 +1,6 @@
 ---
 import { AiTag } from '@/components/ui/ai-tag';
+import { AnalysisTag } from '@/components/ui/analysis-tag';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { VERDICT_LABELS, type PromiseRecord, type Source } from '@/schema/promise';
 import { partyName } from '@/lib/promise-labels';
@@ -23,12 +24,8 @@ const base = siteBase();
 
 <aside class="mt-4 border-2 border-analysis p-5" aria-labelledby="lovat-forut">
   <div class="flex flex-wrap items-center gap-3">
-    <span
-      class="border border-analysis bg-analysis-bg px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-analysis"
-    >
-      Analys
-    </span>
     <h2 id="lovat-forut" class="text-sm font-semibold uppercase tracking-wider">Lovat förut</h2>
+    <AnalysisTag />
     <AiTag kind="text" />
   </div>
   {
