@@ -161,6 +161,10 @@
     "label": "none",
     "reason": "Read in Prop. 2025/26:213: SFS 2026:950 changes 2 kap. 5 §, 4 kap. 4 c, 4 d and 10 §§ brottsbalken, the existing offences on marriage coercion and a new offence on travel for child marriage. It creates no offence of hedersbrott as such, which is what the promise asks for, so it is not delivery; the proposition stays as evidence of ongoing work. The judge called it partial at low confidence."
   },
+  "val2022-sd-sarskilt-hedersbrott::sfs-2026-952": {
+    "label": "none",
+    "reason": "Read in SFS 2026:952: 1 kap. 8 a § of lag 1904:26 s. 1 says which foreign marriages are not recognised in Sweden (kinship or other impediment, coercion, proxy). It is a rule of private international law that creates no offence, so no special honour crime. (hemsida-5l60.32)"
+  },
   "val2022-m-vistelseforbud-vald-nara-relation::sfs-2025-561": {
     "label": "partial",
     "reason": "Read in Prop. 2024/25:123: SFS 2025:561 amends the contact ban act with a presumption of an extended contact ban after serious crimes against a close person and wider prohibited areas. That is related protection for victims of partner violence but not a stay ban for the offender, so partial. Only the wording of the note is replaced.",
@@ -238,7 +242,7 @@
   },
   "val2022-sd-skarp-reglerna-om-tvangsgifte-manggifte-och-barngifte::sfs-2026-952": {
     "label": "full",
-    "reason": "Hand-added: SFS 2026:952 (amends lagen 1904:26 s. 1; in force 2026-07-02 per Prop. 2025/26:213 section 2.4) is not in the SFS store because the 1904 register page is not parsed. It removes the exception from the ban on recognising foreign child marriages, forced marriages and polygamous marriages (Prop. 2025/26:213 section 7), so it tightens the rules on all three."
+    "reason": "Hand-added: SFS 2026:952 (amends lagen 1904:26 s. 1; in force 2026-07-02 per Prop. 2025/26:213 section 2.4) reaches the SFS store through tools/sfs-supplements.json. It removes the exception from the ban on recognising foreign child marriages, forced marriages and polygamous marriages (Prop. 2025/26:213 section 7), so it tightens the rules on all three."
   },
   "val2022-sd-skarp-reglerna-om-tvangsgifte-manggifte-och-barngifte::sfs-2026-951": {
     "label": "partial",

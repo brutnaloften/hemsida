@@ -299,6 +299,17 @@ describe('an SFS number with a page', () => {
     expect(sfs).toBe('1904:26 s.1');
     expect(new URL(registerUrl(sfs!)).searchParams.get('bet')).toBe('1904:26 s.1');
   });
+
+  it('parses the register page of a paged base act', () => {
+    const page = parseRegisterPage(
+      `<div class="search-results-content"><div>SFS-nummer · 1904:26 s.1</div>
+      <span class="bold">Lag (1904:26 s.1) om vissa internationella rättsförhållanden</span></div>`,
+    );
+    expect(page.base).toMatchObject({
+      sfs: '1904:26 s.1',
+      title: 'Lag (1904:26 s.1) om vissa internationella rättsförhållanden',
+    });
+  });
 });
 
 describe('addSupplementLaws', () => {

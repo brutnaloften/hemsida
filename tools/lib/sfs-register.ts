@@ -227,7 +227,9 @@ export function parseRegisterPage(html: string): RegisterPage {
   const sfsMatch = new RegExp(`SFS-nummer\\s*·\\s*(${SFS_NUMBER})`).exec(
     clean(head.replace(/<[^>]+>/g, ' ')),
   );
-  const titleMatch = /<span class="bold">([^<]*\(\d{4}:\d+\)[^<]*)<\/span>/.exec(head);
+  const titleMatch = new RegExp(`<span class="bold">([^<]*\\(${SFS_NUMBER}\\)[^<]*)</span>`).exec(
+    head,
+  );
   if (!sfsMatch || !titleMatch) throw new Error('SFS register page without a base act header');
   const base = entry(sfsMatch[1]!, clean(titleMatch[1]!), head);
   const amendments: RegisterEntry[] = [];
