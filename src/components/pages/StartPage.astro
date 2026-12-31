@@ -18,14 +18,13 @@ import {
   buildStartModel,
   electionYear,
   formatDate,
-  mostLinkedDecisions,
+  latestDecisions,
   previousEndedTerm,
 } from '@/lib/start-page';
 import { AiTag } from '@/components/ui/ai-tag';
 import { DecisionRow } from '@/components/DecisionRow';
 import { getDecisionData } from '@/lib/decision-data';
 import { countRows } from '@/lib/decision-filter';
-import { LIST_TITLE, listCountSentence } from '@/lib/decision-text';
 
 interface Props {
   term: string;
@@ -50,7 +49,7 @@ const hasData = promises.length > 0;
 const recentChanges = buildRecentChanges(promises);
 const terms = await getTerms();
 const decisions = await getDecisionData(term);
-const topDecisions = mostLinkedDecisions(decisions.rows);
+const newDecisions = latestDecisions(decisions.rows);
 const decisionCounts = countRows(decisions.rows);
 const ended = isTermEnded(termRecord, terms);
 const previousTerm = ended ? undefined : previousEndedTerm(term, terms);
@@ -164,7 +163,7 @@ const keyList = [
   ) : (
   <section class="container mx-auto grid grid-cols-1 gap-6 px-4 py-10 md:px-6 md:grid-cols-2" aria-labelledby="regering-rubrik">
     <div class="border p-5">
-      <h2 id="regering-rubrik" class="font-serif text-xl font-semibold">Så styrdes landet {term}</h2>
+      <h2 id="regering-rubrik" class="font-serif text-xl font-semibold">{ended ? 'Så styrdes landet' : 'Så styrs landet'} {term}</h2>
       <dl class="mt-4 space-y-3">
         {
           model.roleGroups.map((g) => (
@@ -276,21 +275,32 @@ const keyList = [
     </div>
   </section>
 
-  <!-- Decisions that touch the most promises -->
-  {topDecisions.length > 0 && (
+  <!-- Recently changed -->
+  {recentChanges.length > 0 && (
+  <section class="container mx-auto px-4 pt-10 md:px-6" aria-labelledby="senaste-rubrik">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="senaste-rubrik" class="font-serif text-2xl font-semibold">Nyligen ändrat</h2>
+      <a href={path('senaste')} class="text-sm underline underline-offset-2">Se alla ändringar ({num(recentChanges.length)})</a>
+    </div>
+    <ul class="mt-4 space-y-3">
+      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} showDate />)}
+    </ul>
+  </section>
+  )}
+
+  <!-- Latest decisions -->
+  {newDecisions.length > 0 && (
   <section class="container mx-auto px-4 pt-10 md:px-6" aria-labelledby="beslut-rubrik">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="beslut-rubrik" class="font-serif text-2xl font-semibold">{LIST_TITLE}</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 id="beslut-rubrik" class="font-serif text-2xl font-semibold">Senaste besluten</h2>
+        <AiTag />
+      </div>
       <a href={path('beslut')} class="text-sm underline underline-offset-2">Se alla beslut ({num(decisionCounts.total)})</a>
     </div>
-    <p class="mt-3 flex flex-wrap items-center gap-2">
-      <span>{listCountSentence(decisionCounts)}</span>
-      <AiTag />
-    </p>
-    <h3 class="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Beslut som rör flest löften</h3>
-    <div class="mt-2" data-nosnippet>
+    <div class="mt-4" data-nosnippet>
       <ul class="divide-y border-y">
-        {topDecisions.map((r) => (
+        {newDecisions.map((r) => (
           <DecisionRow row={r} href={`${base}beslut/${r.id}/`} roles={decisions.roles} />
         ))}
       </ul>
@@ -347,18 +357,6 @@ const keyList = [
     }
   </section>
 
-  <!-- Recently changed -->
-  {recentChanges.length > 0 && (
-  <section class="container mx-auto px-4 pb-10 md:px-6" aria-labelledby="senaste-rubrik">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="senaste-rubrik" class="font-serif text-2xl font-semibold">Nyligen ändrat</h2>
-      <a href={path('senaste')} class="text-sm underline underline-offset-2">Se alla ändringar ({num(recentChanges.length)})</a>
-    </div>
-    <ul class="mt-4 space-y-3">
-      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} showDate />)}
-    </ul>
-  </section>
-  )}
   </>
   )}
 
