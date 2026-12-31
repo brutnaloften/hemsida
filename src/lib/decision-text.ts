@@ -437,3 +437,24 @@ export function promiseCountLabel(n: number): string {
   if (n === 0) return NO_PROMISE_TAG;
   return n === 1 ? '1 löfte' : `${num(n)} löften`;
 }
+
+export const ENDED_LABEL = 'Gäller inte längre';
+export const LATER_LABEL = 'Senare beslut om samma lag';
+
+export function endedNote(since: string, acts: number): string {
+  return acts === 1
+    ? `Lagen som beslutet rör är upphävd sedan ${longDate(since)}.`
+    : `Lagarna som beslutet rör är upphävda sedan ${longDate(since)}.`;
+}
+
+export function laterLawsLine(laws: Decision['laws']): string {
+  const byDate = new Map<string | null, string[]>();
+  for (const l of laws) byDate.set(l.in_force, [...(byDate.get(l.in_force) ?? []), l.sfs]);
+  return [...byDate]
+    .map(([date, numbers]) => `SFS ${numbers.join(', ')} gäller från ${date}`)
+    .join(' · ');
+}
+
+export function moreLaterNote(count: number): string {
+  return `Ytterligare ${countWord(count, true)} senare beslut om samma lag visas inte här.`;
+}

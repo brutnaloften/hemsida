@@ -549,7 +549,17 @@ node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check
 - `--check` writes nothing and exits 1 when a file differs from what the caches give. It does not report files the caches cannot rebuild.
 - `src/data/decisions.test.ts` validates every file and that every betänkande of a closed riksmöte cited as evidence has one.
 - A published definite `outcome` that becomes another one (`adopted` -> `rejected`) is written, and listed with the kept files in the run's output and the GitHub job summary.
-- `tools/check-invariants.ts` checks the committed files against the promises (report only, `ci.yml` job summary and the weekly `invariants.yml` issue): `decision-missing` (a cited betänkande without a file, the open riksmöte included), `decision-law-missing` (a law linked together with a decision that no decision lists), `decision-vote-missing` (a point without a tally that was not decided by acclamation) and `decision-votes-disagree` (evidence `votes` that differ from the file's vote on the same point).
+- `tools/check-invariants.ts` checks the committed files against the promises (report only, `ci.yml` job summary and the weekly `invariants.yml` issue): `decision-missing` (a cited betänkande without a file, the open riksmöte included), `decision-law-missing` (a law linked together with a decision that no decision lists), `decision-vote-missing` (a point without a tally that was not decided by acclamation) and `decision-votes-disagree` (evidence `votes` that differ from the file's vote on the same point), `decision-repeal-unsupported` (a decision shown as no longer in force without a repeal date and repealing act, or decision files that disagree on when an act is repealed).
+
+### Later decisions and repealed acts
+
+A wrong "Gäller inte längre" or a wrong link is a false public claim, so everything here leaves a case out when unsure (`src/lib/decision-state.ts`, computed at build time over all terms).
+
+A law in a decision file carries, besides its number and dates, the register's `omfattning` (the provisions an amendment changes) and, once the base act is repealed, `repealed` (the date, possibly in the future) and `repealed_by`. `repealed_by` is set only when the register's repealing act is a separate "Lag om upphävande av lagen (N)", not the new act that replaces it.
+
+- **Senare beslut om samma lag.** Another decision, made later, has a law on the same base act that enters into force later and whose Omfattning names a provision this decision changed (a new act counts as changed as a whole). Headings and transitional provisions do not count; an amendment with no Omfattning is left out. Newest first, five shown and the rest counted. The page never says that a later law replaces anything.
+- **Gäller inte längre** (`decisionState` = `ended`). Every law of the decision belongs to an act that is repealed on the build date, after the law entered into force, with a `repealed_by` whose decisions enact no new act. A law that itself repeals an act never counts. An act repealed by the act that replaces it is **not** enough: a new VAT act or social services act often carries the same rules on, and telling that needs reading (`hemsida-5l60.14`).
+- **Repeal dates.** `tools/ingest-sfs.ts` reads them into the SFS store and `build-decisions` onto the law (a date already in the file wins over a store built from cached pages). `tools/refresh-repeals.ts` rereads the register page of the base acts in the decision files of all terms, 400 a run in the weekly pipeline, one request a second, the longest unchecked first. `deploy.yml` rebuilds the site weekly, so a date that passes takes effect without a data change.
 
 ## Edge cases
 

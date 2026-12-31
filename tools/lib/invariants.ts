@@ -8,6 +8,7 @@
  */
 import { isRiksdagEvidence } from './schema.ts';
 import type { Decision, PromiseRecord } from './schema.ts';
+import { decisionState, lawIndex } from '../../src/lib/decision-state.ts';
 import { termOfRm } from './decisions.ts';
 import { betRef } from './fill-votes.ts';
 import { partyChoice } from './votes.ts';
@@ -93,7 +94,8 @@ export type RuleId =
   | 'decision-missing'
   | 'decision-law-missing'
   | 'decision-vote-missing'
-  | 'decision-votes-disagree';
+  | 'decision-votes-disagree'
+  | 'decision-repeal-unsupported';
 
 type Draft = Pick<Finding, 'ids' | 'reason' | 'pairs'>;
 
@@ -456,6 +458,42 @@ function decisionVoteMissing({ term, decisions }: InvariantInput): RuleResult {
   );
 }
 
+/**
+ * A decision shown as no longer in force without a repeal date and repealing act on every law, and
+ * an act whose laws disagree on the repeal across decisions (then one of them lacks it). A later
+ * judged replacement (hemsida-5l60.14) joins the first check as the other possible support.
+ */
+function decisionRepealUnsupported({ term, today, decisions }: InvariantInput): RuleResult {
+  if (!decisions) return { findings: [], skipped: NO_DECISIONS };
+  const byLaw = lawIndex(decisions.decisions);
+  const drafts: Draft[] = decisions.decisions
+    .filter(
+      (d) =>
+        d.term === term &&
+        decisionState(d, [], today, byLaw).state === 'ended' &&
+        !d.laws.every((l) => l.repealed && l.repealed_by),
+    )
+    .map((d) => ({ ids: [d.dok_id], reason: `${d.id} is ended without a repeal date` }));
+  const acts = new Map<string, { values: Set<string>; terms: Set<string> }>();
+  for (const d of decisions.decisions) {
+    for (const l of d.laws) {
+      let act = acts.get(l.base_sfs);
+      if (!act) acts.set(l.base_sfs, (act = { values: new Set(), terms: new Set() }));
+      act.values.add(l.repealed ?? 'none');
+      act.terms.add(d.term);
+    }
+  }
+  for (const [base, { values, terms }] of acts) {
+    // Once per act, in its earliest term.
+    if (values.size < 2 || [...terms].sort()[0] !== term) continue;
+    drafts.push({
+      ids: [`sfs-${base.replace(':', '-')}`],
+      reason: `decision files disagree on when SFS ${base} is repealed: ${[...values].sort().join(', ')}`,
+    });
+  }
+  return found('decision-repeal-unsupported', term, drafts);
+}
+
 /** The party votes on bet evidence against the decision file's vote on the same point. */
 function decisionVotesDisagree({ term, promises, decisions }: InvariantInput): RuleResult {
   if (!decisions) return { findings: [], skipped: NO_DECISIONS };
@@ -534,6 +572,11 @@ export const RULES: readonly Rule[] = [
     run: decisionLawMissing,
   },
   { id: 'decision-vote-missing', title: 'A voted point without a tally', run: decisionVoteMissing },
+  {
+    id: 'decision-repeal-unsupported',
+    title: 'A repeal that decisions do not support',
+    run: decisionRepealUnsupported,
+  },
   {
     id: 'decision-votes-disagree',
     title: "Evidence votes that differ from the decision file's",

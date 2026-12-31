@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { format } from 'oxfmt';
 import {
+  carryRegisterFacts,
   keepLaws,
   keepPublished,
   outcomeChange,
@@ -146,15 +147,19 @@ for (const [dokId, rm] of [...bets].sort(([a], [b]) => a.localeCompare(b))) {
     const path = decisionPath(decision.term, decision.id);
     const missing = sfsTermsFor(decision.term).filter((t) => !sfsStores.has(t));
     for (const t of missing) missingSfs.add(t);
-    const before =
-      missing.length > 0 || values['keep-published'] ? existingDecision(path) : undefined;
+    const before = existingDecision(path);
     if (before && values['keep-published']) {
       const kept = keepPublished(decision, before);
       decision = kept.decision;
       if (kept.lost.length > 0) keptAsIs.push(`${key}: ${kept.lost.join(', ')}`);
       const changed = outcomeChange(decision, before);
       if (changed) changedOutcomes.push(`${key}: ${changed}`);
-    } else if (before) decision.laws = keepLaws(decision.laws, before.laws);
+    } else if (before) {
+      decision.laws =
+        missing.length > 0
+          ? keepLaws(decision.laws, before.laws)
+          : carryRegisterFacts(decision.laws, before.laws);
+    }
     // Formatted by oxfmt itself, so that `fmt:check` accepts what is written.
     const out = await format(`${decision.id}.json`, JSON.stringify(decision, null, 2) + '\n');
     if (out.errors.length > 0) throw new Error(`${dokId}: oxfmt: ${out.errors[0]!.message}`);

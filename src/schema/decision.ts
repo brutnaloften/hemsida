@@ -140,6 +140,15 @@ export const decisionSchema = z
         title: z.string(),
         base_sfs: z.string(),
         in_force: z.string().nullable(),
+        /** The SFS register's "Omfattning": the provisions an amending law changes. */
+        omfattning: z.string().optional(),
+        /** The day the act `base_sfs` stops applying, from the register; may be in the future. */
+        repealed: isoDate.optional(),
+        /** The act that only repeals `base_sfs`, without being a new act that replaces it. */
+        repealed_by: z
+          .string()
+          .regex(/^\d{4}:\d+$/)
+          .optional(),
       }),
     ),
     points: z.array(decisionPointSchema),

@@ -45,6 +45,13 @@ export interface RegisterEntry {
   /** Earliest in-force date as YYYY-MM-DD; null when none is given. */
   ikraft: string | null;
   forarbeten: Forarbeten;
+  /** The day the act stops applying ("Upphävd:"), only on a page's base act; may be in the future. */
+  repealed?: string;
+  /**
+   * The act that only repeals this one ("Lag om upphävande av lagen (N) ..."), when the register
+   * lists one. Absent when a new act does the repealing: its content may live on there.
+   */
+  repealedBy?: string;
 }
 
 export interface RegisterPage {
@@ -208,7 +215,9 @@ function fields(block: string): Map<string, string> {
 
 function entry(sfs: string, title: string, block: string): RegisterEntry {
   const f = fields(block);
+  const repealed = parseIkraft(f.get('Upphävd') ?? '');
   return {
+    ...(repealed ? { repealed } : {}),
     sfs,
     title,
     omfattning: f.get('Omfattning') ?? null,
@@ -231,6 +240,7 @@ export function parseRegisterPage(html: string): RegisterPage {
     head,
   );
   if (!sfsMatch || !titleMatch) throw new Error('SFS register page without a base act header');
+  // Only the header part says anything about the base act as a whole.
   const base = entry(sfsMatch[1]!, clean(titleMatch[1]!), head);
   const amendments: RegisterEntry[] = [];
   for (const part of parts.slice(1)) {
@@ -240,8 +250,19 @@ export function parseRegisterPage(html: string): RegisterPage {
       );
     if (!header) continue;
     const f = fields(part);
-    amendments.push(entry(header[1]!, f.get('Rubrik') ?? '', part));
+    const { repealed: _repealed, ...amendment } = entry(header[1]!, f.get('Rubrik') ?? '', part);
+    amendments.push(amendment);
   }
+  const repealer = base.repealed
+    ? amendments.find(
+        (a) =>
+          /^upph\.?$/.test(a.omfattning ?? '') &&
+          /om upphävande av/i.test(a.title) &&
+          a.title.includes(`(${base.sfs})`) &&
+          (a.ikraft === null || a.ikraft === base.repealed),
+      )
+    : undefined;
+  if (repealer) base.repealedBy = repealer.sfs;
   return { base, amendments };
 }
 
@@ -259,6 +280,10 @@ export const sfsLawSchema = z.object({
   bets: z.array(z.string()),
   rskr: z.array(z.string()),
   url: z.string(),
+  /** The day the base act (`base_sfs`) stops applying, from its register page. */
+  repealed: z.string().optional(),
+  /** `RegisterEntry.repealedBy` of the base act. */
+  repealed_by: z.string().optional(),
   /**
    * Ikraftträdandeförordningar that set this law's start (`startOrdinances`): the register lists
    * such an ordinance as its own entry and never fills in the law's Ikraft. Recorded only for a law
@@ -435,6 +460,8 @@ export function matchingLaws(
       bets: e.forarbeten.bets,
       rskr: e.forarbeten.rskr,
       url: sfsDocUrl(e.sfs),
+      ...(page.base.repealed ? { repealed: page.base.repealed } : {}),
+      ...(page.base.repealedBy ? { repealed_by: page.base.repealedBy } : {}),
     });
   }
   return out;

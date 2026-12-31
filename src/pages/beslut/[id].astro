@@ -26,6 +26,7 @@ import {
   touchedPromises,
   voteUrl,
 } from '@/lib/decision-page';
+import { baseActIndex, decisionState, laterDecisions, lawIndex } from '@/lib/decision-state';
 import * as text from '@/lib/decision-text';
 import { partyName } from '@/lib/promise-labels';
 import { suggestPromiseUrl } from '@/lib/promise-page';
@@ -42,7 +43,12 @@ export const getStaticPaths = (async () => {
   const index = buildPromiseIndex((await getCollection('promises')).map((e) => e.data));
   const decisions = (await getCollection('decisions')).map((e) => e.data);
   const handlers = countHandlers(decisions);
+  const acts = baseActIndex(decisions);
+  const byLaw = lawIndex(decisions);
+  // The build date: deploy.yml rebuilds weekly, so a repeal date that passes takes effect.
+  const today = new Date().toISOString().slice(0, 10);
   return decisions.map((decision) => {
+    const later = laterDecisions(decision, acts);
     const term = terms.find((t) => t.id === decision.term);
     return {
       params: { id: decision.id },
@@ -50,12 +56,20 @@ export const getStaticPaths = (async () => {
         decision,
         parties: orderedParties(term),
         touched: touchedPromises(decision, index, handlers),
+        state: decisionState(decision, later, today, byLaw),
+        later: later.slice(0, 5).map(({ decision: other, laws }) => ({
+          id: other.id,
+          title: other.title,
+          date: other.date,
+          laws,
+        })),
+        moreLater: Math.max(0, later.length - 5),
       },
     };
   });
 }) satisfies GetStaticPaths;
 
-const { decision: d, parties, touched } = Astro.props;
+const { decision: d, parties, touched, state, later, moreLater } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
@@ -119,6 +133,9 @@ const meta = 'text-sm text-muted-foreground';
           <div class="mb-3 flex flex-wrap items-center gap-3">
             <h2 id="beslutet" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.decision}</h2>
             <span class="result-tag" data-tone={result.tone}>{result.label}</span>
+            {state.state === 'ended' && (
+              <span class="result-tag" data-tone="neutral">{text.ENDED_LABEL}</span>
+            )}
             {promiseCount === 0 && (
               <span class="inline-flex min-h-[26px] items-center border-[1.5px] border-dashed border-[var(--dashed)] px-2.5 text-[0.8125rem] font-medium text-muted-foreground">
                 {text.NO_PROMISE_TAG}
@@ -129,6 +146,11 @@ const meta = 'text-sm text-muted-foreground';
           {winner && <p class="mt-2 text-sm font-medium">{winner}</p>}
           <p class="mt-2 text-sm text-muted-foreground">{text.mainPointNote(d, main)}</p>
           {d.points.some((p) => p.vilande) && <p class="mt-2 text-sm">{text.VILANDE_NOTE}</p>}
+          {state.state === 'ended' && (
+            <p class="mt-2 text-sm font-medium">
+              {text.endedNote(state.since, new Set(d.laws.map((l) => l.base_sfs)).size)}
+            </p>
+          )}
         </section>
 
         {
@@ -302,7 +324,20 @@ const meta = 'text-sm text-muted-foreground';
                 </li>
               ))
             }
+            {
+              later.map((l) => (
+                <li class={step}>
+                  <TimelineMarker step="promise" />
+                  <p class={meta}><span class="font-mono">{l.date}</span> &middot; {text.LATER_LABEL}</p>
+                  <p class="font-medium [overflow-wrap:anywhere]">
+                    <a href={`${base}beslut/${l.id}/`} class="underline underline-offset-2">{l.title}</a>
+                  </p>
+                  <p class={`${meta} [overflow-wrap:anywhere]`}>{text.laterLawsLine(l.laws)}</p>
+                </li>
+              ))
+            }
           </ol>
+          {moreLater > 0 && <p class={`mt-3 ${meta}`}>{text.moreLaterNote(moreLater)}</p>}
         </section>
       </div>
 
