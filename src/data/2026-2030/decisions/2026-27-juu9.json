@@ -1,0 +1,101 @@
+{
+  "id": "2026-27-juu9",
+  "term": "2026-2030",
+  "dok_id": "HE01JuU9",
+  "rm": "2026/27",
+  "beteckning": "JuU9",
+  "title": "Ett nytt brott och andra åtgärder mot människohandel",
+  "committee": "JuU",
+  "date": "2026-11-25",
+  "published": "2026-11-20",
+  "outcome": "adopted",
+  "summary": [
+    "Det ska bli straffbart att nyttja en tjänst som utförs av en person som är utsatt för människohandel eller människoexploatering. Riksdagen sa ja till regeringens förslag.",
+    "Förslaget bygger på ett EU-direktiv om förebyggande och bekämpande av människohandel, samt skydd av dess offer. För att genomföra direktivet föreslår regeringen att det införs ett nytt brott i brottsbalken, olaga nyttjande av tjänst. Straffet föreslås vara fängelse i högst fyra år.",
+    "Förslaget innebär också att Jämställdhetsmyndigheten utses att vara nationell kontaktpunkt för gränsöverskridande vidareslussning av brottsoffer för människohandel inom EU. För att kunna fullgöra uppgiften får myndigheten möjlighet att behandla personuppgifter.",
+    "Den nya lagen och lagändringarna börjar gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03313",
+      "designation": "2025/26:313",
+      "title": "Ett nytt brott och andra åtgärder mot människohandel",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens lagförslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Skydd och stöd till offer för människohandel",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "f6b74393-2b7f-47fd-a3d7-4ed641e6776b",
+        "about": "decision",
+        "against": ["V", "MP"],
+        "parties": {
+          "S": [89, 0, 0, 10],
+          "M": [63, 0, 0, 7],
+          "SD": [55, 0, 0, 7],
+          "V": [0, 26, 0, 4],
+          "C": [22, 0, 0, 3],
+          "KD": [20, 0, 0, 2],
+          "MP": [0, 20, 0, 2],
+          "L": [17, 0, 0, 2]
+        },
+        "totals": [266, 46, 0, 37]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Nationell kontaktpunkt enligt direktivet",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "cb04da35-9e17-4158-8ee6-d59bde67d402",
+        "about": "decision",
+        "against": ["SD"],
+        "parties": {
+          "S": [89, 0, 0, 10],
+          "M": [63, 0, 0, 7],
+          "SD": [0, 54, 1, 7],
+          "V": [1, 0, 26, 3],
+          "C": [22, 0, 0, 3],
+          "KD": [20, 0, 0, 2],
+          "MP": [0, 0, 20, 2],
+          "L": [17, 0, 0, 2]
+        },
+        "totals": [212, 54, 47, 36]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HE0222",
+      "designation": "2026/27:22",
+      "by": "Alexander Christiansson m.fl.",
+      "party": "SD",
+      "points": [3],
+      "follow_up": true
+    },
+    {
+      "dok_id": "HE0227",
+      "designation": "2026/27:27",
+      "by": "Carina Örgård m.fl.",
+      "party": "V",
+      "points": [2, 3],
+      "follow_up": true
+    }
+  ]
+}

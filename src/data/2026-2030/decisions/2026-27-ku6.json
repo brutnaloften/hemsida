@@ -1,0 +1,96 @@
+{
+  "id": "2026-27-ku6",
+  "term": "2026-2030",
+  "dok_id": "HE01KU6",
+  "rm": "2026/27",
+  "beteckning": "KU6",
+  "title": "Stärkt konstitutionell beredskap (vilande grundlagsförslag m.m.)",
+  "committee": "KU",
+  "date": "2026-11-11",
+  "published": "2026-11-05",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till grundlagsändringar i regeringsformen och ändringar i riksdagsordningen. Ändringarna handlar bland annat om att riksdagen och regeringen ska ges bättre förutsättningar att i krig och andra svåra kriser fullgöra sina uppgifter och fatta nödvändiga beslut på legal grund.",
+    "Beslutet gäller ett så kallat vilande grundlagsförslag, vilket innebär att riksdagen har tagit ett beslut i frågan vid ett tidigare tillfälle.",
+    "Ändringarna innebär bland annat följande:",
+    "Riksdagens möjligheter att sammanträda stärks.",
+    "Riksdagens krigsdelegation behålls för krig och krigsfara, och reglerna om delegationen justeras. Bland annat får talmannen en roll som motsvarar den i riksdagen. Vidare ska en ledamot som blir statsråd inte längre kunna ingå i delegationen.",
+    "Det införs nya bestämmelser om normgivning i allvarliga fredstida krissituationer. Regleringen innebär att riksdagen med kvalificerad majoritet ska kunna ge regeringen särskilda befogenheter att meddela föreskrifter om det behövs för att hantera krissituationen. Befogenheterna ska när som helst kunna återkallas av riksdagen.",
+    "Riksdagen antar också förslag till vissa lagtekniska och redaktionella ändringar i riksdagsordningen, samt en redaktionell ändring i offentlighets- och sekretesslagen.",
+    "Lagändringarna börjar gälla den 1 januari 2027. En ändring i en huvudbestämmelse i riksdagsordningen börjar gälla den 2 januari 2027.",
+    "Eftersom beslutet gäller regeringsformen som är en grundlag krävs att riksdagen röstar likadant två gånger om förslaget och att det hålls ett riksdagsval mellan omröstningarna. Samma regler gäller i detta fall ändringarna i riksdagsordningens huvudbestämmelser i det vilande förslaget. Det första beslutet om förslaget togs den 3 december 2025 och då röstade riksdagen ja. Därefter har det varit ett riksdagsval."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HC03155",
+      "designation": "2024/25:155",
+      "title": "Stärkt konstitutionell beredskap",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Vilande förslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "5de56842-83ce-4dd2-b5ff-cf4c54e1ec09",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [99, 0, 0, 0],
+          "M": [69, 0, 0, 1],
+          "SD": [61, 0, 0, 1],
+          "V": [30, 0, 0, 0],
+          "C": [23, 0, 0, 2],
+          "KD": [21, 0, 0, 1],
+          "MP": [0, 21, 0, 1],
+          "L": [19, 0, 0, 0]
+        },
+        "totals": [322, 21, 0, 6]
+      }
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Ändringar i riksdagsordningens tilläggsbestämmelser",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Ändring i en huvudbestämmelse i riksdagsordningen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "e80584ec-68e4-4618-9765-34dfe3c3b525",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [99, 0, 0, 0],
+          "M": [69, 0, 0, 1],
+          "SD": [61, 0, 0, 1],
+          "V": [30, 0, 0, 0],
+          "C": [23, 0, 0, 2],
+          "KD": [21, 0, 0, 1],
+          "MP": [19, 1, 0, 2],
+          "L": [19, 0, 0, 0]
+        },
+        "totals": [341, 1, 0, 7]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Ändring i offentlighets- och sekretesslagen",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

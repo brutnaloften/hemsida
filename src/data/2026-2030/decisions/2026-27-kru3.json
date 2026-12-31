@@ -1,0 +1,112 @@
+{
+  "id": "2026-27-kru3",
+  "term": "2026-2030",
+  "dok_id": "HE01KrU3",
+  "rm": "2026/27",
+  "beteckning": "KrU3",
+  "title": "Ny politisk inriktning för ett starkare filmland",
+  "committee": "KrU",
+  "date": "2026-11-25",
+  "published": "2026-11-18",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen sa ja till regeringens förslag om nya mål för den nationella filmpolitiken.",
+    "De nya målen ska bidra till att",
+    "ett brett filmutbud av hög kvalitet skapas och visas i hela landet",
+    "svensk film lockar en stor publik nationellt och internationellt",
+    "filmarvet bevaras och används.",
+    "Syftet med de nya målen är att undvika att de kulturpolitiska målen överlappar de filmpolitiska målen. De färre och mer fokuserade filmpolitiska målen förtydligar regeringens styrning och underlättar utvärderingen av filmpolitiken.",
+    "Riksdagen sa också ja till regeringens förslag till lagändringar som bland annat innebär en ny bestämmelse om att överklaga Filminstitutets beslut om bidrag.",
+    "Lagändringarna börjar gälla den 1 januari 2027."
+  ],
+  "proposals": [
+    {
+      "dok_id": "HD03287",
+      "designation": "2025/26:287",
+      "title": "Ny politisk inriktning för ett starkare filmland",
+      "kind": "proposition"
+    }
+  ],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Regeringens förslag",
+      "kind": "proposal",
+      "winner": "committee",
+      "method": "acclamation"
+    },
+    {
+      "punkt": 2,
+      "rubrik": "Framtida finansiering av svensk film",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "b4397699-5b2d-4585-8107-059508f80f7b",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [89, 0, 0, 10],
+          "M": [63, 0, 0, 7],
+          "SD": [55, 0, 0, 7],
+          "V": [3, 1, 23, 3],
+          "C": [22, 0, 0, 3],
+          "KD": [20, 0, 0, 2],
+          "MP": [0, 20, 0, 2],
+          "L": [17, 0, 0, 2]
+        },
+        "totals": [269, 21, 23, 36]
+      }
+    },
+    {
+      "punkt": 3,
+      "rubrik": "Stödgivning till film",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "vote",
+      "vote": {
+        "id": "91ebf5b0-e95c-42db-a2f4-499e158a98e9",
+        "about": "decision",
+        "against": ["MP"],
+        "parties": {
+          "S": [89, 0, 0, 10],
+          "M": [63, 0, 0, 7],
+          "SD": [55, 0, 0, 7],
+          "V": [1, 0, 26, 3],
+          "C": [22, 0, 0, 3],
+          "KD": [20, 0, 0, 2],
+          "MP": [0, 20, 0, 2],
+          "L": [17, 0, 0, 2]
+        },
+        "totals": [267, 20, 26, 36]
+      }
+    },
+    {
+      "punkt": 4,
+      "rubrik": "Illegal ip-tv",
+      "kind": "motions",
+      "winner": "committee",
+      "method": "acclamation"
+    }
+  ],
+  "main_point": 1,
+  "motions": [
+    {
+      "dok_id": "HE0225",
+      "designation": "2026/27:25",
+      "by": "Sandra Sönnergren m.fl.",
+      "party": "V",
+      "points": [1],
+      "follow_up": true
+    },
+    {
+      "dok_id": "HE0235",
+      "designation": "2026/27:35",
+      "by": "Leila Ali Elmi m.fl.",
+      "party": "MP",
+      "points": [2, 3, 4],
+      "follow_up": true
+    }
+  ]
+}

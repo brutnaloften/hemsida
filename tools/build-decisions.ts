@@ -73,6 +73,9 @@ const riksdagStores = storeFiles(resolve(outDir, 'riksdag-store'));
 if (riksdagStores.size === 0) {
   throw new Error(`no Riksdag store in ${resolve(outDir, 'riksdag-store')}`);
 }
+// Another term's store can hold the first documents of a term (2022-2026 has 2026/27 ones), so a
+// run without the term's own store writes a few files and looks complete.
+const missingRiksdag = [...terms].filter((t) => !riksdagStores.has(t));
 const bets = new Map<string, string>(); // dok_id -> rm
 for (const [term, path] of riksdagStores) {
   for (const d of Object.values(loadStore(path, term).documents)) {
@@ -190,6 +193,9 @@ console.log(
   `undecided or not a betänkande: ${undecided.length}${undecided.length ? ` (${undecided.join(', ')})` : ''}`,
 );
 if (noText.length) console.log(`no cached text: ${noText.length} (${noText.join(', ')})`);
+for (const t of missingRiksdag) {
+  console.log(`no Riksdag store for ${t}: decisions found only in it are not built`);
+}
 for (const t of [...missingSfs].sort()) {
   console.log(`no SFS store for ${t}: laws already in the files are kept`);
 }
@@ -201,6 +207,7 @@ if (summaryFile) {
   const section = (title: string, items: string[]) =>
     items.length > 0 ? `### ${title}\n\n${items.map((i) => `- ${i}`).join('\n')}\n\n` : '';
   const text =
+    section('Terms with decisions not built, no Riksdag store', missingRiksdag) +
     section('Decision files kept, the cached document has less', keptAsIs) +
     section('Decisions whose outcome changed', changedOutcomes);
   if (text) appendFileSync(summaryFile, text);
