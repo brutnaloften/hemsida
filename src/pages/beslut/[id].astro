@@ -309,7 +309,7 @@ const meta = 'text-sm text-muted-foreground';
           <h2 class={sideTitle}>{text.SECTION_TITLES.sources}</h2>
           <ul class="mt-2 space-y-1">
             {d.proposals.map((p) => (
-              <li><ExtLink href={documentUrl(p.dok_id)}>{text.PROPOSAL_KIND_LABELS[p.kind]} {p.designation}</ExtLink></li>
+              <li><ExtLink href={documentUrl(p.dok_id)}>{`${text.PROPOSAL_KIND_LABELS[p.kind]} ${p.designation}`}</ExtLink></li>
             ))}
             <li><ExtLink href={betUrl}>Bet. {designation}</ExtLink></li>
             {main?.vote?.id && (
