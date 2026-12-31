@@ -24,16 +24,37 @@ export interface DecisionIndex {
   /** `<kind>:<dok_id>` to the one decision that document identifies. */
   byDocument: ReadonlyMap<string, Decision>;
   handlers: ReadonlyMap<string, number>;
+  /** `<promise id>::<sfs dok_id>`: laws judged not to deliver that promise (`ruledOutPairs`). */
+  ruledOut: ReadonlySet<string>;
+}
+
+/**
+ * The judge's `none` pairs (tools/invariant-judged-none.json), with the hand overrides
+ * (tools/sfs-overrides.json) deciding over them both ways, as in the invariant check.
+ */
+export function ruledOutPairs(
+  judgedNone: readonly string[],
+  overrides: Readonly<Record<string, { label?: unknown }>>,
+): Set<string> {
+  const out = new Set(judgedNone);
+  for (const [pair, o] of Object.entries(overrides)) {
+    if (o.label === 'none') out.add(pair);
+    else out.delete(pair);
+  }
+  return out;
 }
 
 /** The linking rule is the decision page's (`documentKeys`): a shared document identifies none. */
-export function buildDecisionIndex(decisions: readonly Decision[]): DecisionIndex {
+export function buildDecisionIndex(
+  decisions: readonly Decision[],
+  ruledOut: ReadonlySet<string> = new Set(),
+): DecisionIndex {
   const handlers = countHandlers(decisions);
   const byDocument = new Map<string, Decision>();
   for (const d of decisions) {
     for (const [dokId, kind] of documentKeys(d, handlers)) byDocument.set(`${kind}:${dokId}`, d);
   }
-  return { byDocument, handlers };
+  return { byDocument, handlers, ruledOut };
 }
 
 export interface DecisionGroup {
@@ -157,8 +178,10 @@ export interface TrailDocument {
   dokId: string;
   label: string;
   url: string;
-  /** The promise's entry; a document of the decision that is no evidence has none. */
+  /** The card's entry; a document of the decision that is not in the card has none. */
   entry: RiksdagEvidence | undefined;
+  /** Whether the promise cites the document. */
+  linked: boolean;
 }
 
 /** A decision with more laws than this lists only those the promise cites; the rest are on it. */
@@ -171,30 +194,61 @@ const PROPOSAL_PREFIX = {
   framstallning: 'Framst.',
 } as const;
 
-/** prop, bet, SFS: the promise's entries and the other documents that identify the decision. */
-export function documentTrail(group: DecisionGroup, index: DecisionIndex): TrailDocument[] {
+export interface TrailPromise {
+  id: string;
+  /**
+   * Documents the promise, or the page, cites outside the card: a linked agreement timeline leaves
+   * out the ones shown above, which must not read as unlinked.
+   */
+  cited?: readonly { kind: string; dok_id?: string }[];
+}
+
+/**
+ * prop, bet, SFS: the promise's entries and the other documents that identify the decision, without
+ * the laws judged not to deliver the promise.
+ */
+export function documentTrail(
+  group: DecisionGroup,
+  index: DecisionIndex,
+  promise: TrailPromise,
+): TrailDocument[] {
   const d = group.decision;
+  const elsewhere = new Set(promise.cited?.map((e) => `${e.kind}:${e.dok_id}`));
   const cited = new Map(group.entries.map((e) => [`${e.kind}:${e.dok_id}`, e]));
   const own = documentKeys(d, index.handlers).map(([dokId, kind]): TrailDocument => {
     const entry = cited.get(`${kind}:${dokId}`);
-    if (entry) return { kind, dokId, label: entry.designation, url: entry.url, entry };
+    if (entry) {
+      return { kind, dokId, label: entry.designation, url: entry.url, entry, linked: true };
+    }
+    const other = { kind, dokId, entry, linked: elsewhere.has(`${kind}:${dokId}`) };
     if (kind === 'bet') {
-      const label = `Bet. ${d.rm}:${d.beteckning}`;
-      return { kind, dokId, label, url: documentUrl(dokId), entry };
+      return { ...other, label: `Bet. ${d.rm}:${d.beteckning}`, url: documentUrl(dokId) };
     }
     if (kind === 'prop') {
       const p = d.proposals.find((x) => x.dok_id === dokId)!;
       const label = `${PROPOSAL_PREFIX[p.kind]} ${p.designation}`;
-      return { kind, dokId, label, url: documentUrl(dokId), entry };
+      return { ...other, label, url: documentUrl(dokId) };
     }
     const sfs = d.laws.find((l) => `sfs-${l.sfs.replace(':', '-')}` === dokId)!.sfs;
-    return { kind, dokId, label: `SFS ${sfs}`, url: lawUrl(sfs), entry };
+    return { ...other, label: `SFS ${sfs}`, url: lawUrl(sfs) };
   });
   // A law the promise does not cite is listed only where one proposal identifies what the decision
   // is about: a budget betänkande's laws say nothing to the promise.
   const identified = own.some((t) => t.kind === 'prop');
-  const otherLaws = own.filter((t) => t.kind === 'sfs' && !t.entry).length;
-  return own
-    .filter((t) => t.entry || t.kind !== 'sfs' || (identified && otherLaws <= MAX_OTHER_LAWS))
+  const uncited = (t: TrailDocument) => t.kind === 'sfs' && !t.linked;
+  const shown = own.filter((t) => !uncited(t) || !index.ruledOut.has(`${promise.id}::${t.dokId}`));
+  const otherLaws = shown.filter(uncited).length;
+  return shown
+    .filter((t) => !uncited(t) || (identified && otherLaws <= MAX_OTHER_LAWS))
     .sort((a, b) => KIND_ORDER[a.kind]! - KIND_ORDER[b.kind]!);
+}
+
+/** What a trail item says about its relation to the promise; nothing on a full or unmixed entry. */
+export function trailMark(
+  t: TrailDocument,
+  mixed: boolean,
+): 'unlinked' | 'partial' | 'contradicts' | undefined {
+  if (!t.linked) return 'unlinked';
+  const relevance = t.entry?.relevance;
+  return mixed && relevance !== 'full' ? relevance : undefined;
 }

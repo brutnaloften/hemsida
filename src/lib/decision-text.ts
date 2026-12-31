@@ -301,6 +301,10 @@ export const CARD_LABEL = 'Riksdagsbeslut';
 export const TRAIL_LABEL = 'Dokument';
 export const CONTROL_HEADING = 'Beslut och dokument att kontrollera mot';
 
+/** Said after a document in the trail that the promise does not cite. */
+export const notLinkedNote = (kind: 'prop' | 'bet' | 'sfs') =>
+  kind === 'bet' ? 'inte kopplat till löftet' : 'inte kopplad till löftet';
+
 export const readMore = (hasVotes: boolean) =>
   hasVotes ? 'Läs om beslutet och se alla röster' : 'Läs om beslutet';
 

@@ -7,6 +7,8 @@ import {
   documentTrail,
   groupEvidence,
   groupSteps,
+  ruledOutPairs,
+  trailMark,
   type GroupedStep,
 } from '@/lib/decision-group';
 import { buildPromiseIndex, touchedPromises } from '@/lib/decision-page';
@@ -123,13 +125,53 @@ describe('groupEvidence', () => {
 describe('documentTrail', () => {
   const laws = [{ sfs: '2023:823', title: '', base_sfs: '2017:1201', in_force: null }];
   const trail = (d: Decision) =>
-    documentTrail({ decision: d, entries: [entry('bet', 'a')] }, buildDecisionIndex([d])).map(
-      (t) => t.kind,
-    );
+    documentTrail({ decision: d, entries: [entry('bet', 'a')] }, buildDecisionIndex([d]), {
+      id: 'p',
+    }).map((t) => t.kind);
 
   it('lists an uncited law only where a proposal identifies the decision', () => {
     expect(trail(decision('a', { laws }))).toEqual(['prop', 'bet', 'sfs']);
     expect(trail(decision('a', { laws, proposals: [] }))).toEqual(['bet']);
+  });
+
+  const d = decision('a', { laws });
+  const group = { decision: d, entries: [entry('bet', 'a')] };
+
+  it('tells an uncited document from a cited full one', () => {
+    const marks = documentTrail(group, buildDecisionIndex([d]), { id: 'p' }).map((t) => [
+      t.kind,
+      trailMark(t, false),
+      trailMark(t, true),
+    ]);
+    expect(marks).toEqual([
+      ['prop', 'unlinked', 'unlinked'],
+      ['bet', undefined, undefined],
+      ['sfs', 'unlinked', 'unlinked'],
+    ]);
+  });
+
+  it('does not call a document cited elsewhere on the page unlinked', () => {
+    const cited = [entry('prop', 'prop-a')];
+    const [prop] = documentTrail(group, buildDecisionIndex([d]), { id: 'p', cited });
+    expect(trailMark(prop!, false)).toBeUndefined();
+  });
+
+  it('leaves out a law judged not to deliver the promise, but never a cited one', () => {
+    const ruledOut = ruledOutPairs(['p::sfs-2023-823'], {});
+    const index = buildDecisionIndex([d], ruledOut);
+    const kinds = (entries: RiksdagEvidence[], id = 'p') =>
+      documentTrail({ decision: d, entries }, index, { id }).map((t) => t.kind);
+    expect(kinds(group.entries)).toEqual(['prop', 'bet']);
+    expect(kinds(group.entries, 'q')).toEqual(['prop', 'bet', 'sfs']);
+    expect(kinds([entry('sfs', 'sfs-2023-823')])).toContain('sfs');
+  });
+
+  it('lets an override decide over the judge', () => {
+    const out = ruledOutPairs(['a::x', 'b::y'], {
+      'a::x': { label: 'full' },
+      'c::z': { label: 'none' },
+    });
+    expect([...out].sort()).toEqual(['b::y', 'c::z']);
   });
 });
 
@@ -178,7 +220,7 @@ describe('the Liberalerna reduktionsplikt promise', () => {
     const cards = after.flatMap((s) => (s.type === 'decision' ? [s.group] : []));
     expect(cards.map((g) => g.decision.date)).toEqual(['2023-11-30', '2025-05-22']);
     expect(cardVotes(cards[0]!, L.parties)).toEqual([{ party: 'L', stance: 'yes' }]);
-    expect(documentTrail(cards[0]!, index).map((t) => t.label)).toEqual([
+    expect(documentTrail(cards[0]!, index, L).map((t) => t.label)).toEqual([
       'Prop. 2023/24:28',
       'Bet. 2023/24:MJU5',
       'SFS 2023:823',
@@ -206,7 +248,7 @@ describe('every promise', () => {
         if (s.type !== 'decision') continue;
         cards++;
         // The card shows each of its entries in the trail, and the decision page lists the promise.
-        const trail = documentTrail(s.group, index).flatMap((t) => (t.entry ? [t.entry] : []));
+        const trail = documentTrail(s.group, index, p).flatMap((t) => (t.entry ? [t.entry] : []));
         expect(ids(trail), p.id).toEqual(ids(s.group.entries));
         const touched = touchedPromises(s.group.decision, linkIndex, index.handlers);
         expect(

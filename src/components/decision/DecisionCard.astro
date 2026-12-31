@@ -12,8 +12,10 @@ import {
   cardRelevance,
   cardVotes,
   documentTrail,
+  trailMark,
   type DecisionGroup,
   type DecisionIndex,
+  type TrailPromise,
 } from '@/lib/decision-group';
 import * as text from '@/lib/decision-text';
 import { partyName } from '@/lib/promise-labels';
@@ -27,20 +29,32 @@ interface Props {
   decisions: DecisionIndex;
   parties: readonly (typeof PARTIES)[number][];
   termRecord: Term | undefined;
+  promise: TrailPromise;
 }
-const { group, decisions, parties, termRecord } = Astro.props;
+const { group, decisions, parties, termRecord, promise } = Astro.props;
 const d = group.decision;
 const href = `${siteBase()}beslut/${d.id}/`;
 const result = text.resultOf(d);
 const point = cardPoint(group);
 const vote = point?.vote;
 const votes = cardVotes(group, parties);
-const { mixed } = cardRelevance(group.entries);
-const trail = documentTrail(group, decisions);
+const { mark, mixed } = cardRelevance(group.entries);
+const trail = documentTrail(group, decisions, promise);
 // With several documents in the card, a note or a figure block names the one it is about.
 const several = trail.length > 1;
 ---
 
+<p class="text-sm text-muted-foreground">
+  {d.date} &middot; {text.CARD_LABEL}
+  {mark === 'partial' && ' (delvis relevant)'}
+  {mark === 'contradicts' && (
+    <>
+      {' '}
+      <span class="evidence-against">Motverkar</span>
+      <span class="sr-only"> löftet</span>
+    </>
+  )}
+</p>
 <div class="mt-2 grid min-w-0 gap-2.5 border-2 border-foreground p-3 sm:p-4">
   <p class="text-base font-semibold [overflow-wrap:anywhere]">
     <a href={href} class="underline underline-offset-2">{d.title}</a>
@@ -99,21 +113,25 @@ const several = trail.length > 1;
     <span class="text-[0.6875rem] font-semibold uppercase tracking-wider">{text.TRAIL_LABEL}</span>
     <ul class="contents">
       {
-        trail.map((t, i) => (
-          <li class="[overflow-wrap:anywhere]">
-            {i > 0 && <span aria-hidden="true">&rarr; </span>}
-            <ExtLink href={t.url}>{t.label}</ExtLink>
-            {t.entry?.kind === 'sfs' && ` (${text.lawDateNote(t.entry.date, t.entry.in_force_unset === true)})`}
-            {mixed && t.entry?.relevance === 'partial' && ' (delvis relevant)'}
-            {mixed && t.entry?.relevance === 'contradicts' && (
-              <>
-                {' '}
-                <span class="evidence-against">Motverkar</span>
-                <span class="sr-only"> löftet</span>
-              </>
-            )}
-          </li>
-        ))
+        trail.map((t, i) => {
+          const trailing = trailMark(t, mixed);
+          return (
+            <li class="[overflow-wrap:anywhere]">
+              {i > 0 && <span aria-hidden="true">&rarr; </span>}
+              <ExtLink href={t.url}>{t.label}</ExtLink>
+              {t.entry?.kind === 'sfs' && ` (${text.lawDateNote(t.entry.date, t.entry.in_force_unset === true)})`}
+              {trailing === 'unlinked' && ` (${text.notLinkedNote(t.kind)})`}
+              {trailing === 'partial' && ' (delvis relevant)'}
+              {trailing === 'contradicts' && (
+                <>
+                  {' '}
+                  <span class="evidence-against">Motverkar</span>
+                  <span class="sr-only"> löftet</span>
+                </>
+              )}
+            </li>
+          );
+        })
       }
     </ul>
   </div>

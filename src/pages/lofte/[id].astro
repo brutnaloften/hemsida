@@ -20,8 +20,10 @@ import {
   cardRelevance,
   groupEvidence,
   groupSteps,
+  ruledOutPairs,
 } from '@/lib/decision-group';
-import { CARD_LABEL } from '@/lib/decision-text';
+import judgedNone from '../../../tools/invariant-judged-none.json';
+import sfsOverrides from '../../../tools/sfs-overrides.json';
 import ReviewBlock from '@/components/ReviewBlock.astro';
 import BudgetEntry from '@/components/BudgetEntry.astro';
 import { formatBudgetChange } from '@/lib/budget-evidence';
@@ -60,7 +62,10 @@ export const getStaticPaths = (async () => {
   const terms = await getTerms();
   const sources = new Map((await getCollection('sources')).map((e) => [e.data.id, e.data]));
   const seriesRows = await getCollection('statistics');
-  const decisions = buildDecisionIndex((await getCollection('decisions')).map((e) => e.data));
+  const decisions = buildDecisionIndex(
+    (await getCollection('decisions')).map((e) => e.data),
+    ruledOutPairs(judgedNone, sfsOverrides),
+  );
   const all = promises.map((e) => e.data);
   const titles = new Map(all.map((p) => [p.id, p.title]));
   const byId = new Map(all.map((p) => [p.id, p]));
@@ -89,7 +94,7 @@ export const getStaticPaths = (async () => {
       linkedTimelines: withoutShownDocuments(
         promise.evidence,
         linkedRiksdagTimelines(promise, byId),
-      ).map((t) => ({ ...t, parties: byId.get(t.id)!.parties })),
+      ).map((t) => ({ ...t, parties: byId.get(t.id)!.parties, cited: byId.get(t.id)!.evidence })),
       retraction: retractionOf(promise, reviewHistory),
       reviews: reviewRecords(promise.id, reviewHistory),
       basedOn: (reverse.get(promise.id) ?? []).map((p) => ({ id: p.id, title: p.title })),
@@ -390,22 +395,12 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                       <TimelineMarker
                         step={cardRelevance(s.group.entries).mark === 'contradicts' ? 'against' : 'decision'}
                       />
-                      <p class="text-sm text-muted-foreground">
-                        {s.group.decision.date} &middot; {CARD_LABEL}
-                        {cardRelevance(s.group.entries).mark === 'partial' && ' (delvis relevant)'}
-                        {cardRelevance(s.group.entries).mark === 'contradicts' && (
-                          <>
-                            {' '}
-                            <span class="evidence-against">Motverkar</span>
-                            <span class="sr-only"> löftet</span>
-                          </>
-                        )}
-                      </p>
                       <DecisionCard
                         group={s.group}
                         decisions={decisions}
                         parties={promise.parties}
                         termRecord={termRecord}
+                        promise={promise}
                       />
                     </>
                   )}
@@ -564,22 +559,12 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                             <TimelineMarker
                               step={cardRelevance(g.group.entries).mark === 'contradicts' ? 'against' : 'decision'}
                             />
-                            <p class="text-sm text-muted-foreground">
-                              {g.group.decision.date} &middot; {CARD_LABEL}
-                              {cardRelevance(g.group.entries).mark === 'partial' && ' (delvis relevant)'}
-                              {cardRelevance(g.group.entries).mark === 'contradicts' && (
-                                <>
-                                  {' '}
-                                  <span class="evidence-against">Motverkar</span>
-                                  <span class="sr-only"> löftet</span>
-                                </>
-                              )}
-                            </p>
                             <DecisionCard
                               group={g.group}
                               decisions={decisions}
                               parties={t.parties}
                               termRecord={termRecord}
+                              promise={{ id: t.id, cited: [...t.cited, ...promise.evidence] }}
                             />
                           </li>
                         ),
