@@ -18,7 +18,7 @@ export function PrelimBadge({ saldo = false }: { saldo?: boolean }) {
       </summary>
       <span
         role="note"
-        className="mt-2 block border bg-popover p-3 text-sm font-normal text-popover-foreground"
+        className="mt-2 block rounded border bg-popover p-3 text-sm font-normal text-popover-foreground"
       >
         Siffrorna för skatterna är inte slutliga. Ekonomistyrningsverket justerar dem i upp till ett
         och ett halvt år efter budgetåret. {saldo ? 'Saldot' : 'Beloppen'} kan därför ändras något.

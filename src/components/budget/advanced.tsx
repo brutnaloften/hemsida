@@ -121,7 +121,7 @@ export function buildAdvanced(i: Input): Advanced {
       controls,
       header: null,
       chart: i.failed ? (
-        <p role="alert" className="mt-6 border border-destructive px-3 py-2 text-sm">
+        <p role="alert" className="mt-6 rounded border border-destructive px-3 py-2 text-sm">
           Det gick inte att hämta tidsserierna. Stäng av avancerat läge och försök igen.
         </p>
       ) : (

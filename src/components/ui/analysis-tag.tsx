@@ -16,7 +16,7 @@ export function AnalysisTag() {
       <button
         type="button"
         aria-describedby={ANALYSIS_TAG_TEXT_ID}
-        className="relative cursor-help border border-analysis bg-analysis-bg px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-analysis after:absolute after:-inset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="relative cursor-help rounded border border-analysis bg-analysis-bg px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-analysis after:absolute after:-inset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Analys
       </button>

@@ -162,7 +162,7 @@ Each item has a mono meta line (`2022-04-11 · Valmanifest`), a title (`h3`), op
 
 ### Other components
 
-- **Corners:** square everywhere on the site and on the share cards: cards, buttons, inputs, badges, party chips, filter chips, bars, toggles and timeline markers. No `border-radius` above 0 and no `rounded-*` class (other than `rounded-none`); `src/styles/square-corners.test.ts` fails CI otherwise. Radio buttons are drawn as squares with a filled inner square when checked (`globals.css`); checkboxes keep the browser's own drawing.
+- **Corners:** 4 px radius; see [layout-rules.md](layout-rules.md), "Corners" (replaces the square corners first decided here).
 - **Layout:** content max width 1200 px, 24 px side gutter (16 px on mobile). Cards: 1 px `--border`. Primary button: ink fill, white text, 48-52 px high. Inputs 44 px high, 1 px `#A9A9A2` border.
 - **Header:** serif wordmark "Brutna Löften" with the yellow highlight on "Löften"; nav links with a 3 px ink underline on the current page; wrap, do not truncate (keeps the `hemsida-ea0` fix).
 - **Quote block:** serif italic, `--highlight` background behind the quote text, quote marks inside the highlight; caption with page, PDF link and archive link.

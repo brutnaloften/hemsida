@@ -274,7 +274,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
           )
         }
 
-        <section class="mt-8 border-2 border-foreground p-5" aria-labelledby="bedomning">
+        <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="bedomning">
           <div class="flex flex-wrap items-center gap-3">
             <h2 id="bedomning" class="text-sm font-semibold uppercase tracking-wider">Vår bedömning</h2>
             <VerdictBadge verdict={verdict.value} ended={termEnded} size="box" />
@@ -367,7 +367,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
           analysis && (
             <a
               href={`${base}${analysisPath(promise.id)}`}
-              class="mt-4 flex min-h-11 items-center justify-between gap-3 border-2 border-analysis p-4 hover:bg-analysis-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="mt-4 flex min-h-11 items-center justify-between gap-3 rounded border-2 border-analysis p-4 hover:bg-analysis-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span class="min-w-0">
                 <span class="block font-semibold text-analysis">Djupare analys av löftet</span>
@@ -452,7 +452,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                       {s.evidence.promises.length > 0 && (
                         <ul class="mt-2 space-y-1 text-sm">
                           {s.evidence.promises.map((id) => (
-                            <li class="border border-border p-2">
+                            <li class="rounded border border-border p-2">
                               {titles.has(id) ? (
                                 <a href={`${base}${promisePath(id)}`} class={link}>
                                   {titles.get(id)}
@@ -472,7 +472,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                       <RiksdagEntry entry={s.evidence} />
                       {s.evidence.kind === 'bet' && s.evidence.votes && (
                         <section
-                          class="mt-2 border border-border p-3 text-sm"
+                          class="mt-2 rounded border border-border p-3 text-sm"
                           aria-labelledby={`votes-${s.evidence.dok_id}`}
                         >
                           <p id={`votes-${s.evidence.dok_id}`} class="font-medium">
@@ -673,7 +673,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
             <a href={`${base}om-metoden/#skicka-in`} class={link}>Så går det till</a>
           </p>
           <details class="submission-details mt-2">
-            <summary class="inline-flex min-h-11 w-full cursor-pointer list-none items-center justify-center border-2 border-foreground px-4 text-sm font-medium hover:bg-muted lg:w-auto [&::-webkit-details-marker]:hidden">
+            <summary class="inline-flex min-h-11 w-full cursor-pointer list-none items-center justify-center rounded border-2 border-foreground px-4 text-sm font-medium hover:bg-muted lg:w-auto [&::-webkit-details-marker]:hidden">
               Föreslå en källa
             </summary>
             <div class="mt-4">
@@ -705,7 +705,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
             href={suggestSourceUrl(promise)}
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-2 inline-flex min-h-11 w-full items-center justify-center border-2 border-foreground px-4 text-sm font-medium hover:bg-muted lg:w-auto"
+            class="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded border-2 border-foreground px-4 text-sm font-medium hover:bg-muted lg:w-auto"
           >
             Föreslå en källa
           </a>

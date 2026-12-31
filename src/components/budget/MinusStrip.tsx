@@ -10,8 +10,8 @@ import type { BudgetNode } from '@/lib/budget/core';
 import type { OpenHandler } from '@/components/budget/types';
 
 const AVGAENDE_IDS = ['rev:1700', 'rev:1800'];
-const NOTE = 'bg-background px-2 py-1 text-sm text-foreground';
-const HEADING = 'inline-block bg-background px-2 py-1 text-sm font-medium text-foreground';
+const NOTE = 'rounded bg-background px-2 py-1 text-sm text-foreground';
+const HEADING = 'rounded inline-block bg-background px-2 py-1 text-sm font-medium text-foreground';
 
 /** The arithmetic of a view with deductions: boxes - strip = node (P3). */
 export type StripEquation = {
@@ -42,7 +42,7 @@ function Equation({ eq }: { eq: StripEquation }) {
       </p>
       <div
         aria-hidden="true"
-        className="mt-2 flex h-4 w-full overflow-hidden border border-budget-hatch/60"
+        className="rounded mt-2 flex h-4 w-full overflow-hidden border border-budget-hatch/60"
       >
         <div className="bg-budget-hatch/70" style={{ width: `${(1 - share) * 100}%` }} />
         <div className="budget-hatch flex-1" />
@@ -92,7 +92,7 @@ export function MinusStrip({
     );
   };
   return (
-    <section className="budget-hatch mt-3 border border-budget-hatch/60 p-3 text-budget-box-foreground">
+    <section className="rounded budget-hatch mt-3 border border-budget-hatch/60 p-3 text-budget-box-foreground">
       <div>
         <h2 className="text-sm font-semibold">{LABELS.stripHeading}</h2>
         {avg.length > 0 && (

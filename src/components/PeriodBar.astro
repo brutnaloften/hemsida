@@ -49,7 +49,7 @@ const current = items.find((i) => i.current);
                 href={i.href}
                 aria-current={i.current ? 'page' : undefined}
                 class:list={[
-                  'flex min-h-11 flex-col justify-center px-4 py-1 outline-offset-2 focus-visible:outline focus-visible:outline-2',
+                  'rounded flex min-h-11 flex-col justify-center px-4 py-1 outline-offset-2 focus-visible:outline focus-visible:outline-2',
                   i.current
                     ? 'bg-background ring-1 ring-foreground'
                     : 'text-muted-foreground hover:bg-background/60 hover:text-foreground',
@@ -65,13 +65,13 @@ const current = items.find((i) => i.current);
     }
     <details class:list={['relative min-w-0', dropdownOnly ? '' : 'sm:hidden']}>
       <summary
-        class="flex min-h-11 cursor-pointer list-none items-center gap-2 bg-background px-4 py-1 ring-1 ring-foreground outline-offset-2 focus-visible:outline focus-visible:outline-2 [&::-webkit-details-marker]:hidden"
+        class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded bg-background px-4 py-1 ring-1 ring-foreground outline-offset-2 focus-visible:outline focus-visible:outline-2 [&::-webkit-details-marker]:hidden"
       >
         <span class="shrink-0 whitespace-nowrap font-mono text-sm font-medium">{current?.id ?? term}</span>
         <span class="min-w-0 truncate text-xs text-muted-foreground">{current?.subtitle}</span>
         <span aria-hidden="true">&#9662;</span>
       </summary>
-      <ul class="absolute left-0 top-full z-40 mt-1 min-w-56 border bg-background p-1 shadow-md">
+      <ul class="absolute left-0 top-full z-40 mt-1 min-w-56 rounded border bg-background p-1 shadow-md">
         {
           items.map((i) => (
             <li>
@@ -79,7 +79,7 @@ const current = items.find((i) => i.current);
                 href={i.href}
                 aria-current={i.current ? 'page' : undefined}
                 class:list={[
-                  'flex min-h-11 flex-col justify-center px-3 py-1 hover:bg-muted',
+                  'rounded flex min-h-11 flex-col justify-center px-3 py-1 hover:bg-muted',
                   i.current && 'font-medium ring-1 ring-foreground',
                 ]}
               >

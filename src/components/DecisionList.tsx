@@ -33,7 +33,7 @@ interface Props {
 }
 
 const selectClass =
-  'h-10 max-w-full border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'h-10 max-w-full rounded border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 
 function Chips<T extends string>({
@@ -59,7 +59,7 @@ function Chips<T extends string>({
           aria-pressed={selected === o.value}
           onClick={() => onSelect(o.value)}
           className={cn(
-            'min-h-9 border-[1.5px] px-2.5 text-[0.8125rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+            'rounded min-h-9 border-[1.5px] px-2.5 text-[0.8125rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
             selected === o.value
               ? 'border-foreground bg-foreground text-background'
               : 'border-border hover:bg-accent',
@@ -147,7 +147,7 @@ export default function DecisionList({
       <form
         role="search"
         aria-label="Sök och filtrera beslut"
-        className="grid grid-cols-[minmax(0,1fr)] gap-3 border p-3.5"
+        className="grid grid-cols-[minmax(0,1fr)] gap-3 rounded border p-3.5"
         onSubmit={(e) => e.preventDefault()}
       >
         <div>
@@ -219,7 +219,7 @@ export default function DecisionList({
           {active && (
             <button
               type="button"
-              className="h-10 border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
+              className="h-10 rounded border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
               onClick={() => {
                 setInput('');
                 setFilters((f) => ({ ...EMPTY_FILTERS, sort: f.sort }));
@@ -259,7 +259,7 @@ export default function DecisionList({
       {!waiting && !failed && visible.length < matchCount && (
         <button
           type="button"
-          className="mt-4 h-10 border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
+          className="mt-4 h-10 rounded border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
           onClick={() => setShown((n) => n + PAGE_SIZE)}
         >
           Visa fler

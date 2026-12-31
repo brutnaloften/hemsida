@@ -14,7 +14,7 @@ const { figures, designation } = Astro.props;
 
 {
   figures.length > 0 && (
-    <details class="mt-2 border border-border p-3 text-sm">
+    <details class="mt-2 rounded border border-border p-3 text-sm">
       <summary class="cursor-pointer font-medium">
         {designation && `${designation}: `}Belopp som nämns i texten ({figures.length})
       </summary>

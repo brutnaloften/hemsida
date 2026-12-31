@@ -14,13 +14,28 @@ each kind of fact its own line or column.
    narrower screens it stacks under the title.
 4. Labels and figures go in an aligned grid, never in a sentence of counts.
 5. One filled or boxed signal per row, besides party chips. Everything else is text.
-6. Lists have dividers between items, not boxes around them.
+6. Lists have dividers between items, not boxes around them. The exception is the start page, where
+   every list is a set of cards, decisions included (owner, 2027-01-01).
 7. 4-8px within a group, 16-24px between groups.
 8. One link per destination. A whole row may be that one link.
 9. One vote display everywhere: `VoteSummary` in `src/components/ui/vote-summary.tsx`.
 
 Leave out what the reader does not need in a list: identifiers such as document numbers, and lines
 that say something is missing ("no linked promise").
+
+## Corners
+
+One radius, 4px, on the site and on the share cards. The owner decided it on 2026-12-31
+(bead `hemsida-2g4b`), replacing square corners.
+
+- Rounded: boxes with a border or a fill, buttons, inputs, selects, popups, chips, tags, badges,
+  bars (the outer corners; segments stay straight) and toggles.
+- Straight: one-sided borders (quotes, rules, the header and footer), full-width bands, divided
+  lists and their rows, table cells, and the small shapes that carry meaning (timeline markers,
+  progress marks, legend swatches).
+- Use the bare `rounded` class (in CSS, `@apply rounded`), no other `rounded-*` step or value.
+  `src/styles/corner-radius.test.ts` checks this; it cannot tell that a new box is missing the
+  class.
 
 ## Also
 

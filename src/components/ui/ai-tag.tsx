@@ -53,7 +53,7 @@ export function AiTag({ className, kind = 'verdict' }: Props) {
         type="button"
         aria-label={TAGS[kind].label}
         aria-describedby={TAGS[kind].warningId}
-        className="relative inline-flex h-[18px] cursor-help after:absolute after:-inset-2 items-center border border-foreground px-1.5 text-[0.6875rem] font-bold leading-none tracking-wider text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="relative inline-flex h-[18px] cursor-help after:absolute after:-inset-2 items-center rounded border border-foreground px-1.5 text-[0.6875rem] font-bold leading-none tracking-wider text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         AI
       </button>
