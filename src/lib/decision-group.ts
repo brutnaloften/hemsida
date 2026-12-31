@@ -1,0 +1,200 @@
+/**
+ * Folds a promise's prop, bet and sfs evidence into one card per Riksdag decision, at build time.
+ * A view only: verdict logic keeps reading `evidence`. Pure so it can be tested without Astro.
+ */
+import {
+  countHandlers,
+  documentKeys,
+  documentUrl,
+  lawUrl,
+  mainPoint,
+  ownVotes,
+} from '@/lib/decision-page';
+import type { TimelineStep } from '@/lib/promise-page';
+import type { Decision, DecisionPoint } from '@/schema/decision';
+import type { PARTIES, RiksdagEvidence, VoteValue } from '@/schema/promise';
+
+type Party = (typeof PARTIES)[number];
+type Relevance = RiksdagEvidence['relevance'];
+type Kind = 'prop' | 'bet' | 'sfs';
+
+const KIND_ORDER: Record<string, number> = { prop: 0, bet: 1, sfs: 2 };
+
+export interface DecisionIndex {
+  /** `<kind>:<dok_id>` to the one decision that document identifies. */
+  byDocument: ReadonlyMap<string, Decision>;
+  handlers: ReadonlyMap<string, number>;
+}
+
+/** The linking rule is the decision page's (`documentKeys`): a shared document identifies none. */
+export function buildDecisionIndex(decisions: readonly Decision[]): DecisionIndex {
+  const handlers = countHandlers(decisions);
+  const byDocument = new Map<string, Decision>();
+  for (const d of decisions) {
+    for (const [dokId, kind] of documentKeys(d, handlers)) byDocument.set(`${kind}:${dokId}`, d);
+  }
+  return { byDocument, handlers };
+}
+
+export interface DecisionGroup {
+  decision: Decision;
+  /** prop, bet, sfs. */
+  entries: RiksdagEvidence[];
+}
+
+export type GroupedEvidence =
+  | { type: 'decision'; group: DecisionGroup }
+  | { type: 'document'; evidence: RiksdagEvidence };
+
+/** Each decision takes the place of its first entry; every entry ends up exactly once. */
+export function groupEvidence(
+  docs: readonly RiksdagEvidence[],
+  index: DecisionIndex,
+): GroupedEvidence[] {
+  const groups = new Map<string, DecisionGroup>();
+  const out: GroupedEvidence[] = [];
+  for (const evidence of docs) {
+    const decision = index.byDocument.get(`${evidence.kind}:${evidence.dok_id}`);
+    if (!decision) {
+      out.push({ type: 'document', evidence });
+      continue;
+    }
+    let group = groups.get(decision.id);
+    if (!group) {
+      group = { decision, entries: [] };
+      groups.set(decision.id, group);
+      out.push({ type: 'decision', group });
+    }
+    group.entries.push(evidence);
+  }
+  for (const g of groups.values()) {
+    g.entries.sort((a, b) => KIND_ORDER[a.kind]! - KIND_ORDER[b.kind]!);
+  }
+  return out;
+}
+
+export type GroupedStep = TimelineStep | { type: 'decision'; group: DecisionGroup };
+
+const stepDate = (s: GroupedStep): string =>
+  s.type === 'decision' ? s.group.decision.date : 'evidence' in s ? s.evidence.date : '';
+
+/**
+ * `buildTimelineSteps` with the decided documents folded. A card stands at the chamber's decision
+ * date; the promise stays first and the missing stages last.
+ */
+export function groupSteps(steps: readonly TimelineStep[], index: DecisionIndex): GroupedStep[] {
+  const docs = steps.flatMap((s) => (s.type === 'document' ? [s.evidence] : []));
+  const grouped = new Map<RiksdagEvidence, GroupedEvidence>();
+  for (const g of groupEvidence(docs, index)) {
+    grouped.set(g.type === 'document' ? g.evidence : firstOf(g.group, docs), g);
+  }
+  const dated = steps
+    .filter((s) => s.type !== 'promise' && s.type !== 'missing')
+    .flatMap((s): GroupedStep[] => {
+      if (s.type !== 'document') return [s];
+      const g = grouped.get(s.evidence);
+      if (!g) return [];
+      return [g.type === 'decision' ? g : s];
+    })
+    .sort((a, b) => stepDate(a).localeCompare(stepDate(b)));
+  return [
+    ...steps.filter((s) => s.type === 'promise'),
+    ...dated,
+    ...steps.filter((s) => s.type === 'missing'),
+  ];
+}
+
+const firstOf = (group: DecisionGroup, docs: readonly RiksdagEvidence[]) =>
+  docs.find((d) => group.entries.includes(d))!;
+
+export interface CardRelevance {
+  /** The label on the card itself. */
+  mark: Relevance;
+  /** The documents differ, so each shows its own label. */
+  mixed: boolean;
+}
+
+/**
+ * One label when the documents agree. Otherwise `contradicts` on the bet entry (without one, on
+ * every entry) marks the card, and each document carries its own label.
+ */
+export function cardRelevance(entries: readonly RiksdagEvidence[]): CardRelevance {
+  if (entries.every((e) => e.relevance === entries[0]!.relevance)) {
+    return { mark: entries[0]!.relevance, mixed: false };
+  }
+  const bet = entries.find((e) => e.kind === 'bet');
+  return { mark: bet?.relevance === 'contradicts' ? 'contradicts' : 'full', mixed: true };
+}
+
+/**
+ * The point the card's tally and party lines are about: the one the bet evidence took its votes
+ * from, else the point that decides the proposal.
+ */
+export function cardPoint(group: DecisionGroup): DecisionPoint | undefined {
+  const punkt = group.entries.find((e) => e.kind === 'bet')?.vote_point?.punkt;
+  const own = group.decision.points.find((p) => String(p.punkt) === punkt);
+  return own ?? mainPoint(group.decision);
+}
+
+/** One line per promise party with a recorded stance, on the card's point. */
+export function cardVotes(
+  group: DecisionGroup,
+  parties: readonly Party[],
+): { party: Party; stance: VoteValue }[] {
+  const recorded = group.entries.find((e) => e.kind === 'bet')?.votes;
+  if (recorded) {
+    return parties.flatMap((party) => {
+      const stance = recorded[party];
+      return stance ? [{ party, stance }] : [];
+    });
+  }
+  // `against` lists every stance, also a yes.
+  return ownVotes(parties, cardPoint(group)?.vote, true);
+}
+
+export interface TrailDocument {
+  kind: Kind;
+  dokId: string;
+  label: string;
+  url: string;
+  /** The promise's entry; a document of the decision that is no evidence has none. */
+  entry: RiksdagEvidence | undefined;
+}
+
+/** A decision with more laws than this lists only those the promise cites; the rest are on it. */
+const MAX_OTHER_LAWS = 3;
+
+const PROPOSAL_PREFIX = {
+  proposition: 'Prop.',
+  skrivelse: 'Skr.',
+  redogorelse: 'Redog.',
+  framstallning: 'Framst.',
+} as const;
+
+/** prop, bet, SFS: the promise's entries and the other documents that identify the decision. */
+export function documentTrail(group: DecisionGroup, index: DecisionIndex): TrailDocument[] {
+  const d = group.decision;
+  const cited = new Map(group.entries.map((e) => [`${e.kind}:${e.dok_id}`, e]));
+  const own = documentKeys(d, index.handlers).map(([dokId, kind]): TrailDocument => {
+    const entry = cited.get(`${kind}:${dokId}`);
+    if (entry) return { kind, dokId, label: entry.designation, url: entry.url, entry };
+    if (kind === 'bet') {
+      const label = `Bet. ${d.rm}:${d.beteckning}`;
+      return { kind, dokId, label, url: documentUrl(dokId), entry };
+    }
+    if (kind === 'prop') {
+      const p = d.proposals.find((x) => x.dok_id === dokId)!;
+      const label = `${PROPOSAL_PREFIX[p.kind]} ${p.designation}`;
+      return { kind, dokId, label, url: documentUrl(dokId), entry };
+    }
+    const sfs = d.laws.find((l) => `sfs-${l.sfs.replace(':', '-')}` === dokId)!.sfs;
+    return { kind, dokId, label: `SFS ${sfs}`, url: lawUrl(sfs), entry };
+  });
+  // A law the promise does not cite is listed only where one proposal identifies what the decision
+  // is about: a budget betänkande's laws say nothing to the promise.
+  const identified = own.some((t) => t.kind === 'prop');
+  const otherLaws = own.filter((t) => t.kind === 'sfs' && !t.entry).length;
+  return own
+    .filter((t) => t.entry || t.kind !== 'sfs' || (identified && otherLaws <= MAX_OTHER_LAWS))
+    .sort((a, b) => KIND_ORDER[a.kind]! - KIND_ORDER[b.kind]!);
+}

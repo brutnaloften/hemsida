@@ -1,0 +1,125 @@
+---
+/**
+ * One Riksdag decision in a promise's timeline: what it is, the tally, how the promise's parties
+ * vote, the notes on the promise's documents and the document trail.
+ */
+import FigureBlock from '@/components/FigureBlock.astro';
+import ExtLink from '@/components/decision/ExtLink.astro';
+import { VoteBadge } from '@/components/ui/vote-badge';
+import { PartyChip } from '@/components/ui/party-chip';
+import {
+  cardPoint,
+  cardRelevance,
+  cardVotes,
+  documentTrail,
+  type DecisionGroup,
+  type DecisionIndex,
+} from '@/lib/decision-group';
+import * as text from '@/lib/decision-text';
+import { partyName } from '@/lib/promise-labels';
+import { siteBase } from '@/lib/site-base';
+import { partyRole } from '@/lib/terms';
+import { PARTIES, VOTE_VALUES } from '@/schema/promise';
+import type { Term } from '@/schema/term';
+
+interface Props {
+  group: DecisionGroup;
+  decisions: DecisionIndex;
+  parties: readonly (typeof PARTIES)[number][];
+  termRecord: Term | undefined;
+}
+const { group, decisions, parties, termRecord } = Astro.props;
+const d = group.decision;
+const href = `${siteBase()}beslut/${d.id}/`;
+const result = text.resultOf(d);
+const point = cardPoint(group);
+const vote = point?.vote;
+const votes = cardVotes(group, parties);
+const { mixed } = cardRelevance(group.entries);
+const trail = documentTrail(group, decisions);
+// With several documents in the card, a note or a figure block names the one it is about.
+const several = trail.length > 1;
+---
+
+<div class="mt-2 grid min-w-0 gap-2.5 border-2 border-foreground p-3 sm:p-4">
+  <p class="text-base font-semibold [overflow-wrap:anywhere]">
+    <a href={href} class="underline underline-offset-2">{d.title}</a>
+  </p>
+  <p><span class="result-tag" data-tone={result.tone}>{result.label}</span></p>
+  {
+    vote && (
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div class="vote-bar max-w-56" role="img" aria-label={text.tallyLabel(vote.totals)}>
+          {VOTE_VALUES.map((v, i) => vote.totals[i]! > 0 && <span data-vote={v} style={`flex:${vote.totals[i]} 0 0`} />)}
+        </div>
+        <p class="text-sm">
+          <strong>{vote.totals[0]}</strong> ja &middot; <strong>{vote.totals[1]}</strong> nej
+          {vote.totals[2] > 0 && <> &middot; <strong>{vote.totals[2]}</strong> avstår</>}
+        </p>
+      </div>
+    )
+  }
+  {text.cardNotes(d, point).map((n) => <p class="text-sm text-muted-foreground">{n}</p>)}
+  {
+    votes.length > 0 && (
+      <ul class="space-y-1.5">
+        {votes.map(({ party, stance }) => (
+          <li class="flex flex-wrap items-center gap-2 text-sm font-medium">
+            <PartyChip party={party} role={termRecord && partyRole(termRecord, party)} size="inline" decorative />
+            {stance === 'absent' ? (
+              <span>{partyName(party)} är frånvarande</span>
+            ) : (
+              <>
+                <span>{partyName(party)} röstar</span>
+                <VoteBadge vote={stance} />
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    group.entries.map(
+      (e) =>
+        e.note && (
+          <p class="text-sm [overflow-wrap:anywhere]">
+            {several && <span class="font-medium">{e.designation}: </span>}
+            {e.note}
+          </p>
+        ),
+    )
+  }
+  {
+    group.entries.map((e) => (
+      <FigureBlock figures={e.figures ?? []} designation={several ? e.designation : undefined} />
+    ))
+  }
+  <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-2 text-[0.8125rem] text-muted-foreground">
+    <span class="text-[0.6875rem] font-semibold uppercase tracking-wider">{text.TRAIL_LABEL}</span>
+    <ul class="contents">
+      {
+        trail.map((t, i) => (
+          <li class="[overflow-wrap:anywhere]">
+            {i > 0 && <span aria-hidden="true">&rarr; </span>}
+            <ExtLink href={t.url}>{t.label}</ExtLink>
+            {t.entry?.kind === 'sfs' && ` (${text.lawDateNote(t.entry.date, t.entry.in_force_unset === true)})`}
+            {mixed && t.entry?.relevance === 'partial' && ' (delvis relevant)'}
+            {mixed && t.entry?.relevance === 'contradicts' && (
+              <>
+                {' '}
+                <span class="evidence-against">Motverkar</span>
+                <span class="sr-only"> löftet</span>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="text-sm">
+    <a href={href} class="inline-flex min-h-11 items-center underline underline-offset-2">
+      {text.readMore(d.points.some((p) => p.vote))}
+    </a>
+  </p>
+</div>

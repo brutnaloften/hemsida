@@ -295,6 +295,41 @@ export function moreLawsSummary(firstSfs: string, total: number): string {
   return `SFS ${firstSfs} och ${total - 1} lagar till`;
 }
 
+// --- the decision card on the promise page --------------------------------------------------------
+
+export const CARD_LABEL = 'Riksdagsbeslut';
+export const TRAIL_LABEL = 'Dokument';
+export const CONTROL_HEADING = 'Beslut och dokument att kontrollera mot';
+
+export const readMore = (hasVotes: boolean) =>
+  hasVotes ? 'Läs om beslutet och se alla röster' : 'Läs om beslutet';
+
+/** What the card says about a law's date: the evidence's date is the day it starts, or was issued. */
+export function lawDateNote(date: string, unset: boolean): string {
+  return unset ? `utfärdad ${date}, datum för ikraftträdande inte bestämt` : `börjar gälla ${date}`;
+}
+
+/**
+ * The sentences under the card's tally, or instead of it. Nothing where the tally says what the
+ * result line says: the committee wins the point that adopts the proposal.
+ */
+export function cardNotes(d: Decision, point: DecisionPoint | undefined): string[] {
+  if (!point?.vote) {
+    // Votes on other points are on the decision page, which the card links to.
+    if (!point && d.points.some((p) => p.method === 'vote')) return [];
+    return [mainPointNote(d, point)];
+  }
+  const plain =
+    point.punkt === d.main_point &&
+    point.winner === 'committee' &&
+    point.vote.about === 'decision' &&
+    d.outcome === 'adopted';
+  if (plain) return [];
+  const yes = tallyNote(d, point) ?? YES_MEANS;
+  const winner = winnerNote(point, d.laws.length > 0);
+  return [mainPointNote(d, point), yes, ...(winner ? [winner] : [])];
+}
+
 // --- the Riksdag's own summary ------------------------------------------------------------------
 
 /** Text the riksdagen.se page carries around the summary (party vote lists, links), not part of it. */

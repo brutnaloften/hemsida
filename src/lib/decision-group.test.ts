@@ -1,0 +1,220 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  buildDecisionIndex,
+  cardRelevance,
+  cardVotes,
+  documentTrail,
+  groupEvidence,
+  groupSteps,
+  type GroupedStep,
+} from '@/lib/decision-group';
+import { buildPromiseIndex, touchedPromises } from '@/lib/decision-page';
+import { buildTimelineSteps, uniqueDocuments } from '@/lib/promise-page';
+import { decisionSchema, type Decision } from '@/schema/decision';
+import {
+  isRiksdagEvidence,
+  promiseSchema,
+  type PromiseRecord,
+  type RiksdagEvidence,
+} from '@/schema/promise';
+
+const data = new URL('../data/', import.meta.url);
+const read = <T>(dir: string, parse: (value: unknown) => T): T[] =>
+  readdirSync(data).flatMap((term) => {
+    let files: string[];
+    try {
+      files = readdirSync(new URL(`${term}/${dir}/`, data));
+    } catch {
+      return [];
+    }
+    return files
+      .filter((f) => f.endsWith('.json'))
+      .map((f) =>
+        parse(JSON.parse(readFileSync(new URL(`${term}/${dir}/${f}`, data), 'utf8')) as unknown),
+      );
+  });
+
+const decisions = read<Decision>('decisions', (v) => decisionSchema.parse(v));
+const promises = read<PromiseRecord>('promises', (v) => promiseSchema.parse(v));
+const index = buildDecisionIndex(decisions);
+const byId = new Map(promises.map((p) => [p.id, p]));
+const L = byId.get('val2022-l-fortsatt-inblandning-av-fossilfria-branslen')!;
+
+const documentsIn = (steps: readonly GroupedStep[]): RiksdagEvidence[] =>
+  steps.flatMap((s) =>
+    s.type === 'decision' ? s.group.entries : s.type === 'document' ? [s.evidence] : [],
+  );
+const ids = (docs: readonly RiksdagEvidence[]) => docs.map((d) => d.dok_id).sort();
+
+const entry = (
+  kind: RiksdagEvidence['kind'],
+  dok_id: string,
+  relevance: RiksdagEvidence['relevance'] = 'full',
+): RiksdagEvidence => ({
+  kind,
+  dok_id,
+  designation: dok_id,
+  title: dok_id,
+  date: '2023-01-01',
+  url: 'https://data.riksdagen.se/',
+  relevance,
+  note: null,
+});
+
+const decision = (id: string, over: Partial<Decision> = {}): Decision => ({
+  id,
+  term: '2022-2026',
+  dok_id: id,
+  rm: '2023/24',
+  beteckning: id,
+  title: id,
+  committee: 'MJU',
+  date: '2023-11-30',
+  published: '2023-11-23',
+  outcome: 'adopted',
+  summary: [],
+  proposals: [{ dok_id: `prop-${id}`, designation: '2023/24:28', title: '', kind: 'proposition' }],
+  laws: [],
+  points: [],
+  main_point: null,
+  motions: [],
+  ...over,
+});
+
+describe('groupEvidence', () => {
+  it('folds prop, bet and sfs of one decision, in pipeline order', () => {
+    const laws = [{ sfs: '2023:823', title: '', base_sfs: '2017:1201', in_force: null }];
+    const i = buildDecisionIndex([decision('a', { laws })]);
+    const out = groupEvidence(
+      [entry('sfs', 'sfs-2023-823'), entry('dir', 'x'), entry('bet', 'a'), entry('prop', 'prop-a')],
+      i,
+    );
+    expect(out.map((g) => g.type)).toEqual(['decision', 'document']);
+    expect(out[0]!.type === 'decision' && out[0]!.group.entries.map((e) => e.kind)).toEqual([
+      'prop',
+      'bet',
+      'sfs',
+    ]);
+  });
+
+  it('leaves a proposal or a law that several decisions share as its own entry', () => {
+    const shared = {
+      proposals: [
+        { dok_id: 'p', designation: '2023/24:28', title: '', kind: 'proposition' as const },
+      ],
+      laws: [{ sfs: '2023:1', title: '', base_sfs: '2000:1', in_force: null }],
+    };
+    const i = buildDecisionIndex([decision('a', shared), decision('b', shared)]);
+    const out = groupEvidence([entry('prop', 'p'), entry('sfs', 'sfs-2023-1')], i);
+    expect(out.map((g) => g.type)).toEqual(['document', 'document']);
+  });
+
+  it('keeps the proposal of a rejected or budget decision apart', () => {
+    const budget = decision('b', {
+      proposals: [{ dok_id: 'p1', designation: '2023/24:1', title: '', kind: 'proposition' }],
+    });
+    const i = buildDecisionIndex([decision('a', { outcome: 'rejected' }), budget]);
+    const out = groupEvidence([entry('prop', 'prop-a'), entry('prop', 'p1')], i);
+    expect(out.map((g) => g.type)).toEqual(['document', 'document']);
+  });
+});
+
+describe('documentTrail', () => {
+  const laws = [{ sfs: '2023:823', title: '', base_sfs: '2017:1201', in_force: null }];
+  const trail = (d: Decision) =>
+    documentTrail({ decision: d, entries: [entry('bet', 'a')] }, buildDecisionIndex([d])).map(
+      (t) => t.kind,
+    );
+
+  it('lists an uncited law only where a proposal identifies the decision', () => {
+    expect(trail(decision('a', { laws }))).toEqual(['prop', 'bet', 'sfs']);
+    expect(trail(decision('a', { laws, proposals: [] }))).toEqual(['bet']);
+  });
+});
+
+describe('cardRelevance', () => {
+  it('marks the card when the bet entry works against the promise', () => {
+    expect(cardRelevance([entry('bet', 'a', 'contradicts'), entry('sfs', 's', 'partial')])).toEqual(
+      {
+        mark: 'contradicts',
+        mixed: true,
+      },
+    );
+    expect(cardRelevance([entry('prop', 'p', 'contradicts'), entry('bet', 'a')])).toEqual({
+      mark: 'full',
+      mixed: true,
+    });
+    expect(cardRelevance([entry('bet', 'a', 'partial')])).toEqual({
+      mark: 'partial',
+      mixed: false,
+    });
+  });
+});
+
+describe('cardVotes', () => {
+  it('gives one line per party with a recorded stance', () => {
+    const bet = { ...entry('bet', 'a'), votes: { L: 'yes' as const } };
+    expect(cardVotes({ decision: decision('a'), entries: [bet] }, ['M', 'L'])).toEqual([
+      { party: 'L', stance: 'yes' },
+    ]);
+  });
+});
+
+describe('the Liberalerna reduktionsplikt promise', () => {
+  const before = buildTimelineSteps(L, undefined);
+  const after = groupSteps(before, index);
+  const shown = (steps: readonly GroupedStep[]) => steps.filter((s) => s.type !== 'missing');
+
+  it('goes from eight entries to five, at the decision dates', () => {
+    expect(shown(before)).toHaveLength(8);
+    expect(shown(after).map((s) => s.type)).toEqual([
+      'promise',
+      'agreement',
+      'decision',
+      'document',
+      'decision',
+    ]);
+    const cards = after.flatMap((s) => (s.type === 'decision' ? [s.group] : []));
+    expect(cards.map((g) => g.decision.date)).toEqual(['2023-11-30', '2025-05-22']);
+    expect(cardVotes(cards[0]!, L.parties)).toEqual([{ party: 'L', stance: 'yes' }]);
+    expect(documentTrail(cards[0]!, index).map((t) => t.label)).toEqual([
+      'Prop. 2023/24:28',
+      'Bet. 2023/24:MJU5',
+      'SFS 2023:823',
+    ]);
+  });
+});
+
+describe('every promise', () => {
+  const linkIndex = buildPromiseIndex(promises);
+
+  it('keeps every evidence entry after grouping', () => {
+    let cards = 0;
+    for (const p of promises) {
+      const before = buildTimelineSteps(p, undefined);
+      const after = groupSteps(before, index);
+      const expected = uniqueDocuments(p.evidence.filter(isRiksdagEvidence));
+      const got = documentsIn(after);
+      expect(ids(got), p.id).toEqual(ids(expected));
+      expect(new Set(got).size, p.id).toBe(got.length);
+      const rest = (steps: readonly GroupedStep[]) =>
+        steps.filter((s) => s.type !== 'document' && s.type !== 'decision');
+      expect(rest(after), p.id).toEqual(rest(before));
+
+      for (const s of after) {
+        if (s.type !== 'decision') continue;
+        cards++;
+        // The card shows each of its entries in the trail, and the decision page lists the promise.
+        const trail = documentTrail(s.group, index).flatMap((t) => (t.entry ? [t.entry] : []));
+        expect(ids(trail), p.id).toEqual(ids(s.group.entries));
+        const touched = touchedPromises(s.group.decision, linkIndex, index.handlers);
+        expect(
+          [...touched.same, ...touched.against].map((t) => t.promise.id),
+          p.id,
+        ).toContain(p.id);
+      }
+    }
+    expect(cards).toBeGreaterThan(0);
+  });
+});

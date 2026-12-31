@@ -1,0 +1,19 @@
+---
+/** One document in "Granska bedömningen": its link, kind and relevance. */
+import type { RiksdagEvidence } from '@/schema/promise';
+import { evidenceKindLabel } from '@/lib/promise-labels';
+
+interface Props {
+  entry: RiksdagEvidence;
+}
+const { entry: d } = Astro.props;
+---
+
+<a href={d.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">
+  {d.designation}
+</a>{' '}
+<span class="text-muted-foreground">
+  {evidenceKindLabel(d)}
+  {d.relevance === 'partial' && ', delvis relevant'}
+  {d.relevance === 'contradicts' && ', motverkar löftet'}
+</span>
