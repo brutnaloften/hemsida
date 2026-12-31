@@ -207,6 +207,11 @@ Fields: `punkt`, `rubrik`, `forslag` (HTML), `beslutstyp`, `motforslag_nummer`, 
 
 `dokaktivitet` items are `{kod, namn, datum, status, ordning, process}`, e.g. `UBE / Beredning / 2024-05-02 / inträffat`. They give the date trail through the process.
 
+### Motions
+
+- A `mot` item of `dokumentlista` has `subtyp` `Partimotion`, `Kommittémotion` or `Enskild motion`, the signers as text in `undertitel` and the committee in `organ`. A riksmöte is listed with `doktyp=mot&rm=...` (2,000 to 4,200 motions, 200 per page).
+- `dokumentstatus` of a motion has `dokforslag.forslag[]` (`nummer`, `lydelse`, `utskottet`, `kammaren`, `behandlas_i`; `behandlas_i_punkt` was empty), `dokintressent.intressent[]` (`namn`, `partibet`, `roll`) and `dokuppgift` with `motgrund` (what it answers). `forslag`, `intressent` and `referens` are bare objects when there is one.
+
 ## Voteringar
 
 ### voteringlista: per-member rows or aggregates

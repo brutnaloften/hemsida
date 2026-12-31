@@ -279,7 +279,15 @@ export interface RiksdagClient {
   getVoteTotals(args: { rm: string; bet: string }): Promise<VoteTotals[]>;
 }
 
-export function createRiksdagClient(options: RiksdagClientOptions = {}): RiksdagClient {
+/** `createRiksdagClient`'s extra for callers that need fields `getDocumentStatus` leaves out. */
+export interface RawStatusClient {
+  /** `dokumentstatus/{dok_id}.json` as served, throttled like every other request. */
+  getDocumentStatusJson(dokId: string): Promise<unknown>;
+}
+
+export function createRiksdagClient(
+  options: RiksdagClientOptions = {},
+): RiksdagClient & RawStatusClient {
   const doFetch = options.fetch ?? fetch;
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const now = options.now ?? Date.now;
@@ -361,6 +369,14 @@ export function createRiksdagClient(options: RiksdagClientOptions = {}): Riksdag
 
   return {
     listDocuments,
+
+    getDocumentStatusJson(dokId) {
+      return get(
+        `/dokumentstatus/${encodeURIComponent(dokId)}.json`,
+        new URLSearchParams(),
+        z.unknown(),
+      );
+    },
 
     async *listAllDocuments(params) {
       let page = 1;
