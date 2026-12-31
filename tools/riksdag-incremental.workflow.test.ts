@@ -79,6 +79,7 @@ describe('riksdag-incremental.yml', () => {
       'tools/out/score-cache',
       'tools/out/sfsr-cache',
       'tools/out/sfs-store',
+      'tools/out/motions',
     ];
 
     it('has an actions/cache restore step before the pipeline step', () => {

@@ -90,6 +90,9 @@
  *      model, no cost. A failure is recorded as `incomplete` and never loses the run. Then
  *      `refresh-repeals.ts` rereads the register pages of 400 of the base acts in the decision files of
  *      all terms (1 request/s) and writes their repeal dates.
+ *  9d. (hemsida-5l60.25) `ingest-motions.ts` for the same terms (offline under `--fake`): motion
+ *      files for new motions of the decisions and new `mot` evidence, answers and points for those
+ *      awaiting them. Bounded requests; a failure is `incomplete` and never loses the run.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -169,6 +172,8 @@ import {
   interruptedOutcome,
   jobSummaryLines,
   lastEndedTerm,
+  MOTIONS_STEP,
+  subprocessTimeoutMs,
   advanceConsideredLaws,
   consideredLawsPath,
   consideredLawsSchema,
@@ -231,6 +236,9 @@ const decisionTerms = [...new Set([endedTerm, term])].sort();
 const ENDED_TERM_REFRESH_TIMEOUT_MS = 20 * 60 * 1000;
 /** 400 register pages at one a second, with room for slow answers. */
 const REPEAL_REFRESH_TIMEOUT_MS = 12 * 60 * 1000;
+/** Requests to data.riksdagen.se one run spends on motions, at one a second; the rest wait. */
+const MOTION_MAX_REQUESTS = 500;
+const MOTION_TIMEOUT_MS = 12 * 60 * 1000;
 /** The refresh never runs past this much of the whole run: the commit comes after it, inside the
  * workflow step's own 85-minute timeout. */
 const ENDED_TERM_REFRESH_END_MS = 75 * 60 * 1000;
@@ -303,9 +311,13 @@ if (dryRun) {
           ? '.'
           : `, after ingest-riksdag, fetch-riksdag-text and ingest-sfs for the ended term ${endedTerm}.`),
     );
+    console.log(
+      `9d. Motion files (ingest-motions, free) for ${decisionTerms.join(' and ')}, at most ` +
+        `${MOTION_MAX_REQUESTS} requests.`,
+    );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
     console.log(
-      `11. One PR labelled "${PR_LABEL}", only if a promise, a decision file or freshness.json changed.`,
+      `11. One PR labelled "${PR_LABEL}", only if a promise, a decision or motion file or freshness.json changed.`,
     );
   }
   console.log('Dry run: no network call made, no credential needed, no file changed. Exiting 0.');
@@ -1191,7 +1203,7 @@ try {
       execFileSync('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args], {
         cwd: scriptRoot,
         stdio: 'inherit',
-        timeout: Math.max(1, deadline - Date.now()),
+        timeout: subprocessTimeoutMs(deadline - Date.now()),
       });
     };
     attempt(`refresh of ${endedTerm}`, () => {
@@ -1227,12 +1239,9 @@ try {
         {
           cwd: scriptRoot,
           stdio: 'inherit',
-          timeout: Math.max(
-            1,
-            Math.min(
-              REPEAL_REFRESH_TIMEOUT_MS,
-              ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
-            ),
+          timeout: subprocessTimeoutMs(
+            REPEAL_REFRESH_TIMEOUT_MS,
+            ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
           ),
         },
       );
@@ -1246,6 +1255,45 @@ try {
         sent: 0,
         cached: 0,
         skipped: decisionFailures.length,
+      }),
+    );
+  }
+
+  // --- 9d. Motion files (hemsida-5l60.25): after the decision files they are selected from. --------
+  // Free; a bounded number of requests a run. It writes file by file, so a failed or cut-off run
+  // keeps what it has and the next one takes the rest.
+  try {
+    const args = [
+      '--root',
+      root,
+      '--out-dir',
+      scoreOutDir,
+      '--term',
+      decisionTerms.join(','),
+      ...(fake ? ['--offline'] : ['--max-requests', String(MOTION_MAX_REQUESTS)]),
+    ];
+    console.error(`$ node tools/ingest-motions.ts ${args.join(' ')}`);
+    execFileSync(
+      'node',
+      ['--experimental-strip-types', resolve(scriptRoot, 'tools/ingest-motions.ts'), ...args],
+      {
+        cwd: scriptRoot,
+        stdio: 'inherit',
+        timeout: subprocessTimeoutMs(
+          MOTION_TIMEOUT_MS,
+          ENDED_TERM_REFRESH_END_MS - process.uptime() * 1000,
+        ),
+      },
+    );
+  } catch (err) {
+    console.error(`ingest-motions failed: ${err instanceof Error ? err.message : String(err)}`);
+    stepReports.push(
+      reportOf(MOTIONS_STEP, linkRunName, {
+        status: 'incomplete',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: 1,
       }),
     );
   }
@@ -1338,11 +1386,13 @@ try {
   // gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
   const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
   const decisionsChanged = allChanged.some((p) => p.includes('/decisions/'));
+  const motionsChanged = allChanged.some((p) => p.includes('/motions/'));
 
   if (
     !shouldOpenPr({
       promiseChanged: promiseChanges.length > 0,
       decisionsChanged,
+      motionsChanged,
       watermarkAdvanced,
     })
   ) {
@@ -1364,7 +1414,7 @@ try {
     // An advanced considered-laws ledger is reverted with freshness.json below: it changed no
     // promise, so the next run plans the same laws again and judges them from the cache.
     console.error(
-      'No promise or decision changes and the watermark did not advance; no PR to open.',
+      'No promise, decision or motion changes and the watermark did not advance; no PR to open.',
     );
     try {
       gitAt(root, 'checkout', '--', 'src/data/freshness.json');

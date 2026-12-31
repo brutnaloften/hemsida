@@ -13,10 +13,13 @@
  */
 import { wrongDecisionMonths } from '../decided-by.ts';
 import { decisionId, lostContent, termOfRm } from '../decisions.ts';
+import { lostMotionContent } from '../motions.ts';
 import type { DocumentStatus } from '../riksdag.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
 import {
   decisionSchema,
+  motionSchema,
+  type Motion,
   isRiksdagEvidence,
   type Evidence,
   type PromiseRecord,
@@ -451,6 +454,8 @@ export interface PrCheckInput {
   consideredLaws?: { base: unknown; head: unknown };
   /** Every changed decision file: its text at base and head (`undefined` where it does not exist). */
   decisions?: readonly { path: string; base: string | undefined; head: string | undefined }[];
+  /** Every changed motion file, the same way. */
+  motions?: readonly { path: string; base: string | undefined; head: string | undefined }[];
 }
 
 /**
@@ -629,6 +634,56 @@ function checkDecisions(decisions: PrCheckInput['decisions']): Finding[] {
   });
 }
 
+/**
+ * A changed motion file (hemsida-5l60.25) must still exist, parse against the schema, sit under the
+ * id and term its own riksmöte and number give, and say no less than it did: nothing that
+ * `ingest-motions` refuses to drop (`lostMotionContent`), and points on as many yrkanden. Facts
+ * only, so no model judges it.
+ */
+function checkMotions(motions: PrCheckInput['motions']): Finding[] {
+  const problem = (path: string, detail: string): Finding => ({
+    category: 'other_rule_violation',
+    severity: 'hard',
+    detail: `${path} ${detail}`,
+  });
+  const parse = (text: string) => {
+    try {
+      return motionSchema.safeParse(JSON.parse(text));
+    } catch {
+      return undefined;
+    }
+  };
+  return (motions ?? []).flatMap(({ path, base, head }) => {
+    if (head === undefined) {
+      return [problem(path, 'was deleted; this pipeline never deletes a motion file')];
+    }
+    const parsed = parse(head);
+    if (!parsed) return [problem(path, 'is not valid JSON on head')];
+    if (!parsed.success) {
+      return [problem(path, `does not parse against the motion schema: ${parsed.error.message}`)];
+    }
+    const m = parsed.data;
+    const term = termOfRm(m.rm);
+    if (
+      m.id !== decisionId(m.rm, m.number) ||
+      m.term !== term ||
+      path !== `src/data/${term}/motions/${m.id}.json`
+    ) {
+      return [problem(path, `does not match its own id ${m.id} and riksmöte ${m.rm}`)];
+    }
+    const before = base === undefined ? undefined : parse(base);
+    if (!before?.success) return [];
+    const pointed = (v: Motion) => v.yrkanden.filter((y) => y.points).length;
+    const lost = [
+      ...lostMotionContent(m, before.data),
+      ...(pointed(m) < pointed(before.data)
+        ? [`points ${pointed(before.data)} -> ${pointed(m)}`]
+        : []),
+    ];
+    return lost.length > 0 ? [problem(path, `dropped ${lost.join(', ')}`)] : [];
+  });
+}
+
 /** Runs every PR-level check and returns every finding (not tied to one promise file). */
 export function runPrChecks(input: PrCheckInput): Finding[] {
   return [
@@ -637,5 +692,6 @@ export function runPrChecks(input: PrCheckInput): Finding[] {
     ...checkReasoningPending(input.reasoningPending),
     ...checkConsideredLaws(input.consideredLaws),
     ...checkDecisions(input.decisions),
+    ...checkMotions(input.motions),
   ];
 }

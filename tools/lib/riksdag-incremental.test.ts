@@ -15,6 +15,8 @@ import {
   interruptedOutcome,
   jobSummaryLines,
   lastEndedTerm,
+  MOTIONS_STEP,
+  subprocessTimeoutMs,
   DECISIONS_STEP,
   newlyIssuedLaws,
   advanceConsideredLaws,
@@ -255,28 +257,53 @@ describe('shouldOpenPr', () => {
   // window growing forever on any run that found nothing to judge.
   it('opens a PR when a promise changed, regardless of the watermark', () => {
     expect(
-      shouldOpenPr({ promiseChanged: true, decisionsChanged: false, watermarkAdvanced: false }),
+      shouldOpenPr({
+        promiseChanged: true,
+        decisionsChanged: false,
+        motionsChanged: false,
+        watermarkAdvanced: false,
+      }),
     ).toBe(true);
     expect(
-      shouldOpenPr({ promiseChanged: true, decisionsChanged: false, watermarkAdvanced: true }),
+      shouldOpenPr({
+        promiseChanged: true,
+        decisionsChanged: false,
+        motionsChanged: false,
+        watermarkAdvanced: true,
+      }),
     ).toBe(true);
   });
 
   it('opens a PR when the watermark advanced, even with zero promise changes', () => {
     expect(
-      shouldOpenPr({ promiseChanged: false, decisionsChanged: false, watermarkAdvanced: true }),
+      shouldOpenPr({
+        promiseChanged: false,
+        decisionsChanged: false,
+        motionsChanged: false,
+        watermarkAdvanced: true,
+      }),
     ).toBe(true);
   });
 
   it('opens a PR when only decision files changed', () => {
     expect(
-      shouldOpenPr({ promiseChanged: false, decisionsChanged: true, watermarkAdvanced: false }),
+      shouldOpenPr({
+        promiseChanged: false,
+        decisionsChanged: true,
+        motionsChanged: false,
+        watermarkAdvanced: false,
+      }),
     ).toBe(true);
   });
 
   it('opens no PR when neither happened (a fetchedAt-only bump is never worth one)', () => {
     expect(
-      shouldOpenPr({ promiseChanged: false, decisionsChanged: false, watermarkAdvanced: false }),
+      shouldOpenPr({
+        promiseChanged: false,
+        decisionsChanged: false,
+        motionsChanged: false,
+        watermarkAdvanced: false,
+      }),
     ).toBe(false);
   });
 });
@@ -698,7 +725,7 @@ describe('decision files', () => {
       'src/data/2022-2026/decisions/notes.json',
       'src/data/2022-2026/decisions/x/2023-24-mju5.json',
       'src/data/2022-2026/decision-texts/2023-24-mju5.json',
-      'src/data/2022-2026/motions/2023-24-1.json',
+      'src/data/2022-2026/motion-texts/2023-24-1.json',
     ];
     expect(disallowedStagingPaths(bad)).toEqual(bad);
   });
@@ -724,5 +751,51 @@ describe('decision files', () => {
     expect(
       interruptedOutcome(DECISIONS_STEP, 'r', 'incomplete', { committed: true }).annotation,
     ).toContain('builds the decision files again');
+  });
+});
+
+describe('motion files', () => {
+  it('may be staged, and nothing else under a motions directory', () => {
+    expect(disallowedStagingPaths(['src/data/2022-2026/motions/2023-24-2761.json'])).toEqual([]);
+    const bad = [
+      'src/data/2022-2026/motions/list.json',
+      'src/data/2022-2026/motions/x/2023-24-1.json',
+    ];
+    expect(disallowedStagingPaths(bad)).toEqual(bad);
+  });
+
+  it('opens a PR when only motion files changed', () => {
+    expect(
+      shouldOpenPr({
+        promiseChanged: false,
+        decisionsChanged: false,
+        motionsChanged: true,
+        watermarkAdvanced: false,
+      }),
+    ).toBe(true);
+  });
+
+  it('a failed step does not hold the watermark back', () => {
+    const report: StepReport = {
+      step: MOTIONS_STEP,
+      run_name: 'r',
+      status: 'incomplete',
+      sent: 0,
+      cached: 0,
+      skipped: 1,
+      cost_usd: 0,
+    };
+    expect(shouldHoldBackWatermark([report])).toBe(false);
+    expect(
+      interruptedOutcome(MOTIONS_STEP, 'r', 'incomplete', { committed: true }).annotation,
+    ).toContain('takes the motions that are missing');
+  });
+});
+
+describe('subprocessTimeoutMs', () => {
+  it('gives the smallest limit as a whole number of at least 1', () => {
+    expect(subprocessTimeoutMs(720_000, 101_234.56)).toBe(101_234);
+    expect(subprocessTimeoutMs(720_000, 4_500_000)).toBe(720_000);
+    expect(subprocessTimeoutMs(720_000, -5.5)).toBe(1);
   });
 });

@@ -207,7 +207,9 @@ export const PENDING_DAYS = 500;
 /** True while a yrkande may still get its answer: the file is fetched again. */
 export function isPending(motion: Motion, today: string): boolean {
   const age = (Date.parse(today) - Date.parse(motion.filed)) / 86_400_000;
-  return age <= PENDING_DAYS && motion.yrkanden.some((y) => y.chamber === null);
+  // No yrkanden at all is a response given before the Riksdag had registered them.
+  const open = motion.yrkanden.length === 0 || motion.yrkanden.some((y) => y.chamber === null);
+  return age <= PENDING_DAYS && open;
 }
 
 /** What `next` says less about than `prev`: non-empty means the response was incomplete. */
@@ -218,9 +220,12 @@ export function lostMotionContent(next: Motion, prev: Motion): string[] {
       lost.push(`${key} ${prev[key].length} -> ${next[key].length}`);
     }
   }
-  const answered = (m: Motion, key: 'committee' | 'chamber') =>
+  for (const key of ['committee', 'answers'] as const) {
+    if (prev[key] !== null && next[key] === null) lost.push(key);
+  }
+  const answered = (m: Motion, key: 'committee' | 'chamber' | 'report') =>
     m.yrkanden.filter((y) => y[key] !== null).length;
-  for (const key of ['committee', 'chamber'] as const) {
+  for (const key of ['committee', 'chamber', 'report'] as const) {
     if (answered(next, key) < answered(prev, key)) lost.push(`${key} answers`);
   }
   return lost;
