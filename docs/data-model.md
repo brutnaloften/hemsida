@@ -590,3 +590,11 @@ node --experimental-strip-types tools/fill-votes.ts --dry-run [--term T] [--id-p
 ```
 
 Requests are cached in `tools/out/votes-cache/` (`--refresh` re-evaluates entries that already have votes but does not bypass that cache; delete the directory to refetch) and paced at 1 per second. Votes never change a verdict by themselves: `broken` still needs an explicit contrary act (see the verdict rules), and the contrary-decision check (`hemsida-fu6g`) reads a party's vote only as part of the decision it is cast on. The promise page shows them under the Riksdag document ("Så röstade partierna") with party chip, a symbol and the word per vote; colours are the `--vote-*` variables in `globals.css`, contrast-tested.
+
+## Motions
+
+A motion gets a file, `src/data/<term>/motions/<id>.json`, when it is a party or committee motion (`subtyp` `Partimotion` or `Kommittémotion`) and is either `mot` evidence on a promise or cited by a decision point that was decided by a vote. Individual members' motions never do; as evidence they keep their link to riksdagen.se. The schema is `src/schema/motion.ts` (strict, never holds model text). The id is `<rm>-<number>` (`2023-24-2761`) and the term is that of the motion's riksmöte, so a 2021/22 motion answered in 2022/23 has no file.
+
+`tools/ingest-motions.ts` (logic in `tools/lib/motions.ts`) writes the files: the candidates from the committed decision and promise files, `subtyp` from `dokumentlista`, then one `dokumentstatus` request per selected motion for its yrkanden (the text, the committee's proposal, the chamber's decision, the betänkande) and signers. It runs without a local cache. A file whose yrkanden all have the chamber's answer is final; one that lacks an answer is fetched again for 500 days after filing. A response with less than the file holds is not written, and no file is ever deleted. `--since D` takes on only motions answered by a decision on or after D (evidence motions are always considered); `--dry-run` lists to count the selection but fetches no motion and writes no data file.
+
+A motion cited by no point's text (some are disposed of through an annex) is only selected when it is evidence.
