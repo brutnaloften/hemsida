@@ -82,6 +82,8 @@ const several = trail.length > 1;
             <PartyChip party={party} role={termRecord && partyRole(termRecord, party)} size="inline" decorative />
             {stance === 'absent' ? (
               <span>{partyName(party)} är frånvarande</span>
+            ) : stance === 'abstain' ? (
+              <span>{partyName(party)} avstår från att rösta</span>
             ) : (
               <>
                 <span>{partyName(party)} röstar</span>
