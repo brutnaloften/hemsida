@@ -48,6 +48,9 @@ describe('parseOmfattning', () => {
     expect(keys('ändr. 3 §, rubr. närmast före 8 §')).toEqual([':3']);
     expect(keys('ändr. p 2 ikrafttr.- och övergångsbest. till 2014:481')).toEqual([]);
     expect(keys('ändr. 5 kap. 12 § i 2025:135')).toEqual(['5:12']);
+    expect(
+      keys('ändr. 2 kap. 7 §, punkt 2 i ikraftträdande- och övergångsbest. till 1976:871'),
+    ).toEqual(['2:7']);
     expect(keys('utgår genom 2023:414')).toEqual([]);
     expect(keys('forts. giltighet')).toEqual([]);
   });

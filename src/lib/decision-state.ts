@@ -34,9 +34,9 @@ export function parseOmfattning(omfattning: string): Provisions {
       .replace(/författningsrubr\.?|kapitelrubr\.?/gi, '')
       // Everything after "rubr." lists headings.
       .replace(/rubr(?:\.|ik(?:en|erna)?)?(?![a-zåäö]).*$/i, '')
-      // "p 3 ikrafttr.- och övergångsbest. till 2014:481".
+      // "p 3 ikrafttr.- och övergångsbest. till 2014:481", "punkt 2 i ikraftträdande- och ...".
       .replace(
-        /(?:\b(?:p|punkt(?:en|erna)?)\b\.?\s*\d+(?:\s*(?:,|och)\s*\d+)*\s*(?:av\s+)?)?(?:ikrafttr\.?\s*-?\s*och\s+)?övergångsbest\.?(?:\s*till)?/gi,
+        /(?:\b(?:p|punkt(?:en|erna)?)\b\.?[^;§]*?)?(?:ikraft[a-zåäö.]*\s*-?\s*och\s+)?övergångsbest\.?(?:\s*till)?/gi,
         '',
       )
       .replace(/\d{4}:\d+/g, '');
