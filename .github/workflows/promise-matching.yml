@@ -113,6 +113,7 @@ jobs:
           MAX_COST_USD: ${{ steps.match.outputs.remaining_usd || '0' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
+          mkdir -p tools/out
           node --experimental-strip-types tools/check-recurrences.ts \
             --judge api --ci-api-billing --max-cost "$MAX_COST_USD" \
             --summary-out tools/out/check-summary.json ${DRY_RUN:+"$DRY_RUN"} | tee tools/out/check.log
