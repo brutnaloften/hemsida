@@ -1,0 +1,9 @@
+---
+import BeslutPage from '@/components/pages/BeslutPage.astro';
+import { termPaths } from '@/lib/term-paths';
+
+export const getStaticPaths = termPaths;
+const { term } = Astro.params;
+---
+
+<BeslutPage term={term!} />

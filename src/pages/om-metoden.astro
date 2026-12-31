@@ -10,6 +10,8 @@ import {
 } from "../schema/promise";
 
 import { MIN_SHARE_TOTAL, outcomeGroups } from "../lib/facit";
+import { termsWithDecisions } from "../lib/decision-data";
+import { termYears, YES_MEANS } from "../lib/decision-text";
 import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
 import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
 import { suggestPromiseUrl } from "../lib/promise-page";
@@ -30,6 +32,7 @@ const terms = (await getTerms())
       sources,
     ),
   );
+const decisionTerms = await termsWithDecisions();
 const usage = verdictUsage(entries.map((e) => e.data));
 const unused = VERDICTS.filter((v) => usage[v] === 0);
 const number = (n: number) => n.toLocaleString("sv-SE");
@@ -171,6 +174,34 @@ const stages = [
         statistik tillsammans med dokument som visar vad som har gjorts, när det finns en statistikserie
         som svarar på frågan. Oppositionspartiers resultatlöften bedöms efter partiets egna handlingar,
         med statistiken bara som bakgrund.
+      </p>
+    </section>
+
+    <section id="beslut" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Så visar vi riksdagens beslut</h2>
+      <p>
+        Under Beslut finns ärenden som riksdagen avgör under {decisionTerms.length === 1 ? "mandatperioden" : "mandatperioderna"}{" "}
+        {joinSwedish(decisionTerms.map(termYears))}. Varje ärende har ett betänkande från ett utskott
+        och en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
+        riksdagens öppna data. Lagarna hämtar vi från registret över svensk författningssamling. Vi
+        hämtar nya beslut varje vecka.
+      </p>
+      <p>
+        Ett löfte är kopplat till ett beslut när ärendets betänkande finns bland löftets belägg, eller
+        en lag som inte hör till något annat beslut. Löftet är också kopplat när belägget är en
+        proposition som riksdagen säger ja till och som inget annat betänkande behandlar.
+        Budgetpropositionen räknas inte. Ett beslut kan gå i löftets riktning eller motverka löftet.
+      </p>
+      <p>
+        Omröstningen som visas först gäller den första punkten i betänkandet där riksdagen antar eller
+        avslår ett förslag eller en lag. Vi visar ingen omröstning överst om ärendet saknar en sådan
+        punkt, om riksdagen avgör punkten utan omröstning eller om rösterna saknas i riksdagens öppna
+        data. Omröstningar om andra punkter står längre ned på beslutets sida. {YES_MEANS}
+      </p>
+      <p>
+        I listan betyder &quot;Partierna röstar olika&quot; att partierna inte röstar lika i minst en
+        av ärendets omröstningar. &quot;Utan omröstning&quot; betyder att riksdagen avgör hela ärendet
+        utan omröstning.
       </p>
     </section>
 

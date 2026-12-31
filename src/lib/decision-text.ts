@@ -244,6 +244,8 @@ export function decisionStep(d: Decision, point: DecisionPoint | undefined): str
 /** Said above the tally when a yes in the vote is not a yes to what the result line says. */
 export function tallyNote(d: Decision, point: DecisionPoint): string | undefined {
   // A vote on the reasoning is said by `mainPointNote`, under the tally.
+  // After a part yes the committee may propose a no on this point, and the files do not say.
+  if (point.vote?.about === 'decision' && d.outcome === 'partly') return YES_MEANS;
   if (
     point.vote?.about === 'decision' &&
     d.outcome === 'rejected' &&
@@ -345,4 +347,54 @@ export function quotedSummary(d: Pick<Decision, 'summary' | 'outcome'>): {
   const remaining = after === '' ? rest : [after, ...rest];
   if (remaining.length === 0) return { paragraphs, omitted: false };
   return { paragraphs: remaining, omitted: true };
+}
+
+// --- the decision list --------------------------------------------------------------------------
+
+/** "2022–2026". */
+export const termYears = (term: string) => term.replace('-', '–');
+
+export const LIST_TITLE = 'Beslut i riksdagen';
+
+export const LIST_INTRO =
+  'Här ser du vad riksdagen beslutar under mandatperioden och hur partierna röstar när det blir omröstning.';
+
+export const noDecisions = (years: string) =>
+  `Vi har inte lagt in besluten från mandatperioden ${years} ännu.`;
+
+const num = (n: number) => n.toLocaleString('sv-SE');
+
+/** How many of the list's decisions touch a promise; the list has at least one decision. */
+export function listCountSentence({
+  total,
+  withPromises,
+}: {
+  total: number;
+  withPromises: number;
+}): string {
+  if (total === 1) {
+    return withPromises === 0
+      ? 'Beslutet har inget kopplat löfte.'
+      : 'Beslutet rör minst ett löfte.';
+  }
+  if (withPromises === 0) return `Inget av de ${num(total)} besluten har ett kopplat löfte.`;
+  if (withPromises === 1) return `Ett av ${num(total)} beslut rör minst ett löfte.`;
+  return `Av ${num(total)} beslut rör ${num(withPromises)} minst ett löfte.`;
+}
+
+export function listDescription(
+  years: string,
+  { total, withPromises }: { total: number; withPromises: number },
+): string {
+  if (total === 0) return noDecisions(years);
+  const votes =
+    withPromises > 0
+      ? ', hur partierna röstar och vilka löften besluten rör'
+      : ' och hur partierna röstar';
+  return `Se vad riksdagen beslutar ${years}${votes}.`;
+}
+
+export function promiseCountLabel(n: number): string {
+  if (n === 0) return NO_PROMISE_TAG;
+  return n === 1 ? '1 löfte' : `${num(n)} löften`;
 }
