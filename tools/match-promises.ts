@@ -9,7 +9,7 @@
  * Sonnet confirms what it kept. Runs on the local subscription login; refuses ANTHROPIC_API_KEY. Cached
  * in tools/out/match-cache and resumable. Options: --screen-model, --confirm-model, --concurrency,
  * --max-tokens, --max-cost (both caps off by default, counted over the whole cache), --report <f.md>,
- * --out <f.json>. Writes src/data/promise-threads.json (the site does not read it) and no promise file.
+ * --out <f.json>. Writes src/data/promise-threads.json (the site reads only its threads) and no promise file.
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

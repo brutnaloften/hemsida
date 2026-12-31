@@ -1,6 +1,6 @@
 # Promise threads across election years
 
-`tools/match-promises.ts` (bead `hemsida-gx7d.4`) finds the manifesto promises a party has made before. The result is `src/data/promise-threads.json`. The site does not read it, and the tool changes no promise file.
+`tools/match-promises.ts` (bead `hemsida-gx7d.4`) finds the manifesto promises a party has made before. The result is `src/data/promise-threads.json`. The site reads only its threads (see "On the site"), and the tool changes no promise file.
 
 ```sh
 node --experimental-strip-types tools/match-promises.ts --dry-run    # plan and usage so far
@@ -38,3 +38,7 @@ A candidate cites earlier promises that were confirmed as `same` or `variant` of
 | `reviewed_doubtful`           | a reviewer found the citations doubtful; the reason is in `tools/promise-thread-overrides.json`, keyed by the later promise |
 
 `strong` is still model-judged: read the pair before showing it to a visitor.
+
+## On the site
+
+A promise page shows a purple "Analys" card, "Lovat förut", when the promise is a key in `src/data/promised-before.json` (`src/lib/promised-before.ts`). That list is picked by hand from the `strong` candidates: each pair was read, only the same commitment is cited, and pairs whose earlier promise looks delivered are left out. A new run of the tool adds no card by itself. The card goes away when a cited promise, or an earlier one in its thread, gets a verdict that records delivery.
