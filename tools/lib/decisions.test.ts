@@ -144,6 +144,14 @@ describe('parseDecision', () => {
     expect(point(parse('hb01mju5'), 1)?.vilande).toBeUndefined();
   });
 
+  it('leaves the law of an amendment to its second betänkande', () => {
+    const d = parse('hd01ku32', [
+      law('2026:1', ['2025/26:KU32', '2026/27:KU9']),
+      law('2026:2', ['2025/26:KU32']),
+    ]);
+    expect(d.laws.map((l) => l.sfs)).toEqual(['2026:2']);
+  });
+
   it('does not guess when a budget point grants and rejects the same proposal', () => {
     const d = parse('hd01tu1');
     expect(d).toMatchObject({ outcome: 'other', main_point: 2 });

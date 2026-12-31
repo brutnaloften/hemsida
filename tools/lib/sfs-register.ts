@@ -61,10 +61,13 @@ function clean(s: string): string {
   return decodeEntities(named).replace(/\s+/g, ' ').trim();
 }
 
+/** Old acts share a number and are told apart by a page: `1904:26 s.1`. */
+const SFS_NUMBER = String.raw`\d{4}:\d+(?:\s+s\.\s?\d+)?`;
+
 /** Base act SFS numbers of an advanced-search result page (`SFS-nummer: 2010:800`). */
 export function parseSearchResults(html: string): string[] {
   const out: string[] = [];
-  for (const m of html.matchAll(/SFS-nummer:\s*(\d{4}:\d+)/g)) {
+  for (const m of html.matchAll(new RegExp(`SFS-nummer:\\s*(${SFS_NUMBER})`, 'g'))) {
     if (!out.includes(m[1]!)) out.push(m[1]!);
   }
   return out;
@@ -221,8 +224,12 @@ export function parseRegisterPage(html: string): RegisterPage {
   const body = html.slice(start);
   const parts = body.split('result-inner-sub-box-container');
   const head = parts[0]!;
-  const sfsMatch = /SFS-nummer\s*·\s*(\d{4}:\d+)/.exec(clean(head.replace(/<[^>]+>/g, ' ')));
-  const titleMatch = /<span class="bold">([^<]*\(\d{4}:\d+\)[^<]*)<\/span>/.exec(head);
+  const sfsMatch = new RegExp(`SFS-nummer\\s*·\\s*(${SFS_NUMBER})`).exec(
+    clean(head.replace(/<[^>]+>/g, ' ')),
+  );
+  const titleMatch = new RegExp(`<span class="bold">([^<]*\\(${SFS_NUMBER}\\)[^<]*)</span>`).exec(
+    head,
+  );
   if (!sfsMatch || !titleMatch) throw new Error('SFS register page without a base act header');
   const base = entry(sfsMatch[1]!, clean(titleMatch[1]!), head);
   const amendments: RegisterEntry[] = [];
@@ -306,17 +313,21 @@ export function applySfsPropCorrections(
 }
 
 /**
- * Committed supplement for laws the register gives no Förarbeten at all, so that `matchingLaws`
+ * Committed supplement for laws the register gives no Förarbeten at all (or that could not be
+ * read from it), so that `matchingLaws`
  * never links them (SFS 2026:253, the new 33 kap. brottsbalken), or no in-force date, so that
  * apply-links never shows them (SFS 2023:866, a repeal-only act: `mergeLaw` fills the register's
  * empty Ikraft from the supplement). Keyed `sfs-YYYY-N`; `props` are riksdag store dok_ids.
- * `tools/sfs-supplements.json`, read by ingest-sfs and apply-links.
+ * A law of a committee bill (no proposition) has empty `props` and names its betänkande in `bets`;
+ * only build-decisions uses it. `tools/sfs-supplements.json`, read by ingest-sfs, judge-sfs,
+ * apply-links and build-decisions.
  */
 export const sfsSupplementsSchema = z.record(
   z.string().regex(/^sfs-\d{4}-\d+$/),
   sfsLawSchema
     .omit({ url: true })
-    .extend({ props: z.array(z.string()).min(1), reason: z.string().min(1) }),
+    .extend({ reason: z.string().min(1) })
+    .refine((e) => e.props.length > 0 || e.bets.length > 0, 'needs props or bets'),
 );
 export type SfsSupplements = z.infer<typeof sfsSupplementsSchema>;
 
@@ -353,6 +364,18 @@ export function applySfsSupplements(
     }
   }
   return { laws, byProp };
+}
+
+/**
+ * Add every supplemented law to `laws` (keyed by SFS number), for build-decisions, which matches a
+ * law to a decision by `bets` alone and so needs no proposition. A law a store also has is merged.
+ */
+export function addSupplementLaws(laws: Map<string, SfsLaw>, supplements: SfsSupplements): void {
+  for (const { reason: _reason, ...entry } of Object.values(supplements)) {
+    const law: SfsLaw = { ...entry, url: sfsDocUrl(entry.sfs) };
+    const have = laws.get(law.sfs);
+    laws.set(law.sfs, have ? mergeLaw(have, law) : law);
+  }
 }
 
 /** A register entry and the base act whose page it was read from. */

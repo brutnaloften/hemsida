@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applySfsPropCorrections,
+  addSupplementLaws,
   applySfsSupplements,
   applyStartOrdinances,
   classifySearchPage,
@@ -10,6 +11,7 @@ import {
   parseIkraft,
   parseRegisterPage,
   parseSearchResults,
+  registerUrl,
   searchPageUrl,
   type SfsLaw,
   sfsDocUrl,
@@ -290,6 +292,56 @@ const linked: SfsLaw = {
   rskr: [],
   url: sfsDocUrl('2026:252'),
 };
+
+describe('an SFS number with a page', () => {
+  it('keeps the page in the search hit and in the register URL (SFS 1904:26 s.1)', () => {
+    const [sfs] = parseSearchResults('<div>SFS-nummer: 1904:26 s.1</div>');
+    expect(sfs).toBe('1904:26 s.1');
+    expect(new URL(registerUrl(sfs!)).searchParams.get('bet')).toBe('1904:26 s.1');
+  });
+
+  it('parses the register page of a paged base act', () => {
+    const page = parseRegisterPage(
+      `<div class="search-results-content"><div>SFS-nummer · 1904:26 s.1</div>
+      <span class="bold">Lag (1904:26 s.1) om vissa internationella rättsförhållanden</span></div>`,
+    );
+    expect(page.base).toMatchObject({
+      sfs: '1904:26 s.1',
+      title: 'Lag (1904:26 s.1) om vissa internationella rättsförhållanden',
+    });
+  });
+});
+
+describe('addSupplementLaws', () => {
+  const committeeBill = {
+    'sfs-2024-237': {
+      sfs: '2024:237',
+      title: 'Lag (2024:237) om vissa kirurgiska ingrepp i könsorganen',
+      base_sfs: '2024:237',
+      omfattning: null,
+      ikraft: '2025-07-01',
+      props: [],
+      bets: ['2023/24:SoU22'],
+      rskr: ['2023/24:159'],
+      reason: 'committee bill',
+    },
+  };
+
+  it('adds a law without a proposition and unions the betänkanden of one a store has', () => {
+    const laws = new Map([['2025:1', { ...linked, sfs: '2025:1', bets: ['2025/26:JuU1'] }]]);
+    addSupplementLaws(laws, sfsSupplementsSchema.parse(committeeBill));
+    addSupplementLaws(laws, {
+      'sfs-2025-1': { ...committeeBill['sfs-2024-237'], sfs: '2025:1' },
+    });
+    expect(laws.get('2024:237')).toMatchObject({ url: sfsDocUrl('2024:237'), props: [] });
+    expect(laws.get('2025:1')!.bets).toEqual(['2025/26:JuU1', '2023/24:SoU22']);
+  });
+
+  it('rejects an entry with neither a proposition nor a betänkande', () => {
+    const entry = { ...committeeBill['sfs-2024-237'], bets: [] };
+    expect(sfsSupplementsSchema.safeParse({ 'sfs-2024-237': entry }).success).toBe(false);
+  });
+});
 
 describe('applySfsSupplements', () => {
   const store = { laws: { 'sfs-2026-252': linked }, byProp: { P95: ['sfs-2026-252'] } };
