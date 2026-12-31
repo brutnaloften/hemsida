@@ -6,10 +6,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { Ask, Request } from '../match/model.ts';
-import { passages, type CardMaterial } from './material.ts';
-
-export const TERMS_INSTRUCTIONS = `You get a Swedish election promise, maybe in several wordings from different years. A full-text search in government agreements must find every passage about its subject, so that nobody can wrongly claim that an agreement does not mention it.
-Answer with 4 to 12 lowercase Swedish search strings: the words, word stems and synonyms an agreement could use for the subject, also other names for the same reform and the broader reform it belongs to. A stem that matches its inflections and compounds is best ("strandskydd", "hyressätt", "nattåg", "sovvagn"). No word so general that it is everywhere ("sverige", "regeringen", "skola", "lag").`;
+import type { CardMaterial } from './material.ts';
 
 export const WRITE_INSTRUCTIONS = `You write the "Analys" text on a page of a Swedish site that tracks election promises. The page is about one promise that the party has made before. You write a headline and a short running text in Swedish, in the voice of a good news desk: plain, exact, for someone who has not seen our data.
 
@@ -24,6 +21,7 @@ The argument:
 - A conclusion about events, not a grade: "Någon lag blir det inte" is analysis; "sviker sina väljare" is not allowed.
 
 Possible to follow:
+- The text is about what happens to the demand of the page's party: name the party (never only as one in a row of parties, and never leave it out), and say where it stands on the matter or what it gets. Another party is there only for what it does to that demand.
 - Introduce everything you mention, and name an agreement by what it is ("januariavtalet, överenskommelsen som gör att S kan regera"). No "det nya avtalet", "den regeringen" or "förslaget" the text has not named.
 - Every "den", "det", "partiet" and every verb has one possible referent; otherwise repeat the noun. Watch "och"-clauses whose subject could be two things.
 - A party, person, event or agreement is there because of what it does to this demand, and the sentence says what. An agreement that does not touch the subject is mentioned only when that is the point.
@@ -37,7 +35,8 @@ Swedish:
 
 Truth:
 - Never make a result sound stronger or weaker than the verdict. "Löpt ut" is not broken; a law that covers part of a promise is part of it. That no document is linked does not show that nothing happens later. A budget proposed by an opposition party is not carried out. A current term that has just begun allows no "aldrig".
-- You may use your own knowledge of Swedish politics for context and reasons (who a government depends on, why something stalls), only where you are certain. Quotes, figures, what a document or agreement says, and verdicts come from the material. Say that something is missing only about a government agreement, and only when the search of its full text shows no mention under any wording.
+- You may use your own knowledge of Swedish politics for context and reasons (who a government depends on, why something stalls), only where you are certain. Quotes, figures, what a document or agreement says, and verdicts come from the material. Say that something is missing only about a government agreement, and only after reading its whole text, given below: an agreement often covers a matter in other words, under a broader heading, or by saying that a reform or an inquiry's proposals "genomförs" or "ligger fast". The same care goes for "bara", "enda", "inte" and "aldrig".
+- Leave nothing out that changes the picture: a law or strategy the Riksdag or government has already adopted on the matter, an agreement line that touches it, or the other direction of what the same government does.
 - Mind the dates: a manifesto is written before its election, when the roles of the previous term still hold. It is now the end of 2026: the 2022–2026 term is over and the 2026–2030 term has just begun.
 - Do not claim more than you need: no who else wanted something, what a government or an inquiry thought, or in what order things came, unless the point rests on it and you are certain.
 
@@ -48,7 +47,9 @@ text: L får in fri hyressättning i januariavtalet, överenskommelsen som gör 
 
 Silence is better than stretching. If the record and what you know with certainty support no conclusion beyond "the party has promised this before" (which the page already says), answer "conclusion": false with empty headline and text.`;
 
-export const CHECK_INSTRUCTIONS = `You check a short Swedish analysis text about an election promise before it is published. A wrong claim damages the site; a missing text costs little. You get the material the writer had, the passages of the government agreements that a full-text search finds for the subject (with the number of hits per search string), and the draft split into numbered items (item 0 is the headline). Read the draft as a stranger, then judge every item.
+export const CHECK_INSTRUCTIONS = `You check a short Swedish analysis text about an election promise before it is published. A wrong claim damages the site; a missing text costs little. You get the whole text of the government agreements, the material the writer had, and the draft split into numbered items (item 0 is the headline). Read the draft as a stranger, then judge every item.
+
+For every item that says something is missing, not mentioned, not done, or that something is "bara", "enda", "ännu inte" or "aldrig": search the whole agreements and the material for the matter in every wording, synonym and broader heading, including "genomförs" or "ligger fast" about a reform or an inquiry's proposals that contain it, before you accept it.
 
 House rules you must not object to:
 - The present tense for past decisions and events is required, also with an earlier year ("Riksdagen beslutar 2022", "I juni 2022 beslutar riksdagen").
@@ -60,12 +61,14 @@ House rules you must not object to:
 Set "ok": false with "kind": "error" only if a reader would be told something false or misleading, or could not follow:
 - it contradicts the material, or a fact or reason is wrong or you are not certain of it;
 - a quote, a figure, a verdict, or what a document or agreement says is not as the material has it;
-- it says an agreement does not mention or contain something, and a passage does mention it, in any wording, or passages are cut off where it could be;
+- it says an agreement does not mention or contain something, and the agreement does cover it, in any wording or under a broader heading;
+- it leaves out a fact that changes the picture: a law or strategy already adopted on the matter, an agreement line that touches it, or the other direction of what the same government does;
 - it gets time wrong: who governs when a promise is made or an event happens, what comes before what. A manifesto is written before its election: "i opposition" or "i regering" about what a manifesto asks must fit the party's role when it wrote it, not the term that follows;
 - it credits a party with something that is not its doing;
 - it makes a result sound stronger or weaker than the verdicts and documents show. "Löpt ut" or a lack of linked documents alone does not show that nothing happened; accept "det blir ingen lag" only if you know it;
 - a pronoun, subject or verb has two possible referents, something is used before it is introduced, or clauses do not fit together (a "när" or "men" with no real relation);
-- it is not grammatical Swedish, or grades a party.
+- it is not grammatical Swedish, or grades a party;
+- (item 0) the headline and text never say what happens to the demand of the page's party, or never name that party.
 The headline is also an error if the text and material do not carry its conclusion.
 Set "ok": false with "kind": "style" for anything less: wording that could be better or vaguer than it should, a step or measure the point does not need, a retelling in date order, a list at the end, a closing summary, a hedge.
 "reason": at most 30 words of English, written before you decide. When "ok" is true, "kind" is "none".`;
@@ -76,7 +79,6 @@ const obj = (properties: Record<string, unknown>) => ({
   required: Object.keys(properties),
   additionalProperties: false,
 });
-export const TERMS_JSON_SCHEMA = obj({ terms: { type: 'array', items: { type: 'string' } } });
 export const WRITE_JSON_SCHEMA = obj({
   point: { type: 'string' },
   conclusion: { type: 'boolean' },
@@ -108,34 +110,33 @@ export const sentences = (d: Draft): string[] => [
   ...d.text.split(/(?<=[.!?]["”]?)\s+(?=["”]?[A-ZÅÄÖ])/),
 ];
 
-export function termsRequest(m: CardMaterial, model: string): Request {
-  return {
-    model,
-    instructions: TERMS_INSTRUCTIONS,
-    prompt: m.subject,
-    schema: TERMS_JSON_SCHEMA,
-  };
-}
+/**
+ * The whole agreements go into the instructions, the same for every card: the prefix is cached, so
+ * reading all of them costs little, and no "nämns inte" rests on a choice of passages.
+ */
+const withAgreements = (instructions: string, docs: ReadonlyMap<string, string>): string =>
+  [
+    instructions,
+    '## GOVERNMENT AGREEMENTS (whole texts)',
+    ...[...docs.keys()].sort().map((id) => `### ${id}\n${docs.get(id)}`),
+  ].join('\n\n');
 
-export const parseTerms = (output: unknown): string[] =>
-  z
-    .object({ terms: z.array(z.string()).min(1) })
-    .parse(output)
-    .terms.map((t) => t.toLowerCase().trim())
-    .filter((t) => t.length > 2);
-
-/** The passages a search of each whole agreement finds for the card's keywords and `extra`. */
-const agreementPassages = (
-  m: CardMaterial,
-  docs: ReadonlyMap<string, string>,
-  extra: string[],
-  maxChars: number,
-): string => {
-  const words = [...new Set([...m.terms, ...extra])];
-  return m.agreements
-    .map((id) => `### ${id}: passages\n${passages(docs.get(id) ?? '', words, maxChars)}`)
-    .join('\n\n');
+export const PARTY_NAMES: Record<string, string> = {
+  S: 'Socialdemokraterna',
+  M: 'Moderaterna',
+  SD: 'Sverigedemokraterna',
+  C: 'Centerpartiet',
+  V: 'Vänsterpartiet',
+  KD: 'Kristdemokraterna',
+  L: 'Liberalerna',
+  MP: 'Miljöpartiet',
 };
+
+/** Whether the headline or the text names the party, by its name or its letters ("L", "L:s"). */
+export const namesParty = (d: Draft, party: string): boolean =>
+  new RegExp(`(?<![\\p{L}\\d])(${party}|${PARTY_NAMES[party]}s?)(?![\\p{L}\\d])`, 'u').test(
+    `${d.headline} ${d.text}`,
+  );
 
 export interface Failure {
   sentence: string;
@@ -147,11 +148,10 @@ export interface Failure {
 export function writeRequest(
   m: CardMaterial,
   docs: ReadonlyMap<string, string>,
-  search: string[],
   model: string,
   rejected?: { draft: Draft; failures: Failure[]; final?: boolean },
 ): Request {
-  const parts = [m.record, `## GOVERNMENT AGREEMENTS\n${agreementPassages(m, docs, search, 4000)}`];
+  const parts = [`The page is about ${PARTY_NAMES[m.party]} (${m.party}).`, m.record];
   if (rejected) {
     parts.push(
       [
@@ -170,7 +170,7 @@ export function writeRequest(
   }
   return {
     model,
-    instructions: WRITE_INSTRUCTIONS,
+    instructions: withAgreements(WRITE_INSTRUCTIONS, docs),
     prompt: parts.join('\n\n'),
     schema: WRITE_JSON_SCHEMA,
   };
@@ -179,17 +179,16 @@ export function writeRequest(
 export function checkRequest(
   m: CardMaterial,
   docs: ReadonlyMap<string, string>,
-  search: string[],
   draft: Draft,
   model: string,
 ): Request {
   const items = sentences(draft).map((s, n) => `${n}. ${s}`);
   return {
     model,
-    instructions: CHECK_INSTRUCTIONS,
+    instructions: withAgreements(CHECK_INSTRUCTIONS, docs),
     prompt: [
+      `The page is about ${PARTY_NAMES[m.party]} (${m.party}).`,
       m.record,
-      `## GOVERNMENT AGREEMENTS\n${agreementPassages(m, docs, search, 9000)}`,
       '## DRAFT',
       ...items,
     ].join('\n\n'),
@@ -228,6 +227,12 @@ export function deterministicFailures(
   const material = flat([m.record, ...m.agreements.map((id) => docs.get(id) ?? '')].join(' '));
   const figures = new Set(material.match(/\d+(?:[ ,.]\d+)*/g));
   const out: Failure[] = [];
+  if (!namesParty(draft, m.party)) {
+    out.push({
+      sentence: draft.headline,
+      reason: `neither headline nor text names ${PARTY_NAMES[m.party]}, whose page it is`,
+    });
+  }
   for (const [n, sentence] of sentences(draft).entries()) {
     const fail = (reason: string) => out.push({ sentence, reason });
     for (const [, quote] of sentence.matchAll(/[”"]([^”"]+)[”"]/g)) {
@@ -245,7 +250,7 @@ export function deterministicFailures(
       );
     }
     if (/^\d/.test(sentence)) fail('the sentence opens with a digit');
-    if (n === 0 && sentence.length > 80) fail('the headline is longer than 70 characters');
+    if (n === 0 && sentence.length > 80) fail('the headline is longer than 80 characters');
   }
   const month =
     /(^|\s)(januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)(\s|[.,]|$)/i;
@@ -259,7 +264,7 @@ export function deterministicFailures(
     out.push({ sentence: draft.text, reason: 'the text names more than two years: a logbook' });
   }
   if (draft.text.split(/\s+/).length > 110) {
-    out.push({ sentence: draft.text, reason: 'the text is longer than 90 words' });
+    out.push({ sentence: draft.text, reason: 'the text is longer than 110 words' });
   }
   return out;
 }
@@ -267,15 +272,7 @@ export function deterministicFailures(
 /** What a card text was written from; a change of any of it rewrites the card. */
 export const cardInput = (m: CardMaterial): string =>
   createHash('sha256')
-    .update(
-      JSON.stringify([
-        TERMS_INSTRUCTIONS,
-        WRITE_INSTRUCTIONS,
-        CHECK_INSTRUCTIONS,
-        m.core,
-        m.agreements,
-      ]),
-    )
+    .update(JSON.stringify([WRITE_INSTRUCTIONS, CHECK_INSTRUCTIONS, m.core, m.agreements]))
     .digest('hex')
     .slice(0, 16);
 
@@ -283,14 +280,12 @@ export const cardInput = (m: CardMaterial): string =>
 export function fakeAsk(): Ask {
   return async ({ instructions, prompt }) => {
     let output: unknown;
-    if (instructions === TERMS_INSTRUCTIONS) {
-      output = { terms: ['fake'] };
-    } else if (instructions === WRITE_INSTRUCTIONS) {
+    if (instructions.startsWith(WRITE_INSTRUCTIONS)) {
       const title = /^### (.+?) \(term /m.exec(prompt)![1];
       output = {
         point: `Kravet ${title} står kvar.`,
         conclusion: true,
-        headline: `Kravet ${title} står kvar`,
+        headline: `${/^The page is about (\S+)/.exec(prompt)![1]} driver ${title} igen`,
         text: `Partiet driver kravet ${title} igen.`,
       };
     } else {

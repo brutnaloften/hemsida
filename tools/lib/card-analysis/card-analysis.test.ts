@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { loadData, cardMaterial, passages } from './material.ts';
+import { loadData, cardMaterial } from './material.ts';
 import {
   checkRequest,
   deterministicFailures,
+  namesParty,
   parseCheck,
   sentences,
   writeRequest,
@@ -30,15 +31,13 @@ describe('card material', () => {
     ]);
   });
 
-  it('gives writer and checker the passages a search of the whole agreement finds', () => {
-    expect(passages('Ett. Om hyror. Tre. Fyra. Fem.', ['hyror', 'skola'], 100)).toBe(
-      'Hits in the whole document: hyror: 1, skola: 0\n[...] Ett. Om hyror. Tre.',
-    );
-    expect(passages('Om hyror. Ja.', ['hyror'], 5)).toContain('[more hits not shown]');
-    const search = ['presumtionshyra'];
-    const write = writeRequest(material, docs, search, 'm').prompt;
-    const check = checkRequest(material, docs, search, draft('A.'), 'm').prompt;
-    for (const prompt of [write, check]) expect(prompt).toContain('presumtionshyra: 0');
+  it('gives writer and checker every agreement whole', () => {
+    const write = writeRequest(material, docs, 'm');
+    const check = checkRequest(material, docs, draft('A.'), 'm');
+    for (const request of [write, check]) {
+      for (const text of docs.values()) expect(request.instructions).toContain(text);
+      expect(request.prompt).toContain('The page is about Liberalerna (L).');
+    }
   });
 });
 
@@ -54,6 +53,22 @@ describe('checks without a model', () => {
     expect(failures('Hyrorna stiger med 47 procent.')).toEqual([
       'the figure 47 is not in the material',
     ]);
+  });
+
+  it('wants the party of the page named', () => {
+    const named = (headline: string, text = 'Lagen dröjer.') =>
+      namesParty({ conclusion: true, headline, text }, 'L');
+    expect(named('L når en bit')).toBe(true);
+    expect(named('Kravet står kvar', 'L:s krav står kvar.')).toBe(true);
+    expect(named('Liberalernas krav står kvar')).toBe(true);
+    expect(named('Lagen dröjer för LO', 'SD och KD säger nej.')).toBe(false);
+    expect(
+      deterministicFailures(material, docs, {
+        conclusion: true,
+        headline: 'Kravet står kvar',
+        text: 'Lagen dröjer.',
+      }).map((f) => f.reason),
+    ).toEqual(['neither headline nor text names Liberalerna, whose page it is']);
   });
 
   it('refuses a logbook', () => {

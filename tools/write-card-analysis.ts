@@ -5,10 +5,10 @@
  *   node --experimental-strip-types tools/write-card-analysis.ts --ids <id,...>     these cards
  *   node --experimental-strip-types tools/write-card-analysis.ts --stale-only       rewrite changed ones
  *
- * A Sonnet call names search strings for the card's subject; one call (Opus) writes the card from the
- * committed data and the passages of the government agreements the search finds, a second one (Sonnet,
- * --check-model) checks every sentence; a rejected text is rewritten, at most twice, and then
- * dropped. --feedback <f.json> rewrites committed texts that a reader objects to. --judge claude
+ * One call (Opus) writes the card from the committed data and the whole government agreements, a
+ * second one (Sonnet, --check-model) checks every sentence; a rejected text is rewritten, at most twice, and then
+ * dropped. --feedback <f.json> rewrites committed texts that a reader objects to, --recheck runs the
+ * checker over every committed text and rewrites what fails. --judge claude
  * (default) runs on the local subscription login and refuses ANTHROPIC_API_KEY; `api` is billed and
  * for CI only (--ci-api-billing); `fake` is offline. --max-cost (USD) caps what this run spends.
  * Cached in tools/out/card-analysis-cache and resumable. A card is written again only when its input
@@ -32,8 +32,6 @@ import {
   fakeAsk,
   parseCheck,
   parseDraft,
-  parseTerms,
-  termsRequest,
   writeRequest,
   type Draft,
   type Failure,
@@ -56,6 +54,7 @@ const { values: args } = parseArgs({
     ids: { type: 'string' },
     'ids-file': { type: 'string' },
     feedback: { type: 'string' },
+    recheck: { type: 'boolean', default: false },
     'stale-only': { type: 'boolean', default: false },
     judge: { type: 'string', default: 'claude' },
     'ci-api-billing': { type: 'boolean', default: false },
@@ -73,8 +72,7 @@ const root = resolve(args.root ?? resolve(dirname(fileURLToPath(import.meta.url)
 const judge = args.judge!;
 if (!['claude', 'api', 'fake'].includes(judge)) throw new Error(`unknown judge kind: ${judge}`);
 const model = args.model ?? (judge === 'api' ? 'claude-opus-5-5' : 'opus');
-const sonnet = judge === 'api' ? 'claude-sonnet-5-5' : 'sonnet';
-const checkModel = args['check-model'] ?? sonnet;
+const checkModel = args['check-model'] ?? (judge === 'api' ? 'claude-sonnet-5-5' : 'sonnet');
 const maxCostUsd = Number(args['max-cost']);
 if (!(maxCostUsd >= 0)) throw new Error('--max-cost must not be negative');
 
@@ -86,7 +84,8 @@ const read = <T>(path: string, fallback: T): T =>
     : fallback;
 
 type Outcome =
-  | { input: string; status: 'written' | 'no_conclusion' }
+  /** `note` marks a text entered by hand: it is checked and reported, never rewritten by --recheck. */
+  | { input: string; status: 'written' | 'no_conclusion'; note?: string }
   | { input: string; status: 'dropped'; rejected: Failure[] };
 const texts = read<Record<string, { headline: string; text: string }>>(TEXTS, {});
 const record = read<Record<string, Outcome>>(RECORD, {});
@@ -111,7 +110,11 @@ const cards = Object.keys(data.cards).map((id) => {
 });
 const changed = cards.filter(({ material: { id }, input }) => record[id]?.input !== input);
 const pending = cards
-  .filter((c) => c.material.id in feedback || changed.includes(c))
+  .filter(
+    (c) =>
+      c.material.id in feedback ||
+      (args.recheck ? c.material.id in texts || changed.includes(c) : changed.includes(c)),
+  )
   .filter(
     ({ material: { id } }) =>
       (!listed.length || listed.includes(id)) && (!args['stale-only'] || id in record),
@@ -129,7 +132,7 @@ if (args['dry-run']) {
   process.exit(0);
 }
 
-if (judge === 'api') [model, checkModel, sonnet].forEach(priceForModel);
+if (judge === 'api') [model, checkModel].forEach(priceForModel);
 const meter = newMeter();
 const summary = (status: 'complete' | 'budget_exceeded' | 'failed', skipped: number) => {
   if (!args['summary-out']) return;
@@ -145,7 +148,9 @@ const summary = (status: 'complete' | 'budget_exceeded' | 'failed', skipped: num
 
 const docsDir = resolve(args['docs-dir'] ?? resolve(root, 'tools/out'));
 const docs = new Map<string, string>();
-for (const id of new Set(pending.flatMap((c) => c.material.agreements))) {
+// Every agreement, whole: the same prefix for every card.
+for (const id of new Set(data.terms.flatMap((t) => t.agreements ?? []))) {
+  if (!pending.length) break;
   const source = data.sources.get(id);
   if (!source) throw new Error(`unknown source: ${id}`);
   const text = await documentText(source, docsDir, {
@@ -155,7 +160,9 @@ for (const id of new Set(pending.flatMap((c) => c.material.agreements))) {
   if (text) docs.set(id, text);
 }
 // Without the whole document no "nämns inte" can be checked, so the card waits.
-const ready = pending.filter((c) => c.material.agreements.every((a) => docs.has(a)));
+const ready = pending.filter(() =>
+  data.terms.every((t) => (t.agreements ?? []).every((a) => docs.has(a))),
+);
 if (ready.length < pending.length) {
   console.log(
     `${pending.length - ready.length} cards skipped for a missing agreement text (--fetch-docs, or --docs-dir)`,
@@ -200,32 +207,35 @@ const done = new Map<string, { input: string; outcome: Outcome; draft?: Draft }>
 const settle = (c: Card, outcome: Outcome, draft?: Draft) =>
   done.set(c.material.id, { input: c.input, outcome, draft });
 
-type Searched = Card & { search: string[] };
 type Rejected = { draft: Draft; failures: Failure[] };
 
-/** Writes (or rewrites) and checks; returns what was rejected. */
-async function round(
-  items: (Searched & { rejected?: Rejected & { final?: boolean } })[],
-  lenient: boolean,
-): Promise<(Searched & Rejected)[]> {
-  const drafts = await phase(
+/** Everything wrong with some drafts, by the rules in code and by the checking model. */
+const check = <C extends Card & { draft: Draft }>(items: C[]): Promise<[C, Failure[]][]> =>
+  phase(
     items,
-    (c) => writeRequest(c.material, docs, c.search, model, c.rejected),
-    (_c, output) => parseDraft(output),
-  );
-  const written: (Searched & { draft: Draft })[] = [];
-  for (const [c, draft] of drafts) {
-    if (draft.conclusion) written.push({ ...c, draft });
-    else settle(c, { input: c.input, status: 'no_conclusion' });
-  }
-  const checked = await phase(
-    written,
-    (c) => checkRequest(c.material, docs, c.search, c.draft, checkModel),
+    (c) => checkRequest(c.material, docs, c.draft, checkModel),
     (c, output) => [
       ...deterministicFailures(c.material as CardMaterial, docs, c.draft),
       ...parseCheck(c.draft, output),
     ],
   );
+
+/** Writes (or rewrites) and checks; returns what was rejected. */
+async function round(
+  items: (Card & { rejected?: Rejected & { final?: boolean } })[],
+  lenient: boolean,
+): Promise<(Card & Rejected)[]> {
+  const drafts = await phase(
+    items,
+    (c) => writeRequest(c.material, docs, model, c.rejected),
+    (_c, output) => parseDraft(output),
+  );
+  const written: (Card & { draft: Draft })[] = [];
+  for (const [c, draft] of drafts) {
+    if (draft.conclusion) written.push({ ...c, draft });
+    else settle(c, { input: c.input, status: 'no_conclusion' });
+  }
+  const checked = await check(written);
   return checked.flatMap(([c, failures]) => {
     // A rewrite that is true and clear is kept, whatever it could have left out.
     if (lenient ? failures.some((f) => !f.style) : failures.length) return [{ ...c, failures }];
@@ -235,26 +245,36 @@ async function round(
 }
 
 try {
-  const searched = await phase(
-    ready,
-    (c) => termsRequest(c.material, sonnet),
-    (_c, output) => parseTerms(output),
-  );
   // The first attempt, then at most two rewrites; a rewrite may keep a detail the point does not need.
   const rewrites = 2;
-  let items: Parameters<typeof round>[0] = searched.map(([c, search]) => {
-    const objections = feedback[c.material.id];
-    return objections
-      ? {
-          ...c,
-          search,
-          rejected: {
-            draft: { conclusion: true, ...texts[c.material.id]! },
-            failures: objections,
-          },
-        }
-      : { ...c, search };
-  });
+  const committed = (c: Card): Draft => ({ conclusion: true, ...texts[c.material.id]! });
+  let items: Parameters<typeof round>[0] = [];
+  const toCheck: (Card & { draft: Draft })[] = [];
+  for (const c of ready) {
+    const { id } = c.material;
+    if (id in feedback) {
+      items.push({ ...c, rejected: { draft: committed(c), failures: feedback[id]! } });
+    } else if (args.recheck && id in texts) {
+      toCheck.push({ ...c, draft: committed(c) });
+    } else {
+      items.push(c);
+    }
+  }
+  // --recheck: the committed texts first, and only those found wrong are written again.
+  for (const [c, failures] of await check(toCheck)) {
+    const before = record[c.material.id];
+    const note = before && 'note' in before ? before.note : undefined;
+    const wrong = failures.filter((f) => !f.style);
+    if (wrong.length) {
+      console.log(`failed the re-check: ${c.material.id}${note ? ' (hand-entered, kept)' : ''}`);
+      for (const f of wrong) console.log(`  "${f.sentence}": ${f.reason}`);
+    }
+    if (wrong.length && !note) {
+      items.push({ ...c, rejected: { draft: c.draft, failures: wrong } });
+    } else {
+      settle(c, { input: c.input, status: 'written', ...(note ? { note } : {}) }, c.draft);
+    }
+  }
   for (let attempt = 0; attempt <= rewrites; attempt++) {
     const rejected = await round(items, attempt > 0);
     for (const r of rejected) {

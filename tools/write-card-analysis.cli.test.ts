@@ -63,7 +63,12 @@ describe('write-card-analysis with the fake judge', () => {
     expect(texts()).toEqual({});
 
     expect(run()).toContain('1 written');
-    expect(texts().a22.headline).toBe('Kravet Bygg reaktorer står kvar');
+    expect(texts().a22.headline).toBe('Moderaterna driver Bygg reaktorer igen');
+    // --recheck reads the committed text again; a hand-made one without the party fails it.
+    expect(run('--recheck')).toContain('1 written');
+    write('src/data/promised-before-analysis.json', { a22: { headline: 'Kravet', text: 'Nej.' } });
+    expect(run('--recheck')).toContain('failed the re-check: a22');
+    expect(texts().a22.headline).toBe('Moderaterna driver Bygg reaktorer igen');
     expect(run()).toContain('0 to write');
 
     promise(2018, 'a18', 'fulfilled');

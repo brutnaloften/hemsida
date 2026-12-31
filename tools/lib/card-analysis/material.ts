@@ -1,7 +1,8 @@
 /**
  * What the writer and the checker of a "Lovat förut" card text are given (hemsida-gx7d.8): the
  * promise, the earlier promises, the agreement promises linked from them, other promises on the same
- * subject, the parties' roles per term, and the government agreements of the terms involved.
+ * subject and the parties' roles per term. The government agreements go whole into the instructions
+ * (prompt.ts).
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -140,10 +141,8 @@ export interface CardMaterial {
    * verdict on a related promise does not, or one pipeline run would rewrite a large part of them.
    */
   core: string;
-  /** The card's keywords, searched for in the agreements. */
-  terms: string[];
-  /** The promise and its earlier wordings, for the call that names more search strings. */
-  subject: string;
+  /** The party the card's page is about: a text has to name it. */
+  party: string;
   /** Ids of the agreements whose full text the card needs. */
   agreements: string[];
 }
@@ -196,34 +195,7 @@ export function cardMaterial(data: Data, id: string): CardMaterial {
     id,
     record: render(related),
     core: render([]),
-    terms: [...new Set(own.flatMap(keywordsOf))],
+    party: card.parties[0]!,
     agreements,
-    subject: own
-      .map((p) => `${p.title}. ${p.description}${p.source.quote ? ` "${p.source.quote}"` : ''}`)
-      .join('\n'),
   };
-}
-
-/** Sentences of `text` around each hit of `words`, with the number of hits per word. */
-export function passages(text: string, words: string[], maxChars: number): string {
-  const sentences = text.replace(/\s+/g, ' ').split(/(?<=[.!?]) /);
-  const lower = sentences.map((s) => s.toLowerCase());
-  const counts = words.map((w) => `${w}: ${lower.join(' ').split(w).length - 1}`);
-  const keep = new Set<number>();
-  lower.forEach((s, i) => {
-    if (words.some((w) => s.includes(w))) [i - 1, i, i + 1].forEach((n) => keep.add(n));
-  });
-  let out = '';
-  let last = -2;
-  for (const i of [...keep].sort((a, b) => a - b)) {
-    if (i < 0 || i >= sentences.length) continue;
-    const next = `${i === last + 1 ? ' ' : '\n[...] '}${sentences[i]}`;
-    if (out.length + next.length > maxChars) {
-      out += '\n[more hits not shown]';
-      break;
-    }
-    out += next;
-    last = i;
-  }
-  return `Hits in the whole document: ${counts.join(', ')}\n${out.trim()}`;
 }
