@@ -7,6 +7,9 @@ name: Riksdag incremental pipeline
 # full step list and the staging guard that keeps `riksdag-candidates/` and `tools/out/` run output
 # out of every commit this workflow makes.
 #
+# A failed billed step still opens a PR with the decision and motion files alone (hemsida-xuhh); the
+# run stays red and the `review` job handles that PR as usual.
+#
 # The motion files (src/data/<term>/motions/, no model, no cost) follow (step 9d): at most 500
 # requests a run within 12 minutes, the rest the next week; a failure is `ingest-motions` incomplete.
 #
@@ -292,7 +295,8 @@ jobs:
   # deadlock the caller against itself.
   review:
     needs: run
-    if: needs.run.outputs.pr_number != ''
+    # Also after a failed `run`: a failed billed step still opens a PR of the free files.
+    if: ${{ !cancelled() && needs.run.outputs.pr_number != '' }}
     uses: ./.github/workflows/riksdag-review.yml
     with:
       pr_number: ${{ needs.run.outputs.pr_number }}

@@ -69,6 +69,11 @@ describe('riksdag-incremental.yml', () => {
     expect(yaml).toMatch(/tools\/out\/sfsr-cache\s*\n\s*tools\/out\/sfs-store/);
   });
 
+  // hemsida-xuhh: the free-files PR of a failed run still has to be reviewed and merged.
+  it('reviews the PR of a failed run too', () => {
+    expect(yaml).toMatch(/if: \$\{\{ !cancelled\(\) && needs\.run\.outputs\.pr_number != '' \}\}/);
+  });
+
   // Recovery (hemsida-4np.21.9): an interrupted run (cost cap, timeout, transient API errors) must be
   // picked up by the next run without re-judging. See docs/riksdag-linking.md, "Recovery".
   describe('recovery (hemsida-4np.21.9)', () => {

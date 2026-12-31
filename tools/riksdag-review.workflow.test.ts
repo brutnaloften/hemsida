@@ -303,7 +303,10 @@ describe('riksdag-incremental.yml calls riksdag-review.yml (hemsida-bss6.6)', ()
   it('has a review job, needs: run, that calls riksdag-review.yml only when a PR was opened', () => {
     const reviewJob = incrementalYaml.slice(incrementalYaml.indexOf('\n  review:\n'));
     expect(reviewJob).toMatch(/needs:\s*run/);
-    expect(reviewJob).toMatch(/if:\s*needs\.run\.outputs\.pr_number\s*!=\s*''/);
+    // hemsida-xuhh: also after a failed run, which still opens a PR of the free files.
+    expect(reviewJob).toMatch(
+      /if:\s*\$\{\{\s*!cancelled\(\)\s*&&\s*needs\.run\.outputs\.pr_number\s*!=\s*''\s*\}\}/,
+    );
     expect(reviewJob).toMatch(/uses:\s*\.\/\.github\/workflows\/riksdag-review\.yml/);
     expect(reviewJob).toMatch(/pr_number:\s*\$\{\{\s*needs\.run\.outputs\.pr_number\s*\}\}/);
   });
