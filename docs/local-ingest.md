@@ -218,6 +218,49 @@ Limits to check in the pilot, where every vote and one full meeting per place is
   party mark, takes that member's answer.
 - A "Reservationer" heading after the last item without a paragraph number is read as that item's.
 
+## Ingest
+
+```bash
+node --experimental-strip-types tools/ingest-local.ts --place kommun/malmo [--place ...] | --all
+```
+
+`--term` (default: the term of today), `--scheduled`, `--offline` (cache only), `--recheck`, `--dry-run` (no data
+file is written; documents are still fetched), `--root`, `--report <file.json>`, `--python` (python3 with
+`tools/requirements-pdf.txt`). `--all` takes the places whose hosts are all `allowed`; an `ask-first` place must
+be named. `--scheduled` takes only `allowed` places. A place with an `access` mark, or without an adapter, is
+skipped.
+
+For each place (`tools/lib/local/ingest.ts`): the meeting list, then every meeting of the term held by today,
+its minutes, and one file per meeting that has minutes.
+
+- A stored meeting older than 60 days is not asked for again. A newer one is: its documents are downloaded
+  again and the file changes only when a document did (a corrected one gets a new `sha256`, and an `id` if it
+  was renamed). `--recheck` asks for all of them and reads the PDFs again, which is also how a parser change
+  reaches stored files. `--offline` reads every cached one again.
+- Nothing depends on the cache, so a run in Actions with an empty one is the same run.
+- A file is never deleted. Minutes that disappear from the page give the warning `documents_gone`.
+- Minutes split over several PDFs give one item per paragraph, the most fully read one
+  (`split_items_differ` when the parts disagree).
+- A document that is not a PDF, or cannot be fetched, leaves the meeting's file as it was.
+- A second meeting on a day is `<date>-2`, and a stored meeting keeps its name.
+- URLs are stored as the pages link them, never as a redirect ended up.
+
+The report and the log hold URLs, counts and warning codes, no text from a document. The exit code is 1 when a
+PDF could not be read or a meeting did not pass the schema; a stopped place or a failed request is reported
+only.
+
+## MeetingPlus
+
+`tools/lib/local/adapters/meetingplus.ts`. `/committees/<council>` lists upcoming and earlier meetings on one
+page; the date is read from the link's text, since slugs are irregular. The minutes are the links to
+`/protocol/` among the buttons of the meeting page's protocol tab. What follows the buttons are attachments,
+other bodies' minutes among them. Where a transcript of the debate ("med debatt") or an appendix is listed
+beside the minutes, it is left out.
+
+Traps: `/api/v2.0/meetings/<id>/download/Protocol` packs the minutes with every attachment (a ZIP at Halland,
+up to about 200 MB at Västmanland) and is never used; some links are relative `/welcome-sv/` ones; Stockholm
+redirects a date without a meeting to `/404`, so meeting URLs are only taken from the list.
+
 ## Reachability
 
 A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host except Malmö's two

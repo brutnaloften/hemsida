@@ -1,0 +1,268 @@
+/** The ingest over a pretend site: no network, and the PDF parser replaced by a line format. */
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createFetchSession } from './fetch.ts';
+import { ingestPlace, termOfDate, type IngestOptions } from './ingest.ts';
+import type { ParseResult } from './protocol/types.ts';
+import { selectPlaces, type SourceConfig } from './source-config.ts';
+
+const HOST = 'https://meetings.example.se';
+const COUNCIL = `${HOST}/committees/kf`;
+
+const config: SourceConfig = {
+  level: 'kommun',
+  slug: 'malmo',
+  adapter: 'meetingplus',
+  hosts: [{ host: 'meetings.example.se', schedule: 'allowed', reason: 'x', robotsRead: null }],
+  start: [COUNCIL],
+};
+
+/** `§ 5 approved` per line of a pretend PDF. */
+const parsePdf = (bytes: Uint8Array): ParseResult => {
+  const items = Buffer.from(bytes)
+    .toString('utf8')
+    .split('\n')
+    .flatMap((line) => {
+      const [, paragraph, outcome] = /^§ (\d+) (\w+)$/.exec(line) ?? [];
+      if (!paragraph) return [];
+      return [
+        {
+          paragraph,
+          title: `Ärende ${paragraph}`,
+          kind: 'decision' as const,
+          outcome: outcome as 'approved' | 'not_stated',
+          method: 'not_stated' as const,
+          votes: [],
+          reservations: [],
+        },
+      ];
+    });
+  return {
+    items,
+    warnings: [],
+    counts: { items: items.length, outcomeOther: 0, outcomeNotStated: 0, votes: 0 },
+  };
+};
+
+const list = (...meetings: [slug: string, date: string][]) =>
+  meetings.map(([slug, date]) => `<a href="/committees/kf/${slug}">${date} 18:00</a>`).join('\n');
+
+const meetingPage = (slug: string, ...documents: string[]) =>
+  `<div id="protocolTabContent">${documents
+    .map((d) => `<a href="${COUNCIL}/${slug}/protocol/${d}?downloadMode=open">${d}</a>`)
+    .join('')}<a id="downloadAllFromProtocol" href="/api/x">Allt</a></div>`;
+
+const pdf = (...lines: string[]) => `%PDF-1.7\n${lines.join('\n')}`;
+
+let root: string;
+let site: Record<string, string>;
+let asked: string[];
+
+const fetchImpl = (async (input: string | URL | Request) => {
+  const url = new URL(input as string);
+  const path = url.pathname;
+  if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /admin\n');
+  asked.push(path);
+  const body = site[path];
+  return body === undefined ? new Response('no', { status: 404 }) : new Response(body);
+}) as typeof fetch;
+
+/** A run as in Actions: nothing cached unless `cache` is shared. */
+function run(extra: Partial<IngestOptions> = {}, cache = mkdtempSync(join(root, 'cache-'))) {
+  asked = [];
+  const session = createFetchSession({
+    mode: 'scheduled',
+    cacheDir: cache,
+    offline: extra.offline,
+    fetchImpl,
+    sleep: async () => {},
+    env: {},
+  });
+  return ingestPlace(config, {
+    root,
+    term: '2026-2030',
+    today: '2026-12-01',
+    session,
+    parsePdf,
+    ...extra,
+  });
+}
+
+const dir = () => join(root, 'src/data/2026-2030/local/kommun/malmo/meetings');
+const stored = (name: string) => JSON.parse(readFileSync(join(dir(), `${name}.json`), 'utf8'));
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'ingest-test-'));
+  mkdirSync(join(root, 'src/data/places'), { recursive: true });
+  cpSync(
+    fileURLToPath(new URL('../../../src/data/places/kommun-malmo.json', import.meta.url)),
+    join(root, 'src/data/places/kommun-malmo.json'),
+  );
+  site = {
+    '/committees/kf': list(
+      ['mote-2027-02-04', '2027-02-04'],
+      ['mote-2026-11-25', '2026-11-25'],
+      ['mote-2026-09-24', '2026-09-24'],
+    ),
+    '/committees/kf/mote-2026-11-25': meetingPage('mote-2026-11-25', 'omedelbar', 'protokoll'),
+    '/committees/kf/mote-2026-11-25/protocol/omedelbar': pdf('§ 2 approved'),
+    '/committees/kf/mote-2026-11-25/protocol/protokoll': pdf(
+      '§ 1 approved',
+      '§ 2 not_stated',
+      '§ 3 approved',
+    ),
+  };
+});
+afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+describe('the local ingest', () => {
+  it('writes one file for split minutes, each paragraph once', async () => {
+    const result = await run();
+    expect(result.written).toEqual([
+      'src/data/2026-2030/local/kommun/malmo/meetings/2026-11-25.json',
+    ]);
+    const file = stored('2026-11-25');
+    expect(file.items.map((i: { paragraph: string }) => i.paragraph)).toEqual(['1', '2', '3']);
+    expect(file.items[1].outcome).toBe('approved');
+    expect(file.documents.map((d: { id: string }) => d.id)).toEqual(['omedelbar', 'protokoll']);
+    // The upcoming meeting and the one from the last term are not asked for.
+    expect(asked.filter((p) => /2027|2026-09/.test(p))).toEqual([]);
+  });
+
+  it('is a no-op on a rerun with an empty cache', async () => {
+    await run();
+    const before = readFileSync(join(dir(), '2026-11-25.json'), 'utf8');
+    const again = await run();
+    expect(again).toMatchObject({ written: [], unchanged: 1, failures: [] });
+    expect(readFileSync(join(dir(), '2026-11-25.json'), 'utf8')).toBe(before);
+  });
+
+  it('updates the file when the minutes are corrected', async () => {
+    await run();
+    const before = stored('2026-11-25').documents;
+    site['/committees/kf/mote-2026-11-25/protocol/protokoll'] = pdf(
+      '§ 1 approved',
+      '§ 3 not_stated',
+    );
+    const result = await run();
+    expect(result.written).toHaveLength(1);
+    const { documents } = stored('2026-11-25');
+    expect(documents[1].id).toBe('protokoll');
+    expect(documents[1].sha256).not.toBe(before[1].sha256);
+    expect(documents[0].sha256).toBe(before[0].sha256);
+  });
+
+  it('does not ask for an old stored meeting again unless rechecking', async () => {
+    await run();
+    const later = await run({ today: '2027-03-01' });
+    expect(later.notRechecked).toBe(1);
+    expect(asked).not.toContain('/committees/kf/mote-2026-11-25');
+    const rechecked = await run({ today: '2027-03-01', recheck: true });
+    expect(rechecked.unchanged).toBe(1);
+    expect(asked).toContain('/committees/kf/mote-2026-11-25');
+  });
+
+  it('never deletes: minutes that disappear leave the file', async () => {
+    await run();
+    site['/committees/kf/mote-2026-11-25'] = meetingPage('mote-2026-11-25');
+    const result = await run();
+    expect(result.warnings.map((w) => w.code)).toEqual(['documents_gone']);
+    expect(readdirSync(dir())).toEqual(['2026-11-25.json']);
+  });
+
+  it('numbers a second meeting of a day and keeps the numbers', async () => {
+    site['/committees/kf'] = list(['mote-a', '2026-11-25'], ['mote-b', '2026-11-25']);
+    for (const slug of ['mote-a', 'mote-b']) {
+      site[`/committees/kf/${slug}`] = meetingPage(slug, 'protokoll');
+      site[`/committees/kf/${slug}/protocol/protokoll`] = pdf(`§ 1 approved`, slug);
+    }
+    await run();
+    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/mote-a`);
+    expect(stored('2026-11-25-2').url).toBe(`${COUNCIL}/mote-b`);
+    expect((await run()).written).toEqual([]);
+  });
+
+  it('keeps the file of a meeting whose page was renamed', async () => {
+    await run();
+    site['/committees/kf'] = list(['mote-nytt', '2026-11-25']);
+    site['/committees/kf/mote-nytt'] = meetingPage('mote-nytt', 'omedelbar', 'protokoll');
+    for (const d of ['omedelbar', 'protokoll']) {
+      site[`/committees/kf/mote-nytt/protocol/${d}`] =
+        site[`/committees/kf/mote-2026-11-25/protocol/${d}`]!;
+    }
+    await run();
+    expect(readdirSync(dir())).toEqual(['2026-11-25.json']);
+    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/mote-nytt`);
+  });
+
+  it('writes nothing for minutes that are not a PDF or could not be fetched', async () => {
+    site['/committees/kf/mote-2026-11-25/protocol/omedelbar'] = 'PK\x03\x04 a zip';
+    const zip = await run();
+    expect(zip.written).toEqual([]);
+    expect(zip.failures[0]!.detail).toBe('expected a PDF, got zip');
+    delete site['/committees/kf/mote-2026-11-25/protocol/omedelbar'];
+    expect((await run()).failures[0]!.detail).toBe('HTTP 404');
+  });
+
+  it('lists a held meeting without minutes and writes nothing in a dry run', async () => {
+    site['/committees/kf'] += list(['mote-2026-11-30', '2026-11-30']);
+    site['/committees/kf/mote-2026-11-30'] = meetingPage('mote-2026-11-30');
+    const result = await run({ dryRun: true });
+    expect(result.noMinutes).toEqual([`${COUNCIL}/mote-2026-11-30`]);
+    expect(result.written).toHaveLength(1);
+    expect(() => readdirSync(dir())).toThrow();
+  });
+
+  it('reads the cache only when offline', async () => {
+    const cache = join(root, 'shared-cache');
+    mkdirSync(cache);
+    await run({}, cache);
+    const result = await run({ offline: true }, cache);
+    expect(asked).toEqual([]);
+    expect(result).toMatchObject({ unchanged: 1, requests: 0, failures: [] });
+  });
+
+  it('asks nothing of a place marked as not fetched', async () => {
+    const file = join(root, 'src/data/places/kommun-malmo.json');
+    const record = JSON.parse(readFileSync(file, 'utf8'));
+    record.access = { status: 'refused', host: 'meetings.example.se', checked: '2027-01-01' };
+    writeFileSync(file, JSON.stringify(record));
+    const result = await run();
+    expect(result.skipped).toBe('not fetched (refused)');
+    expect(asked).toEqual([]);
+  });
+
+  it('reports a stop and keeps going no further', async () => {
+    site['/committees/kf'] = '<html><head><title>Just a moment</title></head></html>';
+    const result = await run();
+    expect(result.stopped?.reason).toBe('challenge');
+    expect(result.written).toEqual([]);
+  });
+
+  it('is not run on a schedule for a host that has to be asked first', () => {
+    const askFirst = {
+      ...config,
+      hosts: [{ ...config.hosts[0]!, schedule: 'ask-first' as const }],
+    };
+    const { selected, skipped } = selectPlaces([askFirst], { mode: 'scheduled' });
+    expect(selected).toEqual([]);
+    expect(skipped[0]!.reason).toContain('ask-first');
+  });
+});
+
+it('dates a term from 15 October of an election year', () => {
+  expect(termOfDate('2026-10-14')).toBe('2022-2026');
+  expect(termOfDate('2026-10-15')).toBe('2026-2030');
+  expect(termOfDate('2030-10-14')).toBe('2026-2030');
+});
