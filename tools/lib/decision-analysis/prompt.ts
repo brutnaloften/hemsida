@@ -27,6 +27,8 @@ Regler:
 - Säg aldrig att något inte höjs, inte fördubblas eller inte tas upp när det gäller för någon del av beslutet: säg då vilken del.
 - Varje mening som återger en uppskattning, en åsikt eller ett skäl säger vems det är, också den andra och tredje meningen i samma stycke.
 - Säg inte att ett parti har lämnat eller tillträtt regeringen sedan löftet gavs.
+- Behåll villkoren: tas en möjlighet bara bort på ett visst sätt eller för en viss grupp (till exempel bara utan att lämna Sverige), säg det varje gång du nämner den.
+- Händer något aldrig för en grupp (en frist börjar inte löpa så länge personen är kvar), skriv rakt att det aldrig händer för dem, inte vad som gäller "när" det har hänt.
 - Löpande text, inga listor och ingen uppräkning år för år eller parti för parti.
 - Nämn bara partier som har en del i avsnittet: i votes partier med löften i listan, i opposition partier med reservationer eller motförslag. Skriv partinamnen fullt ut.
 - Siffror och citat bara ur dokumenten du citerar, exakt som de står. Räkna inte ut nya tal. Röstsiffror bara ur omröstningarna ovan. Börja aldrig en mening med en siffra.
@@ -82,7 +84,7 @@ export const SCREEN_INSTRUCTIONS = `You check short Swedish analysis paragraphs 
 
 For every paragraph given, check each claim and each figure against the material, write one short English sentence on its weakest point, answer "yes" or "no" for each fault, and then "keep" or "drop".
 
-- unsupported: a claim, figure or conclusion the material does not support: a statement given to the wrong speaker (the committee, the government, a reservation, another document the text retells); a figure attached to the wrong thing, year or measure; a government estimate told as fact; a proposal or reservation told as decided; an effect or motive of the writer's own; a party said to vote or want something it does not (also: said to oppose a part that its reservation proposes to adopt, or set against another party that proposes the same); a risk told as a result; an old rule told with the wrong starting point; a sentence that contradicts another paragraph or the bill; "only", "all", "no one" or a cause that does not hold.
+- unsupported: a claim, figure or conclusion the material does not support: a statement given to the wrong speaker (the committee, the government, a reservation, another document the text retells); a figure attached to the wrong thing, year or measure; a government estimate told as fact; a proposal or reservation told as decided; an effect or motive of the writer's own; a party said to vote or want something it does not (also: said to oppose a part that its reservation proposes to adopt, or set against another party that proposes the same); a risk told as a result; an old rule told with the wrong starting point; a sentence that contradicts another paragraph or the bill; a condition or limit left out, so that the claim says more than the material (e.g. a permit that can no longer be had from inside Sweden said to be no longer available at all); "only", "all", "no one" or a cause that does not hold.
 - unrelated: it is about something other than this decision and the promises it touches, or brings in a party that has no part in it.
 - obvious: it adds nothing to what the page already shows (the headline, the result, the vote table, the Riksdag's own summary, the list of promises with their parties' votes), or states what everyone knows. A figure from the impact assessment, a contrast between a promise and a vote, or a concrete alternative is not obvious.
 
