@@ -747,3 +747,36 @@ export function interruptedOutcome(
         : 'no commit, no PR. Re-run to recover from the cache.'),
   };
 }
+
+// ---- a run skipped because of an open PR (hemsida-pdwt) -----------------------------------------
+
+export interface OpenPr {
+  number: number;
+  /** ISO timestamp, as `gh pr list --json createdAt` gives it. */
+  createdAt: string;
+}
+
+/**
+ * What a run reports when an open pipeline PR stops it at step 1: a `::warning::` annotation and job
+ * summary lines naming each PR and how many whole days it has been open. The run still exits 0.
+ */
+export function openPrSkipReport(
+  openPrs: readonly OpenPr[],
+  now: Date,
+): { annotation: string; summary: string[] } {
+  const list = openPrs
+    .map((pr) => {
+      const days = Math.floor((now.getTime() - Date.parse(pr.createdAt)) / 86_400_000);
+      return Number.isNaN(days)
+        ? `#${pr.number}`
+        : `#${pr.number} (open for ${days} day${days === 1 ? '' : 's'})`;
+    })
+    .join(', ');
+  const message =
+    `Nothing was run or spent: an open PR labelled "riksdag-incremental" blocks every run until it ` +
+    `is merged or closed: ${list}.`;
+  return {
+    annotation: `::warning::riksdag-incremental: ${message}`,
+    summary: ['## Riksdag incremental pipeline: skipped', '', message],
+  };
+}

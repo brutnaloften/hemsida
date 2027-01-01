@@ -31,6 +31,7 @@ import {
   HEADLINES_STEP,
   type StepReport,
   windowStart,
+  openPrSkipReport,
 } from './riksdag-incremental.ts';
 
 describe('staging guard', () => {
@@ -845,5 +846,27 @@ describe('decision texts (hemsida-5l60.12)', () => {
     expect(decisionTextReserveUsd(1)).toBe(0.25);
     expect(decisionTextReserveUsd(0.2)).toBe(0.1);
     expect(decisionTextReserveUsd(0)).toBe(0);
+  });
+});
+
+describe('openPrSkipReport', () => {
+  const now = new Date('2027-01-04T05:17:00Z');
+
+  it('names each blocking PR and its age in whole days', () => {
+    const { annotation, summary } = openPrSkipReport(
+      [
+        { number: 7, createdAt: '2026-12-28T05:00:00Z' },
+        { number: 9, createdAt: '2027-01-03T04:00:00Z' },
+      ],
+      now,
+    );
+    expect(annotation).toMatch(/^::warning::riksdag-incremental: /);
+    expect(annotation).toContain('#7 (open for 7 days), #9 (open for 1 day).');
+    expect(annotation).not.toContain('\n');
+    expect(summary.join('\n')).toContain('#7 (open for 7 days)');
+  });
+
+  it('leaves out an age it cannot read', () => {
+    expect(openPrSkipReport([{ number: 7, createdAt: '' }], now).annotation).toMatch(/: #7\.$/);
   });
 });

@@ -1657,3 +1657,47 @@ describe('riksdag-incremental.ts --fake: motion files', () => {
     expect(output).toContain('committed on scratch branch');
   });
 });
+
+describe('riksdag-incremental.ts with an open pipeline PR (stub gh, no network)', () => {
+  it('exits 0 with a warning and a job summary naming the PR', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'riksdag-incremental-open-pr-'));
+    try {
+      writeFileSync(
+        join(dir, 'gh'),
+        '#!/bin/sh\necho \'[{"number":7,"createdAt":"2000-01-01T00:00:00Z"}]\'\n',
+        { mode: 0o755 },
+      );
+      const summary = join(dir, 'summary.md');
+      // An empty scratch root: were step 1 passed, the run would stop at the missing watermark.
+      const result = spawnSync(
+        'node',
+        [
+          '--experimental-strip-types',
+          join(import.meta.dirname, 'riksdag-incremental.ts'),
+          '--root',
+          dir,
+          '--max-cost',
+          '5',
+          '--ci-api-billing',
+          '--skip-cache-restore',
+        ],
+        {
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            PATH: `${dir}:${process.env.PATH}`,
+            GITHUB_STEP_SUMMARY: summary,
+            BRUTNA_CI_API_BILLING: '1',
+            ANTHROPIC_API_KEY: 'unused',
+            JEV_TOKEN: 'unused',
+          },
+        },
+      );
+      expect(result.status).toBe(0);
+      expect(result.stderr).toMatch(/::warning::riksdag-incremental: .*#7 \(open for \d+ days\)/);
+      expect(readFileSync(summary, 'utf8')).toContain('## Riksdag incremental pipeline: skipped');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

@@ -36,7 +36,8 @@
  * scratch git repository never touches this actual repo's tree.
  *
  * Steps (docs/riksdag-linking.md, "CI: the incremental pipeline"):
- *   1. Exit 0, spending nothing, if an open PR labelled `riksdag-incremental` already exists.
+ *   1. Exit 0, spending nothing, if an open PR labelled `riksdag-incremental` already exists, with a
+ *      `::warning::` and a job summary naming the PR and how long it has been open.
  *   2. Restore the `riksdag-text` and `score-cache` archives (skip with `--skip-cache-restore`).
  *   3. Read the previous `riksdag-<term>` freshness watermark; refuse if there is none yet (run the
  *      corpus-wide scoring job once first). Window start = watermark minus the ingest lookback.
@@ -112,8 +113,9 @@
  * step 10: nothing it judged or wrote is committed, and the run exits 1. The free decision and motion
  * files are not lost with it (hemsida-xuhh): after putting `src/data` back, the run builds them (9c,
  * 9d, after ingest-sfs for the term if step 7 was not reached) and opens a PR with those files only,
- * which the review job merges like any other. The same happens when scoring or anything else after
- * step 3 and before 9c throws. A step reporting `failed` includes one
+ * which the review job merges like any other. The same happens when anything from scoring (in step 4)
+ * up to 9c throws; a failure in steps 1-3, `ingest-riksdag` or `fetch-riksdag-text` ends the run with
+ * no PR at all. A step reporting `failed` includes one
  * whose own finalizing write (its results/manifest file, or — for write-reasoning — a promise file
  * itself) throws partway through; `link.ts`/`judge-sfs.ts`/`write-reasoning.ts` all force `failed` in
  * that case rather than keep reporting whatever judging status they had reached, so a caller never
@@ -193,6 +195,8 @@ import {
   consideredLawsPath,
   consideredLawsSchema,
   newlyIssuedLaws,
+  openPrSkipReport,
+  type OpenPr,
   parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   shouldHoldBackWatermark,
@@ -638,7 +642,11 @@ function writeJobSummary(
   outcomeStatus: string,
   opts: { committed?: boolean; freeFiles?: boolean } = {},
 ): void {
-  const text = jobSummaryLines(reports, outcomeStatus, opts).join('\n') + '\n';
+  appendJobSummary(jobSummaryLines(reports, outcomeStatus, opts));
+}
+
+function appendJobSummary(lines: string[]): void {
+  const text = lines.join('\n') + '\n';
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) {
     appendFileSync(summaryPath, text);
@@ -908,16 +916,16 @@ function openPr(paths: string[], title: string, body: string, beforePush?: () =>
 // --- 1. Already an open PR for this pipeline? Spend nothing. -----------------------------------
 if (!fake) {
   const openPrs = JSON.parse(
-    execFileSync('gh', ['pr', 'list', '--label', PR_LABEL, '--state', 'open', '--json', 'number'], {
-      cwd: root,
-      encoding: 'utf-8',
-    }),
-  ) as { number: number }[];
+    execFileSync(
+      'gh',
+      ['pr', 'list', '--label', PR_LABEL, '--state', 'open', '--json', 'number,createdAt'],
+      { cwd: root, encoding: 'utf-8' },
+    ),
+  ) as OpenPr[];
   if (openPrs.length > 0) {
-    console.error(
-      `An open PR labelled "${PR_LABEL}" already exists (#${openPrs.map((p) => p.number).join(', #')}); ` +
-        'nothing to do. Spent nothing.',
-    );
+    const report = openPrSkipReport(openPrs, new Date());
+    console.error(report.annotation);
+    appendJobSummary(report.summary);
     process.exit(0);
   }
 }
@@ -1756,6 +1764,14 @@ try {
     const outcome = interruptedOutcome(err.step, err.runName, err.summary.status, { freeFiles });
     console.error(outcome.annotation);
     process.exit(outcome.exitCode);
+  }
+  // A scoring or other failure: say on the run page that the free files have a PR (hemsida-pdwt).
+  if (freeFiles) {
+    try {
+      writeJobSummary(stepReports, 'failed', { freeFiles });
+    } catch {
+      // The error that brought the run here is what must be reported.
+    }
   }
   throw err;
 }
