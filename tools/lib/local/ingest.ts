@@ -19,6 +19,7 @@ import {
   type Place,
 } from '../schema.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
+import { netpublicator } from './adapters/netpublicator.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
 import { mergeMinutes, readsLess, type DocumentParse, type MergedWarning } from './merge.ts';
@@ -27,7 +28,7 @@ import type { ParseResult } from './protocol/types.ts';
 import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
-export const ADAPTERS: Readonly<Record<string, Adapter>> = { meetingplus };
+export const ADAPTERS: Readonly<Record<string, Adapter>> = { meetingplus, netpublicator };
 
 /**
  * A meeting older than this whose minutes are stored is not asked for again, unless `recheck`: a
@@ -179,7 +180,8 @@ export async function ingestPlace(
       result.warnings.push({ meeting: config.start[0]!, date: ref.date, code: 'meeting_withheld' });
       return;
     }
-    const known = stored.find((m) => m.url === ref.url);
+    const keyOf = adapter!.meetingKey ?? ((url: string) => url);
+    const known = stored.find((m) => keyOf(m.url) === keyOf(ref.url));
     const old = daysBetween(ref.date, today) > RECHECK_DAYS;
     // One stored with no items is still asked for: its minutes may have been replaced.
     if (known && known.items.length > 0 && old && !recheck && !offline) {
@@ -187,11 +189,12 @@ export async function ingestPlace(
       return;
     }
 
+    const source = ref.source ?? ref.url;
     let refs: DocumentRef[];
     try {
-      refs = adapter!.minutes((await get(ref.url)).text(), ref.url);
+      refs = adapter!.minutes((await get(source)).text(), source);
     } catch (err) {
-      return failed(ref.url, err);
+      return failed(source, err, ref.url);
     }
     if (refs.length === 0) {
       if (known && known.documents.length > 0) {
@@ -335,16 +338,23 @@ export async function ingestPlace(
 
   try {
     const meetings = new Map<string, MeetingRef>();
-    for (const start of config.start) {
+    const lists = [...config.start];
+    // Grows while it is read: a list may point to further ones.
+    for (const start of lists) {
       let found: MeetingRef[];
+      let more: string[];
       try {
-        found = adapter.listMeetings((await get(start)).text(), start);
+        const body = (await get(start)).text();
+        found = adapter.listMeetings(body, start);
+        more = adapter.moreLists?.(body, start, term) ?? [];
       } catch (err) {
+        // A configured start URL may be named; one a list gave only when its words are clear.
         failed(start, err);
         continue;
       }
+      lists.push(...more.filter((url) => !lists.includes(url)));
       // A list with no meetings at all means the page is not the one the adapter knows.
-      if (found.length === 0) {
+      if (found.length === 0 && more.length === 0) {
         result.failures.push({ url: start, detail: 'no meetings in the list', kind: 'invalid' });
       }
       for (const m of found) meetings.set(m.url, m);

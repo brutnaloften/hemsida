@@ -15,6 +15,10 @@ export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
   diarienummer: RegExp;
   voteLists: readonly VoteListFormat[];
+  /** The place's own headings inside an item, to the ones in `SECTION_HEADINGS` (text.ts). */
+  headings: Readonly<Record<string, string>>;
+  /** An item may list its decision right under the case number, with no heading. */
+  decisionUnderCaseNumber: boolean;
   /** Local parties and other spellings, as the minutes write them, to party codes. */
   parties: Readonly<Record<string, string>>;
   /**
@@ -32,6 +36,8 @@ export interface MinutesProfile {
 const DEFAULT: MinutesProfile = {
   diarienummer: /\b[A-ZÅÄÖ]{1,6}[- ]?\d{4}[-/]\d{1,5}\b/,
   voteLists: ['named'],
+  headings: {},
+  decisionUnderCaseNumber: false,
   parties: {},
   titleWords: [],
   titleNames: [],
@@ -73,6 +79,27 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       ...['Folktandvården', 'Godsstråket', 'Malmkärra', 'Uppsala'],
       'Mobilt Akutpsykiatriskt team',
       'Västmanlands Teater',
+    ],
+  },
+  'region/ostergotland': {
+    diarienummer: /\bRÖ \d{4}\/\d+\b/,
+    voteLists: [],
+    headings: {
+      'Regionfullmäktiges beslut': 'Beslut',
+      'Regionstyrelsens förslag till beslut': 'Förslag till beslut',
+      'Regionledningskontorets förslag till beslut': 'Förslag till beslut',
+      'Förslag till beslut på sammanträdet': 'Yrkanden',
+      'Beskrivning av ärendet': 'Ärendet',
+      Inlägg: 'Anteckning',
+    },
+    decisionUnderCaseNumber: true,
+    titleWords: ['Östergötland', 'Östergötlands', 'Region'],
+    titleNames: [
+      ...['Arvodesbestämmelser', 'Avgiftsbestämmelser', 'Bas', 'Bedömning', 'Folktandvården'],
+      ...['Folktandvårdens', 'Föredragningslistan', 'Granskning', 'IT', 'Meddelanden'],
+      ...['Nulägesanalys', 'Ordning', 'Patientnämnden', 'Reglering', 'Skänninge', 'Sydöstra'],
+      ...['Treårsbudget', 'Utse', 'Återtagande'],
+      'Hur skyddas förvaring',
     ],
   },
   'region/halland': {

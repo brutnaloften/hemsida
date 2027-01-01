@@ -487,6 +487,51 @@ Traps: `/api/v2.0/meetings/<id>/download/Protocol` packs the minutes with every 
 up to about 200 MB at Västmanland) and is never used; some links are relative `/welcome-sv/` ones; Stockholm
 redirects a date without a meeting to `/404`, so meeting URLs are only taken from the list.
 
+## Netpublicator
+
+`tools/lib/local/adapters/netpublicator.ts`. A public reader is a tree of folders behind
+`https://docs.netpublicator.com/api/public/<account>/read?hash=<ids joined by ->`, which answers JSON. A
+place's start URL is its council's folder. Meetings are items of type `meeting`, or folders named by date,
+directly in it or in a folder named after a year of the term; archive folders are not read. The minutes are the
+documents of the meeting whose name says both "protokoll" and "fullmäktige" and is not an extract, a notice, an
+appendix or another body's.
+
+A meeting is stored with its page in the reader (`www.netpublicator.com/reader/<account>#--chn-<ids>`) and a
+document with its API URL. The path in both changes when a meeting moves to another folder, so a stored meeting
+is recognised by its own id, the last one. These two URL shapes hold only hexadecimal ids and are the only ones
+with a query or a fragment that `slugs.ts` lets through.
+
+The API is undocumented and reader pages carry `noindex, nofollow`.
+
+Of the five places, only Region Östergötland has a profile and data. Not done:
+
+- Jönköping (`hemsida-iemu.41`) and Region Kronoberg (`hemsida-iemu.43`): the minutes' outcome sentences are not
+  yet in `shapes.ts`.
+- Region Dalarna (`hemsida-iemu.42`): the vote tables of the current term are a new layout (a "1" in the column of the answer).
+- Region Värmland (`hemsida-iemu.44`): the minutes lie in a "Protokoll" folder inside the meeting, which the adapter does not open,
+  one meeting has several, and each vote is a PDF of its own.
+
+### Region Östergötland (hemsida-iemu.17, 2027-01-01)
+
+Both meetings from 2026-10-15 with minutes, 45 items. Hand check of every item of 2026-11-26 and of every
+reservation in both, by the model that wrote the profile, not a person. The shapes were written from these same
+minutes, so later minutes will read worse.
+
+| Check                                        | Result                           |
+| -------------------------------------------- | -------------------------------- |
+| Paragraphs                                   | all accounted for (13 and 32)    |
+| Recorded votes                               | none in the minutes, none stored |
+| Reserving parties in 2 items                 | 8 of 8, none wrong               |
+| `not_stated` among decisions, motion answers | 2 of 22 (9 %)                    |
+| Titles cut with "…"                          | 1                                |
+
+| Place        | Requests a run | MB downloaded a run | Committed, KB a month |
+| ------------ | -------------- | ------------------- | --------------------- |
+| Östergötland | 7              | 5.2                 | about 7               |
+
+No model is used. The place has no `handChecked` in its config, so no scheduled run takes it: a person starts it
+with `--place region/ostergotland`. Setting `handChecked` adds it to the weekly run.
+
 ## Reachability
 
 A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host except Malmö's two

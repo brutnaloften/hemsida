@@ -14,15 +14,11 @@
       "schedule": "allowed",
       "reason": "docs.netpublicator.com/robots.txt redirects here; no robots.txt; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
       "robotsRead": "2027-01-01"
-    },
-    {
-      "host": "www.regionostergotland.se",
-      "schedule": "allowed",
-      "reason": "robots.txt permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
-      "robotsRead": "2027-01-01"
     }
   ],
-  "start": ["https://www.regionostergotland.se/ro/politik-och-insyn/officiell-anslagstavla"],
+  "start": [
+    "https://docs.netpublicator.com/api/public/r35476954/read?hash=53085e8f738147-2563cf330fdf120532&isr=false"
+  ],
   "ids": {
     "account": "r35476954"
   }

@@ -49,6 +49,17 @@ export const APPROVALS: readonly RegExp[] = [
   ),
   whole(String.raw`\p{Lu}\p{Ll}+nämnden medges rätt att (?:genomföra|fortsätta planera) ${OBJECT}`),
   whole(`${COUNCIL} förrättar valen enligt valberedningens förslag`),
+  // A decision written as points under the council's heading, "att godkänna …".
+  whole(String.raw`[Aa]tt (?:godkänna|fastställa|anta|välja|utse) ${OBJECT}`),
+  whole(
+    String.raw`att med omedelbar justering tillstyrka regionfullmäktige besluta godkänna ${OBJECT}`,
+  ),
+  whole(String.raw`att i enlighet med fullmäktiges presidiums förslag fastställa ${OBJECT}`),
+  whole(String.raw`att uppdra till ${OBJECT} att revidera beslutade .+`),
+  whole(String.raw`att ge ${OBJECT} i uppdrag att under \d{4} besluta om mindre förändringar .+`),
+  whole(
+    String.raw`att (?<object>presidiet i avgående regionstyrelsen) behåller sina nuvarande arvoden .+`,
+  ),
 ];
 
 /** The reason given after the subject of a motion. */
@@ -74,6 +85,9 @@ export const NOTING: readonly RegExp[] = [
   whole(`${COUNCIL} lägger .+? till handlingarna`),
   whole(String.raw`.+? läggs till handlingarna`),
   whole(String.raw`.+? noteras inkomna`),
+  whole(
+    String.raw`[Aa]tt (?:tillstyrka (?:att )?regionfullmäktige (?:besluta|beslutar) att )?lägga (?:(?! att ).)+? till handlingarna`,
+  ),
 ];
 
 export const MORE_THAN_NOTING =
@@ -87,6 +101,13 @@ export const MOTION_POINTS: readonly [LocalOutcome, RegExp][] = [
 ];
 
 export const OUTCOME_SHAPES: readonly [LocalOutcome, RegExp][] = [
+  ['answered', whole('att interpellationen anses ställd och besvarad')],
+  [
+    'referred',
+    whole(
+      '[Aa]tt överlämna (?:revisionsrapporten|medborgarförslaget) till regionstyrelsen för beredande(?: av)? svar',
+    ),
+  ],
   ['rejected', whole(`(?:Medborgarförslaget avslås|${COUNCIL} avslår medborgarförslaget)`)],
   ['answered', whole('(?:Motionen|Interpellationen|Frågan) anses besvarad')],
   ['answered', whole('Interpellationen är besvarad')],
@@ -140,6 +161,10 @@ export const OUTCOME_SHAPES: readonly [LocalOutcome, RegExp][] = [
 
 /** Sentences of a decision that say nothing about its outcome. */
 export const NEUTRAL: readonly RegExp[] = [
+  whole('På ordförandes förslag beslutar [Rr]egionfullmäktige:?'),
+  whole(
+    String.raw`att (?:i )?(?:enlighet med Regionledningskontorets kommentarer )?beakta revisionsrapporten (?:och Regionledningskontorets kommentarer )?i det fortsatta arbetet`,
+  ),
   whole(`${COUNCIL} beslutar`),
   whole('(?:Interpellationen|Frågan) får ställas'),
   whole(`${COUNCIL} justerar paragrafen omedelbart`),
@@ -229,6 +254,13 @@ const SHALL = [
  * (`APPROVALS`) or neutral. The object of one is held to the same words as an approval's.
  */
 export const AFFIRMATIVE: readonly RegExp[] = [
+  whole(String.raw`att delegera till (?<object>.+?) att besluta om .+`),
+  whole(String.raw`att dessa behandlingstaxor även ska gälla (?<object>.+?)`),
+  whole(String.raw`att (?<object>${THING}) ska ersättas enligt Folktandvårdens behandlingstaxor`),
+  whole(String.raw`att partistödet år \d{4} är (?<object>[\d ]+ kronor per mandat)`),
+  whole(
+    String.raw`Att i beredningen för (?<object>${THING}) ska arvodet höjas till \d+ procent för ordföranden och \d+ procent för vice ordföranden`,
+  ),
   whole(
     String.raw`${ASSEMBLY} (?:${VERBS}) (?<object>${THING}(?:,? att (?:börja )?gälla ${THING})?)`,
   ),
@@ -381,6 +413,7 @@ export const BEFORE_FIGURES: readonly RegExp[] = [
 const COURT = String.raw`(?:kommun|region)fullmäktiges`;
 const ALL_OF = String.raw`(?:,? som samtliga ledamöter i (?<all>${PARTIES})(?: ställer)? sig bakom)?`;
 const MARK = String.raw`\(\p{Lu}{1,3}\)`;
+const ALL_SERVING = 'Samtliga tjänstgörande ledamöter och ersättare för';
 
 /**
  * A reservation; the parties are the party marks (`who`, `marks`), the party names after
@@ -407,11 +440,14 @@ export const RESERVATIONS: readonly RegExp[] = [
   ),
   whole(String.raw`Mot beslutet reserverar sig (?<who>${NAMES})`),
   whole(String.raw`Till förmån för \p{Lu}\p{Ll}+s förslag reserverar sig (?<who>${NAMES})`),
+  whole(
+    String.raw`${ALL_SERVING} (?<all>${PARTIES}) reserverar sig till förmån(?: för)? (?:sitt eget|${NAME}) yrkande`,
+  ),
 ];
 
 /** A reservation followed by its own text, which may be any sentences. */
 export const RESERVATION_WITH_TEXT = whole(
-  String.raw`Samtliga ledamöter för (?<all>${PARTIES}) reserverar sig mot beslutet enligt följande`,
+  String.raw`(?:Samtliga ledamöter för|${ALL_SERVING}) (?<all>${PARTIES}) reserverar sig (?:mot beslutet enligt följande|till förmån sitt eget yrkande och lämnar följande som underlag för sin reservation: ”.*)`,
 );
 
 /** Other statements printed under a reservation heading. */

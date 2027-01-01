@@ -14,15 +14,11 @@
       "schedule": "allowed",
       "reason": "docs.netpublicator.com/robots.txt redirects here; no robots.txt; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
       "robotsRead": "2027-01-01"
-    },
-    {
-      "host": "www.regiondalarna.se",
-      "schedule": "allowed",
-      "reason": "robots.txt permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
-      "robotsRead": "2027-01-01"
     }
   ],
-  "start": ["https://www.regiondalarna.se/demokrati/handlingar-och-protokoll/"],
+  "start": [
+    "https://docs.netpublicator.com/api/public/r90521909/read?hash=afbcd1f6d4cc345-e56ff4d45e173812718&isr=false"
+  ],
   "ids": {
     "account": "r90521909"
   }

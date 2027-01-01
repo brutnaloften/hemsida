@@ -25,7 +25,23 @@ const plain = (word: string) =>
 /** Numbers of dates, paragraphs and the host's ids; not long enough for an identity number. */
 const NUMBER = /^(\d{0,6}|20\d{6})$/;
 
+/**
+ * The two URL shapes of Netpublicator that are stored: a document and a meeting in the reader. Apart
+ * from the account they hold only hexadecimal ids, which name nobody.
+ */
+const NETPUBLICATOR = (() => {
+  const account = String.raw`(?:r\d+|kronoberg)`;
+  const id = '[0-9a-f]{10,}';
+  const path = `${id}(?:-${id})*`;
+  const uuid = '[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  return [
+    `https://docs\\.netpublicator\\.com/api/public/${account}/document/[0-9a-f]{20}-${uuid}\\?hash=${path}`,
+    `https://www\\.netpublicator\\.com/reader/${account}#--chn-${path}`,
+  ].map((source) => new RegExp(`^${source}$`));
+})();
+
 export function isClearUrl(url: string, placeWords: readonly string[] = []): boolean {
+  if (NETPUBLICATOR.some((shape) => shape.test(url))) return true;
   if (!URL.canParse(url)) return false;
   const { pathname, search, hash, username, password } = new URL(url);
   if (username || password || hash) return false;

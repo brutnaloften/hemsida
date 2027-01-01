@@ -1,11 +1,13 @@
 /**
  * What an adapter does for `tools/lib/local/ingest.ts`: read a place's meeting list, and find the
- * minutes on a meeting's page. Both are pure functions of HTML; all fetching is the ingest's, through
+ * minutes on a meeting's page. Both are pure functions of a response; all fetching is the ingest's, through
  * `../fetch.ts`.
  */
 export interface MeetingRef {
-  /** The meeting's page, as the list links it. */
+  /** The meeting's page for people: what is stored. As the list links it, where it links one. */
   url: string;
+  /** What `minutes` reads, when that is not the page. */
+  source?: string;
   date: string;
   /** Start time `HH:MM`, used to order two meetings on one day. */
   time?: string;
@@ -21,7 +23,11 @@ export interface DocumentRef {
 }
 
 export interface Adapter {
-  listMeetings(html: string, listUrl: string): MeetingRef[];
+  listMeetings(body: string, listUrl: string): MeetingRef[];
+  /** Further lists that a list points to, such as a folder per year of the term. */
+  moreLists?(body: string, listUrl: string, term: string): string[];
   /** The minutes of the meeting; empty while there are none. */
-  minutes(html: string, meetingUrl: string): DocumentRef[];
+  minutes(body: string, sourceUrl: string): DocumentRef[];
+  /** What stays the same when a meeting's page moves; without it the URL is the meeting's key. */
+  meetingKey?(url: string): string;
 }

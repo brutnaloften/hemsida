@@ -6,6 +6,7 @@
 import { localItemSchema, type LocalItem } from '../../schema.ts';
 import { itemKind, itemMethod, itemOutcome, itemReservations } from './classify.ts';
 import { namesIn, safeTitle } from './names.ts';
+import { squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 import {
   documentLines,
@@ -44,8 +45,19 @@ const struck = (parts: readonly Section[]) =>
   parts.every((p) => p.heading !== 'Beslut') &&
   parts.some((p) => /^\s*Ärendet utgår från dagens sammanträde\.\s*$/u.test(p.text));
 
+/** The lines with the place's headings renamed, and a decision that has none given one. */
+function withOwnHeadings(lines: readonly string[], profile: MinutesProfile): string[] {
+  const renamed = lines.map((line) => profile.headings[squash(line)] ?? line);
+  if (!profile.decisionUnderCaseNumber) return renamed;
+  return renamed.flatMap((line, i) => {
+    if (!profile.diarienummer.test(line)) return [line];
+    const next = renamed.slice(i + 1, i + 6).find((l) => l.trim());
+    return next && /^\s*1\. att /u.test(next) ? [line, 'Beslut'] : [line];
+  });
+}
+
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
-  const lines = documentLines(text.pages, profile.diarienummer);
+  const lines = withOwnHeadings(documentLines(text.pages, profile.diarienummer), profile);
   const { items: blocks, missing, appendix } = splitItems(lines);
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,

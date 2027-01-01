@@ -36,6 +36,8 @@ export function itemKind(title: string): LocalItemKind {
     return 'procedural';
   }
   if (/^(bordlagda motioner)/.test(t)) return 'procedural';
+  // What was sent round for the record, and motions their movers took back: nothing is decided.
+  if (/^(meddelanden och |återtagande av motion)/.test(t)) return 'procedural';
   if (/^(anmälan av |inkomna |nyväckta |nya )(inkomna |nya )?motion/.test(t)) {
     return 'motions_filed';
   }
@@ -69,9 +71,13 @@ export function itemKind(title: string): LocalItemKind {
 function decisionSentences(text: string): string[] {
   const flat = squash(text);
   // Also after the board's lead-in, "… föreslår kommunfullmäktige besluta".
-  const numbered = /^(?:.{0,60}?beslutar? )?1\. /u.test(flat);
-  const points = numbered ? flat.split(/(?:^|\s)\d{1,2}\. (?=\p{Lu})/u) : [flat];
-  return points.flatMap((point) => sentences(point.trim())).filter(Boolean);
+  const numbered = /^(?:.{0,60}?beslutar? (?:[Rr]egionfullmäktige:? )?)?1\. /u.test(flat);
+  // A point starts with a capital letter, or is an "att …" that may end ", samt".
+  const points = numbered ? flat.split(/(?:^|\s)\d{1,2}\. (?=\p{Lu}|att )/u) : [flat];
+  return points
+    .map((point) => point.trim().replace(/^([Aa]tt .*?),?(?: samt| och)?$/u, '$1'))
+    .flatMap((point) => sentences(point))
+    .filter(Boolean);
 }
 
 /** A word hyphenated over a line break, joined, so that "mo- tion" is still seen. */
