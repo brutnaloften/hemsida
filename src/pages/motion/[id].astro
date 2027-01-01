@@ -107,6 +107,7 @@ const sourceLinks = decisions.map((d) => ({
 ---
 
 <Layout
+  aiText={linked.some((l) => l.note && aiTagKind(l.promise.verdict) !== 'verdict')}
   title={branded.length <= 65 ? branded : full}
   description={truncate(text.metaDescription(m, reports), 155)}
   term={m.term}
@@ -218,6 +219,7 @@ const sourceLinks = decisions.map((d) => ({
                         </>
                       )}
                       {note}
+                      {note && aiTagKind(promise.verdict) !== 'verdict' && <AiTag kind="text" className="ml-1 align-middle" />}
                     </p>
                   )}
   </div>
