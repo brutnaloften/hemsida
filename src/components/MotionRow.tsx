@@ -36,7 +36,7 @@ export function MotionRow({ row, href, roles }: Props) {
               ))}
             </span>
           )}
-          {longDate(row.filed)}
+          {longDate(row.filed)} · Mot. {row.designation}
         </p>
         {row.decision && (
           <p className="break-words text-sm text-muted-foreground">{row.decision}</p>

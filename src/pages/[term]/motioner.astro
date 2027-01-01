@@ -4,7 +4,7 @@ import MotionList from '@/components/MotionList';
 import { AiTag } from '@/components/ui/ai-tag';
 import * as decisionText from '@/lib/decision-text';
 import { getMotionData, termsWithMotions } from '@/lib/motion-data';
-import { countRows, MOTION_PAGE_SIZE, partiesIn } from '@/lib/motion-filter';
+import { countRows, MOTION_PAGE_SIZE, partiesIn, resultsIn } from '@/lib/motion-filter';
 import * as text from '@/lib/motion-page';
 import { siteBase } from '@/lib/site-base';
 import { getDefaultTerm } from '@/lib/term-data';
@@ -65,6 +65,7 @@ const initialRows = rows.slice(0, MOTION_PAGE_SIZE).map((r) => ({ ...r, text: ''
               initialRows={initialRows}
               total={counts.total}
               parties={partiesIn(rows)}
+              results={resultsIn(rows)}
               roles={roles}
               base={base}
               dataUrl={`${base}${term}/motioner.json`}

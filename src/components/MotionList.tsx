@@ -8,13 +8,13 @@ import {
   hasActiveFilters,
   MOTION_PAGE_SIZE as PAGE_SIZE,
   MOTION_RESULT_LABELS,
-  MOTION_RESULTS,
   parseFilters,
   partyParam,
   searchRows,
   searchText,
   serializeFilters,
   type MotionFilters,
+  type MotionResult,
   type MotionRowData,
   type MotionSort,
 } from '@/lib/motion-filter';
@@ -27,6 +27,8 @@ interface Props {
   total: number;
   /** The parties with a motion in the term. */
   parties: (typeof PARTIES)[number][];
+  /** The answers that occur in the term. */
+  results: MotionResult[];
   /** Role per party in the selected term, from the term record. */
   roles: Record<string, (typeof ROLES)[number]>;
   /** Site base path, with trailing slash. */
@@ -35,7 +37,15 @@ interface Props {
   dataUrl: string;
 }
 
-export default function MotionList({ initialRows, total, parties, roles, base, dataUrl }: Props) {
+export default function MotionList({
+  initialRows,
+  total,
+  parties,
+  results,
+  roles,
+  base,
+  dataUrl,
+}: Props) {
   const [allRows, setAllRows] = useState<MotionRowData[] | null>(null);
   const [failed, setFailed] = useState(false);
   const rows = allRows ?? initialRows;
@@ -135,7 +145,7 @@ export default function MotionList({ initialRows, total, parties, roles, base, d
           onSelect={(result) => update({ result })}
           options={[
             { value: '', label: 'Alla' },
-            ...MOTION_RESULTS.map((value) => ({ value, label: MOTION_RESULT_LABELS[value] })),
+            ...results.map((value) => ({ value, label: MOTION_RESULT_LABELS[value] })),
           ]}
         />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

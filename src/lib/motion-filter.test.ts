@@ -4,6 +4,7 @@ import {
   EMPTY_FILTERS,
   parseFilters,
   partiesIn,
+  resultsIn,
   searchRows,
   searchText,
   serializeFilters,
@@ -14,6 +15,7 @@ import { PARTIES } from '@/schema/promise';
 const row = (id: string, extra: Partial<MotionRowData> = {}): MotionRowData => ({
   id,
   title: 'Skatt på bensin',
+  designation: id.replace('2023-24-', '2023/24:'),
   parties: ['S'],
   filed: '2023-11-01',
   result: 'avslas',
@@ -27,7 +29,7 @@ const row = (id: string, extra: Partial<MotionRowData> = {}): MotionRowData => (
 const rows = [
   row('2023-24-3', { filed: '2024-01-10', parties: ['V'], result: 'delvis' }),
   row('2023-24-1', { title: 'Följdmotion från Socialdemokraterna', formal: 'Vård i hela landet' }),
-  row('2023-24-2', { promises: 2, parties: ['C', 'S'], text: '2023/24:2 bensin' }),
+  row('2023-24-2', { promises: 2, parties: ['C', 'S'], text: 'bensin' }),
 ];
 const ids = (search: string) =>
   searchRows(rows, rows.map(searchText), parseFilters(search)).map((r) => r.id);
@@ -57,6 +59,10 @@ describe('motion filters', () => {
   it('sorts on date and promises', () => {
     expect(ids('?sortera=senaste')).toEqual(['2023-24-3', '2023-24-1', '2023-24-2']);
     expect(ids('?sortera=loften')[0]).toBe('2023-24-2');
+  });
+
+  it('offers only the answers that occur', () => {
+    expect(resultsIn(rows)).toEqual(['avslas', 'delvis']);
   });
 
   it('counts promises and lists the parties in order', () => {

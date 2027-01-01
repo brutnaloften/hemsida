@@ -4,6 +4,7 @@ import { MOTION_RESULT_LABELS } from '@/lib/motion-filter';
 import {
   ANSWERS,
   answerOf,
+  commonAnswer,
   motionDecisions,
   motionHeading,
   motionParties,
@@ -16,10 +17,11 @@ import type { Motion } from '@/schema/motion';
 const ORDER: Answer[] = ['rejected', 'adopted', 'partly', 'pending', 'missing'];
 
 function resultOf(answers: readonly Answer[]): MotionResult {
-  const all = (a: Answer) => answers.length > 0 && answers.every((x) => x === a);
+  const all = (a: Answer) => answers.every((x) => x === a);
   if (all('rejected')) return 'avslas';
   if (all('adopted')) return 'bifalls';
-  return answers.some((a) => a === 'adopted' || a === 'partly') ? 'delvis' : 'oavgjort';
+  if (answers.some((a) => a === 'adopted' || a === 'partly')) return 'delvis';
+  return answers.includes('pending') ? 'oavgjort' : 'saknas';
 }
 
 function repeats({ title, formal }: { title: string; formal: string | undefined }, other: string) {
@@ -32,7 +34,11 @@ export function motionRow(
   promises: number,
   today?: string,
 ): MotionRowData {
-  const answers = m.yrkanden.map((y) => answerOf(y, decisions, m.term, today));
+  // A motion without registered yrkanden has one answer as a whole: pending or missing.
+  const answers =
+    m.yrkanden.length === 0
+      ? [commonAnswer(m, decisions, today)!]
+      : m.yrkanden.map((y) => answerOf(y, decisions, m.term, today));
   const result = resultOf(answers);
   const present = ORDER.filter((a) => answers.includes(a));
   const heading = motionHeading(m);
@@ -47,6 +53,7 @@ export function motionRow(
   return {
     id: m.id,
     title: heading.title,
+    designation: `${m.rm}:${m.number}`,
     ...(heading.formal && { formal: heading.formal }),
     parties: motionParties(m),
     filed: m.filed,
@@ -62,8 +69,6 @@ export function motionRow(
     yrkanden: m.yrkanden.length,
     ...(decision && { decision }),
     promises,
-    text: [`${m.rm}:${m.number}`, m.by, m.answers ?? '', ...answering.map((d) => d.title)].join(
-      ' ',
-    ),
+    text: [m.by, m.answers ?? '', ...answering.map((d) => d.title)].join(' '),
   };
 }

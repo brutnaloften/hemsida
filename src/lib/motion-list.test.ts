@@ -48,6 +48,26 @@ describe('motionRow', () => {
     expect(row('Avslag', null)).toMatchObject({ result: 'oavgjort', label: 'Svar återstår' });
   });
 
+  it('says an answer is missing once the term has ended', () => {
+    const ended = (...chambers: (string | null)[]) =>
+      motionRow(motion(...chambers), new Map(), 0, '2026-10-01');
+    expect(ended('Avslag', null)).toMatchObject({
+      result: 'saknas',
+      label: 'Svar saknas',
+      counts: [
+        ['Avslås', 1],
+        ['Svar saknas', 1],
+      ],
+    });
+    expect(ended()).toMatchObject({ result: 'saknas', label: 'Svar saknas' });
+    expect(ended('Bifall', null)).toMatchObject({ result: 'delvis' });
+  });
+
+  it('lets a pending answer go before a missing one', () => {
+    // 'Vilande' is no answer we read, so it counts as missing.
+    expect(row('Vilande', null)).toMatchObject({ result: 'oavgjort', label: 'Svar återstår' });
+  });
+
   it('has an open answer without a yes, also without yrkanden', () => {
     expect(row()).toMatchObject({ result: 'oavgjort', yrkanden: 0 });
     expect(row(null)).toMatchObject({ result: 'oavgjort', label: 'Inte avgjort' });

@@ -10,9 +10,10 @@ export const MOTION_PAGE_SIZE = 50;
 
 /**
  * How the Riksdag answers a motion as a whole: every yrkande rejected, every one adopted, at least
- * one adopted in whole or part, or none adopted while some have no answer.
+ * one adopted in whole or part. With none adopted: still to be decided if any yrkande is, otherwise
+ * some answer is missing from the Riksdag's open data.
  */
-export const MOTION_RESULTS = ['avslas', 'bifalls', 'delvis', 'oavgjort'] as const;
+export const MOTION_RESULTS = ['avslas', 'bifalls', 'delvis', 'oavgjort', 'saknas'] as const;
 export type MotionResult = (typeof MOTION_RESULTS)[number];
 
 export const MOTION_RESULT_LABELS: Record<MotionResult, string> = {
@@ -20,12 +21,15 @@ export const MOTION_RESULT_LABELS: Record<MotionResult, string> = {
   bifalls: 'Bifalls',
   delvis: 'Bifalls delvis',
   oavgjort: 'Svar återstår',
+  saknas: 'Svar saknas',
 };
 
 /** One motion in the list, as served in `<term>/motioner.json`. */
 export interface MotionRowData {
   id: string;
   title: string;
+  /** `<rm>:<number>`. */
+  designation: string;
   /** The Riksdag's title, when `title` is our "Följdmotion från …". */
   formal?: string;
   parties: Party[];
@@ -107,7 +111,7 @@ const compare: Record<Exclude<MotionSort, ''>, (a: MotionRowData, b: MotionRowDa
 };
 
 export function searchText(row: MotionRowData): string {
-  return [row.title, row.formal ?? '', row.decision ?? '', row.text]
+  return [row.title, row.formal ?? '', row.designation, row.decision ?? '', row.text]
     .join(' ')
     .toLocaleLowerCase('sv');
 }
@@ -151,4 +155,10 @@ export function countRows(rows: readonly Pick<MotionRowData, 'promises'>[]): Mot
 export function partiesIn(rows: readonly Pick<MotionRowData, 'parties'>[]): Party[] {
   const found = new Set(rows.flatMap((r) => r.parties));
   return PARTIES.filter((p) => found.has(p));
+}
+
+/** The answers that occur in the list, in the order of the filter. */
+export function resultsIn(rows: readonly Pick<MotionRowData, 'result'>[]): MotionResult[] {
+  const found = new Set(rows.map((r) => r.result));
+  return MOTION_RESULTS.filter((r) => found.has(r));
 }
