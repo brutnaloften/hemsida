@@ -1,0 +1,40 @@
+---
+/**
+ * A picker in a term we have nothing for (docs/design/level-tabs.md, section 1): it says so, and
+ * keeps the period picker and the tabs, so that the visitor gets back.
+ */
+import Layout from '@/layouts/Layout.astro';
+import { levelHref, type LocalLevel } from '@/lib/level';
+import { siteBase } from '@/lib/site-base';
+import { getDefaultTerm } from '@/lib/term-data';
+
+interface Props {
+  level: LocalLevel;
+  term: string;
+}
+
+const { level, term } = Astro.props;
+const current = await getDefaultTerm();
+const years = (id: string) => id.replace('-', '–');
+const words =
+  level === 'region'
+    ? { plural: 'Regioner', definite: 'regionerna' }
+    : { plural: 'Kommuner', definite: 'kommunerna' };
+const title = `${words.plural} ${years(term)}`;
+const text = `Vi har inga uppgifter om ${words.definite} för mandatperioden ${years(term)}.`;
+---
+
+<Layout
+  title={`${title} – Brutna Löften`}
+  description={text}
+  period={{ kind: 'start', term }}
+  noindex
+>
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">{words.plural} <span class="whitespace-nowrap">{years(term)}</span></h1>
+    <p class="mt-3">{text}</p>
+    <p class="mt-2">
+      <a href={levelHref(siteBase(), level)} class="underline underline-offset-2">Se {words.definite} {years(current)}</a>
+    </p>
+  </div>
+</Layout>

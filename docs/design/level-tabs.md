@@ -155,6 +155,9 @@ automated access, and the regions Blekinge, Sörmland, Uppsala and Västra Göta
 OpenGov, whose `robots.txt` disallows automated clients. The page must not say that the second kind
 blocks us. They are not ingested until the owner says otherwise.
 
+A marked place has a page even without seats or a link to its minutes (five kommuner today), so that
+the picker can lead to the reason.
+
 **Gotland** is in both lists, and both lead to `/region/gotland/`. Both tabs are active there, the
 place row says "Region och kommun", and it has both "Byt region" and "Byt kommun".
 
@@ -185,7 +188,8 @@ stage 2, desktop                                      phone: one column, same or
 - Stage 1 also works without seats: the heading is then just the place name.
 - A region page lists its kommuner, and a kommun page links to its region.
 - Stage 1 is worth a page because it answers "vem styr här?" and sends the visitor to the source.
-  A place with neither seats nor a link to its minutes is plain text in the picker, not a link.
+  A place with neither seats nor a link to its minutes is plain text in the picker, not a link,
+  unless it is marked (section 3).
 - Promises come last on the page until most places have them. They use the same verdict badges
   and row as the national pages.
 

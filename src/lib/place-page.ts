@@ -11,11 +11,13 @@ import { joinNames, longDate } from './decision-text';
 export const OVERVIEW_ROWS = 5;
 
 /**
- * A place has pages when there is something to show: a link to its minutes or the seats of the
- * current term. The others are plain text in the picker.
+ * A place has pages when there is something to show: a link to its minutes, the seats of the
+ * current term, or why we do not fetch from it. The others are plain text in the picker.
  */
 export function hasPlacePage(place: Place, term: string): boolean {
-  return place.minutesUrl !== undefined || place.terms[term] !== undefined;
+  return (
+    place.minutesUrl !== undefined || place.terms[term] !== undefined || place.access !== undefined
+  );
 }
 
 /**
@@ -338,6 +340,9 @@ export function placeDescription(
   }
   if (has.motions) {
     return `Se vilka motioner partierna lägger fram i fullmäktige ${inPlace(place)}.`;
+  }
+  if (Object.keys(place.terms).length === 0 && place.access) {
+    return `Vi hämtar inga beslut från ${placeName(place)}. Se varför.`;
   }
   return `Se vilka partier som styr ${inPlace(place)} och hur mandaten i fullmäktige är fördelade.`;
 }

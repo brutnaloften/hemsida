@@ -33,7 +33,7 @@ export interface PathLocation {
 }
 
 /** One council, both a region and a kommun. Its pages live under /region/. */
-const BOTH_LEVELS_PLACE = 'gotland';
+export const BOTH_LEVELS_PLACE = 'gotland';
 
 const TERM_SEGMENT = /^\d{4}-\d{4}$/;
 const asTerm = (segment: string | undefined) =>

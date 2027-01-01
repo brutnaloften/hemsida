@@ -79,6 +79,10 @@ describe('names', () => {
   it('has a page only where there is something to show', () => {
     expect(hasPlacePage(place('kommun', 'malmo'), current)).toBe(true);
     expect(hasPlacePage(place('kommun', 'ale'), current)).toBe(false);
+    // A marked place has a page that says why, even with nothing else on it.
+    const botkyrka = place('kommun', 'botkyrka');
+    expect(hasPlacePage(botkyrka, current)).toBe(true);
+    expect(placeDescription(botkyrka, { decisions: false, motions: false })).not.toContain('styr');
   });
 });
 

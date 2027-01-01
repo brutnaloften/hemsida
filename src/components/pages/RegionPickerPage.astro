@@ -1,0 +1,31 @@
+---
+/** /region/: the 21 regions in a plain list (docs/design/level-tabs.md, section 3). */
+import { getCollection } from 'astro:content';
+import PickerPlace from '@/components/local/PickerPlace.astro';
+import Layout from '@/layouts/Layout.astro';
+import { regionEntries } from '@/lib/place-picker';
+import { getDefaultTerm } from '@/lib/term-data';
+import '@/styles/picker.css';
+
+const term = await getDefaultTerm();
+const places = (await getCollection('places')).map((e) => e.data);
+const entries = regionEntries(places, term);
+---
+
+<Layout
+  title="Välj region – Brutna Löften"
+  description="Välj region och se vilka partier som styr den."
+  period={{ kind: 'start', term }}
+>
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">Välj region</h1>
+    {
+      entries.some((e) => e.reason) && (
+        <p class="picker-legend">Vi hämtar inga beslut från regioner med rött utropstecken.</p>
+      )
+    }
+    <ul class="picker-regions">
+      {entries.map((entry) => <PickerPlace entry={entry} />)}
+    </ul>
+  </div>
+</Layout>

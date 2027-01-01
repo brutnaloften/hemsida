@@ -4,6 +4,7 @@
  * motions when there are any, who governs, and a link to the minutes. A section with nothing is left
  * out. A marked place says why we have no decisions from it.
  */
+import AccessMark from '@/components/local/AccessMark.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
 import LocalDecisionRow from '@/components/local/LocalDecisionRow.astro';
 import LocalMotionRow from '@/components/local/LocalMotionRow.astro';
@@ -78,7 +79,7 @@ const heading = placeHeading(place, has);
         <div class="access-notice">
           <h2>
             {/* Text and a symbol say it too, never the red alone. */}
-            <span class="access-mark" aria-hidden="true">!</span>
+            <AccessMark />
             {notice.heading}
           </h2>
           <p>{notice.text}</p>
@@ -198,18 +199,6 @@ const heading = placeHeading(place, has);
     gap: 0.5rem;
     margin-bottom: 0.5rem;
     font-weight: 600;
-  }
-  .access-mark {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 4px;
-    background: #b91c1c;
-    color: #ffffff;
-    font-weight: 700;
   }
   .kommun-list {
     margin-top: 0.75rem;

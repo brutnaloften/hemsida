@@ -1,0 +1,8 @@
+---
+import PickerNoDataPage from '@/components/pages/PickerNoDataPage.astro';
+import { pickerTermPaths } from '@/lib/place-static-paths';
+
+export const getStaticPaths = () => pickerTermPaths();
+---
+
+<PickerNoDataPage level="region" term={Astro.props.term} />

@@ -1,4 +1,4 @@
-/** getStaticPaths of the place pages, shared by the region and kommun routes (src/local-pages/). */
+/** getStaticPaths of the place and picker pages, shared by the region and kommun routes (src/local-pages/). */
 import { getCollection } from 'astro:content';
 import { placePagePaths } from '@/lib/place-page';
 import { getDefaultTerm, getTerms } from '@/lib/term-data';
@@ -34,4 +34,12 @@ export async function olderTermPaths(level: PlaceLevel) {
     params: { place: place.slug, term },
     props: { place, term },
   }));
+}
+
+/** The pickers' own pages for the terms we have no data for. */
+export async function pickerTermPaths() {
+  const defaultTerm = await getDefaultTerm();
+  return (await getTerms())
+    .filter((t) => t.id !== defaultTerm)
+    .map((t) => ({ params: { term: t.id }, props: { term: t.id } }));
 }
