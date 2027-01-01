@@ -82,3 +82,12 @@ describe('sectionProblems', () => {
     ).toEqual([]);
   });
 });
+
+describe('sectionProblems, dating', () => {
+  it('refuses words that date the text to when it was written', () => {
+    for (const text of ['Partiet vill behålla dagens inblandning.', 'Det gäller innevarande år.']) {
+      const out = sectionProblems({ kind: 'opposition', text, decision: d });
+      expect(out.join(' '), text).toContain('dates itself');
+    }
+  });
+});

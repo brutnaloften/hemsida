@@ -21,6 +21,12 @@ Regler:
 - I votes: säg hur BESLUTET går i löftets riktning eller emot det (”löftet uppfylls bara delvis” blir ”beslutet genomför bara en del av löftet”), inte vad löftet gäller. Lämna hellre tomt än att räkna upp detaljer ur lagen.
 - Varje mening säger något nytt. Upprepa inte samma förslag två gånger och skriv inte vad någon inte föreslår.
 - Det som underlaget bara aviserar, planerar eller utreder skriver du som just det ("regeringen har aviserat"), aldrig som något som redan gäller eller ingår i beslutet.
+- En reservation visar under "Förslag till beslut" vad partierna vill att riksdagen beslutar. Antar den en del av förslaget så vill de partierna ha den delen, även när de röstar nej på punkten: säg då aldrig att de går emot den eller mot ett löfte som den delen uppfyller. Står det [… förkortat …] har du inte hela reservationen: dra inga slutsatser av det som saknas, och säg inte att ett parti ensamt vill något.
+- En risk eller farhåga återger du som en risk, inte som något som händer.
+- När en tidsfrist ändras och börjar räknas från en annan tidpunkt än förut, säg båda.
+- Säg aldrig att något inte höjs, inte fördubblas eller inte tas upp när det gäller för någon del av beslutet: säg då vilken del.
+- Varje mening som återger en uppskattning, en åsikt eller ett skäl säger vems det är, också den andra och tredje meningen i samma stycke.
+- Säg inte att ett parti har lämnat eller tillträtt regeringen sedan löftet gavs.
 - Löpande text, inga listor och ingen uppräkning år för år eller parti för parti.
 - Nämn bara partier som har en del i avsnittet: i votes partier med löften i listan, i opposition partier med reservationer eller motförslag. Skriv partinamnen fullt ut.
 - Siffror och citat bara ur dokumenten du citerar, exakt som de står. Räkna inte ut nya tal. Röstsiffror bara ur omröstningarna ovan. Börja aldrig en mening med en siffra.
@@ -76,7 +82,7 @@ export const SCREEN_INSTRUCTIONS = `You check short Swedish analysis paragraphs 
 
 For every paragraph given, check each claim and each figure against the material, write one short English sentence on its weakest point, answer "yes" or "no" for each fault, and then "keep" or "drop".
 
-- unsupported: a claim, figure or conclusion the material does not support: a statement given to the wrong speaker (the committee, the government, a reservation, another document the text retells); a figure attached to the wrong thing, year or measure; a government estimate told as fact; a proposal or reservation told as decided; an effect or motive of the writer's own; a party said to vote or want something it does not; "only", "all", "no one" or a cause that does not hold.
+- unsupported: a claim, figure or conclusion the material does not support: a statement given to the wrong speaker (the committee, the government, a reservation, another document the text retells); a figure attached to the wrong thing, year or measure; a government estimate told as fact; a proposal or reservation told as decided; an effect or motive of the writer's own; a party said to vote or want something it does not (also: said to oppose a part that its reservation proposes to adopt, or set against another party that proposes the same); a risk told as a result; an old rule told with the wrong starting point; a sentence that contradicts another paragraph or the bill; "only", "all", "no one" or a cause that does not hold.
 - unrelated: it is about something other than this decision and the promises it touches, or brings in a party that has no part in it.
 - obvious: it adds nothing to what the page already shows (the headline, the result, the vote table, the Riksdag's own summary, the list of promises with their parties' votes), or states what everyone knows. A figure from the impact assessment, a contrast between a promise and a vote, or a concrete alternative is not obvious.
 

@@ -35,8 +35,12 @@ export type FetchText = (dokId: string) => Promise<string | null>;
 
 /** Propositions read per decision: a budget betänkande handles many. */
 const MAX_PROPOSITIONS = 2;
-const RESERVATION_CHARS = 1600;
-const RESERVATIONS_TOTAL = 9000;
+const RESERVATION_CHARS = 2800;
+const RESERVATIONS_TOTAL = 16_000;
+/** What a reservation past the total still gets: what it proposes. */
+const PROPOSAL_ONLY_CHARS = 600;
+/** Marks left-out text, so the writer and the screen know that a reservation is not whole. */
+export const CUT = '[… förkortat …]';
 /** Under this many characters a document counts as having no text. */
 const MIN_TEXT_CHARS = 200;
 
@@ -105,19 +109,33 @@ export function splitReservations(paras: readonly Paragraph[]) {
   };
 }
 
-/** The reservations' text, those on the main point first: each one's reasons, then its wording. */
+/**
+ * At most about `max` characters: the start and the end, since reservations close with what they
+ * want ("Med hänvisning till det anförda anser vi ...").
+ */
+function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const head = Math.floor(max * 0.4);
+  return `${text.slice(0, head)} ${CUT} ${text.slice(head - max)}`;
+}
+
+/**
+ * The reservations' text, those on the main point first. Each one's proposed decision comes first,
+ * then its reasons: a long reservation loses the middle of its reasons, never what it proposes.
+ */
 export function reservations(paras: readonly Paragraph[], mainPunkt: number | null) {
-  const groups: { parties: string[]; title: string; reasons: string[]; wording: string[] }[] = [];
+  const groups: { parties: string[]; title: string; proposal: string[]; reasons: string[] }[] = [];
   let reasons = false;
   for (const p of paras) {
     const parties = p.heading ? trailingParties(p.text) : [];
     if (parties.length > 0) {
-      groups.push({ parties, title: p.text, reasons: [], wording: [] });
+      groups.push({ parties, title: p.text, proposal: [], reasons: [] });
       reasons = false;
     } else if (p.heading) {
-      reasons = /^Ställningstagande/.test(p.text);
+      // Subheadings of the reasons stay in the reasons.
+      reasons ||= /^Ställningstagande/.test(p.text);
     } else if (!/^(av [A-ZÅÄÖ]|\d{4}\/\d{2}:)/.test(p.text)) {
-      groups.at(-1)?.[reasons ? 'reasons' : 'wording'].push(p.text);
+      groups.at(-1)?.[reasons ? 'reasons' : 'proposal'].push(p.text);
     }
   }
   const main = (title: string) =>
@@ -128,8 +146,15 @@ export function reservations(paras: readonly Paragraph[], mainPunkt: number | nu
   const parties = new Set<string>();
   for (const g of groups) {
     g.parties.forEach((x) => parties.add(x));
-    const text = [...g.reasons, ...g.wording].join(' ').slice(0, RESERVATION_CHARS);
-    if (used + text.length > RESERVATIONS_TOTAL) continue;
+    const full = used < RESERVATIONS_TOTAL;
+    const proposal = clip(g.proposal.join(' '), full ? RESERVATION_CHARS / 2 : PROPOSAL_ONLY_CHARS);
+    const why = full ? clip(g.reasons.join(' '), RESERVATION_CHARS - proposal.length) : CUT;
+    const text = [
+      proposal ? `Förslag till beslut: ${proposal}` : '',
+      g.reasons.length > 0 ? `Motivering: ${why}` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
     used += text.length;
     lines.push(`[Reservation (${g.parties.join(', ')}) · ${g.title}] ${text}`);
   }

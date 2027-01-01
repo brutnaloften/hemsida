@@ -128,5 +128,10 @@ export async function writeAnalysisFor(
       delete items[key];
     }
   }
+  // The second paragraph carries on from the first ("ärendena"), so it does not stand alone.
+  if (draft.meaning_1 && !items.meaning_1 && items.meaning_2) {
+    dropped.push(`meaning_2: the first paragraph was left out: "${items.meaning_2}"`);
+    delete items.meaning_2;
+  }
   return { analysis: assemble(m, draft, items, models.write), dropped };
 }

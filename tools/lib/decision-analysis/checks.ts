@@ -8,7 +8,7 @@ import { quoteFoundInText } from '../quote-found.ts';
 import type { Decision, DecisionAnalysis } from '../schema.ts';
 
 /** Somewhat above what the writer is asked for, so a good paragraph is not lost on a few words. */
-export const MAX_LENGTH = { meaning: 650, votes: 600, opposition: 750 } as const;
+export const MAX_LENGTH = { meaning: 650, votes: 600, opposition: 800 } as const;
 export type SectionKind = keyof typeof MAX_LENGTH;
 
 const PARTY_NAMES: Record<string, string> = {
@@ -145,7 +145,7 @@ const noMainVote = (d: Pick<Decision, 'points' | 'main_point'>) =>
   d.main_point !== null && d.points.find((p) => p.punkt === d.main_point)?.method === 'acclamation';
 const MAIN_STANCE = /(?<![\p{L}\d])röstar\s+(?:\p{L}+\s+){0,2}?ja(?![\p{L}])/iu;
 
-const TIME_RELATIVE = words(['i dag|idag|i år|nyligen|just nu']);
+const TIME_RELATIVE = words(['i dag|idag|i år|nyligen|just nu|innevarande år|dagens']);
 
 export interface SectionInput {
   kind: SectionKind;
