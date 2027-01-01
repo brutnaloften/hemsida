@@ -1,6 +1,7 @@
 ---
+import CountGrid from '@/components/CountGrid.astro';
 import VerdictBar from '@/components/VerdictBar.astro';
-import { outcomeBreakdownText } from '@/lib/party-stats';
+import { verdictRows } from '@/lib/count-rows';
 import type { PartyFacit } from '@/lib/facit';
 
 interface Props {
@@ -31,5 +32,5 @@ const { area: a, ended, width, href } = Astro.props;
   <div class="mt-1.5" style={`width:${width}`}>
     <VerdictBar counts={a.counts} total={a.total} decorative />
   </div>
-  <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts, ended)}</p>
+  <CountGrid rows={verdictRows(a.counts, ended)} class="mt-2 max-w-xs" />
 </li>

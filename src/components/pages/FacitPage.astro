@@ -2,13 +2,14 @@
 import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import CountGrid from '@/components/CountGrid.astro';
 import VerdictBar from '@/components/VerdictBar.astro';
 import AiNotice from '@/components/facit/AiNotice.astro';
 import ReadingGuide from '@/components/facit/ReadingGuide.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { buildTermFacit, outcomeGroups } from '@/lib/facit';
 import { breadcrumbLd } from '@/lib/seo';
-import { outcomeBreakdownText } from '@/lib/party-stats';
+import { verdictRows } from '@/lib/count-rows';
 import { partyName } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
 import { termOfFilePath, termPagePath } from '@/lib/terms';
@@ -135,7 +136,7 @@ const lead = model.ended
                       {a.name} · {num(a.points)} punkter
                     </a>
                     <VerdictBar counts={a.counts} total={a.points} decorative />
-                    <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts, model.ended)}</p>
+                    <CountGrid rows={verdictRows(a.counts, model.ended)} class="mt-2 max-w-xs" />
                   </li>
                 ))}
               </ul>

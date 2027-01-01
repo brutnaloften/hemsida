@@ -6,8 +6,6 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
   outcome: AgreementOutcome;
   /** The agreement's source; the label is built from its shortTitle (never hardcoded). */
   source: { shortTitle?: string; title: string };
-  /** Optional text after the label, e.g. a count. */
-  suffix?: string;
   size?: 'list' | 'box';
 }
 
@@ -15,14 +13,7 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
  * Agreement badge: a 2 px violet border keeps it apart from the verdict badges' 1 px
  * border. `contradicted` has a dashed border; `not_addressed` is an outline only.
  */
-export function AgreementBadge({
-  outcome,
-  source,
-  suffix,
-  size = 'list',
-  className,
-  ...rest
-}: Props) {
+export function AgreementBadge({ outcome, source, size = 'list', className, ...rest }: Props) {
   return (
     <span
       data-outcome={outcome}
@@ -38,7 +29,6 @@ export function AgreementBadge({
       {...rest}
     >
       {agreementOutcomeLabel(outcome, source)}
-      {suffix ? `: ${suffix}` : null}
     </span>
   );
 }

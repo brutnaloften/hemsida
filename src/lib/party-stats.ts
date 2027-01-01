@@ -161,12 +161,8 @@ export function verdictBarSegments(counts: Counts): { verdict: VerdictValue; n: 
 }
 
 /** "5 uppfyllda, 3 pågår, 2 väntar": outcome phrases in bar order, zero counts left out. */
-export function outcomeBreakdownText(
-  counts: Counts,
-  ended: boolean,
-  skip: readonly VerdictValue[] = [],
-): string {
-  return BAR_ORDER.filter((v) => counts[v] > 0 && !skip.includes(v))
+export function outcomeBreakdownText(counts: Counts, ended: boolean): string {
+  return BAR_ORDER.filter((v) => counts[v] > 0)
     .map((v) => {
       const phrases = ended && v === 'unassessed' ? ENDED_UNASSESSED_PHRASES : OUTCOME_PHRASES[v];
       return `${counts[v].toLocaleString('sv-SE')} ${phrases[counts[v] === 1 ? 0 : 1]}`;

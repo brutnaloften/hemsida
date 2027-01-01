@@ -49,7 +49,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
     <p class="mt-3 max-w-2xl text-muted-foreground">
       {[
         'Här kan du jämföra partierna sida vid sida. Ett löfte som flera partier står bakom räknas för varje parti.',
-        hasExpired && '"Löpt ut" betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning.',
+        hasExpired && '”Löpt ut” betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning.',
         hasNotAssessable && '"Ej bedömbart" gäller löften som är för vaga för att kunna bedömas.',
       ].filter(Boolean).join(' ')}
     </p>
@@ -150,9 +150,9 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
           {agreements.length > 0 && (
             <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground" aria-label="Förklaring till överenskommelsen">
               <li class="flex items-center gap-2"><span class="inline-block size-3" style="background:var(--agreement-included-bg)" aria-hidden="true"></span>{OUTCOME_LABELS.included}</li>
-              <li class="flex items-center gap-2"><span class="inline-block size-3" style="background:var(--agreement-weakened-border)" aria-hidden="true"></span>Urvattnade</li>
-              <li class="flex items-center gap-2"><span class="inline-block size-3" style="background:var(--agreement-contradicted-bg);box-shadow:inset 0 0 0 1px var(--agreement-contradicted-border)" aria-hidden="true"></span>Motsägs</li>
-              <li class="flex items-center gap-2"><span class="inline-block size-3 bg-muted" aria-hidden="true"></span>Saknas</li>
+              <li class="flex items-center gap-2"><span class="inline-block size-3" style="background:var(--agreement-weakened-border)" aria-hidden="true"></span>{OUTCOME_LABELS.weakened}</li>
+              <li class="flex items-center gap-2"><span class="inline-block size-3" style="background:var(--agreement-contradicted-bg);box-shadow:inset 0 0 0 1px var(--agreement-contradicted-border)" aria-hidden="true"></span>{OUTCOME_LABELS.contradicted}</li>
+              <li class="flex items-center gap-2"><span class="inline-block size-3 bg-muted" aria-hidden="true"></span>{OUTCOME_LABELS.not_addressed}</li>
             </ul>
           )}
         </>
