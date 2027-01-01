@@ -1,0 +1,132 @@
+---
+/**
+ * /kommun/: a search field, the kommuner with decisions or motions, and all 290 by region
+ * (docs/design/level-tabs.md, section 3). Without JavaScript it is the full list, unfolded; the
+ * scripts show the field and fold the regions on a phone.
+ */
+import { getCollection } from 'astro:content';
+import PickerPlace from '@/components/local/PickerPlace.astro';
+import Layout from '@/layouts/Layout.astro';
+import { kommunGroups, placesWithData } from '@/lib/place-picker';
+import { getDefaultTerm } from '@/lib/term-data';
+import '@/styles/picker.css';
+
+const term = await getDefaultTerm();
+const places = (await getCollection('places')).map((e) => e.data);
+const meetings = (await getCollection('localMeetings')).map((e) => e.data);
+const motionLists = (await getCollection('localMotions')).map((e) => e.data);
+const groups = kommunGroups(places, term);
+const withData = placesWithData(places, 'kommun', meetings, motionLists, term);
+const marked = groups.some((g) => g.kommuner.some((k) => k.reason));
+---
+
+<Layout
+  title="Välj kommun – Brutna Löften"
+  description="Välj bland Sveriges kommuner och se vad vi har om din kommun."
+  period={{ kind: 'start', term }}
+>
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">Välj kommun</h1>
+    <div class="picker-search" hidden>
+      <label for="kommun-search">Sök kommun</label>
+      <input id="kommun-search" type="search" autocomplete="off" aria-controls="kommun-hits" />
+    </div>
+    {marked && <p class="picker-legend">Vi hämtar inga beslut från kommuner med rött utropstecken.</p>}
+    <p id="kommun-status" class="picker-status" role="status"></p>
+    <ul id="kommun-hits" class="picker-hits" hidden></ul>
+    <div id="kommun-lists">
+      {
+        withData.length > 0 && (
+          <section class="mt-10">
+            <h2 class="font-serif text-2xl font-bold">Med beslut eller motioner</h2>
+            <ul class="picker-first">
+              {withData.map((entry) => <PickerPlace entry={entry} />)}
+            </ul>
+          </section>
+        )
+      }
+      <section class="mt-10">
+        <h2 class="font-serif text-2xl font-bold">Alla kommuner</h2>
+        <div class="picker-groups">
+          {
+            groups.map((group) => (
+              <details open>
+                <summary>
+                  {group.region}
+                  <span class="picker-count">
+                    {group.kommuner.length}
+                    <span class="sr-only">{group.kommuner.length === 1 ? ' kommun' : ' kommuner'}</span>
+                  </span>
+                  <span class="picker-fold" aria-hidden="true">&#9662;</span>
+                </summary>
+                <ul>
+                  {group.kommuner.map((entry) => (
+                    <PickerPlace entry={entry} region={group.region} />
+                  ))}
+                </ul>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+      {/* Right after the list, so that a phone does not first paint it unfolded. */}
+      <script is:inline>
+        if (matchMedia('(max-width: 47.99rem)').matches) {
+          for (const d of document.querySelectorAll('.picker-groups details')) d.open = false;
+        }
+      </script>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { searchPlaces } from '@/lib/place-search';
+
+  const field = document.querySelector<HTMLElement>('.picker-search')!;
+  const input = field.querySelector('input')!;
+  const lists = document.getElementById('kommun-lists')!;
+  const hits = document.getElementById('kommun-hits')!;
+  const status = document.getElementById('kommun-status')!;
+  const entries = [...document.querySelectorAll<HTMLElement>('li[data-name]')]
+    .map((li) => ({ name: li.dataset.name!, region: li.dataset.region!, li }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'sv'));
+
+  function search() {
+    const found = searchPlaces(entries, input.value);
+    lists.hidden = found !== undefined;
+    hits.hidden = !found?.length;
+    hits.replaceChildren(
+      ...(found ?? []).map(({ li, name: text, region }) => {
+        const row = li.cloneNode(true) as HTMLElement;
+        const where = document.createElement('span');
+        where.className = 'picker-hit-region';
+        where.textContent = region;
+        where.setAttribute('aria-hidden', 'true');
+        // Read aloud, a hit is one string with its own punctuation; the parts on screen are hidden
+        // from screen readers, which would otherwise join them with spaces.
+        const place = row.querySelector('.picker-place')!;
+        const reason = place.querySelector('.picker-reason')?.textContent?.trim();
+        for (const part of place.children) part.setAttribute('aria-hidden', 'true');
+        const spoken = document.createElement('span');
+        spoken.className = 'sr-only';
+        spoken.textContent = [`${text}, ${region}`, reason].filter(Boolean).join('. ');
+        place.append(spoken);
+        row.append(where);
+        return row;
+      }),
+    );
+    // The count is for screen readers; only finding nothing needs to be seen.
+    status.classList.toggle('sr-only', !!found?.length);
+    status.textContent =
+      found === undefined
+        ? ''
+        : found.length === 0
+          ? 'Ingen kommun matchar sökningen.'
+          : `${found.length} ${found.length === 1 ? 'kommun' : 'kommuner'}`;
+  }
+
+  field.hidden = false;
+  input.addEventListener('input', search);
+  // The browser restores the field on the way back to the page.
+  window.addEventListener('pageshow', search);
+</script>

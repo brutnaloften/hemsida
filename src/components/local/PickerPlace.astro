@@ -1,0 +1,28 @@
+---
+/**
+ * One place in a picker: a link when it has a page, otherwise plain text. A marked place is red and
+ * has the symbol, with the reason on a line of its own. The data attributes feed the search.
+ */
+import AccessMark from '@/components/local/AccessMark.astro';
+import type { PickerEntry } from '@/lib/place-picker';
+import { siteBase } from '@/lib/site-base';
+
+interface Props {
+  entry: PickerEntry;
+  /** The region's name, on entries the search reads. */
+  region?: string;
+}
+
+const { entry, region } = Astro.props;
+const Tag = entry.path ? 'a' : 'span';
+---
+
+<li data-name={region && entry.name} data-region={region}>
+  <Tag class:list={['picker-place', { marked: entry.reason }]} href={entry.path && `${siteBase()}${entry.path}`}>
+    <span class="picker-name">
+      {entry.reason && <AccessMark />}
+      {entry.name}
+    </span>
+    {entry.reason && <span class="picker-reason">{entry.reason}</span>}
+  </Tag>
+</li>

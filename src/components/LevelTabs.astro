@@ -73,6 +73,12 @@ const base = siteBase();
     font-weight: 600;
     color: hsl(var(--foreground));
   }
+  /* A full-width row below that, past the width `container` stops at. */
+  @media (width < 64rem) {
+    [data-level-tabs] ul {
+      max-width: none;
+    }
+  }
   /* Three period segments and the cells fit on one row from here. */
   @media (min-width: 64rem) {
     [data-period-bar][data-levels] {

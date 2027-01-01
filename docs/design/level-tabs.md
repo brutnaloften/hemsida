@@ -145,7 +145,7 @@ Details the mocks do not settle, for the implementation:
 | Start        | has no JavaScript     | the full list, all regions unfolded                                                                             |
 
 Matching is on the start of a word. Regions are `<details open>`, and a small inline script folds
-them below 768 px, which makes 21 rows instead of 290. The section "Med beslut och motioner" goes
+them below 768 px, which makes 21 rows instead of 290. The section "Med beslut eller motioner" goes
 away once more than about 40 kommuner have data. No map: it is slow to use on a phone and hard to
 make accessible. No location request and no remembered place.
 
@@ -154,6 +154,9 @@ text or a symbol too, never colour alone, and their page says why: Region Skåne
 automated access, and the regions Blekinge, Sörmland, Uppsala and Västra Götaland publish through
 OpenGov, whose `robots.txt` disallows automated clients. The page must not say that the second kind
 blocks us. They are not ingested until the owner says otherwise.
+
+A marked place has a page even without seats or a link to its minutes (five kommuner today), so that
+the picker can lead to the reason.
 
 **Gotland** is in both lists, and both lead to `/region/gotland/`. Both tabs are active there, the
 place row says "Region och kommun", and it has both "Byt region" and "Byt kommun".
@@ -185,7 +188,8 @@ stage 2, desktop                                      phone: one column, same or
 - Stage 1 also works without seats: the heading is then just the place name.
 - A region page lists its kommuner, and a kommun page links to its region.
 - Stage 1 is worth a page because it answers "vem styr här?" and sends the visitor to the source.
-  A place with neither seats nor a link to its minutes is plain text in the picker, not a link.
+  A place with neither seats nor a link to its minutes is plain text in the picker, not a link,
+  unless it is marked (section 3).
 - Promises come last on the page until most places have them. They use the same verdict badges
   and row as the national pages.
 
@@ -244,7 +248,7 @@ The rule is one prefix in front of the national path. National URLs do not chang
 | Tabs                 | Nation · Region · Kommun                                                                                                |
 | Pickers, h1          | Välj region · Välj kommun                                                                                               |
 | Search label         | Sök kommun                                                                                                              |
-| Picker sections      | Med beslut och motioner · Alla kommuner                                                                                 |
+| Picker sections      | Med beslut eller motioner · Alla kommuner                                                                               |
 | Place row            | Kommun · Region · Byt kommun · Byt region                                                                               |
 | Overview sections    | Senaste besluten · Senaste motionerna · Så styrs {plats} · Region · Källa                                               |
 | Section links        | Alla beslut · Alla motioner                                                                                             |
@@ -314,6 +318,6 @@ is behind the flag (`hemsida-iemu.30` turns it on).
 - Borås decisions, reservations, motions and seats are from the minutes of 14 December 2026, the
   vote list of 17 June 2026 and the research notes. Borås seats per party are from preliminary
   results. Seats for Göteborg and Västra Götaland are from the research notes.
-- Huddinge, Nacka and Sundsvall under "Med beslut och motioner" are placeholders. The governing
+- Huddinge, Nacka and Sundsvall under "Med beslut eller motioner" are placeholders. The governing
   parties in the 2022-2026 vote mock (S, C, L, MP) come from a search result and are not verified.
 - The Nation mocks are the live start page with the cells added.

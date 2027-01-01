@@ -77,6 +77,12 @@ jobs:
           PUBLIC_LOCAL_LEVELS: "true"
         run: |
           pnpm build
+          # A negated grep also succeeds on a missing file, so check for the files first.
+          test -f dist/index.html
+          test -f dist/2022-2026/index.html
+          test -f dist/region/index.html
+          test -f dist/kommun/index.html
+          test -f dist/kommun/gotland/index.html
           grep -q 'aria-label="Nivå"' dist/index.html
           ! grep -q 'aria-label="Nivå"' dist/2022-2026/index.html
 
