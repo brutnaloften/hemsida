@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { localMeetingSchema, localMotionsSchema } from '../schema/local-meeting';
@@ -86,7 +86,7 @@ describe('accessNotice', () => {
   it('says that a refusing site blocks, with its host and the check date', () => {
     const notice = accessNotice(place('region', 'skane'))!;
     expect(notice.text).toContain('Region Skånes webbplats www.skane.se blockerar');
-    expect(notice.text).toContain('31 december 2026');
+    expect(notice.text).toContain('Vi kontrollerade webbplatsen den 31 december 2026.');
   });
 
   it('never says that a robots.txt blocks', () => {
@@ -96,6 +96,16 @@ describe('accessNotice', () => {
       expect(notice.text).toContain(p.access!.host);
       expect(notice.text).toContain('ber automatiska program att inte hämta');
     }
+  });
+
+  it('has no local files for a marked place, whose notice says we have none', () => {
+    const marked = places.filter((p) => p.access);
+    const files = terms.flatMap((t) =>
+      marked
+        .map((p) => `${dataDir}/${t}/local/${p.level}/${p.slug}`)
+        .filter((dir) => existsSync(dir)),
+    );
+    expect(files).toEqual([]);
   });
 
   it('says nothing about other places', () => {
@@ -183,10 +193,36 @@ describe('latestDecisions', () => {
     expect(voted!.votes[0]).toEqual({
       totals: [30, 20, null, null],
       sides: [['S'], ['M'], []],
-      notes: ['Ja: styrets förslag'],
+      notes: ['Ja: styrets förslag', 'Protokollet visar inte hur många som avstår.'],
     });
     expect(voteLabel(voted!.votes[0]!.totals)).toBe('30 ja, 20 nej');
     expect(voted!.reservations).toEqual(['M']);
+  });
+});
+
+describe('members without a party', () => {
+  it('are named in a note when they voted', () => {
+    const [decision] = latestDecisions(
+      [
+        meeting('2026-12-02', [
+          item('1', {
+            method: 'vote',
+            votes: [
+              {
+                detail: 'per_party',
+                meaning: { yes: null, no: null },
+                totals: [31, 20, 0, 0],
+                parties: { S: [30, 0, 0, 0], M: [0, 20, 0, 0] },
+                other: [1, 0, 0, 0],
+              },
+            ],
+          }),
+        ]),
+      ],
+      place('kommun', 'malmo'),
+      '2026-2030',
+    );
+    expect(decision!.votes[0]!.notes).toEqual(['Siffrorna omfattar även ledamöter utan parti.']);
   });
 });
 

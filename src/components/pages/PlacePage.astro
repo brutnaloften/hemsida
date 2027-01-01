@@ -164,7 +164,7 @@ const heading = placeHeading(place, has);
     {
       sources.length > 0 && (
         <section class="mt-10">
-          <h2 class="font-serif text-2xl font-bold">Källa</h2>
+          <h2 class="font-serif text-2xl font-bold">{sources.length > 1 ? 'Källor' : 'Källa'}</h2>
           <dl class="source-grid">
             {sources.map((s) => (
               <div class="contents">

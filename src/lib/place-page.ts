@@ -127,7 +127,7 @@ export function accessNotice(place: Place): AccessNotice | undefined {
   const { access } = place;
   if (!access) return undefined;
   const name = placeName(place);
-  const checked = `Vi kontrollerade det ${longDate(access.checked)}.`;
+  const checked = `Vi kontrollerade webbplatsen den ${longDate(access.checked)}.`;
   if (access.status === 'refused') {
     return {
       heading: 'Vi har inga beslut härifrån',
@@ -150,7 +150,7 @@ export interface VoteView {
   totals: LocalVote['totals'];
   /** The parties with at least one member on the yes, no and abstain side. */
   sides: string[][];
-  /** What a yes and a no stood for, and what the minutes leave out. */
+  /** What a yes and a no stood for, and what the figures and chips do not show. */
   notes: string[];
 }
 
@@ -158,9 +158,15 @@ function voteView(vote: LocalVote): VoteView {
   const notes: string[] = [];
   if (vote.meaning.yes) notes.push(`Ja: ${vote.meaning.yes}`);
   if (vote.meaning.no) notes.push(`Nej: ${vote.meaning.no}`);
+  // Without this an unknown figure would look like 0.
+  if (vote.totals[2] === null) notes.push('Protokollet visar inte hur många som avstår.');
   if (vote.detail === 'totals') {
     notes.push('Protokollet visar inte hur partierna röstade.');
     return { totals: vote.totals, sides: [[], [], []], notes };
+  }
+  // Members without a party are in the figures but have no chip.
+  if (vote.other?.slice(0, 3).some((n) => n)) {
+    notes.push('Siffrorna omfattar även ledamöter utan parti.');
   }
   const sides = [0, 1, 2].map((i) =>
     Object.entries(vote.parties)
@@ -205,6 +211,13 @@ export function outcomeLabel(outcome: LocalItem['outcome']): string | undefined 
   }
 }
 
+/** The same answer on a motion's own row, where what was withdrawn or dropped is the motion. */
+function motionOutcomeLabel(outcome: LocalItem['outcome']): string | undefined {
+  if (outcome === 'withdrawn') return 'Återtagen';
+  if (outcome === 'lapsed') return 'Avskriven';
+  return outcomeLabel(outcome);
+}
+
 export interface DecisionView {
   id: string;
   title: string;
@@ -226,7 +239,7 @@ function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionView {
       item.method === 'no_vote'
         ? 'Utan omröstning'
         : item.method === 'vote' && item.votes.length === 0
-          ? 'Omröstning. Vi har inte kunnat läsa röstsiffrorna.'
+          ? 'Fullmäktige röstar, men vi har inte kunnat läsa röstsiffrorna.'
           : undefined,
     votes: item.votes.map(voteView),
     reservations: item.reservations,
@@ -286,7 +299,7 @@ export function latestMotions(
           ?.items.find((i) => i.paragraph === answer.paragraph);
       const status = {
         open: 'Väntar på svar',
-        answered: (item && outcomeLabel(item.outcome)) ?? 'Besvarad',
+        answered: (item && motionOutcomeLabel(item.outcome)) ?? 'Besvarad',
         withdrawn: 'Återtagen',
         lapsed: 'Avskriven',
         unknown: undefined,
@@ -311,8 +324,14 @@ export function placeDescription(
   place: Place,
   has: { decisions: boolean; motions: boolean },
 ): string {
-  if (has.decisions || has.motions) {
+  if (has.decisions && has.motions) {
     return `Se vad fullmäktige ${inPlace(place)} beslutar, vilka motioner partierna lägger fram och vilka partier som reserverar sig.`;
+  }
+  if (has.decisions) {
+    return `Se vad fullmäktige ${inPlace(place)} beslutar och vilka partier som reserverar sig.`;
+  }
+  if (has.motions) {
+    return `Se vilka motioner partierna lägger fram i fullmäktige ${inPlace(place)}.`;
   }
   return `Se vilka partier som styr ${inPlace(place)} och hur mandaten i fullmäktige är fördelade.`;
 }
