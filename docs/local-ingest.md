@@ -186,15 +186,19 @@ says how a member voted.
 - `other` is an outcome that was read and is none of the rest: the council noted something, or
   decided more than one thing. `not_stated` is everything that was not read.
 - The subject of a motion must be the one in the item's title, or the sentence must name the same
-  movers as the title of the item's only motion ("om att stärka …" for "om stärk …"). An approval
+  movers and word for word the same subject as the title of the item's only motion ("om att
+  stärka …" for "om stärk …"). An approval
   of "att ..." is not read, and adopting a proposal says nothing under a title that mentions a
   motion. A reservation by a member whose party cannot be told gives no parties for the item.
-- A decision with a sentence no shape knows is still `approved` when it is an ordinary decision
-  (not a motion, citizens' proposal or question) that follows what the board proposed: every
-  finding of the chair is for the board's or the presidium's proposal, or, where the chair records
-  none, the decision is word for word the one "Förslag till beslut". No word in the decision may
-  turn it into something else (`NOT_A_YES` in `classify.ts`). A report on motions counts as an
-  ordinary decision.
+- A decision with a sentence no outcome shape knows is still `approved` when it is an ordinary
+  decision that follows what the board proposed, read from known sentences only: every sentence of
+  the decision is a known yes (`APPROVALS`, `AFFIRMATIVE`) or neutral, and every sentence of the
+  handling is known (`FOR_THE_PROPOSAL`, `HANDLING`), with a finding for the board's or the
+  presidium's proposal or, where nothing is found, the decision word for word the one "Förslag till
+  beslut". Never where the item mentions a vote, or the title or decision a motion or a proposal
+  from the public. One unknown sentence gives `not_stated`.
+  The lists hold the wordings of the pilot's minutes, so expect more `not_stated` for a new place
+  until its wordings are added.
 - The outcome is never derived from vote figures (a minority can win a referral), and a
   reservation is never a no vote.
 - Vote figures are read from the item's decision and voting sections and the appendix's result line.
@@ -233,6 +237,8 @@ Limits, to look for in a hand check:
   over: a reservation worded in an unknown way after it is lost without a warning.
 - A secret ballot at an election is not a vote: the method is `not_stated`.
 - A page number rule drops a line that holds only a number, so a title can end before its year.
+- The object of a known yes is free text: a second decision joined to it with "och" is not seen,
+  unless it holds a word an approval may not (`QUALIFIER`).
 - An election's outcome is often `not_stated`; elections are not counted as decisions.
 
 ## Ingest
@@ -278,7 +284,6 @@ Known limits:
   None of the pilot's meetings lists two.
 - A new reading may drop `diarienummer`, or move members from a party to "without a party", without
   a warning.
-
 - A page renamed and its PDF changed between two runs gives a second file, `<date>-2`, beside the old one,
   without a warning.
 - A page renamed while its PDF links stay the same keeps the old `url` in its file, and is asked for on every
@@ -329,14 +334,15 @@ only.
 
 Stockholm, Malmö and Region Västmanland: every meeting from 2026-10-15 with minutes, 12 meetings and
 285 items. The shapes were written from these same minutes, so later minutes will read somewhat
-worse; run the hand check again on the first new meetings.
+worse; run the hand check again on the first new meetings. The `not_stated` share is just inside the
+bar of 10 % (14 of 147 at most), and it includes the budgets of Stockholm and Region Västmanland.
 
 | Check                                                   | Result                 |
 | ------------------------------------------------------- | ---------------------- |
 | Paragraphs                                              | all accounted for      |
 | Recorded votes (yes, no, abstain, absent and per party) | 8 of 8 exact           |
 | Reserving parties in 56 items                           | 139 of 139, none wrong |
-| `not_stated` among 147 decisions and motion answers     | 3 (2 %)                |
+| `not_stated` among 147 decisions and motion answers     | 14 (10 %)              |
 | Titles cut with "…" or generic among those              | 32 and 14              |
 
 No model is used: API cost 0 USD. Per place, with one run a week (4.3 a month):

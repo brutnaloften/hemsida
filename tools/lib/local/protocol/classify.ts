@@ -3,7 +3,11 @@ import { partiesNamed, partyCode, partyMarks, squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 import {
   ACCLAMATION,
+  AFFIRMATIVE,
   APPROVALS,
+  BESIDE,
+  FOR_THE_PROPOSAL,
+  HANDLING,
   MORE_THAN_NOTING,
   MOTION_POINTS,
   NOTING,
@@ -63,7 +67,8 @@ export function itemKind(title: string): LocalItemKind {
 /** The numbered points of a decision, each cut into sentences. */
 function decisionSentences(text: string): string[] {
   const flat = squash(text);
-  const numbered = /^(?:.{0,40}?beslutar )?1\. /u.test(flat);
+  // Also after the board's lead-in, "… föreslår kommunfullmäktige besluta".
+  const numbered = /^(?:.{0,60}?beslutar? )?1\. /u.test(flat);
   const points = numbered ? flat.split(/(?:^|\s)\d{1,2}\. (?=\p{Lu})/u) : [flat];
   return points.flatMap((point) => sentences(point.trim())).filter(Boolean);
 }
@@ -82,20 +87,40 @@ const movers = (text: string) =>
     (m) => m[1]!.toLowerCase(),
   );
 
-/** Words with which a decision on a motion may cover only a part of it. */
-const PART = /yrkande|att-sats|punkt|(?<!\p{L})(del|delen|delar|delvis|inte|ej|utom)(?!\p{L})/iu;
+/** The subject a motion's title gives after its movers: "… (SD) om X", "… (V) - X". */
+const titleSubject = (title: string) => /^.*\)\s*(?:om |- |– |: )(?:om )?(.+)$/u.exec(title)?.[1];
 
 /**
- * Whether the sentence names the same movers as the title of the item's only motion: it is then
- * that motion, although it words the subject otherwise ("om att stärka …" for "om stärk …").
+ * Whether two wordings are one subject: the same words, or "att stärka …" for a title's
+ * "stärk …". Nothing added, nothing left out.
+ */
+function sameSubject(title: string, object: string): boolean {
+  const [first = '', ...rest] = plain(title).split(' ');
+  const infinitive = /^att /iu.test(object);
+  const [verb = '', ...said] = plain(object.replace(/^att /iu, '')).split(' ');
+  return (
+    (verb === first || (infinitive && verb === `${first}a`)) && said.join(' ') === rest.join(' ')
+  );
+}
+
+/**
+ * Whether the sentence names the same movers and the same subject as the title of the item's only
+ * motion, although it words them otherwise than "motion om …".
  */
 function isMotionOf(title: string, named: string | undefined, object: string): boolean {
-  if (!named || PART.test(object)) return false;
+  if (!named) return false;
   if (!/^(?:svar på )?motion /i.test(title) || title.match(/motion/gi)!.length !== 1) return false;
   const marks = title.match(/\((?:\p{Lu}{1,3}|[-–])\)/gu)?.length ?? 0;
   const said = movers(named);
   const lower = title.toLowerCase();
-  return said.length > 0 && said.length === marks && said.every((name) => lower.includes(name));
+  const subject = titleSubject(title);
+  return (
+    said.length > 0 &&
+    said.length === marks &&
+    said.every((name) => lower.includes(name)) &&
+    subject !== undefined &&
+    sameSubject(subject, object)
+  );
 }
 
 /** The outcome one sentence states, `none` for a known sentence without one, else undefined. */
@@ -124,7 +149,7 @@ function sentenceOutcome(
       : undefined;
   }
   // Adopting something says nothing about a motion.
-  if (kind === 'motion_answer' || /motion/i.test(joined(title))) return undefined;
+  if (kind === 'motion_answer' || PUBLIC_PROPOSAL.test(joined(title))) return undefined;
   for (const shape of APPROVALS) {
     const match = shape.exec(sentence);
     if (!match) continue;
@@ -137,27 +162,30 @@ function sentenceOutcome(
   return undefined;
 }
 
-/** Words in a decision that may make it something else than a yes to what was proposed. */
-const NOT_A_YES =
-  /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|aldrig|delvis|utom|förutom|utgår)(?!\p{L})|avslå|avslag|återremi|bordl|avskri|till handlingarna|noter|informationen|nekas|utan (?:bifall|åtgärd)|anses besvar|skjut(?:s|as) upp/iu;
-
-/** A finding by the chair of what the council decided. */
-const FINDING =
-  /(?<!\p{L})(finner|konstaterar)(?!\p{L}).*fullmäktige.*(beslut|bifall|avsl)|fullmäktige beslutar utan omröstning/iu;
-const FOR_THE_PROPOSAL: readonly RegExp[] = [
-  /fullmäktige (?:beslutar|beslutat|bifaller|bifallit)(?: att(?: bifalla)?)? (?:(?:samtliga beslutspunkter )?(?:enligt |i enlighet med |i )?)(?:(?:kommun|region)styrelsens|presidiets) förslag(?: till beslut)?(?: med tillägg från borgarråd(?:et)? [^.]+| samt att kommunfullmäktige avslagit [^.]+)?\.?$/iu,
-  // Only one proposal was there to decide on.
-  /(?:finns|föreligger) ett förslag till beslut och (?:att )?(?:kommun|region)?fullmäktige (?:beslutar enligt det(?:ta)? förslaget?|beslutar enligt detta förslag|bifallit detsamma)\.?$/iu,
-  /fullmäktige beslutar utan omröstning med bifall till de föreliggande och framställda förslagen\.?$/iu,
-];
-/** Another party's motion to amend was voted down, which says nothing against the proposal. */
-const VOTED_DOWN = /fullmäktige (?:avslår|avslagit|beslutat att avslå)(?!\p{L})/iu;
+/** A motion or a proposal from the public, about which a yes to the board may be a no. */
+const PUBLIC_PROPOSAL =
+  /motion|medborgarförslag|medborgarinitiativ|invånarförslag|ungdomsförslag|e-förslag|initiativ/iu;
 
 /**
- * Whether the council said yes to what its board proposed, in an ordinary decision: the chair
- * found so, or the decision is word for word the proposal; and no word of the decision turns it
- * into something else. Motions and citizens' proposals are not read this way, since a yes to the
- * board is often a no to them.
+ * Whether a sentence of a decision is a known yes, or neutral. `undefined`: not known.
+ * The object of a yes is held to the same words as the object of an approval.
+ */
+function affirmed(sentence: string): 'yes' | 'neutral' | undefined {
+  if ([...NEUTRAL, ...BESIDE].some((shape) => shape.test(sentence))) return 'neutral';
+  for (const shape of [...APPROVALS, ...AFFIRMATIVE]) {
+    const match = shape.exec(sentence);
+    if (!match) continue;
+    const object = match.groups?.object ?? '';
+    return /^att(?!\p{L})/iu.test(object) || QUALIFIER.test(joined(object)) ? undefined : 'yes';
+  }
+  return undefined;
+}
+
+/**
+ * Whether the council said yes to what its board proposed, in an ordinary decision. Every sentence
+ * of the decision must be a known yes or neutral, and every sentence of the handling a known one:
+ * the chair found for the board, or, where nothing is found, the decision is word for word the
+ * proposal. Not where a vote, a motion or a proposal from the public is mentioned.
  */
 function followedProposal(
   parts: readonly Section[],
@@ -167,21 +195,19 @@ function followedProposal(
   said: readonly string[],
 ): boolean {
   if (kind !== 'decision') return false;
-  // A report on motions is decided like any other report.
-  const subject = joined(title);
-  if (!/^(redovisning|återrapport)/i.test(subject)) {
-    if (/motion|medborgar|initiativ|interpellation|fråga/i.test(subject)) return false;
-  }
-  // The answer to a minority's referral is no new referral.
-  const yes = (s: string) => joined(s).replace(/svar på minoritetsåterremissen/giu, 'svar');
-  if (said.some((s) => NOT_A_YES.test(yes(s)))) return false;
-  const findings = votingSections(parts)
+  if ([title, ...said].some((s) => PUBLIC_PROPOSAL.test(joined(s)))) return false;
+  if (parts.some((p) => VOTE_WORDS.test(withoutAcclamation(p.text)))) return false;
+  const answers = said.map(affirmed);
+  if (answers.includes(undefined) || !answers.includes('yes')) return false;
+  const handling = votingSections(parts)
     .filter((p) => p.heading !== 'Beslut')
-    .flatMap((p) => sentences(p.text))
-    .filter((s) => FINDING.test(s))
-    .filter((s) => !VOTED_DOWN.test(s) || FOR_THE_PROPOSAL.some((shape) => shape.test(s)));
-  if (findings.length > 0)
-    return findings.every((s) => FOR_THE_PROPOSAL.some((shape) => shape.test(s)));
+    .flatMap((p) => sentences(p.text));
+  let found = false;
+  for (const sentence of handling) {
+    if (FOR_THE_PROPOSAL.some((shape) => shape.test(sentence))) found = true;
+    else if (!HANDLING.some((shape) => shape.test(sentence))) return false;
+  }
+  if (found) return true;
   const proposals = parts.filter((p) => p.heading === 'Förslag till beslut');
   return proposals.length === 1 && squash(proposals[0]!.text) === squash(decision.join('\n'));
 }
@@ -225,6 +251,9 @@ export function itemOutcome(
   return stated.size === 1 ? [...stated][0]! : 'other';
 }
 
+/** A text without "utan omröstning", which says that there was no vote. */
+const withoutAcclamation = (text: string) => squash(text).replace(/utan omröstning/giu, '');
+
 const VOTE_WORDS =
   /omröstning|votering|röstetal|(?<!\p{L})röst(er|ar|at|ade)?(?!\p{L})|ja-röst|nej-röst|\d+ (ja|nej) /iu;
 
@@ -238,7 +267,7 @@ export function itemMethod(
 ): { method: 'vote' | 'no_vote' | 'not_stated'; unread: boolean } {
   if (figures > 0) return { method: 'vote', unread: false };
   const council = votingSections(parts);
-  if (council.some((p) => VOTE_WORDS.test(squash(p.text).replace(/utan omröstning/giu, '')))) {
+  if (council.some((p) => VOTE_WORDS.test(withoutAcclamation(p.text)))) {
     return { method: 'not_stated', unread: true };
   }
   const handling = council.filter((p) => p.heading !== 'Beslut').flatMap((p) => sentences(p.text));
@@ -258,12 +287,13 @@ const HEADED = /^Reservation(er)?( och särskilda yttranden)?$/;
 export function itemReservations(
   parts: readonly Section[],
   profile: MinutesProfile,
-): { parties: string[]; unclear: boolean } {
+): { parties: string[]; unclear: boolean; missed?: boolean } {
   const parties = new Set<string>();
   let unclear = parts
     .filter((p) => p.heading === 'Beslut' || p.heading === '')
     .some((p) => /reserverar? sig|reservation(?! i kommunstyrelsen)/i.test(squash(p.text)));
   let ownText = false;
+  let missed = false;
   for (const sentence of parts
     .filter((p) => HEADED.test(p.heading))
     .flatMap((p) => sentences(p.text))) {
@@ -273,6 +303,7 @@ export function itemReservations(
     if (!match) {
       // What a party wrote as the grounds of its reservation.
       if (!ownText) unclear = true;
+      else if (/reserverar? sig/iu.test(sentence)) missed = true;
       continue;
     }
     if (withText) ownText = true;
@@ -303,5 +334,5 @@ export function itemReservations(
     }
     for (const code of stated) parties.add(code);
   }
-  return { parties: unclear ? [] : [...parties].sort(), unclear };
+  return { parties: unclear ? [] : [...parties].sort(), unclear, ...(missed ? { missed } : {}) };
 }

@@ -102,7 +102,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     );
     if (unread || read.unread) warn('vote_figures_not_read');
     const reservations = itemReservations(parts, profile);
-    if (reservations.unclear) warn('reservation_unclear');
+    if (reservations.unclear || reservations.missed) warn('reservation_unclear');
     const outcome = itemOutcome(parts, kind, raw);
     const decided = parts.some((p) => p.heading === 'Beslut' && p.text.trim());
     if (outcome === 'not_stated' && decided) warn('outcome_not_recognised');

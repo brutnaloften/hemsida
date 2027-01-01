@@ -43,7 +43,7 @@ describe('a yes to the proposal of the board', () => {
   });
 
   it('is approved when the decision is the proposal word for word', () => {
-    const text = 'Skattesatsen höjs.';
+    const text = 'Skattesatsen fastställs.';
     expect(outcome(`Förslag till beslut\n${text}\nBeslut\n${text}`)).toBe('approved');
   });
 
@@ -54,6 +54,82 @@ describe('a yes to the proposal of the board', () => {
     ['for something struck', found(board).replace('utökar', 'godkänner att ärendet utgår för')],
   ])('is not read %s', (_, text) => {
     expect(outcome(text)).toBe('not_stated');
+  });
+
+  it('is approved after the board’s lead-in and for a sale the committee may then make', () => {
+    expect(
+      outcome(
+        found(board).replace(
+          'Beslut\n',
+          'Beslut\nKommunstyrelsen föreslår kommunfullmäktige besluta\n1. ',
+        ),
+      ),
+    ).toBe('approved');
+    expect(
+      outcome(
+        found(board).replace(
+          'Kommunfullmäktige utökar borgensramen med 5 mnkr.',
+          'Försäljningen godkänns och exploateringsnämnden medges rätt att träffa överenskommelsen.',
+        ),
+      ),
+    ).toBe('approved');
+  });
+
+  const chair = `Beslutsgång\nOrdföranden finner ${board}.`;
+  const decided = (said: string, handling = chair, title = 'Borgensram') =>
+    outcome(`Beslut\n${said}\n${handling}`, 'decision', title);
+  const yes = 'Kommunfullmäktige utökar borgensramen med 5 mnkr.';
+
+  it.each([
+    'Begäran avvisas.',
+    'Förslaget förkastas.',
+    'Kommunfullmäktige säger nej till ansökan.',
+    'Kommunfullmäktige avstyrker begäran.',
+    'Nämnden vägras ansvarsfrihet.',
+    'Ärendet dras tillbaka.',
+    'Ärendet hänskjuts till nämnden.',
+    'Ärendet remitteras till nämnden.',
+    'Ärendet återsänds till nämnden för ny beredning.',
+    'Beslutet uppskjuts till nästa möte.',
+  ])('is no yes: %s', (said) => {
+    expect(decided(said)).toBe('not_stated');
+    expect(decided(`${yes} ${said}`)).toBe('not_stated');
+  });
+
+  it.each([
+    'Omröstningen utfaller med 30 ja-röster mot 31 nej-röster. Kommunfullmäktige har därmed beslutat enligt Moderaternas förslag.',
+    'Ordföranden finner att ändringsyrkandet från Moderaterna bifalls.',
+    'Moderaternas yrkande vinner.',
+  ])('is no yes when the handling also says "%s"', (more) => {
+    expect(decided(yes, `${chair} ${more}`)).toBe('not_stated');
+    expect(outcome(`Förslag till beslut\n${yes}\nBeslutsgång\n${more}\nBeslut\n${yes}`)).not.toBe(
+      'approved',
+    );
+  });
+
+  it('is no yes when the decision mentions a motion', () => {
+    const said = 'Motionen är färdigbehandlad i och med svaret.';
+    expect(decided(said, chair, 'Kortare arbetstid')).toBe('not_stated');
+    expect(decided(`${yes} ${said}`, chair, 'Kortare arbetstid')).toBe('not_stated');
+  });
+
+  it('is no yes under the title of a proposal from the public', () => {
+    for (const title of [
+      'Invånarförslag om busskort',
+      'Ungdomsförslag om busskort',
+      'E-förslag om busskort',
+    ]) {
+      expect(decided(yes, chair, title)).toBe('not_stated');
+      expect(decided('Kommunfullmäktige godkänner planen.', chair, title)).toBe('not_stated');
+    }
+  });
+
+  it('does not let a referral carry a second decision', () => {
+    expect(
+      outcome(
+        'Beslut\nKommunfullmäktige återremitterar ärendet för att nämnden ska räkna om och beviljar samtidigt 5 mnkr.',
+      ),
+    ).not.toBe('referred');
   });
 
   it('is never read for a motion or a citizen’s proposal', () => {
@@ -81,6 +157,10 @@ describe('motions worded otherwise than their title', () => {
     'Kommunfullmäktige avslår motion av Bertil Provberg (SD) om att stärka resorna.',
     'Kommunfullmäktige avslår motion av Alva Exempel (SD) om att stärka resorna i den del som avser skolan.',
     'Kommunfullmäktige avslår motion av Alva Exempel (SD) om andra att-satsen.',
+    'Kommunfullmäktige avslår motion av Alva Exempel (SD) om att stärka resorna med undantag för skolbussarna.',
+    'Kommunfullmäktige avslår motion av Alva Exempel (SD) om att stärka resorna såvitt avser skolbussarna.',
+    'Kommunfullmäktige avslår motion av Alva Exempel (SD) om att stärka resorna, första stycket.',
+    'Kommunfullmäktige avslår motion av Alva Exempel (SD) om bättre cykelbanor.',
   ])('is not read from "%s"', (said) => {
     expect(answer(said)).toBe('not_stated');
   });
@@ -135,6 +215,16 @@ describe('reservations as the pilot places write them', () => {
         'Efter avslutad behandling av budgetärendet anmäls gruppreservation, som samtliga ledamöter i respektive parti ställer sig bakom, mot kommunfullmäktiges beslut i hela ärendet enligt följande: - av Alva Exempel för M till förmån för eget budgetförslag (bilaga 1) - muntlig - av Bertil Provberg för SD till förmån för eget budgetförslag (bilaga 2) - skriftlig (bilaga 2 § 3)',
       ),
     ).toEqual({ parties: ['M', 'SD'], unclear: false });
+  });
+
+  it('says so when a party’s own text holds a reservation it cannot read', () => {
+    const text =
+      'Samtliga ledamöter för Moderaterna reserverar sig mot beslutet enligt följande. Centerpartiet reserverar sig mot beslutet.';
+    expect(parties('kommun/stockholm', text)).toEqual({
+      parties: ['M'],
+      unclear: false,
+      missed: true,
+    });
   });
 
   it('passes over the grounds a party wrote, and still reads the next party', () => {
