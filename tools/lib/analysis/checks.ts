@@ -5,7 +5,7 @@
  * criticism during a running term, figures that the cited documents do not contain, and claims that
  * something is missing without a cited document. Ported from draft PR #579 (hemsida-feou).
  */
-import { quoteFoundInText } from '../data-review/retry-judge.ts';
+import { quoteFoundInText } from '../quote-found.ts';
 import { quoteMatchKind } from '../manifesto-extract.ts';
 import { NUMBER_KINDS, type AnalysisContext } from './material.ts';
 

@@ -5,5 +5,23 @@
     "past": "Riksdagen sänkte åldersgränsen för gratis tandvård från 23 till 19 år",
     "basis": "ec3d632e2d11a83f",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2025 gäller den avgiftsfria tandvården till och med det år man fyller 19 år i stället för 23 år. Gränsen är därmed tillbaka där den låg till och med 2016. Unga mellan 20 och 23 år betalar själva och får i stället statligt tandvårdsstöd, som nu börjar vid 20 år i stället för 24. Regeringen uppger att ett genomsnittligt besök i den åldersgruppen kostar cirka 1 500 kronor.",
+        "För att mildra kostnaden har regeringen aviserat dubbelt allmänt tandvårdsbidrag för gruppen, alltså 600 kronor per år. Regeringen räknar med att statens utgifter för tandvårdsstödet minskar med cirka 450 miljoner kronor per år och att nästan 500 000 personer hamnar på den del av tandvårdsmarknaden där priserna är fria. Behandlingar som började före 2025, till exempel tandreglering, förblir avgiftsfria."
+      ],
+      "cites": ["HB03158", "HC01SoU4"]
+    },
+    "votes": {
+      "text": "Sverigedemokraterna har lovat tandvård på samma villkor som annan vård men röstar ja till ett beslut som går åt motsatt håll. Unga vuxna mellan 20 och 23 år flyttas från avgiftsfri vård till tandvårdsstödet, där priserna är fria. Regeringen kopplar sänkningen till en framtida reform av högkostnadsskyddet, men den reformen är bara utredd och ingår inte i beslutet."
+    },
+    "opposition": {
+      "text": "Socialdemokraterna, Vänsterpartiet och Miljöpartiet vill avslå hela förslaget och behålla åldersgränsen vid 23 år. De påpekar att utredningen från 2021 (SOU 2021:8) föreslog sänkta åldersgränser för att finansiera ett nytt högkostnadsskydd. Nu genomför regeringen besparingen utan någon förbättring. Partierna menar att regeringen har försenat ett nytt högkostnadsskydd genom att tillsätta en ny utredning.",
+      "cites": ["HC01SoU4"]
+    },
+    "basis": "d5a0f4ebc8c9f2a3",
+    "model": "claude-opus-5-5"
   }
 }

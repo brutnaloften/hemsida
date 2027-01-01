@@ -1,0 +1,193 @@
+/** The writer and screen prompts of the decision Analys, and the offline stand-in for the model. */
+import { z } from 'zod';
+import type { Ask, Request } from '../match/model.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
+import type { DecisionMaterial } from './material.ts';
+
+export const WRITE_INSTRUCTIONS = `Du skriver avsnittet Analys om ett riksdagsbeslut, på en svensk sajt som följer partiernas vallöften. Ingen människa läser texten före publicering. Analysen är sajtens egna slutsatser ur dokumenten och omröstningen: det läsaren inte redan ser på sidan. Sidan visar redan rubriken, hur omröstningen gick, röstetabellen, riksdagens egen sammanfattning och listan över löftena med partiernas röster.
+
+Avsnitten:
+- meaning_1 och meaning_2 ("Vad beslutet betyder", sikta på 300–400 tecken var, aldrig över 600): börja med vad som faktiskt ändras för människor, företag eller myndigheter, och vad det kostar eller ger enligt propositionens konsekvensanalys, med dess siffror. Från vilken nivå, till vilken och från när, när dokumenten säger det. meaning_2 är ett andra stycke bara om det behövs.
+- votes ("Löftena och rösterna", sikta på 250–400 tecken, aldrig över 550): slutsatsen av att ställa partiernas egna löften mot hur de röstar, till exempel att ett parti röstar för något som motverkar dess eget löfte, att ett löfte bara uppfylls delvis och på vilket sätt, eller att beslutet hänger på en enda röst. Lämna tomt om allt du kan säga är att partierna med löften åt samma håll röstar ja: det syns redan.
+- opposition ("Vad oppositionen vill i stället", sikta på 300–450 tecken, aldrig över 600): vad reservationerna föreslår i stället för det beslutade, och hur de skiljer sig åt. Bara sakliga alternativ till det som beslutas här, inte tillkännagivanden om andra frågor. Lämna tomt om ingen föreslår ett alternativ.
+
+Regler:
+- Hellre ett tomt avsnitt ("") än ett uttänjt. Det är bra att utelämna.
+- Skriv i presens om vad riksdagen, regeringen, utskottet och partierna gör i det här beslutet ("riksdagen sänker", "Liberalerna röstar ja", "Socialdemokraterna vill"). Bakgrund från före beslutet får stå i förfluten tid och ska då ha ett årtal eller ordet "tidigare".
+- Inga tankeexperiment om hur det hade blivit annars, och säg inte att ett partis röster avgör utgången när varje parti i majoriteten avgör den lika mycket. Det är värt att säga bara om partiet röstar mot sitt eget löfte.
+- Det som sägs i en annan handling än propositionen, till exempel en färdplan eller en utredning som betänkandet återger, är inte utskottets eller regeringens ståndpunkt om texten inte säger det.
+- Dra slutsatsen rakt. Ingen gardering (kanske, troligen, möjligen), inga reservationer om vad något inte betyder, inget som alla redan vet (att en mandatperiod är slut, att riksdagen har röstat).
+- Texten står kvar i åratal: skriv inte "i dag", "i år", "nu" eller "nyligen", utan årtalet.
+- I votes: säg hur BESLUTET går i löftets riktning eller emot det (”löftet uppfylls bara delvis” blir ”beslutet genomför bara en del av löftet”), inte vad löftet gäller. Lämna hellre tomt än att räkna upp detaljer ur lagen.
+- Varje mening säger något nytt. Upprepa inte samma förslag två gånger och skriv inte vad någon inte föreslår.
+- Det som underlaget bara aviserar, planerar eller utreder skriver du som just det ("regeringen har aviserat"), aldrig som något som redan gäller eller ingår i beslutet.
+- En reservation visar under "Förslag till beslut" vad partierna vill att riksdagen beslutar. Antar den en del av förslaget så vill de partierna ha den delen, även när de röstar nej på punkten: säg då aldrig att de går emot den eller mot ett löfte som den delen uppfyller. Står det [… förkortat …] har du inte hela reservationen: dra inga slutsatser av det som saknas, och säg inte att ett parti ensamt vill något.
+- En risk eller farhåga återger du som en risk, inte som något som händer.
+- När en tidsfrist ändras och börjar räknas från en annan tidpunkt än förut, säg båda.
+- Säg aldrig att något inte höjs, inte fördubblas eller inte tas upp när det gäller för någon del av beslutet: säg då vilken del.
+- Varje mening som återger en uppskattning, en åsikt eller ett skäl säger vems det är, också den andra och tredje meningen i samma stycke.
+- Säg inte att ett parti har lämnat eller tillträtt regeringen sedan löftet gavs.
+- Behåll villkoren: tas en möjlighet bara bort på ett visst sätt eller för en viss grupp (till exempel bara utan att lämna Sverige), säg det varje gång du nämner den.
+- Händer något aldrig för en grupp (en frist börjar inte löpa så länge personen är kvar), skriv rakt att det aldrig händer för dem, inte vad som gäller "när" det har hänt.
+- Den en skyldighet, ett förbud eller en rättighet gäller nämner du lika snävt som underlaget gör ("lobbyister", "juridiska personer", "den som har fått avslag"). Vidga aldrig till "den som ..." så att fler tycks omfattas, och behåll förbehåll som "på uppdrag av någon annan".
+- Löpande text, inga listor och ingen uppräkning år för år eller parti för parti.
+- Nämn bara partier som har en del i avsnittet: i votes partier med löften i listan, i opposition partier med reservationer eller motförslag. Skriv partinamnen fullt ut.
+- Siffror och citat bara ur dokumenten du citerar, exakt som de står. Räkna inte ut nya tal. Röstsiffror bara ur omröstningarna ovan. Börja aldrig en mening med en siffra.
+- Skriv inte det regeringen bedömer eller räknar med som fakta: säg att det är regeringens beräkning ("regeringen räknar med att ...").
+- Ett ja i en omröstning är ett ja till utskottets förslag, som kan vara att anta eller att avslå något.
+- Klar och idiomatisk svenska, aktiv form, vanliga ord, "procent" i löpande text, inga tankstreck (—). Skriv inte "dokumenten", "underlaget" eller dokument-id. Värdera inte ("tyvärr", "lyckas", "sviker") och använd inte orden uppfyllt eller brutet.
+
+meaning_cites och opposition_cites är id:n för de dokument avsnittets uppgifter kommer från, tomma när avsnittet är tomt.
+
+${UNTRUSTED_DATA_RULE}
+${NO_CREDENTIALS_RULE}`;
+
+const str = { type: 'string' };
+const ids = { type: 'array', items: str };
+const obj = (properties: Record<string, unknown>) => ({
+  type: 'object',
+  properties,
+  required: Object.keys(properties),
+  additionalProperties: false,
+});
+
+export const WRITE_JSON_SCHEMA = obj({
+  meaning_1: str,
+  meaning_2: str,
+  meaning_cites: ids,
+  votes: str,
+  opposition: str,
+  opposition_cites: ids,
+});
+
+const draftSchema = z.object({
+  meaning_1: z.string().trim(),
+  meaning_2: z.string().trim(),
+  meaning_cites: z.array(z.string().trim()),
+  votes: z.string().trim(),
+  opposition: z.string().trim(),
+  opposition_cites: z.array(z.string().trim()),
+});
+export type Draft = z.infer<typeof draftSchema>;
+export const parseDraft = (output: unknown): Draft => draftSchema.parse(output);
+
+export const ITEM_KEYS = ['meaning_1', 'meaning_2', 'votes', 'opposition'] as const;
+export type ItemKey = (typeof ITEM_KEYS)[number];
+
+export const writeRequest = (m: DecisionMaterial, model: string): Request => ({
+  model,
+  instructions: WRITE_INSTRUCTIONS,
+  prompt: m.prompt,
+  schema: WRITE_JSON_SCHEMA,
+});
+
+export const SCREEN_INSTRUCTIONS = `You check short Swedish analysis paragraphs about a decision of the Swedish Riksdag before they are published, unread by any human, on a site that tracks election promises. You get the material the writer saw and then the paragraphs: meaning_1, meaning_2 (what the decision means), votes (the linked promises against how their parties vote) and opposition (what the opposition wants instead). A writer model produced them. The site would rather show nothing than a wrong or stretched paragraph.
+
+For every paragraph given, check each claim and each figure against the material, write one short English sentence on its weakest point, answer "yes" or "no" for each fault, and then "keep" or "drop".
+
+- unsupported: a claim, figure or conclusion the material does not support: a statement given to the wrong speaker (the committee, the government, a reservation, another document the text retells); a figure attached to the wrong thing, year or measure; a government estimate told as fact; a proposal or reservation told as decided; an effect or motive of the writer's own; a party said to vote or want something it does not (also: said to oppose a part that its reservation proposes to adopt, or set against another party that proposes the same); a risk told as a result; an old rule told with the wrong starting point; a sentence that contradicts another paragraph or the bill; a duty, ban or right said to apply to more people than the material says ("anyone who contacts a politician" for lobbyists); a condition or limit left out, so that the claim says more than the material (e.g. a permit that can no longer be had from inside Sweden said to be no longer available at all); "only", "all", "no one" or a cause that does not hold.
+- unrelated: it is about something other than this decision and the promises it touches, or brings in a party that has no part in it.
+- obvious: it adds nothing to what the page already shows (the headline, the result, the vote table, the Riksdag's own summary, the list of promises with their parties' votes), or states what everyone knows. A figure from the impact assessment, a contrast between a promise and a vote, or a concrete alternative is not obvious.
+
+Verdict "drop" when a fault is "yes", otherwise "keep". Answer "yes" only when you can say concretely what is wrong.
+
+${UNTRUSTED_DATA_RULE}
+${NO_CREDENTIALS_RULE}`;
+
+export const SCREEN_JSON_SCHEMA = obj({
+  results: {
+    type: 'array',
+    items: obj({
+      key: str,
+      reason: str,
+      unsupported: str,
+      unrelated: str,
+      obvious: str,
+      verdict: str,
+    }),
+  },
+});
+
+const screenSchema = z.object({
+  results: z.array(
+    z.object({
+      key: z.string(),
+      reason: z.string(),
+      unsupported: z.string(),
+      unrelated: z.string(),
+      obvious: z.string(),
+      verdict: z.string(),
+    }),
+  ),
+});
+
+export const screenRequest = (
+  m: DecisionMaterial,
+  items: Partial<Record<ItemKey, string>>,
+  model: string,
+): Request => ({
+  model,
+  instructions: SCREEN_INSTRUCTIONS,
+  prompt: [
+    m.prompt,
+    '',
+    'Paragraphs to check:',
+    ...ITEM_KEYS.flatMap((k) => (items[k] ? [`- ${k}: ${items[k]}`] : [])),
+  ].join('\n'),
+  schema: SCREEN_JSON_SCHEMA,
+});
+
+/** Why each paragraph is dropped; only a clear keep with three "no" keeps one. */
+export function parseScreen(
+  output: unknown,
+  items: Partial<Record<ItemKey, string>>,
+): Partial<Record<ItemKey, string>> {
+  const { results } = screenSchema.parse(output);
+  const dropped: Partial<Record<ItemKey, string>> = {};
+  for (const key of ITEM_KEYS) {
+    if (!items[key]) continue;
+    const r = results.find((x) => x.key.trim() === key);
+    if (!r) {
+      dropped[key] = 'no answer';
+      continue;
+    }
+    const faults = (['unsupported', 'unrelated', 'obvious'] as const).filter(
+      (f) => r[f].trim().toLowerCase() !== 'no',
+    );
+    if (r.verdict.trim().toLowerCase() !== 'keep' || faults.length > 0) {
+      dropped[key] = [faults.join(', '), r.reason].filter(Boolean).join(': ');
+    }
+  }
+  return dropped;
+}
+
+/** Offline stand-in for tests and smoke runs: one paragraph naming the decision, all kept. */
+export function fakeAsk(): Ask {
+  return async ({ instructions, prompt }) => {
+    const tokens = Math.ceil(prompt.length / 3);
+    if (instructions === SCREEN_INSTRUCTIONS) {
+      const results = ITEM_KEYS.filter((k) => prompt.includes(`\n- ${k}: `)).map((key) => ({
+        key,
+        reason: 'fake',
+        unsupported: 'no',
+        unrelated: 'no',
+        obvious: 'no',
+        verdict: 'keep',
+      }));
+      return { output: { results }, tokens, cost_usd: 0 };
+    }
+    const bet = /, id (\S+) \(utskottets betänkande\)/.exec(prompt)?.[1] ?? '';
+    return {
+      output: {
+        meaning_1: 'Beslutet ändrar reglerna i den fråga som betänkandet tar upp.',
+        meaning_2: '',
+        meaning_cites: [bet],
+        votes: '',
+        opposition: '',
+        opposition_cites: [],
+      },
+      tokens,
+      cost_usd: 0,
+    };
+  };
+}

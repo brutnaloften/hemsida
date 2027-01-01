@@ -5,5 +5,23 @@
     "past": "Riksdagen pausade uppräkningen av skiktgränsen för statlig inkomstskatt 2024",
     "basis": "d305790c8eae2a36",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Skiktgränsen för statlig inkomstskatt ligger kvar på 598 500 kronor under 2024. Med den vanliga uppräkningen hade den varit 666 200 kronor. För den som är under 66 år stiger skatten från en fastställd förvärvsinkomst på ca 615 300 kronor, och över 683 000 kronor blir den 13 500 kronor högre. Regeringen räknar med att ca 1 080 000 personer betalar statlig inkomstskatt 2024. Det är ca 330 000 fler än med vanlig uppräkning.",
+        "Regeringen beräknar att staten får in 12,31 miljarder kronor 2024, pengar som ska finansiera andra satsningar i budgeten för 2024. Den högre marginalskatten beräknas på lång sikt minska arbetsutbudet med motsvarande ca 11 000 helårsarbetskrafter. Enligt regeringens beräkning äter det upp ca 35 procent av intäkten på lång sikt, och ca 60 procent om effekten på lönerna också räknas med."
+      ],
+      "cites": ["HB0327"]
+    },
+    "votes": {
+      "text": "Moderaterna och Liberalerna lovade sänkt skatt på arbete och lägre marginalskatter för alla. Ändå står de bakom sin egen regerings förslag, som höjer skatten för fler än en miljon personer och höjer marginalskatten för inkomster mellan 598 500 och 666 200 kronor. Huvudpunkten går igenom utan omröstning. Centerpartiet tar inte ställning till den i utskottet och röstar bara nej i frågan om hur gränsen ska räknas upp."
+    },
+    "opposition": {
+      "text": "Centerpartiet vill att regeringen kommer tillbaka med en ny metod där skiktgränsen räknas upp efter den genomsnittliga löneutvecklingen året före, så som Medlingsinstitutet beräknar den. Enligt partiets motion skulle skiktgränsen då höjas med 2,7 procent, så att brytpunkten hamnar vid en lön på 52 000 kronor i månaden. Partiet räknar med att skattehöjningen då blir upp till 3 240 kronor mindre per år. Metoden ska också skydda skatteskalorna mot det som partiet kallar fortsatt godtycke.",
+      "cites": ["HB01SkU8"]
+    },
+    "basis": "46dbb7e3c8d4a4df",
+    "model": "claude-opus-5-5"
   }
 }

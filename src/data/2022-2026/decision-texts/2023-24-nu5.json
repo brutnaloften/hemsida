@@ -5,5 +5,23 @@
     "past": "Riksdagen tillät nya kärnreaktorer på fler platser och fler än tio i drift samtidigt",
     "basis": "ebbb64ac200ea50e",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2024 tar riksdagen bort bestämmelsen i miljöbalken som sedan 2011 bara tillät en ny kärnkraftsreaktor om den ersatte en reaktor som stängs permanent och byggdes där en reaktor varit i drift efter den 31 maj 2005. Regeringen får därmed tillåta reaktorer på nya platser och fler än tio i drift samtidigt. Kommunfullmäktige måste fortfarande tillstyrka en ny reaktor, och prövningen i övrigt ändras inte.",
+        "Regeringen räknar inte med att antalet ansökningar ökar på kort sikt och bedömer därför att domstolar och myndigheter inte får några ökade kostnader till en början. Sökanden betalar genom avgifter för Strålsäkerhetsmyndighetens granskning. Förbudet mot nya reaktorer inom de områden som anges i 4 kap. 3 och 4 §§ miljöbalken gäller fortfarande. Konsekvenserna för beredskapszoner och länsstyrelser ska enligt regeringen utredas senare."
+      ],
+      "cites": ["HB0319", "HB01NU5"]
+    },
+    "votes": {
+      "text": "Beslutet tar bort de två förbud i miljöbalken som Moderaterna, Sverigedemokraterna, Kristdemokraterna och Liberalerna gemensamt lovade att avskaffa. Det gemensamma löftet om att tillåta återstart av stängda reaktorer och ta fram regler för små modulära reaktorer tar beslutet inte upp. Moderaternas löfte om statliga lånegarantier ingår inte heller. Regeringen har i stället föreslagit kreditgarantier på högst 400 miljarder kronor i budgetpropositionen för 2024."
+    },
+    "opposition": {
+      "text": "Socialdemokraterna, Centerpartiet, Vänsterpartiet och Miljöpartiet vill att riksdagen avslår lagförslaget. Socialdemokraterna och Centerpartiet vill att nya reaktorer bara ska få byggas vid Ringhals, Forsmark och Oskarshamn, men de är öppna för att ta bort taket på tio reaktorer. De menar att nätanslutningar, kompetens och lokal acceptans redan finns på dessa platser och att nya platser riskerar att fördröja utbyggnaden genom säkerhetspolitiska utredningar och kommunala veton. Vänsterpartiet och Miljöpartiet vill inte bygga ut kärnkraften alls och vill satsa på förnybar energi.",
+      "cites": ["HB01NU5"]
+    },
+    "basis": "289bb2ee83eadd7a",
+    "model": "claude-opus-5-5"
   }
 }

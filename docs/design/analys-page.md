@@ -540,6 +540,18 @@ No backfill of the database. The fields are written:
 
 Close #579 unmerged once PR 1 is open, linking to it.
 
+## Analys on a decision (`hemsida-5l60.15`)
+
+The decision page (`/beslut/<id>/`) gets its own purple Analys section, written by `tools/write-decision-analysis.ts` into the decision's text file (`docs/data-model.md`, "Decision texts"). It is the site drawing conclusions from the documents and the vote, not a second summary.
+
+| Section                         | Says                                                                                                                           | Left out when                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Vad beslutet betyder            | What changes, from what to what and from when; what the bill says it costs or does, as the government's estimate               | nothing survives the checks                                      |
+| Löftena och rösterna            | The linked promises against how their parties vote: a vote against an own promise, how much of a promise the decision delivers | all that can be said is that the parties with promises voted yes |
+| Vad oppositionen vill i stället | The alternatives in the reservations                                                                                           | nobody proposes an alternative                                   |
+
+Rules: present tense, flowing text, no hedging, nothing the page already shows, no parties without a part, leave a section out rather than stretch it. The writer and the screen see the decision file, the vote tables, the linked promises, passages of the proposition and its impact assessment, the committee's text and the reservations. The reservations are cut out of the betänkande by their headings, since the shared paragraph annotator stops calling them reservations at "Förslag till riksdagsbeslut". Showing the section is `hemsida-5l60.16`.
+
 ## Cut or merge
 
 - **Cut** the perspectives block from the promise page and all three layout variants; the

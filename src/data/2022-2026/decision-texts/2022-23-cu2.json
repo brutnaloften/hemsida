@@ -5,5 +5,20 @@
     "past": "Riksdagen införde ett oberoende tvistlösningsorgan för hyresförhandlingar",
     "basis": "27a9e3425c1a515f",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2023 kan hyresvärdar och hyresgästorganisationer som har avtalat om det be hyresnämnden utse en skiljeman när de årliga hyresförhandlingarna strandar. Ansökan får göras tidigast tre och senast fyra månader efter att motparten fått förhandlingsframställningen. Skiljemannen avgör tvisten med en rekommendation, och parterna ska som utgångspunkt ingå en överenskommelse som följer den. Hyresnämndens beslut om skiljeman går inte att överklaga.",
+        "Parterna betalar själva skiljemannen, en eventuell ekonomisk expert och sina egna kostnader. Promemorian som propositionen bygger på bedömer att det kan kosta Hyresgästföreningen ett par miljoner kronor per år. Den part som inte kommer till ett sammanträde inom den lagstadgade treveckorsfristen kan få betala skadestånd, och ett minimiskadestånd införs. Regeringen räknar med att risken för retroaktiva hyreshöjningar minskar och att hyresnämnderna får färre ärenden."
+      ],
+      "cites": ["H903277", "HA01CU2"]
+    },
+    "opposition": {
+      "text": "Vänsterpartiet säger ja till att det privata hyresbeståndet får en modell för att lösa tvister. Partiet vill ändå att regeringen ser över förfarandet. Enligt Vänsterpartiet ska parterna i första hand ordna tvistlösningen själva genom frivilliga avtal, och lagen bör bara ge dem möjlighet till medling. Partiet vill också att frågan om hur mycket bruksvärdet ska väga när en skälig hyra bestäms ska ligga kvar hos parterna på hyresmarknaden. Vänsterpartiet ser en risk att ett större statligt ingrepp på sikt undergräver förtroendet för förhandlingsmodellen.",
+      "cites": ["HA01CU2"]
+    },
+    "basis": "10f2413b72b55290",
+    "model": "claude-opus-5-5"
   }
 }

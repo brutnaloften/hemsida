@@ -82,3 +82,25 @@ export function decisionTextBasis(d: {
     ]),
   );
 }
+
+/** What a decision's Analys is written from (bead hemsida-5l60.15): everything the headline is
+ * written from, the votes on each point and the linked promises. Laws and motion files are left
+ * out, so filling them in later does not make a text stale. */
+export function decisionAnalysisBasis(
+  d: Omit<Parameters<typeof decisionTextBasis>[0], 'points'> & {
+    points: readonly (Parameters<typeof decisionTextBasis>[0]['points'][number] & {
+      vote?: { totals: readonly number[] } | undefined;
+    })[];
+  },
+  linked: readonly { id: string; relevance: string; against: boolean }[],
+): string {
+  return fnv1a64(
+    JSON.stringify([
+      decisionTextBasis(d),
+      d.points.map((p) => p.vote?.totals ?? null),
+      [...linked]
+        .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+        .map((l) => [l.id, l.relevance, l.against]),
+    ]),
+  );
+}

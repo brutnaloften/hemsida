@@ -5,5 +5,20 @@
     "past": "Riksdagen skärpte straffen för brott i kriminella nätverk",
     "basis": "420d66770e00802c",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 juli 2023 höjs flera minimistraff. För grovt olaga hot höjs minimistraffet från nio månaders fängelse till ett år, och för rån till ett år och sex månader. Den som säljer narkotika döms till minst sex månaders fängelse, och att beställa narkotika för eget bruk blir straffbart som försök. Att involvera någon under 18 år i brott blir ett eget brott med fängelse i högst fyra år.",
+        "Presumtionen för häktning gäller redan vid brott med ett minimistraff på ett år och sex månader, mot två år tidigare. Regeringen räknar med att straffskärpningarna ökar Kriminalvårdens kostnader med ca 800 miljoner kronor per år, som regeringen uppger är täckta i budgeten för 2022. Utredningen beräknade ökningen till ca 600 miljoner kronor. Kriminalvården bedömer att kostnaderna kan bli högre än utredningens beräkning."
+      ],
+      "cites": ["HA0353", "HA01JuU8"]
+    },
+    "opposition": {
+      "text": "Vänsterpartiet vill avslå hela förslaget och att regeringen kommer tillbaka med omarbetade förslag. Partiet vill att den nya straffskärpningen för våldsamma uppgörelser arbetas in i den straffskärpningsregel som redan finns i brottsbalken. Brottet att involvera unga vill partiet placera bland brott mot frihet och frid och låta det omfatta även vuxna. Miljöpartiet antar de flesta ändringarna, också straffskärpningarna i brottsbalken, men vill avslå både den utvidgade häktningspresumtionen och ändringarna i narkotikastrafflagen. Partiet vill i stället att narkotikastrafflagen ses över innan det straffbara området utvidgas.",
+      "cites": ["HA01JuU8"]
+    },
+    "basis": "feb59d178af2fb93",
+    "model": "claude-opus-5-5"
   }
 }

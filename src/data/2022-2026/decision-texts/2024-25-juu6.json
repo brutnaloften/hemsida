@@ -5,5 +5,23 @@
     "past": "Riksdagen tillät anonyma vittnen vid allvarliga brott för att skydda vittnen",
     "basis": "2081446513364f95",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2025 kan både åklagaren och den misstänkte eller tilltalade ansöka om att ett vittne ska höras anonymt. Vittnet får vägra svara på frågor som kan avslöja identitet eller kontaktuppgifter, och parternas rätt att ta del av sådana uppgifter begränsas i offentlighets- och sekretesslagen. Enligt regeringen ska domstolen bedöma ett anonymt vittnes trovärdighet med större försiktighet än ett vanligt vittnes.",
+        "Regeringen räknar med att ärendena blir få och att kostnaderna för bland annat polisen, åklagarna, domstolarna och Tullverket blir marginella och ryms inom befintliga ramar. Polisen måste ha beredskap med förklädnad, skärmar och röstförvrängning. Västmanlands tingsrätt ser en risk för att domstolarnas merarbete blir större än utredningen har beräknat, och Svea hovrätt efterlyser en grundligare analys av kostnaderna."
+      ],
+      "cites": ["HC0320"]
+    },
+    "votes": {
+      "text": "Beslutet genomför bara den del av det gemensamma löftet från Moderaterna, Kristdemokraterna, Liberalerna och Sverigedemokraterna som gäller anonyma vittnen. Analysen av kronvittnessystemet ingår inte. Moderaternas löfte om ett starkare skydd för vittnen genomförs för dem som får vittna anonymt. Samtidigt röstar Moderaterna för att avslå kraven på ett bredare vittnesskydd för alla vittnen."
+    },
+    "opposition": {
+      "text": "Vänsterpartiet, Centerpartiet och Miljöpartiet vill avslå lagförslaget. De hänvisar till att Lagrådet avstyrkte anonyma vittnen i domstol, och de bedömer att vittnesmålens bevisvärde blir mycket lågt. I stället vill de att regeringen tillsätter en utredning om ett nytt särskilt personsäkerhetsprogram med ett utökat och moderniserat vittnesskydd. Socialdemokraterna röstar ja till lagen men vill att regeringen gör en grundlig utvärdering av reglerna och regelbundet redovisar för riksdagen hur de tillämpas. De vill också att regeringen stärker skyddet för alla hotade vittnen och deras anhöriga.",
+      "cites": ["HC01JuU6"]
+    },
+    "basis": "deb1a96f5e3ad10c",
+    "model": "claude-opus-5-5"
   }
 }

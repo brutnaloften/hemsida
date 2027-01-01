@@ -1675,6 +1675,37 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
       expect(prepared.prFindings).toEqual([]);
     });
 
+    // hemsida-5l60.15: step 9g, last, for a new decision file a promise is linked to.
+    // The fixture betänkande carries no text of its own.
+    const body = `<html>&lt;p&gt;${'Regeringen föreslår en sänkning. '.repeat(20)}&lt;/p&gt;</html>`;
+    const addText = (root: string) => {
+      const text = (id: string, xmlText: string) =>
+        writeFileSync(join(root, `tools/out/riksdag-text/${id}.xml`), xmlText);
+      text('HB01MJU5', xml.replace('</dokument>', `${body}</dokument>`));
+      text('HB0328', `<dokumentstatus><dokument>${body}</dokument></dokumentstatus>`);
+    };
+    const readText = (root: string) => git(root, 'show', `${branchOf(root)}:${textFile}`);
+
+    it('commits an Analys beside the headline', () => {
+      const root = setupLinked();
+      addText(root);
+      const result = run(root, '1');
+      expect(result.status, result.output).toBe(0);
+      expect(JSON.parse(readText(root))).toHaveProperty('analysis.meaning');
+    });
+
+    it('is not failed by the Analys writer', () => {
+      const root = setupLinked();
+      addText(root);
+      mkdirSync(
+        join(root, `tools/out/${term}-2026-08-14-local-write-decision-analysis-report.json`),
+        { recursive: true },
+      );
+      const result = run(root, '1');
+      expect(result.status, result.output).toBe(0);
+      expect(committed(root)).toContain(textFile);
+    });
+
     it('writes none with an analysis cap of 0', () => {
       const root = setupLinked();
       const result = run(root, '0');
