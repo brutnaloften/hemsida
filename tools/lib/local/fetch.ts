@@ -37,6 +37,8 @@ export const PROXIED_HOSTS: ReadonlySet<string> = new Set([
 const PROXY_KEY_HEADER = 'X-Proxy-Key';
 /** Set by the proxy on a request it turns away, so that its 403 is not taken for the site's. */
 const PROXY_REJECTED_HEADER = 'x-proxy-rejected';
+/** Said instead of naming the target of a redirect that came through the proxy. */
+const UNNAMED_REDIRECT = 'redirects to a host that is not configured';
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', '[::1]', 'localhost']);
 
 interface Proxy {
@@ -110,8 +112,9 @@ export class PlaceStopped extends Error {
   readonly reason: StopReason;
   readonly url: string;
   readonly status: number | undefined;
-  constructor(reason: StopReason, url: string, status?: number) {
-    super(`stopped (${reason}${status === undefined ? '' : ` ${status}`}): ${url}`);
+  constructor(reason: StopReason, url: string, status?: number, detail?: string) {
+    const what = `${reason}${status === undefined ? '' : ` ${status}`}`;
+    super(`stopped (${what}${detail ? `, ${detail}` : ''}): ${url}`);
     this.name = 'PlaceStopped';
     this.reason = reason;
     this.url = url;
@@ -208,6 +211,8 @@ interface RawResponse {
   status: number;
   headers: Headers;
   bytes: Uint8Array;
+  /** Came through the proxy, so its Location may be the forwarding side's own. */
+  proxied: boolean;
 }
 
 function decodeText(bytes: Uint8Array, contentType: string): string {
@@ -309,9 +314,13 @@ export function createFetchSession(options: FetchSessionOptions) {
         });
         const bytes = await readBody(response, limit, url.href);
         if (via.proxied && response.headers.has(PROXY_REJECTED_HEADER)) {
-          throw new FetchFailed(url.href, 'the proxy rejected the request (check LOCAL_PROXY_KEY)');
+          throw new FetchFailed(
+            url.href,
+            'the proxy rejected the request (check LOCAL_PROXY_KEY and the proxy config)',
+          );
         }
-        return { status: response.status, headers: response.headers, bytes };
+        const { status, headers: received } = response;
+        return { status, headers: received, bytes, proxied: via.proxied };
       } catch (err) {
         if (err instanceof FetchFailed) throw err;
         throw new FetchFailed(url.href, errorDetail(err));
@@ -324,6 +333,30 @@ export function createFetchSession(options: FetchSessionOptions) {
       turn.catch(() => undefined),
     );
     return turn;
+  }
+
+  /**
+   * A redirect that came through the proxy. Its target may name the forwarding host, which must
+   * not reach a log or a report: it is handed out only when `permit` allows it and it does not
+   * mention that host, and otherwise only the kind of stop is.
+   */
+  function forwardedRedirect(
+    location: string,
+    from: URL,
+    permit: (url: URL) => void,
+  ): { to: URL } | { stop: 'login' | 'redirect' } {
+    if (!URL.canParse(location, from)) return { stop: 'redirect' };
+    const to = new URL(location, from);
+    to.hash = '';
+    if (isLoginRedirect(to)) return { stop: 'login' };
+    if (location.toLowerCase().includes(new URL(proxy!.base).hostname)) return { stop: 'redirect' };
+    try {
+      permit(to);
+    } catch (err) {
+      if (!(err instanceof PolicyError)) throw err;
+      return { stop: 'redirect' };
+    }
+    return { to };
   }
 
   function assertNotNever(url: URL) {
@@ -368,6 +401,15 @@ export function createFetchSession(options: FetchSessionOptions) {
       }
       const location = res.headers.get('location');
       if (isRedirect(status) && location) {
+        if (res.proxied) {
+          const next = forwardedRedirect(location, url, permit);
+          if ('to' in next) {
+            url = next.to;
+            continue;
+          }
+          const error = next.stop === 'redirect' ? UNNAMED_REDIRECT : undefined;
+          return result('stop', { status, stop: next.stop, error });
+        }
         const to = new URL(location, url);
         if (isLoginRedirect(to)) return result('stop', { status, stop: 'login' });
         url = to;
@@ -427,8 +469,8 @@ export function createFetchSession(options: FetchSessionOptions) {
       requests++;
     };
 
-    function stop(reason: StopReason, url: string, status?: number): never {
-      stopped ??= new PlaceStopped(reason, url, status);
+    function stop(reason: StopReason, url: string, status?: number, detail?: string): never {
+      stopped ??= new PlaceStopped(reason, url, status, detail);
       throw stopped;
     }
 
@@ -552,11 +594,21 @@ export function createFetchSession(options: FetchSessionOptions) {
         if (status === 304 && cached) return document(cached.meta, cached.bytes, false, true);
         const location = res.headers.get('location');
         if (isRedirect(status) && location) {
+          redirectStatus = status;
+          if (res.proxied) {
+            const next = forwardedRedirect(location, url, checkPolicy);
+            // The stop carries the URL that redirected, not where it leads.
+            if (!('to' in next)) {
+              const detail = next.stop === 'redirect' ? UNNAMED_REDIRECT : undefined;
+              stop(next.stop, url.href, status, detail);
+            }
+            url = next.to;
+            continue;
+          }
           const to = new URL(location, url);
           to.hash = '';
           if (isLoginRedirect(to)) stop('login', to.href, status);
           url = to;
-          redirectStatus = status;
           continue;
         }
         if (REFUSALS.has(status) || (status === 503 && res.headers.has('retry-after'))) {

@@ -13,6 +13,7 @@ import {
   USER_AGENT,
   type FetchSessionOptions,
 } from './fetch.ts';
+import { renderReachability } from './reachability.ts';
 import type { Schedule, SourceConfig } from './source-config.ts';
 
 type Reply = { status?: number; body?: string; headers?: Record<string, string> };
@@ -460,7 +461,41 @@ describe('proxy', () => {
 
     const err = await stopOf(session.place(malmo()).get(`https://${MALMO}/away`));
     expect(err.reason).toBe('redirect');
-    expect(err.url).toBe('https://other.example.se/');
+    expect(err.url).toBe(`https://${MALMO}/away`);
+  });
+
+  it.each([
+    ['https://auth.fwd-host.invalid/portal', 'redirect'],
+    ['https://fwd-host.invalid/', 'redirect'],
+    ['https://auth.fwd-host.invalid/login?rd=x', 'login'],
+    ['/login?rd=https://fwd-host.invalid/', 'login'],
+    ['/portal?rd=127.0.0.1', 'redirect'],
+    ['http://[fwd-host.invalid', 'redirect'],
+  ])('never names where a forwarded redirect to %s leads', async (location, reason) => {
+    const redirect = { status: 302, headers: { location } };
+    const proxy = await loopback({
+      [`/${MALMO}/doc`]: redirect,
+      [`/${PORTAL}/robots.txt`]: redirect,
+    });
+    const said: unknown[] = [];
+
+    const place = proxied(proxy.base).place(config('malmo', [[MALMO, 'allowed']]));
+    const err = await stopOf(place.get(`https://${MALMO}/doc`));
+    expect(err.reason).toBe(reason);
+    expect(err.url).toBe(`https://${MALMO}/doc`);
+    said.push(err.message, err.url, place.report());
+
+    const other = proxied(proxy.base).place(config('malmo', [[PORTAL, 'allowed']]));
+    const atRobots = await stopOf(other.get(`https://${PORTAL}/doc`));
+    expect(atRobots.reason).toBe(reason);
+    said.push(atRobots.message, atRobots.url, other.report());
+
+    const result = await proxied(proxy.base).robots(`https://${PORTAL}`);
+    expect(result.stop).toBe(reason);
+    expect(result.url).toBe(`https://${PORTAL}/robots.txt`);
+    said.push(result, renderReachability([{ origin: result.url, places: [], starts: [], result }]));
+
+    expect(JSON.stringify(said)).not.toMatch(/fwd-host|portal\?|rd=|127\.0\.0\.1/);
   });
 
   it("tells the proxy's rejection apart from the site's 403", async () => {

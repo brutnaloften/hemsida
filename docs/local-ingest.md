@@ -68,7 +68,8 @@ the project runs. With either unset, requests go directly.
 
 Only the address on the wire changes. The never list, the place config, the schedule, robots.txt (the real
 host's, fetched through the proxy), the pacing, the stops and the User-Agent apply to the real URL, a redirect
-is resolved against the real URL and checked like any other, and the cache and reports hold real URLs. Only
+is resolved against the real URL and checked like any other (a forwarded redirect that is not allowed is
+reported without its target), and the cache and reports hold real URLs. Only
 `https` URLs on the default port are proxied, and the key is sent nowhere else. `LOCAL_PROXY_URL` must be
 `https` (`http` is accepted for loopback, for tests).
 
@@ -76,8 +77,8 @@ is resolved against the real URL and checked like any other, and the cache and r
 
 The block below goes in the `http` context (for example a file in `sites-available`). It accepts GET and HEAD
 with the right key for the two fixed hosts and nothing else; no part of a request can name another upstream.
-Replace the server name, the certificate paths and the resolver. It has not been run against a live nginx:
-check it with `nginx -t` before reloading.
+Replace the server name, the certificate paths and the resolver. It has been checked with stand-in upstreams,
+not with the real hosts or certificates: run `nginx -t` before reloading.
 
 ```nginx
 # 1 for the right key. The secret is in a file outside this repository.
@@ -116,9 +117,11 @@ server {
             return 403;
         }
         if ($request_method !~ ^(GET|HEAD)$) {
+            add_header X-Proxy-Rejected 1 always;
             return 405;
         }
         if ($bl_host = "") {
+            add_header X-Proxy-Rejected 1 always;
             return 404;
         }
 
