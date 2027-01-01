@@ -6,19 +6,18 @@
  * here names an agreement or a party role; it all comes from the data passed in.
  */
 import type { AgreementOutcome, Evidence, PromiseRecord } from '@/schema/promise';
-import { AGREEMENT_OUTCOMES, agreementName, ROLES, verdictLabel } from '@/schema/promise';
+import { agreementName, ROLES } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import {
   agreementOutcomeCounts,
   agreementPointStats,
-  BAR_ORDER,
   raisedCount,
   expiredSplit,
   verdictCounts,
 } from '@/lib/party-stats';
 import { isTermEnded, sortTerms, termParties, type TermInfo } from '@/lib/terms';
 import { isAgreement, isRiksdag } from '@/lib/timeline';
-import { manifestoOnly, OUTCOME_WORDS } from '@/lib/manifesto';
+import { manifestoOnly } from '@/lib/manifesto';
 import { newestFirst, type DecisionRowData } from '@/lib/decision-filter';
 
 type Role = (typeof ROLES)[number];
@@ -85,28 +84,6 @@ export interface StartModel {
   agreements: AgreementInfo[];
   /** `role` is undefined for the single group of a pending term. */
   cardGroups: { role: Role | undefined; label: string; cards: PartyCardData[] }[];
-}
-
-/** A label and its figure in a party card's grid. */
-export interface CountRow {
-  label: string;
-  n: number;
-}
-
-/** One row per verdict a party's promises have, in the bar's order; zero counts are left out. */
-export function verdictRows(counts: ReturnType<typeof verdictCounts>, ended: boolean): CountRow[] {
-  return BAR_ORDER.filter((v) => counts[v] > 0).map((v) => ({
-    label: verdictLabel(v, ended),
-    n: counts[v],
-  }));
-}
-
-/** One row per agreement outcome, with the Partier table's words; zero counts are left out. */
-export function agreementRows(counts: Record<AgreementOutcome, number>): CountRow[] {
-  return AGREEMENT_OUTCOMES.filter((o) => counts[o] > 0).map((o) => {
-    const word = OUTCOME_WORDS[o];
-    return { label: word.charAt(0).toUpperCase() + word.slice(1), n: counts[o] };
-  });
 }
 
 /** "14 oktober 2022" from an ISO date. */

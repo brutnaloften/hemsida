@@ -13,16 +13,15 @@ import { partyName } from '@/lib/promise-labels';
 import { defaultTerm, isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 import { roleChangeSentences, roleHistoryText } from '@/lib/role-changes';
 import {
-  agreementRows,
   buildStartModel,
   electionYear,
   formatDate,
   latestDecisions,
   type PartyCardData,
   previousEndedTerm,
-  verdictRows,
-  type CountRow,
 } from '@/lib/start-page';
+import { agreementRows, pointRows, verdictRows, type CountRow } from '@/lib/count-rows';
+import CountGrid from '@/components/CountGrid.astro';
 import { AiTag } from '@/components/ui/ai-tag';
 import { DecisionRow } from '@/components/DecisionRow';
 import { getDecisionData } from '@/lib/decision-data';
@@ -58,10 +57,7 @@ const previousTerm = ended ? undefined : previousEndedTerm(term, terms);
 const latestTerm = defaultTerm(terms);
 // Mid-term role changes; the role groups and cards show each party's role at the start of the term.
 const roleChanges = roleChangeSentences(termRecord);
-// `/` shows the default term, so that term's own start page points its canonical URL there.
-const raisedLabel = ended ? 'Kom upp i riksdagsarbetet' : 'Uppe i riksdagsarbetet';
 // A party card's label/figure grids: its promises by verdict, then one block per agreement.
-const countGrid = 'grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm';
 const verdictGrid = (c: PartyCardData): CountRow[] => [
   { label: 'Vallöften', n: c.promises },
   ...verdictRows(c.verdicts, ended),
@@ -74,16 +70,12 @@ const agreementBlocks = (c: PartyCardData) =>
     return [
       {
         name: a.name,
-        points: points
-          ? [
-              { label: 'Punkter', n: points.points },
-              { label: raisedLabel, n: points.raised },
-            ]
-          : [],
+        points: points ? pointRows(points.points, points.raised, ended) : [],
         split: split ? agreementRows(split.counts) : [],
       },
     ];
   });
+// `/` shows the default term, so that term's own start page points its canonical URL there.
 const canonical = !home && term === latestTerm ? pageUrl('', Astro.site!) : undefined;
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
@@ -353,14 +345,7 @@ const keyList = [
                   {c.promises > 0 ? (
                     <>
                       <VerdictBar counts={c.verdicts} total={c.promises} decorative />
-                      <dl class={countGrid}>
-                        {verdictGrid(c).map((r) => (
-                          <>
-                            <dt class="text-muted-foreground">{r.label}</dt>
-                            <dd class="text-right font-semibold tabular-nums">{num(r.n)}</dd>
-                          </>
-                        ))}
-                      </dl>
+                      <CountGrid rows={verdictGrid(c)} />
                     </>
                   ) : (
                     <span class="text-sm text-muted-foreground">Inga vallöften insamlade ännu</span>
@@ -368,27 +353,11 @@ const keyList = [
                   {agreementBlocks(c).map((block) => (
                     <div class="flex flex-col gap-2">
                       <span class="text-sm font-semibold">{block.name}</span>
-                      {block.points.length > 0 && (
-                        <dl class={countGrid}>
-                          {block.points.map((r) => (
-                            <>
-                              <dt class="text-muted-foreground">{r.label}</dt>
-                              <dd class="text-right font-semibold tabular-nums">{num(r.n)}</dd>
-                            </>
-                          ))}
-                        </dl>
-                      )}
+                      {block.points.length > 0 && <CountGrid rows={block.points} />}
                       {block.split.length > 0 && (
                         <>
                           <span class="text-sm">Vallöftena jämfört med överenskommelsen</span>
-                          <dl class={countGrid}>
-                            {block.split.map((r) => (
-                              <>
-                                <dt class="text-muted-foreground">{r.label}</dt>
-                                <dd class="text-right font-semibold tabular-nums">{num(r.n)}</dd>
-                              </>
-                            ))}
-                          </dl>
+                          <CountGrid rows={block.split} />
                         </>
                       )}
                     </div>

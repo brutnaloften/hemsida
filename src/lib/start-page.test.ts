@@ -1,15 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  agreementRows,
   buildStartModel,
   formatDate,
   latestDecisions,
   previousEndedTerm,
-  verdictRows,
   type SourceInfo,
   type StartPromise,
 } from './start-page';
+import { agreementRows, verdictRows } from './count-rows';
 import type { DecisionRowData } from './decision-filter';
 
 const roles = {
@@ -93,7 +92,7 @@ describe('buildStartModel', () => {
     expect(mCard.agreementPoints).toMatchObject([{ points: 1, raised: 1 }]);
     expect(cards.find((c) => c.party === 'S')!.agreementPoints).toEqual([]);
     expect(agreementRows(mCard.agreementSplits[0]!.counts)).toEqual([
-      { label: 'Med', n: 1 },
+      { label: 'Finns med', n: 1 },
       { label: 'Saknas', n: 1 },
     ]);
     // Every verdict the party has gets its own row, and no verdict with a zero count.

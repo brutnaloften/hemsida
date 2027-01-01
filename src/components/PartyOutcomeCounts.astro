@@ -1,27 +1,18 @@
 ---
-import { AgreementBadge } from '@/components/ui/agreement-badge';
-import { AGREEMENT_OUTCOMES, agreementName } from '@/schema/promise';
+import CountGrid from '@/components/CountGrid.astro';
+import { agreementRows } from '@/lib/count-rows';
 import type { AgreementOutcome } from '@/schema/promise';
 
 interface Props {
   counts: Record<AgreementOutcome, number>;
   total: number;
-  /** The compared agreement's source; its name is used in the labels. */
-  source: { shortTitle?: string; title: string };
 }
 // The caller renders this only when total > 0 and shows its own empty state otherwise.
-const { counts, total, source } = Astro.props;
-const name = agreementName(source);
+const { counts, total } = Astro.props;
 ---
 
-<p class="text-sm text-muted-foreground">
-  Vi har jämfört {total} {total === 1 ? 'löfte' : 'löften'} i partiets valmanifest med {name}. Jämförelsen
-  beskriver vad avtalstexten säger, inte om löftena har hållits.
+<p class="text-sm font-semibold">Vallöftena jämfört med överenskommelsen</p>
+<CountGrid rows={[{ label: 'Jämförda vallöften', n: total }, ...agreementRows(counts)]} class="mt-2" />
+<p class="mt-3 text-sm text-muted-foreground">
+  Jämförelsen beskriver vad avtalstexten säger, inte om löftena har hållits.
 </p>
-<ul class="mt-3 flex flex-wrap gap-2" aria-label={`Löften per utfall i ${name}`}>
-  {AGREEMENT_OUTCOMES.map((o) => (
-    <li>
-      <AgreementBadge outcome={o} source={source} suffix={String(counts[o])} />
-    </li>
-  ))}
-</ul>

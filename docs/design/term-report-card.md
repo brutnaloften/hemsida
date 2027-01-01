@@ -101,14 +101,15 @@ Always showing "Brutet" at 0 is deliberate: it is the question in the site's nam
 All in one pure, tested module, `src/lib/facit.ts`, reusing `verdictCounts`, `manifestoOnly`, `promisesForParty`, `agreementPointStats`, `termParties`, `isTermEnded`.
 
 ```
-expiredSplit(promises) -> { withDocuments: number, withoutDocuments: number }
+expiredSplit(promises) -> { withDocuments: number, onlyAgainst: number, withoutDocuments: number }
   for each promise with verdict.value === 'expired':
-    withDocuments  if evidence.some(e => isRiksdag(e) && e.relevance !== 'contradicts')
+    withDocuments    if evidence.some(e => isRiksdag(e) && e.relevance !== 'contradicts')
+    onlyAgainst      else if evidence.some(isRiksdag)
     withoutDocuments otherwise
 ```
 
 - `isRiksdag` is the existing guard in `src/lib/timeline.ts` (kinds dir, sou, ds, prop, bet, sfs, mot, skr). Agreement, budget and statistic entries do not count as "documents" here: an agreement entry describes the agreement text, not work done.
-- A promise whose only Riksdag entries are `contradicts` goes to `withoutDocuments` (19 manifesto promises in 2022-2026). The sub-row copy says "som talar för löftet" to keep that true.
+- A promise whose only Riksdag entries are `contradicts` goes to `onlyAgainst`, which has its own sub-row, shown when above 0.
 - Put `expiredSplit` in `src/lib/party-stats.ts`, not `facit.ts`: `hemsida-9ugw.4` needs the same split on the Start page and the two must not drift.
 
 ```
@@ -348,7 +349,7 @@ Row explanations:
 | Ej bedömbart              | Löftet är för vagt formulerat för att kunna bedömas mot dokument.                                                                                                                                 |
 | Inte bedömt               | Löftet har inte bedömts ännu. Det säger ingenting om huruvida det hålls.                                                                                                                          |
 
-Short forms on the overview cards: "med dokument" / "utan dokument" under "Löpt ut".
+Short forms on the overview cards: "dokument som talar för löftet" / "bara dokument som motverkar löftet" / "utan dokument" under "Löpt ut".
 
 Percent footnote (party page):
 

@@ -19,19 +19,11 @@ export function manifestoOnly<T extends { source: { id: string } }>(
   return promises.filter((p) => ids.has(p.source.id));
 }
 
-/** Swedish label per outcome in a count line, shared by Start and Partier. */
-export const OUTCOME_WORDS: Record<AgreementOutcome, string> = {
-  included: 'med',
-  strengthened: 'skärpta',
-  weakened: 'urvattnade',
-  contradicted: 'motsägs',
-  not_addressed: 'saknas',
+/** Row label per outcome in the count grids; the key order is the display order. */
+export const OUTCOME_LABELS: Record<AgreementOutcome, string> = {
+  included: 'Finns med',
+  strengthened: 'Skärpta',
+  weakened: 'Urvattnade',
+  contradicted: 'Motsägs',
+  not_addressed: 'Saknas',
 };
-
-/** Count line such as "57 med · 67 urvattnade · 3 motsägs"; zero counts are left out. */
-export function outcomeCountsText(counts: Record<AgreementOutcome, number>): string {
-  return (Object.keys(OUTCOME_WORDS) as AgreementOutcome[])
-    .filter((o) => counts[o] > 0)
-    .map((o) => `${counts[o]} ${OUTCOME_WORDS[o]}`)
-    .join(' · ');
-}

@@ -92,12 +92,12 @@ const lead = model.ended
                                 {r.sub && (
                                   <>
                                     <div class="flex justify-between gap-3 pl-4 text-muted-foreground">
-                                      <dt>med dokument</dt>
+                                      <dt>dokument som talar för löftet</dt>
                                       <dd class="tabular-nums">{num(p.expired.withDocuments)}</dd>
                                     </div>
                                     {p.expired.onlyAgainst > 0 && (
                                       <div class="flex justify-between gap-3 pl-4 text-muted-foreground">
-                                        <dt>bara dokument som motverkar</dt>
+                                        <dt>bara dokument som motverkar löftet</dt>
                                         <dd class="tabular-nums">{num(p.expired.onlyAgainst)}</dd>
                                       </div>
                                     )}
