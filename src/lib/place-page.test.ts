@@ -89,7 +89,9 @@ describe('names', () => {
 describe('accessNotice', () => {
   it('says that a refusing site blocks, with its host and the check date', () => {
     const notice = accessNotice(place('region', 'skane'))!;
-    expect(notice.text).toContain('Region Skånes webbplats www.skane.se blockerar');
+    expect(notice.text).toContain(
+      'Region Skånes webbplats www.skane.se blockerar automatisk hämtning',
+    );
     expect(notice.text).toContain('Vi kontrollerade webbplatsen den 31 december 2026.');
   });
 
@@ -98,7 +100,7 @@ describe('accessNotice', () => {
       const notice = accessNotice(p)!;
       expect(`${notice.heading} ${notice.text}`).not.toMatch(/blocker|nekar|stänger/i);
       expect(notice.text).toContain(p.access!.host);
-      expect(notice.text).toContain('tillåter inte att de hämtas automatiskt (robots.txt)');
+      expect(notice.text).toContain('tillåter inte automatisk hämtning (robots.txt)');
     }
   });
 

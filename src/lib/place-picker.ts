@@ -11,7 +11,7 @@ export const WITH_DATA_LIMIT = 40;
 
 /** Why a marked place has nothing, in the list. Only a host that refuses us is said to block. */
 export const ACCESS_REASONS: Record<NonNullable<Place['access']>['status'], string> = {
-  refused: 'Webbplatsen blockerar automatiska program',
+  refused: 'Webbplatsen blockerar automatisk hämtning',
   'robots-disallowed': 'Webbplatsen tillåter inte automatisk hämtning',
 };
 

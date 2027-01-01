@@ -133,12 +133,12 @@ export function accessNotice(place: Place): AccessNotice | undefined {
   if (access.status === 'refused') {
     return {
       heading: 'Vi har inga beslut härifrån',
-      text: `${genitive(name)} webbplats ${access.host} blockerar automatiska program, så vi har inte kunnat hämta några beslut. ${checked}`,
+      text: `${genitive(name)} webbplats ${access.host} blockerar automatisk hämtning, så vi har inte kunnat hämta några beslut. ${checked}`,
     };
   }
   return {
     heading: 'Vi hämtar inga beslut härifrån',
-    text: `${genitive(name)} handlingar ligger på ${access.host}. Webbplatsen tillåter inte att de hämtas automatiskt (robots.txt), och vi följer det. ${checked}`,
+    text: `${genitive(name)} handlingar ligger på ${access.host}. Webbplatsen tillåter inte automatisk hämtning (robots.txt), och vi följer det. ${checked}`,
   };
 }
 
