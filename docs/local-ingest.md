@@ -220,7 +220,14 @@ Limits, to look for in a hand check:
 - A listed figures sentence under "Beslutsgång" right after one about kommunstyrelsen is read as the
   council's vote.
 - The same figures twice under one heading give two votes, and a corrected result gives both.
-- A medborgarförslag where the council "godkänner kommunstyrelsens svar" gives `approved`.
+- A proposal from the public under a title that calls it "E-petition", "Petition", "Folkförslag" or
+  "Förslag från invånare" is not recognised as one, so "godkänner svaret" under it gives `approved`.
+  Check the local name for each new place.
+- Only the words before "ska" are checked for a negation or limit: with a finding for the board,
+  "beslutar att ansökan ska vara avslagen" gives `approved`.
+- An assignment to investigate further ("får i uppdrag att utreda frågan vidare"), adopted as the
+  board proposed, gives `approved`.
+- "återremitterar ärendet för vidare beredning och anslår 5 mnkr" gives `referred`.
 - "antar planen med undantag av kapitel 3" gives `approved`.
 - Titles and meanings keep a name written in lower case, and titles keep a personal identity number.
   Check all titles by eye.
@@ -231,15 +238,22 @@ Limits, to look for in a hand check:
   party mark, takes that member's answer.
 - A "Reservationer" heading after the last item without a paragraph number is read as that item's.
 - A referral that takes only part of a motion ("överlämnar motion … för beredning") gives
-  `referred`. A title naming two motions whose decision words only the last is `not_stated` only if
-  the subjects differ.
+  `referred`. A title naming two motions with different subjects, where the decision words only one,
+  can still be read (`rejected`).
 - What follows "reserverar sig mot beslutet enligt följande" is the party's own text and is passed
-  over: a reservation worded in an unknown way after it is lost without a warning.
+  over: a later sentence with "reserverar sig" gives `reservation_unclear`, and a reservation worded
+  otherwise is lost without a warning.
 - A secret ballot at an election is not a vote: the method is `not_stated`.
 - A page number rule drops a line that holds only a number, so a title can end before its year.
 - The object of a known yes is free text: a second decision joined to it with "och" is not seen,
   unless it holds a word an approval may not (`QUALIFIER`).
 - An election's outcome is often `not_stated`; elections are not counted as decisions.
+- Paragraph headings written "RF § 219 …" with decisions under "Regionfullmäktiges beslut" (Region
+  Gotland) are not read: the meeting gives `no_items`.
+- Where the figures in the text are an unknown sentence ("Med 26 ja-röster och 29 nej-röster finner
+  …"), the appendix totals are stored unchecked against it. Region Jämtland Härjedalen 2026-12-08 § 167
+  says 26 yes and 29 no in the text and 29 and 26 in its appendix, and 29 and 26 are read, with
+  `vote_figures_not_read`.
 
 ## Ingest
 
@@ -360,6 +374,61 @@ requests and 35 MB), so about 1.3 CI minutes a month per place, about 35 for 26,
 setup once a run. A meeting file is 2 to 14 KB, 7 KB on average: 1,040 meetings in a term are about
 7 MB of data. The pages that show them do not exist yet, so the 200 MB budget for local pages is not
 measured.
+
+## A model pass for unread outcomes (hemsida-iemu.36, 2027-01-01)
+
+A measurement only: nothing in the pipeline calls a model. The owner decides whether to add a step.
+
+**Method.** Every `decision` and `motion_answer` item of the 12 pilot meetings, and of 3 meetings the
+parser had not been fitted to, one call each with the item's text and no code reading. Claude Haiku 5.5
+read all 174, Claude Sonnet 5.5 the 35 that code left `not_stated`, both on the local login. Names were
+replaced by "X" first (every capitalised word not known to be harmless). The correct outcome of the 35
+was set from the same text before the model's answers were seen, by the model that ran the measurement,
+not by a person.
+
+**New places.** The unseen meetings are Gävleborg (2026-12-08), Örebro län (2026-12-10) and Jämtland
+Härjedalen (2026-12-08). Code left 21 of their 27 decisions and motion answers `not_stated` (78 %,
+pilot 14 of 147, 10 %), read none of 19 reserving national parties and missed two votes. A fourth,
+Gotland (2026-12-09), gave no items at all, which a model pass over items cannot repair. None of these
+places has a profile yet, and the sample is small.
+
+| Of the 35 unread outcomes         | Haiku 5.5 | Sonnet 5.5 |
+| --------------------------------- | --------- | ---------- |
+| Right                             | 31        | 32         |
+| Left `not_stated`, rightly        | 4         | 3          |
+| Wrong                             | 0         | 0          |
+| Missed (`not_stated`, but stated) | 0         | 0          |
+| Quotes given that are verbatim    | 31 of 31  | 31 of 31   |
+
+This is an easy sample: 23 of the 35 are plain approvals (26 where `approved` is one of two accepted
+answers), one a rejection and one a referral. Zero errors here does not show a zero error rate.
+
+**Against the code reading** (Haiku; Sonnet did not read these items):
+
+- Outcome, 139 items code had read: 130 agree. The 9 others are model errors: 8 withdrawn motions
+  given as `other` and one write-off of old motions given as `approved`.
+- Reservations: pilot 128 of the 132 parties code read, none added (one item's four parties missed).
+  Unseen: all 19 national parties, where code read none; local parties were masked with the names
+  (they were in no profile), so they are not measured.
+- Votes: the one pilot vote in these kinds matches (elections are left out, so the pilot's other
+  votes are not in the sample). Unseen: two budget votes code missed are right; one Jämtland vote
+  matches, and on § 167 the model read the text's 26 and 29 against the appendix's 29 and 26.
+- Method: the model said `no_vote` on 54 items code left `not_stated`, and for 8 of them the text has
+  no finding at all. Do not take the method from a model without a check in code.
+
+**Price** (the Agent SDK's estimate from its token counts, which includes the SDK's own overhead;
+0.49 USD for the whole run, on the login, nothing billed): 0.0007 USD an item with Haiku, 0.010 with
+Sonnet. Assuming 2 meetings a month, 7 unread items a meeting at a new place and 12 decisions and
+motion answers a meeting in all:
+
+| USD a month          | Haiku, one place | Haiku, 26 places | Sonnet, one place | Sonnet, 26 places |
+| -------------------- | ---------------- | ---------------- | ----------------- | ----------------- |
+| Unread outcomes only | 0.01             | 0.26             | 0.15              | 3.80              |
+| All of both kinds    | 0.02             | 0.44             | 0.25              | 6.50              |
+
+A pipeline step would need, at the least: names stripped before the call (with the place's local
+parties kept), an answer accepted only with a verbatim quote, figures and parties checked against the
+text, and no method taken from the model alone.
 
 ## MeetingPlus
 
