@@ -10,6 +10,7 @@ import {
   MOTION_RESULT_LABELS,
   parseFilters,
   partyParam,
+  motionCount,
   searchRows,
   searchText,
   serializeFilters,
@@ -185,8 +186,8 @@ export default function MotionList({
             ? ''
             : 'Laddar motionerna…'
           : active
-            ? `${num(matched.length)} av ${num(total)} motioner`
-            : `${num(total)} motioner`}
+            ? `${num(matched.length)} av ${motionCount(total)}`
+            : motionCount(total)}
       </p>
       {failed && (
         <p role="alert" className="mt-2 text-sm">

@@ -112,7 +112,7 @@ const sourceLinks = decisions.map((d) => ({
   jsonLd={[
     breadcrumbLd(
       [
-        [`${decisionText.LIST_TITLE} ${decisionText.termYears(m.term)}`, termPagePath('beslut', m.term)],
+        [`${text.LIST_TITLE} ${decisionText.termYears(m.term)}`, termPagePath('motioner', m.term)],
         [full, `motion/${m.id}/`],
       ],
       Astro.site!,
@@ -120,8 +120,8 @@ const sourceLinks = decisions.map((d) => ({
   ]}
 >
   <article class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
-    <a href={`${base}${termPagePath('beslut', m.term)}`} class="text-sm text-muted-foreground hover:text-foreground">
-      &larr; {decisionText.LIST_TITLE} {decisionText.termYears(m.term)}
+    <a href={`${base}${termPagePath('motioner', m.term)}`} class="text-sm text-muted-foreground hover:text-foreground">
+      &larr; {text.LIST_TITLE} {decisionText.termYears(m.term)}
     </a>
 
     <div class="mt-5 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">

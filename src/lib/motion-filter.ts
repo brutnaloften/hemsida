@@ -50,6 +50,9 @@ export interface MotionRowData {
   text: string;
 }
 
+export const motionCount = (n: number) =>
+  `${n.toLocaleString('sv-SE')} ${n === 1 ? 'motion' : 'motioner'}`;
+
 /** Chosen list order; '' is the default (best match while searching, otherwise newest first). */
 export const MOTION_SORTS = ['senaste', 'aldst', 'loften'] as const;
 export type MotionSort = '' | (typeof MOTION_SORTS)[number];
@@ -117,8 +120,20 @@ export function searchText(row: MotionRowData): string {
 }
 
 /**
+ * Does the text hold the word? A number must not be cut out of a longer one: "276" is not in
+ * "2023/24:2761", and "2:1" is not in "12:10".
+ */
+function wordTest(word: string): (text: string) => boolean {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const before = /^\d/.test(word) ? '(?<!\\d)' : '';
+  const after = /\d$/.test(word) ? '(?!\\d)' : '';
+  const re = new RegExp(before + escaped + after);
+  return (text) => re.test(text);
+}
+
+/**
  * Rows matching the query and the filters. Every word of the query must be in the row, letter for
- * letter, as on the decision list. Without a chosen sort: rows with every word in the title first
+ * letter, as on the decision list, but a number only as a whole number. Without a chosen sort: rows with every word in the title first
  * when there is a query, otherwise row order (newest first).
  * `haystack` is `rows.map(searchText)`, passed in so the caller can memoise it.
  */
@@ -130,14 +145,15 @@ export function searchRows(
   // "Mot. 2023/24:2761" and "prop. 2023/24:28" are how the site writes the designations.
   const q = f.q.toLocaleLowerCase('sv').replace(/^\s*(mot|prop)\./, '');
   const words = q.split(/\s+/).filter(Boolean);
+  const tests = words.map(wordTest);
   const found = rows.filter(
-    (r, i) => words.every((w) => haystack[i]!.includes(w)) && matchesFilters(r, f),
+    (r, i) => tests.every((has) => has(haystack[i]!)) && matchesFilters(r, f),
   );
   if (f.sort) return found.sort(compare[f.sort]);
   if (words.length === 0) return found;
   const rank = (r: MotionRowData) => {
     const title = `${r.title} ${r.formal ?? ''}`.toLocaleLowerCase('sv');
-    return words.every((w) => title.includes(w)) ? 0 : 1;
+    return tests.every((has) => has(title)) ? 0 : 1;
   };
   return found.sort((a, b) => rank(a) - rank(b));
 }

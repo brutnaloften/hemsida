@@ -10,9 +10,19 @@ import {
   mainPoint,
   ownVotes,
 } from '@/lib/decision-page';
-import { PROPOSAL_KIND_LABELS } from '@/lib/decision-text';
+import { countWord, PROPOSAL_KIND_LABELS } from '@/lib/decision-text';
+import {
+  answerSentence,
+  byReport,
+  commonAnswer,
+  groupYrkanden,
+  motionHeading,
+  type DecisionsByReport,
+  type YrkandeGroup,
+} from '@/lib/motion-page';
 import type { TimelineStep } from '@/lib/promise-page';
 import type { Decision, DecisionPoint } from '@/schema/decision';
+import type { Motion } from '@/schema/motion';
 import type { PARTIES, RiksdagEvidence, VoteValue } from '@/schema/promise';
 
 type Party = (typeof PARTIES)[number];
@@ -264,4 +274,56 @@ export function trailParts(t: TrailDocument, d: Decision): { term: string; value
   if (t.kind === 'bet') return { term: 'Betänkande', value };
   const kind = d.proposals.find((p) => p.dok_id === t.dokId)?.kind ?? 'proposition';
   return { term: PROPOSAL_KIND_LABELS[kind], value };
+}
+
+export interface MotionIndex {
+  /** A motion's dok_id to the motion, for those that have a page. */
+  byDocument: ReadonlyMap<string, Motion>;
+  reports: DecisionsByReport;
+}
+
+export function buildMotionIndex(
+  motions: readonly Motion[],
+  decisions: readonly Decision[],
+): MotionIndex {
+  return {
+    byDocument: new Map(motions.map((m) => [m.dok_id, m])),
+    reports: byReport(decisions),
+  };
+}
+
+export interface MotionCardData {
+  motion: Motion;
+  heading: ReturnType<typeof motionHeading>;
+  /** What the Riksdag does with the yrkanden, as a sentence. */
+  answer: string;
+  /** How many yrkanden there are, when the answer does not say it. */
+  countNote: string | undefined;
+  /**
+   * Only when every yrkande has the same answer and points, so the vote is about all of them: the
+   * card never picks one yrkande of several.
+   */
+  votes: YrkandeGroup | undefined;
+}
+
+/** A `mot` entry as a card; undefined for other documents and for a motion without a page. */
+export function motionCard(
+  e: RiksdagEvidence,
+  index: MotionIndex,
+  today?: string,
+): MotionCardData | undefined {
+  const motion = e.kind === 'mot' ? index.byDocument.get(e.dok_id) : undefined;
+  if (!motion) return undefined;
+  const groups = groupYrkanden(motion, index.reports, today);
+  const n = motion.yrkanden.length;
+  return {
+    motion,
+    heading: motionHeading(motion),
+    answer: `${answerSentence(motion, index.reports, today)}.`,
+    countNote:
+      commonAnswer(motion, index.reports, today) === null
+        ? `Motionen har ${countWord(n, true)} yrkanden.`
+        : undefined,
+    votes: groups.length === 1 && groups[0]!.votes.length > 0 ? groups[0] : undefined,
+  };
 }
