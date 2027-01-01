@@ -584,6 +584,16 @@
   color: var(--highlight-foreground);
 }
 
+/* The item of a meeting page that was linked to. The margin keeps it below the fixed header. */
+.local-item {
+  scroll-margin-top: 5rem;
+}
+.local-item:target .item-title {
+  background-color: var(--highlight);
+  color: var(--highlight-foreground);
+  box-decoration-break: clone;
+}
+
 /* Mid-tone fills for the verdict bar, shared by both themes so adjacent segments stay distinct
    (the badge backgrounds are near-black in dark mode and pale in light mode). */
 :root {

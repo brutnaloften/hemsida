@@ -1,0 +1,12 @@
+---
+import MeetingPage from '@/components/pages/MeetingPage.astro';
+import { meetingPaths } from '@/lib/place-static-paths';
+
+export const getStaticPaths = () => meetingPaths('region');
+---
+
+<MeetingPage
+  place={Astro.props.place}
+  meeting={Astro.props.meeting}
+  hasList={Astro.props.hasList}
+/>

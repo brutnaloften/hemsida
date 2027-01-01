@@ -1,0 +1,83 @@
+---
+/**
+ * One council meeting (docs/design/level-tabs.md, section 5): every decision with its paragraph as
+ * an anchor, then the motions handed in, and the minutes.
+ */
+import ExtLink from '@/components/decision/ExtLink.astro';
+import LocalDecisionRow from '@/components/local/LocalDecisionRow.astro';
+import PlaceBar from '@/components/PlaceBar.astro';
+import Layout from '@/layouts/Layout.astro';
+import {
+  meetingDescription,
+  meetingHeading,
+  meetingTitle,
+  meetingView,
+} from '@/lib/local-meeting-view';
+import { itemAnchor } from '@/lib/place-page';
+import type { LocalMeeting } from '@/schema/local-meeting';
+import type { Place } from '@/schema/place';
+
+interface Props {
+  place: Place;
+  meeting: LocalMeeting;
+  /** Whether the place has a list of the term's decisions, for the header link. */
+  hasList: boolean;
+}
+
+const { place, meeting, hasList } = Astro.props;
+const { decisions, filed } = meetingView(meeting);
+const governing = place.terms[meeting.term]?.governing?.parties;
+const documents = meeting.documents;
+---
+
+<Layout
+  title={`${meetingTitle(place, meeting)} – Brutna Löften`}
+  description={meetingDescription(place, meeting)}
+  period={{ kind: 'start', term: meeting.term }}
+  localSections={hasList ? ['beslut'] : []}
+>
+  <PlaceBar place={place} />
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">
+      {meetingHeading(place, meeting)}
+    </h1>
+    {
+      documents.map((d, i) => (
+        <p class="mt-3">
+          <ExtLink href={d.url}>
+            {documents.length > 1 ? `Läs protokollet, del ${i + 1}` : 'Läs protokollet'}
+          </ExtLink>
+        </p>
+      ))
+    }
+    {
+      decisions.length > 0 && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Beslut</h2>
+          <ul class="divide-y">
+            {decisions.map((d) => (
+              <LocalDecisionRow decision={d} parties={place.parties} governing={governing} anchor />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      filed.length > 0 && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Inlämnade motioner</h2>
+          <ul class="divide-y">
+            {filed.map((m) => (
+              <li id={itemAnchor(m.paragraph)} class="local-item space-y-1 py-6">
+                <h3 class="text-pretty break-words text-lg font-semibold leading-snug">
+                  <span class="item-title">{m.title}</span>
+                </h3>
+                <p class="text-sm text-muted-foreground">§ {m.paragraph}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Layout>

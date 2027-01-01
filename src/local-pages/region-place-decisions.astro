@@ -1,0 +1,12 @@
+---
+import LocalDecisionsPage from '@/components/pages/LocalDecisionsPage.astro';
+import { decisionPaths } from '@/lib/place-static-paths';
+
+export const getStaticPaths = () => decisionPaths('region');
+---
+
+<LocalDecisionsPage
+  place={Astro.props.place}
+  term={Astro.props.term}
+  decisions={Astro.props.decisions}
+/>
