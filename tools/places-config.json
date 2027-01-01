@@ -1,0 +1,141 @@
+{
+  "term": "2026-2030",
+  "goal": {
+    "region": [
+      "stockholm",
+      "uppsala",
+      "sormland",
+      "ostergotland",
+      "jonkopings-lan",
+      "kronoberg",
+      "kalmar-lan",
+      "gotland",
+      "blekinge",
+      "skane",
+      "halland",
+      "vastra-gotaland",
+      "varmland",
+      "orebro-lan",
+      "vastmanland",
+      "dalarna",
+      "gavleborg",
+      "vasternorrland",
+      "jamtland-harjedalen",
+      "vasterbotten",
+      "norrbotten"
+    ],
+    "kommun": [
+      "stockholm",
+      "goteborg",
+      "malmo",
+      "uppsala",
+      "linkoping",
+      "vasteras",
+      "orebro",
+      "helsingborg",
+      "jonkoping",
+      "norrkoping"
+    ]
+  },
+  "minutesUrls": {
+    "kommun-goteborg": "https://goteborg.se/wps/portal/start/kommun-och-politik/handlingar-och-protokoll/namndhandlingar/valj-namnd-och-ar",
+    "kommun-helsingborg": "https://diariet.helsingborg.se/",
+    "kommun-jonkoping": "https://www.jonkoping.se/kommun--politik/kommunens-organisation/kommunfullmaktige",
+    "kommun-linkoping": "https://ciceron-diariet.linkoping.se/",
+    "kommun-malmo": "https://motenmedborgarportal.malmo.se/committees/kommunfullmaktige",
+    "kommun-norrkoping": "https://diariet.norrkoping.se/",
+    "kommun-orebro": "https://www.orebro.se/kommun--politik/politik--beslut/kommunfullmaktige.html",
+    "kommun-stockholm": "https://meetingspublic.stockholm.se/committees/kommunfullmaktige",
+    "kommun-uppsala": "https://www.uppsala.se/kommun-och-politik/organisation/ledning/kommunfullmaktige/",
+    "kommun-vasteras": "https://www.vasteras.se/kommun-och-politik/moten-handlingar-och-protokoll/namndhandlingssok.html",
+    "region-blekinge": "https://opengov.360online.com/Meetings/REGIONBLEKINGE",
+    "region-dalarna": "https://www.regiondalarna.se/demokrati/handlingar-och-protokoll/",
+    "region-gavleborg": "https://moten.lg.se/committees/regionfullmaktige",
+    "region-gotland": "https://sammantraden.gotland.se/committees/regionfullmaktige",
+    "region-halland": "https://politik.regionhalland.se/committees/regionfullmaktige",
+    "region-jamtland-harjedalen": "https://forum.regionjh.se/committees/regionfullmaktige",
+    "region-jonkopings-lan": "https://www.rjl.se/Demokrati/handlingar-och-protokoll/regionfullmaktige2/",
+    "region-kalmar-lan": "https://regionkalmar.se/politik-och-demokrati/moten-och-handlingar/protokoll/",
+    "region-kronoberg": "https://www.regionkronoberg.se/politik-och-demokrati/protokoll/",
+    "region-norrbotten": "https://www.norrbotten.se/sv/demokrati-och-politik/regionfullmaktige/",
+    "region-orebro-lan": "https://politiskamoten.regionorebrolan.se/committees/regionfullmaktige",
+    "region-ostergotland": "https://www.regionostergotland.se/ro/politik-och-insyn/officiell-anslagstavla",
+    "region-skane": "https://www.skane.se/politik-och-demokrati/politik/politiska-organ/regionfullmaktige/",
+    "region-sormland": "https://opengov.360online.com/Meetings/LTSORMLAND",
+    "region-stockholm": "https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/",
+    "region-uppsala": "https://opengov.360online.com/Meetings/regionuppsala",
+    "region-varmland": "https://www.regionvarmland.se/regionvarmland/politik--demokrati/moteshandlingar-och-protokoll",
+    "region-vasterbotten": "https://meetingsplus.vll.se/committees/regionfullmaktige",
+    "region-vasternorrland": "https://www.rvn.se/sv/Politik-och-insyn/anslagstavla1/",
+    "region-vastmanland": "https://meetingsplus.regionvastmanland.se/committees/regionfullmaktige",
+    "region-vastra-gotaland": "https://opengov.360online.com/Meetings/vgregion/Boards/Details/212615"
+  },
+  "access": {
+    "region-skane": {
+      "status": "refused",
+      "host": "www.skane.se",
+      "checked": "2026-12-31"
+    },
+    "region-blekinge": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "region-sormland": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "region-uppsala": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "region-vastra-gotaland": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "kommun-botkyrka": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "kommun-kalmar": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "kommun-sundbyberg": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "kommun-varmdo": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    },
+    "kommun-upplands-bro": {
+      "status": "robots-disallowed",
+      "host": "opengov.360online.com",
+      "checked": "2026-12-31"
+    }
+  },
+  "pa": ["gotland", "hammaro", "lidingo", "orust", "tjorn", "varmdo", "ockero"],
+  "partyCodes": {},
+  "governing": {
+    "region-vastmanland": {
+      "parties": ["M", "KD", "L"],
+      "url": "https://regionvastmanland.se/nyheter/m-kd-och-l-med-sd-som-stod-klart-hur-regionen-kommer-styras-de-kommande-fyra-aren/",
+      "date": "2027-01-01",
+      "reason": "SKR lists SD as governing; the region says M, KD and L govern with SD as cooperation party"
+    },
+    "region-vasternorrland": {
+      "parties": ["S", "M", "KD"],
+      "url": "https://www.rvn.se/sv/Om-regionen/Aktuellt-i-Region-Vasternorrland/Nyheter/nytt-politiskt-styre-klart/",
+      "date": "2027-01-01",
+      "reason": "SKR has no answer for the region yet"
+    }
+  }
+}

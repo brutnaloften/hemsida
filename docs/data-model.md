@@ -696,6 +696,17 @@ Rules:
 - `terms["2026-2030"]` is `{ councilSize, seats, seatsSource, governing? }`: seats per party code adding up to the council size, and `governing` as `{ parties, minority, source }`. Each source has a `url` (never svt.se) and a `date`.
 - `access` (`{ status: "refused" | "robots-disallowed", host, checked }`) marks a place whose documents are not fetched.
 
+#### Building the records
+
+`node --experimental-strip-types tools/build-places.ts [--offline] [--dry-run] [--root <dir>]` writes all 310 files: 289 kommuner, 20 regions and Gotland. Run it by hand after an election or a change of government and review the diff; there is no scheduled job and no model. Responses are cached in `tools/out/places`, and a rerun with unchanged facts changes no file (a source keeps its date until the fact changes). It never deletes a file.
+
+- **Codes and names:** SCB (PxWebApi v2, metadata of TAB2590 and TAB1971). Official kommun names come from SKR where it has them, otherwise "<name>s kommun".
+- **Seats:** Valmyndigheten's final seat distribution for 2026 (`seatsSource`), which lists every local party; abbreviations from its file of participating parties. SCB's tables lump local parties together, so they are only a check: the tool prints `seat mismatch` lines if the two disagree.
+- **Governing parties:** SKR's public report "Styren i kommuner och regioner efter valet 2026" (`governing.source` is SKR's page that links it). SKR builds it from its own survey and Valmyndigheten. Its seat count and majority must match ours or the tool stops.
+- **Curated facts:** `tools/places-config.json` holds the places that get seats (all regions and the 10 biggest kommuner), their minutes links, the access marks, the places that take "på", and `governing` overrides. An override names the council's own page and why it is used: SKR lists no answer for the place, or counts a cooperation party that the council itself does not count as governing.
+
+Only the 31 places in the config have `parties` and `terms`.
+
 ### Meetings
 
 A meeting's date lies in its term, which starts when the councils take office (15 October) and ends on 14 October four years later.
