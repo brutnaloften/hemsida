@@ -48,14 +48,20 @@ const OUTCOMES: [Exclude<LocalOutcome, 'other' | 'not_stated'>, RegExp][] = [
   ['referred', /(?<!\p{L})(åter)?remitter\p{L}*|för (vidare )?beredning/u],
   [
     'approved',
-    /(?<!\p{L})(bifaller|bifalla|bifalls|bifallits|bifall|godkänner|godkänna|godkänns|antar|anta|antas|fastställer|fastställa|fastställs|beviljar|beviljas|entledigar|utser|väljer|förrättar|medger|medges|utses|uppdrar|ger)(?!\p{L})/u,
+    /(?<!\p{L})(bifaller|bifalla|bifalls|bifallits|bifall|godkänner|godkänna|godkänns|antar|anta|antas|fastställer|fastställa|fastställs|bifallen|beviljar|beviljas|entledigar|utser|väljer|förrättar|medger|medges|utses|uppdrar|ger)(?!\p{L})/u,
   ],
 ];
 
 const NOTED = /\b(noter(ar|as)|lägg(er|s)? (den |det |dem )?till handlingarna)\b/;
 
-/** The outcome the decision's own words give. */
-export function itemOutcome(parts: readonly Section[]): LocalOutcome {
+const NEGATION = /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig)(?!\p{L})/u;
+
+/** What is approved or rejected is a motion itself, not someone's proposal about it. */
+const ON_THE_MOTION =
+  /(avslå\p{L}*|bifall\p{L}*)\s+(?:(?!förslag|yrkande)[^.]){0,150}?motion|motion(?:(?!förslag|yrkande)[^.]){0,150}?(avslås|bifalls|bifallen|avslagen)/u;
+
+/** The outcome the decision's own words give; `other` whenever they could mean something else. */
+export function itemOutcome(parts: readonly Section[], kind?: LocalItemKind): LocalOutcome {
   const decision = parts.filter((p) => p.heading === 'Beslut').map((p) => p.text);
   const body = parts.map((p) => p.text).join('\n');
   // Without a "Beslut" heading, only a sentence in which the council itself acts counts.
@@ -81,10 +87,21 @@ export function itemOutcome(parts: readonly Section[]): LocalOutcome {
     }
     return 'other';
   }
-  if (found.has('answered')) return 'answered';
+  // "beviljar inte ansvarsfrihet" is not an approval.
+  const negated = sentences(text).some(
+    (s) => NEGATION.test(s) && OUTCOMES.some(([, p]) => p.test(s)),
+  );
   // Points that went different ways have no single outcome.
-  if (found.has('approved') && found.has('rejected')) return 'other';
-  return found.size === 1 ? [...found][0]! : 'other';
+  if (negated || found.size > 1) return 'other';
+  const [outcome] = [...found] as [LocalOutcome];
+  if (outcome === 'approved' || outcome === 'rejected') {
+    // Rejecting a referral or an amendment does not say what became of the item.
+    if (outcome === 'rejected' && /(avslå\p{L}*)\s[^.]{0,80}?(yrkande|återremiss)/u.test(text)) {
+      return 'other';
+    }
+    if (kind === 'motion_answer' && !ON_THE_MOTION.test(text)) return 'other';
+  }
+  return outcome;
 }
 
 const VOTE_HELD =
@@ -101,14 +118,27 @@ export function itemMethod(text: string, figures: number): 'vote' | 'no_vote' | 
 const RESERVING =
   /reserver(ar|ade) sig|(anmäler|inkommit med|lämnar) [^.]*reservation|reservation(en)? (mot|till förmån)/i;
 
+/** A second actor's statement of another kind, after "och". */
+const OTHER_STATEMENT =
+  /,?\s+(?:och|samt|medan|men)\s+(?=(?:\S+\s+){0,5}?(?:anmäler|lämnar)\s+(?:ett\s+)?(?:\p{L}+\s+)?(?:särskil|protokollsanteckn))/u;
+
+/** What is supported or opposed in a clause: its parties are not the ones reserving. */
+const OBJECTS = [
+  /till förmån för (?:(?!reserv)[^;])*/giu,
+  /(?:beslutet att|yrkande\p{L}*\s+(?:från|av)|förslag\p{L}*\s+(?:från|av))\s(?:(?!reserv)[^;])*/giu,
+  /(?<!\p{L})mot\s+(?!beslutet|\p{L}+fullmäktiges)(?:(?!reserv)[^;])*?(?:förslag(et)?|yrkande(t|n)?)(?!\p{L})/giu,
+];
+
 /**
  * Parties that reserved themselves. Read under a reservation heading, or else from sentences in the
- * present tense, never from the list of documents behind the item.
+ * present tense, never from the list of documents behind the item. A clause that cannot be told
+ * from another kind of statement gives none and is reported.
  */
 export function itemReservations(
   parts: readonly Section[],
   profile: MinutesProfile,
-): { parties: string[]; unread: boolean } {
+  paragraph?: string,
+): { parties: string[]; unread: boolean; unclear: boolean } {
   const headed = parts.filter((p) =>
     /^Reservation(er)?( och särskilda yttranden)?$/.test(p.heading),
   );
@@ -120,19 +150,24 @@ export function itemReservations(
         .filter((s) => RESERVING.test(s) && !/nämnd|styrelsen\b/i.test(s));
   const parties = new Set<string>();
   let reserving = false;
-  for (const sentence of source) {
-    // The party whose proposal is supported is not thereby the one reserving.
-    const who = sentence.replace(
-      /till förmån för .*?(förslag(et)?|yrkande(t|n)?)(?!\p{L})/giu,
-      ' ',
-    );
-    if (!RESERVING.test(sentence)) continue;
+  let unclear = false;
+  for (const clause of source.flatMap((s) => s.split(OTHER_STATEMENT))) {
+    if (!RESERVING.test(clause)) continue;
+    const about = /§\s*(\d+)/.exec(clause)?.[1];
+    if (
+      /särskil\p{L}* yttrande|protokollsanteckning/iu.test(clause) ||
+      (paragraph !== undefined && about !== undefined && about !== paragraph)
+    ) {
+      unclear = true;
+      continue;
+    }
     reserving = true;
+    const who = OBJECTS.reduce((text, object) => text.replace(object, ' '), clause);
     for (const m of who.matchAll(/\(([^()]{1,45})\)/g)) {
       const code = partyCode(m[1]!, profile);
       if (code && code !== 'other') parties.add(code);
     }
     for (const code of partiesNamed(who, profile)) parties.add(code);
   }
-  return { parties: [...parties].sort(), unread: reserving && parties.size === 0 };
+  return { parties: [...parties].sort(), unread: reserving && parties.size === 0, unclear };
 }

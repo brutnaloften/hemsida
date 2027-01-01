@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { localItemSchema } from '../../schema.ts';
+import { localItemSchema, type LocalItem } from '../../schema.ts';
 import { itemOutcome, itemReservations } from './classify.ts';
 import { safeMeaning, safeTitle, namesIn } from './names.ts';
 import { parseMinutes } from './parse.ts';
@@ -179,12 +179,13 @@ Beslut
     const profile = minutesProfile('x');
     expect(safeMeaning('Anna Andersson förslag', profile)).toBeNull();
     expect(safeMeaning('Moderaternas förslag', profile)).toBe('Moderaternas förslag');
-    const none = namesIn('');
-    expect(safeTitle('Fyllnadsval efter Nils Testsson', 'election', none)).toBe('Valärende');
-    expect(safeTitle('Medborgarförslag från Nils Testsson om bänkar', 'decision', none)).toBe(
-      'Medborgarförslag om bänkar',
+    const title = (raw: string, kind: LocalItem['kind']) =>
+      safeTitle(raw, kind, namesIn(''), profile).title;
+    expect(title('Fyllnadsval efter Nils Testsson', 'election')).toBe('Valärende');
+    expect(title('Medborgarförslag från Nils Testsson om bänkar', 'decision')).toBe(
+      'Medborgarförslag från …',
     );
-    expect(safeTitle('Interpellation från A B (V) till C D (S)', 'interpellation', none)).toBe(
+    expect(title('Interpellation från A B (V) till C D (S)', 'interpellation')).toBe(
       'Interpellation',
     );
   });

@@ -17,20 +17,41 @@ export interface MinutesProfile {
   voteLists: readonly VoteListFormat[];
   /** Local parties and other spellings, as the minutes write them, to party codes. */
   parties: Readonly<Record<string, string>>;
+  /**
+   * Capitalised words a title may keep (with or without a genitive s): the place's own names. Every
+   * other capitalised word could be a person's, and the title is cut before it.
+   */
+  titleWords: readonly string[];
 }
 
 const DEFAULT: MinutesProfile = {
   diarienummer: /\b[A-ZÅÄÖ]{1,6}[- ]?\d{4}[-/]\d{1,5}\b/,
   voteLists: ['named'],
   parties: {},
+  titleWords: [],
 };
 
 const PROFILES: Record<string, Partial<MinutesProfile>> = {
-  'kommun/malmo': { diarienummer: /\bSTK-\d{4}-\d+\b/ },
+  'kommun/malmo': {
+    diarienummer: /\bSTK-\d{4}-\d+\b/,
+    titleWords: ['Malmö', 'Malmöbor', 'Nyhamnen'],
+  },
   // No vote appendix seen in the term's minutes: reservations only.
-  'kommun/stockholm': { diarienummer: /\bKS \d{4}\/\d+\b/, voteLists: [] },
-  'region/vastmanland': { diarienummer: /\b[A-ZÅÄÖ]{2,4}\d{6}\b/, voteLists: ['grouped'] },
-  'region/halland': { diarienummer: /\bRS\d{6}\b/, voteLists: ['columns'] },
+  'kommun/stockholm': {
+    diarienummer: /\bKS \d{4}\/\d+\b/,
+    voteLists: [],
+    titleWords: ['Stockholm'],
+  },
+  'region/vastmanland': {
+    diarienummer: /\b[A-ZÅÄÖ]{2,4}\d{6}\b/,
+    voteLists: ['grouped'],
+    titleWords: ['Västmanland', 'Västerås'],
+  },
+  'region/halland': {
+    diarienummer: /\bRS\d{6}\b/,
+    voteLists: ['columns'],
+    titleWords: ['Halland', 'Vårdval'],
+  },
 };
 
 /** The profile of `level/slug`; the defaults for a place without one. */

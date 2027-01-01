@@ -1,8 +1,9 @@
 /** Vote appendices (who voted what, summed by party) and the totals the items state. */
 import type { LocalVote, LocalVoteRow } from '../../schema.ts';
 import { safeMeaning } from './names.ts';
-import { partyCode, partyMarks, squash } from './parties.ts';
+import { hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
+import { sentences, type Section } from './text.ts';
 import type { ParseWarning } from './types.ts';
 
 type Answer = 0 | 1 | 2 | 3;
@@ -14,6 +15,8 @@ export interface VoteList {
   line: number;
   /** One entry per member: the party as written, and the answer. Names are not kept. */
   rows: { party: string; answer: Answer }[];
+  /** A mark could not be tied to one member: the rows are not used. */
+  unclear?: boolean;
   /** The result the list itself states: yes, no, abstain, absent. */
   stated?: Figures;
 }
@@ -25,12 +28,29 @@ const ANSWERS: Record<string, Answer> = { ja: 0, nej: 1, avstår: 2, avst: 2, fr
 const LIST_START = /^\s*Voteringslista:?\s*§\s*(\d+[a-z]?)/;
 const RESULT = /^\s*Resultat\s+(\d+)\s+(\d+)(?:\s+(\d+))?(?:\s+(\d+))?\s*$/;
 
-const resultFigures = (m: RegExpExecArray): Figures => [
-  Number(m[1]),
-  Number(m[2]),
-  m[3] === undefined ? null : Number(m[3]),
-  m[4] === undefined ? null : Number(m[4]),
-];
+const columnAnswers = (header: string) =>
+  [...header.matchAll(/(?<!\p{L})(Ja|Nej|Avstår|Avst|Frånv\p{L}*)/gu)].map((m) => ({
+    at: m.index,
+    answer: m[1]!.startsWith('Frånv') ? 3 : ANSWERS[m[1]!.toLowerCase()]!,
+  }));
+
+/**
+ * A result line's figures by the header's columns. Undefined when they cannot be told apart: fewer
+ * or more figures than columns, or a third figure without a header.
+ */
+function resultFigures(m: RegExpExecArray, header: string): Figures | undefined {
+  const values = m
+    .slice(1)
+    .filter((v) => v !== undefined)
+    .map(Number);
+  const answers = header ? columnAnswers(header).map((c) => c.answer) : [0, 1];
+  if (values.length !== answers.length || !answers.includes(0) || !answers.includes(1)) return;
+  const of = (answer: number) => {
+    const at = answers.indexOf(answer as Answer);
+    return at < 0 ? null : values[at]!;
+  };
+  return [of(0)!, of(1)!, of(2), of(3)];
+}
 
 /** "Name (P), Ledamot Ja", one per line with wrapping or several in a line. */
 function namedRows(block: string): VoteList['rows'] {
@@ -46,19 +66,20 @@ function namedRows(block: string): VoteList['rows'] {
 
 const COLUMN_HEADER = /\bLedamot\b.*\bJa\b.*\bNej\b/;
 
-/** A table with an X per member: the column nearest the X is the answer. */
-function columnRows(lines: readonly string[]): VoteList['rows'] {
+/**
+ * A table with an X per member: the column nearest the X is the answer. A member's row without an X
+ * is closed when the next member starts; `unclear` when an X cannot be tied to one member.
+ */
+function columnRows(lines: readonly string[]): { rows: VoteList['rows']; unclear: boolean } {
   let columns: { at: number; answer: Answer }[] = [];
   let tolerance = 0;
   let buffer = '';
   let mark: number | undefined;
+  let unclear = false;
   const rows: VoteList['rows'] = [];
   for (const line of lines) {
     if (COLUMN_HEADER.test(line)) {
-      columns = [...line.matchAll(/(?<!\p{L})(Ja|Nej|Avstår|Avst|Frånv\p{L}*)/gu)].map((m) => ({
-        at: m.index,
-        answer: m[1]!.startsWith('Frånv') ? 3 : ANSWERS[m[1]!.toLowerCase()]!,
-      }));
+      columns = columnAnswers(line);
       const gaps = columns.slice(1).map((c, i) => c.at - columns[i]!.at);
       tolerance = Math.floor(Math.min(...gaps) * 0.6);
       buffer = '';
@@ -66,10 +87,15 @@ function columnRows(lines: readonly string[]): VoteList['rows'] {
       continue;
     }
     const x = /\sX\s*$/.exec(line);
+    const named = hasPartyMark(line);
+    // The member before had no X.
+    if (named && mark === undefined && hasPartyMark(buffer)) buffer = '';
+    // An X below a member who had none may be the next one's, whose name has wrapped.
+    if (x && !named && hasPartyMark(buffer)) unclear = true;
     if (x) mark = x.index + 1;
     buffer += ` ${x ? line.slice(0, x.index) : line}`;
     const party = partyMarks().exec(buffer);
-    // A wrapped name may put the X on either of its lines.
+    // A wrapped name may put the X on its first line.
     if (mark === undefined || !party) continue;
     const nearest = [...columns].sort((a, b) => Math.abs(a.at - mark!) - Math.abs(b.at - mark!))[0];
     // A row that fits no column is left out, and the sums then do not match the totals.
@@ -79,7 +105,7 @@ function columnRows(lines: readonly string[]): VoteList['rows'] {
     buffer = '';
     mark = undefined;
   }
-  return rows;
+  return { rows, unclear };
 }
 
 /** Lists that start at "Voteringslista: § n" and end at "Resultat a b c", one per vote. */
@@ -99,17 +125,18 @@ export function resultLists(lines: readonly string[], format: 'named' | 'columns
       return;
     }
     if (paragraph === undefined) return;
-    if (COLUMN_HEADER.test(line)) header = line;
+    if (COLUMN_HEADER.test(line) && !hasPartyMark(line)) header = line;
     const result = RESULT.exec(line);
     if (!result) {
       block.push(line);
       return;
     }
-    const rows =
+    const table =
       format === 'columns'
         ? columnRows(header && !block.includes(header) ? [header, ...block] : block)
-        : namedRows(block.join('\n'));
-    lists.push({ paragraph, line: start, rows, stated: resultFigures(result) });
+        : { rows: namedRows(block.join('\n')), unclear: false };
+    const stated = resultFigures(result, header);
+    lists.push({ paragraph, line: start, ...table, ...(stated ? { stated } : {}) });
     block = [];
     start = i;
   });
@@ -147,7 +174,15 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
         answer: Number(answer) as Answer,
       })),
     );
-    lists.push({ line: start, rows, ...(counts ? { stated: resultFigures(counts) } : {}) });
+    const stated = counts
+      ? ([
+          Number(counts[1]),
+          Number(counts[2]),
+          Number(counts[3]),
+          counts[4] === undefined ? null : Number(counts[4]),
+        ] satisfies Figures)
+      : undefined;
+    lists.push({ line: start, rows, ...(stated ? { stated } : {}) });
   }
   return lists;
 }
@@ -211,22 +246,37 @@ const MEANINGS: { pattern: RegExp; pick: (m: RegExpExecArray) => [Side, string][
   },
 ];
 
-function meaningIn(text: string, profile: MinutesProfile): LocalVote['meaning'] {
-  const meaning: LocalVote['meaning'] = { yes: null, no: null };
+/** Every wording of each side in a text, and the one meaning if there is only one. */
+function meaningIn(text: string, profile: MinutesProfile) {
+  const wordings: Record<Side, Set<string>> = { yes: new Set(), no: new Set() };
   for (const { pattern, pick } of MEANINGS) {
     for (const match of text.matchAll(pattern)) {
-      for (const [key, raw] of pick(match)) meaning[key] ??= safeMeaning(raw, profile);
+      for (const [key, raw] of pick(match)) wordings[key].add(squash(raw));
     }
   }
-  return meaning;
+  const several = wordings.yes.size > 1 || wordings.no.size > 1;
+  const one = (set: Set<string>) =>
+    several || !set.size ? null : safeMeaning([...set][0]!, profile);
+  return { meaning: { yes: one(wordings.yes), no: one(wordings.no) }, several };
 }
 
-/** The votes an item's text reports, in order, each with the wording that preceded it. */
-export function statements(text: string, profile: MinutesProfile): Statement[] {
-  const flat = squash(text);
-  const found = STATEMENTS.flatMap((p) => [...flat.matchAll(p)])
+const figuresIn = (flat: string) =>
+  STATEMENTS.flatMap((p) => [...flat.matchAll(p)])
     .sort((a, b) => a.index - b.index)
     .filter((m, i, all) => i === 0 || m.index >= all[i - 1]!.index + all[i - 1]![0].length);
+
+/** A sentence that tells what another body did. */
+const ELSEWHERE =
+  /(styrelsen|nämnden|utskottet|beredningen)\p{L}*\s+(har\s+)?(tidigare\s+)?(beslut(ade|at)|röstade)|(styrelsen|nämnden|utskottet|beredningen)s? (sammanträde|votering|omröstning)/iu;
+
+/** The votes one text reports, in order, each with the wording that preceded it. */
+export function statements(text: string, profile: MinutesProfile): Statement[] {
+  const flat = squash(
+    sentences(text)
+      .filter((s) => !ELSEWHERE.test(s))
+      .join(' '),
+  );
+  const found = figuresIn(flat);
   return found.map((m, i) => {
     const previousEnd = i === 0 ? 0 : found[i - 1]!.index + found[i - 1]![0].length;
     const end = m.index + m[0].length;
@@ -238,9 +288,39 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
         countBefore(after, 'avst(?:år|od)'),
         countBefore(after, 'frånvarande'),
       ],
-      meaning: meaningIn(flat.slice(previousEnd, m.index), profile),
+      meaning: meaningIn(flat.slice(previousEnd, m.index), profile).meaning,
     };
   });
+}
+
+/**
+ * The votes of one item, from its voting sections. The same figures under two headings are one
+ * vote restated. `undescribed`: more votes are worded than have figures.
+ */
+export function itemStatements(
+  parts: readonly Section[],
+  profile: MinutesProfile,
+): { votes: Statement[]; repeated: boolean; undescribed: boolean } {
+  const read = parts.flatMap((p) =>
+    statements(p.text, profile).map((s) => ({ heading: p.heading, s })),
+  );
+  const key = (s: Statement) => `${s.totals[0]}-${s.totals[1]}`;
+  // Per figures, the heading that states them most often.
+  const keep = new Map<string, string>();
+  const times = (k: string, heading: string) =>
+    read.filter((r) => r.heading === heading && key(r.s) === k).length;
+  for (const { heading, s } of read) {
+    const best = keep.get(key(s));
+    const better =
+      best === undefined ||
+      times(key(s), heading) > times(key(s), best) ||
+      (times(key(s), heading) === times(key(s), best) && s.meaning.yes !== null);
+    if (better) keep.set(key(s), heading);
+  }
+  const votes = read.filter((r) => keep.get(key(r.s)) === r.heading).map((r) => r.s);
+  const text = squash(parts.map((p) => p.text).join(' '));
+  const worded = text.match(/röstar\s+ja(?!\p{L})|(?<!\p{L})Ja för(?!\p{L})/giu)?.length ?? 0;
+  return { votes, repeated: votes.length < read.length, undescribed: worded > votes.length };
 }
 
 /** The list summed by party, or undefined with the reason when it does not add up. */
@@ -309,6 +389,10 @@ export function itemVotes(
   ): LocalVote => {
     const only: LocalVote = { detail: 'totals', meaning, totals: fallback };
     if (!list) return only;
+    if (list.unclear) {
+      warnings.push('vote_rows_unclear');
+      return { ...only, totals: totals ?? fallback };
+    }
     if (!totals) {
       warnings.push('vote_sum_mismatch');
       return only;

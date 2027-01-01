@@ -19,9 +19,8 @@ const PARTICLE = String.raw`(?:(?:af|von|van|de|da|der|el|al)\s+)`;
 const NAME = String.raw`${WORD}(?:\s+${PARTICLE}*${WORD}){0,4}`;
 const PARTY_MARK = partyMarks().source;
 
-/** Capitalised words that are not part of a person's name, for the checks below. */
-const NOT_A_NAME =
-  /^(Region|Regionen|Kommun|Kommunen|Stad|Staden|Län|Länet|Sverige|AB|Stiftelsen|Förbundet|Motion|Interpellation|Fråga|Ledamot|Ersättare)$/;
+/** Words that can stand before "(P)" without being a surname. */
+const NOT_A_SURNAME = /^(Region|Regionen|Kommun|Kommunen|Stad|Staden|Län|Länet|Ledamot|Ersättare)$/;
 
 export interface KnownNames {
   /** "Anna Andersson". */
@@ -38,7 +37,7 @@ export function namesIn(text: string): KnownNames {
   for (const match of squash(text).matchAll(pattern)) {
     const words = match[1]!.split(' ');
     const surname = words.at(-1)!;
-    if (NOT_A_NAME.test(surname)) continue;
+    if (NOT_A_SURNAME.test(surname)) continue;
     if (surname.length > 2) last.add(surname);
     if (words.length > 1) {
       // A title such as "Borgarrådet" may precede the name: keep the last two words too.
@@ -52,13 +51,46 @@ export function namesIn(text: string): KnownNames {
 const hasWord = (text: string, word: string) =>
   new RegExp(`(?<![\\p{L}])${escapeRegExp(word)}s?(?![\\p{L}])`, 'u').test(text);
 
-/** Two capitalised words in a row that are not at the start and not an organisation. */
-function looksLikeName(text: string): boolean {
-  const pattern = /(?<=\s)(\p{Lu}\p{Ll}+(?:-\p{Lu}\p{Ll}+)?)\s+(\p{Lu}\p{Ll}+)/gu;
-  return [...text.matchAll(pattern)].some(
-    (m) => !NOT_A_NAME.test(m[1]!) && !NOT_A_NAME.test(m[2]!),
-  );
-}
+/** Capitalised words any title may keep. Listed words only: never a pattern a surname could fit. */
+const ALLOWED = [
+  'Region',
+  'Regionen',
+  'Kommun',
+  'Sverige',
+  'Europa',
+  'Norra',
+  'Södra',
+  'Östra',
+  'Västra',
+  'EU',
+  'AB',
+  'HPV',
+  'OPF',
+  'KR',
+  'IT',
+  'LSS',
+  'VA',
+  'En',
+  'Ett',
+];
+
+/** Definite and compound endings of places and institutions that Swedish surnames do not have. */
+const PLACE_ENDING =
+  /(gatan|vägen|torget|parken|skolan|höjden|holmen|hamnen|kajen|staden|området|sjukhuset|sjukhusen|rätten|styrelsen|nämnden|fullmäktige)s?$/;
+
+/**
+ * A first word that is a noun of the kind titles start with. Listed words and long compounds only,
+ * so that a first name or a surname does not pass.
+ */
+const FIRST_WORD = new RegExp(
+  '^(' +
+    [
+      String.raw`\p{L}{4,}(ning|ningen|ningar|ering|eringen|else|elser|ande|anden|ende|ation|ationer|beslut|rapport|budget|reglemente|program|strategi|frågor|ärende|ärenden|förslag|skrivelser|bokslut|regler|valet|avtal)s?`,
+      'Svar|Frågestund|Reglemente|Utredning|Val|Valärenden?|Fyllnadsval|Upprop|Närvaro|Justering|Mötet|Mötets|Sammanträdet|Begäran|Ansökan|Inkomna|Besvarande|Utseende|Anmälan|Nyväckta|Bordlagda|Reviderat|Reviderad|Ekonomisk|Ny|Nya|Övriga|Gemensam|Förskola|Rekommendation|Överenskommelse|Uppdrag|Återrapport|Medborgarförslag|Motion|Interpellation|Entledigande|Ändring|Ansvar|Trafik|Beslut|Plan|Budget|Taxa|Policy|Fråga|Partistöd|Ärende|Avtackning|Utnämning|Gåva|Skrivelse|Avsägelse|Detaljplan|Vägledning|Delårsrapport|Revisionsrapport|Årsredovisning|Tillväxtkommissionen|Kommunstyrelsens|Kommunfullmäktiges|Regionfullmäktiges|Prisceremonier|Strategi|Avgift',
+    ].join('|') +
+    ')$',
+  'u',
+);
 
 const GENERIC: Record<LocalItemKind, string> = {
   decision: 'Ärende',
@@ -69,44 +101,70 @@ const GENERIC: Record<LocalItemKind, string> = {
   procedural: 'Ärende',
 };
 
-const TYPES = String.raw`(Svar på )?(Motion|Interpellation|Enkel fråga|Fråga|Medborgarförslag|Medborgarinitiativ|Initiativärende|Begäran|Ansökan|Skrivelse)(en)?`;
+const TYPES = String.raw`([Ss]var på )?([Mm]otion|[Ii]nterpellation|[Ee]nkel fråga|[Ff]råga|[Mm]edborgarförslag|[Mm]edborgarinitiativ|[Ii]nitiativärende)(en)?`;
 const CONNECTOR = String.raw`(om|angående|gällande|rörande|beträffande|kring|-|–|:)`;
 
-/** "Motion Anna Andersson (V) om X" and "Interpellation från A (M) till B (S) om X" lose the names. */
-function cutMover(title: string): { title: string; cut: boolean } {
+/** "Motion Anna Andersson (V) om X" and "Interpellation från A (M) till B (S) om X" lose the movers. */
+function cutMover(title: string): string {
   const head = new RegExp(`^${TYPES}`, 'u').exec(title);
-  if (!head) return { title, cut: false };
+  if (!head) return title;
   const rest = title.slice(head[0].length);
   const marks = [...rest.matchAll(partyMarks())];
-  const from = new RegExp(String.raw`^\s+(av|från|till)\s+(?=.*?\p{Lu})`, 'u').test(rest);
-  if (marks.length === 0 && !(from && looksLikeName(rest))) return { title, cut: false };
-  const after = marks.length ? marks.at(-1)!.index + marks.at(-1)![0].length : 0;
+  if (marks.length === 0) return title;
+  const after = marks.at(-1)!.index + marks.at(-1)![0].length;
   const connector = new RegExp(String.raw`(?<=\s)${CONNECTOR}(?=\s)`, 'u').exec(rest.slice(after));
-  if (!connector) {
-    // "Motion Anna A (S) En aktivare vardag": what follows the last party, if it is not a name.
-    const tail = rest.slice(after).trim();
-    const words = /^\p{Lu}[\p{Ll}]* \p{Ll}/u.test(tail) && !looksLikeName(` ${tail}`);
-    return { title: marks.length && words ? `${head[0]}: ${tail}` : head[0], cut: true };
-  }
+  if (!connector) return head[0];
   const subject = rest.slice(after + connector.index);
-  const separator = /^[-–:]/.test(subject) ? (subject.startsWith(':') ? '' : ' ') : ' ';
-  return { title: `${head[0]}${separator}${subject}`, cut: true };
+  return `${head[0]}${subject.startsWith(':') ? '' : ' '}${subject}`;
 }
 
-/** "regiondirektör Anna Andersson": a title or role followed by a first and a last name. */
-const AFTER_A_ROLE =
-  /(?:direktör|chef|ledamot|ledamoten|ordförande|revisor|ombud|ombudsman|medborgare|stipendiat|pristagare)\s+\p{Lu}\p{Ll}+\s+\p{Lu}\p{Ll}+/u;
+/** Whether a word with a capital in it is known not to be a person's name. */
+function explained(word: string, names: KnownNames, profile: MinutesProfile): boolean {
+  const bare = word.replace(/s$/, '');
+  if (names.last.has(word) || names.last.has(bare)) return false;
+  // A title noun is no name wherever it stands: "Återrapport - Utredning av …".
+  if (isPartyName(word, profile) || FIRST_WORD.test(word)) return true;
+  if ([word, bare].some((w) => ALLOWED.includes(w) || profile.titleWords.includes(w))) return true;
+  return /^\p{Lu}\p{Ll}{2,}/u.test(word) && PLACE_ENDING.test(word);
+}
 
-export function safeTitle(raw: string, kind: LocalItemKind, names: KnownNames): string {
-  const { title, cut } = cutMover(squash(raw));
-  const personal = kind === 'election' || kind === 'interpellation' || kind === 'motion_answer';
-  const named =
-    hasPartyMark(title) ||
-    AFTER_A_ROLE.test(title) ||
-    [...names.full].some((name) => hasWord(title, name)) ||
-    (personal && !cut && [...names.last].some((name) => hasWord(title, name))) ||
-    ((kind === 'election' || kind === 'procedural') && looksLikeName(title));
-  return !named && title ? title : GENERIC[kind];
+export interface SafeTitle {
+  title: string;
+  /** Something was left out because it could not be cleared of names. */
+  shortened: boolean;
+}
+
+/**
+ * Keeps only what is known to be free of names: every word with a capital after the first must be
+ * explained. A decision's title is cut before the first that is not; other kinds, whose titles
+ * carry movers and candidates, become generic.
+ */
+export function safeTitle(
+  raw: string,
+  kind: LocalItemKind,
+  names: KnownNames,
+  profile: MinutesProfile,
+): SafeTitle {
+  const title = cutMover(squash(raw));
+  const generic = { title: GENERIC[kind], shortened: title !== GENERIC[kind] };
+  const words = [...title.matchAll(/[\p{L}\p{N}'’]+/gu)];
+  const first = words[0]?.[0];
+  if (!first || !/\p{Ll}/u.test(title)) return generic;
+  if (names.last.has(first) || !(FIRST_WORD.test(first) || explained(first, names, profile))) {
+    return generic;
+  }
+  const unclear =
+    hasPartyMark(title) || [...names.full].some((name) => hasWord(title, name))
+      ? words[1]
+      : words.slice(1).find((w) => /\p{Lu}/u.test(w[0]) && !explained(w[0], names, profile));
+  if (!unclear) return { title, shortened: squash(raw) !== title };
+  if (kind !== 'decision' && kind !== 'procedural') return generic;
+  // "el-Hajs": the cut is before the whole word, not at its capital.
+  const at = title.slice(0, unclear.index).search(/\s\S*$/);
+  const kept = title.slice(0, Math.max(at, 0)).replace(/[\s,;:\-–(”"]+$/u, '');
+  return kept.split(' ').length < 2 || hasPartyMark(kept)
+    ? generic
+    : { title: `${kept} …`, shortened: true };
 }
 
 /**
@@ -121,6 +179,7 @@ export function safeMeaning(raw: string, profile: MinutesProfile): string | null
     })
     .replace(/[.,;:]+$/, '');
   if (!text || text.includes('\u0000') || text.length > 200) return null;
-  const capitalised = text.match(/(?<![\p{L}-])\p{Lu}[\p{L}-]*/gu) ?? [];
+  // Any word with a capital anywhere: "el-Hajs" counts.
+  const capitalised = (text.match(/[\p{L}-]+/gu) ?? []).filter((w) => /\p{Lu}/u.test(w));
   return capitalised.every((word) => isPartyName(word, profile)) ? text : null;
 }

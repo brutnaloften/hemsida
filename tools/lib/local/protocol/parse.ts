@@ -7,20 +7,28 @@ import { localItemSchema, type LocalItem } from '../../schema.ts';
 import { itemKind, itemMethod, itemOutcome, itemReservations } from './classify.ts';
 import { namesIn, safeTitle } from './names.ts';
 import type { MinutesProfile } from './profile.ts';
-import { documentLines, itemTitle, sections, splitItems } from './text.ts';
+import {
+  documentLines,
+  itemTitle,
+  sections,
+  splitItems,
+  votingSections,
+  withoutVoteLists,
+} from './text.ts';
 import type { MinutesText, ParseResult, ParseWarning } from './types.ts';
-import { groupedLists, itemVotes, resultLists, statements, type VoteList } from './votes.ts';
+import { groupedLists, itemStatements, itemVotes, resultLists, type VoteList } from './votes.ts';
 
 export type { MinutesText, ParseResult, ParseWarning } from './types.ts';
 
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
   const lines = documentLines(text.pages, profile.diarienummer);
-  const { items: blocks, missing } = splitItems(lines);
+  const { items: blocks, missing, appendix } = splitItems(lines);
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,
     code: 'missing_paragraph',
   }));
   if (blocks.length === 0) warnings.push({ code: 'no_items' });
+  if (appendix) warnings.push({ code: 'appendix_not_read' });
   const names = namesIn(text.pages.join('\n'));
 
   const lists: VoteList[] = [];
@@ -54,26 +62,32 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     if (!raw) warn('title_not_read');
     const kind = itemKind(raw);
     const parts = sections(block.lines);
-    const body = block.lines.join('\n');
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');
     const diarienummer = profile.diarienummer.exec(head)?.[0];
 
-    const own = lists.filter((l) => l.paragraph === paragraph);
     // An appendix printed inside the item is not part of what the item says.
-    const prose = body.split(/^\s*(?:Voteringsbilaga|Voteringslista.*)\s*$/m)[0]!;
-    const voted = itemVotes(statements(prose, profile), own, profile);
+    const council = votingSections(sections(withoutVoteLists(block.lines)));
+    const read = itemStatements(council, profile);
+    if (read.repeated) warn('vote_figures_repeated');
+    const own = lists.filter((l) => l.paragraph === paragraph);
+    const voted = itemVotes(read.votes, own, profile);
     voted.warnings.forEach(warn);
-    const method = itemMethod(prose, voted.votes.length);
-    if (method === 'vote' && voted.votes.length === 0) warn('vote_figures_not_read');
-    const reservations = itemReservations(parts, profile);
+    const method = itemMethod(council.map((p) => p.text).join('\n'), voted.votes.length);
+    if (read.undescribed || (method === 'vote' && voted.votes.length === 0)) {
+      warn('vote_figures_not_read');
+    }
+    const reservations = itemReservations(parts, profile, paragraph);
     if (reservations.unread) warn('reservation_without_party');
+    if (reservations.unclear) warn('reservation_unclear');
+    const named = raw ? safeTitle(raw, kind, names, profile) : undefined;
+    if (named?.shortened) warn('title_shortened');
 
     const parsed = localItemSchema.safeParse({
       paragraph,
-      title: raw ? safeTitle(raw, kind, names) : `§ ${paragraph}`,
+      title: named?.title ?? `§ ${paragraph}`,
       ...(diarienummer ? { diarienummer } : {}),
       kind,
-      outcome: itemOutcome(parts),
+      outcome: itemOutcome(parts, kind),
       method,
       votes: voted.votes,
       reservations: reservations.parties,

@@ -65,19 +65,26 @@ only. `parseMinutesPdf(path, minutesProfile('region/halland'))` runs `tools/extr
 (python3 with `tools/requirements-pdf.txt`), a second time with `--layout` where a vote table's column
 says how a member voted.
 
-- Items are split on the consecutive paragraph headings; page headers and footers are dropped.
+- Items are split on the consecutive paragraph headings; page headers and footers are dropped. The
+  last item ends where an appendix or a repeated number begins, so what is appended after it is not
+  read as that item's (`appendix_not_read` when it mentions a reservation).
 - What differs between places is a profile (`profile.ts`): the case number's shape, the vote appendix
-  format (`named`, `columns`, `grouped`) and local party names. The core has no branch per place.
-- Outcome, method and reservations come from fixed phrasings. What is not understood is `other` or
-  `not_stated`. A reservation is never a no vote, and the outcome is never derived from vote figures
-  (a minority can win a referral).
-- Vote figures come from the item's text or the appendix's result line. Where the members' answers do
-  not add up to them, the vote keeps the stated totals only (`vote_sum_mismatch`). This also happens
+  format (`named`, `columns`, `grouped`), local party names and `titleWords`. The core has no branch
+  per place.
+- When in doubt the output says less and a warning says why. A negated decision, points that went
+  different ways, or a motion where the council adopts someone else's proposal give `other`. The
+  outcome is never derived from vote figures (a minority can win a referral), and a reservation is
+  never a no vote.
+- Vote figures are read from the item's decision and voting sections and the appendix's result line,
+  never from the account of what another body did. Where the members' answers do not add up to them,
+  or a mark in a table cannot be tied to one member, the vote keeps totals only. This also happens
   when the minutes contradict themselves.
-- Member names are read to sum votes and to filter titles, and are in no output. A title that cannot
-  be cleared of names becomes generic ("Motion", "Valärende"), and a wording of yes or no with any
-  capitalised word besides a party becomes null. A person named in a decision's title with no party,
-  role or "från" beside the name would pass: check new places' titles.
+- Member names are read to sum votes and to filter titles, and are in no output. A title keeps a
+  capitalised word only if it is listed as safe (parties, `titleWords`, title nouns, definite place
+  endings). At the first other one, a decision's title is cut and marked "…", and other kinds become
+  generic ("Motion", "Valärende"). A wording of yes or no with any capital outside a party's name
+  becomes null. Add a place's own words to `titleWords` when its titles are cut (`title_shortened`),
+  never a word that could be a person's name.
 - The result counts `other` and `not_stated` outcomes and lists warnings by paragraph and code.
 
 ## Reachability

@@ -68,18 +68,73 @@ export interface ItemBlock {
 
 const HEADING = /^\s*§\s*(\d{1,4})(?:\s?([a-z])(?![\p{L}]))?(?:\s+(\p{Lu}.*))?\s*$/u;
 
+/** Headings that show a paragraph heading is followed by the item itself, not by a list of it. */
+const SUBSTANCE = [
+  'Ärendet',
+  'Ärendet i korthet',
+  'Sammanfattning',
+  'Förslag till beslut',
+  'Beslut',
+  'Beslutsunderlag',
+];
+
+/** Where a document's appendices begin. */
+const APPENDIX =
+  /^\s*(Bilaga(\s+\d+)?(\s+§.*)?|Reservationslista|Reservation|Voteringsbilaga|Voteringslista(:?\s*§.*)?|Närvarolista)\s*$/;
+
+interface Heading {
+  key: string;
+  n: number;
+  head: string;
+  start: number;
+  /** A section of the item follows before the next paragraph heading. */
+  substance: boolean;
+}
+
+/** From one occurrence of the first number, each next item's heading in document order. */
+function chainFrom(found: readonly Heading[], keys: readonly string[], first: Heading): Heading[] {
+  const chain = [first];
+  for (const key of keys.slice(1)) {
+    const after = found.filter((f) => f.key === key && f.start > chain.at(-1)!.start);
+    const earliest = after[0];
+    if (!earliest) continue;
+    // A heading without sections of its own may be a reference: take a later one with sections,
+    // but never one beyond the next item.
+    const next = keys[keys.indexOf(key) + 1];
+    const limit = found.find((f) => f.key === next && f.start > earliest.start)?.start ?? Infinity;
+    chain.push(after.find((f) => f.substance && f.start < limit) ?? earliest);
+  }
+  return chain;
+}
+
 /**
  * One block per agenda item. The paragraph numbers of a meeting are consecutive, so the agenda is
- * the longest such run; a table of contents repeats it, so each number's heading is the last one
- * before the next item's.
+ * the longest such run. A table of contents and appendices repeat numbers: the items are the chain
+ * with the most headings that are followed by sections, and the last one ends where an appendix or
+ * a repeated number begins.
  */
-export function splitItems(lines: readonly string[]): { items: ItemBlock[]; missing: string[] } {
-  const found: { n: number; suffix: string; head: string; start: number }[] = [];
+export function splitItems(lines: readonly string[]): {
+  items: ItemBlock[];
+  missing: string[];
+  /** Text after the last item that was left out mentions a reservation. */
+  appendix: boolean;
+} {
+  const found: Heading[] = [];
   lines.forEach((line, start) => {
     const match = HEADING.exec(line);
-    if (match) {
-      found.push({ n: Number(match[1]), suffix: match[2] ?? '', head: match[3] ?? '', start });
-    }
+    if (!match) return;
+    const n = Number(match[1]);
+    found.push({
+      key: `${n}${match[2] ?? ''}`,
+      n,
+      head: match[3] ?? '',
+      start,
+      substance: false,
+    });
+  });
+  found.forEach((f, i) => {
+    const end = found[i + 1]?.start ?? lines.length;
+    f.substance = lines.slice(f.start + 1, end).some((l) => SUBSTANCE.includes(squash(l)));
   });
   const numbers = [...new Set(found.map((f) => f.n))].sort((a, b) => a - b);
   let best: number[] = [];
@@ -89,31 +144,35 @@ export function splitItems(lines: readonly string[]): { items: ItemBlock[]; miss
     run = run.length && n - run.at(-1)! <= 3 ? [...run, n] : [n];
     if (run.length > best.length) best = run;
   }
-  const chosen: typeof found = [];
-  let before = lines.length;
-  for (const n of [...best].reverse()) {
-    const candidates = found.filter((f) => f.n === n && f.start < before);
-    const last = candidates.at(-1);
-    if (!last) continue;
-    // "§ 12 a" and "§ 12 b" share the number.
-    const group = [...new Set(candidates.map((c) => c.suffix))].map((suffix) =>
-      candidates.filter((c) => c.suffix === suffix).at(-1)!,
-    );
-    chosen.push(...group.sort((a, b) => b.start - a.start));
-    before = Math.min(...group.map((g) => g.start));
+  const keys = best.flatMap((n) => [...new Set(found.filter((f) => f.n === n).map((f) => f.key))]);
+  const score = (chain: Heading[]) => chain.filter((f) => f.substance).length * 1000 + chain.length;
+  let chosen: Heading[] = [];
+  for (const first of found.filter((f) => f.key === keys[0])) {
+    const chain = chainFrom(found, keys, first);
+    // On a tie the later one: a table of contents comes first.
+    if (score(chain) >= score(chosen)) chosen = chain;
   }
-  chosen.reverse();
-  const items = chosen.map((c, i) => ({
-    paragraph: `${c.n}${c.suffix}`,
-    head: c.head,
-    start: c.start,
-    lines: lines.slice(c.start + 1, chosen[i + 1]?.start ?? lines.length),
-  }));
+
+  let appendix = false;
+  const items = chosen.map((c, i) => {
+    let end = chosen[i + 1]?.start ?? lines.length;
+    if (i === chosen.length - 1) {
+      const stop = lines.findIndex(
+        (l, at) =>
+          at > c.start && (APPENDIX.test(l) || found.some((f) => f.start === at && f.n <= c.n)),
+      );
+      if (stop >= 0) {
+        appendix = lines.slice(stop).some((l) => /reserv/i.test(l));
+        end = stop;
+      }
+    }
+    return { paragraph: c.key, head: c.head, start: c.start, lines: lines.slice(c.start + 1, end) };
+  });
   const missing: string[] = [];
   for (let n = best[0] ?? 0; n <= (best.at(-1) ?? -1); n++) {
     if (!chosen.some((c) => c.n === n)) missing.push(String(n));
   }
-  return { items, missing };
+  return { items, missing, appendix };
 }
 
 /**
@@ -163,6 +222,36 @@ export function sections(lines: readonly string[]): Section[] {
   }
   return out.map((s) => ({ heading: s.heading, text: s.lines.join('\n') }));
 }
+
+/** The sections where the council's own handling is recorded; the others retell other bodies'. */
+const VOTING = [
+  'Beslut',
+  'Beslutsgång',
+  'Beslutsordning',
+  'Propositionsordning',
+  'Votering',
+  'Omröstning',
+];
+
+const LIST_HEADING = /^\s*(Voteringsbilaga|Voteringslista(:?\s*§.*)?)\s*$/;
+
+/**
+ * An item's lines without the vote appendices printed in it: each runs from its heading to its
+ * result line or the next section. Running text that only mentions a list is kept.
+ */
+export function withoutVoteLists(lines: readonly string[]): string[] {
+  let inside = false;
+  return lines.filter((line) => {
+    if (LIST_HEADING.test(line)) inside = true;
+    else if (inside && isHeading(line)) inside = false;
+    if (!inside) return true;
+    if (/^\s*Resultat(\s+\d+){2,4}\s*$/.test(line)) inside = false;
+    return false;
+  });
+}
+
+export const votingSections = (parts: readonly Section[]): Section[] =>
+  parts.filter((p) => VOTING.includes(p.heading));
 
 /** Swedish sentences of a text; "m.m." and case numbers do not end one. */
 export const sentences = (text: string) => squash(text).split(/(?<=[\p{Ll})]\.)\s+(?=\p{Lu})/u);
