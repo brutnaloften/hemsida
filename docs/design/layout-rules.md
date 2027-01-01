@@ -19,7 +19,11 @@ each kind of fact its own line or column.
 7. 4-8px within a group, 16-24px between groups.
 8. One link per destination. A whole row may be that one link.
 9. One vote display everywhere: `VoteSummary` in `src/components/ui/vote-summary.tsx`.
-10. A box about one thing with several documents lists them as a label grid (label left, value
+10. A status badge sits in the same place on every row at every width: in the fixed right column
+    from 640px, on its own line below it, never after a title or chips in a wrapping line
+    (`PromiseRow.tsx`, `decision/PromiseList.astro`; owner, 2027-01-01). Where there is no room for
+    a column, it always has its own line.
+11. A box about one thing with several documents lists them as a label grid (label left, value
     right), one per line, as in the decision card of a promise's timeline.
 
 Leave out what the reader does not need in a list: identifiers such as document numbers, and lines

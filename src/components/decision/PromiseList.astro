@@ -35,31 +35,35 @@ const roles = new Map(parties.map((p) => [p.party, p.role]));
       const list = ownVotes(promise.parties, vote, against);
       const agreed = list.every((v) => v.stance === list[0]?.stance);
       return (
-        <li class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border py-3">
-          <span class="flex gap-1">
-            {promise.parties.map((p) => (
-              <PartyChip party={p} role={roles.get(p)} size="inline" title={partyName(p)} />
-            ))}
-          </span>
-          <a
-            href={`${base}${promisePath(promise.id)}`}
-            class="min-w-0 flex-[1_1_14rem] font-medium underline underline-offset-2 [overflow-wrap:anywhere]"
-          >
-            {promise.title}
-          </a>
-          {list.length > 0 &&
-            (agreed ? (
-              <VoteBadge vote={list[0]!.stance} />
-            ) : (
-              <span class="flex flex-wrap gap-2">
-                {list.map((v) => (
-                  <span class="inline-flex items-center gap-1 text-xs font-medium">
-                    {v.party} <VoteBadge vote={v.stance} />
-                  </span>
-                ))}
-              </span>
-            ))}
-          <VerdictBadge verdict={promise.verdict.value} ended={isTermEnded({ id: promise.term }, terms)} />
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-2 border-t border-border py-3 sm:grid-cols-[minmax(0,1fr)_11rem]">
+          <div class="grid min-w-0 justify-items-start gap-2">
+            <a
+              href={`${base}${promisePath(promise.id)}`}
+              class="font-medium underline underline-offset-2 [overflow-wrap:anywhere]"
+            >
+              {promise.title}
+            </a>
+            <span class="flex flex-wrap gap-1">
+              {promise.parties.map((p) => (
+                <PartyChip party={p} role={roles.get(p)} size="inline" title={partyName(p)} />
+              ))}
+            </span>
+            {list.length > 0 &&
+              (agreed ? (
+                <VoteBadge vote={list[0]!.stance} />
+              ) : (
+                <span class="flex flex-wrap gap-2">
+                  {list.map((v) => (
+                    <span class="inline-flex items-center gap-1 text-xs font-medium">
+                      {v.party} <VoteBadge vote={v.stance} />
+                    </span>
+                  ))}
+                </span>
+              ))}
+          </div>
+          <div class="justify-self-start">
+            <VerdictBadge verdict={promise.verdict.value} ended={isTermEnded({ id: promise.term }, terms)} />
+          </div>
         </li>
       );
     })
