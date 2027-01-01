@@ -24,7 +24,7 @@ import {
   AGREEMENT_OUTCOMES,
   AGREEMENT_OUTCOME_PHRASES,
   VERDICTS,
-  VERDICT_LABELS,
+  verdictLabel,
 } from '@/schema/promise';
 import type { ROLES } from '@/schema/promise';
 import { promisePath } from '@/lib/timeline';
@@ -43,8 +43,10 @@ interface Props {
   areas: string[];
   /** The term's agreement, only when some promise has agreement evidence. */
   agreement?: { shortTitle?: string; title: string };
+  /** The term has ended (see `verdictLabel`). */
+  ended: boolean;
   /** Other terms with promises, so a text search can point to matches there. */
-  otherTerms: { id: string; href: string; dataUrl: string }[];
+  otherTerms: { id: string; href: string; dataUrl: string; ended: boolean }[];
 }
 
 const selectClass =
@@ -94,13 +96,14 @@ export default function LofterList({
   dataUrl,
   areas,
   agreement,
+  ended,
   otherTerms,
 }: Props) {
   const [allRows, setAllRows] = useState<LofterRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   const rows = allRows ?? initialRows;
   const fuzzy = useMemo(() => new uFuzzy({ intraMode: 1 }), []);
-  const haystack = useMemo(() => rows.map(searchText), [rows]);
+  const haystack = useMemo(() => rows.map((r) => searchText(r, ended)), [rows, ended]);
 
   useEffect(() => {
     fetch(dataUrl)
@@ -173,7 +176,12 @@ export default function LofterList({
     return otherTerms.flatMap((t) => {
       const r = otherRows[t.id];
       if (!r) return [];
-      const count = searchRows(fuzzy, r, r.map(searchText), effective).length;
+      const count = searchRows(
+        fuzzy,
+        r,
+        r.map((row) => searchText(row, t.ended)),
+        effective,
+      ).length;
       return count > 0 ? [{ ...t, count }] : [];
     });
   }, [searching, otherTerms, otherRows, fuzzy, effective]);
@@ -187,7 +195,7 @@ export default function LofterList({
     }));
   const verdictOptions = VERDICTS.filter((v) => v in counts.verdict).map((v) => ({
     value: v,
-    label: VERDICT_LABELS[v],
+    label: verdictLabel(v, ended),
     count: counts.verdict[v] ?? 0,
   }));
   const outcomeOptions = AGREEMENT_OUTCOMES.filter((o) => o in counts.outcome).map((o) => ({
@@ -327,6 +335,7 @@ export default function LofterList({
         <ul className="mt-2 divide-y">
           {visible.map((r) => (
             <PromiseRow
+              ended={ended}
               key={r.id}
               id={r.id}
               href={`${base}${promisePath(r.id)}`}

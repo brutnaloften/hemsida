@@ -8,7 +8,7 @@ import { VERDICTS as VERDICT_VALUES, agreementName } from '@/schema/promise';
 import type { PromiseRecord, VERDICTS } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import { manifestoOnly } from '@/lib/manifesto';
-import { expiredSplit, outcomeBreakdownText, verdictCounts } from '@/lib/party-stats';
+import { expiredSplit, outcomeBreakdownText, raisedCount, verdictCounts } from '@/lib/party-stats';
 import { ROLE_GROUP_LABELS, formatDate } from '@/lib/start-page';
 import { partyName, VERDICT_DESCRIPTIONS } from '@/lib/promise-labels';
 import { isTermEnded, partyRole, termParties, type Role, type TermInfo } from '@/lib/terms';
@@ -46,6 +46,8 @@ export interface AgreementSummary {
   points: number;
   counts: Counts;
   expired: ExpiredSplit;
+  /** `unassessed` points with a linked Riksdag document. */
+  unassessedRaised: number;
 }
 
 export interface PartyFacit {
@@ -57,6 +59,8 @@ export interface PartyFacit {
   total: number;
   counts: Counts;
   expired: ExpiredSplit;
+  /** `unassessed` promises with a linked Riksdag document. */
+  unassessedRaised: number;
   areas: { area: string; total: number; counts: Counts }[];
   maxAreaTotal: number;
   /** Agreements the party stands behind with points of its own. */
@@ -72,6 +76,9 @@ export interface TermFacit {
   groups: { role: Role | undefined; label: string; parties: PartyFacit[] }[];
   agreements: AgreementSummary[];
 }
+
+const unassessedRaised = (promises: readonly FacitPromise[]): number =>
+  raisedCount(promises.filter((p) => p.verdict.value === 'unassessed'));
 
 function agreementSummaries(
   term: Pick<Term, 'agreements'>,
@@ -94,6 +101,7 @@ function agreementSummaries(
         points: points.length,
         counts: verdictCounts(points),
         expired: expiredSplit(points),
+        unassessedRaised: unassessedRaised(points),
       },
     ];
   });
@@ -124,6 +132,7 @@ export function buildPartyFacit(
     total: own.length,
     counts: verdictCounts(own),
     expired: expiredSplit(own),
+    unassessedRaised: unassessedRaised(own),
     areas,
     maxAreaTotal: areas[0]?.total ?? 0,
     agreements: agreementSummaries(term, sources, promises, party),
@@ -179,6 +188,7 @@ export function outcomeGroups(
   counts: Counts,
   expired: ExpiredSplit,
   ended: boolean,
+  unassessedRaised = 0,
 ): OutcomeGroup[] {
   const row = (verdict: VerdictValue, extra: Omit<OutcomeRow, 'verdict' | 'n'> = {}) => ({
     verdict,
@@ -194,6 +204,14 @@ export function outcomeGroups(
         label: 'varav med riksdagsdokument som talar för löftet, men utan beslutad lag',
         n: expired.withDocuments,
       },
+      ...(expired.onlyAgainst > 0
+        ? [
+            {
+              label: 'varav med riksdagsdokument som bara motverkar löftet',
+              n: expired.onlyAgainst,
+            },
+          ]
+        : []),
       { label: 'varav utan kopplade riksdagsdokument', n: expired.withoutDocuments },
     ],
     subNote:
@@ -235,7 +253,10 @@ export function outcomeGroups(
       heading: 'Återstår',
       rows: [
         ...whenAny('unassessed', {
-          explanation: ended ? 'Löftet har inte bedömts ännu.' : VERDICT_DESCRIPTIONS.unassessed,
+          explanation:
+            ended || unassessedRaised > 0
+              ? 'Löftet har inte bedömts ännu.'
+              : VERDICT_DESCRIPTIONS.unassessed,
         }),
         ...whenAny('no_evidence'),
       ],
@@ -253,7 +274,7 @@ export function shareText(
     return `Vi har inte samlat in några vallöften från ${name} för mandatperioden ${f.term} ännu.`;
   const date = formatDate(f.dataDate);
   const count = `${f.total.toLocaleString('sv-SE')} ${f.total === 1 ? 'vallöfte' : 'vallöften'}`;
-  const breakdown = outcomeBreakdownText(f.counts);
+  const breakdown = outcomeBreakdownText(f.counts, f.ended);
   const rules = f.ended ? ' eller efter fasta regler' : '';
   const ai = `Bedömningarna är gjorda av en AI-modell${rules} och inte granskade av en människa.`;
   return f.ended
@@ -281,6 +302,7 @@ export function facitCsv(model: TermFacit): string {
     'expired_with_documents',
     'expired_without_documents',
     'data_date',
+    'expired_contrary_documents_only',
   ];
   const rows = model.groups.flatMap((g) =>
     g.parties.map((f) => [
@@ -292,6 +314,7 @@ export function facitCsv(model: TermFacit): string {
       f.expired.withDocuments,
       f.expired.withoutDocuments,
       f.dataDate,
+      f.expired.onlyAgainst,
     ]),
   );
   return [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';

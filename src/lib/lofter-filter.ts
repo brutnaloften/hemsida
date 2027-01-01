@@ -4,7 +4,7 @@
  * bedomning, overenskommelse (repeatable where several values are allowed), sortera.
  */
 import type uFuzzy from '@leeoniya/ufuzzy';
-import { AGREEMENT_OUTCOMES, PARTIES, VERDICTS, VERDICT_LABELS } from '@/schema/promise';
+import { AGREEMENT_OUTCOMES, PARTIES, VERDICTS, verdictLabel } from '@/schema/promise';
 import type { AgreementOutcome } from '@/schema/promise';
 import { partyName } from '@/lib/promise-labels';
 import { AREAS } from '@/schema/areas';
@@ -54,13 +54,13 @@ export interface LofterRow extends FilterableRow {
 }
 
 /** Text the fuzzy search runs over, composed in the browser so it is not sent twice. */
-export function searchText(row: LofterRow): string {
+export function searchText(row: LofterRow, ended: boolean): string {
   return [
     row.title,
     row.text,
     row.parties.map((c) => `${c} ${partyName(c)}`).join(' '),
     row.area,
-    VERDICT_LABELS[row.verdict],
+    verdictLabel(row.verdict, ended),
   ].join(' ');
 }
 

@@ -326,7 +326,7 @@ export const CONTROL_HEADING = 'Beslut och dokument att kontrollera mot';
 
 /** Said after a document in the trail that the promise does not cite. */
 export const notLinkedNote = (kind: 'prop' | 'bet' | 'sfs') =>
-  kind === 'bet' ? 'inte kopplat till löftet' : 'inte kopplad till löftet';
+  kind === 'bet' ? 'Inte kopplat till löftet' : 'Inte kopplad till löftet';
 
 const STANCE_PHRASES: Record<VoteValue, string> = {
   yes: 'röstar ja',
@@ -360,8 +360,8 @@ export function stanceLines(
 /** What the card says about a law's date: the evidence's date is the day it starts, or was issued. */
 export function lawDateNote(date: string, unset: boolean): string {
   return unset
-    ? `utfärdad ${longDate(date)}, datum för ikraftträdande inte bestämt`
-    : `börjar gälla ${longDate(date)}`;
+    ? `Utfärdad den ${longDate(date)}, datum för ikraftträdande inte bestämt`
+    : `Börjar gälla den ${longDate(date)}`;
 }
 
 /**

@@ -8,6 +8,8 @@ interface Props {
   title: string;
   area?: string;
   verdict: (typeof VERDICTS)[number];
+  /** The term has ended (see `verdictLabel`). */
+  ended: boolean;
   aiTag?: boolean;
   outcome?: AgreementOutcome;
   /** The agreement `outcome` refers to; without it no agreement outcome is shown. */
@@ -27,6 +29,7 @@ export function PromiseRow({
   title,
   area,
   verdict,
+  ended,
   aiTag,
   outcome,
   agreement,
@@ -53,7 +56,7 @@ export function PromiseRow({
       <div className="grid min-w-0 justify-items-start gap-1.5">
         <div className="flex items-center gap-2">
           <span id={`status-${id}`}>
-            <VerdictBadge verdict={verdict} />
+            <VerdictBadge verdict={verdict} ended={ended} />
           </span>
           {aiTag && <AiTag className="relative z-10" />}
         </div>

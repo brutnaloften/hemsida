@@ -48,6 +48,11 @@ describe('party-stats', () => {
     const doc = { kind: 'prop', relevance: 'partial' } as never;
     expect(raisedCount([{ verdict: { value: 'expired' }, evidence: [doc] }])).toBe(1);
     expect(raisedCount([{ verdict: { value: 'expired' }, evidence: [] }])).toBe(0);
+    const against = { kind: 'bet', relevance: 'contradicts' } as never;
+    expect(raisedCount([{ verdict: { value: 'expired' }, evidence: [against] }])).toBe(1);
+    expect(raisedCount([{ verdict: { value: 'unassessed' }, evidence: [doc] }])).toBe(1);
+    expect(raisedCount([{ verdict: { value: 'unassessed' }, evidence: [] }])).toBe(0);
+    expect(raisedCount([{ verdict: { value: 'not_assessable' }, evidence: [doc] }])).toBe(0);
   });
 });
 
@@ -95,57 +100,85 @@ describe('agreementOutcomeCounts', () => {
 });
 
 describe('verdict count texts', () => {
+  const running = { ended: false, raised: 0 };
   const c = (o: Record<string, number>) =>
     ({ ...verdictCounts([]), ...o }) as ReturnType<typeof verdictCounts>;
   it('leads with the outcome and the expiry sentence when the term is complete', () => {
     const counts = c({ expired: 3 });
     expect(isTermComplete(counts)).toBe(true);
-    expect(verdictSummaryText(3, counts)).toBe(
+    expect(verdictSummaryText(3, counts, running)).toBe(
       'Alla 3 löften har gåtts igenom. För 3 löften tog mandatperioden slut utan att de fick en avgörande bedömning.',
     );
-    expect(verdictAriaLabel(3, counts)).toBe('3 löften, alla genomgångna: 3 löpte ut');
+    expect(verdictAriaLabel(3, counts, false)).toBe('3 löften, alla genomgångna: 3 löpte ut');
   });
   it('lists outcomes in bar order for a complete term', () => {
     const counts = c({ fulfilled: 2, in_progress: 1, broken: 1, expired: 4 });
-    expect(verdictSummaryText(8, counts)).toBe(
+    expect(verdictSummaryText(8, counts, running)).toBe(
       'Alla 8 löften har gåtts igenom: 2 uppfyllda, 1 pågår, 1 brutet. För 4 löften tog mandatperioden slut utan att de fick en avgörande bedömning.',
     );
   });
   it('keeps the unjudged framing when unassessed promises remain', () => {
     const counts = c({ unassessed: 2 });
     expect(isTermComplete(counts)).toBe(false);
-    expect(verdictSummaryText(2, counts)).toBe(
+    expect(verdictSummaryText(2, counts, running)).toBe(
       'Inget av de 2 löftena har kommit upp i riksdagsarbetet ännu.',
     );
-    expect(verdictSummaryText(2, counts)).not.toContain('gåtts igenom');
-    expect(verdictAriaLabel(2, counts)).toBe('2 löften: 2 väntar');
+    expect(verdictSummaryText(2, counts, running)).not.toContain('gåtts igenom');
+    expect(verdictAriaLabel(2, counts, false)).toBe('2 löften: 2 väntar');
+  });
+  it('does not say a promise with a linked document has not come up', () => {
+    const raised = { ended: false, raised: 1 };
+    expect(verdictSummaryText(2, c({ unassessed: 2 }), raised)).toBe(
+      'Inget av de 2 löftena har bedömts ännu.',
+    );
+    expect(verdictSummaryText(1, c({ unassessed: 1 }), raised)).toBe(
+      'Löftet har inte bedömts ännu.',
+    );
+  });
+  it('speaks of an ended term in the past', () => {
+    const ended = { ended: true, raised: 0 };
+    expect(verdictSummaryText(2, c({ unassessed: 2 }), ended)).toBe(
+      'Inget av de 2 löftena kom upp i riksdagsarbetet.',
+    );
+    expect(verdictSummaryText(1, c({ unassessed: 1 }), ended)).toBe(
+      'Löftet kom inte upp i riksdagsarbetet.',
+    );
+    expect(verdictSummaryText(2, c({ unassessed: 2 }), { ended: true, raised: 1 })).toBe(
+      'Inget av de 2 löftena har bedömts.',
+    );
+    expect(verdictSummaryText(3, c({ fulfilled: 2, unassessed: 1 }), ended)).toBe(
+      'Läget för de 3 löftena: 2 uppfyllda. Av löftena har 1 inte bedömts.',
+    );
+    expect(verdictAriaLabel(2, c({ unassessed: 2 }), true)).toBe('2 löften: 2 inte bedömda');
   });
   it('writes partial progress and singular forms as full sentences', () => {
-    expect(verdictSummaryText(5, c({ fulfilled: 2, unassessed: 2, expired: 1 }))).toBe(
+    expect(verdictSummaryText(5, c({ fulfilled: 2, unassessed: 2, expired: 1 }), running)).toBe(
       'Läget för de 5 löftena: 2 uppfyllda. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Av löftena väntar 2 fortfarande.',
     );
-    expect(verdictSummaryText(1, c({ fulfilled: 1 }))).toBe('Löftet har gåtts igenom: 1 uppfyllt.');
-    expect(verdictSummaryText(1, c({ unassessed: 1 }))).toBe(
+    expect(verdictSummaryText(1, c({ fulfilled: 1 }), running)).toBe(
+      'Löftet har gåtts igenom: 1 uppfyllt.',
+    );
+    expect(verdictSummaryText(1, c({ unassessed: 1 }), running)).toBe(
       'Löftet har inte kommit upp i riksdagsarbetet ännu.',
     );
-    expect(verdictSummaryText(3, c({ expired: 1, unassessed: 2 }))).toBe(
+    expect(verdictSummaryText(3, c({ expired: 1, unassessed: 2 }), running)).toBe(
       'Det finns 3 löften. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Av löftena väntar 2 fortfarande.',
     );
   });
   it('mentions not assessable promises in summary and aria label', () => {
     const counts = c({ fulfilled: 1, not_assessable: 2 });
-    expect(verdictAriaLabel(3, counts)).toBe(
+    expect(verdictAriaLabel(3, counts, false)).toBe(
       '3 löften, alla genomgångna: 1 uppfyllt, 2 ej bedömbara',
     );
-    expect(verdictSummaryText(3, counts)).toBe(
+    expect(verdictSummaryText(3, counts, running)).toBe(
       'Alla 3 löften har gåtts igenom: 1 uppfyllt, 2 ej bedömbara.',
     );
   });
   it('uses singular and thousands separators', () => {
-    expect(outcomeBreakdownText(c({ fulfilled: 1, broken: 1, expired: 1 }))).toBe(
+    expect(outcomeBreakdownText(c({ fulfilled: 1, broken: 1, expired: 1 }), false)).toBe(
       '1 uppfyllt, 1 brutet, 1 löpte ut',
     );
-    expect(outcomeBreakdownText(c({ expired: 1234 }))).toBe(
+    expect(outcomeBreakdownText(c({ expired: 1234 }), false)).toBe(
       `${(1234).toLocaleString('sv-SE')} löpte ut`,
     );
   });
@@ -178,6 +211,6 @@ describe('expiredSplit', () => {
         q('fulfilled', [doc('sfs')]),
         q('in_progress', []),
       ]),
-    ).toEqual({ withDocuments: 2, withoutDocuments: 3 });
+    ).toEqual({ withDocuments: 2, onlyAgainst: 1, withoutDocuments: 2 });
   });
 });

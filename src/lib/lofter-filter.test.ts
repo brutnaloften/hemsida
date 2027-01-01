@@ -90,7 +90,7 @@ describe('searchText and countOptions', () => {
   };
 
   it('covers the hidden text, party name, area and verdict label', () => {
-    const s = searchText(row);
+    const s = searchText(row, false);
     for (const part of ['Bygg mer', 'järnväg', 'Kristdemokraterna', AREAS[0]]) {
       expect(s).toContain(part);
     }
@@ -116,10 +116,15 @@ describe('searchRows', () => {
   });
   const rows = [make('a', 'Sänk skatten', ['M']), make('b', 'Bygg järnväg', ['V'])];
   const run = (patch: Partial<typeof EMPTY_FILTERS>) =>
-    searchRows(new uFuzzy({ intraMode: 1 }), rows, rows.map(searchText), {
-      ...EMPTY_FILTERS,
-      ...patch,
-    }).map((r) => r.id);
+    searchRows(
+      new uFuzzy({ intraMode: 1 }),
+      rows,
+      rows.map((r) => searchText(r, false)),
+      {
+        ...EMPTY_FILTERS,
+        ...patch,
+      },
+    ).map((r) => r.id);
 
   it('keeps row order without a query', () => {
     expect(run({})).toEqual(['a', 'b']);
@@ -132,9 +137,12 @@ describe('searchRows', () => {
       { ...make('c', 'Åter', []), area: 'A', verdict: 'unassessed' },
     ];
     const sorted = (sort: LofterSort) =>
-      searchRows(new uFuzzy(), mixed, mixed.map(searchText), { ...EMPTY_FILTERS, sort }).map(
-        (r) => r.id,
-      );
+      searchRows(
+        new uFuzzy(),
+        mixed,
+        mixed.map((r) => searchText(r, false)),
+        { ...EMPTY_FILTERS, sort },
+      ).map((r) => r.id);
     // Swedish alphabet: Å, Ä, Ö.
     expect(sorted('titel')).toEqual(['c', 'b', 'a']);
     expect(sorted('omrade')).toEqual(['c', 'a', 'b']);

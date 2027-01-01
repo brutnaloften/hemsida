@@ -1,4 +1,4 @@
-import { type AgreementOutcome, type Evidence, type Source } from '@/schema/promise';
+import { verdictLabel, type AgreementOutcome, type Evidence, type Source } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import {
   agreementOutcomeCounts,
@@ -90,7 +90,10 @@ export function rolesPresent(rows: readonly PartierRow[]): Role[] {
 }
 
 /** Status text for the Partier table: the same outcome phrases and order as the bar and the Start cards. */
-export function partyStatusText(row: Pick<PartierRow, 'promiseCount' | 'verdicts'>): string {
+export function partyStatusText(
+  row: Pick<PartierRow, 'promiseCount' | 'verdicts'>,
+  ended: boolean,
+): string {
   if (row.promiseCount === 0) return 'Inga löften insamlade';
-  return outcomeBreakdownText(row.verdicts) || 'Väntar';
+  return outcomeBreakdownText(row.verdicts, ended) || verdictLabel('unassessed', ended);
 }

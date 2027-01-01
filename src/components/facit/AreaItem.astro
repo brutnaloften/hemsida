@@ -5,11 +5,12 @@ import type { PartyFacit } from '@/lib/facit';
 
 interface Props {
   area: PartyFacit['areas'][number];
+  ended: boolean;
   /** CSS width of the bar, proportional to the number of promises. */
   width: string;
   href?: string | undefined;
 }
-const { area: a, width, href } = Astro.props;
+const { area: a, ended, width, href } = Astro.props;
 ---
 
 <li>
@@ -30,5 +31,5 @@ const { area: a, width, href } = Astro.props;
   <div class="mt-1.5" style={`width:${width}`}>
     <VerdictBar counts={a.counts} total={a.total} decorative />
   </div>
-  <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts)}</p>
+  <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts, ended)}</p>
 </li>

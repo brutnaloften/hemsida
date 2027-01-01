@@ -7,6 +7,8 @@ interface Props {
   counts: PartyFacit['counts'];
   expired: PartyFacit['expired'];
   ended: boolean;
+  /** `unassessed` promises with a linked Riksdag document. */
+  unassessedRaised: number;
   total: number;
   caption: string;
   /** Agreement blocks: no share column and no explanations (they are already on the page). */
@@ -14,8 +16,8 @@ interface Props {
   /** Link for a verdict's count, to the list of those promises; counts of 0 are never linked. */
   countHref?: (verdict: OutcomeRow['verdict']) => string;
 }
-const { counts, expired, ended, total, caption, compact = false, countHref } = Astro.props;
-const groups = outcomeGroups(counts, expired, ended);
+const { counts, expired, ended, unassessedRaised, total, caption, compact = false, countHref } = Astro.props;
+const groups = outcomeGroups(counts, expired, ended, unassessedRaised);
 const showShare = !compact && shareOf(0, total) !== undefined;
 const cols = showShare ? 3 : 2;
 const num = (n: number) => n.toLocaleString('sv-SE');

@@ -7,6 +7,8 @@ import { partyName } from '@/lib/promise-labels';
 import { electionYear, promisedBeforeText } from '@/lib/promised-before';
 import { siteBase } from '@/lib/site-base';
 import { sourceLinks } from '@/lib/source-link';
+import { getTerms } from '@/lib/term-data';
+import { isTermEnded } from '@/lib/terms';
 import { promisePath } from '@/lib/timeline';
 
 interface Props {
@@ -20,6 +22,7 @@ interface Props {
 const { party, cited, analysis, sources } = Astro.props;
 const { lead, outcome } = promisedBeforeText(partyName(party), cited, VERDICT_LABELS);
 const base = siteBase();
+const terms = await getTerms();
 ---
 
 <aside class="mt-4 rounded border-2 border-analysis p-5" aria-labelledby="lovat-forut">
@@ -55,7 +58,7 @@ const base = siteBase();
                 <a href={`${base}${promisePath(p.id)}`} class="underline underline-offset-2">
                   {p.title}
                 </a>
-                <VerdictBadge verdict={p.verdict.value} />
+                <VerdictBadge verdict={p.verdict.value} ended={isTermEnded({ id: p.term }, terms)} />
               </p>
               {p.source.quote && (
                 <blockquote class="mt-2 border-l-4 border-analysis bg-muted/50 py-2 pl-4 pr-3 font-serif italic">

@@ -113,11 +113,12 @@ const listHref = (filter: Parameters<typeof partyListHref>[1]) =>
             <h2 id="utfall-rubrik" class={h2}>
               {f.ended ? 'Vad hände med vallöftena?' : 'Hur långt har vallöftena kommit?'}
             </h2>
-            <VerdictBar counts={f.counts} total={f.total} class="mt-4 h-4" />
+            <VerdictBar counts={f.counts} total={f.total} ended={f.ended} class="mt-4 h-4" />
             <OutcomeTable
               counts={f.counts}
               expired={f.expired}
               ended={f.ended}
+              unassessedRaised={f.unassessedRaised}
               total={f.total}
               caption={`${name}: vallöften per bedömning, ${term}`}
               countHref={(verdict) => listHref({ verdict })}
@@ -134,7 +135,7 @@ const listHref = (filter: Parameters<typeof partyListHref>[1]) =>
             <p class="mt-2 text-sm text-muted-foreground">
               Områden med flest löften först. Stapelns längd visar hur många löften området har.
             </p>
-            <AreaRows areas={f.areas} maxTotal={f.maxAreaTotal} areaHref={(area) => listHref({ area })} />
+            <AreaRows areas={f.areas} ended={f.ended} maxTotal={f.maxAreaTotal} areaHref={(area) => listHref({ area })} />
           </section>
 
           {f.agreements.map((a) => {
@@ -152,6 +153,7 @@ const listHref = (filter: Parameters<typeof partyListHref>[1]) =>
                   counts={a.counts}
                   expired={a.expired}
                   ended={f.ended}
+                  unassessedRaised={a.unassessedRaised}
                   total={a.points}
                   caption={`${name}: punkter i ${a.name} per bedömning`}
                   compact

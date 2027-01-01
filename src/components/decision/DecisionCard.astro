@@ -100,7 +100,7 @@ const documents = trail.map((t) => ({ ...trailParts(t, d), t, trailing: trailMar
               <span class="block text-muted-foreground">{text.lawDateNote(t.entry.date, t.entry.in_force_unset === true)}</span>
             )}
             {trailing === 'unlinked' && <span class="block text-muted-foreground">{text.notLinkedNote(t.kind)}</span>}
-            {trailing === 'partial' && <span class="block text-muted-foreground">delvis relevant</span>}
+            {trailing === 'partial' && <span class="block text-muted-foreground">Delvis relevant</span>}
             {trailing === 'contradicts' && (
               <span class="block">
                 <span class="evidence-against">Motverkar</span>
