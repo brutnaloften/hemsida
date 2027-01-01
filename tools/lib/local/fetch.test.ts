@@ -1,4 +1,6 @@
 import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer, type IncomingHttpHeaders, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -368,5 +370,164 @@ describe('sniffKind', () => {
     expect(kind('  <!doctype html><html>')).toBe('html');
     expect(kind('[{"a":1}]')).toBe('json');
     expect(kind('hello')).toBe('other');
+  });
+});
+
+describe('proxy', () => {
+  const MALMO = 'malmo.se';
+  const PORTAL = 'motenmedborgarportal.malmo.se';
+  const KEY = 'test-key';
+  const malmo = () =>
+    config('malmo', [
+      [PORTAL, 'allowed'],
+      [MALMO, 'allowed'],
+    ]);
+
+  let server: Server | undefined;
+  afterEach(() => {
+    server?.close();
+    server = undefined;
+  });
+
+  /** A stand-in for the proxy on loopback, by request path. */
+  async function loopback(routes: Record<string, Reply>) {
+    const log: { method: string; path: string; headers: IncomingHttpHeaders }[] = [];
+    server = createServer((req, res) => {
+      log.push({ method: req.method!, path: req.url!, headers: req.headers });
+      const { status = 200, body = '', headers = {} } = routes[req.url!] ?? { status: 404 };
+      res.writeHead(status, headers).end(body);
+    });
+    await new Promise<void>((r) => server!.listen(0, '127.0.0.1', r));
+    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    return { log, base, paths: () => log.map((r) => r.path) };
+  }
+
+  /** Anything that is not loopback fails the test instead of leaving the machine. */
+  const loopbackOnly = (async (input: string, init: RequestInit) => {
+    if (new URL(input).hostname !== '127.0.0.1') throw new Error(`not loopback: ${input}`);
+    return fetch(input, init);
+  }) as typeof fetch;
+
+  const proxied = (base: string, key = KEY) =>
+    createFetchSession({
+      mode: 'scheduled',
+      cacheDir,
+      env: { LOCAL_PROXY_URL: `${base}/`, LOCAL_PROXY_KEY: key },
+      fetchImpl: loopbackOnly,
+      sleep: async () => {},
+    });
+
+  it('sends the listed hosts through it with the key, and reports the real URL', async () => {
+    const proxy = await loopback({ [`/${MALMO}/a%2Fb?x=1&y=%C3%B6`]: { body: 'ok' } });
+    const doc = await proxied(proxy.base).place(malmo()).get(`https://${MALMO}/a%2Fb?x=1&y=%C3%B6`);
+    expect(doc.url).toBe(`https://${MALMO}/a%2Fb?x=1&y=%C3%B6`);
+    expect(doc.text()).toBe('ok');
+    expect(proxy.paths()).toEqual([
+      `/${PORTAL}/robots.txt`,
+      `/${MALMO}/robots.txt`,
+      `/${MALMO}/a%2Fb?x=1&y=%C3%B6`,
+    ]);
+    for (const { headers } of proxy.log) {
+      expect(headers['x-proxy-key']).toBe(KEY);
+      expect(headers['user-agent']).toBe(USER_AGENT);
+    }
+  });
+
+  it("applies the real host's robots.txt", async () => {
+    const proxy = await loopback({
+      [`/${MALMO}/robots.txt`]: { body: 'User-agent: *\nDisallow: /secret\n' },
+    });
+    const place = proxied(proxy.base).place(malmo());
+    const err = await stopOf(place.get(`https://${MALMO}/secret`));
+    expect(err.reason).toBe('robots');
+    expect(err.url).toBe(`https://${MALMO}/secret`);
+    expect(proxy.paths()).not.toContain(`/${MALMO}/secret`);
+  });
+
+  it('resolves a redirect against the real URL and checks it there', async () => {
+    const proxy = await loopback({
+      [`/${MALMO}/dir/a`]: { status: 302, headers: { location: 'b' } },
+      [`/${MALMO}/dir/b`]: {
+        status: 301,
+        headers: { location: `https://${PORTAL}/c` },
+      },
+      [`/${PORTAL}/c`]: { body: 'ok' },
+      [`/${MALMO}/away`]: { status: 302, headers: { location: 'https://other.example.se/' } },
+    });
+    const session = proxied(proxy.base);
+    const doc = await session.place(malmo()).get(`https://${MALMO}/dir/a`);
+    expect(doc.url).toBe(`https://${PORTAL}/c`);
+
+    const err = await stopOf(session.place(malmo()).get(`https://${MALMO}/away`));
+    expect(err.reason).toBe('redirect');
+    expect(err.url).toBe('https://other.example.se/');
+  });
+
+  it("tells the proxy's rejection apart from the site's 403", async () => {
+    const proxy = await loopback({
+      [`/${PORTAL}/robots.txt`]: { status: 403, headers: { 'x-proxy-rejected': '1' } },
+    });
+    const place = proxied(proxy.base).place(malmo());
+    const err = await stopOf(place.get(`https://${MALMO}/doc`));
+    expect(err.reason).toBe('robots-unavailable');
+    const found = await proxied(proxy.base).robots(`https://${PORTAL}`);
+    expect(found.error).toContain('LOCAL_PROXY_KEY');
+    expect(found.error).not.toContain(KEY);
+  });
+
+  it('is not used, and the key not sent, for other hosts, ports or plain http', async () => {
+    const urls = [
+      'https://a.example.se/x',
+      `https://www.${MALMO}/x`,
+      `https://${MALMO}:8443/x`,
+      `http://${MALMO}/x`,
+    ];
+    const server = fakeServer(Object.fromEntries(urls.map((url) => [url, { body: 'ok' }])));
+    const place = session(server, {
+      env: { LOCAL_PROXY_URL: 'https://proxy.example.se', LOCAL_PROXY_KEY: KEY },
+    }).place(
+      config(
+        'malmo',
+        urls.map((url) => [new URL(url).host, 'allowed']),
+      ),
+    );
+    for (const url of urls) await place.get(url).catch(() => {});
+    // Each goes out under its own address, without the key.
+    for (const url of urls) {
+      const sent = server.log.filter((r) => r.url === url);
+      expect(sent).toHaveLength(1);
+      expect(sent[0]!.headers).not.toHaveProperty('X-Proxy-Key');
+    }
+  });
+
+  it.each([
+    {},
+    { LOCAL_PROXY_URL: '', LOCAL_PROXY_KEY: '' },
+    { LOCAL_PROXY_URL: 'https://proxy.example.se' },
+    { LOCAL_PROXY_KEY: KEY },
+  ])('is off unless both variables are set (%o)', async (env) => {
+    const server = fakeServer({ [`https://${MALMO}/x`]: { body: 'ok' } });
+    await session(server, { env })
+      .place(config('malmo', [[MALMO, 'allowed']]))
+      .get(`https://${MALMO}/x`);
+    expect(server.urls()).toEqual([`https://${MALMO}/robots.txt`, `https://${MALMO}/x`]);
+    expect(server.log.some((r) => 'X-Proxy-Key' in r.headers)).toBe(false);
+  });
+
+  it.each([
+    ['http://proxy.example.se', KEY],
+    ['proxy.example.se', KEY],
+    ['https://user:pw@proxy.example.se', KEY],
+    ['https://proxy.example.se/?a=1', KEY],
+    ['https://proxy.example.se', 'two words'],
+  ])('refuses the setting %s / %s without quoting the key', (url, key) => {
+    const create = () =>
+      createFetchSession({
+        mode: 'scheduled',
+        cacheDir,
+        env: { LOCAL_PROXY_URL: url, LOCAL_PROXY_KEY: key },
+      });
+    expect(create).toThrow(PolicyError);
+    expect(create).not.toThrow(new RegExp(key));
   });
 });

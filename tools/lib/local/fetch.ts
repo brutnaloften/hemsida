@@ -4,6 +4,11 @@
  * for the run's mode and the host's robots.txt, and hosts get at most one request per second (or
  * their Crawl-delay). A refusal, a challenge, a login, a disallow or a redirect to where the rules
  * forbid stops the place; nothing is retried and nothing is routed around.
+ *
+ * The one fixed route: the hosts in PROXIED_HOSTS do not answer a GitHub runner, so when
+ * LOCAL_PROXY_URL and LOCAL_PROXY_KEY are set their requests are sent through a forwarding
+ * host (docs/local-ingest.md, "Proxy for Malmö"). Only the address on the wire changes; every
+ * check above is made on the real URL.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -23,6 +28,56 @@ const MAX_ROBOTS_BYTES = 500 * 1024;
 const MAX_REDIRECTS = 5;
 /** A site asking for more than this between requests stops the place instead of stalling the run. */
 const MAX_CRAWL_DELAY_S = 120;
+
+/** Fetched through the proxy when it is set. The proxy's own config must list the same hosts. */
+export const PROXIED_HOSTS: ReadonlySet<string> = new Set([
+  'malmo.se',
+  'motenmedborgarportal.malmo.se',
+]);
+const PROXY_KEY_HEADER = 'X-Proxy-Key';
+/** Set by the proxy on a request it turns away, so that its 403 is not taken for the site's. */
+const PROXY_REJECTED_HEADER = 'x-proxy-rejected';
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', '[::1]', 'localhost']);
+
+interface Proxy {
+  /** Without a trailing slash. */
+  base: string;
+  key: string;
+}
+
+/** Undefined when either variable is unset (GitHub gives an unset secret as an empty string). */
+function proxyFromEnv(env: Record<string, string | undefined>): Proxy | undefined {
+  const address = env.LOCAL_PROXY_URL?.trim();
+  const key = env.LOCAL_PROXY_KEY?.trim();
+  if (!address || !key) return undefined;
+  // The messages never quote a value: they can end up in a public log.
+  const url = URL.canParse(address) ? new URL(address) : undefined;
+  const secure =
+    url?.protocol === 'https:' || (url?.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname));
+  if (!url || !secure || url.username || url.password || url.search || url.hash) {
+    throw new PolicyError('LOCAL_PROXY_URL must be a plain https URL');
+  }
+  if (!/^[\x21-\x7e]+$/.test(key)) {
+    throw new PolicyError('LOCAL_PROXY_KEY must be printable ASCII without spaces');
+  }
+  return { base: url.href.replace(/\/+$/, ''), key };
+}
+
+/** Where a request for `url` is sent, and what is added to it. */
+function route(
+  url: URL,
+  proxy: Proxy | undefined,
+): { address: string; headers: Record<string, string>; proxied: boolean } {
+  // `host` includes a non-default port, and the proxy only speaks https onwards.
+  if (!proxy || url.protocol !== 'https:' || !PROXIED_HOSTS.has(url.host)) {
+    return { address: url.href, headers: {}, proxied: false };
+  }
+  return {
+    address: `${proxy.base}/${url.host}${url.pathname}${url.search}`,
+    headers: { [PROXY_KEY_HEADER]: proxy.key },
+    proxied: true,
+  };
+}
 
 /** Statuses that mean the server does not want this client. */
 const REFUSALS = new Set([401, 403, 407, 429, 451]);
@@ -210,6 +265,7 @@ export function createFetchSession(options: FetchSessionOptions) {
   if (mode !== 'scheduled' && env.GITHUB_EVENT_NAME === 'schedule') {
     throw new PolicyError('a cron run must use the scheduled mode');
   }
+  const proxy = proxyFromEnv(env);
 
   /** Per host name: the queue, when its last response ended, and its Crawl-delay. */
   const queues = new Map<string, Promise<unknown>>();
@@ -244,13 +300,17 @@ export function createFetchSession(options: FetchSessionOptions) {
       const interval = Math.max(MIN_INTERVAL_MS, (delays.get(host) ?? 0) * 1000);
       const wait = (lastEnd.get(host) ?? Number.NEGATIVE_INFINITY) + interval - now();
       if (wait > 0) await sleep(wait);
+      const via = route(url, proxy);
       try {
-        const response = await fetchImpl(url.href, {
-          headers: { 'User-Agent': USER_AGENT, ...headers },
+        const response = await fetchImpl(via.address, {
+          headers: { 'User-Agent': USER_AGENT, ...headers, ...via.headers },
           redirect: 'manual',
           signal: AbortSignal.timeout(TIMEOUT_MS),
         });
         const bytes = await readBody(response, limit, url.href);
+        if (via.proxied && response.headers.has(PROXY_REJECTED_HEADER)) {
+          throw new FetchFailed(url.href, 'the proxy rejected the request (check LOCAL_PROXY_KEY)');
+        }
         return { status: response.status, headers: response.headers, bytes };
       } catch (err) {
         if (err instanceof FetchFailed) throw err;

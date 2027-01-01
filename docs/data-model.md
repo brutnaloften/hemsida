@@ -696,25 +696,6 @@ Rules:
 - `terms["2026-2030"]` is `{ councilSize, seats, seatsSource, governing? }`: seats per party code adding up to the council size, and `governing` as `{ parties, minority, source }`. Each source has a `url` (never svt.se) and a `date`.
 - `access` (`{ status: "refused" | "robots-disallowed", host, checked }`) marks a place whose documents are not fetched.
 
-#### Building the records
-
-`node --experimental-strip-types tools/build-places.ts [--offline] [--dry-run] [--root <dir>]` writes all 310 files: 289 kommuner, 20 regions and Gotland. Run it by hand after an election or a change of government and review the diff; there is no scheduled job and no model. Responses are cached in `tools/out/places`, and a rerun with unchanged facts changes no file (a source keeps its date until the fact changes). It never deletes a file.
-
-- **Codes and names:** SCB (PxWebApi v2, metadata of TAB2590 and TAB1971), also the regions' official names.
-- **Official kommun names:** `officialNames` in the config, one entry per kommun; SCB and Valmyndigheten list short names only. The tool stops on a missing entry and never forms a name by rule ("Åre kommun", "Bjuvs kommun", "Landskrona stad"). The entries were taken from SKR's report, and the 25 it lacked (and "Göteborgs Stad", "Borås Stad") from the kommun's own site or the review of PR #710 (2027-01-01).
-- **Seats:** Valmyndigheten's final seat distribution for 2026 (`seatsSource`), which lists every local party; abbreviations from its file of participating parties. SCB's tables lump local parties together, so they are only a check: the tool prints `seat mismatch` lines if the two disagree.
-- **Governing parties:** SKR's public report "Styren i kommuner och regioner efter valet 2026" (`governing.source` is SKR's page that links it). SKR builds it from its own survey and Valmyndigheten. Its seat count and majority must match ours or the tool stops.
-- **Curated facts:** `tools/places-config.json` holds the places that get seats (all regions and the 10 biggest kommuner), their minutes links, the access marks, the places that take "på", and `governing` overrides. An override names the council's own page and why it is used: SKR lists no answer for the place, or counts a cooperation party that the council itself does not count as governing.
-
-Only the 31 places in the config have `parties` and `terms`.
-
-#### Where the sources disagree (2027-01-01)
-
-A record has one `governing` value and no field for a dissent, so disagreements are noted here.
-
-- **Region Västmanland:** SKR counts SD as governing. The region's own page says M, KD and L govern with SD as cooperation party. The record follows the region: M, KD and L, a minority, although the four parties together hold a majority.
-- **Region Kronoberg:** the region's page (marked updated 2027-01-01, as read in the review of PR #710) still says S and M govern. S and Vård i Kronoberg both announce a majority of S, M and Vård i Kronoberg, and so does SKR. The record follows SKR.
-
 ### Meetings
 
 A meeting's date lies in its term, which starts when the councils take office (15 October) and ends on 14 October four years later.

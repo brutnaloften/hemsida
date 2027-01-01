@@ -13,13 +13,7 @@ import {
   type LocalMeeting,
   type LocalMotions,
 } from '../schema/local-meeting.ts';
-import {
-  placeFileName,
-  placeSchema,
-  placeSetIssues,
-  placesAtLevel,
-  type Place,
-} from '../schema/place.ts';
+import { placeFileName, placeSchema, placeSetIssues, type Place } from '../schema/place.ts';
 
 const DATA = fileURLToPath(new URL('.', import.meta.url));
 
@@ -92,60 +86,5 @@ describe('local data files', () => {
 
   it('have unique slugs and codes and known regions', () => {
     expect(placeSetIssues([...places.values()])).toEqual([]);
-  });
-});
-
-// Built by tools/build-places.ts (docs/data-model.md, "Place records").
-describe('the committed place records', () => {
-  const all = [...places.values()];
-  const ids = (list: Place[]) => list.map(placeFileName).sort();
-
-  it('cover 21 regions and 290 kommuner, Gotland counted in both', () => {
-    expect(placesAtLevel(all, 'region')).toHaveLength(21);
-    expect(placesAtLevel(all, 'kommun')).toHaveLength(290);
-    expect(all).toHaveLength(310);
-  });
-
-  it('have seats and a minutes link for every region and the 10 biggest kommuner', () => {
-    const covered = all.filter((p) => p.terms['2026-2030']);
-    expect(covered).toHaveLength(31);
-    expect(covered.filter((p) => p.level === 'region')).toHaveLength(21);
-    expect(
-      covered
-        .filter((p) => p.level === 'kommun')
-        .map((p) => p.slug)
-        .sort(),
-    ).toEqual([
-      'goteborg',
-      'helsingborg',
-      'jonkoping',
-      'linkoping',
-      'malmo',
-      'norrkoping',
-      'orebro',
-      'stockholm',
-      'uppsala',
-      'vasteras',
-    ]);
-    expect(covered.filter((p) => !p.minutesUrl)).toEqual([]);
-  });
-
-  it('mark exactly the places whose documents are not fetched', () => {
-    expect(ids(all.filter((p) => p.access))).toEqual([
-      'kommun-botkyrka',
-      'kommun-kalmar',
-      'kommun-sundbyberg',
-      'kommun-upplands-bro',
-      'kommun-varmdo',
-      'region-blekinge',
-      'region-skane',
-      'region-sormland',
-      'region-uppsala',
-      'region-vastra-gotaland',
-    ]);
-    expect(all.find((p) => p.slug === 'skane')?.access).toMatchObject({
-      status: 'refused',
-      host: 'www.skane.se',
-    });
   });
 });

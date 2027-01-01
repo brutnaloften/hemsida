@@ -37,4 +37,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Read robots.txt per host
+        # Unset secrets leave the proxy off (docs/local-ingest.md, "Proxy for Malmö").
+        env:
+          LOCAL_PROXY_URL: ${{ secrets.LOCAL_PROXY_URL }}
+          LOCAL_PROXY_KEY: ${{ secrets.LOCAL_PROXY_KEY }}
         run: node --experimental-strip-types tools/local-reachability.ts
