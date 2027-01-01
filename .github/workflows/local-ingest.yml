@@ -3,15 +3,15 @@ name: Local ingest
 # Weekly ingest of council minutes (tools/ingest-local.ts, docs/local-ingest.md, "Weekly run in
 # CI"). No model and no API key. Changes go into one PR labelled local-ingest; nothing here merges.
 #
-# The cron run takes only places whose hosts are all allowed. A dispatch takes the named places,
-# ask-first ones included.
+# The cron run, and a dispatch without places, take only the hand-checked places whose hosts are all
+# allowed. A dispatch with places takes the named ones, unchecked and ask-first ones included.
 on:
   schedule:
     - cron: "15 3 * * 3"
   workflow_dispatch:
     inputs:
       places:
-        description: "Places, e.g. kommun/malmo region/vastmanland (empty: all allowed places)"
+        description: "Places, e.g. kommun/malmo region/vastmanland (empty: hand-checked places with only allowed hosts)"
         required: false
         type: string
 
@@ -37,8 +37,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          COUNT=$(gh pr list --state open --limit 200 --json headRefName,labels \
-            --jq '[.[] | select((.headRefName | startswith("data/local-ingest-")) or any(.labels[]; .name == "local-ingest"))] | length')
+          COUNT=$(gh pr list --state open --limit 200 --json headRefName,labels,isCrossRepository \
+            --jq '[.[] | select((.isCrossRepository | not) and ((.headRefName | startswith("data/local-ingest-")) or any(.labels[]; .name == "local-ingest")))] | length')
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           if [ "$COUNT" != "0" ]; then
             echo "::warning title=Local ingest skipped::A local-ingest PR is open; nothing is fetched until it is merged or closed."
