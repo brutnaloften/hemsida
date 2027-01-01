@@ -4,6 +4,11 @@
  * for the run's mode and the host's robots.txt, and hosts get at most one request per second (or
  * their Crawl-delay). A refusal, a challenge, a login, a disallow or a redirect to where the rules
  * forbid stops the place; nothing is retried and nothing is routed around.
+ *
+ * The one fixed route: the hosts in PROXIED_HOSTS do not answer a GitHub runner, so when
+ * LOCAL_PROXY_URL and LOCAL_PROXY_KEY are set their requests are sent through a forwarding
+ * host (docs/local-ingest.md, "Proxy for Malmö"). Only the address on the wire changes; every
+ * check above is made on the real URL.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -23,6 +28,58 @@ const MAX_ROBOTS_BYTES = 500 * 1024;
 const MAX_REDIRECTS = 5;
 /** A site asking for more than this between requests stops the place instead of stalling the run. */
 const MAX_CRAWL_DELAY_S = 120;
+
+/** Fetched through the proxy when it is set. The proxy's own config must list the same hosts. */
+export const PROXIED_HOSTS: ReadonlySet<string> = new Set([
+  'malmo.se',
+  'motenmedborgarportal.malmo.se',
+]);
+const PROXY_KEY_HEADER = 'X-Proxy-Key';
+/** Set by the proxy on a request it turns away, so that its 403 is not taken for the site's. */
+const PROXY_REJECTED_HEADER = 'x-proxy-rejected';
+/** Said instead of naming the target of a redirect that came through the proxy. */
+const UNNAMED_REDIRECT = 'redirects where the rules do not allow';
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', '[::1]', 'localhost']);
+
+interface Proxy {
+  /** Without a trailing slash. */
+  base: string;
+  key: string;
+}
+
+/** Undefined when either variable is unset (GitHub gives an unset secret as an empty string). */
+function proxyFromEnv(env: Record<string, string | undefined>): Proxy | undefined {
+  const address = env.LOCAL_PROXY_URL?.trim();
+  const key = env.LOCAL_PROXY_KEY?.trim();
+  if (!address || !key) return undefined;
+  // The messages never quote a value: they can end up in a public log.
+  const url = URL.canParse(address) ? new URL(address) : undefined;
+  const secure =
+    url?.protocol === 'https:' || (url?.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname));
+  if (!url || !secure || url.username || url.password || url.search || url.hash) {
+    throw new PolicyError('LOCAL_PROXY_URL must be a plain https URL');
+  }
+  if (!/^[\x21-\x7e]+$/.test(key)) {
+    throw new PolicyError('LOCAL_PROXY_KEY must be printable ASCII without spaces');
+  }
+  return { base: url.href.replace(/\/+$/, ''), key };
+}
+
+/** Where a request for `url` is sent, and what is added to it. */
+function route(
+  url: URL,
+  proxy: Proxy | undefined,
+): { address: string; headers: Record<string, string>; proxied: boolean } {
+  // `host` includes a non-default port, and the proxy only speaks https onwards.
+  if (!proxy || url.protocol !== 'https:' || !PROXIED_HOSTS.has(url.host)) {
+    return { address: url.href, headers: {}, proxied: false };
+  }
+  return {
+    address: `${proxy.base}/${url.host}${url.pathname}${url.search}`,
+    headers: { [PROXY_KEY_HEADER]: proxy.key },
+    proxied: true,
+  };
+}
 
 /** Statuses that mean the server does not want this client. */
 const REFUSALS = new Set([401, 403, 407, 429, 451]);
@@ -55,8 +112,9 @@ export class PlaceStopped extends Error {
   readonly reason: StopReason;
   readonly url: string;
   readonly status: number | undefined;
-  constructor(reason: StopReason, url: string, status?: number) {
-    super(`stopped (${reason}${status === undefined ? '' : ` ${status}`}): ${url}`);
+  constructor(reason: StopReason, url: string, status?: number, detail?: string) {
+    const what = `${reason}${status === undefined ? '' : ` ${status}`}`;
+    super(`stopped (${what}${detail ? `, ${detail}` : ''}): ${url}`);
     this.name = 'PlaceStopped';
     this.reason = reason;
     this.url = url;
@@ -76,9 +134,12 @@ export class PolicyError extends Error {
 export class FetchFailed extends Error {
   readonly url: string;
   readonly status: number | undefined;
+  /** The message without the URL. */
+  readonly detail: string;
   constructor(url: string, detail: string, status?: number) {
     super(`${detail}: ${url}`);
     this.name = 'FetchFailed';
+    this.detail = detail;
     this.url = url;
     this.status = status;
   }
@@ -153,6 +214,8 @@ interface RawResponse {
   status: number;
   headers: Headers;
   bytes: Uint8Array;
+  /** Came through the proxy, so its Location may be the forwarding side's own. */
+  proxied: boolean;
 }
 
 function decodeText(bytes: Uint8Array, contentType: string): string {
@@ -210,6 +273,7 @@ export function createFetchSession(options: FetchSessionOptions) {
   if (mode !== 'scheduled' && env.GITHUB_EVENT_NAME === 'schedule') {
     throw new PolicyError('a cron run must use the scheduled mode');
   }
+  const proxy = proxyFromEnv(env);
 
   /** Per host name: the queue, when its last response ended, and its Crawl-delay. */
   const queues = new Map<string, Promise<unknown>>();
@@ -244,14 +308,22 @@ export function createFetchSession(options: FetchSessionOptions) {
       const interval = Math.max(MIN_INTERVAL_MS, (delays.get(host) ?? 0) * 1000);
       const wait = (lastEnd.get(host) ?? Number.NEGATIVE_INFINITY) + interval - now();
       if (wait > 0) await sleep(wait);
+      const via = route(url, proxy);
       try {
-        const response = await fetchImpl(url.href, {
-          headers: { 'User-Agent': USER_AGENT, ...headers },
+        const response = await fetchImpl(via.address, {
+          headers: { 'User-Agent': USER_AGENT, ...headers, ...via.headers },
           redirect: 'manual',
           signal: AbortSignal.timeout(TIMEOUT_MS),
         });
         const bytes = await readBody(response, limit, url.href);
-        return { status: response.status, headers: response.headers, bytes };
+        if (via.proxied && response.headers.has(PROXY_REJECTED_HEADER)) {
+          throw new FetchFailed(
+            url.href,
+            'the proxy rejected the request (check LOCAL_PROXY_KEY and the proxy config)',
+          );
+        }
+        const { status, headers: received } = response;
+        return { status, headers: received, bytes, proxied: via.proxied };
       } catch (err) {
         if (err instanceof FetchFailed) throw err;
         throw new FetchFailed(url.href, errorDetail(err));
@@ -264,6 +336,33 @@ export function createFetchSession(options: FetchSessionOptions) {
       turn.catch(() => undefined),
     );
     return turn;
+  }
+
+  /*
+   * Redirects and the proxy. A redirect that came through it may be the forwarding side's own, and
+   * its target may name that host, which must not reach a log or a report. No list of names can be
+   * complete, so from the first such redirect on nothing taken from a Location is named at all:
+   * messages, stops and reports carry the URL that was asked for, and a request that is itself
+   * forwarded is named that way too. Following and checking are the same as for any redirect.
+   */
+
+  /** One forwarded redirect: where to go, or only the kind of stop. */
+  function forwardedRedirect(
+    location: string,
+    from: URL,
+    permit: (url: URL) => void,
+  ): { to: URL } | { stop: 'login' | 'redirect' } {
+    if (!URL.canParse(location, from)) return { stop: 'redirect' };
+    const to = new URL(location, from);
+    to.hash = '';
+    if (isLoginRedirect(to)) return { stop: 'login' };
+    try {
+      permit(to);
+    } catch (err) {
+      if (!(err instanceof PolicyError)) throw err;
+      return { stop: 'redirect' };
+    }
+    return { to };
   }
 
   function assertNotNever(url: URL) {
@@ -281,10 +380,13 @@ export function createFetchSession(options: FetchSessionOptions) {
     count: () => void,
   ): Promise<RobotsResult> {
     let url = new URL('/robots.txt', origin);
+    const asked = url.href;
+    let forwarded = false;
+    const named = () => (forwarded || route(url, proxy).proxied ? asked : url.href);
     const result = (
       outcome: RobotsResult['outcome'],
       extra: Partial<RobotsResult> = {},
-    ): RobotsResult => ({ url: url.href, outcome, rules: NO_RULES, ...extra });
+    ): RobotsResult => ({ url: named(), outcome, rules: NO_RULES, ...extra });
     permit(url);
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       const held = blocked.get(url.hostname);
@@ -299,7 +401,9 @@ export function createFetchSession(options: FetchSessionOptions) {
         res = await response;
       } catch (err) {
         if (!(err instanceof FetchFailed)) throw err;
-        return result('stop', { stop: 'robots-unavailable', error: err.message });
+        // Not err.message: it names the URL that was requested.
+        const error = `${err.detail}: ${named()}`;
+        return result('stop', { stop: 'robots-unavailable', error });
       }
       const { status } = res;
       if (isChallenge(res)) {
@@ -308,6 +412,16 @@ export function createFetchSession(options: FetchSessionOptions) {
       }
       const location = res.headers.get('location');
       if (isRedirect(status) && location) {
+        if (forwarded || res.proxied) {
+          forwarded = true;
+          const next = forwardedRedirect(location, url, permit);
+          if ('to' in next) {
+            url = next.to;
+            continue;
+          }
+          const error = next.stop === 'redirect' ? UNNAMED_REDIRECT : undefined;
+          return result('stop', { status, stop: next.stop, error });
+        }
         const to = new URL(location, url);
         if (isLoginRedirect(to)) return result('stop', { status, stop: 'login' });
         url = to;
@@ -367,8 +481,8 @@ export function createFetchSession(options: FetchSessionOptions) {
       requests++;
     };
 
-    function stop(reason: StopReason, url: string, status?: number): never {
-      stopped ??= new PlaceStopped(reason, url, status);
+    function stop(reason: StopReason, url: string, status?: number, detail?: string): never {
+      stopped ??= new PlaceStopped(reason, url, status, detail);
       throw stopped;
     }
 
@@ -385,15 +499,16 @@ export function createFetchSession(options: FetchSessionOptions) {
       }
     }
 
-    async function readRobots(origin: string) {
+    /** `name` replaces the robots.txt URL in a stop. */
+    async function readRobots(origin: string, name?: string) {
       const found = await robots(origin, checkPolicy, count);
-      if (found.outcome === 'stop') stop(found.stop!, found.url, found.status);
+      if (found.outcome === 'stop') stop(found.stop!, name ?? found.url, found.status);
       return found;
     }
 
-    async function checkRobots(url: URL) {
-      const found = await readRobots(url.origin);
-      if (!isAllowed(found.rules, url)) stop('robots', url.href);
+    async function checkRobots(url: URL, name: string) {
+      const found = await readRobots(url.origin, name === url.href ? undefined : name);
+      if (!isAllowed(found.rules, url)) stop('robots', name);
     }
 
     let prepared: Promise<void> | undefined;
@@ -459,15 +574,18 @@ export function createFetchSession(options: FetchSessionOptions) {
 
       let url = first;
       let redirectStatus: number | undefined;
+      let forwarded = false;
+      // What a message, a stop or a report says for the URL of this hop.
+      const named = () => (forwarded || route(url, proxy).proxied ? first.href : url.href);
       for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
         try {
           checkPolicy(url);
         } catch (err) {
           // The first URL passed above, so this is a redirect: the site moved, stop asking it.
-          if (err instanceof PolicyError) stop('redirect', url.href, redirectStatus);
+          if (err instanceof PolicyError) stop('redirect', named(), redirectStatus);
           throw err;
         }
-        await checkRobots(url);
+        await checkRobots(url, named());
         if (hop === 0 && getOptions.immutable && cached) {
           return document(cached.meta, cached.bytes, false, true);
         }
@@ -477,35 +595,51 @@ export function createFetchSession(options: FetchSessionOptions) {
           if (cached.meta.etag) headers['If-None-Match'] = cached.meta.etag;
           if (cached.meta.lastModified) headers['If-Modified-Since'] = cached.meta.lastModified;
         }
-        const res = await request(url, headers, maxBytes, () => {
-          // Another call may have stopped the place while this one waited for its turn.
-          if (stopped) throw stopped;
-          const held = blocked.get(url.hostname);
-          if (held) stop(held.reason, url.href, held.status);
-          requests++;
-        });
+        let res: RawResponse;
+        try {
+          res = await request(url, headers, maxBytes, () => {
+            // Another call may have stopped the place while this one waited for its turn.
+            if (stopped) throw stopped;
+            const held = blocked.get(url.hostname);
+            if (held) stop(held.reason, named(), held.status);
+            requests++;
+          });
+        } catch (err) {
+          if (!(err instanceof FetchFailed)) throw err;
+          throw new FetchFailed(named(), err.detail, err.status);
+        }
         const { status } = res;
         if (isChallenge(res)) {
           blocked.set(url.hostname, { reason: 'challenge', status });
-          stop('challenge', url.href, status);
+          stop('challenge', named(), status);
         }
         if (status === 304 && cached) return document(cached.meta, cached.bytes, false, true);
         const location = res.headers.get('location');
         if (isRedirect(status) && location) {
+          redirectStatus = status;
+          if (forwarded || res.proxied) {
+            forwarded = true;
+            const next = forwardedRedirect(location, url, checkPolicy);
+            if (!('to' in next)) {
+              const detail = next.stop === 'redirect' ? UNNAMED_REDIRECT : undefined;
+              stop(next.stop, first.href, status, detail);
+            }
+            url = next.to;
+            continue;
+          }
           const to = new URL(location, url);
           to.hash = '';
           if (isLoginRedirect(to)) stop('login', to.href, status);
           url = to;
-          redirectStatus = status;
           continue;
         }
         if (REFUSALS.has(status) || (status === 503 && res.headers.has('retry-after'))) {
           if (status === 429 || status === 503) {
             blocked.set(url.hostname, { reason: 'status', status });
           }
-          stop('status', url.href, status);
+          stop('status', named(), status);
         }
-        if (status !== 200) throw new FetchFailed(url.href, `HTTP ${status}`, status);
+        if (status !== 200) throw new FetchFailed(named(), `HTTP ${status}`, status);
         const meta: CacheMeta = {
           url: first.href,
           finalUrl: url.href,

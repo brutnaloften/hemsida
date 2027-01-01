@@ -38,8 +38,9 @@ The ten places without robots.txt and with an undocumented API are `allowed` by 
 - At most one request per second per host, shared by all places on it. One User-Agent, no cookies.
 - The place stops on a disallowed path, on 401, 403, 407, 429 or 451, on 503 with `Retry-After`, on a
   CAPTCHA or challenge page and on a redirect to a login. A 429 or a challenge also closes the host for the
-  rest of the run. Nothing is retried, and no other agent string, proxy or route is tried. Other places go
-  on. The stop is in the place's report; a person decides what to do with it.
+  rest of the run. Nothing is retried, and no other agent string, proxy or route is tried because of a
+  stop (the fixed route in "Proxy for Malmö" is no exception: the same checks and stops apply through it).
+  Other places go on. The stop is in the place's report; a person decides what to do with it.
 - A 404, another server error or a timeout fails that one document (`FetchFailed`).
 - Responses are cached in `tools/out/local-cache` (gitignored). A document fetched with `immutable` is not
   requested again; other URLs are revalidated with `ETag` / `Last-Modified`, and `changed` says whether the
@@ -57,6 +58,110 @@ for (const config of selected) {
   const page = await place.get(config.start[0]!); // throws PlaceStopped, FetchFailed or PolicyError
 }
 ```
+
+## Proxy for Malmö
+
+Malmö's two hosts give GitHub runners a connect timeout. For those hosts
+only (`PROXIED_HOSTS` in `fetch.ts`), a run with both `LOCAL_PROXY_URL` and `LOCAL_PROXY_KEY` set requests
+`<LOCAL_PROXY_URL>/<host>/<path and query>` with the header `X-Proxy-Key`, through a forwarding host
+the project runs. With either unset, requests go directly.
+
+Only the address on the wire changes. The never list, the place config, the schedule, robots.txt (the real
+host's, fetched through the proxy), the pacing, the stops and the User-Agent apply to the real URL, a redirect
+is resolved against the real URL and checked like any other, and the cache holds real URLs. Reports and errors
+do too, with one exception: after a redirect that came through the forwarding host, they name only the URL
+that was asked for, never one taken from a redirect. Only
+`https` URLs on the default port are proxied, and the key is sent nowhere else. `LOCAL_PROXY_URL` must be
+`https` (`http` is accepted for loopback, for tests).
+
+### nginx
+
+The block below goes in the `http` context (for example a file in `sites-available`). It accepts GET and HEAD
+with the right key for the two fixed hosts and nothing else; no part of a request can name another upstream.
+Replace the server name, the certificate paths and the resolver. It has been checked with stand-in upstreams,
+not with the real hosts or certificates: run `nginx -t` before reloading.
+
+```nginx
+# 1 for the right key. The secret is in a file outside this repository.
+map $http_x_proxy_key $bl_key_ok {
+    default 0;
+    include /etc/nginx/brutnaloften-proxy-key.map;
+}
+
+# The upstream and the path come from the request line exactly as sent ($request_uri),
+# so nginx neither decodes nor rewrites the path.
+map $request_uri $bl_host {
+    default "";
+    "~^/malmo\.se/"                      malmo.se;
+    "~^/motenmedborgarportal\.malmo\.se/" motenmedborgarportal.malmo.se;
+}
+map $request_uri $bl_path {
+    default "";
+    "~^/(?:malmo\.se|motenmedborgarportal\.malmo\.se)(?<bl_rest>/.*)$" $bl_rest;
+}
+
+server {
+    listen 443 ssl;
+    server_name proxy.example.se;
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+
+    access_log /var/log/nginx/brutnaloften-proxy.log;
+
+    # Needed because proxy_pass has variables. Use the resolver this server already uses
+    # (127.0.0.11 in a Docker network, 127.0.0.53 with systemd-resolved).
+    resolver 127.0.0.53 valid=300s ipv6=off;
+
+    location / {
+        if ($bl_key_ok = 0) {
+            add_header X-Proxy-Rejected 1 always;
+            return 403;
+        }
+        if ($request_method !~ ^(GET|HEAD)$) {
+            add_header X-Proxy-Rejected 1 always;
+            return 405;
+        }
+        if ($bl_host = "") {
+            add_header X-Proxy-Rejected 1 always;
+            return 404;
+        }
+
+        proxy_pass https://$bl_host$bl_path;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $bl_host;
+        proxy_set_header X-Proxy-Key "";
+        proxy_set_header Cookie "";
+        proxy_set_header Authorization "";
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+
+        proxy_ssl_server_name on;
+        proxy_ssl_name $bl_host;
+        proxy_ssl_verify on;
+        proxy_ssl_verify_depth 3;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+        # Redirects reach the client unchanged; it resolves and checks them itself.
+        proxy_redirect off;
+        proxy_hide_header X-Proxy-Rejected;
+        proxy_cache off;
+    }
+}
+```
+
+### Setup
+
+1. Make a key of 32 hex characters (`openssl rand -hex 16`; a longer one needs a larger
+   `map_hash_bucket_size`) and write it to `/etc/nginx/brutnaloften-proxy-key.map`, readable by root only, as
+   one line: `"<key>" 1;`
+2. Add the subdomain and its certificate, add the block, run `nginx -t`, reload.
+3. Add the repository secrets `LOCAL_PROXY_URL` (`https://<subdomain>`) and `LOCAL_PROXY_KEY`.
+4. Run the reachability workflow (below): both Malmö hosts should answer 200.
+
+To shut it down, delete the two secrets (requests go directly again), then remove the server block, the key
+file and the subdomain. A workflow that fetches must pass both secrets to its fetching step, as
+`local-reachability.yml` does.
 
 ## Reading minutes
 
@@ -119,4 +224,5 @@ A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host
 (`malmo.se`, `motenmedborgarportal.malmo.se`) and `meetingsplus.vll.se`.
 
 `.github/workflows/local-reachability.yml` (dispatch only) runs `tools/local-reachability.ts`: robots.txt
-once per configured host, from a GitHub runner, with the status in the job summary.
+once per configured host, from a GitHub runner, with the status in the job summary. It uses the proxy above
+when the secrets are set.
