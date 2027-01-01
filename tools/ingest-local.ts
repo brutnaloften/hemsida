@@ -102,6 +102,8 @@ const NOTABLE = new Set([
   'documents_gone',
   'paragraph_lost_kept',
   'paragraph_removed',
+  'paragraph_weaker_kept',
+  'paragraph_weakened',
   'document_replaced',
   'meeting_withheld',
 ]);

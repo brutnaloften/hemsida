@@ -240,15 +240,28 @@ its minutes, and one file per meeting that has minutes.
 - Nothing depends on the cache, so a run in Actions with an empty one is the same run.
 - A file is never deleted. Minutes that disappear from the page give the warning `documents_gone`.
 - Stored items are not lost to a worse reading. A reading with no items never replaces them (a `parse`
-  failure). When a stored paragraph is missing from the new one, the file is kept (`paragraph_lost_kept`,
-  with the paragraph). If the minutes really dropped it, check them and run again with `--allow-removal`
-  (and `--recheck` for a meeting older than 60 days). A stored document that is no longer listed gives
-  `document_replaced`.
+  failure). The file is kept when a stored paragraph is missing from the new reading (`paragraph_lost_kept`),
+  or is read with less (`paragraph_weaker_kept`): an outcome that becomes `other` or `not_stated`, a method
+  that becomes `not_stated`, or fewer votes, party figures, totals, wordings of yes and no or reserving
+  parties. A changed reading that is as full (`approved` to `rejected`) is written. If the less full reading
+  is right, check the minutes and run again with `--allow-removal` (and `--recheck` for a meeting older than
+  60 days); this includes a parser fix that withdraws something it had read wrongly. A stored document that
+  is no longer listed gives `document_replaced`.
 - Minutes split over several PDFs give one item per paragraph, the most fully read one
   (`split_items_differ` when the parts disagree).
 - A document that is not a PDF, or cannot be fetched, leaves the meeting's file as it was.
 - A second meeting on a day is `<date>-2`. A stored meeting keeps its name, also when its page is renamed.
 - URLs are stored as the pages link them, never as a redirect ended up.
+
+Known limits, to watch in the pilot:
+
+- A page renamed and its PDF changed between two runs gives a second file, `<date>-2`, beside the old one,
+  without a warning.
+- A page renamed while its PDF links stay the same keeps the old `url` in its file, and is asked for on every
+  run, also after 60 days.
+- A meeting moved to another date on the same page keeps its old date and file name, without a warning.
+- `--allow-removal` applies to every meeting of the run: use it with one `--place` (and read the warnings).
+- Two withheld PDFs with identical bytes get the same `id`.
 
 ### Names in links
 

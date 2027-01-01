@@ -26,6 +26,33 @@ const read = (item: LocalItem) =>
 const facts = (item: LocalItem) =>
   JSON.stringify([item.outcome, item.method, item.votes, item.reservations]);
 
+const unread = (outcome: LocalItem['outcome']) => outcome === 'not_stated' || outcome === 'other';
+
+/**
+ * What an item holds, each counted on its own so that a gain in one cannot hide a loss in another:
+ * votes, votes with party figures, stated figures, wordings of yes and no, and reserving parties.
+ */
+const holdings = ({ votes, reservations }: LocalItem) => [
+  votes.length,
+  votes.filter((v) => v.detail === 'per_party').length,
+  votes.flatMap((v) => v.totals).filter((n) => n !== null).length,
+  votes.flatMap((v) => [v.meaning.yes, v.meaning.no]).filter((m) => m !== null).length,
+  reservations.length,
+];
+
+/**
+ * Whether a new reading of a paragraph has less than the stored one. One that differs but is as
+ * full (`approved` to `rejected`) does not.
+ */
+export function readsLess(stored: LocalItem, next: LocalItem): boolean {
+  const now = holdings(next);
+  return (
+    (!unread(stored.outcome) && unread(next.outcome)) ||
+    (stored.method !== 'not_stated' && next.method === 'not_stated') ||
+    holdings(stored).some((n, i) => now[i]! < n)
+  );
+}
+
 export function mergeMinutes(parses: readonly DocumentParse[]): {
   items: LocalItem[];
   warnings: MergedWarning[];

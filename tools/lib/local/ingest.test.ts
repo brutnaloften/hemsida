@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createFetchSession } from './fetch.ts';
 import { ingestPlace, termOfDate, type IngestOptions } from './ingest.ts';
+import { parseMinutes } from './protocol/parse.ts';
+import { minutesProfile } from './protocol/profile.ts';
 import type { ParseResult } from './protocol/types.ts';
 import { selectPlaces, type SourceConfig } from './source-config.ts';
 
@@ -79,7 +81,11 @@ const fetchImpl = (async (input: string | URL | Request) => {
 }) as typeof fetch;
 
 /** A run as in Actions: nothing cached unless `cache` is shared. */
-function run(extra: Partial<IngestOptions> = {}, cache = mkdtempSync(join(root, 'cache-'))) {
+function run(
+  extra: Partial<IngestOptions> = {},
+  cache = mkdtempSync(join(root, 'cache-')),
+  place = config,
+) {
   asked = [];
   const session = createFetchSession({
     mode: 'scheduled',
@@ -89,7 +95,7 @@ function run(extra: Partial<IngestOptions> = {}, cache = mkdtempSync(join(root, 
     sleep: async () => {},
     env: {},
   });
-  return ingestPlace(config, {
+  return ingestPlace(place, {
     root,
     term: '2026-2030',
     today: '2026-12-01',
@@ -151,10 +157,7 @@ describe('the local ingest', () => {
   it('updates the file when the minutes are corrected', async () => {
     await run();
     const before = stored('2026-11-25').documents;
-    site['/committees/kf/mote-2026-11-25/protocol/protokoll'] = pdf(
-      '§ 1 approved',
-      '§ 3 not_stated',
-    );
+    site['/committees/kf/mote-2026-11-25/protocol/protokoll'] = pdf('§ 1 approved', '§ 3 rejected');
     const result = await run();
     expect(result.written).toHaveLength(1);
     const { documents } = stored('2026-11-25');
@@ -377,4 +380,98 @@ it('dates a term from 15 October of an election year', () => {
   expect(termOfDate('2026-10-14')).toBe('2022-2026');
   expect(termOfDate('2026-10-15')).toBe('2026-2030');
   expect(termOfDate('2030-10-14')).toBe('2026-2030');
+});
+
+describe('a worse reading of a stored paragraph, with the real minutes parser', () => {
+  const pages = readFileSync(
+    new URL('protocol/fixtures/vastmanland.txt', import.meta.url),
+    'utf8',
+  ).split('\f');
+  const text = pages.join('\f');
+  const appendix = text.indexOf('Voteringsbilaga');
+  /** The minutes with § 12 as a reference only, and no appendix. */
+  const stub = `${text.slice(0, text.indexOf('§12 '))}§12 Medborgarförslag om avgiftsfri kollektivtrafik
+ RV250002
+Beslut
+Se separat protokoll.
+`;
+  const vastmanland: SourceConfig = { ...config, level: 'region', slug: 'vastmanland' };
+  const parts = '/committees/kf/mote-2026-11-25/protocol';
+  const meeting = () =>
+    join(root, 'src/data/2026-2030/local/region/vastmanland/meetings/2026-11-25.json');
+  const serve = (documents: Record<string, string>) => {
+    site['/committees/kf/mote-2026-11-25'] = meetingPage(
+      'mote-2026-11-25',
+      ...Object.keys(documents),
+    );
+    for (const [name, body] of Object.entries(documents)) {
+      site[`${parts}/${name}`] = `%PDF-1.7\f${body}`;
+    }
+  };
+  const read = (extra: Partial<IngestOptions> = {}) =>
+    run(
+      {
+        parsePdf: (bytes) =>
+          parseMinutes(
+            { pages: Buffer.from(bytes).toString('utf8').split('\f').slice(1) },
+            minutesProfile('region/vastmanland'),
+          ),
+        ...extra,
+      },
+      undefined,
+      vastmanland,
+    );
+
+  beforeEach(() => {
+    cpSync(
+      fileURLToPath(new URL('../../../src/data/places/region-vastmanland.json', import.meta.url)),
+      join(root, 'src/data/places/region-vastmanland.json'),
+    );
+  });
+
+  it.each([
+    [
+      'the vote appendix of a signed copy has no text',
+      { protokoll: text },
+      { 'signerat-protokoll': text.slice(0, appendix) },
+    ],
+    [
+      'the part for § 12 is no longer listed',
+      { 'protokoll-paragraf-12': text, protokoll: stub },
+      { protokoll: stub },
+    ],
+    ['a correction holds § 12 as a stub', { protokoll: text }, { protokoll: stub }],
+  ])('keeps the file when %s', async (_, first, then) => {
+    serve(first);
+    await read();
+    const before = readFileSync(meeting(), 'utf8');
+    const held = JSON.parse(before).items.find((i: { paragraph: string }) => i.paragraph === '12');
+    expect(held.votes[0].detail).toBe('per_party');
+    serve(then);
+    for (let i = 0; i < 2; i++) {
+      const kept = await read();
+      expect(kept.written).toEqual([]);
+      expect(kept.warnings).toContainEqual({
+        meeting: `${COUNCIL}/mote-2026-11-25`,
+        paragraph: '12',
+        code: 'paragraph_weaker_kept',
+      });
+      expect(readFileSync(meeting(), 'utf8')).toBe(before);
+    }
+    const allowed = await read({ allowRemoval: true });
+    expect(allowed.written).toHaveLength(1);
+    expect(allowed.warnings.map((w) => w.code)).toContain('paragraph_weakened');
+  });
+});
+
+it('writes a changed reading that is as full as the stored one', async () => {
+  await run();
+  site['/committees/kf/mote-2026-11-25/protocol/protokoll'] = pdf(
+    '§ 1 rejected',
+    '§ 2 not_stated',
+    '§ 3 approved',
+  );
+  const result = await run();
+  expect(result.written).toHaveLength(1);
+  expect(stored('2026-11-25').items[0].outcome).toBe('rejected');
 });

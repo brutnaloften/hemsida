@@ -21,7 +21,7 @@ import {
 import { meetingplus } from './adapters/meetingplus.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
-import { mergeMinutes, type DocumentParse, type MergedWarning } from './merge.ts';
+import { mergeMinutes, readsLess, type DocumentParse, type MergedWarning } from './merge.ts';
 import { minutesProfile, type MinutesProfile } from './protocol/profile.ts';
 import type { ParseResult } from './protocol/types.ts';
 import { isClearUrl } from './slugs.ts';
@@ -51,7 +51,7 @@ export interface IngestOptions {
   parsePdf: (bytes: Uint8Array, profile: MinutesProfile) => ParseResult;
   offline?: boolean;
   recheck?: boolean;
-  /** Write a meeting although stored paragraphs are missing from the new reading. */
+  /** Write a meeting although the new reading lacks something stored. */
   allowRemoval?: boolean;
   dryRun?: boolean;
 }
@@ -69,6 +69,10 @@ export interface MeetingWarning extends Omit<MergedWarning, 'document' | 'code'>
     | 'paragraph_lost_kept'
     /** The same, written because `allowRemoval`. */
     | 'paragraph_removed'
+    /** A stored paragraph was read with less (outcome, votes, reservations): the file is kept. */
+    | 'paragraph_weaker_kept'
+    /** The same, written because `allowRemoval`. */
+    | 'paragraph_weakened'
     /** A stored document is no longer listed under its id. */
     | 'document_replaced'
     /** Stored under a neutral id and the meeting's URL: its link may name a person. */
@@ -250,13 +254,22 @@ export async function ingestPlace(
       result.failures.push({ url: ref.url, detail, kind: 'parse' });
       return;
     }
-    const read = new Set(merged.items.map((i) => i.paragraph));
-    const lost = (before?.items ?? []).filter((i) => !read.has(i.paragraph));
-    for (const { paragraph } of lost) {
-      const code = allowRemoval ? 'paragraph_removed' : 'paragraph_lost_kept';
-      result.warnings.push({ meeting: ref.url, paragraph, code });
+    const read = new Map(merged.items.map((i) => [i.paragraph, i]));
+    let worse = false;
+    for (const held of before?.items ?? []) {
+      const next = read.get(held.paragraph);
+      if (next && !readsLess(held, next)) continue;
+      worse = true;
+      const code = next
+        ? allowRemoval
+          ? 'paragraph_weakened'
+          : 'paragraph_weaker_kept'
+        : allowRemoval
+          ? 'paragraph_removed'
+          : 'paragraph_lost_kept';
+      result.warnings.push({ meeting: ref.url, paragraph: held.paragraph, code });
     }
-    if (lost.length > 0 && !allowRemoval) return;
+    if (worse && !allowRemoval) return;
 
     let sequence = before?.sequence;
     if (!before) {
