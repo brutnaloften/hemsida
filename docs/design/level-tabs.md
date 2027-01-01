@@ -4,8 +4,7 @@ Bead: `hemsida-iemu.1`. Design only, 2026-12-31. Mocks were rendered in a browse
 (light, two pages also dark) and checked for sideways scroll at 1280, 375 and 320 px. They use the
 live site's stylesheet and header markup. No site build was run.
 
-Mocks and screenshots are session scratch files:
-`/tmp/claude-1000/s/719398456460/scratchpad/ux-tabs/mocks/` and `.../ux-tabs/shots/`.
+The mocks and screenshots are not kept.
 
 ## Goal
 
@@ -24,7 +23,7 @@ What the current code and the research mean for this design:
    (`src/lib/terms.ts`) build every link from the base and the term. `segments[0] === 'lofte'` and
    `'motion'` fail for a page under `/kommun/<x>/`.
 3. **Parties are a closed list of eight** (`PARTIES`, `src/schema/promise.ts:20`), and Göteborg
-   alone has a ninth in the council (Demokraterna, 7 of 81 seats). Uppsala, Malmö and others have
+   alone has a ninth in the council (Demokraterna, 6 of 81 seats). Uppsala, Malmö and others have
    local parties too.
 4. **Council decisions rarely have a vote.** In the Borås minutes of 14 December 2026 no
    decision shown in the mocks has a recorded vote (some say "utan omröstning", some say nothing), and the parties' positions show only as
@@ -252,7 +251,7 @@ Seats should come from Valmyndigheten and the governing parties from one nationa
    headers link straight to it.
 9. **Stage 3, promises.** Own design pass when the first local promises exist.
 
-`hemsida-2g4b` (4 px corners) and the row work in `hemsida-kw8y` should land first. 1-4 need no
+The row work in `hemsida-kw8y` should land first; the 4 px corners are already on main (#690). 1-4 need no
 ingest from any council site.
 
 ## Open question
@@ -273,5 +272,5 @@ ingest from any council site.
   results. Seats for Göteborg and Västra Götaland are from the research notes.
 - Huddinge, Nacka and Sundsvall under "Med beslut och motioner" are placeholders. The governing
   parties in the 2022-2026 vote mock (S, C, L, MP) come from a search result and are not verified.
-- The national mock is the live start page with the tabs added; its own boxes keep square corners
-  until `hemsida-2g4b`.
+- The national mock is the live start page with the tabs added; its own boxes have square corners,
+  from before the 4 px corners (#690).

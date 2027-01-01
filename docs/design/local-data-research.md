@@ -96,11 +96,11 @@ Kungsbacka and Säffle as Sitevision, although their reports name two systems. T
 | Sitevision: embedded JSON | 19             | 0       | 19  | 7.9 %                                    | 2             | 4                 |
 | Sitevision: JSON endpoint | 16             | 0       | 16  | 6.5 %                                    | 2             | 3                 |
 | Optimizely / Episerver    | 10             | 1       | 11  | 5.2 %                                    | 3             | 2                 |
-| Evolution / DocumentWeb   | 10             | 0       | 10  | 3.0 %                                    | 3             | 7                 |
+| Evolution / DocumentWeb   | 10             | 0       | 10  | 3.0 %                                    | 2.5           | 7                 |
 | Public 360 OpenGov        | 5              | 4       | 9   | 3.1 %                                    | 2             | 4                 |
 | One-off                   | 6              | 2       | 8   | 9.3 %                                    | 3             | 3                 |
 | WordPress                 | 7              | 0       | 7   | 1.2 %                                    | 2             | 3                 |
-| Lex2                      | 4              | 0       | 4   | 1.3 %                                    | 3             | 1                 |
+| Lex2                      | 4              | 0       | 4   | 1.3 %                                    | 2.5           | 1                 |
 
 Suggested order: large groups with structured listings first, then the long tail. This is a proposal, not
 a tested estimate of work.
@@ -126,8 +126,8 @@ a tested estimate of work.
 - **One-off:** Göteborg, Norrköping, Nacka, Bollnäs, Nybro, Olofström, Region Jönköpings län, Region Skåne. Göteborg is large enough that its
   population may justify building it earlier than its step.
 
-For a pilot, population matters more than count: Stockholm and Malmö are MeetingPlus, Uppsala and Göteborg
-are their own sites.
+For a pilot, population matters more than count: Stockholm and Malmö are MeetingPlus, Uppsala is on
+Optimizely / Episerver (built in step 4) and Göteborg has its own site.
 
 ## Votes and motions
 
@@ -198,8 +198,10 @@ Two things to know about how the research itself went:
 - Nyköping: some requests with Python's default user agent got 403, while curl's default user agent got 200
   and was used. Treat that site as needing the municipality's agreement before scheduled fetching.
 - Linköping: one budget file was downloaded through a Google Drive path that robots.txt disallows for
-  crawlers. A scheduled ingest must not use it. Some agents also read an svt.se page before seeing that SVT's
-  robots.txt says AI assistants may not fetch its content; do not use SVT as a source in any ingest.
+  crawlers. A scheduled ingest must not use it.
+- Method note: 37 of the reports cite an svt.se news page, mostly for who governs. SVT's robots.txt says AI
+  assistants may not fetch its content, so confirm those majority entries from another source before the site
+  uses them. SVT must not be ingested.
 
 ## Robots.txt, terms and licence
 
@@ -218,7 +220,7 @@ tool refusals are never bypassed. The findings below are what the reports saw; r
 | moten.lund.se, publikaarenden.lund.se | `Disallow: /`                                           | Lund, meeting documents and diary                                                                                              |
 | diariet.hassleholm.se                 | `Disallow: /`                                           | Hässleholm's diary, its primary source                                                                                         |
 | webbdiariet.harryda.se                | `Disallow: /`                                           | Härryda's diary; council PDFs are on harryda.se                                                                                |
-| searchport.kumla.se                   | `Disallow: /`                                           | Kumla's diary                                                                                                                  |
+| searchport.kumla.se                   | `Disallow: /`                                           | Kumla's diary, the source of its `yes` motion list                                                                             |
 | rvn.se                                | `/api/` disallowed                                      | Region Västernorrland: the listing endpoint is there, the PDFs are not                                                         |
 | trosa.se                              | `/app/uploads/` disallowed                              | Trosa: all protocol PDFs                                                                                                       |
 | hoor.se                               | `/app/uploads/` disallowed                              | Höör: budget PDFs                                                                                                              |
@@ -475,7 +477,7 @@ verified; "inferred" and "minority" are the agent's words.
 | 170 | Tomelilla      | 13639  | Sitevision: HTML links    | pdf    | 2025 | member    | yes         | 3      | M, SD, KD, 23/41                                                                                                                         |
 | 171 | Strömstad      | 13482  | Sitevision: embedded JSON | json   | 2023 | member    | no          | 3      | S+M+V+KD, 23/39                                                                                                                          |
 | 172 | Habo           | 13456  | MeetingPlus               | html   | 2022 | member    | yes         | 2      | S, KD, C, V, MP, Liberalt initiativ, 18/35                                                                                               |
-| 173 | Sunne          | 13356  | Lex2                      | api    | 2021 | member    | no          | 3      | M+C+L (Sunnealliansen), 20/41                                                                                                            |
+| 173 | Sunne          | 13356  | Lex2                      | api    | 2021 | member    | no          | 3      | M+C+L (Sunnealliansen), 20/41, minority                                                                                                  |
 | 174 | Götene         | 13286  | Netpublicator             | api    | 2019 | member    | yes         | 2      | GF 12 + M 3 + C 3 + KD 2 = 20/35 (Götenealliansen; composition for 2026-2030 inferred)                                                   |
 | 175 | Fagersta       | 13072  | Netpublicator             | api    | 2014 | member    | no          | 2      | S+V+C, 20/35                                                                                                                             |
 | 176 | Mönsterås      | 13069  | WordPress                 | pdf    | 2022 | member    | no          | 3      | S+M, 26/49                                                                                                                               |
