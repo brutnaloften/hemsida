@@ -5,9 +5,6 @@ name: Local sources reachability
 # them differently. Nothing else is fetched and nothing is committed. Run by hand only.
 on:
   workflow_dispatch:
-  # TEMPORARY: one run from this PR, removed in the next commit.
-  pull_request:
-    types: [opened]
 
 permissions:
   contents: read

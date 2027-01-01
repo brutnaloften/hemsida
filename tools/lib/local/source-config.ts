@@ -50,7 +50,7 @@ const sourceHostSchema = z
     host: hostSchema,
     schedule: z.enum(SCHEDULES),
     reason: z.string().min(1),
-    /** When robots.txt (or its absence) was last read by a person; null when it never answered. */
+    /** When robots.txt (or its absence) was last seen; null when it never answered. */
     robotsRead: isoDateSchema.nullable(),
   })
   .superRefine((h, ctx) => {

@@ -57,5 +57,8 @@ for (const config of selected) {
 
 ## Reachability
 
+A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host except Malmö's two
+(`malmo.se`, `motenmedborgarportal.malmo.se`) and `meetingsplus.vll.se`.
+
 `.github/workflows/local-reachability.yml` (dispatch only) runs `tools/local-reachability.ts`: robots.txt
 once per configured host, from a GitHub runner, with the status in the job summary.

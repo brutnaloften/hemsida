@@ -157,6 +157,13 @@ function decodeText(bytes: Uint8Array, contentType: string): string {
   return new TextDecoder().decode(bytes);
 }
 
+/** fetch() says only "fetch failed"; the code (DNS, TLS, timeout) is on the cause. */
+function errorDetail(err: unknown): string {
+  if (!(err instanceof Error)) return String(err);
+  const code = (err.cause as { code?: string } | undefined)?.code;
+  return code ? `${err.message} (${code})` : err.message;
+}
+
 const CHALLENGE_TITLE =
   /just a moment|attention required|access denied|checking your browser|captcha|are you (a )?(human|robot)|verify(ing)? (that )?you are|request rejected|robot check/i;
 
@@ -236,7 +243,7 @@ export function createFetchSession(options: FetchSessionOptions) {
         return { status: response.status, headers: response.headers, bytes };
       } catch (err) {
         if (err instanceof FetchFailed) throw err;
-        throw new FetchFailed(url.href, err instanceof Error ? err.message : String(err));
+        throw new FetchFailed(url.href, errorDetail(err));
       } finally {
         lastEnd.set(host, now());
       }
