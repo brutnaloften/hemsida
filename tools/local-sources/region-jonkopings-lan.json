@@ -1,0 +1,14 @@
+{
+  "level": "region",
+  "slug": "jonkopings-lan",
+  "adapter": "linklist",
+  "hosts": [
+    {
+      "host": "www.rjl.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://www.rjl.se/Demokrati/handlingar-och-protokoll/regionfullmaktige2/"]
+}

@@ -1,0 +1,20 @@
+{
+  "level": "region",
+  "slug": "norrbotten",
+  "adapter": "ciceron",
+  "hosts": [
+    {
+      "host": "diariet.nll.se",
+      "schedule": "allowed",
+      "reason": "no robots.txt, undocumented API; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "www.norrbotten.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://diariet.nll.se/"]
+}

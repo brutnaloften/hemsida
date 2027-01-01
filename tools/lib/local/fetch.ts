@@ -1,0 +1,490 @@
+/**
+ * The only way the local ingest talks to a council's servers (docs/local-ingest.md, "Fetching").
+ * Every request, redirect hops included, passes the never list, the place's config, the schedule
+ * for the run's mode and the host's robots.txt, and hosts get at most one request per second (or
+ * their Crawl-delay). A refusal, a challenge, a login or a disallow stops the place; nothing is
+ * retried and nothing is routed around.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { writeFileAtomic, writeJsonAtomic } from '../json.ts';
+import { isAllowed, NO_RULES, parseRobots, type RobotsRules } from './robots.ts';
+import { neverReason, placeKey, type FetchMode, type SourceConfig } from './source-config.ts';
+
+/** The name robots.txt groups are matched against. */
+export const PRODUCT_TOKEN = 'brutna-loften-tools';
+export const USER_AGENT = `${PRODUCT_TOKEN} (+https://github.com/brutnaloften/hemsida; sequential, 1 request/s, cached)`;
+
+const MIN_INTERVAL_MS = 1000;
+const TIMEOUT_MS = 60_000;
+const MAX_BYTES = 100 * 1024 * 1024;
+const MAX_ROBOTS_BYTES = 500 * 1024;
+const MAX_REDIRECTS = 5;
+
+/** Statuses that mean the server does not want this client. */
+const REFUSALS = new Set([401, 403, 407, 429, 451]);
+
+export type ContentKind = 'pdf' | 'zip' | 'html' | 'json' | 'other';
+
+/** By the bytes, never by the file name or the Content-Type: a "protocol" download can be a ZIP. */
+export function sniffKind(bytes: Uint8Array): ContentKind {
+  const head = Buffer.from(bytes.subarray(0, 1024)).toString('latin1');
+  if (head.startsWith('PK\x03\x04') || head.startsWith('PK\x05\x06')) return 'zip';
+  if (head.includes('%PDF-')) return 'pdf';
+  const text = head.replace(/^\xef\xbb\xbf/, '').trimStart();
+  if (/^<(!doctype html|html|head|body|!--)/i.test(text)) return 'html';
+  if (/^[[{]/.test(text)) return 'json';
+  return 'other';
+}
+
+export type StopReason = 'robots' | 'robots-unavailable' | 'status' | 'challenge' | 'login';
+
+/** The place is stopped for the rest of the run. Report it; do not work around it. */
+export class PlaceStopped extends Error {
+  readonly reason: StopReason;
+  readonly url: string;
+  readonly status: number | undefined;
+  constructor(reason: StopReason, url: string, status?: number) {
+    super(`stopped (${reason}${status === undefined ? '' : ` ${status}`}): ${url}`);
+    this.name = 'PlaceStopped';
+    this.reason = reason;
+    this.url = url;
+    this.status = status;
+  }
+}
+
+/** A request the project's own rules forbid. Nothing was sent. */
+export class PolicyError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'PolicyError';
+  }
+}
+
+/** One URL could not be fetched (404, 500, timeout). Not retried; the place goes on. */
+export class FetchFailed extends Error {
+  readonly url: string;
+  readonly status: number | undefined;
+  constructor(url: string, detail: string, status?: number) {
+    super(`${detail}: ${url}`);
+    this.name = 'FetchFailed';
+    this.url = url;
+    this.status = status;
+  }
+}
+
+export interface FetchedDocument {
+  /** After redirects. */
+  url: string;
+  bytes: Uint8Array;
+  sha256: string;
+  contentType: string;
+  kind: ContentKind;
+  /** Differs from the cached copy, or there was none. */
+  changed: boolean;
+  /** No body was transferred. */
+  fromCache: boolean;
+  text(): string;
+}
+
+export interface GetOptions {
+  /** A document that never changes under its URL: a cached copy is used without a request. */
+  immutable?: boolean;
+}
+
+export interface PlaceReport {
+  place: string;
+  requests: number;
+  stopped?: { reason: StopReason; url: string; status?: number };
+}
+
+export interface PlaceFetcher {
+  /** Read robots.txt for every host of the place. `get` does it first if this was not called. */
+  prepare(): Promise<void>;
+  get(url: string, options?: GetOptions): Promise<FetchedDocument>;
+  report(): PlaceReport;
+}
+
+/** What a robots.txt request gave, shared by the places on the same origin. */
+export interface RobotsResult {
+  url: string;
+  /** Absent when no response came. */
+  status?: number;
+  outcome: 'rules' | 'none' | 'stop';
+  rules: RobotsRules;
+  stop?: StopReason;
+  error?: string;
+}
+
+export interface FetchSessionOptions {
+  mode: FetchMode;
+  /** `tools/out/local-cache`. */
+  cacheDir: string;
+  /** Read the cache only; nothing is requested. */
+  offline?: boolean;
+  fetchImpl?: typeof fetch;
+  now?: () => number;
+  sleep?: (ms: number) => Promise<void>;
+  env?: Record<string, string | undefined>;
+  maxBytes?: number;
+}
+
+interface CacheMeta {
+  url: string;
+  finalUrl: string;
+  sha256: string;
+  contentType: string;
+  etag?: string;
+  lastModified?: string;
+}
+
+interface RawResponse {
+  status: number;
+  headers: Headers;
+  bytes: Uint8Array;
+}
+
+function decodeText(bytes: Uint8Array, contentType: string): string {
+  const charset = /charset="?([\w-]+)/i.exec(contentType)?.[1];
+  if (charset) {
+    try {
+      return new TextDecoder(charset).decode(bytes);
+    } catch {
+      // An unknown label: fall through to UTF-8.
+    }
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+const CHALLENGE_TITLE =
+  /just a moment|attention required|access denied|checking your browser|captcha|are you (a )?(human|robot)|verify(ing)? (that )?you are|request rejected|robot check/i;
+
+/** A CAPTCHA or bot wall, whatever status it comes with. */
+function isChallenge(res: RawResponse): boolean {
+  if (res.headers.has('cf-mitigated')) return true;
+  const waf = res.headers.get('x-amzn-waf-action');
+  if (waf === 'challenge' || waf === 'captcha') return true;
+  const contentType = res.headers.get('content-type') ?? '';
+  if (sniffKind(res.bytes) !== 'html' && !contentType.includes('text/html')) return false;
+  const html = decodeText(res.bytes.subarray(0, 200_000), contentType);
+  const title = /<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1] ?? '';
+  return CHALLENGE_TITLE.test(title) || /_cf_chl_opt|Incapsula incident ID/.test(html);
+}
+
+const LOGIN_PATH = /\/(log-?in|sign-?in|logon|auth|adfs|saml2?|oauth2?)(\/|\.|$)/i;
+
+const isLoginRedirect = (to: URL) =>
+  LOGIN_PATH.test(to.pathname) || to.hostname === 'login.microsoftonline.com';
+
+const isRedirect = (status: number) => [301, 302, 303, 307, 308].includes(status);
+
+export function createFetchSession(options: FetchSessionOptions) {
+  const {
+    mode,
+    cacheDir,
+    offline = false,
+    fetchImpl = fetch,
+    now = Date.now,
+    sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)),
+    env = process.env,
+    maxBytes = MAX_BYTES,
+  } = options;
+  if (mode !== 'scheduled' && env.GITHUB_EVENT_NAME === 'schedule') {
+    throw new PolicyError('a cron run must use the scheduled mode');
+  }
+
+  /** Per host name: the queue, when its last response ended, and its Crawl-delay. */
+  const queues = new Map<string, Promise<unknown>>();
+  const lastEnd = new Map<string, number>();
+  const delays = new Map<string, number>();
+  /** Hosts that sent a 429 or a challenge: no place asks them again in this run. */
+  const blocked = new Map<string, { reason: StopReason; status: number }>();
+  const robotsByOrigin = new Map<string, Promise<RobotsResult>>();
+
+  async function readBody(response: Response, limit: number, url: string): Promise<Uint8Array> {
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    for await (const chunk of response.body ?? []) {
+      chunks.push(chunk as Uint8Array);
+      size += (chunk as Uint8Array).length;
+      if (size > limit) throw new FetchFailed(url, `larger than ${limit} bytes`, response.status);
+    }
+    return Buffer.concat(chunks);
+  }
+
+  /** One request, in the host's turn. `check` runs when the turn comes, before anything is sent. */
+  function request(
+    url: URL,
+    headers: Record<string, string>,
+    limit: number,
+    check: () => void,
+  ): Promise<RawResponse> {
+    const host = url.hostname;
+    const turn = (queues.get(host) ?? Promise.resolve()).then(async () => {
+      check();
+      const interval = Math.max(MIN_INTERVAL_MS, (delays.get(host) ?? 0) * 1000);
+      const wait = (lastEnd.get(host) ?? Number.NEGATIVE_INFINITY) + interval - now();
+      if (wait > 0) await sleep(wait);
+      try {
+        const response = await fetchImpl(url.href, {
+          headers: { 'User-Agent': USER_AGENT, ...headers },
+          redirect: 'manual',
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        const bytes = await readBody(response, limit, url.href);
+        return { status: response.status, headers: response.headers, bytes };
+      } catch (err) {
+        if (err instanceof FetchFailed) throw err;
+        throw new FetchFailed(url.href, err instanceof Error ? err.message : String(err));
+      } finally {
+        lastEnd.set(host, now());
+      }
+    });
+    queues.set(
+      host,
+      turn.catch(() => undefined),
+    );
+    return turn;
+  }
+
+  function assertNotNever(url: URL) {
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      throw new PolicyError(`not an http URL: ${url.href}`);
+    }
+    if (url.username || url.password) throw new PolicyError(`credentials in URL: ${url.host}`);
+    const reason = neverReason(url);
+    if (reason) throw new PolicyError(`never fetched (${reason}): ${url.href}`);
+  }
+
+  async function fetchRobots(origin: string, count: () => void): Promise<RobotsResult> {
+    let url = new URL('/robots.txt', origin);
+    const result = (
+      outcome: RobotsResult['outcome'],
+      extra: Partial<RobotsResult> = {},
+    ): RobotsResult => ({ url: url.href, outcome, rules: NO_RULES, ...extra });
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      assertNotNever(url);
+      const held = blocked.get(url.hostname);
+      if (held) return result('stop', { status: held.status, stop: held.reason });
+      let res: RawResponse;
+      try {
+        res = await request(url, {}, MAX_ROBOTS_BYTES, count);
+      } catch (err) {
+        if (!(err instanceof FetchFailed)) throw err;
+        return result('stop', { stop: 'robots-unavailable', error: err.message });
+      }
+      const { status } = res;
+      if (isChallenge(res)) {
+        blocked.set(url.hostname, { reason: 'challenge', status });
+        return result('stop', { status, stop: 'challenge' });
+      }
+      const location = res.headers.get('location');
+      if (isRedirect(status) && location) {
+        const to = new URL(location, url);
+        if (isLoginRedirect(to)) return result('stop', { status, stop: 'login' });
+        url = to;
+        continue;
+      }
+      if (REFUSALS.has(status)) {
+        if (status === 429) blocked.set(url.hostname, { reason: 'status', status });
+        return result('stop', { status, stop: 'status' });
+      }
+      if (status === 404 || status === 410) return result('none', { status });
+      if (status !== 200) return result('stop', { status, stop: 'robots-unavailable' });
+      const rules = parseRobots(new TextDecoder().decode(res.bytes), PRODUCT_TOKEN);
+      return result(rules.rules.length > 0 || rules.crawlDelay ? 'rules' : 'none', {
+        status,
+        rules,
+      });
+    }
+    return result('stop', { stop: 'robots-unavailable', error: 'too many redirects' });
+  }
+
+  /** robots.txt of an origin, requested once per session. */
+  function robots(origin: string, count: () => void = () => {}): Promise<RobotsResult> {
+    let found = robotsByOrigin.get(origin);
+    if (!found) {
+      found = fetchRobots(origin, count).then((r) => {
+        const host = new URL(origin).hostname;
+        delays.set(host, Math.max(delays.get(host) ?? 0, r.rules.crawlDelay ?? 0));
+        return r;
+      });
+      robotsByOrigin.set(origin, found);
+    }
+    return found;
+  }
+
+  function place(config: SourceConfig): PlaceFetcher {
+    const key = placeKey(config);
+    let stopped: PlaceStopped | undefined;
+    let requests = 0;
+    const count = () => {
+      requests++;
+    };
+
+    function stop(reason: StopReason, url: string, status?: number): never {
+      stopped ??= new PlaceStopped(reason, url, status);
+      throw stopped;
+    }
+
+    /** The never list, the config and the mode. Throws before anything is sent. */
+    function checkPolicy(url: URL) {
+      assertNotNever(url);
+      const host = config.hosts.find((h) => h.host === url.host);
+      if (!host) throw new PolicyError(`${key}: ${url.host} is not in the place's config`);
+      if (host.schedule === 'never') {
+        throw new PolicyError(`${key}: ${url.host} is never fetched (${host.reason})`);
+      }
+      if (host.schedule === 'ask-first' && mode === 'scheduled') {
+        throw new PolicyError(`${key}: ${url.host} is ask-first, not for a scheduled run`);
+      }
+    }
+
+    async function checkRobots(url: URL) {
+      const found = await robots(url.origin, count);
+      if (found.outcome === 'stop') stop(found.stop!, found.url, found.status);
+      if (!isAllowed(found.rules, url)) stop('robots', url.href);
+    }
+
+    let prepared: Promise<void> | undefined;
+    const prepare = () => {
+      prepared ??= (async () => {
+        if (offline) return;
+        for (const host of config.hosts) {
+          if (host.schedule === 'never') continue;
+          if (host.schedule === 'ask-first' && mode === 'scheduled') continue;
+          const protocol =
+            config.start.map((s) => new URL(s)).find((s) => s.host === host.host)?.protocol ??
+            'https:';
+          const found = await robots(`${protocol}//${host.host}`, count);
+          if (found.outcome === 'stop') stop(found.stop!, found.url, found.status);
+        }
+      })();
+      return prepared;
+    };
+
+    const cachePaths = (url: URL) => {
+      const dir = resolve(cacheDir, url.host.replace(':', '_'));
+      const name = createHash('sha256').update(url.href).digest('hex');
+      return { dir, body: resolve(dir, `${name}.bin`), meta: resolve(dir, `${name}.json`) };
+    };
+
+    function readCache(url: URL): { meta: CacheMeta; bytes: Uint8Array } | undefined {
+      const paths = cachePaths(url);
+      if (!existsSync(paths.meta) || !existsSync(paths.body)) return undefined;
+      const meta = JSON.parse(readFileSync(paths.meta, 'utf8')) as CacheMeta;
+      const bytes = readFileSync(paths.body);
+      // A run killed between the two writes leaves a pair that does not match.
+      if (createHash('sha256').update(bytes).digest('hex') !== meta.sha256) return undefined;
+      return { meta, bytes };
+    }
+
+    const document = (
+      meta: CacheMeta,
+      bytes: Uint8Array,
+      changed: boolean,
+      fromCache: boolean,
+    ): FetchedDocument => ({
+      url: meta.finalUrl,
+      bytes,
+      sha256: meta.sha256,
+      contentType: meta.contentType,
+      kind: sniffKind(bytes),
+      changed,
+      fromCache,
+      text: () => decodeText(bytes, meta.contentType),
+    });
+
+    async function get(input: string, getOptions: GetOptions = {}): Promise<FetchedDocument> {
+      const first = new URL(input);
+      first.hash = '';
+      checkPolicy(first);
+      if (stopped) throw stopped;
+      const cached = readCache(first);
+      if (offline) {
+        if (!cached) throw new FetchFailed(first.href, 'not in the cache (offline)');
+        return document(cached.meta, cached.bytes, false, true);
+      }
+      await prepare();
+      if (stopped) throw stopped;
+
+      let url = first;
+      for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+        checkPolicy(url);
+        await checkRobots(url);
+        if (hop === 0 && getOptions.immutable && cached) {
+          return document(cached.meta, cached.bytes, false, true);
+        }
+        const headers: Record<string, string> = {};
+        // The validators belong to the URL that answered, not to one that redirects to it.
+        if (cached && cached.meta.finalUrl === url.href) {
+          if (cached.meta.etag) headers['If-None-Match'] = cached.meta.etag;
+          if (cached.meta.lastModified) headers['If-Modified-Since'] = cached.meta.lastModified;
+        }
+        const res = await request(url, headers, maxBytes, () => {
+          // Another call may have stopped the place while this one waited for its turn.
+          if (stopped) throw stopped;
+          const held = blocked.get(url.hostname);
+          if (held) stop(held.reason, url.href, held.status);
+          requests++;
+        });
+        const { status } = res;
+        if (isChallenge(res)) {
+          blocked.set(url.hostname, { reason: 'challenge', status });
+          stop('challenge', url.href, status);
+        }
+        if (status === 304 && cached) return document(cached.meta, cached.bytes, false, true);
+        const location = res.headers.get('location');
+        if (isRedirect(status) && location) {
+          const to = new URL(location, url);
+          to.hash = '';
+          if (isLoginRedirect(to)) stop('login', to.href, status);
+          url = to;
+          continue;
+        }
+        if (REFUSALS.has(status) || (status === 503 && res.headers.has('retry-after'))) {
+          if (status === 429 || status === 503) {
+            blocked.set(url.hostname, { reason: 'status', status });
+          }
+          stop('status', url.href, status);
+        }
+        if (status !== 200) throw new FetchFailed(url.href, `HTTP ${status}`, status);
+        const meta: CacheMeta = {
+          url: first.href,
+          finalUrl: url.href,
+          sha256: createHash('sha256').update(res.bytes).digest('hex'),
+          contentType: res.headers.get('content-type') ?? '',
+          etag: res.headers.get('etag') ?? undefined,
+          lastModified: res.headers.get('last-modified') ?? undefined,
+        };
+        const paths = cachePaths(first);
+        mkdirSync(paths.dir, { recursive: true });
+        writeFileAtomic(paths.body, res.bytes);
+        writeJsonAtomic(paths.meta, meta);
+        return document(meta, res.bytes, cached?.meta.sha256 !== meta.sha256, false);
+      }
+      throw new FetchFailed(first.href, 'too many redirects');
+    }
+
+    return {
+      prepare,
+      get,
+      report: () => ({
+        place: key,
+        requests,
+        ...(stopped
+          ? {
+              stopped: {
+                reason: stopped.reason,
+                url: stopped.url,
+                ...(stopped.status === undefined ? {} : { status: stopped.status }),
+              },
+            }
+          : {}),
+      }),
+    };
+  }
+
+  return { place, robots };
+}

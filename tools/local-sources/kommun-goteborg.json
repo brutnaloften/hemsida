@@ -1,0 +1,22 @@
+{
+  "level": "kommun",
+  "slug": "goteborg",
+  "adapter": "goteborg",
+  "hosts": [
+    {
+      "host": "goteborg.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "www4.goteborg.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": [
+    "https://goteborg.se/wps/portal/start/kommun-och-politik/handlingar-och-protokoll/namndhandlingar/valj-namnd-och-ar"
+  ]
+}

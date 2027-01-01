@@ -1,0 +1,14 @@
+{
+  "level": "kommun",
+  "slug": "helsingborg",
+  "adapter": "ciceron",
+  "hosts": [
+    {
+      "host": "diariet.helsingborg.se",
+      "schedule": "allowed",
+      "reason": "no robots.txt, undocumented API; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://diariet.helsingborg.se/"]
+}

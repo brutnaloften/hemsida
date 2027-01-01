@@ -1,0 +1,20 @@
+{
+  "level": "region",
+  "slug": "halland",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "politik.regionhalland.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "www.regionhalland.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://politik.regionhalland.se/committees/regionfullmaktige"]
+}

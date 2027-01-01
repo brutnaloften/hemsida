@@ -1,0 +1,314 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  createFetchSession,
+  FetchFailed,
+  PlaceStopped,
+  PolicyError,
+  sniffKind,
+  USER_AGENT,
+  type FetchSessionOptions,
+} from './fetch.ts';
+import type { Schedule, SourceConfig } from './source-config.ts';
+
+type Reply = { status?: number; body?: string; headers?: Record<string, string> };
+type Route = Reply | ((headers: Record<string, string>) => Reply);
+
+/** A fake set of servers on a fake clock: what was asked for, and when. */
+function fakeServer(routes: Record<string, Route>) {
+  let time = 0;
+  const log: { url: string; at: number; headers: Record<string, string> }[] = [];
+  return {
+    log,
+    urls: () => log.map((r) => r.url),
+    now: () => time,
+    sleep: async (ms: number) => {
+      time += ms;
+    },
+    fetchImpl: (async (input: string, init: RequestInit) => {
+      const headers = init.headers as Record<string, string>;
+      log.push({ url: input, at: time, headers });
+      const route = routes[input] ?? { status: 404 };
+      const {
+        status = 200,
+        body = '',
+        headers: h,
+      } = typeof route === 'function' ? route(headers) : route;
+      return new Response(status === 304 ? null : body, { status, headers: h });
+    }) as unknown as typeof fetch,
+  };
+}
+
+const ROBOTS = 'https://a.example.se/robots.txt';
+const DOC = 'https://a.example.se/doc';
+
+const config = (
+  slug = 'malmo',
+  hosts: [string, Schedule][] = [['a.example.se', 'allowed']],
+): SourceConfig => ({
+  level: 'kommun',
+  slug,
+  adapter: 'test',
+  hosts: hosts.map(([host, schedule]) => ({ host, schedule, reason: 'test', robotsRead: null })),
+  start: [`https://${hosts[0]![0]}/`],
+});
+
+let cacheDir: string;
+beforeEach(() => {
+  cacheDir = mkdtempSync(join(tmpdir(), 'local-cache-'));
+});
+afterEach(() => rmSync(cacheDir, { recursive: true, force: true }));
+
+const session = (server: ReturnType<typeof fakeServer>, extra: Partial<FetchSessionOptions> = {}) =>
+  createFetchSession({
+    mode: 'scheduled',
+    cacheDir,
+    env: {},
+    fetchImpl: server.fetchImpl,
+    now: server.now,
+    sleep: server.sleep,
+    ...extra,
+  });
+
+const stopOf = async (promise: Promise<unknown>) => {
+  const err = await promise.then(
+    () => undefined,
+    (e: unknown) => e,
+  );
+  expect(err).toBeInstanceOf(PlaceStopped);
+  return err as PlaceStopped;
+};
+
+describe('robots.txt', () => {
+  it('is read first, and a disallowed path is not requested and stops the place', async () => {
+    const server = fakeServer({
+      [ROBOTS]: { body: 'User-agent: *\nDisallow: /admin\n' },
+      [DOC]: { body: 'ok' },
+    });
+    const place = session(server).place(config());
+    expect((await stopOf(place.get('https://a.example.se/admin/x'))).reason).toBe('robots');
+    await stopOf(place.get(DOC));
+    expect(server.urls()).toEqual([ROBOTS]);
+    expect(place.report().stopped?.reason).toBe('robots');
+  });
+
+  it('honours Crawl-delay, else one request a second, per host', async () => {
+    const server = fakeServer({
+      [ROBOTS]: { body: 'User-agent: *\nCrawl-delay: 30\n' },
+      [DOC]: { body: 'ok' },
+      'https://b.example.se/x': { body: 'ok' },
+    });
+    const place = session(server).place(
+      config('malmo', [
+        ['a.example.se', 'allowed'],
+        ['b.example.se', 'allowed'],
+      ]),
+    );
+    await Promise.all([place.get(DOC), place.get(DOC)]);
+    // After the first host's calls: the fake clock is shared.
+    await place.get('https://b.example.se/x');
+    await place.get('https://b.example.se/x');
+    const times = (host: string) =>
+      server.log.filter((r) => new URL(r.url).host === host).map((r) => r.at);
+    const gaps = (at: number[]) => at.slice(1).map((t, i) => t - at[i]!);
+    expect(gaps(times('a.example.se'))).toEqual([30_000, 30_000]);
+    expect(gaps(times('b.example.se')).at(-1)).toBe(1000);
+    expect(server.log.every((r) => r.headers['User-Agent'] === USER_AGENT)).toBe(true);
+  });
+
+  it('applies the group naming us over *', async () => {
+    const server = fakeServer({
+      [ROBOTS]: {
+        body: 'User-agent: *\nAllow: /\n\nUser-agent: Brutna-Loften-Tools\nDisallow: /doc\n',
+      },
+    });
+    await stopOf(session(server).place(config()).get(DOC));
+  });
+
+  it.each([500, 400])('stops the place when robots.txt answers %d', async (status) => {
+    const server = fakeServer({ [ROBOTS]: { status } });
+    const err = await stopOf(session(server).place(config()).get(DOC));
+    expect(err.reason).toBe('robots-unavailable');
+    expect(server.urls()).toEqual([ROBOTS]);
+  });
+
+  it('treats 404 as no rules and is asked once per run for all places', async () => {
+    const server = fakeServer({ [DOC]: { body: 'ok' } });
+    const run = session(server);
+    await run.place(config('malmo')).get(DOC);
+    await run.place(config('lund')).get(DOC);
+    expect(server.urls()).toEqual([ROBOTS, DOC, DOC]);
+  });
+
+  it('is checked again on a redirect to another host, which must be configured', async () => {
+    const server = fakeServer({
+      [DOC]: { status: 302, headers: { location: 'https://b.example.se/private' } },
+      'https://b.example.se/robots.txt': { body: 'User-agent: *\nDisallow: /private\n' },
+    });
+    const both = config('malmo', [
+      ['a.example.se', 'allowed'],
+      ['b.example.se', 'allowed'],
+    ]);
+    await stopOf(session(server).place(both).get(DOC));
+    expect(server.urls()).not.toContain('https://b.example.se/private');
+    await expect(session(server).place(config()).get(DOC)).rejects.toThrow(PolicyError);
+  });
+});
+
+describe('refusals', () => {
+  it.each([401, 403, 429])('%d stops the place without a retry', async (status) => {
+    const server = fakeServer({ [DOC]: { status } });
+    const place = session(server).place(config());
+    expect(await stopOf(place.get(DOC))).toMatchObject({ reason: 'status', status });
+    await stopOf(place.get('https://a.example.se/other'));
+    expect(server.urls()).toEqual([ROBOTS, DOC]);
+  });
+
+  it('403 on robots.txt stops the place', async () => {
+    const server = fakeServer({ [ROBOTS]: { status: 403 } });
+    await stopOf(session(server).place(config()).get(DOC));
+    expect(server.urls()).toEqual([ROBOTS]);
+  });
+
+  it('429 closes the host for other places too; 403 does not', async () => {
+    for (const [status, asked] of [
+      [429, 1],
+      [403, 2],
+    ] as const) {
+      const server = fakeServer({ [DOC]: { status } });
+      const run = session(server);
+      await stopOf(run.place(config('malmo')).get(DOC));
+      await stopOf(run.place(config('lund')).get(DOC));
+      expect(server.urls().filter((u) => u === DOC)).toHaveLength(asked);
+    }
+  });
+
+  it.each<[string, Reply]>([
+    ['a Cloudflare challenge', { status: 503, headers: { 'cf-mitigated': 'challenge' } }],
+    ['a CAPTCHA page with status 200', { body: '<!DOCTYPE html><title>Just a moment...</title>' }],
+  ])('stops on %s', async (_, reply) => {
+    const server = fakeServer({ [DOC]: reply });
+    expect((await stopOf(session(server).place(config()).get(DOC))).reason).toBe('challenge');
+  });
+
+  it('stops on a redirect to a login without following it', async () => {
+    const server = fakeServer({
+      [DOC]: { status: 302, headers: { location: '/Account/Login?ReturnUrl=%2Fdoc' } },
+    });
+    expect((await stopOf(session(server).place(config()).get(DOC))).reason).toBe('login');
+    expect(server.urls()).toEqual([ROBOTS, DOC]);
+  });
+
+  it('a 500 fails the document only, without a retry', async () => {
+    const server = fakeServer({ [DOC]: { status: 500 }, 'https://a.example.se/b': { body: 'ok' } });
+    const place = session(server).place(config());
+    await expect(place.get(DOC)).rejects.toThrow(FetchFailed);
+    await place.get('https://a.example.se/b');
+    expect(server.urls().filter((u) => u === DOC)).toHaveLength(1);
+  });
+});
+
+describe('schedule and never list', () => {
+  const askFirst = config('malmo', [['a.example.se', 'ask-first']]);
+
+  it('a scheduled run requests nothing from an ask-first host; a manual one does', async () => {
+    const server = fakeServer({ [DOC]: { body: 'ok' } });
+    const place = session(server).place(askFirst);
+    await place.prepare();
+    await expect(place.get(DOC)).rejects.toThrow(/ask-first/);
+    expect(server.urls()).toEqual([]);
+    await session(server, { mode: 'manual' }).place(askFirst).get(DOC);
+    expect(server.urls()).toEqual([ROBOTS, DOC]);
+  });
+
+  it('a cron run cannot use the manual mode', () => {
+    const server = fakeServer({});
+    expect(() =>
+      session(server, { mode: 'manual', env: { GITHUB_EVENT_NAME: 'schedule' } }),
+    ).toThrow(PolicyError);
+  });
+
+  it.each([
+    'https://skane.se/x',
+    'https://www.skane.se/x',
+    'https://WWW.SKANE.SE./x',
+    'https://opengov.360online.com/Meetings/REGIONBLEKINGE',
+    'https://umea.opengov.360online.com/',
+    'https://malmo.vansterpartiet.se/',
+    'https://www.svt.se/',
+    'https://drive.google.com/uc?id=1',
+    'https://drive.google.com/%75c?id=1',
+  ])('refuses %s in every mode, even from a config that lists it', async (url) => {
+    const server = fakeServer({});
+    const listed = config('malmo', [[new URL(url).host, 'allowed']]);
+    for (const extra of [
+      { mode: 'scheduled' },
+      { mode: 'manual' },
+      { mode: 'manual', offline: true },
+    ] as const) {
+      await expect(session(server, extra).place(listed).get(url)).rejects.toThrow(/never fetched/);
+    }
+    expect(server.urls()).toEqual([]);
+  });
+
+  it('refuses a redirect to a never host', async () => {
+    const server = fakeServer({
+      [DOC]: { status: 301, headers: { location: 'https://www.skane.se/doc' } },
+    });
+    await expect(session(server).place(config()).get(DOC)).rejects.toThrow(/never fetched/);
+    expect(server.urls()).toEqual([ROBOTS, DOC]);
+  });
+
+  it('refuses a host the config does not list', async () => {
+    const server = fakeServer({});
+    await expect(session(server).place(config()).get('https://c.example.se/')).rejects.toThrow(
+      PolicyError,
+    );
+    expect(server.urls()).toEqual([]);
+  });
+});
+
+describe('cache', () => {
+  it('revalidates with the ETag and says whether the bytes changed', async () => {
+    let version = 'one';
+    const server = fakeServer({
+      [DOC]: (h) =>
+        h['If-None-Match'] === version
+          ? { status: 304 }
+          : { body: version, headers: { etag: version } },
+    });
+    const get = () => session(server).place(config()).get(DOC);
+    expect(await get()).toMatchObject({ changed: true, fromCache: false });
+    const same = await get();
+    expect(same).toMatchObject({ changed: false, fromCache: true });
+    expect(same.text()).toBe('one');
+    version = 'two';
+    expect(await get()).toMatchObject({ changed: true, fromCache: false });
+  });
+
+  it('does not request an immutable document again, and reads the cache offline', async () => {
+    const server = fakeServer({ [DOC]: { body: '%PDF-1.7' } });
+    await session(server).place(config()).get(DOC, { immutable: true });
+    const again = await session(server).place(config()).get(DOC, { immutable: true });
+    expect(again).toMatchObject({ fromCache: true, kind: 'pdf' });
+    expect(server.urls().filter((u) => u === DOC)).toHaveLength(1);
+    const before = server.log.length;
+    const offline = session(server, { offline: true }).place(config());
+    await offline.get(DOC);
+    await expect(offline.get('https://a.example.se/b')).rejects.toThrow(/offline/);
+    expect(server.log).toHaveLength(before);
+  });
+});
+
+describe('sniffKind', () => {
+  it('goes by the content', () => {
+    const kind = (s: string) => sniffKind(Buffer.from(s, 'latin1'));
+    expect(kind('PK\x03\x04rest')).toBe('zip');
+    expect(kind('%PDF-1.4\n')).toBe('pdf');
+    expect(kind('  <!doctype html><html>')).toBe('html');
+    expect(kind('[{"a":1}]')).toBe('json');
+    expect(kind('hello')).toBe('other');
+  });
+});

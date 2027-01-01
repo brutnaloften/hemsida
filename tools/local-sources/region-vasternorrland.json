@@ -1,0 +1,14 @@
+{
+  "level": "region",
+  "slug": "vasternorrland",
+  "adapter": "vasternorrland",
+  "hosts": [
+    {
+      "host": "www.rvn.se",
+      "schedule": "ask-first",
+      "reason": "the listing endpoint is under the disallowed /api/; PDFs are allowed (hemsida-iemu.24)",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://www.rvn.se/"]
+}

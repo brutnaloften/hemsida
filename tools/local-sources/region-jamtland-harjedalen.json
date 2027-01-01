@@ -1,0 +1,14 @@
+{
+  "level": "region",
+  "slug": "jamtland-harjedalen",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "forum.regionjh.se",
+      "schedule": "allowed",
+      "reason": "robots.txt read during hemsida-iemu.2 permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://forum.regionjh.se/committees/regionfullmaktige"]
+}
