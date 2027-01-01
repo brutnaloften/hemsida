@@ -24,7 +24,7 @@ export interface FiledMotion {
 export interface MeetingView {
   /**
    * The decisions and motion answers, in paragraph order. An election is here only when the council
-   * votes on it: the vote is what the page would otherwise lose.
+   * votes on it or a party reserves itself: that is what the page would otherwise lose.
    */
   decisions: DecisionView[];
   /** The motions handed in at the meeting. */
@@ -32,7 +32,8 @@ export interface MeetingView {
 }
 
 const onMeetingPage = (item: LocalItem) =>
-  isDecision(item) || (item.kind === 'election' && item.votes.length > 0);
+  isDecision(item) ||
+  (item.kind === 'election' && (item.votes.length > 0 || item.reservations.length > 0));
 
 export function meetingView(meeting: LocalMeeting): MeetingView {
   const items = [...meeting.items].sort(byParagraph);

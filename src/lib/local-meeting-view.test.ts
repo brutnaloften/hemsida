@@ -95,11 +95,13 @@ describe('meetingView', () => {
       item('5', { kind: 'procedural' }),
       item('6', { kind: 'interpellation' }),
       item('7', { kind: 'motions_filed', outcome: 'not_stated' }),
+      item('8', { kind: 'election', reservations: ['M'] }),
     ]),
   );
 
-  it('lists decisions in paragraph order, and an election only with a vote', () => {
-    expect(view.decisions.map((d) => d.paragraph)).toEqual(['2', '4', '10']);
+  it('lists decisions in paragraph order, and an election only with a vote or reservation', () => {
+    expect(view.decisions.map((d) => d.paragraph)).toEqual(['2', '4', '8', '10']);
+    expect(view.decisions[2]!.reservations).toEqual(['M']);
     expect(view.filed).toEqual([{ paragraph: '7', title: 'Ärende 7' }]);
   });
 
