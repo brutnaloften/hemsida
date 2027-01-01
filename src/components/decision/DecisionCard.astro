@@ -6,6 +6,7 @@
  */
 import FigureBlock from '@/components/FigureBlock.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
+import { ResultBadge } from '@/components/ui/result-badge';
 import { VoteSummary } from '@/components/ui/vote-summary';
 import {
   cardPoint,
@@ -67,7 +68,7 @@ const documents = trail.map((t) => ({ ...trailParts(t, d), t, trailing: trailMar
     {stances.map((line) => <p class="text-sm text-muted-foreground">{line}</p>)}
   </div>
   <div class="grid min-w-0 gap-2.5">
-    <p class="text-[0.9375rem] font-semibold">{text.resultOf(d).label}</p>
+    <ResultBadge {...text.resultOf(d)} />
     {vote && <VoteSummary totals={vote.totals} sides={sideParties(vote.parties, termParties)} roles={roleRecord(termParties)} />}
     {text.cardNotes(d, point).map((n) => <p class="max-w-[60ch] text-sm text-muted-foreground">{n}</p>)}
   </div>

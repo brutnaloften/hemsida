@@ -1,5 +1,5 @@
 /** The list row of a motion, pure so it can be tested without Astro. */
-import type { MotionResult, MotionRowData } from '@/lib/motion-filter';
+import type { MotionRowData } from '@/lib/motion-filter';
 import { MOTION_RESULT_LABELS } from '@/lib/motion-filter';
 import {
   ANSWERS,
@@ -8,6 +8,7 @@ import {
   motionDecisions,
   motionHeading,
   motionParties,
+  motionResult,
   type Answer,
   type DecisionsByReport,
 } from '@/lib/motion-page';
@@ -15,14 +16,6 @@ import { countWord } from '@/lib/decision-text';
 import type { Motion } from '@/schema/motion';
 
 const ORDER: Answer[] = ['rejected', 'adopted', 'partly', 'pending', 'missing'];
-
-function resultOf(answers: readonly Answer[]): MotionResult {
-  const all = (a: Answer) => answers.every((x) => x === a);
-  if (all('rejected')) return 'avslas';
-  if (all('adopted')) return 'bifalls';
-  if (answers.some((a) => a === 'adopted' || a === 'partly')) return 'delvis';
-  return answers.includes('pending') ? 'oavgjort' : 'saknas';
-}
 
 function repeats({ title, formal }: { title: string; formal: string | undefined }, other: string) {
   return (formal ?? title).toLocaleLowerCase('sv').includes(other.toLocaleLowerCase('sv'));
@@ -39,7 +32,7 @@ export function motionRow(
     m.yrkanden.length === 0
       ? [commonAnswer(m, decisions, today)!]
       : m.yrkanden.map((y) => answerOf(y, decisions, m.term, today));
-  const result = resultOf(answers);
+  const result = motionResult(answers);
   const present = ORDER.filter((a) => answers.includes(a));
   const heading = motionHeading(m);
   const answering = motionDecisions(m, decisions);

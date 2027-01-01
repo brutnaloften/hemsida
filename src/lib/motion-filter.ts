@@ -2,6 +2,7 @@
  * The motion list: its rows, filters, sort and their (de)serialisation to the URL query string.
  * Pure functions so they can be tested without a DOM. Params: q, parti, svar, sortera.
  */
+import type { ResultTone } from '@/lib/decision-text';
 import { PARTIES } from '@/schema/promise';
 
 type Party = (typeof PARTIES)[number];
@@ -22,6 +23,14 @@ export const MOTION_RESULT_LABELS: Record<MotionResult, string> = {
   delvis: 'Bifalls delvis',
   oavgjort: 'Svar återstår',
   saknas: 'Svar saknas',
+};
+
+export const MOTION_RESULT_TONES: Record<MotionResult, ResultTone> = {
+  avslas: 'no',
+  bifalls: 'yes',
+  delvis: 'mixed',
+  oavgjort: 'neutral',
+  saknas: 'neutral',
 };
 
 /** One motion in the list, as served in `<term>/motioner.json`. */

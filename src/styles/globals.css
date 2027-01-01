@@ -625,8 +625,12 @@
     background-color: hsl(var(--border));
     background-image: none;
   }
+  /* `ResultBadge`: how a decision, motion or vote ends. */
   .result-tag {
-    @apply inline-flex min-h-8 items-center rounded border-2 px-3 text-sm font-semibold;
+    @apply inline-flex min-h-8 items-center gap-2 justify-self-start rounded border-2 px-3 py-0.5 text-sm font-semibold leading-snug;
+  }
+  .result-tag > svg {
+    @apply h-4 w-4 shrink-0;
   }
   .result-tag[data-tone="yes"] {
     background-color: var(--vote-yes-bg);

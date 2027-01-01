@@ -2,6 +2,8 @@
  * Folds a promise's prop, bet and sfs evidence into one card per Riksdag decision, at build time.
  * A view only: verdict logic keeps reading `evidence`. Pure so it can be tested without Astro.
  */
+import type { ResultTone } from '@/lib/decision-text';
+import { MOTION_RESULT_TONES } from '@/lib/motion-filter';
 import {
   countHandlers,
   documentKeys,
@@ -12,9 +14,11 @@ import {
 } from '@/lib/decision-page';
 import { countWord, PROPOSAL_KIND_LABELS } from '@/lib/decision-text';
 import {
+  answerOf,
   answerSentence,
   byReport,
   commonAnswer,
+  motionResult,
   groupYrkanden,
   motionHeading,
   type DecisionsByReport,
@@ -302,8 +306,9 @@ export function buildMotionIndex(
 export interface MotionCardData {
   motion: Motion;
   heading: ReturnType<typeof motionHeading>;
-  /** What the Riksdag does with the yrkanden, as a sentence. */
+  /** What the Riksdag does with the yrkanden, without the full stop. */
   answer: string;
+  tone: ResultTone;
   /** How many yrkanden there are, when the answer does not say it. */
   countNote: string | undefined;
   /**
@@ -329,7 +334,14 @@ export function motionCard(
   return {
     motion,
     heading: motionHeading(motion),
-    answer: `${answerSentence(motion, index.reports, today)}.`,
+    answer: answerSentence(motion, index.reports, today),
+    tone: MOTION_RESULT_TONES[
+      motionResult(
+        n === 0
+          ? [common!]
+          : motion.yrkanden.map((y) => answerOf(y, index.reports, motion.term, today)),
+      )
+    ],
     countNote: n > 1 && uncounted ? `Motionen har ${countWord(n, true)} yrkanden.` : undefined,
     votes: groups.length === 1 && groups[0]!.votes.length > 0 ? groups[0] : undefined,
   };

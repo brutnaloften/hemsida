@@ -10,6 +10,7 @@ import {
   searchText,
   serializeFilters,
   type MotionRowData,
+  MOTION_RESULT_TONES,
 } from '@/lib/motion-filter';
 import { PARTIES } from '@/schema/promise';
 
@@ -84,5 +85,17 @@ describe('motion filters', () => {
   it('counts promises and lists the parties in order', () => {
     expect(countRows(rows)).toEqual({ total: 3, withPromises: 1 });
     expect(partiesIn(rows)).toEqual(PARTIES.filter((p) => ['S', 'V', 'C'].includes(p)));
+  });
+});
+
+describe('MOTION_RESULT_TONES', () => {
+  it('gives only a yes, a no and a partly an icon', () => {
+    expect(MOTION_RESULT_TONES).toEqual({
+      avslas: 'no',
+      bifalls: 'yes',
+      delvis: 'mixed',
+      oavgjort: 'neutral',
+      saknas: 'neutral',
+    });
   });
 });

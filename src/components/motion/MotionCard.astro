@@ -6,6 +6,7 @@
  */
 import FigureBlock from '@/components/FigureBlock.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
+import { ResultBadge } from '@/components/ui/result-badge';
 import YrkandeVotes from '@/components/motion/YrkandeVotes.astro';
 import type { MotionCardData } from '@/lib/decision-group';
 import { orderedParties } from '@/lib/decision-page';
@@ -42,7 +43,7 @@ const { motion: m, heading } = card;
     {heading.formal && <p class="text-sm text-muted-foreground [overflow-wrap:anywhere]">{heading.formal}</p>}
   </div>
   <div class="grid min-w-0 gap-2.5">
-    <p class="text-[0.9375rem] font-semibold">{card.answer}</p>
+    <ResultBadge tone={card.tone} label={card.answer} />
     {card.countNote && <p class="text-sm text-muted-foreground">{card.countNote}</p>}
     {card.votes && (
       <YrkandeVotes

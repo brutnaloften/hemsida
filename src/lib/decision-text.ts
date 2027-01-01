@@ -117,7 +117,7 @@ export type ResultTone = 'yes' | 'no' | 'mixed' | 'neutral';
 const RESULTS: Record<Decision['outcome'], { label: string; tone: ResultTone }> = {
   adopted: { label: 'Riksdagen säger ja', tone: 'yes' },
   rejected: { label: 'Riksdagen säger nej', tone: 'no' },
-  partly: { label: 'Riksdagen säger ja till en del', tone: 'mixed' },
+  partly: { label: 'Riksdagen säger delvis ja', tone: 'mixed' },
   motions_rejected: { label: 'Riksdagen säger nej till motionerna', tone: 'no' },
   motions_supported: { label: 'Riksdagen säger ja till förslag i motioner', tone: 'yes' },
   filed: { label: 'Riksdagen avslutar ärendet', tone: 'neutral' },

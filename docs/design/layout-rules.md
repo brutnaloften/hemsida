@@ -59,3 +59,10 @@ One radius, 4px, on the site and on the share cards. The owner decided it on 202
 It draws an 8px bar, then one row per side that has votes: label, figure, party chips. Absent
 members are in the bar and its spoken label, not in a row. The result ("Riksdagen säger ja") goes
 above it and any note about the vote below.
+
+## The result badge
+
+How a decision, motion, chamber vote or council item ends is always `ResultBadge` in
+`src/components/ui/result-badge.tsx`, on a line of its own: a check for yes, a cross for no, a
+half-filled square for partly, no icon for a neutral outcome. The label carries the meaning; the
+icon is hidden from screen readers. The owner picked this on 2027-01-01 (bead `hemsida-tk9v`).

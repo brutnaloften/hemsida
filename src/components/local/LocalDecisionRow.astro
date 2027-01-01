@@ -6,6 +6,7 @@
  */
 import LocalVote from '@/components/local/LocalVote.astro';
 import PartyCodes from '@/components/local/PartyCodes.astro';
+import { ResultBadge } from '@/components/ui/result-badge';
 import { longDate } from '@/lib/decision-text';
 import type { DecisionView, LocalParty } from '@/lib/place-page';
 
@@ -24,7 +25,7 @@ const { decision, parties, governing } = Astro.props;
     <p class="text-sm text-muted-foreground">{longDate(decision.date)}</p>
   </div>
   <div class="grid min-w-0 gap-2.5">
-    {decision.result && <p class="text-[0.9375rem] font-semibold">{decision.result}</p>}
+    {decision.result && <ResultBadge tone={decision.tone} label={decision.result} />}
     {decision.method && <p class="text-sm text-muted-foreground">{decision.method}</p>}
     {decision.votes.map((vote) => <LocalVote vote={vote} parties={parties} governing={governing} />)}
     {

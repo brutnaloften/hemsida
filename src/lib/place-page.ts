@@ -3,6 +3,7 @@
  * places have pages, the seats, the latest decisions and motions, and the Swedish text that
  * depends on them. Pure functions over the place records and local files, without Astro.
  */
+import type { ResultTone } from '@/lib/decision-text';
 import type { LocalItem, LocalMeeting, LocalMotions, LocalVote } from '../schema/local-meeting';
 import type { Place, PlaceLevel, PlaceTerm } from '../schema/place';
 import { joinNames, longDate } from './decision-text';
@@ -219,6 +220,12 @@ export function outcomeLabel(outcome: LocalItem['outcome']): string | undefined 
   }
 }
 
+/** Only a yes or a no gets an icon; the other answers are neutral. */
+export function outcomeTone(outcome: LocalItem['outcome'] | undefined): ResultTone {
+  if (outcome === 'approved') return 'yes';
+  return outcome === 'rejected' ? 'no' : 'neutral';
+}
+
 /** The same answer on a motion's own row, where what was withdrawn or dropped is the motion. */
 function motionOutcomeLabel(outcome: LocalItem['outcome']): string | undefined {
   if (outcome === 'withdrawn') return 'Återtagen';
@@ -231,6 +238,7 @@ export interface DecisionView {
   title: string;
   date: string;
   result: string | undefined;
+  tone: ResultTone;
   /** "Utan omröstning", or that a vote's figures could not be read. */
   method: string | undefined;
   votes: VoteView[];
@@ -243,6 +251,7 @@ function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionView {
     title: item.title,
     date: meeting.date,
     result: outcomeLabel(item.outcome),
+    tone: outcomeTone(item.outcome),
     method:
       item.method === 'no_vote'
         ? 'Utan omröstning'
@@ -281,6 +290,7 @@ export interface MotionView {
   title: string;
   filed: string | undefined;
   status: string | undefined;
+  tone: ResultTone;
   parties: string[];
 }
 
@@ -312,7 +322,8 @@ export function latestMotions(
         lapsed: 'Avskriven',
         unknown: undefined,
       }[motion.status];
-      return { title: motion.title, filed: motion.filed, status, parties: motion.parties };
+      const tone = outcomeTone(motion.status === 'answered' ? item?.outcome : undefined);
+      return { title: motion.title, filed: motion.filed, status, tone, parties: motion.parties };
     });
 }
 
