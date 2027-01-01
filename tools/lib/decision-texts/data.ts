@@ -34,7 +34,12 @@ export function loadDecisionData(root: string): DecisionData {
   const terms = readdirSync(data).filter((n) => /^\d{4}-\d{4}$/.test(n));
   const files = (sub: string) => terms.sort().flatMap((t) => jsonFiles(resolve(data, t, sub)));
   const decisions = files('decisions').map((f) => decisionSchema.parse(read(f)));
-  const index = buildPromiseIndex(files('promises').map((f) => read(f) as LinkedPromiseData));
+  const index = buildPromiseIndex(
+    // The pipeline's offline tests have promise files with no evidence list.
+    files('promises').map(
+      (f) => ({ evidence: [], ...(read(f) as object) }) as unknown as LinkedPromiseData,
+    ),
+  );
   const handlers = countHandlers(decisions);
   const linked = new Set(
     decisions

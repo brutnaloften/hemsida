@@ -42,6 +42,8 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   // hemsida-8acj: the ledger of SFS store keys already considered (`newlyIssuedLaws` below), kept in
   // git so it only advances when this run's PR is merged.
   /^src\/data\/\d{4}-\d{4}\/sfs-considered-laws\.json$/,
+  // hemsida-5l60.19: contested decisions the reverse check found no promise for.
+  /^src\/data\/\d{4}-\d{4}\/decisions-checked-unlinked\.json$/,
 ];
 
 /** The subset of `paths` that matches none of the allowed patterns above. */
@@ -272,6 +274,13 @@ export function decisionTextReserveUsd(analysisCapUsd: number): number {
 }
 
 /** Step name of the motion files (`tools/ingest-motions.ts`, hemsida-5l60.25). */
+/** Step name of the reverse check of contested decisions with no linked promise (9f). */
+export const REVERSE_CHECK_STEP = 'reverse-check';
+/** What one run spends on the reverse check at most, out of what the shared budget has left. */
+export const REVERSE_CHECK_MAX_COST_USD = 2;
+/** Decisions one run checks at most; the rest wait for the next run. */
+export const MAX_REVERSE_CHECKS_PER_RUN = 6;
+
 export const MOTIONS_STEP = 'ingest-motions';
 
 /**
@@ -295,6 +304,7 @@ const OUTSIDE_WINDOW_STEPS: ReadonlySet<string> = new Set([
   'write-reasoning',
   DECISIONS_STEP,
   MOTIONS_STEP,
+  REVERSE_CHECK_STEP,
   PROGRESS_STEP,
   ANALYSIS_STEP,
   HEADLINES_STEP,
@@ -418,12 +428,14 @@ export function shouldOpenPr(opts: {
   decisionsChanged: boolean;
   decisionTextsChanged: boolean;
   motionsChanged: boolean;
+  checkedChanged: boolean;
   watermarkAdvanced: boolean;
 }): boolean {
   return (
     opts.promiseChanged ||
     opts.decisionsChanged ||
     opts.decisionTextsChanged ||
+    opts.checkedChanged ||
     opts.motionsChanged ||
     opts.watermarkAdvanced
   );

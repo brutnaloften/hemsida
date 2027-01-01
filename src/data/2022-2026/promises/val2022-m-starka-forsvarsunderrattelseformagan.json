@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2026 fram en proposition med en ny lag om signalspaning i försvarsunderrättelseverksamhet i krig eller krigsfara och ändringar i lagen om signalspaning i försvarsunderrättelseverksamhet, efter att en statlig utredning lämnat förslag om en modern och ändamålsenlig lagstiftning i september 2024. Signalspaning är en del av försvarsunderrättelseförmågan, så förslagen täcker en del av löftet.",
+    "reasoning": "En statlig utredning om signalspaning i försvarsunderrättelseverksamhet publicerades i september 2024. Regeringen lade i mars 2026 fram en proposition om signalspaning, och riksdagen beslutade om integritetsskydd vid signalspaning den 1 april 2026 och om signalspaningen den 3 juni 2026. Riksdagen beslutade den 13 augusti 2026 om en ny utrikes underrättelsetjänst, som enligt beslutet ska starta den 1 januari 2027. Dokumenten gäller delar av löftet.",
     "date": "2026-11-25",
     "history": [
       {
@@ -39,22 +39,22 @@
       "note": null
     },
     {
+      "kind": "sou",
+      "dok_id": "HCB359",
+      "designation": "SOU 2024:59",
+      "title": "Signalspaning i försvarsunderrättelseverksamhet",
+      "date": "2024-09-02",
+      "url": "https://data.riksdagen.se/dokument/HCB359.html",
+      "relevance": "partial",
+      "note": "Utredningens förslag om en modern och ändamålsenlig lagstiftning för signalspaning i försvarsunderrättelseverksamhet."
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01FöU6",
       "designation": "Bet. 2025/26:FöU6",
       "title": "Integritetsskydd vid signalspaning i försvarsunderrättelseverksamhet",
       "date": "2026-02-19",
       "url": "https://data.riksdagen.se/dokument/HD01FöU6.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HD01FöU18",
-      "designation": "Bet. 2025/26:FöU18",
-      "title": "Signalspaning i försvarsunderrättelseverksamhet – en modern och ändamålsenlig lagstiftning",
-      "date": "2026-05-06",
-      "url": "https://data.riksdagen.se/dokument/HD01FöU18.html",
       "relevance": "partial",
       "note": null
     },
@@ -69,14 +69,24 @@
       "note": "Föreslår en ny lag om signalspaning i försvarsunderrättelseverksamhet i krig eller krigsfara och ändringar i lagen om signalspaning i försvarsunderrättelseverksamhet."
     },
     {
-      "kind": "sou",
-      "dok_id": "HCB359",
-      "designation": "SOU 2024:59",
-      "title": "Signalspaning i försvarsunderrättelseverksamhet",
-      "date": "2024-09-02",
-      "url": "https://data.riksdagen.se/dokument/HCB359.html",
+      "kind": "bet",
+      "dok_id": "HD01FöU18",
+      "designation": "Bet. 2025/26:FöU18",
+      "title": "Signalspaning i försvarsunderrättelseverksamhet – en modern och ändamålsenlig lagstiftning",
+      "date": "2026-05-06",
+      "url": "https://data.riksdagen.se/dokument/HD01FöU18.html",
       "relevance": "partial",
-      "note": "Utredningens förslag om en modern och ändamålsenlig lagstiftning för signalspaning i försvarsunderrättelseverksamhet."
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UU24",
+      "designation": "Bet. 2025/26:UU24",
+      "title": "Sveriges utrikes underrättelsetjänst",
+      "date": "2026-08-11",
+      "url": "https://data.riksdagen.se/dokument/HD01UU24.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

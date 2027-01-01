@@ -16,6 +16,9 @@ name: Riksdag incremental pipeline
 # The motion files (src/data/<term>/motions/, no model, no cost) follow (step 9d): at most 500
 # requests a run within 12 minutes, the rest the next week; a failure is `ingest-motions` incomplete.
 #
+# Last, the reverse check (step 9f) judges at most 6 contested decisions of the term that have no
+# linked promise, for at most 2 USD of what the shared cap has left.
+#
 # The run also writes the decision files (src/data/<term>/decisions/, no model, no cost) for its own
 # term and for the term that ended last, whose decisions still get laws (step 9c). The ended term's
 # refresh has its own 20-minute limit; its first runs on a cold tools/out/sfsr-cache may hit it,

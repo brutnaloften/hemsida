@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { loadDecisionData } from '../../tools/lib/decision-texts/data.ts';
 import { decisionId, termOfRm } from '../../tools/lib/decisions.ts';
+import { loadChecked } from '../../tools/lib/reverse-check.ts';
 import { decisionSchema, type Decision } from '../schema/decision.ts';
 
 /** Terms with committed decision files (2018-2022 is hemsida-5l60.22). */
@@ -69,5 +71,21 @@ describe('decision files', () => {
     );
     expect(closed.length).toBeGreaterThan(0);
     expect(closed.filter(([id]) => !covered.has(id))).toEqual([]);
+  });
+});
+
+describe('decisions checked for a missing promise link', () => {
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+
+  it('exist in their term and have no linked promise', () => {
+    const { decisions: all, linked } = loadDecisionData(root);
+    const bad = TERMS.flatMap((term) =>
+      loadChecked(root, term).flatMap(({ id }) => {
+        if (!all.some((d) => d.id === id && d.term === term)) return [`${term}/${id}: no decision`];
+        // Fix: node --experimental-strip-types tools/reverse-check.ts --prune
+        return linked.has(id) ? [`${term}/${id}: has a linked promise, prune the record`] : [];
+      }),
+    );
+    expect(bad).toEqual([]);
   });
 });
