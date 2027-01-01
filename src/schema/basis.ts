@@ -16,7 +16,7 @@ export interface BasisInput {
 }
 
 /** Evidence kinds that are Riksdag documents (mirrors EVIDENCE_KINDS in promise.ts). */
-const RIKSDAG_KINDS = new Set(['dir', 'sou', 'ds', 'prop', 'bet', 'sfs', 'mot', 'skr']);
+const RIKSDAG_KINDS = new Set(['dir', 'sou', 'ds', 'prop', 'bet', 'sfs', 'mot', 'skr', 'vote']);
 
 /** A Riksdag document counts by what it says (document, relevance, note), so filling in votes later
  * does not make a text stale; every other entry counts as a whole. */

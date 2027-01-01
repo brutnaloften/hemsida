@@ -30,7 +30,7 @@ import { REPO_URL, SUBMISSION_TYPE_OPTIONS, submissionUrl } from '@/lib/repo';
 export const PIPELINE_STAGES = ['dir', 'utredning', 'prop', 'bet', 'sfs'] as const;
 export type PipelineStage = (typeof PIPELINE_STAGES)[number];
 
-export function stageOf(kind: RiksdagEvidence['kind']): PipelineStage | 'mot' {
+export function stageOf(kind: RiksdagEvidence['kind']): PipelineStage | 'mot' | 'vote' {
   if (kind === 'sou' || kind === 'ds') return 'utredning';
   if (kind === 'skr') return 'prop';
   return kind;
@@ -55,7 +55,7 @@ export type TimelineStep =
       page: number | undefined;
     }
   | { type: 'agreement'; evidence: AgreementEvidence }
-  | { type: 'document'; stage: PipelineStage | 'mot'; evidence: RiksdagEvidence }
+  | { type: 'document'; stage: PipelineStage | 'mot' | 'vote'; evidence: RiksdagEvidence }
   | { type: 'budget'; evidence: BudgetEvidence }
   | { type: 'statistic'; evidence: StatisticEvidence }
   | { type: 'missing'; stage: PipelineStage; label: string };
@@ -154,20 +154,23 @@ export function buildTimelineSteps(
   // act whatever their role, so on a broken promise it fills the decision stage.
   const brokenByOwnVote = (d: RiksdagEvidence) =>
     promise.verdict?.value === 'broken' &&
-    d.kind === 'bet' &&
+    (d.kind === 'bet' || d.kind === 'vote') &&
     d.vote_point !== undefined &&
     (promise.parties ?? []).length > 0 &&
     (promise.parties ?? []).every((x) => {
       const v = d.votes?.[x as keyof NonNullable<typeof d.votes>];
-      return v === 'yes' || v === 'no';
+      return v === 'yes' || v === 'no' || (d.kind === 'vote' && v === 'abstain');
     });
   const fillsStage = (d: RiksdagEvidence) =>
     d.relevance !== 'contradicts' ||
     (brokenByLaw && (d.kind === 'sfs' || promise.negative === true)) ||
     brokenByOwnVote(d);
 
+  // A promise about forming a government is settled by chamber votes, not by the pipeline stages.
+  const votesOnly = docs.length > 0 && docs.every((d) => d.kind === 'vote');
+
   const missing: TimelineStep[] =
-    promise.verdict?.value === 'not_assessable'
+    promise.verdict?.value === 'not_assessable' || votesOnly
       ? []
       : PIPELINE_STAGES.filter(
           (stage) => !docs.some((d) => stageOf(d.kind) === stage && fillsStage(d)),

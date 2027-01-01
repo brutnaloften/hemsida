@@ -6,8 +6,8 @@
  *   node --experimental-strip-types tools/write-decision-analysis.ts                 all that need one
  *   node --experimental-strip-types tools/write-decision-analysis.ts --ids <id,...>
  *
- * Takes decisions linked to a promise that have no current Analys (`decisionAnalysisBasis`), newest
- * first. --ids / --ids-file <f.json> take only those; with --stale, also every stored Analys that is
+ * Takes decisions linked to a promise, and every chamber vote, that have no current Analys
+ * (`decisionAnalysisBasis`), newest first. --ids / --ids-file <f.json> take only those; with --stale, also every stored Analys that is
  * out of date (--stale alone: only those). One writing call (--model, Opus) and one check
  * against the whole betänkande and proposition (--check-model, Opus) per decision; a paragraph that fails the code checks or the screen is left
  * out, and an Analys with nothing left is stored empty, so it is not paid for again. The betänkande
@@ -25,6 +25,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { priceForModel } from './lib/api-billing.ts';
+import { chamberProtocolParagraphs } from './lib/chamber-protocol.ts';
 import { loadAnalysisData, selectDecisions } from './lib/decision-analysis/data.ts';
 import { decisionMaterial } from './lib/decision-analysis/material.ts';
 import { fakeAsk } from './lib/decision-analysis/prompt.ts';
@@ -167,9 +168,10 @@ async function handle(d: Decision): Promise<void> {
 
   const material = await decisionMaterial(
     d,
-    data.linked.get(d.id)!,
+    data.linked.get(d.id) ?? [],
     fetchText,
     data.governing.get(d.term) ?? new Set(),
+    (dokId) => chamberProtocolParagraphs(dokId, { root, offline: args.offline }),
   );
   if ('missing' in material) {
     outcome.skipped = `no text for ${material.missing.join(', ')}`;

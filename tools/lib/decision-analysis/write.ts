@@ -3,7 +3,7 @@
  * either is left out; nothing is asked again.
  */
 import type { Request } from '../match/model.ts';
-import type { DecisionAnalysis } from '../schema.ts';
+import { CHAMBER_MAJORITY, PARTIES, type DecisionAnalysis } from '../schema.ts';
 import { decisionAnalysisBasis } from '../schema.ts';
 import { citableIds, partiesIn, sectionProblems, voteNumbers, type SectionKind } from './checks.ts';
 import type { DecisionMaterial } from './material.ts';
@@ -35,7 +35,8 @@ export function checkDraft(m: DecisionMaterial, draft: Draft) {
   const citable = citableIds(d);
   const promiseParties = new Set(m.linked.flatMap((p) => p.parties));
   const allowed: Record<SectionKind, Set<string>> = {
-    meaning: new Set([...promiseParties, ...m.opposing]),
+    // The debate before a chamber vote is every party's.
+    meaning: new Set(d.chamber_vote ? PARTIES : [...promiseParties, ...m.opposing]),
     votes: promiseParties,
     opposition: new Set(m.opposing),
   };
@@ -45,6 +46,8 @@ export function checkDraft(m: DecisionMaterial, draft: Draft) {
     ...d.laws.flatMap((l) => [l.title, l.in_force ?? '']),
     d.date,
     voteNumbers(d),
+    // The rule of a chamber vote; the protocol says "more than half of the members".
+    ...(d.chamber_vote ? [String(CHAMBER_MAJORITY)] : []),
   ];
   const items: Partial<Record<ItemKey, string>> = {};
   const dropped: string[] = [];
@@ -128,8 +131,9 @@ export async function writeAnalysisFor(
       delete items[key];
     }
   }
-  // The second paragraph carries on from the first ("ärendena"), so it does not stand alone.
-  if (draft.meaning_1 && !items.meaning_1 && items.meaning_2) {
+  // The second paragraph carries on from the first ("ärendena"), so it does not stand alone. On a
+  // chamber vote it gives the parties' own reasons, which do.
+  if (!m.decision.chamber_vote && draft.meaning_1 && !items.meaning_1 && items.meaning_2) {
     dropped.push(`meaning_2: the first paragraph was left out: "${items.meaning_2}"`);
     delete items.meaning_2;
   }

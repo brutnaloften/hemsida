@@ -26,7 +26,9 @@ export interface AnalysisView {
 }
 
 function sourceLabel(d: Decision, dokId: string): string | undefined {
-  if (dokId === d.dok_id) return `Bet. ${d.rm}:${d.beteckning}`;
+  if (dokId === d.dok_id) {
+    return d.chamber_vote ? `Protokoll ${d.chamber_vote.protocol}` : `Bet. ${d.rm}:${d.beteckning}`;
+  }
   const proposal = d.proposals.find((p) => p.dok_id === dokId);
   if (proposal) return `${PROPOSAL_KIND_LABELS[proposal.kind]} ${proposal.designation}`;
   const motion = d.motions.find((m) => m.dok_id === dokId);

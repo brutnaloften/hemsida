@@ -775,6 +775,17 @@ describe('promiseSchema', () => {
       ).toBe(false);
     });
 
+    it("an abstention in a chamber vote is the party's own act", () => {
+      const vote = ev('vote', {
+        designation: 'Prot. 2026/27:25',
+        relevance: 'contradicts',
+        votes: { S: 'abstain' },
+        vote_point: { punkt: '1', rubrik: 'Förslaget till statsminister', votering_id: 'V1' },
+      });
+      const p = { negative: true, parties: ['S'], roles: { S: 'opposition' } };
+      expect(ok(make('broken', 'Partiet avstod, se Prot. 2026/27:25.', [vote], p))).toBe(true);
+    });
+
     it('a government law never breaks an opposition-only promise', () => {
       const law = ev('sfs', { relevance: 'contradicts' });
       for (const type of ['legislative', 'budget']) {

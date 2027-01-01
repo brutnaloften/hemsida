@@ -27,9 +27,9 @@ import type { PARTIES, RiksdagEvidence, VoteValue } from '@/schema/promise';
 
 type Party = (typeof PARTIES)[number];
 type Relevance = RiksdagEvidence['relevance'];
-type Kind = 'prop' | 'bet' | 'sfs';
+type Kind = 'prop' | 'bet' | 'sfs' | 'vote';
 
-const KIND_ORDER: Record<string, number> = { prop: 0, bet: 1, sfs: 2 };
+const KIND_ORDER: Record<string, number> = { prop: 0, bet: 1, vote: 1, sfs: 2 };
 
 export interface DecisionIndex {
   /** `<kind>:<dok_id>` to the one decision that document identifies. */
@@ -153,11 +153,14 @@ export interface CardRelevance {
  * One label when the documents agree. Otherwise `contradicts` on the bet entry (without one, on
  * every entry) marks the card, and each document carries its own label.
  */
+/** The entry that records how the chamber decided: the betänkande, or a chamber vote. */
+const deciding = (e: RiksdagEvidence) => e.kind === 'bet' || e.kind === 'vote';
+
 export function cardRelevance(entries: readonly RiksdagEvidence[]): CardRelevance {
   if (entries.every((e) => e.relevance === entries[0]!.relevance)) {
     return { mark: entries[0]!.relevance, mixed: false };
   }
-  const bet = entries.find((e) => e.kind === 'bet');
+  const bet = entries.find(deciding);
   return { mark: bet?.relevance === 'contradicts' ? 'contradicts' : 'full', mixed: true };
 }
 
@@ -166,7 +169,7 @@ export function cardRelevance(entries: readonly RiksdagEvidence[]): CardRelevanc
  * from, else the point that decides the proposal.
  */
 export function cardPoint(group: DecisionGroup): DecisionPoint | undefined {
-  const punkt = group.entries.find((e) => e.kind === 'bet')?.vote_point?.punkt;
+  const punkt = group.entries.find(deciding)?.vote_point?.punkt;
   const own = group.decision.points.find((p) => String(p.punkt) === punkt);
   return own ?? mainPoint(group.decision);
 }
@@ -176,7 +179,7 @@ export function cardVotes(
   group: DecisionGroup,
   parties: readonly Party[],
 ): { party: Party; stance: VoteValue }[] {
-  const recorded = group.entries.find((e) => e.kind === 'bet')?.votes;
+  const recorded = group.entries.find(deciding)?.votes;
   if (recorded) {
     return parties.flatMap((party) => {
       const stance = recorded[party];
@@ -235,6 +238,9 @@ export function documentTrail(
       return { kind, dokId, label: entry.designation, url: entry.url, entry, linked: true };
     }
     const other = { kind, dokId, entry, linked: elsewhere.has(`${kind}:${dokId}`) };
+    if (kind === 'vote') {
+      return { ...other, label: `Prot. ${d.chamber_vote!.protocol}`, url: documentUrl(dokId) };
+    }
     if (kind === 'bet') {
       return { ...other, label: `Bet. ${d.rm}:${d.beteckning}`, url: documentUrl(dokId) };
     }
@@ -270,6 +276,7 @@ export function trailMark(
 /** A trail document as a label and a value: "Proposition" and "2025/26:301". */
 export function trailParts(t: TrailDocument, d: Decision): { term: string; value: string } {
   if (t.kind === 'sfs') return { term: 'Lag', value: t.label };
+  if (t.kind === 'vote') return { term: 'Protokoll', value: t.label.replace(/^Prot\.\s*/, '') };
   const value = t.label.replace(/^(Prop|Bet|Skr|Redog|Framst)\.\s*/, '');
   if (t.kind === 'bet') return { term: 'Betänkande', value };
   const kind = d.proposals.find((p) => p.dok_id === t.dokId)?.kind ?? 'proposition';

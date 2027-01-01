@@ -71,9 +71,19 @@ export function verdictLabel(value: (typeof VERDICTS)[number], ended = false): s
  * is a regeringens skrivelse (the Riksdag files it under prop, but it proposes nothing); it only
  * qualifies `fulfilled` on an `other_action` promise (see checkVerdictEvidence).
  */
-export const EVIDENCE_KINDS = ['dir', 'sou', 'ds', 'prop', 'bet', 'sfs', 'mot', 'skr'] as const;
+export const EVIDENCE_KINDS = [
+  'dir',
+  'sou',
+  'ds',
+  'prop',
+  'bet',
+  'sfs',
+  'mot',
+  'skr',
+  'vote',
+] as const;
 
-/** How a party voted on a betänkande. */
+/** How a party voted on a betänkande or in a chamber vote. */
 export const VOTE_VALUES = ['yes', 'no', 'abstain', 'absent'] as const;
 export type VoteValue = (typeof VOTE_VALUES)[number];
 
@@ -263,7 +273,7 @@ const riksdagEvidenceSchema = z
         message: 'in_force_unset is only allowed on kind sfs',
       });
     }
-    if (e.votes !== undefined && e.kind !== 'bet') {
+    if (e.votes !== undefined && e.kind !== 'bet' && e.kind !== 'vote') {
       ctx.addIssue({
         code: 'custom',
         path: ['votes'],
@@ -689,14 +699,16 @@ function checkVerdictEvidence(
   // vote cuts is read from the document text by the judge and the review; the schema only checks
   // that the party did vote. A joint promise needs a recorded yes or no of every one of its parties:
   // one party's vote never breaks the others' promise.
+  // In a chamber vote (`vote`: prime minister or no confidence) an abstention is an act too: it
+  // lets a proposed prime minister through.
   const ownVote = contradicting.filter(
     (e) =>
-      e.kind === 'bet' &&
+      (e.kind === 'bet' || e.kind === 'vote') &&
       e.vote_point !== undefined &&
       p.parties.length > 0 &&
       p.parties.every((x) => {
         const v = e.votes?.[x as keyof typeof e.votes];
-        return v === 'yes' || v === 'no';
+        return v === 'yes' || v === 'no' || (e.kind === 'vote' && v === 'abstain');
       }),
   );
   const contraryActs = [

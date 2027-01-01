@@ -135,7 +135,7 @@ export interface AnalysisEvidence {
   relevance?: string;
 }
 
-const RIKSDAG_KINDS = new Set(['dir', 'sou', 'ds', 'prop', 'bet', 'sfs', 'mot', 'skr']);
+const RIKSDAG_KINDS = new Set(['dir', 'sou', 'ds', 'prop', 'bet', 'sfs', 'mot', 'skr', 'vote']);
 const EFFECT_KINDS = new Set(['prop', 'sou', 'ds']);
 
 export interface AnalysisIssue {

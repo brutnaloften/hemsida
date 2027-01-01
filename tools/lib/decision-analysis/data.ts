@@ -112,7 +112,8 @@ export function selectDecisions(data: AnalysisData, selection: Selection): Decis
   const ids = selection.ids ? new Set(selection.ids) : undefined;
   return data.decisions
     .filter((d) => {
-      const linked = data.linked.get(d.id);
+      // A chamber vote has an Analys also without a promise (hemsida-w7hx).
+      const linked = data.linked.get(d.id) ?? (d.chamber_vote ? [] : undefined);
       if (!linked || (selection.term && d.term !== selection.term)) return false;
       const text = data.texts.get(d.id);
       const listed = ids ? ids.has(d.id) : !selection.stale;
