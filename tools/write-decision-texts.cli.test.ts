@@ -49,7 +49,7 @@ describe('write-decision-texts with the fake judge', () => {
     const first = read(TEXT).headline;
     expect(first.present).toMatch(/^Riksdagen beslutar om Sänkning/);
     expect(first.past).toMatch(/^Riksdagen beslutade om Sänkning/);
-    expect(read('summary.json')).toMatchObject({ status: 'complete', sent: 1, remaining: 0 });
+    expect(read('summary.json')).toMatchObject({ status: 'complete', sent: 2, remaining: 0 });
     expect(run()).toContain('0 to write');
 
     write('feedback.json', { '2023-24-mju5': 'Say less.' });

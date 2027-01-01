@@ -1623,7 +1623,9 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
       );
       const result = run(root, '1');
       expect(result.status, result.output).toBe(0);
-      expect(result.output).toMatch(/write-decision-headlines failed .*recorded as incomplete/);
+      expect(result.output).toMatch(
+        /step "write-decision-headlines".*ended with status "incomplete"/,
+      );
       expect(committed(root)).toContain(file);
     });
   });

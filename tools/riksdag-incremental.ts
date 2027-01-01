@@ -96,7 +96,7 @@
  *  9e. (hemsida-5l60.12) Decision texts, after the decision files they are written from: headlines
  *      (`write-decision-texts.ts`) for linked decisions and stored texts without a current one,
  *      newest first, at most MAX_HEADLINES_PER_RUN, under what is left of `--analysis-max-cost`
- *      (0: off) and of the shared budget; the rewrite in 9b leaves `decisionTextReserveUsd` of that
+ *      (0: off) and of the shared budget, each approved by a second model before it is written; the rewrite in 9b leaves `decisionTextReserveUsd` of that
  *      cap for it. Any failure is `incomplete`, never loses the run or holds the watermark back, and
  *      a file that fails `decisionTextProblem` is put back.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
@@ -1557,12 +1557,18 @@ try {
       console.error('No budget remaining; stale analyses stay stale.');
       skippedForBudget(ANALYSIS_STEP);
     } else {
-      const analysisSummary = writeAnalysis(
-        ANALYSIS_STEP,
-        Math.min(analysisCapUsd - decisionTextReserveUsd(analysisCapUsd), budget.remaining()),
-        ['--sections', 'meaning,perspectives,effects,ideology', '--stale-only'],
+      const rewriteCap = Math.min(
+        analysisCapUsd - decisionTextReserveUsd(analysisCapUsd),
+        budget.remaining(),
       );
-      analysisSpentUsd = analysisSummary.cost_usd;
+      const analysisSummary = writeAnalysis(ANALYSIS_STEP, rewriteCap, [
+        '--sections',
+        'meaning,perspectives,effects,ideology',
+        '--stale-only',
+      ]);
+      // A rewrite that died without a summary may have spent its whole cap.
+      const summaryFile = resolve(scoreOutDir, `${linkRunName}-${ANALYSIS_STEP}-summary.json`);
+      analysisSpentUsd = existsSync(summaryFile) ? analysisSummary.cost_usd : rewriteCap;
       budget.record(ANALYSIS_STEP, analysisSummary.cost_usd);
     }
   }
