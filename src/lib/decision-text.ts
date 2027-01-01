@@ -490,6 +490,14 @@ export function touchedLine(n: number): string | undefined {
   return n === 1 ? 'Rör 1 löfte' : `Rör ${num(n)} löften`;
 }
 
+/** The line of a motion row that says how many promises it is tied to; nothing when none. */
+export function touchedByMotion(n: number): string | undefined {
+  if (n === 0) return undefined;
+  return n === 1 ? 'Hör ihop med 1 löfte' : `Hör ihop med ${num(n)} löften`;
+}
+
+export const yrkandeCount = (n: number) => `${num(n)} yrkande${n === 1 ? '' : 'n'}`;
+
 export const ENDED_LABEL = 'Gäller inte längre';
 export const LATER_LABEL = 'Senare beslut om samma lag';
 

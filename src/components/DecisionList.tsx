@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DecisionRow } from '@/components/DecisionRow';
+import { Chips, labelClass, selectClass } from '@/components/ui/filter-chips';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
 import {
@@ -30,46 +31,6 @@ interface Props {
   base: string;
   /** URL of the full list (`<term>/beslut.json`). */
   dataUrl: string;
-}
-
-const selectClass =
-  'h-10 max-w-full rounded border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
-const labelClass = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
-
-function Chips<T extends string>({
-  legend,
-  options,
-  selected,
-  onSelect,
-}: {
-  legend: string;
-  options: { value: T; label: string }[];
-  selected: T;
-  onSelect: (value: T) => void;
-}) {
-  return (
-    <div role="group" aria-label={legend} className="flex flex-wrap items-center gap-1.5">
-      <span aria-hidden="true" className={cn(labelClass, 'mr-1')}>
-        {legend}
-      </span>
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          aria-pressed={selected === o.value}
-          onClick={() => onSelect(o.value)}
-          className={cn(
-            'rounded min-h-9 border-[1.5px] px-2.5 text-[0.8125rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-            selected === o.value
-              ? 'border-foreground bg-foreground text-background'
-              : 'border-border hover:bg-accent',
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
 }
 
 export default function DecisionList({

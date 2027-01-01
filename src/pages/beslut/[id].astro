@@ -29,6 +29,8 @@ import {
 import { baseActIndex, decisionState, laterDecisions, lawIndex } from '@/lib/decision-state';
 import { getDecisionHeadlines } from '@/lib/decision-data';
 import * as text from '@/lib/decision-text';
+import { termsWithMotions } from '@/lib/motion-data';
+import * as motionText from '@/lib/motion-page';
 import { partyName } from '@/lib/promise-labels';
 import { suggestPromiseUrl } from '@/lib/promise-page';
 import { breadcrumbLd, SITE_NAME, truncate } from '@/lib/seo';
@@ -47,6 +49,7 @@ export const getStaticPaths = (async () => {
   const acts = baseActIndex(decisions);
   const byLaw = lawIndex(decisions);
   const headlines = await getDecisionHeadlines();
+  const motionTerms = await termsWithMotions();
   const motionPages = new Map(
     (await getCollection('motions')).map((e) => [e.data.dok_id, e.data.id]),
   );
@@ -63,6 +66,7 @@ export const getStaticPaths = (async () => {
         parties: orderedParties(term),
         touched: touchedPromises(decision, index, handlers),
         state: decisionState(decision, later, today, byLaw),
+        hasMotionList: motionTerms.includes(decision.term),
         motionIds: Object.fromEntries(
           decision.motions.flatMap((m) => {
             const id = motionPages.get(m.dok_id);
@@ -81,7 +85,7 @@ export const getStaticPaths = (async () => {
   });
 }) satisfies GetStaticPaths;
 
-const { decision: d, parties, touched, state, later, moreLater, motionIds } = Astro.props;
+const { decision: d, parties, touched, state, later, moreLater, motionIds, hasMotionList } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
@@ -269,6 +273,13 @@ const meta = 'text-sm text-muted-foreground';
               {otherMotions > 0 && (
                 <p class="mt-2 text-sm text-muted-foreground">
                   {text.otherMotionsNote(otherMotions, followUps.length > 0)}
+                </p>
+              )}
+              {hasMotionList && (
+                <p class="mt-3 text-sm">
+                  <a href={`${base}${termPagePath('motioner', d.term)}`} class="underline underline-offset-2">
+                    {motionText.listLink(text.termYears(d.term))}
+                  </a>
                 </p>
               )}
             </section>
