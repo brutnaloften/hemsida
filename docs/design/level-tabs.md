@@ -1,8 +1,10 @@
 # Nation / Region / Kommun: top-level tabs
 
-Bead: `hemsida-iemu.1`. Design only, 2026-12-31. The placement and look of the tabs were decided by
-the owner on 2027-01-01 (sections 1 and 2); tabs above the header were rejected. The rest of the
-proposal dates from 2026-12-31. No site build was run.
+Epic `hemsida-iemu`. Proposal of 2026-12-31, updated with the owner's decisions of 2027-01-01: where
+the tabs sit and how they look (sections 1 and 2; tabs above the header were rejected), older periods,
+when the tabs go live, and the marked places. The tabs are built behind a flag (`hemsida-iemu.1`,
+`src/lib/local-levels-config.mjs`; `PUBLIC_LOCAL_LEVELS=true` turns them on in a preview); the pages
+they lead to are their own beads.
 
 ## Mockups
 
@@ -64,25 +66,37 @@ since each loads a page.
 The period picker stays exactly as `src/components/PeriodBar.astro` has it today: segments on
 desktop, a dropdown on phones, and no "Period" label on phones.
 
-- **Desktop:** the three cells are on the right of the period bar, separated by vertical lines.
-- **Phone:** a full-width row of three equal cells under the period row, with lines between them.
+The tabs are part of the period bar, so a page without one (a promise, Budget, Om metoden) has no
+tabs. National pages of older terms have none either.
+
+- **Wide screens (from 1024 px):** the three cells are on the right of the period bar, separated by
+  vertical lines.
+- **Narrower:** a full-width row of three equal cells under the period row, with lines between them.
+  Three periods and the cells do not fit on one row below 1024 px.
 
 | Property        | Value                                                                      |
 | --------------- | -------------------------------------------------------------------------- |
 | Bar, unselected | the muted grey (`bg-muted`), `muted-foreground` text, a line at the bottom |
 | Selected        | white (the page background), `foreground` text, **no** line under it       |
 | Flows into      | the place row, also white; on Nation (no place row) the page itself        |
-| Size in mocks   | desktop 150 px wide, full bar height (at least 61 px); phone 48 px high    |
+| Size            | 150 px wide (128 px below 1280 px), at least 61 px; stacked, 48 px high    |
 | Text            | 15 px, weight 500, selected 600                                            |
 | Corners         | 4 px as everywhere on the site; the mocks' cells are divided by lines only |
 | Contrast        | unselected text 6.3:1 light, 7.4:1 dark                                    |
 | When scrolling  | the cells scroll away with the period bar, the header stays as today       |
 
 "White" means the page background token, so dark mode follows; the chosen design was not mocked in
-dark.
+dark. Without colour, the selected cell is told apart by its weight and the missing line under it.
 
 Nation goes to `/`, Region to `/region/`, Kommun to `/kommun/`. The Kommun cell always opens the
 picker, also from inside a kommun.
+
+**Older periods** (owner 2027-01-01). Local data covers the current term only. A region or kommun
+page still lists the same periods as a national page, and an older one leads to the place's own page
+for that term (`/kommun/boras/2022-2026/`), which says we have no data for it. It is not a redirect to
+Nation and not a 404, and the period picker there leads back. The pickers work the same way
+(`/kommun/2022-2026/`). The tabs and the place row stay on those pages; that part is the architect's
+reading, since the owner only named Nation pages as losing the tabs.
 
 ### 2. Header, period bar and place row
 
@@ -112,11 +126,8 @@ phone
 
 Details the mocks do not settle, for the implementation:
 
-- The shared desktop row with three terms needs roughly 1040 px (estimated from the 1280 px
-  screenshot). The mocks switch layout at 768 px and were not checked in between.
-- `PeriodBar.astro` is only on term-dependent pages. Whether site-wide pages (Om metoden,
-  Integritet, Föreslå ett löfte) get the cells, with Nation selected, is open.
-- So is which terms the picker offers for a place that has data for only one.
+- The shared desktop row with three terms needs roughly 1000 px, and the mocks, which switch layout
+  at 768 px, were not checked in between. It starts at 1024 px.
 
 ### 3. Picking a place
 
@@ -137,6 +148,12 @@ Matching is on the start of a word. Regions are `<details open>`, and a small in
 them below 768 px, which makes 21 rows instead of 290. The section "Med beslut och motioner" goes
 away once more than about 40 kommuner have data. No map: it is slow to use on a phone and hard to
 make accessible. No location request and no remembered place.
+
+**Marked places** (owner 2027-01-01). Places we may not fetch from are marked red in the picker, with
+text or a symbol too, never colour alone, and their page says why: Region Skåne's site refuses
+automated access, and the regions Blekinge, Sörmland, Uppsala and Västra Götaland publish through
+OpenGov, whose `robots.txt` disallows automated clients. The page must not say that the second kind
+blocks us. They are not ingested until the owner says otherwise.
 
 **Gotland** is in both lists, and both lead to `/region/gotland/`. Both tabs are active there, the
 place row says "Region och kommun", and it has both "Byt region" and "Byt kommun".
@@ -265,7 +282,7 @@ Seats should come from Valmyndigheten and the governing parties from one nationa
 ## Priority list
 
 1. **Level cells.** `PeriodBar.astro`, new `LevelTabs.astro`, `Navbar.astro` (links per level), a
-   pure `src/lib/level.ts` (level and place from a path) with tests. Behind a flag until 3 exists.
+   pure `src/lib/level.ts` (level and place from a path) with tests. Behind the flag until go-live.
 2. **Place records and slugs.** Schema, content collection, the 290 + 20 records, a test for
    unique slugs. Includes the source for seats and governing parties.
 3. **Pickers.** `src/pages/region/index.astro`, `src/pages/kommun/index.astro`,
@@ -284,16 +301,13 @@ Seats should come from Valmyndigheten and the governing parties from one nationa
 The row work in `hemsida-kw8y` should land first; the 4 px corners are already on main (#690). 1-4 need no
 ingest from any council site.
 
-## Open question
+## Go-live
 
-**When do the tabs go live?** Not decided.
-
-- **A. When facts exist for all places and at least one region and one kommun have decisions
-  (recommended).** Every tab leads somewhere useful. Costs waiting for the first ingest.
-- **B. As soon as the facts are in place.** Earliest useful version, but both new tabs then hold
-  only seats and links out.
-- **C. One level at a time, Kommun first.** Fits if kommuner are ready long before regions. The
-  header then changes twice.
+Owner, 2027-01-01: the tabs are switched on when all regions and the 10 biggest kommuner (Stockholm,
+Göteborg, Malmö, Uppsala, Linköping, Västerås, Örebro, Helsingborg, Jönköping, Norrköping) are in.
+"In" means council decisions with votes, plus motions where the place publishes a list; local
+promises can come later. A marked place counts as covered by its marked page. Until then everything
+is behind the flag (`hemsida-iemu.30` turns it on).
 
 ## About the mock data
 

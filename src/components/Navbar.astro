@@ -3,6 +3,7 @@ import { siteBase } from '@/lib/site-base';
 import ThemeToggle from './ThemeToggle';
 import { getDefaultTerm } from '@/lib/term-data';
 import { navTermHrefs } from '@/lib/terms';
+import { isLocal, localNavLinks, locatePath, type LocalSection } from '@/lib/level';
 import { suggestPromiseUrl } from '@/lib/promise-page';
 import { SUBMISSION_NOTICE } from '@/lib/repo';
 import { webSubmissions } from '@/lib/web-submission-site';
@@ -10,6 +11,8 @@ import { webSubmissions } from '@/lib/web-submission-site';
 interface Props {
   /** Term of the page being shown; the term links fall back to the default term without it. */
   term?: string;
+  /** On a region or kommun page: the sections the place has, besides Om metoden. */
+  sections?: LocalSection[];
 }
 
 const base = siteBase();
@@ -18,20 +21,38 @@ const base = siteBase();
 const web = webSubmissions.enabled;
 const submitHref = web ? `${base}skicka-in/` : suggestPromiseUrl();
 
-const hrefs = navTermHrefs(base, Astro.props.term, await getDefaultTerm());
-const links = [
-  { href: hrefs.partier, label: 'Partier', section: 'partier' },
-  { href: hrefs.lofter, label: 'Löften', section: 'lofter' },
-  { href: hrefs.beslut, label: 'Beslut', section: 'beslut' },
-  { href: `${base}budget/`, label: 'Budget', section: 'budget' },
-  { href: `${base}om-metoden/`, label: 'Om metoden', section: 'om-metoden' },
-];
+const defaultTermId = await getDefaultTerm();
+const hrefs = navTermHrefs(base, Astro.props.term, defaultTermId);
+// On a region or kommun page the header links are the place's own sections (the pickers have
+// none), and there is no submission button: a proposal would land in the national pipeline.
+const location = locatePath(Astro.url.pathname.slice(base.length));
+const local = isLocal(location);
+const omMetoden = { href: `${base}om-metoden/`, label: 'Om metoden', section: 'om-metoden' };
+const links = local
+  ? [
+      ...localNavLinks(
+        base,
+        location,
+        location.term ?? Astro.props.term ?? defaultTermId,
+        Astro.props.sections ?? [],
+      ),
+      omMetoden,
+    ]
+  : [
+      { href: hrefs.partier, label: 'Partier', section: 'partier' },
+      { href: hrefs.lofter, label: 'Löften', section: 'lofter' },
+      { href: hrefs.beslut, label: 'Beslut', section: 'beslut' },
+      { href: `${base}budget/`, label: 'Budget', section: 'budget' },
+      omMetoden,
+    ];
+const startHref = local ? base : hrefs.start;
 // Path segments after the base, e.g. ['2022-2026', 'partier', 'm'] or ['lofte', 'x'].
 const segments = Astro.url.pathname.slice(base.length - 1).split('/').filter(Boolean);
 const isCurrent = (section: string) =>
   segments.includes(section) ||
   (section === 'lofter' && segments[0] === 'lofte') ||
-  (section === 'beslut' && (segments[0] === 'motion' || segments.includes('motioner')));
+  (section === 'beslut' &&
+    (local ? segments.includes('mote') : segments[0] === 'motion' || segments.includes('motioner')));
 // "page" only on the section's own page; sub-pages (a party, a promise) mark their parent with "true".
 const current = (section: string) =>
   !isCurrent(section) ? undefined : segments.at(-1) === section ? 'page' : 'true';
@@ -41,7 +62,7 @@ const current = (section: string) =>
 <div class="mt-14 md:mt-16"></div>
 <header class="fixed top-0 left-0 right-0 bg-background border-b shadow-sm z-50">
   <nav aria-label="Huvudnavigering" class="container mx-auto px-4 md:px-6 flex items-center justify-between h-14 md:h-16">
-    <a href={hrefs.start} class="font-serif font-bold text-lg md:text-xl whitespace-nowrap">
+    <a href={startHref} class="font-serif font-bold text-lg md:text-xl whitespace-nowrap">
       Brutna <span class="highlight px-1">Löften</span>
     </a>
     <div class="flex items-center gap-4">
@@ -61,7 +82,7 @@ const current = (section: string) =>
         }
       </ul>
       {
-        web ? (
+        local ? null : web ? (
           <a
             href={submitHref}
             aria-current={segments[0] === 'skicka-in' ? 'page' : undefined}
@@ -112,7 +133,7 @@ const current = (section: string) =>
         ))
       }
       {
-        web ? (
+        local ? null : web ? (
           <li class="py-1">
             <a
               href={submitHref}

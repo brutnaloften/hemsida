@@ -1,0 +1,112 @@
+---
+/**
+ * The Nation / Region / Kommun cells of the period bar (docs/design/level-tabs.md, sections 1-2):
+ * at the right of the bar on wide screens, a row of three under the periods otherwise.
+ *
+ * Styled with inline plain CSS, not Tailwind classes, so that a build with the flag off has the
+ * same stylesheet as before.
+ */
+import { LEVEL_LABELS, LEVELS, levelHref, type Level } from '@/lib/level';
+import { siteBase } from '@/lib/site-base';
+
+interface Props {
+  active: readonly Level[];
+}
+
+const { active } = Astro.props;
+const base = siteBase();
+---
+
+<nav aria-label="Nivå" data-level-tabs>
+  <ul class="container mx-auto">
+    {
+      LEVELS.map((level) => (
+        <li data-current={active.includes(level) ? '' : undefined}>
+          <a href={levelHref(base, level)} aria-current={active.includes(level) ? 'true' : undefined}>
+            {LEVEL_LABELS[level]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style is:inline>
+  [data-level-tabs] {
+    display: grid;
+    border-top: 1px solid hsl(var(--border));
+  }
+  /* One pixel over the bar's bottom line, so that the current cell has none. */
+  [data-level-tabs] ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: -1px;
+    padding-inline: 0;
+  }
+  [data-level-tabs] li {
+    display: grid;
+  }
+  [data-level-tabs] li + li {
+    border-left: 1px solid hsl(var(--border));
+  }
+  [data-level-tabs] li[data-current] {
+    background: hsl(var(--background));
+  }
+  [data-level-tabs] a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    outline-offset: -4px;
+  }
+  [data-level-tabs] a:hover {
+    color: hsl(var(--foreground));
+  }
+  [data-level-tabs] a:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+  }
+  [data-level-tabs] a[aria-current] {
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+  /* Three period segments and the cells fit on one row from here. */
+  @media (min-width: 64rem) {
+    [data-period-bar][data-levels] {
+      display: grid;
+    }
+    [data-period-bar][data-levels] > nav {
+      grid-area: 1 / 1;
+    }
+    [data-level-tabs] {
+      border-top: 0;
+      pointer-events: none;
+    }
+    [data-level-tabs] ul {
+      grid-template-columns: repeat(3, 8rem);
+      justify-content: end;
+      padding-inline: 1.5rem;
+    }
+    [data-level-tabs] li {
+      pointer-events: auto;
+    }
+    [data-level-tabs] li:first-child,
+    [data-level-tabs] li + li {
+      border-left: 1px solid hsl(var(--border));
+    }
+    [data-level-tabs] li:last-child {
+      border-right: 1px solid hsl(var(--border));
+    }
+    [data-level-tabs] a {
+      min-height: 61px;
+    }
+  }
+  @media (min-width: 80rem) {
+    [data-level-tabs] ul {
+      grid-template-columns: repeat(3, 150px);
+    }
+  }
+</style>

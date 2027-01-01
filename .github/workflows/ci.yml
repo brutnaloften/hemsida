@@ -70,6 +70,16 @@ jobs:
         working-directory: tools
         run: pnpm install --frozen-lockfile
 
+      # The level tabs are behind a flag (src/lib/local-levels-config.mjs), so both states are
+      # built. The flag-on build goes first; the Build step after it replaces dist.
+      - name: Build with local levels on
+        env:
+          PUBLIC_LOCAL_LEVELS: "true"
+        run: |
+          pnpm build
+          grep -q 'aria-label="Nivå"' dist/index.html
+          ! grep -q 'aria-label="Nivå"' dist/2022-2026/index.html
+
       - name: Build
         run: pnpm build
 
