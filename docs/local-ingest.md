@@ -247,6 +247,8 @@ Limits, to look for in a hand check:
   over: a later sentence with "reserverar sig" gives `reservation_unclear`, and a reservation worded
   otherwise is lost without a warning.
 - A secret ballot at an election is not a vote: the method is `not_stated`.
+- A page number rule drops a line that holds only a number. A year after a month or a dash is kept;
+  any other number that wraps onto its own line can be lost from a title or a sentence.
 - The object of a known yes is free text: a second decision joined to it with "och" is not seen,
   unless it holds a word an approval may not (`QUALIFIER`).
 - An election's outcome is often `not_stated`; elections are not counted as decisions.

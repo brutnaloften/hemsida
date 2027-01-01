@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { namesIn, safeTitle } from './names.ts';
 import { minutesProfile } from './profile.ts';
-import { documentLines } from './text.ts';
+import { documentLines, itemTitle } from './text.ts';
 import type { LocalItemKind } from './types.ts';
 
 // All names of people here are made up.
@@ -22,6 +22,18 @@ describe('titles that can be kept', () => {
 
   it('does not take a name before a number for a property', () => {
     expect(title('Gåva till Kalle 2 år')).toBe('Gåva till …');
+  });
+
+  it('clears a property\'s name in the designation and after "projekt" only', () => {
+    expect(title('Överlåtelse av fastigheten Lindberg 4 till Lindberg')).toBe(
+      'Överlåtelse av fastigheten Lindberg 4 till …',
+    );
+    expect(title('Överlåtelse av fastigheten Anna 4 till Anna Testsson')).toBe(
+      'Överlåtelse av fastigheten Anna 4 till …',
+    );
+    expect(title('Överlåtelse av fastigheten Anna 4, projekt Anna Testsson')).toBe(
+      'Överlåtelse av fastigheten Anna 4, projekt …',
+    );
   });
 
   it('cuts at a surname the document writes next to a party, also in a designation', () => {
@@ -70,5 +82,23 @@ describe('a year on its own line', () => {
     const lines = documentLines([page(1), page(2), page(3)], keep);
     expect(lines.filter((l) => l === '2030')).toHaveLength(3);
     expect(lines).not.toContain('2');
+  });
+});
+
+describe('a title over many lines', () => {
+  const number = /\bKS \d{4}\/\d+\b/;
+  const line = 'och överenskommelse om upplåtelse av mark inom området och';
+  const read = (lines: string[]) =>
+    itemTitle({ paragraph: '1', head: '', start: 0, lines }, number);
+
+  it('is read whole past five lines', () => {
+    const long = [`Beslut om mark ${line}`, line, line, line, `${line} fastigheterna Vipan`];
+    expect(read([...long, '10 mfl', '', 'Beslut'])).toMatch(/fastigheterna Vipan 10 mfl$/);
+  });
+
+  it('is marked as cut when it runs on past the limit', () => {
+    const title = read(Array<string>(14).fill(line));
+    expect(title.endsWith(' och …')).toBe(true);
+    expect(title.split('överenskommelse')).toHaveLength(11);
   });
 });

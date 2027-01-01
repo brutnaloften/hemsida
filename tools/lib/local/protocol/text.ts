@@ -200,9 +200,13 @@ const wraps = (line: string) =>
 const NEW_LINE =
   /^(Motion av|Motion från|Interpellation av|Hemställan|Framställan|Rekommendation från|Svarstid|Dnr)(?!\p{L})/u;
 
+/** More lines than a title takes; one that still runs on here is marked as cut. */
+const TITLE_LINES = 10;
+
 /** The title: the heading line and what follows, up to the case number, a heading or a blank. */
 export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
   const parts: string[] = block.head ? [block.head.trim()] : [];
+  let cut = false;
   for (const line of block.lines) {
     const text = squash(line);
     if (!text) {
@@ -211,16 +215,20 @@ export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
     }
     if (isHeading(text) || diarienummer.test(text) || /^[•§]/.test(text)) break;
     if (parts.length && (!wraps(parts.at(-1)!) || NEW_LINE.test(text))) break;
+    if (parts.length === TITLE_LINES) {
+      cut = true;
+      break;
+    }
     parts.push(text);
-    if (parts.length === 5) break;
   }
-  return squash(
+  const title = squash(
     parts.reduce((title, part) => {
       // "Hyppinge-\nRisinge" joins; "social- och" keeps its space.
       if (/\p{L}-$/u.test(title) && /^\p{Lu}/u.test(part)) return title + part;
       return title ? `${title} ${part}` : part;
     }, ''),
   );
+  return cut ? `${title} …` : title;
 }
 
 export interface Section {

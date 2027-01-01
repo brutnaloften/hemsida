@@ -153,12 +153,17 @@ function maskKnown(title: string, names: KnownNames, profile: MinutesProfile): s
     const pattern = new RegExp(`(?<![\\p{L}])${escapeRegExp(phrase)}(?![\\p{L}])`, 'gu');
     out = out.replace(pattern, lower);
   }
+  out = out.replace(PROPERTIES, lower);
+  // A property's name is often a surname too, so it is cleared elsewhere only where it names the
+  // project: "fastigheten Cikadan 1, projekt Cikadan", but not before another capitalised word.
   const properties = [...title.matchAll(PROPERTIES)].flatMap(
     (m) => m[0].match(/\p{Lu}[\p{Ll}\-]+(?= \d)/gu) ?? [],
   );
-  // "projekt Cikadan" after "fastigheten Cikadan 1".
   for (const word of properties) {
-    const pattern = new RegExp(`(?<![\\p{L}])${escapeRegExp(word)}(?![\\p{L}])`, 'gu');
+    const pattern = new RegExp(
+      `(?<=(?<![\\p{L}])[Pp]rojekt(?:et)? )${escapeRegExp(word)}(?![\\p{L}\\-]| \\p{Lu})`,
+      'gu',
+    );
     out = out.replace(pattern, lower);
   }
   return out;
@@ -196,7 +201,8 @@ export function safeTitle(
     titleMarks(title).length > 0 || [...names.full].some((name) => hasWord(title, name))
       ? words[1]
       : words.slice(1).find((w) => /\p{Lu}/u.test(w[0]) && !explained(w[0], names, profile));
-  if (!unclear) return { title, shortened: squash(raw) !== title };
+  // A title that ran on past the lines read already ends in "…".
+  if (!unclear) return { title, shortened: squash(raw) !== title || title.endsWith('…') };
   // A motion's subject may be cut too; other kinds carry movers and candidates.
   const subject = kind === 'motion_answer' && MOTION_SUBJECT.test(title);
   if (kind !== 'decision' && kind !== 'procedural' && !subject) return generic;
