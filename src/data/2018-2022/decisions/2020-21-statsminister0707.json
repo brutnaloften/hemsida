@@ -1,0 +1,52 @@
+{
+  "id": "2020-21-statsminister0707",
+  "term": "2018-2022",
+  "dok_id": "H809152",
+  "rm": "2020/21",
+  "beteckning": "statsminister0707",
+  "title": "Omröstning om Stefan Löfven (S) som statsminister",
+  "committee": "KAM",
+  "date": "2021-07-07",
+  "chamber_vote": {
+    "kind": "prime_minister",
+    "person": "Stefan Löfven",
+    "party": "S",
+    "protocol": "2020/21:152"
+  },
+  "published": "2021-07-07",
+  "outcome": "adopted",
+  "summary": [
+    "Om minst 175 av riksdagens ledamöter röstar nej har riksdagen förkastat förslaget. I annat fall har det godkänts.",
+    "Mindre än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade alltså utsett Stefan Löfven till statsminister."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förslaget till statsminister",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "F9CA1466-40D8-4B2D-9CEB-199B423CE3A5",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [100, 0, 0, 0],
+          "V": [0, 0, 27, 0],
+          "C": [0, 0, 31, 0],
+          "M": [0, 70, 0, 0],
+          "L": [0, 18, 1, 0],
+          "KD": [0, 22, 0, 0],
+          "MP": [16, 0, 0, 0],
+          "SD": [0, 62, 0, 0]
+        },
+        "other": [0, 1, 1, 0],
+        "totals": [116, 173, 60, 0]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

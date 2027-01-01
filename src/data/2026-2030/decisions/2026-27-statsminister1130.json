@@ -1,0 +1,51 @@
+{
+  "id": "2026-27-statsminister1130",
+  "term": "2026-2030",
+  "dok_id": "HE0925",
+  "rm": "2026/27",
+  "beteckning": "statsminister1130",
+  "title": "Omröstning om Ulf Kristersson (M) som statsminister",
+  "committee": "KAM",
+  "date": "2026-11-30",
+  "chamber_vote": {
+    "kind": "prime_minister",
+    "person": "Ulf Kristersson",
+    "party": "M",
+    "protocol": "2026/27:25"
+  },
+  "published": "2026-11-30",
+  "outcome": "adopted",
+  "summary": [
+    "Talmannen erinrade om att förslaget till statsminister skulle prövas genom omröstning. Om mer än hälften av riksdagens ledamöter röstade nej hade riksdagen förkastat förslaget. I annat fall hade det godkänts.",
+    "Talmannen konstaterade att mindre än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade således utsett Ulf Kristersson (M) till statsminister."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förslaget till statsminister",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [0, 99, 0, 0],
+          "SD": [0, 0, 61, 1],
+          "C": [16, 7, 2, 0],
+          "M": [70, 0, 0, 0],
+          "KD": [22, 0, 0, 0],
+          "L": [19, 0, 0, 0],
+          "MP": [0, 22, 0, 0],
+          "V": [0, 30, 0, 0]
+        },
+        "totals": [127, 158, 63, 1]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

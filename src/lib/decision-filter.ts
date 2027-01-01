@@ -10,6 +10,12 @@ type Party = (typeof PARTIES)[number];
 
 export const DECISION_PAGE_SIZE = 50;
 
+/** The committees by code, and the chamber itself for a vote without a betänkande. */
+export const DECISION_COMMITTEE_NAMES: Readonly<Record<string, string>> = {
+  ...COMMITTEE_NAMES,
+  KAM: 'Kammaren',
+};
+
 /** One decision in the list, as served in `<term>/beslut.json`. */
 export interface DecisionRowData {
   id: string;
@@ -24,6 +30,8 @@ export interface DecisionRowData {
   /** `<rm>:<beteckning>`. */
   designation: string;
   outcome: Decision['outcome'];
+  /** Set on a vote without a betänkande: it words the result. */
+  chamber_vote?: { kind: NonNullable<Decision['chamber_vote']>['kind'] };
   /** Number of linked promises. */
   promises: number;
   /** The main point's vote, when it has one. */
@@ -80,7 +88,7 @@ export function parseFilters(search: string): DecisionFilters {
     q: p.get('q') ?? '',
     promises: PROMISE_FILTERS.find((v) => v === p.get('loften')) ?? '',
     vote: VOTE_FILTERS.find((v) => v === p.get('omrostning')) ?? '',
-    committee: Object.hasOwn(COMMITTEE_NAMES, committee) ? committee : '',
+    committee: Object.hasOwn(DECISION_COMMITTEE_NAMES, committee) ? committee : '',
     sort: DECISION_SORTS.find((v) => v === p.get('sortera')) ?? '',
   };
 }
@@ -190,6 +198,6 @@ export function committeeOptions(
   rows: readonly Pick<DecisionRowData, 'committee'>[],
 ): { value: string; label: string }[] {
   return [...new Set(rows.map((r) => r.committee))]
-    .map((value) => ({ value, label: COMMITTEE_NAMES[value] ?? value }))
+    .map((value) => ({ value, label: DECISION_COMMITTEE_NAMES[value] ?? value }))
     .sort((a, b) => a.label.localeCompare(b.label, 'sv'));
 }

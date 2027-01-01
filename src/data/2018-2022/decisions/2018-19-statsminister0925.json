@@ -1,0 +1,51 @@
+{
+  "id": "2018-19-statsminister0925",
+  "term": "2018-2022",
+  "dok_id": "H6092",
+  "rm": "2018/19",
+  "beteckning": "statsminister0925",
+  "title": "Omröstning efter valet om Stefan Löfven (S) som statsminister",
+  "committee": "KAM",
+  "date": "2018-09-25",
+  "chamber_vote": {
+    "kind": "prime_minister_support",
+    "person": "Stefan Löfven",
+    "party": "S",
+    "protocol": "2018/19:2"
+  },
+  "published": "2018-09-25",
+  "outcome": "rejected",
+  "summary": [
+    "I 6 kap. 3 § regeringsformen föreskrevs att en nyvald riksdag senast två veckor efter det att den hade samlats skulle pröva frågan om statsministern hade tillräckligt stöd i riksdagen. Om mer än hälften av riksdagens ledamöter röstade nej skulle statsministern entledigas.",
+    "Talmannen konstaterade att mer än hälften av riksdagens ledamöter hade röstat nej och att statsministern därmed skulle entledigas."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Statsministerns stöd i riksdagen",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "18210B7C-6553-4CA4-A331-B838117AA7F6",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [100, 0, 0, 0],
+          "V": [27, 0, 0, 1],
+          "C": [0, 30, 0, 1],
+          "M": [0, 70, 0, 0],
+          "L": [0, 20, 0, 0],
+          "KD": [0, 22, 0, 0],
+          "MP": [15, 0, 0, 1],
+          "SD": [0, 62, 0, 0]
+        },
+        "totals": [142, 204, 0, 3]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

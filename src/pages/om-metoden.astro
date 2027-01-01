@@ -10,7 +10,7 @@ import {
 } from "../schema/promise";
 
 import { MIN_SHARE_TOTAL, outcomeGroups } from "../lib/facit";
-import { termsWithDecisions } from "../lib/decision-data";
+import { termsWithDecisions, termsWithReports } from "../lib/decision-data";
 import { termYears, YES_MEANS } from "../lib/decision-text";
 import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
 import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
@@ -32,7 +32,8 @@ const terms = (await getTerms())
       sources,
     ),
   );
-const decisionTerms = await termsWithDecisions();
+const decisionTerms = await termsWithReports();
+const votesOnlyTerms = (await termsWithDecisions()).filter((t) => !decisionTerms.includes(t));
 const usage = verdictUsage(entries.map((e) => e.data));
 const unused = VERDICTS.filter((v) => usage[v] === 0);
 const number = (n: number) => n.toLocaleString("sv-SE");
@@ -181,8 +182,8 @@ const stages = [
       <h2 class="text-xl font-semibold">Så visar vi riksdagens beslut</h2>
       <p>
         Under Beslut finns ärenden som riksdagen avgör under {decisionTerms.length === 1 ? "mandatperioden" : "mandatperioderna"}{" "}
-        {joinSwedish(decisionTerms.map(termYears))}. Varje ärende har ett betänkande från ett utskott
-        och en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
+        {joinSwedish(decisionTerms.map(termYears))}. De flesta ärenden har ett betänkande från ett
+        utskott. Varje ärende har en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
         riksdagens öppna data. Lagarna hämtar vi från registret över svensk författningssamling. Vi
         hämtar nya beslut varje vecka.
       </p>
@@ -197,6 +198,15 @@ const stages = [
         avslår ett förslag eller en lag. Vi visar ingen omröstning överst om ärendet saknar en sådan
         punkt, om riksdagen avgör punkten utan omröstning eller om rösterna saknas i riksdagens öppna
         data. Omröstningar om andra punkter står längre ned på beslutets sida. {YES_MEANS}
+      </p>
+      <p>
+        Under Beslut finns också kammarens omröstningar om statsministern och om
+        misstroendeförklaringar. Dem avgör kammaren utan betänkande, och vi hämtar dem från
+        riksdagens protokoll och öppna data. Ett förslag till statsminister faller bara om minst 175
+        av de 349 ledamöterna röstar nej. En statsminister som sitter kvar efter ett val måste avgå bara om minst 175 röstar nej. En misstroendeförklaring går igenom bara om minst 175 röstar
+        ja.{" "}
+        {votesOnlyTerms.length > 0 &&
+          `För ${joinSwedish(votesOnlyTerms.map(termYears))} visar vi hittills bara de omröstningarna.`}
       </p>
       <p>
         I listan betyder &quot;Partierna röstar olika&quot; att partierna inte röstar lika i minst en

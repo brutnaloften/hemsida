@@ -367,12 +367,12 @@ const betsOf = (p: PromiseRecord) =>
 
 /**
  * A betänkande that a promise cites has no decision file. Only betänkanden of a term that has
- * decision files at all are asked for (2018-2022 has none yet). A designation that names no
- * riksmöte is reported under the citing promise's term.
+ * decision files of betänkanden are asked for (2018-2022 has none yet; a chamber vote's file does
+ * not count). A designation that names no riksmöte is reported under the citing promise's term.
  */
 function decisionMissing({ term, promises, decisions }: InvariantInput): RuleResult {
   if (!decisions) return { findings: [], skipped: NO_DECISIONS };
-  if (!decisions.decisions.some((d) => d.term === term)) return { findings: [] };
+  if (!decisions.decisions.some((d) => d.term === term && !d.chamber_vote)) return { findings: [] };
   const have = new Set(decisions.decisions.map((d) => d.dok_id));
   const missing = new Map<string, { designation: string; promises: Set<string> }>();
   const own = new Set(promises.map((p) => p.id));

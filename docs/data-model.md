@@ -553,6 +553,19 @@ node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check
 - A published definite `outcome` that becomes another one (`adopted` -> `rejected`) is written, and listed with the kept files in the run's output and the GitHub job summary.
 - `tools/check-invariants.ts` checks the committed files against the promises (report only, `ci.yml` job summary and the weekly `invariants.yml` issue): `decision-missing` (a cited betänkande without a file, the open riksmöte included), `decision-law-missing` (a law linked together with a decision that no decision lists), `decision-vote-missing` (a point without a tally that was not decided by acclamation) and `decision-votes-disagree` (evidence `votes` that differ from the file's vote on the same point), `decision-repeal-unsupported` (a decision shown as no longer in force without a repeal date and repealing act, or decision files that disagree on when an act is repealed).
 
+### Chamber votes
+
+The prime minister votes (regeringsformen 6:4), the votes on whether the sitting prime minister has support after an election (6:3) and the declarations of no confidence (13:4) have no betänkande. `tools/ingest-chamber-votes.ts` writes one decision file for each, with `chamber_vote` (kind, person, party, protocol):
+
+```text
+node --experimental-strip-types tools/ingest-chamber-votes.ts [--term T[,T]] [--offline] [--dry-run] [--root <dir>] [--out-dir <dir>]
+```
+
+- The open data files such a vote under the beteckning `MMDD-n`. What it was about is only in the protocol of that day, so a vote becomes a decision only when a protocol item with one of the three headings prints the same tally as the member rows. Speaker elections and procedural votes are listed and skipped.
+- `id` is `<rm>-statsminister<MMDD>` or `<rm>-misstroende<MMDD>`, with `n<number>` added for a day's later votes, `committee` is `KAM`, `dok_id` is the protocol's, `summary` is the protocol's own statement of the rule and the result (kept as the source; the page writes its own sentences from the figures), and the one point has `winner: chamber`.
+- `outcome` says whether what was put to the vote carried: a proposed or sitting prime minister falls only if at least 175 members vote no, so abstaining does not count against; a declaration of no confidence passes only if at least 175 vote yes. The schema rejects an outcome that does not follow from the totals.
+- The weekly pipeline runs it after `build-decisions` (step 9c). No model. A new vote gets no promise evidence by itself.
+
 ### Decision texts
 
 Model-written text about a decision is in `src/data/<term>/decision-texts/<id>.json`, apart from the facts file, so a facts rebuild never touches it (`src/schema/decision-text.ts`). Today it holds `headline`: one sentence in the present tense and the same sentence in the past, with the `basis` it was written from (`decisionTextBasis` in `src/schema/basis.ts`: title, outcome, the riksdag's summary and the points' subject, kind and winner) and the model. A headline whose basis no longer matches is stale and not shown.

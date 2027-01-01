@@ -17,6 +17,11 @@ function isSplit(vote: DecisionVote): boolean {
   return new Set(stances.filter((s) => s !== undefined && s !== 'absent')).size > 1;
 }
 
+/** Carried with more against than for, or stopped with more for than against. */
+function resultContradictsTally(outcome: Decision['outcome'], [yes, no]: readonly number[]) {
+  return outcome === 'adopted' ? yes! < no! : yes! > no!;
+}
+
 export function decisionRow(
   d: Decision,
   parties: readonly PartyRef[],
@@ -33,7 +38,10 @@ export function decisionRow(
     const on = (value: string) =>
       bySide.find((s) => s.value === value)?.parties.map((p) => p.party) ?? [];
     const note = [
-      tallyNote(d, main),
+      // A chamber vote's rule only where the tally alone would mislead.
+      d.chamber_vote && !resultContradictsTally(d.outcome, vote.totals)
+        ? undefined
+        : tallyNote(d, main),
       winnerNote(main, d.laws.length > 0),
       vote.about === 'reasoning' ? 'Omröstningen gäller motiveringen.' : undefined,
     ]
@@ -51,8 +59,9 @@ export function decisionRow(
     ...(headline && { headline }),
     date: d.date,
     committee: d.committee,
-    designation: `${d.rm}:${d.beteckning}`,
+    designation: d.chamber_vote ? `prot. ${d.chamber_vote.protocol}` : `${d.rm}:${d.beteckning}`,
     outcome: d.outcome,
+    ...(d.chamber_vote && { chamber_vote: { kind: d.chamber_vote.kind } }),
     promises: touched.same.length + touched.against.length,
     ...shown,
     votes: d.points.filter((p) => p.method === 'vote').length,

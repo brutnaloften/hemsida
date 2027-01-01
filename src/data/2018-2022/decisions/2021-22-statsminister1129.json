@@ -1,0 +1,52 @@
+{
+  "id": "2021-22-statsminister1129",
+  "term": "2018-2022",
+  "dok_id": "H90936",
+  "rm": "2021/22",
+  "beteckning": "statsminister1129",
+  "title": "Omröstning om Magdalena Andersson (S) som statsminister",
+  "committee": "KAM",
+  "date": "2021-11-29",
+  "chamber_vote": {
+    "kind": "prime_minister",
+    "person": "Magdalena Andersson",
+    "party": "S",
+    "protocol": "2021/22:36"
+  },
+  "published": "2021-11-29",
+  "outcome": "adopted",
+  "summary": [
+    "Om minst 175 av riksdagens ledamöter röstar nej har riksdagen förkastat förslaget. I annat fall har det godkänts.",
+    "Mindre än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade alltså utsett Magdalena Andersson till statsminister."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förslaget till statsminister",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "B0EE0E3D-9682-47FD-A752-4C141CC0AE79",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [100, 0, 0, 0],
+          "V": [0, 0, 27, 0],
+          "C": [0, 0, 31, 0],
+          "M": [0, 70, 0, 0],
+          "L": [0, 19, 1, 0],
+          "KD": [0, 22, 0, 0],
+          "MP": [0, 0, 16, 0],
+          "SD": [0, 62, 0, 0]
+        },
+        "other": [1, 0, 0, 0],
+        "totals": [101, 173, 75, 0]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

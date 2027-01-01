@@ -68,6 +68,12 @@ export async function getDecisionData(term: string) {
 }
 
 /** The terms that have decisions, oldest first. */
+/** The terms with decisions on a betänkande; a term can have only chamber votes. */
+export async function termsWithReports(): Promise<string[]> {
+  const { decisions } = await (shared ??= load());
+  return [...new Set(decisions.filter((d) => !d.chamber_vote).map((d) => d.term))].sort();
+}
+
 export async function termsWithDecisions(): Promise<string[]> {
   const { decisions } = await (shared ??= load());
   return [...new Set(decisions.map((d) => d.term))].sort();

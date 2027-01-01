@@ -1,0 +1,52 @@
+{
+  "id": "2018-19-statsminister1114",
+  "term": "2018-2022",
+  "dok_id": "H60916",
+  "rm": "2018/19",
+  "beteckning": "statsminister1114",
+  "title": "Omröstning om Ulf Kristersson (M) som statsminister",
+  "committee": "KAM",
+  "date": "2018-11-14",
+  "chamber_vote": {
+    "kind": "prime_minister",
+    "person": "Ulf Kristersson",
+    "party": "M",
+    "protocol": "2018/19:16"
+  },
+  "published": "2018-11-14",
+  "outcome": "rejected",
+  "summary": [
+    "Riksdagen ska enligt 6 kap. 4 § andra stycket regeringsformen pröva ett förslag till ny statsminister inom fyra dagar. Förslaget ska enligt 11 kap. 3 § andra stycket riksdagsordningen bordläggas två gånger.",
+    "Om minst 175 av riksdagens ledamöter röstar nej har riksdagen förkastat förslaget. I annat fall har det godkänts.",
+    "Mer än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade alltså förkastat förslaget att utse Ulf Kristersson till statsminister."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förslaget till statsminister",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "3F6F16BB-5C5C-4259-A6C4-05664EB38039",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [0, 100, 0, 0],
+          "V": [0, 28, 0, 0],
+          "C": [0, 31, 0, 0],
+          "M": [70, 0, 0, 0],
+          "L": [0, 20, 0, 0],
+          "KD": [22, 0, 0, 0],
+          "MP": [0, 16, 0, 0],
+          "SD": [62, 0, 0, 0]
+        },
+        "totals": [154, 195, 0, 0]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

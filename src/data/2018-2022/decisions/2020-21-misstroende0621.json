@@ -1,0 +1,53 @@
+{
+  "id": "2020-21-misstroende0621",
+  "term": "2018-2022",
+  "dok_id": "H809145",
+  "rm": "2020/21",
+  "beteckning": "misstroende0621",
+  "title": "Omröstning om misstroendeförklaring mot Stefan Löfven (S)",
+  "committee": "KAM",
+  "date": "2021-06-21",
+  "chamber_vote": {
+    "kind": "no_confidence",
+    "person": "Stefan Löfven",
+    "party": "S",
+    "prime_minister": true,
+    "protocol": "2020/21:145"
+  },
+  "published": "2021-06-21",
+  "outcome": "adopted",
+  "summary": [
+    "För bifall till yrkandet om misstroendeförklaring krävdes enligt 13 kap. 4 § regeringsformen att mer än hälften av riksdagens ledamöter röstade ja. Beslutet skulle enligt riksdagsordningen fattas genom omröstning.",
+    "Talmannen konstaterade att mer än hälften av riksdagens ledamöter hade röstat ja, och kammaren hade således bifallit yrkandet om misstroendeförklaring mot statsminister Stefan Löfven. Enligt 6 kap. 7 § regeringsformen skulle statsministern inte entledigas om regeringen inom en vecka från misstroendeförklaringen beslutat om extra val till riksdagen. Om regeringen inte fattat något sådant beslut inom föreskriven tid skulle talmannen entlediga statsministern och övriga statsråd."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Yrkandet om misstroendeförklaring",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "C99A6445-4AC0-4814-A2C0-5C36BD5F8D4C",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [0, 94, 0, 6],
+          "V": [27, 0, 0, 0],
+          "C": [0, 0, 30, 1],
+          "M": [70, 0, 0, 0],
+          "L": [0, 0, 19, 0],
+          "KD": [22, 0, 0, 0],
+          "MP": [0, 15, 0, 1],
+          "SD": [62, 0, 0, 0]
+        },
+        "other": [0, 0, 2, 0],
+        "totals": [181, 109, 51, 8]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

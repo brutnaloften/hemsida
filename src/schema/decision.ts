@@ -50,7 +50,28 @@ export const POINT_WINNERS = [
   'rejected',
   /** The chamber's decision text and the point data disagree. */
   'unknown',
+  /** No committee: a vote in the chamber itself (`chamber_vote`). */
+  'chamber',
 ] as const;
+
+/**
+ * Votes held in the chamber without a betänkande: on the Speaker's proposed prime minister (RF 6:4),
+ * on whether the sitting prime minister has support after an election (RF 6:3) and on a declaration
+ * of no confidence (RF 13:4). Each takes at least 175 votes against (the first two) or for (the
+ * third) to stop a proposal or to carry it (docs/data-model.md, "Chamber votes").
+ */
+export const CHAMBER_VOTE_KINDS = [
+  'prime_minister',
+  'prime_minister_support',
+  'no_confidence',
+] as const;
+export type ChamberVoteKind = (typeof CHAMBER_VOTE_KINDS)[number];
+
+/** Half of the Riksdag's 349 members, rounded up: "more than half". */
+export const CHAMBER_MAJORITY = 175;
+
+/** The `committee` of a chamber vote: none handles it. */
+export const CHAMBER_COMMITTEE = 'KAM';
 
 export const decisionVoteSchema = z
   .strictObject({
@@ -121,6 +142,23 @@ export const decisionSchema = z
     committee: z.string().min(1),
     /** The day the chamber decided. */
     date: isoDate,
+    /**
+     * Only on a vote without a betänkande, written by `tools/ingest-chamber-votes.ts`. Then `dok_id`
+     * is the protocol's, `beteckning` is a made-up slug, `summary` is quoted from the protocol and
+     * `outcome` says whether what was put to the vote carried.
+     */
+    chamber_vote: z
+      .strictObject({
+        kind: z.enum(CHAMBER_VOTE_KINDS),
+        /** The proposed or sitting prime minister, or the minister the declaration is about. */
+        person: z.string().min(1),
+        party: partySchema.optional(),
+        /** On a declaration of no confidence: it is about the prime minister, not another minister. */
+        prime_minister: z.literal(true).optional(),
+        /** The protocol, as `<rm>:<number>`. */
+        protocol: z.string().regex(/^\d{4}\/\d{2}:\d+$/),
+      })
+      .optional(),
     /** The betänkande's own date. */
     published: isoDate,
     outcome: z.enum(DECISION_OUTCOMES),
@@ -175,6 +213,29 @@ export const decisionSchema = z
     ),
   })
   .superRefine((d, ctx) => {
+    const chamber = d.chamber_vote !== undefined;
+    if (
+      chamber &&
+      (d.committee !== CHAMBER_COMMITTEE || d.points.length !== 1 || !d.points[0]!.vote)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['chamber_vote'],
+        message: 'a chamber vote has no committee and one point with its vote',
+      });
+    }
+    if (chamber) {
+      const [yes, no] = d.points[0]?.vote?.totals ?? [0, 0];
+      const carried =
+        d.chamber_vote!.kind === 'no_confidence' ? yes >= CHAMBER_MAJORITY : no < CHAMBER_MAJORITY;
+      if (d.outcome !== (carried ? 'adopted' : 'rejected')) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['outcome'],
+          message: 'outcome must follow from the vote and the 175 rule',
+        });
+      }
+    }
     if (d.main_point !== null && !d.points.some((p) => p.punkt === d.main_point)) {
       ctx.addIssue({ code: 'custom', path: ['main_point'], message: 'no such point' });
     }
