@@ -520,3 +520,18 @@ describe('reviewRecords', () => {
     expect(reviewRecords('p', [record()])[0]?.pr).toBeUndefined();
   });
 });
+
+describe('a promise with only chamber votes', () => {
+  it('lists no missing pipeline stages', () => {
+    const vote = { ...(doc('bet', '2026-11-30') as object), kind: 'vote' } as Evidence;
+    const promise = {
+      source: { id: 'm-2022', page: 1, quote: 'q' },
+      evidence: [vote],
+      verdict: { value: 'unassessed', reasoning: '', date: '2027-01-01', history: [] },
+    } as unknown as PromiseRecord;
+    expect(buildTimelineSteps(promise, manifesto).map((s) => s.type)).toEqual([
+      'promise',
+      'document',
+    ]);
+  });
+});

@@ -5,7 +5,7 @@
  */
 import { AI_WORD, commonProblems, unsupportedNumbers, words } from '../analysis/checks.ts';
 import { quoteFoundInText } from '../quote-found.ts';
-import type { Decision, DecisionAnalysis } from '../schema.ts';
+import { CHAMBER_MAJORITY, type Decision, type DecisionAnalysis } from '../schema.ts';
 
 /** Somewhat above what the writer is asked for, so a good paragraph is not lost on a few words. */
 export const MAX_LENGTH = { meaning: 650, votes: 600, opposition: 800 } as const;
@@ -108,8 +108,15 @@ const numberOf = (s: string) => WORDS_TO_NINE[s.toLowerCase()] ?? Number(s);
 const COUNT = String.raw`(\d+|${Object.keys(WORDS_TO_NINE).join('|')})`;
 
 /** Vote figures that are not in the decision file: "148 mot 147", "183 ja", "en rösts marginal". */
-export function voteNumberProblems(text: string, d: Pick<Decision, 'points'>): string[] {
+export function voteNumberProblems(
+  input: string,
+  d: Pick<Decision, 'points' | 'chamber_vote'>,
+): string[] {
   const { pairs, counts, margins } = voteFacts(d);
+  // "om 175 röstar nej" in a chamber vote states the rule, not a result.
+  const text = d.chamber_vote
+    ? input.replace(new RegExp(`(minst|om) ${CHAMBER_MAJORITY}(?!\\d)`, 'g'), '$1 hälften')
+    : input;
   const out: string[] = [];
   const pair =
     /(?<![\p{L}\d,])(\d{1,3})(?:\s+röster)?\s+mot\s+(\d{1,3})(?![\d,])|röst\p{L}*\s+(\d{1,3})\s*[–-]\s*(\d{1,3})|(?<![\d,])(\d{1,3})\s*[–-]\s*(\d{1,3})\s+i\s+(?:om)?röst/giu;

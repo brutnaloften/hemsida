@@ -43,6 +43,7 @@ export const EVIDENCE_KIND_LABELS: Record<EvidenceKind, string> = {
   sfs: 'Lag (SFS)',
   mot: 'Motion',
   skr: 'Skrivelse',
+  vote: 'Omröstning i kammaren',
 };
 
 /** A förordning is published in SFS like a law and recorded as kind `sfs`, but is not a law. */

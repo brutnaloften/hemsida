@@ -47,6 +47,30 @@ meaning_cites och opposition_cites är id:n för de dokument avsnittets uppgifte
 ${UNTRUSTED_DATA_RULE}
 ${NO_CREDENTIALS_RULE}`;
 
+export const CHAMBER_WRITE_INSTRUCTIONS = `Du skriver avsnittet Analys om en omröstning i kammaren (om statsminister eller misstroendeförklaring), på en svensk sajt som följer partiernas vallöften. Ingen människa läser texten före publicering. Sidan visar redan rubriken, utfallet, regeln om 175 röster, röstetabellen, ett utdrag ur protokollet och listan över löftena.
+
+Avsnitten:
+- meaning_1 och meaning_2 ("Vad beslutet betyder", sikta på 300–400 tecken var, aldrig över 600): meaning_1 säger vad omröstningen leder till och hur utfallet uppstod enligt regeln, till exempel vilka partiers avstående eller nejröster som avgjorde. meaning_2 säger varför de avgörande partierna röstar som de gör, enligt deras egna talare i debatten. Varje skäl, förväntan och bedömning säger vilket parti det kommer från.
+- votes ("Löftena och rösterna", sikta på 250–400 tecken, aldrig över 550): slutsatsen av att ställa partiernas egna löften mot hur de röstar. Lämna tomt om det inte finns något löfte i listan eller om du bara kan säga det som listan redan visar.
+- opposition: lämna alltid tomt (""), och opposition_cites tom.
+
+Regler:
+- Hellre ett tomt avsnitt ("") än ett uttänjt.
+- Bara det som står i protokollet och i röstsiffrorna. Inget om vad som händer efteråt om protokollet inte säger det. Säg inte vilka partier som ingår i en regering utom när protokollet säger det.
+- Ett parti som sitter utanför en regering men samarbetar med den är inte en del av den.
+- Återge ett partis skäl med dess villkor: säger talaren att partiet röstar så "om" eller "bara när", säg det.
+- En talare talar för sitt eget parti. Det ett parti säger om ett annat parti är en anklagelse eller en bedömning, inte ett faktum.
+- Skriv i presens om omröstningen ("riksdagen väljer", "Centerpartiet röstar ja"). Bakgrund från före omröstningen får stå i förfluten tid och ska då ha ett årtal eller ordet "tidigare".
+- Inga tankeexperiment, ingen gardering (kanske, troligen), inget om vad något inte betyder.
+- Skriv inte "i dag", "i år", "nu" eller "nyligen", utan årtalet.
+- Siffror bara ur rösterna ovan och protokollet, exakt som de står. Börja aldrig en mening med en siffra. Citat bara ordagrant ur protokollet.
+- Klar och idiomatisk svenska, aktiv form, vanliga ord, inga listor, inga tankstreck (—). Skriv partinamnen fullt ut. Skriv inte "dokumenten", "underlaget" eller dokument-id. Värdera inte och använd inte orden uppfyllt eller brutet.
+
+meaning_cites är id:t för protokollet, tom när avsnittet är tomt.
+
+${UNTRUSTED_DATA_RULE}
+${NO_CREDENTIALS_RULE}`;
+
 const str = { type: 'string' };
 const ids = { type: 'array', items: str };
 const obj = (properties: Record<string, unknown>) => ({
@@ -81,7 +105,7 @@ export type ItemKey = (typeof ITEM_KEYS)[number];
 
 export const writeRequest = (m: DecisionMaterial, model: string): Request => ({
   model,
-  instructions: WRITE_INSTRUCTIONS,
+  instructions: m.decision.chamber_vote ? CHAMBER_WRITE_INSTRUCTIONS : WRITE_INSTRUCTIONS,
   prompt: m.prompt,
   schema: WRITE_JSON_SCHEMA,
 });
@@ -104,6 +128,11 @@ Verdict "drop" when a fault is "yes", otherwise "keep". Answer "yes" only when y
 
 ${UNTRUSTED_DATA_RULE}
 ${NO_CREDENTIALS_RULE}`;
+
+/** The same screen, told what it reads for a chamber vote. */
+export const CHAMBER_SCREEN_INSTRUCTIONS = `This decision is a vote in the chamber on a prime minister or on a declaration of no confidence. There is no committee report and no bill: the document is the item of the chamber protocol, with the rule, the speeches of the parties and the result. A party speaks for itself only; what it says about another party is its claim, not a fact. Wherever the instructions below speak of the committee report, reservations or the bill, read the protocol and the speeches.
+
+${SCREEN_INSTRUCTIONS}`;
 
 const FAULTS = ['unsupported', 'omission', 'unrelated', 'obvious'] as const;
 
@@ -140,7 +169,7 @@ export const screenRequest = (
   model: string,
 ): Request => ({
   model,
-  instructions: SCREEN_INSTRUCTIONS,
+  instructions: m.decision.chamber_vote ? CHAMBER_SCREEN_INSTRUCTIONS : SCREEN_INSTRUCTIONS,
   prompt: [
     m.prompt,
     '',
@@ -179,7 +208,7 @@ export function parseScreen(
 export function fakeAsk(): Ask {
   return async ({ instructions, prompt }) => {
     const tokens = Math.ceil(prompt.length / 3);
-    if (instructions === SCREEN_INSTRUCTIONS) {
+    if (instructions.endsWith(SCREEN_INSTRUCTIONS)) {
       const results = ITEM_KEYS.filter((k) => prompt.includes(`\n- ${k}: `)).map((key) => ({
         key,
         reason: 'fake',
@@ -192,7 +221,8 @@ export function fakeAsk(): Ask {
       }));
       return { output: { results }, tokens, cost_usd: 0 };
     }
-    const bet = /, id (\S+) \(utskottets betänkande\)/.exec(prompt)?.[1] ?? '';
+    const bet =
+      /, id (\S+) \((?:utskottets betänkande|kammarens protokoll)/.exec(prompt)?.[1] ?? '';
     return {
       output: {
         meaning_1: 'Beslutet ändrar reglerna i den fråga som betänkandet tar upp.',

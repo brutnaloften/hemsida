@@ -20,8 +20,8 @@
   "verdict": {
     "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Löftet är ett besked om hur Centerpartiet ska agera efter valet. Partiet självt avgör sina ställningstaganden i regeringsfrågor.",
-    "date": "2026-11-25",
+    "reasoning": "Löftet är ett besked om hur Centerpartiet ska agera efter valet. Enligt prot. 2022/23:9 röstade partiet den 17 oktober 2022 nej till Ulf Kristersson (M) som statsminister, och Annie Lööf (C) sade att Centerpartiet inte vill ge Sverigedemokraterna makt över hur Sverige styrs. Omröstningen gäller ett enda tillfälle och visar inte hur partiet har agerat under resten av mandatperioden.",
+    "date": "2027-01-01",
     "history": [
       {
         "value": "unassessed",
@@ -31,5 +31,34 @@
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "vote",
+      "dok_id": "HA099",
+      "designation": "Prot. 2022/23:9",
+      "title": "Omröstning om Ulf Kristersson (M) som statsminister",
+      "date": "2022-10-17",
+      "url": "https://data.riksdagen.se/dokument/HA099.html",
+      "relevance": "partial",
+      "note": "Centerpartiet röstade nej till Ulf Kristersson (M) som statsminister. Annie Lööf (C) sade i debatten att partiet inte vill ge Sverigedemokraterna makt över hur Sverige styrs.",
+      "votes": {
+        "C": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förslaget till statsminister",
+        "votering_id": "55EFD67E-C7B7-4E40-BE63-F7616A95EDB7"
+      }
+    }
+  ],
+  "analysis": {
+    "basis": "8b23d82dc75f692e",
+    "date": "2027-01-01",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är ett besked om hur Centerpartiet ska agera efter valet 2022: partiet samarbetar inte med Sverigedemokraterna och ger dem inte makt över hur Sverige styrs. Det är ett löfte att avstå från något, inte ett lagförslag. I statsministeromröstningen den 17 oktober 2022 röstade Centerpartiet nej till Ulf Kristersson som statsminister. Partiets talare sade att partiet inte vill ge Sverigedemokraterna den makten.",
+      "cites": ["HA099"]
+    }
+  }
 }

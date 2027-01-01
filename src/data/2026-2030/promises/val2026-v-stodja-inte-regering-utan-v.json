@@ -19,9 +19,93 @@
   "negative": true,
   "verdict": {
     "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "reasoning": "Vänsterpartiet har röstat nej i tre omröstningar om statsminister 2026: om Magdalena Andersson (S) (prot. 2026/27:8), Elisabeth Thand Ringqvist (C) (prot. 2026/27:13) och Ulf Kristersson (M) (prot. 2026/27:25). Rösterna går i linje med löftet. Löftet är ett besked om att inte göra något och gäller hela mandatperioden, så det kan inte räknas som uppfyllt nu.",
+    "date": "2027-01-01",
+    "history": [],
+    "assessedBy": "ai"
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "vote",
+      "dok_id": "HE098",
+      "designation": "Prot. 2026/27:8",
+      "title": "Omröstning om Magdalena Andersson (S) som statsminister",
+      "date": "2026-10-15",
+      "url": "https://data.riksdagen.se/dokument/HE098.html",
+      "relevance": "partial",
+      "note": "Vänsterpartiet röstade nej till Magdalena Andersson (S) som statsminister.",
+      "votes": {
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förslaget till statsminister",
+        "votering_id": "3C26FA04-DAA4-4E03-B135-C55FD0B8567F"
+      }
+    },
+    {
+      "kind": "vote",
+      "dok_id": "HE0913",
+      "designation": "Prot. 2026/27:13",
+      "title": "Omröstning om Elisabeth Thand Ringqvist (C) som statsminister",
+      "date": "2026-11-03",
+      "url": "https://data.riksdagen.se/dokument/HE0913.html",
+      "relevance": "partial",
+      "note": "Vänsterpartiet röstade nej till Elisabeth Thand Ringqvist (C) som statsminister.",
+      "votes": {
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förslaget till statsminister",
+        "votering_id": "1B990602-1D92-432B-A378-E867376E0A6B"
+      }
+    },
+    {
+      "kind": "vote",
+      "dok_id": "HE0925",
+      "designation": "Prot. 2026/27:25",
+      "title": "Omröstning om Ulf Kristersson (M) som statsminister",
+      "date": "2026-11-30",
+      "url": "https://data.riksdagen.se/dokument/HE0925.html",
+      "relevance": "partial",
+      "note": "Vänsterpartiet röstade nej till Ulf Kristersson (M) som statsminister.",
+      "votes": {
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förslaget till statsminister",
+        "votering_id": "7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC"
+      }
+    }
+  ],
+  "analysis": {
+    "basis": "01c668e555c10a66",
+    "date": "2027-01-01",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet betyder att Vänsterpartiet inte ska rösta för eller släppa fram en regering som partiet inte själv sitter i. Partiet ska alltså inte vara stödparti utan kräver plats i regeringen om dess mandat behövs. Valplattformen pekar i första hand ut Socialdemokraterna och Miljöpartiet som samarbetspartier, och Centerpartiet om det behövs för en majoritet. Partiet har röstat nej till Magdalena Andersson, Elisabeth Thand Ringqvist och Ulf Kristersson som statsminister.",
+      "affected": [
+        {
+          "group": "Vänsterpartiets väljare",
+          "text": "Partiet säger att kravet på regeringsplats är en skyldighet mot väljarna och att deras röster ska väga lika tungt som andras.",
+          "cites": ["valmanifest-2026-v", "HE0913"]
+        },
+        {
+          "group": "Samarbetspartierna",
+          "text": "Socialdemokraterna, Miljöpartiet och Centerpartiet är de partier Vänsterpartiet vill bilda regering med, och kravet gäller deras förhandlingar om regeringen.",
+          "cites": ["valmanifest-2026-v", "HE0913"]
+        }
+      ],
+      "cites": ["valmanifest-2026-v", "HE098", "HE0913", "HE0925"]
+    },
+    "ideology": {
+      "by": "ai",
+      "divided": {
+        "socialism": "Socialismen ger inget entydigt svar här. Regeringsmakt ger möjlighet att driva igenom reformer, men kravet på en plats kan också stoppa en regering som ligger närmare arbetarrörelsens mål."
+      }
+    }
+  }
 }

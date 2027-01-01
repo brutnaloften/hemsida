@@ -176,6 +176,7 @@ import {
   parseRiksdagText,
   type Paragraph,
 } from './lib/riksdag-text.ts';
+import { chamberProtocolParagraphs } from './lib/chamber-protocol.ts';
 import {
   agreementName,
   AGREEMENT_OUTCOME_PHRASES,
@@ -291,6 +292,14 @@ function localDocumentText(dokId: string): string | null {
 const textChars = (paras: readonly Paragraph[]) => paras.reduce((n, p) => n + p.text.length, 0);
 
 async function documentParagraphs(e: RiksdagEvidence): Promise<Paragraph[]> {
+  // A chamber vote's document is the whole day's protocol: only the item the vote was held under.
+  if (e.kind === 'vote') {
+    const lines = await chamberProtocolParagraphs(e.dok_id, { root, offline: values.offline });
+    const html = (lines ?? []).map(
+      (l) => `<p>${l.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`,
+    );
+    return annotateParagraphs(parseRiksdagText(html.join('\n')), e.kind);
+  }
   if (e.kind === 'sfs') {
     const file = resolve(root, values['sfs-text-dir']!, `${e.dok_id}.txt`);
     const raw = existsSync(file) ? readFileSync(file, 'utf8') : ((await fetchText(e.dok_id)) ?? '');

@@ -12,11 +12,12 @@ import {
 } from '../riksdag-text.ts';
 import { PARTIES, type Decision, type DecisionPoint } from '../schema.ts';
 import { renderUntrusted } from '../submission/untrusted.ts';
+import { chamberMaterial } from './chamber.ts';
 import { stanceWord, type LinkedPromise } from './data.ts';
 
 export interface AnalysisDocument {
   id: string;
-  kind: 'bet' | 'prop';
+  kind: 'bet' | 'prop' | 'prot';
   label: string;
   fullText: string;
 }
@@ -205,8 +206,14 @@ export async function decisionMaterial(
   fetchText: FetchText,
   /** The parties in or behind the government this term: never part of the opposition. */
   governing: ReadonlySet<string>,
+  /** The protocol item of a chamber vote. */
+  fetchProtocol?: (dokId: string) => Promise<readonly string[] | undefined>,
 ): Promise<DecisionMaterial | { missing: string[] }> {
   const d = decision;
+  if (d.chamber_vote) {
+    const paragraphs = await fetchProtocol?.(d.dok_id);
+    return paragraphs ? chamberMaterial(d, linked, paragraphs) : { missing: [d.dok_id] };
+  }
   const wanted = [
     { id: d.dok_id, kind: 'bet' as const, label: `Bet. ${d.rm}:${d.beteckning}` },
     ...d.proposals

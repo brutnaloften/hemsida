@@ -24,9 +24,10 @@
   ],
   "verdict": {
     "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "reasoning": "Enligt prot. 2026/27:25 röstade Liberalerna den 30 november 2026 ja till Ulf Kristersson (M) som statsminister, och Lina Nordquist (L) sade att partiet ska arbeta tillsammans med Moderaterna, Centerpartiet och Kristdemokraterna. Sverigedemokraterna avstod i omröstningen. Löftet nämner Sverigedemokraterna men inte Centerpartiet, och omröstningen avgör inte ensam om löftet har uppfyllts eller brutits.",
+    "date": "2027-01-01",
+    "history": [],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -36,6 +37,55 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "vote",
+      "dok_id": "HE0925",
+      "designation": "Prot. 2026/27:25",
+      "title": "Omröstning om Ulf Kristersson (M) som statsminister",
+      "date": "2026-11-30",
+      "url": "https://data.riksdagen.se/dokument/HE0925.html",
+      "relevance": "partial",
+      "note": "Liberalerna röstade ja till Ulf Kristersson (M) som statsminister. Lina Nordquist (L) sade i debatten att partiet ska arbeta tillsammans med Moderaterna, Centerpartiet och Kristdemokraterna.",
+      "votes": {
+        "L": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förslaget till statsminister",
+        "votering_id": "7FB43D2B-8153-4CCF-A955-C34FE9CC5AFC"
+      }
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "733012c21f8bbd8a",
+    "date": "2027-01-01",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller vilka partier Liberalerna vill regera Sverige med efter valet 2026. I valmanifestet skriver partiet att det vill fortsätta styra med Moderaterna, Kristdemokraterna och Sverigedemokraterna. Vid omröstningen om statsminister den 30 november 2026 gällde förslaget en regering av Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna under Ulf Kristersson. Sverigedemokraterna ingår inte i den regeringen.",
+      "cites": ["valmanifest-2026-l", "HE0925"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Liberalerna röstade ja till Ulf Kristersson (M) som statsminister den 30 november 2026. Lina Nordquist (L) sade i debatten att Liberalerna ska arbeta tillsammans med Moderaterna och Kristdemokraterna, bland andra, för att bygga välfärd och trygghet.",
+          "quote": {
+            "text": "Tillsammans med Moderaterna, Centerpartiet och Kristdemokraterna ska vi bygga robust välfärd och starka skyddsnät i hela vårt land – skola, sjukvård, äldreomsorg och LSS att lita på; trygga klassrum, trygg löprunda och trygga hem.",
+            "source": "HE0925",
+            "by": "Lina Nordquist (L) i riksdagsdebatten"
+          }
+        },
+        "negative": {
+          "text": "Löftet gällde att styra tillsammans med Moderaterna, Kristdemokraterna och Sverigedemokraterna. Regeringen som Kristersson avser att bilda består i stället av Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna, alltså med Centerpartiet och utan Sverigedemokraterna som regeringsparti.",
+          "quote": {
+            "text": "Han avser att bilda en regering bestående av representanter från Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna.",
+            "source": "HE0925",
+            "by": "Talmannen i riksdagens protokoll"
+          }
+        }
+      }
+    }
+  }
 }

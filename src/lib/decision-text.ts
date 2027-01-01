@@ -432,7 +432,7 @@ export const CARD_LABEL = 'Riksdagsbeslut';
 export const CONTROL_HEADING = 'Beslut och dokument att kontrollera mot';
 
 /** Said after a document in the trail that the promise does not cite. */
-export const notLinkedNote = (kind: 'prop' | 'bet' | 'sfs') =>
+export const notLinkedNote = (kind: 'prop' | 'bet' | 'sfs' | 'vote') =>
   kind === 'bet' ? 'Inte kopplat till löftet' : 'Inte kopplad till löftet';
 
 const STANCE_PHRASES: Record<VoteValue, string> = {

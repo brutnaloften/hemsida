@@ -19,7 +19,7 @@ export type LinkedPromiseData = Pick<
 
 interface Link {
   promise: LinkedPromiseData;
-  kind: 'bet' | 'prop' | 'sfs';
+  kind: 'bet' | 'prop' | 'sfs' | 'vote';
   relevance: Relevance;
 }
 
@@ -32,7 +32,7 @@ export function buildPromiseIndex(promises: readonly LinkedPromiseData[]): Promi
   for (const promise of promises) {
     for (const e of promise.evidence) {
       if (!isRiksdagEvidence(e)) continue;
-      if (e.kind !== 'bet' && e.kind !== 'prop' && e.kind !== 'sfs') continue;
+      if (e.kind !== 'bet' && e.kind !== 'prop' && e.kind !== 'sfs' && e.kind !== 'vote') continue;
       let list = index.get(e.dok_id);
       if (!list) index.set(e.dok_id, (list = []));
       list.push({ promise, kind: e.kind, relevance: e.relevance });
@@ -85,6 +85,8 @@ export function documentKeys(
   d: Decision,
   handlers: ReadonlyMap<string, number>,
 ): [string, Link['kind']][] {
+  // A chamber vote has no betänkande: its document is the protocol, cited as `vote`.
+  if (d.chamber_vote) return [[d.dok_id, 'vote']];
   return [
     [d.dok_id, 'bet'],
     ...telling(d, handlers).map((p): [string, Link['kind']] => [p.dok_id, 'prop']),
@@ -117,7 +119,7 @@ export function touchedPromises(
   const same: TouchedPromise[] = [];
   const against: TouchedPromise[] = [];
   for (const links of byId.values()) {
-    const bet = links.find((l) => l.kind === 'bet');
+    const bet = links.find((l) => l.kind === 'bet' || l.kind === 'vote');
     const strongest = [...links].sort((a, b) => STRENGTH[b.relevance] - STRENGTH[a.relevance])[0]!;
     const entry = { promise: links[0]!.promise, relevance: (bet ?? strongest).relevance };
     (links.some((l) => l.relevance === 'contradicts') ? against : same).push(entry);
