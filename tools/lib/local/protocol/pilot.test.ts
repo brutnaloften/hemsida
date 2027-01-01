@@ -143,6 +143,15 @@ describe('a yes to the proposal of the board', () => {
     'Kommunstyrelsen får i uppdrag att utreda frågan.',
     'Kommunfullmäktige uppdrar åt nämnden att se över taxan.',
     'Kommunfullmäktige godkänner förslaget om vidare utredning.',
+    'Kommunstyrelsen får i uppdrag att göra en översyn av taxan.',
+    'Kommunfullmäktige beslutar att uppdra åt nämnden att göra en översyn av taxan.',
+    'Kommunstyrelsen får i uppdrag att göra en fördjupad utredning.',
+    'Kommunstyrelsen får i uppdrag att återkomma med ett nytt förslag.',
+    'Kommunstyrelsen får i uppdrag att genomföra en förstudie.',
+    'Kommunstyrelsen får i uppdrag att kartlägga behovet.',
+    'Kommunstyrelsen får i uppdrag att göra en kartläggning av behovet.',
+    'Kommunstyrelsen får i uppdrag att fortsätta utredningen.',
+    'Kommunstyrelsen får i uppdrag att arbeta vidare med förslaget.',
   ])('is not read from: %s', (said) => {
     expect(decided(said)).toBe('not_stated');
   });
@@ -189,6 +198,7 @@ describe('a yes to the proposal of the board', () => {
     'för vidare beredning och anslår 5 mnkr',
     'för att nämnden ska räkna om och avsätter 5 mnkr',
     'för att komplettera underlaget samt uppdrar åt nämnden att bygga',
+    'för vidare beredning och ger nämnden i uppdrag att bygga',
   ])('is no referral: återremitterar ärendet %s', (reason) => {
     expect(outcome(`Beslut\nKommunfullmäktige återremitterar ärendet ${reason}.`)).toBe(
       'not_stated',

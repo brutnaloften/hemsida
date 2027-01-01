@@ -228,6 +228,8 @@ Limits, to look for in a hand check:
   each new place.
 - A referral whose reason goes on to a second decision is `not_stated` only when the verb is in
   `ALSO_DECIDES` (`shapes.ts`); with another verb it is `referred`.
+- An assignment to look into something is recognised by the words in `LOOKS_INTO`. One worded
+  otherwise, adopted as the board proposed, gives `approved`.
 - "antar planen med undantag av kapitel 3" gives `approved`.
 - Titles and meanings keep a name written in lower case, and titles keep a personal identity number.
   Check all titles by eye.

@@ -24,7 +24,7 @@ export const QUALIFIER =
 
 /** An assignment to look into something: beside a yes it changes nothing, alone it is no yes. */
 export const LOOKS_INTO =
-  /(?<!\p{L})(utreda|utvärdera|undersöka|analysera|överväga|pröva|se över)(?!\p{L})/iu;
+  /(?<!\p{L})(utreda|utvärdera|undersöka|analysera|överväga|pröva|se över|kartlägga|återkomma|arbeta vidare)(?!\p{L})|översyn|utredning|förstudie|kartläggning/iu;
 
 // ---- Outcomes
 
@@ -35,7 +35,7 @@ const VERBS = 'antar|godkänner|fastställer|utser|utökar|ändrar|beviljar|befr
  * Verbs that, inside the reason of a referral, make it unclear whether more was decided
  * ("återremitterar ärendet för vidare beredning och anslår 5 mnkr").
  */
-const ALSO_DECIDES = `${VERBS}|anslår|avsätter|tillför|anvisar|omfördelar|avslår|bifaller|beslutar|begär|upphäver|avbryter|stoppar`;
+const ALSO_DECIDES = `${VERBS}|anslår|avsätter|tillför|anvisar|omfördelar|avslår|bifaller|beslutar|begär|upphäver|avbryter|stoppar|ger`;
 
 /** What an approval is about; free text without a qualifier or a second verb. */
 const OBJECT = String.raw`(?<object>.+?)`;
