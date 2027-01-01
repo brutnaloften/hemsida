@@ -87,9 +87,15 @@ jobs:
           test -f dist/region/vastmanland/2026-2030/beslut/index.html
           grep -q 'aria-label="Nivå"' dist/index.html
           ! grep -q 'aria-label="Nivå"' dist/2022-2026/index.html
+          grep -q 'id="lokala-beslut"' dist/om-metoden/index.html
 
       - name: Build
         run: pnpm build
+
+      - name: Check that the default build says nothing about regions and kommuner
+        run: |
+          test -f dist/om-metoden/index.html
+          ! grep -q 'id="lokala-beslut"' dist/om-metoden/index.html
 
       - name: Type check site
         run: pnpm typecheck

@@ -13,6 +13,7 @@ const FILES = [
   'PartierPage.astro',
   'PartyPage.astro',
   '../../pages/om-metoden.astro',
+  '../local/LocalMethod.astro',
 ];
 /** A line of running text: ends in a word or comma and holds no markup or code. */
 const TEXT_LINE = /^[^<>{}=;()]*[\p{L}\d,]$/u;
