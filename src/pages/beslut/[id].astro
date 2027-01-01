@@ -174,8 +174,8 @@ const meta = 'text-sm text-muted-foreground';
         <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="beslutet">
           <h2 id="beslutet" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.decision}</h2>
           <div class="my-3 flex flex-wrap items-center gap-3">
-            <ResultBadge {...result} />
-            {state.state === 'ended' && <ResultBadge tone="neutral" label={text.ENDED_LABEL} />}
+            <ResultBadge {...result} size="box" />
+            {state.state === 'ended' && <ResultBadge tone="neutral" label={text.ENDED_LABEL} size="box" />}
             {promiseCount === 0 && (
               <span class="inline-flex min-h-[26px] items-center rounded border-[1.5px] border-dashed border-[var(--dashed)] px-2.5 text-[0.8125rem] font-medium text-muted-foreground">
                 {text.NO_PROMISE_TAG}

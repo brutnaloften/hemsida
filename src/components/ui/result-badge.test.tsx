@@ -18,4 +18,9 @@ describe('ResultBadge', () => {
     const out = renderToStaticMarkup(<ResultBadge tone="neutral" label="Besvarad" />);
     expect(out).toBe('<span class="result-tag" data-tone="neutral">Besvarad</span>');
   });
+
+  it('is marked only in the larger size', () => {
+    const out = renderToStaticMarkup(<ResultBadge tone="neutral" label="Besvarad" size="box" />);
+    expect(out).toContain('data-size="box"');
+  });
 });

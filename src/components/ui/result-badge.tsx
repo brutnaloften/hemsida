@@ -15,11 +15,20 @@ const MARKS: Partial<Record<ResultTone, React.ReactNode>> = {
 /**
  * How a decision, a motion or a vote ends, on a line of its own (`docs/design/layout-rules.md`).
  * The label carries the meaning; the icon is only for the eye.
+ * `list` (26 px high) and `box` (32 px, the box at the top of a page) are `VerdictBadge`'s sizes.
  */
-export function ResultBadge({ tone, label }: { tone: ResultTone; label: string }) {
+export function ResultBadge({
+  tone,
+  label,
+  size = 'list',
+}: {
+  tone: ResultTone;
+  label: string;
+  size?: 'list' | 'box';
+}) {
   const mark = MARKS[tone];
   return (
-    <span className="result-tag" data-tone={tone}>
+    <span className="result-tag" data-tone={tone} data-size={size === 'box' ? size : undefined}>
       {mark && (
         <svg
           viewBox="0 0 16 16"
