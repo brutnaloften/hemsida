@@ -63,6 +63,16 @@ describe('riksdag-incremental.yml', () => {
     );
   });
 
+  // hemsida-5l60.12: refused headlines must not be paid for again every week.
+  it('keeps the decision text cache between runs, also after a failed one', () => {
+    expect(yaml).toMatch(
+      /name: Restore decision text cache[\s\S]{0,200}?path: \|\s*\n\s*tools\/out\/decision-text-cache/,
+    );
+    expect(yaml).toMatch(
+      /name: Save decision text cache\s*\n\s*if: always\(\)[\s\S]{0,200}?tools\/out\/decision-text-cache/,
+    );
+  });
+
   // hemsida-5l60.6: the scheduled run also refreshes the ended term's decision files.
   it('leaves room in the pipeline step for the ended-term refresh and keeps its SFS caches', () => {
     expect(yaml).toMatch(/timeout-minutes: 85/);

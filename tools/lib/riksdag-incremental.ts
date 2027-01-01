@@ -22,6 +22,8 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/freshness\.json$/,
   // hemsida-5l60.6: the facts files tools/build-decisions.ts writes, `<rm>-<beteckning>.json`.
   /^src\/data\/\d{4}-\d{4}\/decisions\/\d{4}-\d{2}-[a-z0-9-]+\.json$/,
+  // hemsida-5l60.12: model-written text about a decision (tools/write-decision-texts.ts).
+  /^src\/data\/\d{4}-\d{4}\/decision-texts\/\d{4}-\d{2}-[a-z0-9-]+\.json$/,
   // hemsida-5l60.25: the facts files tools/ingest-motions.ts writes, `<rm>-<number>.json`.
   /^src\/data\/\d{4}-\d{4}\/motions\/\d{4}-\d{2}-[a-z0-9]+\.json$/,
   // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
@@ -255,6 +257,20 @@ export function subprocessTimeoutMs(...limits: number[]): number {
   return Math.max(1, Math.floor(Math.min(...limits)));
 }
 
+/** Step name of the decision headlines (`tools/write-decision-texts.ts`, hemsida-5l60.12). */
+export const HEADLINES_STEP = 'write-decision-headlines';
+
+/** Headlines one run writes at most; the rest, older, wait for a later run. */
+export const MAX_HEADLINES_PER_RUN = 40;
+
+/**
+ * The part of the analysis cap that the stale-analysis rewrite leaves for the decision texts, which
+ * run after it (the decision files they are written from are built in between).
+ */
+export function decisionTextReserveUsd(analysisCapUsd: number): number {
+  return Math.min(0.25, analysisCapUsd / 2);
+}
+
 /** Step name of the motion files (`tools/ingest-motions.ts`, hemsida-5l60.25). */
 export const MOTIONS_STEP = 'ingest-motions';
 
@@ -281,6 +297,7 @@ const OUTSIDE_WINDOW_STEPS: ReadonlySet<string> = new Set([
   MOTIONS_STEP,
   PROGRESS_STEP,
   ANALYSIS_STEP,
+  HEADLINES_STEP,
 ]);
 
 /**
@@ -399,11 +416,16 @@ export interface PrBodyInput {
 export function shouldOpenPr(opts: {
   promiseChanged: boolean;
   decisionsChanged: boolean;
+  decisionTextsChanged: boolean;
   motionsChanged: boolean;
   watermarkAdvanced: boolean;
 }): boolean {
   return (
-    opts.promiseChanged || opts.decisionsChanged || opts.motionsChanged || opts.watermarkAdvanced
+    opts.promiseChanged ||
+    opts.decisionsChanged ||
+    opts.decisionTextsChanged ||
+    opts.motionsChanged ||
+    opts.watermarkAdvanced
   );
 }
 
@@ -654,6 +676,15 @@ function committedFollowUp(step: string, status: string): string {
     return (
       'This step does not hold the freshness watermark back; the next run builds the decision ' +
       'files again. See the step log for what failed.'
+    );
+  }
+  if (step === HEADLINES_STEP) {
+    return (
+      (status === 'budget_exceeded'
+        ? 'Its cap is vars.ANALYSIS_MAX_COST_USD (or the analysis_max_cost_usd input), within the shared one. '
+        : '') +
+      'This step does not hold the freshness watermark back; the next run writes the headlines that ' +
+      'are missing.'
     );
   }
   if (step === MOTIONS_STEP) {

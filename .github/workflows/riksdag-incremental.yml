@@ -10,6 +10,9 @@ name: Riksdag incremental pipeline
 # A failed billed step still opens a PR with the decision and motion files alone (hemsida-xuhh); the
 # run stays red and the `review` job handles that PR as usual.
 #
+# Headlines for linked decisions (src/data/<term>/decision-texts/, billed, step 9e) come last, under
+# the same vars.ANALYSIS_MAX_COST_USD cap as the stale analyses; 0 turns both off.
+#
 # The motion files (src/data/<term>/motions/, no model, no cost) follow (step 9d): at most 500
 # requests a run within 12 minutes, the rest the next week; a failure is `ingest-motions` incomplete.
 #
@@ -57,7 +60,7 @@ on:
         type: string
         default: ""
       analysis_max_cost_usd:
-        description: "Override the separate cap for rewriting stale analyses (USD, 0 turns it off). Leave empty to use the vars.ANALYSIS_MAX_COST_USD repo variable, or 1 if that is also unset."
+        description: "Override the separate cap for rewriting stale analyses and writing decision headlines (USD, 0 turns both off). Leave empty to use the vars.ANALYSIS_MAX_COST_USD repo variable, or 1 if that is also unset."
         type: string
         default: ""
 
@@ -171,6 +174,17 @@ jobs:
           restore-keys: |
             riksdag-motions-
 
+      # hemsida-5l60.12: the headline writer's and checker's answers, so a refused headline is not
+      # paid for again. Its own entry, for the same reason as the motion cache.
+      - name: Restore decision text cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/decision-text-cache
+          key: riksdag-decision-texts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            riksdag-decision-texts-
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
@@ -258,6 +272,14 @@ jobs:
           path: |
             tools/out/motions
           key: riksdag-motions-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save decision text cache
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/decision-text-cache
+          key: riksdag-decision-texts-${{ github.run_id }}-${{ github.run_attempt }}
 
       # hemsida-xkzc: shares this run's new score-cache entries with everyone else (CI and local), not
       # just the next CI run (the actions/cache pair above). See docs/cache-sharing.md and

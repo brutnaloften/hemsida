@@ -12,6 +12,7 @@
  * PR #326's review comments (the spec source for every check below).
  */
 import { wrongDecisionMonths } from '../decided-by.ts';
+import { decisionTextProblem } from '../decision-texts/validate.ts';
 import { decisionId, lostContent, termOfRm } from '../decisions.ts';
 import { lostMotionContent } from '../motions.ts';
 import type { DocumentStatus } from '../riksdag.ts';
@@ -456,6 +457,13 @@ export interface PrCheckInput {
   decisions?: readonly { path: string; base: string | undefined; head: string | undefined }[];
   /** Every changed motion file, the same way. */
   motions?: readonly { path: string; base: string | undefined; head: string | undefined }[];
+  /** Every changed decision text file, with the decision file of the same id on head. */
+  decisionTexts?: readonly {
+    path: string;
+    base: string | undefined;
+    head: string | undefined;
+    decision: string | undefined;
+  }[];
 }
 
 /**
@@ -684,6 +692,22 @@ function checkMotions(motions: PrCheckInput['motions']): Finding[] {
   });
 }
 
+/**
+ * Decision texts (hemsida-5l60.12) are checked without a model: schema, id, and the writer's own
+ * checks on figures, quotes and form against the decision on head. Never deleted.
+ */
+function checkDecisionTexts(texts: PrCheckInput['decisionTexts']): Finding[] {
+  return (texts ?? []).flatMap(({ path, base, head, decision }) => {
+    const problem =
+      head === undefined
+        ? 'was deleted; this pipeline never deletes a decision text'
+        : decisionTextProblem({ path, base, head, decision });
+    return problem
+      ? [{ category: 'other_rule_violation', severity: 'hard', detail: `${path} ${problem}` }]
+      : [];
+  });
+}
+
 /** Runs every PR-level check and returns every finding (not tied to one promise file). */
 export function runPrChecks(input: PrCheckInput): Finding[] {
   return [
@@ -692,6 +716,7 @@ export function runPrChecks(input: PrCheckInput): Finding[] {
     ...checkReasoningPending(input.reasoningPending),
     ...checkConsideredLaws(input.consideredLaws),
     ...checkDecisions(input.decisions),
+    ...checkDecisionTexts(input.decisionTexts),
     ...checkMotions(input.motions),
   ];
 }

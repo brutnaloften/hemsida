@@ -27,6 +27,8 @@ import {
   resolveRetryMode,
   shouldHoldBackWatermark,
   shouldOpenPr,
+  decisionTextReserveUsd,
+  HEADLINES_STEP,
   type StepReport,
   windowStart,
 } from './riksdag-incremental.ts';
@@ -260,6 +262,7 @@ describe('shouldOpenPr', () => {
       shouldOpenPr({
         promiseChanged: true,
         decisionsChanged: false,
+        decisionTextsChanged: false,
         motionsChanged: false,
         watermarkAdvanced: false,
       }),
@@ -268,6 +271,7 @@ describe('shouldOpenPr', () => {
       shouldOpenPr({
         promiseChanged: true,
         decisionsChanged: false,
+        decisionTextsChanged: false,
         motionsChanged: false,
         watermarkAdvanced: true,
       }),
@@ -279,6 +283,7 @@ describe('shouldOpenPr', () => {
       shouldOpenPr({
         promiseChanged: false,
         decisionsChanged: false,
+        decisionTextsChanged: false,
         motionsChanged: false,
         watermarkAdvanced: true,
       }),
@@ -290,6 +295,7 @@ describe('shouldOpenPr', () => {
       shouldOpenPr({
         promiseChanged: false,
         decisionsChanged: true,
+        decisionTextsChanged: false,
         motionsChanged: false,
         watermarkAdvanced: false,
       }),
@@ -301,6 +307,7 @@ describe('shouldOpenPr', () => {
       shouldOpenPr({
         promiseChanged: false,
         decisionsChanged: false,
+        decisionTextsChanged: false,
         motionsChanged: false,
         watermarkAdvanced: false,
       }),
@@ -724,7 +731,6 @@ describe('decision files', () => {
     const bad = [
       'src/data/2022-2026/decisions/notes.json',
       'src/data/2022-2026/decisions/x/2023-24-mju5.json',
-      'src/data/2022-2026/decision-texts/2023-24-mju5.json',
       'src/data/2022-2026/motion-texts/2023-24-1.json',
     ];
     expect(disallowedStagingPaths(bad)).toEqual(bad);
@@ -769,6 +775,7 @@ describe('motion files', () => {
       shouldOpenPr({
         promiseChanged: false,
         decisionsChanged: false,
+        decisionTextsChanged: false,
         motionsChanged: true,
         watermarkAdvanced: false,
       }),
@@ -797,5 +804,46 @@ describe('subprocessTimeoutMs', () => {
     expect(subprocessTimeoutMs(720_000, 101_234.56)).toBe(101_234);
     expect(subprocessTimeoutMs(720_000, 4_500_000)).toBe(720_000);
     expect(subprocessTimeoutMs(720_000, -5.5)).toBe(1);
+  });
+});
+
+describe('decision texts (hemsida-5l60.12)', () => {
+  it('may be staged, and nothing else under a decision-texts directory', () => {
+    expect(disallowedStagingPaths(['src/data/2022-2026/decision-texts/2023-24-mju5.json'])).toEqual(
+      [],
+    );
+    const bad = ['src/data/2022-2026/decision-texts/2023-24-mju5.json.1.tmp'];
+    expect(disallowedStagingPaths(bad)).toEqual(bad);
+  });
+
+  it('opens a PR on its own, and never holds the watermark back', () => {
+    expect(
+      shouldOpenPr({
+        promiseChanged: false,
+        decisionsChanged: false,
+        decisionTextsChanged: true,
+        motionsChanged: false,
+        watermarkAdvanced: false,
+      }),
+    ).toBe(true);
+    const report: StepReport = {
+      step: HEADLINES_STEP,
+      run_name: 'r',
+      status: 'budget_exceeded',
+      sent: 0,
+      cached: 0,
+      skipped: 1,
+      cost_usd: 0,
+    };
+    expect(shouldHoldBackWatermark([report])).toBe(false);
+    expect(
+      interruptedOutcome(HEADLINES_STEP, 'r', 'budget_exceeded', { committed: true }).annotation,
+    ).toContain('ANALYSIS_MAX_COST_USD');
+  });
+
+  it('keeps part of the analysis cap for itself, never more than half', () => {
+    expect(decisionTextReserveUsd(1)).toBe(0.25);
+    expect(decisionTextReserveUsd(0.2)).toBe(0.1);
+    expect(decisionTextReserveUsd(0)).toBe(0);
   });
 });

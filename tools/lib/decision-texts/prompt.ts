@@ -86,9 +86,51 @@ export function parseAnswer(output: unknown): Headline {
   return { present: present.trim(), past: past.trim() };
 }
 
+export const CHECK_INSTRUCTIONS = `You check a one-sentence Swedish headline about a decision of the Swedish Riksdag before it is published, unread by any human, on a site that tracks election promises. You get the decision and the headline in the present and the past tense. A reader takes the headline as the whole truth about what was decided.
+
+Answer "ok": false if the decision, as given, does not support what the headline says or what a reader would understand from it. Look for:
+- Outcome: says something is done that was rejected, only noted, adopted only as vilande, or not part of the decision.
+- Duty or possibility: "may" told as "must" or as something that now happens, or a duty told as a mere permission.
+- Asking or deciding: a request to the government told as a change made; a request to investigate or consider told as a request to do it.
+- Aim or effect: a stated purpose or hoped-for result told as what the decision does.
+- Temporary: a temporary measure told as permanent.
+- Who and how far: applies only to a certain group, authority, level (municipal or national) or situation, and the headline reads as general; or names one actor where the decision covers several.
+- What is new: a change, extension or postponement of something that exists told as introducing it, or a postponement hidden.
+- Figures and periods: a figure or period attached to the wrong thing, or "mostly" (mest) for what is not more than half.
+- Language: not correct Swedish, or the past form is not the same statement in the past tense.
+
+A headline is short and leaves out much: that is fine. Reject only when what is left out or said makes a reader believe something wrong. Check each claim against the summary and the points before answering.
+
+In "problem", say in one sentence what is wrong, or "" when ok.`;
+
+const checkSchema = z.object({ problem: z.string(), ok: z.boolean() });
+export const CHECK_JSON_SCHEMA = {
+  type: 'object',
+  properties: { problem: str, ok: { type: 'boolean' } },
+  required: ['problem', 'ok'],
+  additionalProperties: false,
+};
+
+export function checkRequest(d: Decision, headline: Headline, model: string): Request {
+  return {
+    model,
+    instructions: CHECK_INSTRUCTIONS,
+    prompt: `${material(d)}\n\n## HEADLINE\npresent: ${headline.present}\npast: ${headline.past}`,
+    schema: CHECK_JSON_SCHEMA,
+  };
+}
+
+export function parseCheck(output: unknown): { ok: boolean; problem: string } {
+  return checkSchema.parse(output);
+}
+
 /** Offline stand-in for tests and smoke runs: the title as the object of "beslutar om". */
 export function fakeAsk(): Ask {
-  return async ({ prompt }) => {
+  return async ({ instructions, prompt }) => {
+    const tokens = Math.ceil(prompt.length / 3);
+    if (instructions === CHECK_INSTRUCTIONS) {
+      return { output: { problem: '', ok: true }, tokens, cost_usd: 0 };
+    }
     const title = prompt
       .split('\n')[0]!
       .replace(/^Title: /, '')
@@ -103,7 +145,7 @@ export function fakeAsk(): Ask {
         present: `Riksdagen beslutar om ${object}`.trim(),
         past: `Riksdagen beslutade om ${object}`.trim(),
       },
-      tokens: Math.ceil(prompt.length / 3),
+      tokens,
       cost_usd: 0,
     };
   };
