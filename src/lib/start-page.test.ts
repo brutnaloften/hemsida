@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  agreementSplitText,
+  agreementRows,
   buildStartModel,
   formatDate,
   latestDecisions,
   previousEndedTerm,
+  verdictRows,
   type SourceInfo,
   type StartPromise,
 } from './start-page';
@@ -91,7 +92,16 @@ describe('buildStartModel', () => {
     // The agreement point is not a vallöfte, but is reported per party behind it.
     expect(mCard.agreementPoints).toMatchObject([{ points: 1, raised: 1 }]);
     expect(cards.find((c) => c.party === 'S')!.agreementPoints).toEqual([]);
-    expect(agreementSplitText(mCard.agreementSplits[0]!.counts)).toBe('1 med · 1 saknas');
+    expect(agreementRows(mCard.agreementSplits[0]!.counts)).toEqual([
+      { label: 'Med', n: 1 },
+      { label: 'Saknas', n: 1 },
+    ]);
+    // Every verdict the party has gets its own row, and no verdict with a zero count.
+    expect(verdictRows(mCard.verdicts, false)).toEqual([
+      { label: 'Uppfyllt', n: 1 },
+      { label: 'Väntar', n: 1 },
+    ]);
+    expect(verdictRows(mCard.verdicts, true)[1]).toEqual({ label: 'Inte bedömt', n: 1 });
     expect(cards.find((c) => c.party === 'S')!.agreementSplits).toEqual([]);
   });
 

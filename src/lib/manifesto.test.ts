@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { manifestoOnly, outcomeCountsText } from './manifesto';
 import { buildPartierRows } from './partier-table';
-import { buildStartModel, agreementSplitText } from './start-page';
+import { buildStartModel } from './start-page';
 
 const readJson = (dir: URL, f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
 const dataDir = new URL('../data/', import.meta.url);
@@ -33,7 +33,6 @@ describe('outcomeCountsText', () => {
       not_addressed: 0,
     };
     expect(outcomeCountsText(counts)).toBe('5 med · 1 skärpta · 2 urvattnade · 3 motsägs');
-    expect(agreementSplitText(counts)).toBe(outcomeCountsText(counts));
   });
 });
 
