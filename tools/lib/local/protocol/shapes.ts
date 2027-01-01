@@ -153,6 +153,9 @@ export const NEUTRAL: readonly RegExp[] = [
   whole(String.raw`Justering sker \p{L}+ [\d\-]+ klockan [\d:.]+ i [^.]+`),
 ];
 
+/** A decision that begins by holding an election: the item is one, whatever its title says. */
+export const ELECTION_HELD = /^\p{Lu}?\p{Ll}*fullmäktige förrättar val(en|et)?(?!\p{L})/iu;
+
 /** "Informationen noteras" with this account of the item means the motion was withdrawn. */
 export const NOTED = whole('Informationen noteras');
 export const WITHDRAWN_ACCOUNT = whole(
