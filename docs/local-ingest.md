@@ -68,8 +68,9 @@ the project runs. With either unset, requests go directly.
 
 Only the address on the wire changes. The never list, the place config, the schedule, robots.txt (the real
 host's, fetched through the proxy), the pacing, the stops and the User-Agent apply to the real URL, a redirect
-is resolved against the real URL and checked like any other (a forwarded redirect that is not allowed is
-reported without its target), and the cache and reports hold real URLs. Only
+is resolved against the real URL and checked like any other, and the cache holds real URLs. Reports and errors
+do too, with one exception: after a redirect that came through the forwarding host, they name only the URL
+that was asked for, never one taken from a redirect. Only
 `https` URLs on the default port are proxied, and the key is sent nowhere else. `LOCAL_PROXY_URL` must be
 `https` (`http` is accepted for loopback, for tests).
 

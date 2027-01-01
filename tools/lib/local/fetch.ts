@@ -38,7 +38,7 @@ const PROXY_KEY_HEADER = 'X-Proxy-Key';
 /** Set by the proxy on a request it turns away, so that its 403 is not taken for the site's. */
 const PROXY_REJECTED_HEADER = 'x-proxy-rejected';
 /** Said instead of naming the target of a redirect that came through the proxy. */
-const UNNAMED_REDIRECT = 'redirects to a host that is not configured';
+const UNNAMED_REDIRECT = 'redirects where the rules do not allow';
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', '[::1]', 'localhost']);
 
 interface Proxy {
@@ -134,9 +134,12 @@ export class PolicyError extends Error {
 export class FetchFailed extends Error {
   readonly url: string;
   readonly status: number | undefined;
+  /** The message without the URL. */
+  readonly detail: string;
   constructor(url: string, detail: string, status?: number) {
     super(`${detail}: ${url}`);
     this.name = 'FetchFailed';
+    this.detail = detail;
     this.url = url;
     this.status = status;
   }
@@ -335,11 +338,15 @@ export function createFetchSession(options: FetchSessionOptions) {
     return turn;
   }
 
-  /**
-   * A redirect that came through the proxy. Its target may name the forwarding host, which must
-   * not reach a log or a report: it is handed out only when `permit` allows it and it does not
-   * mention that host, and otherwise only the kind of stop is.
+  /*
+   * Redirects and the proxy. A redirect that came through it may be the forwarding side's own, and
+   * its target may name that host, which must not reach a log or a report. No list of names can be
+   * complete, so from the first such redirect on nothing taken from a Location is named at all:
+   * messages, stops and reports carry the URL that was asked for, and a request that is itself
+   * forwarded is named that way too. Following and checking are the same as for any redirect.
    */
+
+  /** One forwarded redirect: where to go, or only the kind of stop. */
   function forwardedRedirect(
     location: string,
     from: URL,
@@ -349,7 +356,6 @@ export function createFetchSession(options: FetchSessionOptions) {
     const to = new URL(location, from);
     to.hash = '';
     if (isLoginRedirect(to)) return { stop: 'login' };
-    if (location.toLowerCase().includes(new URL(proxy!.base).hostname)) return { stop: 'redirect' };
     try {
       permit(to);
     } catch (err) {
@@ -374,10 +380,13 @@ export function createFetchSession(options: FetchSessionOptions) {
     count: () => void,
   ): Promise<RobotsResult> {
     let url = new URL('/robots.txt', origin);
+    const asked = url.href;
+    let forwarded = false;
+    const named = () => (forwarded || route(url, proxy).proxied ? asked : url.href);
     const result = (
       outcome: RobotsResult['outcome'],
       extra: Partial<RobotsResult> = {},
-    ): RobotsResult => ({ url: url.href, outcome, rules: NO_RULES, ...extra });
+    ): RobotsResult => ({ url: named(), outcome, rules: NO_RULES, ...extra });
     permit(url);
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       const held = blocked.get(url.hostname);
@@ -392,7 +401,9 @@ export function createFetchSession(options: FetchSessionOptions) {
         res = await response;
       } catch (err) {
         if (!(err instanceof FetchFailed)) throw err;
-        return result('stop', { stop: 'robots-unavailable', error: err.message });
+        // Not err.message: it names the URL that was requested.
+        const error = `${err.detail}: ${named()}`;
+        return result('stop', { stop: 'robots-unavailable', error });
       }
       const { status } = res;
       if (isChallenge(res)) {
@@ -401,7 +412,8 @@ export function createFetchSession(options: FetchSessionOptions) {
       }
       const location = res.headers.get('location');
       if (isRedirect(status) && location) {
-        if (res.proxied) {
+        if (forwarded || res.proxied) {
+          forwarded = true;
           const next = forwardedRedirect(location, url, permit);
           if ('to' in next) {
             url = next.to;
@@ -487,15 +499,16 @@ export function createFetchSession(options: FetchSessionOptions) {
       }
     }
 
-    async function readRobots(origin: string) {
+    /** `name` replaces the robots.txt URL in a stop. */
+    async function readRobots(origin: string, name?: string) {
       const found = await robots(origin, checkPolicy, count);
-      if (found.outcome === 'stop') stop(found.stop!, found.url, found.status);
+      if (found.outcome === 'stop') stop(found.stop!, name ?? found.url, found.status);
       return found;
     }
 
-    async function checkRobots(url: URL) {
-      const found = await readRobots(url.origin);
-      if (!isAllowed(found.rules, url)) stop('robots', url.href);
+    async function checkRobots(url: URL, name: string) {
+      const found = await readRobots(url.origin, name === url.href ? undefined : name);
+      if (!isAllowed(found.rules, url)) stop('robots', name);
     }
 
     let prepared: Promise<void> | undefined;
@@ -561,15 +574,18 @@ export function createFetchSession(options: FetchSessionOptions) {
 
       let url = first;
       let redirectStatus: number | undefined;
+      let forwarded = false;
+      // What a message, a stop or a report says for the URL of this hop.
+      const named = () => (forwarded || route(url, proxy).proxied ? first.href : url.href);
       for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
         try {
           checkPolicy(url);
         } catch (err) {
           // The first URL passed above, so this is a redirect: the site moved, stop asking it.
-          if (err instanceof PolicyError) stop('redirect', url.href, redirectStatus);
+          if (err instanceof PolicyError) stop('redirect', named(), redirectStatus);
           throw err;
         }
-        await checkRobots(url);
+        await checkRobots(url, named());
         if (hop === 0 && getOptions.immutable && cached) {
           return document(cached.meta, cached.bytes, false, true);
         }
@@ -579,28 +595,34 @@ export function createFetchSession(options: FetchSessionOptions) {
           if (cached.meta.etag) headers['If-None-Match'] = cached.meta.etag;
           if (cached.meta.lastModified) headers['If-Modified-Since'] = cached.meta.lastModified;
         }
-        const res = await request(url, headers, maxBytes, () => {
-          // Another call may have stopped the place while this one waited for its turn.
-          if (stopped) throw stopped;
-          const held = blocked.get(url.hostname);
-          if (held) stop(held.reason, url.href, held.status);
-          requests++;
-        });
+        let res: RawResponse;
+        try {
+          res = await request(url, headers, maxBytes, () => {
+            // Another call may have stopped the place while this one waited for its turn.
+            if (stopped) throw stopped;
+            const held = blocked.get(url.hostname);
+            if (held) stop(held.reason, named(), held.status);
+            requests++;
+          });
+        } catch (err) {
+          if (!(err instanceof FetchFailed)) throw err;
+          throw new FetchFailed(named(), err.detail, err.status);
+        }
         const { status } = res;
         if (isChallenge(res)) {
           blocked.set(url.hostname, { reason: 'challenge', status });
-          stop('challenge', url.href, status);
+          stop('challenge', named(), status);
         }
         if (status === 304 && cached) return document(cached.meta, cached.bytes, false, true);
         const location = res.headers.get('location');
         if (isRedirect(status) && location) {
           redirectStatus = status;
-          if (res.proxied) {
+          if (forwarded || res.proxied) {
+            forwarded = true;
             const next = forwardedRedirect(location, url, checkPolicy);
-            // The stop carries the URL that redirected, not where it leads.
             if (!('to' in next)) {
               const detail = next.stop === 'redirect' ? UNNAMED_REDIRECT : undefined;
-              stop(next.stop, url.href, status, detail);
+              stop(next.stop, first.href, status, detail);
             }
             url = next.to;
             continue;
@@ -615,9 +637,9 @@ export function createFetchSession(options: FetchSessionOptions) {
           if (status === 429 || status === 503) {
             blocked.set(url.hostname, { reason: 'status', status });
           }
-          stop('status', url.href, status);
+          stop('status', named(), status);
         }
-        if (status !== 200) throw new FetchFailed(url.href, `HTTP ${status}`, status);
+        if (status !== 200) throw new FetchFailed(named(), `HTTP ${status}`, status);
         const meta: CacheMeta = {
           url: first.href,
           finalUrl: url.href,

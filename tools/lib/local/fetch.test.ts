@@ -464,38 +464,89 @@ describe('proxy', () => {
     expect(err.url).toBe(`https://${MALMO}/away`);
   });
 
+  const PX = 'https://px.fwd-host.invalid';
+  /** Nothing of the forwarding side, of a Location or of its encodings. */
+  const LEAKS = /fwd-host|\/portal|rd=|from=|%2e/i;
+
+  const named = (server: ReturnType<typeof fakeServer>) =>
+    session(server, { env: { LOCAL_PROXY_URL: PX, LOCAL_PROXY_KEY: KEY } });
+
+  const answers: Record<string, Route> = {
+    'not found': { status: 404 },
+    refused: { status: 403 },
+    'redirected on': { status: 302, headers: { location: '/portal?rd=2' } },
+    unreachable: () => {
+      throw new Error('fetch failed', { cause: { code: 'ENOTFOUND' } });
+    },
+  };
+
+  /** What each answer gives when the redirect was followed there. */
+  const reached: Record<string, string> = {
+    'not found': 'HTTP 404',
+    refused: 'status 403',
+    'redirected on': 'HTTP 404',
+    unreachable: 'ENOTFOUND',
+  };
+
   it.each([
-    ['https://auth.fwd-host.invalid/portal', 'redirect'],
-    ['https://fwd-host.invalid/', 'redirect'],
-    ['https://auth.fwd-host.invalid/login?rd=x', 'login'],
-    ['/login?rd=https://fwd-host.invalid/', 'login'],
-    ['/portal?rd=127.0.0.1', 'redirect'],
-    ['http://[fwd-host.invalid', 'redirect'],
-  ])('never names where a forwarded redirect to %s leads', async (location, reason) => {
+    'https://auth.fwd-host.invalid/portal',
+    'https://px%2Efwd-host%2Einvalid/',
+    'https://auth.fwd-host.invalid/login?rd=x',
+    '/login?rd=https://auth.fwd-host.invalid/',
+    '/portal?rd=https://auth.fwd-host.invalid/',
+    '/portal?rd=px%2Efwd-host%2Einvalid',
+    `http://${MALMO}/?from=auth.fwd-host.invalid`,
+    'http://[fwd-host.invalid',
+  ])('names only the URL asked for after a forwarded redirect to %s', async (location) => {
     const redirect = { status: 302, headers: { location } };
-    const proxy = await loopback({
-      [`/${MALMO}/doc`]: redirect,
-      [`/${PORTAL}/robots.txt`]: redirect,
+    for (const [answer, route] of Object.entries(answers)) {
+      // Whatever is asked after the redirect, on either way out, gets `route`.
+      const targets = URL.canParse(location, `https://${MALMO}/`)
+        ? new URL(location, `https://${MALMO}/`)
+        : undefined;
+      const followed: Record<string, Route> = {};
+      if (targets?.host === MALMO) {
+        const path = `${targets.pathname}${targets.search}`;
+        followed[targets.protocol === 'https:' ? `${PX}/${MALMO}${path}` : targets.href] = route;
+      }
+      const server = fakeServer({
+        ...followed,
+        [`${PX}/${MALMO}/doc`]: redirect,
+        [`${PX}/${PORTAL}/robots.txt`]: redirect,
+      });
+      const said: unknown[] = [];
+      const failure = (e: unknown) => e as PlaceStopped | FetchFailed;
+
+      const place = named(server).place(config('malmo', [[MALMO, 'allowed']]));
+      const err = await place.get(`https://${MALMO}/doc`).then(() => undefined, failure);
+      expect(err?.url, answer).toBe(`https://${MALMO}/doc`);
+      // A login redirect is never followed.
+      if (Object.keys(followed).length && !location.startsWith('/login'))
+        expect(err!.message, answer).toContain(reached[answer]);
+      said.push(err!.message, err!.url, place.report());
+
+      const result = await named(server).robots(`https://${PORTAL}`);
+      expect(result.url, answer).toBe(`https://${PORTAL}/robots.txt`);
+      said.push(result);
+      said.push(renderReachability([{ origin: result.url, places: [], starts: [], result }]));
+
+      expect(JSON.stringify(said), answer).not.toMatch(LEAKS);
+    }
+  });
+
+  it('names the URL asked for when robots.txt disallows where a forwarded redirect leads', async () => {
+    const server = fakeServer({
+      [`${PX}/${MALMO}/robots.txt`]: { body: 'User-agent: *\nDisallow: /portal\n' },
+      [`${PX}/${MALMO}/doc`]: {
+        status: 302,
+        headers: { location: '/portal?rd=auth.fwd-host.invalid' },
+      },
     });
-    const said: unknown[] = [];
-
-    const place = proxied(proxy.base).place(config('malmo', [[MALMO, 'allowed']]));
+    const place = named(server).place(config('malmo', [[MALMO, 'allowed']]));
     const err = await stopOf(place.get(`https://${MALMO}/doc`));
-    expect(err.reason).toBe(reason);
+    expect(err.reason).toBe('robots');
     expect(err.url).toBe(`https://${MALMO}/doc`);
-    said.push(err.message, err.url, place.report());
-
-    const other = proxied(proxy.base).place(config('malmo', [[PORTAL, 'allowed']]));
-    const atRobots = await stopOf(other.get(`https://${PORTAL}/doc`));
-    expect(atRobots.reason).toBe(reason);
-    said.push(atRobots.message, atRobots.url, other.report());
-
-    const result = await proxied(proxy.base).robots(`https://${PORTAL}`);
-    expect(result.stop).toBe(reason);
-    expect(result.url).toBe(`https://${PORTAL}/robots.txt`);
-    said.push(result, renderReachability([{ origin: result.url, places: [], starts: [], result }]));
-
-    expect(JSON.stringify(said)).not.toMatch(/fwd-host|portal\?|rd=|127\.0\.0\.1/);
+    expect(JSON.stringify([err.message, place.report()])).not.toMatch(LEAKS);
   });
 
   it("tells the proxy's rejection apart from the site's 403", async () => {
