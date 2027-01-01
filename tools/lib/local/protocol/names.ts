@@ -51,45 +51,23 @@ export function namesIn(text: string): KnownNames {
 const hasWord = (text: string, word: string) =>
   new RegExp(`(?<![\\p{L}])${escapeRegExp(word)}s?(?![\\p{L}])`, 'u').test(text);
 
-/** Capitalised words any title may keep. Listed words only: never a pattern a surname could fit. */
-const ALLOWED = [
-  'Region',
-  'Regionen',
-  'Kommun',
-  'Sverige',
-  'Europa',
-  'Norra',
-  'Södra',
-  'Östra',
-  'Västra',
-  'EU',
-  'AB',
-  'HPV',
-  'OPF',
-  'KR',
-  'IT',
-  'LSS',
-  'VA',
-  'En',
-  'Ett',
-];
-
-/** Definite and compound endings of places and institutions that Swedish surnames do not have. */
-const PLACE_ENDING =
-  /(gatan|vägen|torget|parken|skolan|höjden|holmen|hamnen|kajen|staden|området|sjukhuset|sjukhusen|rätten|styrelsen|nämnden|fullmäktige)s?$/;
-
 /**
- * A first word that is a noun of the kind titles start with. Listed words and long compounds only,
- * so that a first name or a surname does not pass.
+ * Capitalised words any title may keep. Listed words only: no pattern or ending, since a surname
+ * could fit it. Add a word only if it cannot be a person's name.
  */
-const FIRST_WORD = new RegExp(
-  '^(' +
-    [
-      String.raw`\p{L}{4,}(ning|ningen|ningar|ering|eringen|else|elser|ande|anden|ende|ation|ationer|beslut|rapport|budget|reglemente|program|strategi|frågor|ärende|ärenden|förslag|skrivelser|bokslut|regler|valet|avtal)s?`,
-      'Svar|Frågestund|Reglemente|Utredning|Val|Valärenden?|Fyllnadsval|Upprop|Närvaro|Justering|Mötet|Mötets|Sammanträdet|Begäran|Ansökan|Inkomna|Besvarande|Utseende|Anmälan|Nyväckta|Bordlagda|Reviderat|Reviderad|Ekonomisk|Ny|Nya|Övriga|Gemensam|Förskola|Rekommendation|Överenskommelse|Uppdrag|Återrapport|Medborgarförslag|Motion|Interpellation|Entledigande|Ändring|Ansvar|Trafik|Beslut|Plan|Budget|Taxa|Policy|Fråga|Partistöd|Ärende|Avtackning|Utnämning|Gåva|Skrivelse|Avsägelse|Detaljplan|Vägledning|Delårsrapport|Revisionsrapport|Årsredovisning|Tillväxtkommissionen|Kommunstyrelsens|Kommunfullmäktiges|Regionfullmäktiges|Prisceremonier|Strategi|Avgift',
-    ].join('|') +
-    ')$',
-  'u',
+const ALLOWED = new Set(
+  (
+    'Region Regionen Kommun Sverige Europa Norra Södra Östra Västra Hovrätten EU AB HPV OPF KR IT LSS VA En Ett ' +
+    // Nouns that start a title, or the part after a dash.
+    'Anmälan Anmälningar Anmälningsärenden Ansvar Ansökan Arvodering Arvodesregler Avsägelse Avskrivning Avslutning ' +
+    'Avtackning Begäran Beslut Besvarande Bestämmelser Bordlagda Budget Delårsrapport Detaljplan Ekonomisk Entledigande ' +
+    'Fastställande Fråga Frågestund Fyllnadsval Förskola Förslag Gemensam Genomförandebeslut Gåva Hållbarhetsrapport ' +
+    'Inkomna Inriktningsbeslut Interpellation Justering Kommunfullmäktiges Kommunstyrelsens Medborgarförslag Motion Mål ' +
+    'Mötet Mötets Närvaro Ny Nya Nyväckta Partistöd Policy Prisceremonier Redovisning Regionfullmäktiges Reglemente ' +
+    'Rekommendation Reviderad Reviderat Revidering Revisionsrapport Riktlinjer Sammanträdet Skrivelse Stadsgemensam ' +
+    'Strategi Svar Tecknande Tillväxtkommissionen Trafik Upprop Uppdrag Uppräkning Utnämning Utredning Utseende ' +
+    'Val Valförslag Valärende Valärenden Vägledning Återrapport Ändring Överenskommelse Överlåtelse Övriga'
+  ).split(' '),
 );
 
 const GENERIC: Record<LocalItemKind, string> = {
@@ -122,10 +100,8 @@ function cutMover(title: string): string {
 function explained(word: string, names: KnownNames, profile: MinutesProfile): boolean {
   const bare = word.replace(/s$/, '');
   if (names.last.has(word) || names.last.has(bare)) return false;
-  // A title noun is no name wherever it stands: "Återrapport - Utredning av …".
-  if (isPartyName(word, profile) || FIRST_WORD.test(word)) return true;
-  if ([word, bare].some((w) => ALLOWED.includes(w) || profile.titleWords.includes(w))) return true;
-  return /^\p{Lu}\p{Ll}{2,}/u.test(word) && PLACE_ENDING.test(word);
+  if (isPartyName(word, profile)) return true;
+  return [word, bare].some((w) => ALLOWED.has(w) || profile.titleWords.includes(w));
 }
 
 export interface SafeTitle {
@@ -150,7 +126,7 @@ export function safeTitle(
   const words = [...title.matchAll(/[\p{L}\p{N}'’]+/gu)];
   const first = words[0]?.[0];
   if (!first || !/\p{Ll}/u.test(title)) return generic;
-  if (names.last.has(first) || !(FIRST_WORD.test(first) || explained(first, names, profile))) {
+  if (!explained(first, names, profile)) {
     return generic;
   }
   const unclear =

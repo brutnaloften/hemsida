@@ -27,7 +27,7 @@ export interface ParseWarning {
     | 'vote_unknown_party'
     | 'vote_list_without_item'
     | 'vote_list_without_totals'
-    | 'reservation_without_party'
+    | 'outcome_not_recognised'
     | 'item_invalid';
 }
 

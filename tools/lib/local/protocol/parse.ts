@@ -72,13 +72,15 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const own = lists.filter((l) => l.paragraph === paragraph);
     const voted = itemVotes(read.votes, own, profile);
     voted.warnings.forEach(warn);
-    const method = itemMethod(council.map((p) => p.text).join('\n'), voted.votes.length);
-    if (read.undescribed || (method === 'vote' && voted.votes.length === 0)) {
-      warn('vote_figures_not_read');
-    }
-    const reservations = itemReservations(parts, profile, paragraph);
-    if (reservations.unread) warn('reservation_without_party');
+    const { method, unread } = itemMethod(
+      sections(withoutVoteLists(block.lines)),
+      voted.votes.length,
+    );
+    if (unread || read.unread) warn('vote_figures_not_read');
+    const reservations = itemReservations(parts, profile);
     if (reservations.unclear) warn('reservation_unclear');
+    const outcome = itemOutcome(parts, kind);
+    if (outcome === 'other') warn('outcome_not_recognised');
     const named = raw ? safeTitle(raw, kind, names, profile) : undefined;
     if (named?.shortened) warn('title_shortened');
 
@@ -87,7 +89,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       title: named?.title ?? `§ ${paragraph}`,
       ...(diarienummer ? { diarienummer } : {}),
       kind,
-      outcome: itemOutcome(parts, kind),
+      outcome,
       method,
       votes: voted.votes,
       reservations: reservations.parties,

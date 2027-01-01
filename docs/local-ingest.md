@@ -71,20 +71,22 @@ says how a member voted.
 - What differs between places is a profile (`profile.ts`): the case number's shape, the vote appendix
   format (`named`, `columns`, `grouped`), local party names and `titleWords`. The core has no branch
   per place.
-- When in doubt the output says less and a warning says why. A negated decision, points that went
-  different ways, or a motion where the council adopts someone else's proposal give `other`. The
-  outcome is never derived from vote figures (a minority can win a referral), and a reservation is
-  never a no vote.
-- Vote figures are read from the item's decision and voting sections and the appendix's result line,
-  never from the account of what another body did. Where the members' answers do not add up to them,
-  or a mark in a table cannot be tied to one member, the vote keeps totals only. This also happens
-  when the minutes contradict themselves.
+- Outcomes, acclamation, vote figures, the wording of yes and no, and reservations are read only
+  from the sentences listed in `shapes.ts`, each matched against a whole sentence as these places
+  write it. A paraphrase or an added clause is not understood: the outcome is `other`, the method
+  `not_stated`, the meaning null or the reservations empty, with a warning. To cover another
+  sentence, add its exact shape there with a test, and never a pattern that matches part of one.
+- The outcome needs every sentence of the decision to be known and to agree. It is never derived
+  from vote figures (a minority can win a referral), and a reservation is never a no vote.
+- Vote figures are read from the item's decision and voting sections and the appendix's result line.
+  Where the members' answers do not add up to them, or a mark in a table cannot be tied to one
+  member, the vote keeps totals only. This also happens when the minutes contradict themselves.
 - Member names are read to sum votes and to filter titles, and are in no output. A title keeps a
-  capitalised word only if it is listed as safe (parties, `titleWords`, title nouns, definite place
-  endings). At the first other one, a decision's title is cut and marked "…", and other kinds become
-  generic ("Motion", "Valärende"). A wording of yes or no with any capital outside a party's name
-  becomes null. Add a place's own words to `titleWords` when its titles are cut (`title_shortened`),
-  never a word that could be a person's name.
+  capitalised word only if it is a party or a listed word (`names.ts`, `titleWords`); no ending or
+  pattern clears a word. At the first other one, a decision's title is cut and marked "…", and other
+  kinds become generic ("Motion", "Valärende"). A wording of yes or no with any capital outside a
+  party's name becomes null. Add a place's own words to `titleWords` when its titles are cut
+  (`title_shortened`), never a word that could be a person's name.
 - The result counts `other` and `not_stated` outcomes and lists warnings by paragraph and code.
 
 ## Reachability

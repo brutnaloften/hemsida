@@ -136,30 +136,35 @@ Budgeten fastställs.`);
   it('counts figures restated under another heading once', () => {
     const result = parse(`§ 1 Budget
 Omröstning
-Det blev 3 ja-röster mot 2 nej-röster.
+Omröstningen utfaller med 3 ja-röster mot 2 nej-röster.
+Beslutsgång
+Omröstningen utfaller med 3 ja-röster mot 2 nej-röster.
 Beslut
-Budgeten fastställs med 3 ja-röster mot 2 nej-röster.`);
+Budgeten fastställs.`);
     expect(result.items[0]!.votes).toHaveLength(1);
     expect(codes(result)).toContain('vote_figures_repeated');
   });
 
-  it('gives no meaning when an earlier vote was not read, and says so', () => {
+  it('ties a wording only to the figures directly after it', () => {
     const result = parse(`§ 1 Budget
 Beslutsgång
-De som vill avslå återremiss röstar ja, de som vill bifalla återremiss röstar nej. Det blev
-trettio mot tjugo.
-De som vill bifalla budgeten röstar ja, de som vill avslå budgeten röstar nej. Det blev 41
-ja-röster mot 19 nej-röster.`);
+De ledamöter som vill avslå återremiss röstar ja, de ledamöter som vill bifalla återremiss
+röstar nej. Det blev trettio mot tjugo.
+De ledamöter som vill bifalla budgeten röstar ja, de ledamöter som vill avslå budgeten röstar
+nej. Omröstningen utfaller med 41 ja-röster mot 19 nej-röster.`);
     expect(result.items[0]!.votes).toEqual([
-      { detail: 'totals', meaning: { yes: null, no: null }, totals: [41, 19, null, null] },
+      {
+        detail: 'totals',
+        meaning: { yes: 'bifalla budgeten', no: 'avslå budgeten' },
+        totals: [41, 19, null, null],
+      },
     ]);
-    expect(codes(result)).toContain('vote_figures_not_read');
   });
 
   it('takes a won minority referral from the decision', () => {
     const result = parse(`§ 1 Budget
 Omröstning
-36 ja mot 45 nej för återremiss.
+Omröstningen utfaller med 36 ja-röster mot 45 nej-röster.
 Beslut
 Ärendet återremitteras till kommunstyrelsen.`);
     expect(result.items[0]).toMatchObject({ outcome: 'referred', method: 'vote' });
@@ -187,16 +192,16 @@ describe('outcomes', () => {
 });
 
 describe('reservations', () => {
-  const parties = (text: string) =>
-    itemReservations(sections(['Reservationer', text]), profile).parties;
-
   it.each([
-    ['(V) reserverar sig till förmån för förslag från (S).', ['V']],
-    ['(M) anmäler reservation och (L) anmäler ett särskilt yttrande.', ['M']],
-    ['(M) reserverar sig mot beslutet att bifalla yrkandet från (C).', ['M']],
-    ['(L) anmäler ett särskilt yttrande och (M) reserverar sig.', []],
-  ])('%s', (text, expected) => {
-    expect(parties(text)).toEqual(expected);
+    '(V) reserverar sig till förmån för förslag från (S).',
+    '(M) anmäler reservation och (L) anmäler ett särskilt yttrande.',
+    '(M) reserverar sig mot beslutet att bifalla yrkandet från (C).',
+    '(L) anmäler ett särskilt yttrande och (M) reserverar sig.',
+  ])('gives no party for an unknown sentence: %s', (text) => {
+    expect(itemReservations(sections(['Reservationer', text]), profile)).toEqual({
+      parties: [],
+      unclear: true,
+    });
   });
 });
 
@@ -206,7 +211,7 @@ Beslut
 Förslaget godkänns.
 § 2 Två
 Beslut
-Förslaget avslås.
+Motionen avslås.
 § 3 Tre
 Beslut
 Förslaget godkänns.
@@ -229,5 +234,192 @@ Reservationer
 Liberalerna reserverar sig.`);
     expect(result.items.map((i) => i.outcome)).toEqual(['approved', 'rejected', 'approved']);
     expect(result.items.map((i) => i.reservations)).toEqual([[], [], []]);
+  });
+});
+
+describe('second review', () => {
+  const reserved = (...text: string[]) =>
+    itemReservations(sections(['Reservationer', ...text]), profile);
+
+  it.each([
+    '(V) reserverar sig till förmån för eget yrkande och (M) reserverar sig till förmån för eget yrkande.',
+    '(V) reserverar sig till förmån för eget yrkande, (M) reserverar sig till förmån för eget yrkande.',
+    '(V) reserverar sig till förmån för eget yrkande. (M) reserverar sig till förmån för eget yrkande.',
+    '(V) reserverar sig till förmån för eget yrkande\n(M) reserverar sig till förmån för eget yrkande',
+    '(M) reserverar sig till förmån för eget yrkande och (KD) till förmån för sitt yrkande.',
+    '(M) reserverar sig mot beslutet med hänvisning till (C):s yrkande.',
+    '(M) reserverar sig mot beslutet till stöd för (C).',
+    '(M) reserverar sig och instämmer i yrkandet som (C) lagt.',
+    '(M) reserverar sig inte mot beslutet.',
+    'Varken (M) eller (C) reserverar sig.',
+    'Samtliga ledamöter för Moderaterna reserverar sig inte mot beslutet till förmån för det egna förslaget.',
+    'Mot beslutet reserverar sig Nils Testsson (M) men inte Vera Testsson (C).',
+    'Ledamöter från Moderaterna reserverar sig enligt bilaga och Centerpartiet avstår.',
+  ])('gives no party and says so: %s', (text) => {
+    expect(reserved(text)).toEqual({ parties: [], unclear: true });
+  });
+
+  it('reads the known shape', () => {
+    expect(
+      reserved('Mot beslutet reserverar sig Nils Testsson (M) och Vera Testsson (C).'),
+    ).toEqual({ parties: ['C', 'M'], unclear: false });
+  });
+
+  const body = '§ 1 Ett\nBeslut\nFörslaget godkänns.\n§ 2 Två\nBeslut\nFörslaget godkänns.\n';
+  it.each(['Reservation från Moderaterna', 'Reservation ärende 1', 'Bilaga 2 Reservation budget'])(
+    'ends the last item at "%s"',
+    (heading) => {
+      const result = parse(
+        `${body}${heading}\nReservationer\nSamtliga ledamöter för Moderaterna reserverar sig mot beslutet till förmån för det egna förslaget.`,
+      );
+      expect(result.items[1]!.reservations).toEqual([]);
+      expect(codes(result)).toContain('appendix_not_read');
+    },
+  );
+
+  it.each([
+    'Kommunstyrelsen har med 7 ja-röster mot 6 nej-röster föreslagit bifall.',
+    'I kommunstyrelsen var det 7 ja-röster mot 6 nej-röster.',
+    'Omröstningen i kommunstyrelsen utfaller med 7 ja-röster mot 6 nej-röster.',
+    'Omröstningen utfaller med 7 ja-röster mot 6 nej-röster i kommunstyrelsen.',
+    'Omröstningen utfaller med 41 röster mot 19.',
+    'Omröstningen utfaller med 41 ja-röster mot 19 nej-röster efter lottning.',
+  ])('reads no figures from: %s', (sentence) => {
+    const result = parse(`§ 1 Budget\nBeslutsgång\n${sentence}`);
+    expect(result.items[0]).toMatchObject({ votes: [], method: 'not_stated' });
+    expect(codes(result)).toContain('vote_figures_not_read');
+  });
+
+  const wording = (a: string) =>
+    `De ledamöter som vill ${a} röstar ja, de ledamöter som vill avslå detsamma röstar nej.`;
+  const figures = (yes: number) => `Omröstningen utfaller med ${yes} ja-röster mot 19 nej-röster.`;
+
+  it.each([
+    [wording('avslå återremiss'), 'Det blev trettio mot tjugo.', figures(41)],
+    [wording('avslå återremiss'), 'Omröstning begärs.', figures(41)],
+    [figures(30), wording('bifalla budgeten'), figures(41), wording('bifalla taxan')],
+    [wording('avslå återremiss'), figures(30), figures(41)],
+  ])('ties no wording to figures it does not clearly belong to', (...said) => {
+    const result = parse(`§ 1 Budget\nBeslutsgång\n${said.join('\n')}`);
+    for (const vote of result.items[0]!.votes) {
+      expect(vote.meaning).toEqual({ yes: null, no: null });
+    }
+  });
+
+  it.each([
+    'Votering begärs. Fullmäktige beslutar med 41 röster mot 19.',
+    'Omröstning begärs. Utfallet är 19 nej-röster och 41 ja-röster.',
+    'Votering begärs.',
+  ])('is not no_vote after: %s', (after) => {
+    const result = parse(
+      `§ 1 Budget\nBeslutsgång\nOrdföranden finner att kommunfullmäktige beslutar enligt kommunstyrelsens förslag. ${after}`,
+    );
+    expect(result.items[0]).toMatchObject({ method: 'not_stated', votes: [] });
+    expect(codes(result)).toContain('vote_figures_not_read');
+  });
+
+  it.each([
+    ['Arvode utgår enligt reglementet.'],
+    ['Taxan utgår från självkostnad.'],
+    ['Fullmäktige bifaller kommunstyrelsens utlåtande över motionen.', 'motion_answer'],
+    ['Fullmäktige bifaller kommunstyrelsens hemställan om motion av Bo Testsson.', 'motion_answer'],
+    ['Motionens första att-sats bifalls.', 'motion_answer'],
+    ['Fullmäktige bifaller motionen delvis.', 'motion_answer'],
+    ['Återremissyrkandet avslås.'],
+    ['Tilläggsyrkandet från (V) avslås.'],
+    ['Fullmäktige upphäver beslutet att anta planen.'],
+    ['Fullmäktige skjuter upp beslutet att anta planen.'],
+    ['Fullmäktige nekar att godkänna planen.'],
+  ] as [string, LocalItem['kind']?][])('is other: %s', (text, kind) => {
+    expect(itemOutcome(sections(['Beslut', text]), kind)).toBe('other');
+  });
+
+  /** A known sentence, and the same with something changed or added. */
+  it.each([
+    [
+      'approved',
+      'Regionfullmäktige godkänner planen.',
+      'Regionfullmäktige godkänner planen delvis.',
+    ],
+    ['approved', 'Regionfullmäktige godkänner planen.', 'Regionfullmäktige godkänner inte planen.'],
+    ['approved', 'Regionfullmäktige godkänner planen.', 'Regionfullmäktige vill godkänna planen.'],
+    ['approved', 'Planen godkänns.', 'Planen godkänns när revisorerna yttrat sig.'],
+    ['approved', 'Planen godkänns.', 'Förslaget att avslå planen godkänns.'],
+    ['approved', 'Planen godkänns.', 'Planen godkänns. Ärendet ska prövas igen.'],
+    ['rejected', 'Motionen avslås.', 'Motionen avslås i den del den avser skolan.'],
+    ['rejected', 'Motionen avslås.', 'Förslaget att motionen avslås faller.'],
+    ['answered', 'Motionen anses besvarad.', 'Motionen anses inte besvarad.'],
+    ['tabled', 'Kommunfullmäktige bordlägger ärendet.', 'Kommunfullmäktige bordlägger ärendet ej.'],
+    ['lapsed', 'Kommunfullmäktige avskriver motionen.', 'Kommunfullmäktige avskriver fordran.'],
+  ])('%s only as written: "%s", not "%s"', (outcome, known, variant) => {
+    expect(itemOutcome(sections(['Beslut', known]))).toBe(outcome);
+    expect(itemOutcome(sections(['Beslut', variant]))).toBe('other');
+  });
+
+  it.each([
+    'Fyllnadsval efter Grönning',
+    'Avsägelse från Browning',
+    'Begäran från Grönning om ersättning',
+    'Avtackning av Strandholmen',
+    'Återrapport - Grönning',
+    'Grönning avtackas',
+  ])('keeps no surname with a noun-like ending: %s', (raw) => {
+    for (const kind of ['election', 'decision', 'procedural'] as const) {
+      expect(safeTitle(raw, kind, namesIn(''), profile).title).not.toMatch(
+        /Grönning|Browning|Strandholmen/,
+      );
+    }
+  });
+});
+
+describe('paraphrased or extended sentences fall to the safe output', () => {
+  const malmoFigures = 'Omröstningen utfaller med 41 ja-röster mot 19 nej-röster.';
+
+  it.each([
+    'Omröstningen slutar med 41 ja-röster mot 19 nej-röster.',
+    'Omröstningen utfaller med 41 ja-röster mot 19 nej-röster och en nedlagd.',
+    'Preliminärt: Omröstningen utfaller med 41 ja-röster mot 19 nej-röster.',
+    'Omröstningen utfaller med 19 nej-röster mot 41 ja-röster.',
+  ])('reads no vote from "%s"', (sentence) => {
+    const result = parse(`§ 1 Budget\nBeslutsgång\n${sentence}`);
+    expect(result.items[0]).toMatchObject({ votes: [], method: 'not_stated' });
+    expect(codes(result)).toContain('vote_figures_not_read');
+  });
+
+  it.each([
+    'Den som vill bifalla budgeten röstar ja och övriga röstar nej.',
+    'De ledamöter som vill bifalla budgeten röstar ja, de ledamöter som vill avslå den röstar nej eller avstår.',
+    'Ja betyder bifall och den som säger annat röstar nej.',
+  ])('takes no meaning from "%s"', (sentence) => {
+    const result = parse(`§ 1 Budget\nBeslutsgång\n${sentence}\n${malmoFigures}`);
+    for (const vote of result.items[0]!.votes) {
+      expect(vote.meaning).toEqual({ yes: null, no: null });
+    }
+  });
+
+  const acclaimed =
+    'Ordföranden ställer förslagen mot varandra och finner att kommunfullmäktige beslutar enligt kommunstyrelsens förslag.';
+  const method = (text: string) => parse(`§ 1 Budget\nBeslutsgång\n${text}`).items[0]!.method;
+
+  it('says no_vote only for the sentence as written', () => {
+    expect(method(acclaimed)).toBe('no_vote');
+    expect(method(acclaimed.replace(/\.$/, ' efter försöksomgång.'))).toBe('not_stated');
+    expect(method(acclaimed.replace('finner', 'tror'))).toBe('not_stated');
+    expect(method(`${acclaimed} Något annat händer sedan.`)).toBe('not_stated');
+  });
+
+  const reservation =
+    'Samtliga ledamöter för Moderaterna reserverar sig mot beslutet till förmån för det egna förslaget.';
+
+  it.each([
+    reservation.replace('Samtliga', 'Nästan samtliga'),
+    reservation.replace('.', ', liksom Centerpartiet.'),
+    reservation.replace('reserverar sig', 'överväger att reservera sig'),
+    `${reservation} Även Centerpartiet gör det.`,
+  ])('gives no party for "%s"', (text) => {
+    expect(itemReservations(sections(['Reservationer', text]), profile)).toEqual({
+      parties: [],
+      unclear: true,
+    });
   });
 });

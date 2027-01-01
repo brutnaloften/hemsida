@@ -157,10 +157,11 @@ describe('parseMinutes', () => {
 describe('phrasings', () => {
   it('takes the outcome from the decision, not the figures: a minority referral wins', () => {
     const text = `Omröstning
-36 ja mot 45 nej för återremiss.
+Omröstningen utfaller med 36 ja-röster mot 45 nej-röster.
 Beslut
 Ärendet återremitteras till kommunstyrelsen.`;
-    const [vote] = statements(text, minutesProfile('kommun/goteborg'));
+    const figures = text.split('\n')[1]!;
+    const [vote] = statements(figures, minutesProfile('kommun/malmo'));
     expect(vote!.totals).toEqual([36, 45, null, null]);
     expect(itemOutcome(sections(text.split('\n')))).toBe('referred');
   });

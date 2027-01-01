@@ -34,7 +34,7 @@ const DEFAULT: MinutesProfile = {
 const PROFILES: Record<string, Partial<MinutesProfile>> = {
   'kommun/malmo': {
     diarienummer: /\bSTK-\d{4}-\d+\b/,
-    titleWords: ['Malmö', 'Malmöbor', 'Nyhamnen'],
+    titleWords: ['Malmö', 'Malmöbor'],
   },
   // No vote appendix seen in the term's minutes: reservations only.
   'kommun/stockholm': {

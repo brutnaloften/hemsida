@@ -23,6 +23,7 @@ export const SECTION_HEADINGS = [
   'Anteckning',
   'Beslutsunderlag',
   'Expedieras till',
+  'Handlingar i ärendet',
 ] as const;
 
 const isHeading = (line: string) => (SECTION_HEADINGS as readonly string[]).includes(squash(line));
@@ -78,9 +79,9 @@ const SUBSTANCE = [
   'Beslutsunderlag',
 ];
 
-/** Where a document's appendices begin. */
+/** A heading line where a document's appendices begin; running text ends in a full stop. */
 const APPENDIX =
-  /^\s*(Bilaga(\s+\d+)?(\s+§.*)?|Reservationslista|Reservation|Voteringsbilaga|Voteringslista(:?\s*§.*)?|Närvarolista)\s*$/;
+  /^\s*(Bilaga|Reservation|Reservationslista|Voteringsbilaga|Voteringslista|Närvarolista)(?![\p{L}])(.{0,70}[^.\s])?\s*$/u;
 
 interface Heading {
   key: string;
@@ -162,7 +163,7 @@ export function splitItems(lines: readonly string[]): {
           at > c.start && (APPENDIX.test(l) || found.some((f) => f.start === at && f.n <= c.n)),
       );
       if (stop >= 0) {
-        appendix = lines.slice(stop).some((l) => /reserv/i.test(l));
+        appendix = lines.slice(stop).some((l) => /reserv|röst/i.test(l));
         end = stop;
       }
     }
@@ -253,5 +254,10 @@ export function withoutVoteLists(lines: readonly string[]): string[] {
 export const votingSections = (parts: readonly Section[]): Section[] =>
   parts.filter((p) => VOTING.includes(p.heading));
 
-/** Swedish sentences of a text; "m.m." and case numbers do not end one. */
-export const sentences = (text: string) => squash(text).split(/(?<=[\p{Ll})]\.)\s+(?=\p{Lu})/u);
+/**
+ * Swedish sentences of a text. "m.fl." and "m.m." do not end one, and neither does a case number.
+ */
+export const sentences = (text: string): string[] =>
+  squash(text)
+    .split(/(?<=[\p{L}\d)”"]\.)(?<!m\.fl\.)(?<!m\.m\.)(?<!godkänd\.) (?=[\p{Lu}(]|\d+ ledamöter)/u)
+    .filter(Boolean);

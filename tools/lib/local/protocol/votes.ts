@@ -3,6 +3,15 @@ import type { LocalVote, LocalVoteRow } from '../../schema.ts';
 import { safeMeaning } from './names.ts';
 import { hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
+import {
+  ABSTAINED,
+  ABSTAINED_ABSENT,
+  BEFORE_FIGURES,
+  FIGURES,
+  WORDING_BOTH,
+  WORDING_NO,
+  WORDING_YES,
+} from './shapes.ts';
 import { sentences, type Section } from './text.ts';
 import type { ParseWarning } from './types.ts';
 
@@ -187,140 +196,98 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
   return lists;
 }
 
-const STATEMENTS = [
-  /(\d+)\s*ja[- ]?röster\s+(?:mot|och)\s+(\d+)\s*nej[- ]?röster/gi,
-  /(\d+)\s+ledamöter\s+(?:har\s+)?röstat\s+ja\s+och\s+(\d+)\s+(?:ledamöter\s+)?(?:har\s+)?(?:röstat\s+)?nej/gi,
-  /(?<!\d)(\d+)\s+ja\s+mot\s+(\d+)\s+nej/gi,
-];
-
-const NUMBER_WORDS: Record<string, number> = {
-  inga: 0,
-  ingen: 0,
-  en: 1,
-  ett: 1,
-  två: 2,
-  tre: 3,
-  fyra: 4,
-  fem: 5,
-  sex: 6,
-  sju: 7,
-  åtta: 8,
-  nio: 9,
-  tio: 10,
-};
-
-function countBefore(text: string, word: string): number | null {
-  const pattern = new RegExp(
-    `(?<!\\p{L})(\\d+|${Object.keys(NUMBER_WORDS).join('|')})\\s+(?:ledamot\\s+|ledamöter\\s+|ersättare\\s+)?(?:är\\s+|var\\s+)?${word}`,
-    'iu',
-  );
-  const found = pattern.exec(text)?.[1]?.toLowerCase();
-  if (found === undefined) return null;
-  return NUMBER_WORDS[found] ?? Number(found);
-}
-
 export interface Statement {
   totals: Figures;
   meaning: LocalVote['meaning'];
 }
 
-type Side = 'yes' | 'no';
-const side = (answer: string): Side => (answer.toLowerCase() === 'ja' ? 'yes' : 'no');
+const noMeaning = (): LocalVote['meaning'] => ({ yes: null, no: null });
+const matches = (shapes: readonly RegExp[], s: string) => shapes.some((shape) => shape.test(s));
+const count = (word: string) => (/^inga$/i.test(word) ? 0 : Number(word));
 
-/** Phrasings of "who votes yes". Each gives (side, what it stands for). */
-const MEANINGS: { pattern: RegExp; pick: (m: RegExpExecArray) => [Side, string][] }[] = [
-  {
-    pattern: /\bröstar\s+(ja|nej)\s+som\s+vill\s+(.+?)(?=\.|,? (?:och )?den som\b|$)/gi,
-    pick: (m) => [[side(m[1]!), m[2]!]],
-  },
-  {
-    pattern: /\bsom\s+(?:vill|stöder)\s+((?:(?!\bsom\b|\. ).)+?)\s+röstar\s+(ja|nej)\b/gi,
-    pick: (m) => [[side(m[2]!), m[1]!]],
-  },
-  {
-    pattern: /\bJa för (?:att )?(.+?)(?:,| och) Nej för (?:att )?(.+?)(?=\.|$)/g,
-    pick: (m) => [
-      ['yes', m[1]!],
-      ['no', m[2]!],
-    ],
-  },
-];
-
-/** Every wording of each side in a text, and the one meaning if there is only one. */
-function meaningIn(text: string, profile: MinutesProfile) {
-  const wordings: Record<Side, Set<string>> = { yes: new Set(), no: new Set() };
-  for (const { pattern, pick } of MEANINGS) {
-    for (const match of text.matchAll(pattern)) {
-      for (const [key, raw] of pick(match)) wordings[key].add(squash(raw));
-    }
-  }
-  const several = wordings.yes.size > 1 || wordings.no.size > 1;
-  const one = (set: Set<string>) =>
-    several || !set.size ? null : safeMeaning([...set][0]!, profile);
-  return { meaning: { yes: one(wordings.yes), no: one(wordings.no) }, several };
+/** The wording in the sentences right before figures, if it is complete and nothing intervenes. */
+function wordingBefore(said: readonly string[], at: number, profile: MinutesProfile) {
+  let i = at - 1;
+  while (i >= 0 && matches(BEFORE_FIGURES, said[i]!)) i--;
+  const both = i >= 0 ? WORDING_BOTH.map((shape) => shape.exec(said[i]!)).find(Boolean) : undefined;
+  const no = i >= 0 ? WORDING_NO.exec(said[i]!) : null;
+  const yes = no && i > 0 ? WORDING_YES.exec(said[i - 1]!) : null;
+  const found = both?.groups ?? (yes && no ? { ...yes.groups, ...no.groups } : undefined);
+  if (!found) return undefined;
+  return { yes: safeMeaning(found.yes!, profile), no: safeMeaning(found.no!, profile) };
 }
 
-const figuresIn = (flat: string) =>
-  STATEMENTS.flatMap((p) => [...flat.matchAll(p)])
-    .sort((a, b) => a.index - b.index)
-    .filter((m, i, all) => i === 0 || m.index >= all[i - 1]!.index + all[i - 1]![0].length);
+const figuresOf = (sentence: string) =>
+  FIGURES.map((shape) => shape.exec(sentence)).find(Boolean) ?? undefined;
 
-/** A sentence that tells what another body did. */
-const ELSEWHERE =
-  /(styrelsen|nämnden|utskottet|beredningen)\p{L}*\s+(har\s+)?(tidigare\s+)?(beslut(ade|at)|röstade)|(styrelsen|nämnden|utskottet|beredningen)s? (sammanträde|votering|omröstning)/iu;
-
-/** The votes one text reports, in order, each with the wording that preceded it. */
+/** The votes one section reports in known sentences. */
 export function statements(text: string, profile: MinutesProfile): Statement[] {
-  const flat = squash(
-    sentences(text)
-      .filter((s) => !ELSEWHERE.test(s))
-      .join(' '),
-  );
-  const found = figuresIn(flat);
-  return found.map((m, i) => {
-    const previousEnd = i === 0 ? 0 : found[i - 1]!.index + found[i - 1]![0].length;
-    const end = m.index + m[0].length;
-    const after = flat.slice(end, Math.min(found[i + 1]?.index ?? flat.length, end + 200));
-    return {
-      totals: [
-        Number(m[1]),
-        Number(m[2]),
-        countBefore(after, 'avst(?:år|od)'),
-        countBefore(after, 'frånvarande'),
-      ],
-      meaning: meaningIn(flat.slice(previousEnd, m.index), profile).meaning,
-    };
+  const said = sentences(text);
+  const votes = said.flatMap((sentence, i) => {
+    const m = figuresOf(sentence);
+    if (!m) return [];
+    const next = said[i + 1] ?? '';
+    const abstained = ABSTAINED.exec(next);
+    const both = ABSTAINED_ABSENT.exec(next);
+    const totals: Figures = [
+      Number(m[1]),
+      Number(m[2]),
+      abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
+      both ? count(both[2]!) : null,
+    ];
+    return [{ totals, meaning: wordingBefore(said, i, profile) }];
   });
+  // With several votes every one needs its own wording, and none may be left over.
+  const wordings = said.filter((s) => matches([...WORDING_BOTH, WORDING_NO], s)).length;
+  const tied =
+    votes.length < 2 || (wordings === votes.length && votes.every((v) => v.meaning !== undefined));
+  return votes.map((v) => ({
+    totals: v.totals,
+    meaning: (tied ? v.meaning : undefined) ?? noMeaning(),
+  }));
 }
+
+/** Looks like figures or a wording of a vote. */
+const SPEAKS_OF_FIGURES =
+  /\d+[^.]{0,40}röst|röst[^.]{0,40}\d|\d+ (ja|nej)(?!\p{L})|(?<!\p{L})röstar(?!\p{L})/iu;
 
 /**
  * The votes of one item, from its voting sections. The same figures under two headings are one
- * vote restated. `undescribed`: more votes are worded than have figures.
+ * vote restated. `unread`: a sentence about figures or answers was not understood, and then no
+ * wording is tied to any vote.
  */
 export function itemStatements(
   parts: readonly Section[],
   profile: MinutesProfile,
-): { votes: Statement[]; repeated: boolean; undescribed: boolean } {
+): { votes: Statement[]; repeated: boolean; unread: boolean } {
   const read = parts.flatMap((p) =>
     statements(p.text, profile).map((s) => ({ heading: p.heading, s })),
   );
-  const key = (s: Statement) => `${s.totals[0]}-${s.totals[1]}`;
-  // Per figures, the heading that states them most often.
-  const keep = new Map<string, string>();
-  const times = (k: string, heading: string) =>
-    read.filter((r) => r.heading === heading && key(r.s) === k).length;
+  const votes: Statement[] = [];
+  const from: string[] = [];
+  let repeated = false;
   for (const { heading, s } of read) {
-    const best = keep.get(key(s));
-    const better =
-      best === undefined ||
-      times(key(s), heading) > times(key(s), best) ||
-      (times(key(s), heading) === times(key(s), best) && s.meaning.yes !== null);
-    if (better) keep.set(key(s), heading);
+    const same = votes.findIndex(
+      (v, i) => from[i] !== heading && v.totals[0] === s.totals[0] && v.totals[1] === s.totals[1],
+    );
+    if (same >= 0) {
+      repeated = true;
+      continue;
+    }
+    votes.push(s);
+    from.push(heading);
   }
-  const votes = read.filter((r) => keep.get(key(r.s)) === r.heading).map((r) => r.s);
-  const text = squash(parts.map((p) => p.text).join(' '));
-  const worded = text.match(/röstar\s+ja(?!\p{L})|(?<!\p{L})Ja för(?!\p{L})/giu)?.length ?? 0;
-  return { votes, repeated: votes.length < read.length, undescribed: worded > votes.length };
+  const known = (s: string) =>
+    figuresOf(s) !== undefined ||
+    matches(
+      [...WORDING_BOTH, WORDING_YES, WORDING_NO, ...BEFORE_FIGURES, ABSTAINED, ABSTAINED_ABSENT],
+      s,
+    );
+  const unread = parts
+    .flatMap((p) => sentences(p.text))
+    .some((s) => SPEAKS_OF_FIGURES.test(s) && !known(s));
+  if (unread) for (const v of votes) v.meaning = noMeaning();
+  return { votes, repeated, unread };
 }
 
 /** The list summed by party, or undefined with the reason when it does not add up. */
