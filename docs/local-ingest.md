@@ -58,6 +58,28 @@ for (const config of selected) {
 }
 ```
 
+## Reading minutes
+
+`tools/lib/local/protocol/` turns the text of a minutes PDF into the items of `data-model.md`, by code
+only. `parseMinutesPdf(path, minutesProfile('region/halland'))` runs `tools/extract-pdf-pages.py`
+(python3 with `tools/requirements-pdf.txt`), a second time with `--layout` where a vote table's column
+says how a member voted.
+
+- Items are split on the consecutive paragraph headings; page headers and footers are dropped.
+- What differs between places is a profile (`profile.ts`): the case number's shape, the vote appendix
+  format (`named`, `columns`, `grouped`) and local party names. The core has no branch per place.
+- Outcome, method and reservations come from fixed phrasings. What is not understood is `other` or
+  `not_stated`. A reservation is never a no vote, and the outcome is never derived from vote figures
+  (a minority can win a referral).
+- Vote figures come from the item's text or the appendix's result line. Where the members' answers do
+  not add up to them, the vote keeps the stated totals only (`vote_sum_mismatch`). This also happens
+  when the minutes contradict themselves.
+- Member names are read to sum votes and to filter titles, and are in no output. A title that cannot
+  be cleared of names becomes generic ("Motion", "Valärende"), and a wording of yes or no with any
+  capitalised word besides a party becomes null. A person named in a decision's title with no party,
+  role or "från" beside the name would pass: check new places' titles.
+- The result counts `other` and `not_stated` outcomes and lists warnings by paragraph and code.
+
 ## Reachability
 
 A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host except Malmö's two
