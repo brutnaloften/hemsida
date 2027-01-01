@@ -277,7 +277,7 @@ const riksdagEvidenceSchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['votes'],
-        message: 'votes are only allowed on kind bet',
+        message: 'votes are only allowed on kind bet or vote',
       });
     }
     if (e.kind === 'sfs') {

@@ -149,13 +149,13 @@ export interface CardRelevance {
   mixed: boolean;
 }
 
+/** The entry that records how the chamber decided: the betänkande, or a chamber vote. */
+const deciding = (e: RiksdagEvidence) => e.kind === 'bet' || e.kind === 'vote';
+
 /**
  * One label when the documents agree. Otherwise `contradicts` on the bet entry (without one, on
  * every entry) marks the card, and each document carries its own label.
  */
-/** The entry that records how the chamber decided: the betänkande, or a chamber vote. */
-const deciding = (e: RiksdagEvidence) => e.kind === 'bet' || e.kind === 'vote';
-
 export function cardRelevance(entries: readonly RiksdagEvidence[]): CardRelevance {
   if (entries.every((e) => e.relevance === entries[0]!.relevance)) {
     return { mark: entries[0]!.relevance, mixed: false };

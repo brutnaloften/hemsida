@@ -48,4 +48,36 @@ describe('writeAnalysisFor', () => {
     expect(out?.analysis.meaning).toBeUndefined();
     expect(out?.dropped).toHaveLength(2);
   });
+
+  it("keeps the second paragraph of a chamber vote, the parties' reasons", async () => {
+    const chamber = {
+      ...m,
+      decision: { ...m.decision, chamber_vote: { kind: 'no_confidence' } },
+    } as unknown as DecisionMaterial;
+    const outputs: unknown[] = [
+      {
+        meaning_1: 'Förslaget faller.',
+        meaning_2: 'Partiet vill ha en ny regering.',
+        meaning_cites: ['B1'],
+        votes: '',
+        opposition: '',
+        opposition_cites: [],
+      },
+      {
+        results: ['meaning_1', 'meaning_2'].map((key) => ({
+          key,
+          reason: 'r',
+          unsupported: key === 'meaning_1' ? 'yes' : 'no',
+          omission: 'no',
+          unrelated: 'no',
+          obvious: 'no',
+          verdict: key === 'meaning_1' ? 'drop' : 'keep',
+        })),
+      },
+    ];
+    const send: Send = async (_, parse) => parse(outputs.shift());
+    const out = await writeAnalysisFor(chamber, send, { write: 'w', check: 'c' });
+    expect(out?.analysis.meaning?.paragraphs).toEqual(['Partiet vill ha en ny regering.']);
+    expect(out?.dropped).toHaveLength(1);
+  });
 });

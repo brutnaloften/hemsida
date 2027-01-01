@@ -78,7 +78,7 @@
  *    reaches them; any other verdict is left alone, which keeps hand edits safe;
  *  - a committed `sfs` entry whose law no proposition in the evidence reaches was added by hand
  *    and is kept too, and the verdict is not lowered while one is there (`handAddedSfs`);
- *  - hand-added `skr`/`mot` entries (`HAND_ADDED_KINDS`) are always kept as committed, even when
+ *  - hand-added `skr`/`mot`/`vote` entries (`HAND_ADDED_KINDS`) are always kept as committed, even when
  *    this run judged their document (hemsida-p28f).
  */
 import { z } from 'zod/v4';
@@ -184,14 +184,14 @@ const PLANNING = new Set(['dir', 'sou', 'ds', 'prop']);
 
 /**
  * Evidence kinds this tool never produces: a `skr` (regeringsskrivelse, filed under doktyp `prop`
- * in the store but excluded by `isSkrivelse`) or a `mot` entry is only ever added by hand, after
- * reading the document (docs/other-action-promises.md). `applyLinks` keeps such an entry verbatim
+ * in the store but excluded by `isSkrivelse`), a `mot` or a `vote` entry is only ever added by hand,
+ * after reading the document (docs/other-action-promises.md, docs/data-model.md). `applyLinks` keeps such an entry verbatim
  * whatever this run judged its document as (hemsida-p28f): an AI verdict's rerun used to drop a
  * `skr` entry whose skrivelse the judge had a pair for, since `isSkrivelse` keeps it out of the
  * rebuilt evidence. Hand-set relevance on the promise's other entries is protected separately, by
  * tools/relevance-overrides.json.
  */
-export const HAND_ADDED_KINDS: ReadonlySet<string> = new Set(['skr', 'mot']);
+export const HAND_ADDED_KINDS: ReadonlySet<string> = new Set(['skr', 'mot', 'vote']);
 
 /**
  * The committed `sfs` entries this tool cannot rebuild, so they were added by hand (hemsida-qlbn):
