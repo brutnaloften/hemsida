@@ -158,12 +158,18 @@ function voteView(vote: LocalVote): VoteView {
   const notes: string[] = [];
   if (vote.meaning.yes) notes.push(`Ja: ${vote.meaning.yes}`);
   if (vote.meaning.no) notes.push(`Nej: ${vote.meaning.no}`);
-  // Without this an unknown figure would look like 0.
-  if (vote.totals[2] === null) notes.push('Protokollet visar inte hur många som avstår.');
+  // Without this an unknown figure would look like 0. An unknown figure or party split may be in
+  // the minutes and only unread by us, so the notes do not say that the minutes lack it.
+  const noAbstain = vote.totals[2] === null;
   if (vote.detail === 'totals') {
-    notes.push('Protokollet visar inte hur partierna röstade.');
+    notes.push(
+      noAbstain
+        ? 'Vi har ingen uppgift om hur partierna röstade eller hur många som avstod.'
+        : 'Vi har ingen uppgift om hur partierna röstade.',
+    );
     return { totals: vote.totals, sides: [[], [], []], notes };
   }
+  if (noAbstain) notes.push('Vi har ingen uppgift om hur många som avstår.');
   // Members without a party are in the figures but have no chip.
   if (vote.other?.slice(0, 3).some((n) => n)) {
     notes.push('Siffrorna omfattar även ledamöter utan parti.');
@@ -176,7 +182,7 @@ function voteView(vote: LocalVote): VoteView {
   return { totals: vote.totals, sides, notes };
 }
 
-/** What the bar says aloud. A figure the minutes leave out is left out, never read as 0. */
+/** What the bar says aloud. An unknown figure is left out, never read as 0. */
 export function voteLabel([yes, no, abstain, absent]: LocalVote['totals']): string {
   return [
     `${yes} ja`,

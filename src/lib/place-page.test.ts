@@ -193,7 +193,7 @@ describe('latestDecisions', () => {
     expect(voted!.votes[0]).toEqual({
       totals: [30, 20, null, null],
       sides: [['S'], ['M'], []],
-      notes: ['Ja: styrets förslag', 'Protokollet visar inte hur många som avstår.'],
+      notes: ['Ja: styrets förslag', 'Vi har ingen uppgift om hur många som avstår.'],
     });
     expect(voteLabel(voted!.votes[0]!.totals)).toBe('30 ja, 20 nej');
     expect(voted!.reservations).toEqual(['M']);
@@ -223,6 +223,42 @@ describe('members without a party', () => {
       '2026-2030',
     );
     expect(decision!.votes[0]!.notes).toEqual(['Siffrorna omfattar även ledamöter utan parti.']);
+  });
+});
+
+describe('vote notes', () => {
+  const notes = (vote: object) =>
+    latestDecisions(
+      [
+        meeting('2026-12-03', [
+          item('1', {
+            method: 'vote',
+            votes: [{ meaning: { yes: null, no: null }, ...vote }],
+          }),
+        ]),
+      ],
+      place('kommun', 'malmo'),
+      '2026-2030',
+    )[0]!.votes[0]!.notes;
+  const parties = { S: [30, 0, 0, 0], M: [0, 20, 0, 0] };
+
+  it('says nothing about abstentions when there were none', () => {
+    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties })).toEqual([]);
+    expect(notes({ detail: 'totals', totals: [30, 20, 0, 0] })).toEqual([
+      'Vi har ingen uppgift om hur partierna röstade.',
+    ]);
+  });
+
+  it('says nothing about members without a party who were only absent', () => {
+    expect(
+      notes({ detail: 'per_party', totals: [30, 20, 0, 1], parties, other: [0, 0, 0, 1] }),
+    ).toEqual([]);
+  });
+
+  it('puts an unknown party split and abstain count in one sentence', () => {
+    expect(notes({ detail: 'totals', totals: [30, 20, null, null] })).toEqual([
+      'Vi har ingen uppgift om hur partierna röstade eller hur många som avstod.',
+    ]);
   });
 });
 
