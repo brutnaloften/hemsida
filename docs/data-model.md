@@ -651,3 +651,55 @@ Without `support` the vote is shown as the vote on the point, never as support f
 The Riksdag's answers are stored in one spelling: `BifallDelvis` becomes `Bifall delvis`, `Avslag,Avslag` becomes `Avslag` with `split: 2`.
 
 The invariant `motion-yrkanden-unmatched` reports a riksmöte where under 95 % of the answered yrkanden have points.
+
+## Local data
+
+Council decisions, votes and motions for regions and kommuner (epic `hemsida-iemu`). The schemas are `src/schema/place.ts` and `src/schema/local-meeting.ts`; the site loads them as the `places`, `localMeetings` and `localMotions` collections, keyed by file path. The files are written by code from the places' own documents, with no model.
+
+```text
+src/data/
+  places/
+    <level>-<slug>.json           # level: region | kommun
+  <term>/local/<level>/<slug>/
+    meetings/<date>.json          # -2 for a second meeting the same day
+    motions.json
+```
+
+Rules:
+
+- **Party level only.** No file holds the name of a member, a mover or a private person. Every object is strict, so a field for one cannot be added by accident; the writer must also keep names out of the free text (`title`, vote `meaning`).
+- **Nothing is guessed.** What the minutes do not say, or code cannot read, is `not_stated` (method, outcome), null (vote `meaning`) or left out.
+- **A reservation is not a no vote**, and a party that did not reserve itself is not shown as in favour.
+- Files are never deleted by a tool. PDFs and extracted text stay out of git.
+- A hidden term's meetings and motion lists are not loaded ("Unpublished terms"). Place records are not term data: read their `terms` only for published ones.
+
+### Place records
+
+`level`, `slug`, `code` (SCB: two digits for a region, four for a kommun), `name`, `officialName`, `preposition` (`i` or `på`), `region` (a kommun's region slug), `minutesUrl`, `parties`, `terms`, `access`.
+
+- Slugs are unique within a level (`stockholm` is both a region and a kommun). Habo and Håbo are `habo-jonkoping` and `habo-uppsala`; `habo` is rejected.
+- Gotland has one council: one record, `region-gotland`, with `kommunCode: "0980"`, listed under both levels (`placesAtLevel`). There is no `kommun-gotland` record.
+- `parties` is `{ code, name, national }`; `national` is the party id for a national party and null for a local one. Local parties are not added to `PARTIES`. Every party code in the place's meetings and motion list must be here.
+- `terms["2026-2030"]` is `{ councilSize, seats, seatsSource, governing? }`: seats per party code adding up to the council size, and `governing` as `{ parties, minority, source }`. Each source has a `url` (never svt.se) and a `date`.
+- `access` (`{ status: "refused" | "robots-disallowed", host, checked }`) marks a place whose documents are not fetched.
+
+### Meetings
+
+`level`, `place` (slug), `term`, `date`, `sequence?`, `url` (the meeting's page), `documents` (`{ url, id, sha256 }`, empty until there are minutes) and `items`. An item is:
+
+| Field          | Values                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| `paragraph`    | `"182"`, unique in the meeting (its anchor)                                                            |
+| `title`        | from the minutes                                                                                       |
+| `diarienummer` | optional                                                                                               |
+| `kind`         | `decision`, `motion_answer`, `motions_filed`, `interpellation`, `election`, `procedural`               |
+| `outcome`      | `approved`, `rejected`, `answered`, `referred`, `tabled`, `withdrawn`, `lapsed`, `other`, `not_stated` |
+| `method`       | `vote`, `no_vote` (the minutes say there was none), `not_stated`                                       |
+| `votes`        | any number, only with `method: vote`; empty there when the figures could not be read                   |
+| `reservations` | party codes                                                                                            |
+
+A vote has `meaning` (`yes`, `no`), `totals` as `[yes, no, abstain, absent]` (the order of Riksdag votes) and `detail`. `per_party` adds `parties` (a row per party code) and `other` (members without a party), which must sum to the totals. `totals` has no party figures.
+
+### Motion lists
+
+`level`, `place`, `term`, `sourceUrl` and `motions`: `diarienummer?`, `title` (authors' names removed), `parties`, `filed?`, `status` (`open`, `answered`, `withdrawn`, `lapsed`, `unknown`) and `answer?` (`date`, `sequence?`, `paragraph` of the meeting item; not on an open or unknown motion).
