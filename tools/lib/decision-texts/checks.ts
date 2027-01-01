@@ -69,6 +69,10 @@ export function headlineFailures({ present, past }: Headline, source: string): s
     }
     if (text.includes('—')) out.push(`${form}: contains an em dash`);
     if (/[.\n]$|\n/.test(text)) out.push(`${form}: one sentence on one line, no full stop`);
+    if (/avslut\p{L}* granskning/u.test(text)) {
+      out.push(`${form}: the Riksdag closes a matter ("avslutar ärendet om"), not a review`);
+    }
+    if (/ och mer\.?$/.test(text)) out.push(`${form}: do not end with "och mer"`);
     const unknown = figures(text).filter((f) => !known.has(f));
     if (unknown.length > 0) {
       out.push(`${form}: figure ${unknown.join(', ')} is not in the source text`);

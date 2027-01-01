@@ -30,6 +30,12 @@ describe('headlineFailures', () => {
     ],
     ['an em dash', { present: `${ok.present} — nu` }, /em dash/],
     ['a full stop', { present: `${ok.present}.` }, /full stop/],
+    [
+      'a closed review',
+      { present: 'Riksdagen avslutar granskningen av 6 saker' },
+      /closes a matter/,
+    ],
+    ['a trailing "och mer"', { present: `${ok.present} och mer` }, /och mer/],
     ['too long', { present: `${ok.present} ${'och mer '.repeat(6)}`.trim() }, /at most 90/],
     ['a rewritten past', { past: 'Riksdagen beslutade att plikten blir 6 procent' }, /differ in/],
   ])('refuses %s', (_name, change, reason) => {

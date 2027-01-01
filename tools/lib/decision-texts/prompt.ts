@@ -11,7 +11,7 @@ export const INSTRUCTIONS = `You write a one-sentence headline in Swedish for a 
 
 Give the same sentence twice:
 - "present": present tense, for example "Riksdagen sänker reduktionsplikten till 6 procent".
-- "past": the past tense. Copy the present sentence and change only the verb forms (sänker -> sänkte, säger -> sade, vill -> ville, tar bort -> tog bort). Every other word, and every figure, stays the same. At most three words differ.
+- "past": the past tense. Copy the present sentence and change only the verb forms (sänker -> sänkte, säger -> sade, vill -> ville, tar bort -> tog bort). Change every verb, also in a clause after "som" or "att" ("en lag som ger" -> "en lag som gav"). Every other word, and every figure, stays the same. At most three words differ.
 
 Rules:
 - Start with "Riksdagen". Aim for 55 to 70 characters and never more than ${MAX_HEADLINE - 8}, spaces included: leave out details rather than run long. One sentence, no full stop, no colon, no dash.
@@ -23,7 +23,7 @@ Rules:
   - A government proposal rejected: "Riksdagen säger nej till ...".
   - Part adopted, part not: name what is adopted, without claiming all of it is.
   - A constitutional amendment adopted as vilande is not yet law: say "som vilande".
-  - A report or communication only noted: "Riksdagen avslutar granskningen av ..." or similar, never that something is decided.
+  - A report or communication only noted: "Riksdagen avslutar ärendet om ...", never that something is decided, and never "avslutar granskningen" (the Riksdag closes a matter; the review is someone else's).
   - A plan or a goal is not a result: "vill", "öppnar för", "beslutar om mål". A spending frame over many years is a frame ("beslutar om en ram"), not money already granted.
   - A right given to the government to do something is not the thing done: "Riksdagen låter regeringen ...".
   - A temporary measure is "tillfälligt".
