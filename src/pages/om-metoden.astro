@@ -181,8 +181,8 @@ const stages = [
       <h2 class="text-xl font-semibold">Så visar vi riksdagens beslut</h2>
       <p>
         Under Beslut finns ärenden som riksdagen avgör under {decisionTerms.length === 1 ? "mandatperioden" : "mandatperioderna"}{" "}
-        {joinSwedish(decisionTerms.map(termYears))}. Varje ärende har ett betänkande från ett utskott
-        och en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
+        {joinSwedish(decisionTerms.map(termYears))}. De flesta ärenden har ett betänkande från ett
+        utskott. Varje ärende har en egen sida. Resultatet, rösterna, förslagen och riksdagens sammanfattning hämtar vi från
         riksdagens öppna data. Lagarna hämtar vi från registret över svensk författningssamling. Vi
         hämtar nya beslut varje vecka.
       </p>
@@ -197,6 +197,13 @@ const stages = [
         avslår ett förslag eller en lag. Vi visar ingen omröstning överst om ärendet saknar en sådan
         punkt, om riksdagen avgör punkten utan omröstning eller om rösterna saknas i riksdagens öppna
         data. Omröstningar om andra punkter står längre ned på beslutets sida. {YES_MEANS}
+      </p>
+      <p>
+        Under Beslut finns också kammarens omröstningar om statsministern och om
+        misstroendeförklaringar. Dem avgör kammaren utan betänkande, och vi hämtar dem från
+        riksdagens protokoll och öppna data. Ett förslag till statsminister faller bara om minst 175
+        av de 349 ledamöterna röstar nej. En misstroendeförklaring går igenom bara om minst 175
+        röstar ja.
       </p>
       <p>
         I listan betyder &quot;Partierna röstar olika&quot; att partierna inte röstar lika i minst en

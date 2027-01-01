@@ -5,7 +5,7 @@ import type { PartyRef } from '@/lib/decision-page';
 import { partyName } from '@/lib/promise-labels';
 import { tableCaption } from '@/lib/decision-text';
 import { VOTE_VALUES } from '@/schema/promise';
-import type { DecisionPoint, DecisionVote } from '@/schema/decision';
+import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
 
 interface Props {
   point: DecisionPoint;
@@ -14,15 +14,17 @@ interface Props {
   vote?: Pick<DecisionVote, 'parties' | 'other' | 'totals'>;
   caption?: string;
   headers?: { yes: string; no: string };
+  /** A vote without a betänkande: it words what a yes means. */
+  kind?: NonNullable<Decision['chamber_vote']>['kind'] | undefined;
 }
-const { point, parties, caption, headers = { yes: 'Ja', no: 'Nej' } } = Astro.props;
+const { point, parties, caption, kind, headers = { yes: 'Ja', no: 'Nej' } } = Astro.props;
 const vote = Astro.props.vote ?? point.vote!;
 const rows = parties.filter((p) => vote.parties[p.party] !== undefined);
 ---
 
 <table class="vote-table">
   <caption class="text-left text-sm text-muted-foreground">
-    {caption ?? tableCaption(point)}
+    {caption ?? tableCaption(point, kind)}
   </caption>
   <thead>
     <tr>

@@ -258,6 +258,9 @@ export function sfsRange(laws: Decision['laws']): string {
 
 /** Who puts the matter before the Riksdag, or undefined when the documents do not say. */
 export function proposedBy(d: Decision): string | undefined {
+  if (d.chamber_vote) {
+    return d.chamber_vote.kind === 'prime_minister' ? 'Talmannen' : undefined;
+  }
   const kinds = new Set(d.proposals.map((p) => p.kind));
   if (kinds.has('proposition') || kinds.has('skrivelse')) return 'Regeringen';
   if (kinds.size > 0) return 'Ett riksdagsorgan';
@@ -268,6 +271,7 @@ export function proposedBy(d: Decision): string | undefined {
 }
 
 export function decisionType(d: Decision): string {
+  if (d.chamber_vote) return 'Omröstning i kammaren';
   if (d.laws.length > 0) return 'Lag';
   const first = d.proposals[0]?.kind;
   if (first === 'proposition') return 'Proposition';

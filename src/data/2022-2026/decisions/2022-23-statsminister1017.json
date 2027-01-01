@@ -1,0 +1,51 @@
+{
+  "id": "2022-23-statsminister1017",
+  "term": "2022-2026",
+  "dok_id": "HA099",
+  "rm": "2022/23",
+  "beteckning": "statsminister1017",
+  "title": "Omröstning om Ulf Kristersson (M) som statsminister",
+  "committee": "KAM",
+  "date": "2022-10-17",
+  "chamber_vote": {
+    "kind": "prime_minister",
+    "person": "Ulf Kristersson",
+    "party": "M",
+    "protocol": "2022/23:9"
+  },
+  "published": "2022-10-17",
+  "outcome": "adopted",
+  "summary": [
+    "Talmannen erinrade om att förslaget till statsminister skulle prövas genom omröstning. Om mer än hälften av riksdagens ledamöter röstade nej hade riksdagen förkastat förslaget. I annat fall hade det godkänts.",
+    "Talmannen konstaterade att mindre än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade således utsett Ulf Kristersson (M) till statsminister."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förslaget till statsminister",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "55EFD67E-C7B7-4E40-BE63-F7616A95EDB7",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [0, 107, 0, 0],
+          "SD": [73, 0, 0, 0],
+          "C": [0, 24, 0, 0],
+          "M": [68, 0, 0, 0],
+          "MP": [0, 18, 0, 0],
+          "L": [16, 0, 0, 0],
+          "KD": [19, 0, 0, 0],
+          "V": [0, 24, 0, 0]
+        },
+        "totals": [176, 173, 0, 0]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

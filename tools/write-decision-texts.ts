@@ -84,8 +84,10 @@ for (const id of Object.keys(feedback)) {
 }
 for (const id of listed) if (!known.has(id)) throw new Error(`no decision ${id}`);
 const selected = decisions
+  // A vote without a betänkande has a fixed title that already says what it is about.
   .filter(
     (d) =>
+      !d.chamber_vote &&
       (listed.length ? listed.includes(d.id) : linked.has(d.id) || texts.has(d.id)) &&
       (!args.term || d.term === args.term),
   )

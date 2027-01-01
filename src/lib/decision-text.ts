@@ -41,7 +41,34 @@ export const SUMMARY_LABEL = 'Ur riksdagens egen sammanfattning';
 export const YES_MEANS =
   'Ett ja är ett ja till utskottets förslag, vilket kan vara att anta eller att avslå något.';
 
-export function tableCaption(point: DecisionPoint): string {
+type ChamberKind = NonNullable<Decision['chamber_vote']>['kind'];
+
+export const CHAMBER_BADGE = 'Omröstning i kammaren';
+export const PROTOCOL_LABEL = 'Ur riksdagens protokoll';
+export const CHAMBER_INTRO =
+  'För den här mandatperioden visar vi hittills bara omröstningarna om statsministern och om misstroende.';
+export const chamberDescription = (years: string) =>
+  `Se hur partierna röstar om statsministern och om misstroende ${years}.`;
+export const protocolName = (protocol: string) => `Protokoll ${protocol}`;
+
+/** What it takes, said above the tally: a member who abstains does not count against. */
+const CHAMBER_RULES: Record<ChamberKind, string> = {
+  prime_minister:
+    'Det krävs minst 175 nej för att förslaget ska falla. Den som avstår röstar inte emot.',
+  prime_minister_support:
+    'Det krävs minst 175 nej för att statsministern ska behöva avgå. Den som avstår röstar inte emot.',
+  no_confidence:
+    'Det krävs minst 175 ja för att misstroendeförklaringen ska gå igenom. Att avstå har samma verkan som att rösta nej.',
+};
+
+const CHAMBER_CAPTIONS: Record<ChamberKind, string> = {
+  prime_minister: 'Ja godkänner talmannens förslag och nej förkastar det.',
+  prime_minister_support: 'Ja stöder att statsministern sitter kvar och nej är emot det.',
+  no_confidence: 'Ja är ett ja till misstroendeförklaringen.',
+};
+
+export function tableCaption(point: DecisionPoint, kind?: ChamberKind): string {
+  if (kind) return `${point.rubrik}. ${CHAMBER_CAPTIONS[kind]}`;
   const about = point.vote?.about === 'reasoning' ? ', motiveringen' : '';
   return `Punkt ${point.punkt}, ${point.rubrik}${about}. ${YES_MEANS}`;
 }
@@ -58,7 +85,32 @@ const RESULTS: Record<Decision['outcome'], { label: string; tone: ResultTone }> 
   other: { label: 'Riksdagen avgör ärendet', tone: 'neutral' },
 };
 
-export const resultOf = (d: Pick<Decision, 'outcome'>) => RESULTS[d.outcome];
+const CHAMBER_RESULTS: Record<
+  ChamberKind,
+  Record<'adopted' | 'rejected', { label: string; tone: ResultTone }>
+> = {
+  prime_minister: {
+    adopted: { label: 'Riksdagen säger ja till förslaget', tone: 'yes' },
+    rejected: { label: 'Riksdagen säger nej till förslaget', tone: 'no' },
+  },
+  prime_minister_support: {
+    adopted: { label: 'Statsministern sitter kvar', tone: 'yes' },
+    rejected: { label: 'Statsministern måste avgå', tone: 'no' },
+  },
+  no_confidence: {
+    adopted: { label: 'Riksdagen säger ja till misstroende', tone: 'yes' },
+    rejected: { label: 'Riksdagen säger nej till misstroende', tone: 'no' },
+  },
+};
+
+export function resultOf(d: {
+  outcome: Decision['outcome'];
+  chamber_vote?: { kind: ChamberKind } | undefined;
+}): { label: string; tone: ResultTone } {
+  const kind = d.chamber_vote?.kind;
+  if (kind) return CHAMBER_RESULTS[kind][d.outcome === 'adopted' ? 'adopted' : 'rejected'];
+  return RESULTS[d.outcome];
+}
 
 const COUNT_WORDS = [
   'noll',
@@ -107,6 +159,9 @@ export function mainPointNote(d: Decision, point: DecisionPoint | undefined): st
     return d.points.every((p) => p.method === 'acclamation')
       ? 'Riksdagen beslutar utan omröstning.'
       : 'Riksdagens öppna data visar ingen omröstning.';
+  }
+  if (d.chamber_vote) {
+    return 'Kammaren röstar utan att något utskott har lämnat ett förslag.';
   }
   const where = `punkt ${point.punkt} i betänkandet, ”${point.rubrik}”`;
   if (point.vote) {
@@ -259,6 +314,7 @@ export function decisionStep(d: Decision, point: DecisionPoint | undefined): str
 
 /** Said above the tally when a yes in the vote is not a yes to what the result line says. */
 export function tallyNote(d: Decision, point: DecisionPoint): string | undefined {
+  if (d.chamber_vote) return CHAMBER_RULES[d.chamber_vote.kind];
   // A vote on the reasoning is said by `mainPointNote`, under the tally.
   // After a part yes the committee may propose a no on this point, and the files do not say.
   if (point.vote?.about === 'decision' && d.outcome === 'partly') return YES_MEANS;

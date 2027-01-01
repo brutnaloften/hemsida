@@ -89,3 +89,17 @@ describe('decisions checked for a missing promise link', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('chamber votes', () => {
+  // 2018-2022 has no other decision files yet.
+  const votes = ['2018-2022', ...TERMS]
+    .flatMap((term) => jsonFiles(`./${term}/decisions`))
+    .filter(([, data]) => (data as Decision).chamber_vote);
+
+  it('are valid, so each outcome follows from the 175 rule', () => {
+    expect(votes.length).toBeGreaterThanOrEqual(16);
+    for (const [name, data] of votes) {
+      expect(decisionSchema.safeParse(data).error?.message, name).toBeUndefined();
+    }
+  });
+});

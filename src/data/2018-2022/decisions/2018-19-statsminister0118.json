@@ -1,0 +1,52 @@
+{
+  "id": "2018-19-statsminister0118",
+  "term": "2018-2022",
+  "dok_id": "H60939",
+  "rm": "2018/19",
+  "beteckning": "statsminister0118",
+  "title": "Omröstning om Stefan Löfven (S) som statsminister",
+  "committee": "KAM",
+  "date": "2019-01-18",
+  "chamber_vote": {
+    "kind": "prime_minister",
+    "person": "Stefan Löfven",
+    "party": "S",
+    "protocol": "2018/19:39"
+  },
+  "published": "2019-01-18",
+  "outcome": "adopted",
+  "summary": [
+    "Riksdagen ska enligt 6 kap. 4 § andra stycket regeringsformen pröva ett förslag till ny statsminister inom fyra dagar. Förslaget ska enligt 11 kap. 3 § andra stycket riksdagsordningen bordläggas två gånger.",
+    "Om minst 175 av riksdagens ledamöter röstar nej har riksdagen förkastat förslaget. I annat fall har det godkänts.",
+    "Mindre än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade alltså utsett Stefan Löfven till statsminister."
+  ],
+  "proposals": [],
+  "laws": [],
+  "points": [
+    {
+      "punkt": 1,
+      "rubrik": "Förslaget till statsminister",
+      "kind": "proposal",
+      "winner": "chamber",
+      "method": "vote",
+      "vote": {
+        "id": "AE2946B2-76D0-465F-880F-D7F5717F8F7C",
+        "about": "decision",
+        "against": [],
+        "parties": {
+          "S": [99, 0, 0, 1],
+          "V": [0, 0, 27, 1],
+          "C": [0, 1, 30, 0],
+          "M": [0, 69, 0, 1],
+          "L": [0, 0, 20, 0],
+          "KD": [0, 22, 0, 0],
+          "MP": [16, 0, 0, 0],
+          "SD": [0, 61, 0, 1]
+        },
+        "totals": [115, 153, 77, 4]
+      }
+    }
+  ],
+  "main_point": 1,
+  "motions": []
+}

@@ -1,7 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Decision, DecisionPoint, VoteRow } from '@/schema/decision';
 import { decisionRow } from './decision-list';
-import { listCountSentence, listDescription, touchedLine, YES_MEANS } from './decision-text';
+import {
+  listCountSentence,
+  listDescription,
+  resultOf,
+  touchedLine,
+  YES_MEANS,
+} from './decision-text';
 import { orderedParties } from './decision-page';
 
 const vote = (rows: { M: VoteRow; S: VoteRow }, about: 'decision' | 'reasoning' = 'decision') => ({
@@ -134,5 +141,24 @@ describe('list texts', () => {
     expect(touchedLine(0)).toBeUndefined();
     expect(touchedLine(1)).toBe('Rör 1 löfte');
     expect(touchedLine(2)).toBe('Rör 2 löften');
+  });
+});
+
+describe('decisionRow on a chamber vote', () => {
+  const chamber = (id: string, term: string): Decision =>
+    JSON.parse(
+      readFileSync(new URL(`../data/${term}/decisions/${id}.json`, import.meta.url), 'utf8'),
+    );
+  const row = (d: Decision) => decisionRow(d, orderedParties(undefined), new Map(), new Map());
+
+  it('says the 175 rule where more vote against what is carried', () => {
+    const r = row(chamber('2026-27-statsminister1130', '2026-2030'));
+    expect(r.note).toContain('175');
+    expect(r.designation).toBe('prot. 2026/27:25');
+    expect(resultOf(r).label).toBe('Riksdagen säger ja till förslaget');
+  });
+
+  it('leaves the rule out where the tally says the result', () => {
+    expect(row(chamber('2022-23-statsminister1017', '2022-2026')).note).toBeUndefined();
   });
 });

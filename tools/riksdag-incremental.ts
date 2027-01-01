@@ -90,7 +90,8 @@
  *      one time limit (shorter when the run is already long), then `build-decisions.ts --keep-published` for that term and `--term`. No
  *      model, no cost. A failure is recorded as `incomplete` and never loses the run. Then
  *      `refresh-repeals.ts` rereads the register pages of 400 of the base acts in the decision files of
- *      all terms (1 request/s) and writes their repeal dates.
+ *      all terms (1 request/s) and writes their repeal dates. `ingest-chamber-votes.ts` writes the
+ *      prime minister votes and declarations of no confidence of the same terms (hemsida-w7hx).
  *  9d. (hemsida-5l60.25) `ingest-motions.ts` for the same terms (offline under `--fake`): motion
  *      files for new motions of the decisions and new `mot` evidence, answers and points for those
  *      awaiting them. Bounded requests; a failure is `incomplete` and never loses the run.
@@ -356,7 +357,8 @@ if (dryRun) {
         : `9b. Skipped: term ${term} has ended, so no progress lists or analyses are written; then pnpm fmt.`,
     );
     console.log(
-      `9c. Decision files (build-decisions --keep-published, free) for ${decisionTerms.join(' and ')}` +
+      `9c. Decision files (build-decisions --keep-published and ingest-chamber-votes, free) for ` +
+        `${decisionTerms.join(' and ')}` +
         (endedTerm === term
           ? '.'
           : `, after ingest-riksdag, fetch-riksdag-text and ingest-sfs for the ended term ${endedTerm}.`),
@@ -904,6 +906,19 @@ function writeFreeFiles(linkRunName: string): void {
       '--keep-published',
     ]),
   );
+  // Prime minister votes and declarations of no confidence have no betänkande (hemsida-w7hx).
+  if (!fake) {
+    attempt('ingest-chamber-votes', () =>
+      nodeRun('tools/ingest-chamber-votes.ts', [
+        '--root',
+        root,
+        '--out-dir',
+        scoreOutDir,
+        '--term',
+        decisionTerms.join(','),
+      ]),
+    );
+  }
   // The repeal date of the acts in the decision files of every term (hemsida-5l60.13), a bounded
   // number a run, longest unchecked first. It writes as it goes, so a cut-off run keeps its work.
   if (!fake) {

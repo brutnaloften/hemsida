@@ -107,7 +107,9 @@ const showsVotes = [
 const others = otherVotedPoints(d);
 const { followUps, parties: followUpParties, others: otherMotions } = splitMotions(d);
 const committee = COMMITTEE_NAMES[d.committee] ?? d.committee;
-const designation = `${d.rm}:${d.beteckning}`;
+const chamber = d.chamber_vote;
+const designation = chamber ? `prot. ${chamber.protocol}` : `${d.rm}:${d.beteckning}`;
+const sourceName = chamber ? text.protocolName(chamber.protocol) : `Bet. ${designation}`;
 const betUrl = documentUrl(d.dok_id);
 const laws = lawGroups(d.laws);
 const submitHref = webSubmissions.enabled ? `${base}skicka-in/` : suggestPromiseUrl();
@@ -143,10 +145,10 @@ const meta = 'text-sm text-muted-foreground';
       <div class="min-w-0">
         <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           <span class="rounded border-[1.5px] border-foreground px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-foreground">
-            Riksdagsbeslut
+            {chamber ? text.CHAMBER_BADGE : 'Riksdagsbeslut'}
           </span>
           <span>{text.longDate(d.date)}</span>
-          <span>{committee}</span>
+          {!chamber && <span>{committee}</span>}
         </p>
         <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
           {headline ?? d.title}
@@ -187,7 +189,7 @@ const meta = 'text-sm text-muted-foreground';
                 {summary.paragraphs.map((p) => <p>{p}</p>)}
               </blockquote>
               <p class="mt-2 text-sm text-muted-foreground">
-                {text.SUMMARY_LABEL} &middot; <ExtLink href={betUrl}>Bet. {designation}</ExtLink>
+                {chamber ? text.PROTOCOL_LABEL : text.SUMMARY_LABEL} &middot; <ExtLink href={betUrl}>{sourceName}</ExtLink>
               </p>
             </section>
           )
@@ -242,7 +244,7 @@ const meta = 'text-sm text-muted-foreground';
           (main?.vote || others.length > 0) && (
             <section class="mt-10" aria-labelledby="roster">
               <h2 id="roster" class={h2}>{text.SECTION_TITLES.votes}</h2>
-              {main?.vote && <VoteTable point={main} parties={parties} />}
+              {main?.vote && <VoteTable point={main} parties={parties} kind={chamber?.kind} />}
               {others.length > 0 && (
                 <details class="mt-4 border-t border-border" open={!main?.vote}>
                   <summary class="min-h-11 cursor-pointer py-3 text-sm font-medium">
@@ -310,6 +312,7 @@ const meta = 'text-sm text-muted-foreground';
           )
         }
 
+        {!chamber && (
         <section class="mt-10" aria-labelledby="gang">
           <h2 id="gang" class={h2}>
             {d.laws.length > 0 ? text.SECTION_TITLES.path : text.SECTION_TITLES.pathNoLaw}
@@ -396,6 +399,7 @@ const meta = 'text-sm text-muted-foreground';
           </ol>
           {moreLater > 0 && <p class={`mt-3 ${meta}`}>{text.moreLaterNote(moreLater)}</p>}
         </section>
+        )}
       </div>
 
       <aside class="min-w-0 space-y-7 text-sm lg:pt-1" aria-label={text.SECTION_TITLES.about}>
@@ -410,8 +414,12 @@ const meta = 'text-sm text-muted-foreground';
                 <dd>{proposer}</dd>
               </>
             )}
-            <dt class="text-muted-foreground">Utskott</dt>
-            <dd>{d.committee}</dd>
+            {!chamber && (
+              <>
+                <dt class="text-muted-foreground">Utskott</dt>
+                <dd>{d.committee}</dd>
+              </>
+            )}
             <dt class="text-muted-foreground">Period</dt>
             <dd><a href={`${base}${termPagePath('start', d.term)}`} class="underline underline-offset-2">{d.term}</a></dd>
             <dt class="text-muted-foreground">Löften</dt>
@@ -424,9 +432,9 @@ const meta = 'text-sm text-muted-foreground';
             {d.proposals.map((p) => (
               <li><ExtLink href={documentUrl(p.dok_id)}>{`${text.PROPOSAL_KIND_LABELS[p.kind]} ${p.designation}`}</ExtLink></li>
             ))}
-            <li><ExtLink href={betUrl}>Bet. {designation}</ExtLink></li>
+            <li><ExtLink href={betUrl}>{sourceName}</ExtLink></li>
             {main?.vote?.id && (
-              <li><ExtLink href={voteUrl(main.vote.id)}>Omröstningen, punkt {main.punkt}</ExtLink></li>
+              <li><ExtLink href={voteUrl(main.vote.id)}>{chamber ? 'Omröstningen' : `Omröstningen, punkt ${main.punkt}`}</ExtLink></li>
             )}
             {d.laws.length > 3 ? (
               <li>

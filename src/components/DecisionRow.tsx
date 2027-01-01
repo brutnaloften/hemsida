@@ -1,9 +1,14 @@
 import { AiTag } from '@/components/ui/ai-tag';
 import { VoteSummary } from '@/components/ui/vote-summary';
-import { noTallyText, shownTitle, type DecisionRowData } from '@/lib/decision-filter';
+import {
+  DECISION_COMMITTEE_NAMES,
+  noTallyText,
+  shownTitle,
+  type DecisionRowData,
+} from '@/lib/decision-filter';
 import { longDate, resultOf, touchedLine } from '@/lib/decision-text';
 import { cn } from '@/lib/utils';
-import { COMMITTEE_NAMES, type ROLES } from '@/schema/promise';
+import type { ROLES } from '@/schema/promise';
 
 interface Props {
   row: DecisionRowData;
@@ -41,7 +46,7 @@ export function DecisionRow({ row, href, roles, card }: Props) {
           {row.headline && <AiTag kind="text" className="relative z-10 ml-2 align-middle" />}
         </p>
         <p className="text-sm text-muted-foreground">
-          {longDate(row.date)} · {COMMITTEE_NAMES[row.committee] ?? row.committee}
+          {longDate(row.date)} · {DECISION_COMMITTEE_NAMES[row.committee] ?? row.committee}
         </p>
         {touched && <p className="text-sm text-muted-foreground">{touched}</p>}
       </div>
