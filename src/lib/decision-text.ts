@@ -317,16 +317,18 @@ const STANCE_PHRASES: Record<VoteValue, string> = {
 };
 
 /**
- * How the promise's parties vote, one line per side they are on; "Löftets partier" when a promise
- * of several parties has them all on one side.
+ * How the promise's parties vote, one line per side they are on. "Löftets partier" when a promise
+ * of several parties has them all on one side, and only where the promise is the page's own: on
+ * another promise's card the words would point at the wrong one.
  */
 export function stanceLines(
   votes: readonly { party: string; stance: VoteValue }[],
   promiseParties: number,
+  ownPromise: boolean,
 ): string[] {
   const [first] = votes;
   if (!first) return [];
-  const together = promiseParties > 1 && votes.length === promiseParties;
+  const together = ownPromise && promiseParties > 1 && votes.length === promiseParties;
   if (together && votes.every((v) => v.stance === first.stance)) {
     return [`Löftets partier ${STANCE_PHRASES[first.stance]}`];
   }

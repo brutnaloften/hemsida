@@ -30,13 +30,15 @@ interface Props {
   parties: readonly (typeof PARTIES)[number][];
   termRecord: Term | undefined;
   promise: TrailPromise;
+  /** The card is about the page's own promise, not one of a linked agreement's. */
+  ownPromise?: boolean;
 }
-const { group, decisions, parties, termRecord, promise } = Astro.props;
+const { group, decisions, parties, termRecord, promise, ownPromise = false } = Astro.props;
 const d = group.decision;
 const href = `${siteBase()}beslut/${d.id}/`;
 const point = cardPoint(group);
 const vote = point?.vote;
-const stances = text.stanceLines(cardVotes(group, parties), parties.length);
+const stances = text.stanceLines(cardVotes(group, parties), parties.length, ownPromise);
 const termParties = orderedParties(termRecord);
 const { mark, mixed } = cardRelevance(group.entries);
 const trail = documentTrail(group, decisions, promise);

@@ -21,32 +21,40 @@ const several = votes.length > 1;
 const roles = roleRecord(parties);
 const labels = text.MOTION_VOTE_LABELS;
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const blocks = votes.flatMap((v) => {
+  const tally = v.motion ?? v.point.vote;
+  const said = v.motion ? undefined : text.pointVoteText(v);
+  // Nothing is known of the vote: say nothing.
+  if (!tally && !said) return [];
+  // First in the block, so that it is read with it; a vote on the point already names it.
+  const label = several && (v.motion || !v.point.vote) ? `punkt ${v.point.punkt}` : undefined;
+  const notes = [
+    v.ref.part && text.PART_NOTE,
+    v.motion && count > 1 && 'en gemensam omröstning',
+    !v.motion && text.lostPointNote(v, answer, count),
+  ].filter((n): n is string => !!n);
+  return [{ motion: !!v.motion, tally, said, label, notes }];
+});
 ---
 
 {
-  votes.map((v) => {
-    const tally = v.motion ?? v.point.vote;
-    const said = v.motion ? undefined : text.pointVoteText(v);
-    const notes = [
-      // A vote on the point already names it.
-      several && (v.motion || !v.point.vote) && `punkt ${v.point.punkt}`,
-      v.ref.part && text.PART_NOTE,
-      v.motion && count > 1 && 'en gemensam omröstning',
-      !v.motion && text.lostPointNote(v, answer, count),
-    ].filter((n): n is string => !!n);
-    return (
-      <div class="grid max-w-sm gap-2">
-        {said && <p class="text-sm text-muted-foreground">{capitalize(said)}</p>}
-        {tally && (
-          <VoteSummary
-            totals={tally.totals}
-            sides={sideParties(tally.parties, parties)}
-            roles={roles}
-            labels={v.motion ? [labels.yes, labels.no, labels.abstain] : undefined}
-          />
-        )}
-        {notes.map((n) => <p class="text-sm text-muted-foreground">{capitalize(n)}</p>)}
-      </div>
-    );
-  })
+  blocks.length > 0 && (
+    <div class="grid gap-4">
+      {blocks.map(({ motion, tally, said, label, notes }) => (
+        <div class="grid max-w-sm gap-2">
+          {label && <p class="text-sm font-medium">{capitalize(label)}</p>}
+          {said && <p class="text-sm text-muted-foreground">{capitalize(said)}</p>}
+          {tally && (
+            <VoteSummary
+              totals={tally.totals}
+              sides={sideParties(tally.parties, parties)}
+              roles={roles}
+              labels={motion ? [labels.yes, labels.no, labels.abstain] : undefined}
+            />
+          )}
+          {notes.map((n) => <p class="text-sm text-muted-foreground">{capitalize(n)}</p>)}
+        </div>
+      ))}
+    </div>
+  )
 }
