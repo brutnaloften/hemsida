@@ -5,5 +5,15 @@
     "past": "Riksdagen avvecklade Utbetalningsmyndighetens system med transaktionskonto",
     "basis": "440ab8c98d4d9476",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Enligt en lag från 2023 skulle utbetalningar från bland andra Försäkringskassan, Skatteverket och Centrala studiestödsnämnden gå via ett transaktionskonto hos Utbetalningsmyndigheten senast den 1 januari 2027. Riksdagen avskaffar systemet från samma datum, innan det har tagits i bruk, och myndigheterna fortsätter själva att ge bankerna uppdrag att betala ut. Regeringen räknar med att ca 110 miljoner kronor redan har gått till utvecklingen, medan resterande investeringskostnader om 145 miljoner kronor och driftkostnader om ca 25 miljoner kronor per år inte uppstår."
+      ],
+      "cites": ["HD03277", "HE01FiU7"]
+    },
+    "basis": "78108111b9ead2ea",
+    "model": "claude-opus-5-5"
   }
 }

@@ -31,8 +31,10 @@ export const VERDICT_WORDS = words([
 export const EDITORIAL = words([
   String.raw`sviker|svek|svikit|lyckas|lyckades|misslyck\p{L}*|tyvärr|äntligen`,
 ]);
-/** The English em dash, and "AI" (case matters: "ai" is no word, but "AI" is). */
-export const BANNED_MARKS = /—|(?<![\p{L}\d])AI(?![\p{L}\d])/u;
+/** "AI" (case matters: "ai" is no word, but "AI" is), allowed only where it is the subject. */
+export const AI_WORD = /(?<![\p{L}\d])AI(?![\p{L}\d])/u;
+/** The English em dash, and "AI". */
+export const BANNED_MARKS = new RegExp(`—|${AI_WORD.source}`, 'u');
 /**
  * Words about the material itself ("i de utdrag som finns", "Dokumenten visar ..."), which the
  * reader never sees. A text names the document it means ("Propositionen föreslår ...").
@@ -49,7 +51,7 @@ export const DOK_ID_IN_TEXT = /\b(?:H[A-Z0-9]{2}\d{1,4}[A-Za-zÅÄÖåäö]*\d*|
  */
 export function commonProblems(
   text: string,
-  opts: { termRunning: boolean; negative?: boolean },
+  opts: { termRunning: boolean; negative?: boolean; aboutAi?: boolean },
 ): string[] {
   const out: string[] = [];
   const time =
@@ -59,7 +61,8 @@ export function commonProblems(
     out.push(`faults time or calls something only a proposal during a running term ("${time[0]}")`);
   }
   if (VERDICT_WORDS.test(text)) out.push(`names the verdict ("${VERDICT_WORDS.exec(text)![0]}")`);
-  const editorial = EDITORIAL.exec(text) ?? BANNED_MARKS.exec(text);
+  const marks = opts.aboutAi ? /—/u : BANNED_MARKS;
+  const editorial = EDITORIAL.exec(text) ?? marks.exec(text);
   if (editorial) out.push(`editorialising or banned mark ("${editorial[0]}")`);
   if (DOK_ID_IN_TEXT.test(text)) out.push('names a document id');
   if (META_WORDS.test(text)) {

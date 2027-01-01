@@ -5,5 +5,20 @@
     "past": "Riksdagen införde ett nytt brott, olaga nyttjande av tjänst, mot människohandel",
     "basis": "7c92cd577d6e2bbf",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2027 blir det ett brott att nyttja en tjänst som utförs av någon som en följd av att han eller hon är utsatt för människohandel eller människoexploatering. Straffet är fängelse i högst fyra år. Regeringen räknar med fler förundersökningar men få åtal och fällande domar, eftersom det är svårt att bevisa uppsåt. Enligt regeringen ökar anslaget till rättsliga biträden med 2 100 000 kr för 2027 och 2 200 000 kr från och med 2028.",
+        "Jämställdhetsmyndigheten blir nationell kontaktpunkt för gränsöverskridande vidareslussning av brottsoffer för människohandel inom EU och får en egen lag för att behandla personuppgifter. Myndigheten ville själv inte ha uppgiften. Enligt myndigheten kräver den en helt ny verksamhet för individärenden med ett nytt IT-system. Regeringen bedömer att kostnaderna ryms inom myndighetens befintliga ekonomiska ramar."
+      ],
+      "cites": ["HD03313", "HE01JuU9"]
+    },
+    "opposition": {
+      "text": "Vänsterpartiet och Miljöpartiet vill att regeringen återkommer med åtgärder som stärker skyddet och stödet till offer för människohandel. Partierna anser att reglerna begränsar stödet till offer som saknar uppehållstillstånd och att sådana offer ibland tas i förvar och utvisas. Om kontaktpunkten går meningarna isär. Sverigedemokraterna vill att en annan myndighet än Jämställdhetsmyndigheten får uppgiften, eftersom partiet vill lägga ned myndigheten på sikt. Vänsterpartiet och Miljöpartiet tycker att Jämställdhetsmyndigheten passar bäst men vill att den får bättre förutsättningar, till exempel ett uppdaterat it-system och mer resurser.",
+      "cites": ["HE01JuU9"]
+    },
+    "basis": "3a24bb96a0b6e2b3",
+    "model": "claude-opus-5-5"
   }
 }

@@ -5,5 +5,19 @@
     "past": "Riksdagen beslutade om utgiftsramar för statens budget 2027",
     "basis": "b64bd6bd4f592f28",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2027 höjer riksdagen åldersgränsen för det förstärkta jobbskatteavdraget för seniorer. Det ändrar skatten för personer som fyller 67 år under 2027. Regeringen beräknar att skatten i genomsnitt sjunker för den gruppen men höjs för personer med låga arbetsinkomster. Enligt regeringen ökar skillnaden mellan att arbeta och att inte arbeta med ca 2 400 kronor per år för en kvinna med genomsnittliga inkomster och med 7 900 kronor för en man."
+      ],
+      "cites": ["HE01FiU1", "HE031"]
+    },
+    "opposition": {
+      "text": "Socialdemokraterna, Vänsterpartiet och Miljöpartiet har en gemensam reservation med egna utgiftsramar och en egen inkomstberäkning för 2027 och egna preliminära ramar för 2028 och 2029. På skattesidan vill partierna återinföra avtrappningen av jobbskatteavdraget fullt ut för inkomster över 70 000 kronor i månaden. De vill också höja skatten på vissa tobaksprodukter, något som tidigare var aviserat. Partierna vill dessutom att regeringen ser över Regeringskansliets kostnader och tar fram möjliga besparingar.",
+      "cites": ["HE01FiU1"]
+    },
+    "basis": "a95abacb30e0abe9",
+    "model": "claude-opus-5-5"
   }
 }

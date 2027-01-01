@@ -5,5 +5,20 @@
     "past": "Riksdagen införde bland annat rätt till abort i regeringsformen",
     "basis": "7e02a09cb57219e2",
     "model": "claude-sonnet-5-6"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2027 står rätten till abort i regeringsformen som en grundläggande fri- och rättighet. Aborträtten vilar därmed inte längre bara på vanlig lag. För att ändra grundlagen krävs två likadana riksdagsbeslut med ett val emellan.",
+        "Grundlagen öppnar också för att riksdagen genom lag kan ta det svenska medborgarskapet från den som också är medborgare i en annan stat. Det gäller den som har fått medborgarskapet genom oriktiga eller vilseledande uppgifter eller annat otillbörligt handlande, eller som har dömts för brott som allvarligt skadar Sveriges vitala intressen. Föreningsfriheten får dessutom begränsas för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Själva reglerna för detta kräver ny vanlig lag."
+      ],
+      "cites": ["HE01KU9"]
+    },
+    "opposition": {
+      "text": "Vänsterpartiet och Miljöpartiet vill att riksdagen förkastar hela det vilande förslaget, med alla tre grundlagsändringarna. Skälen för det redovisar partierna i var sitt särskilt yttrande.",
+      "cites": ["HE01KU9"]
+    },
+    "basis": "2a69c2170fc23313",
+    "model": "claude-opus-5-5"
   }
 }

@@ -5,5 +5,20 @@
     "past": "Riksdagen ändrade abortlagen så att medicinsk abort kunde ske i hemmet",
     "basis": "3155c2abb5d63332",
     "model": "claude-sonnet-5-6"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2027 får hela den medicinska aborten göras i hemmet. Lagen kräver inte längre att en läkare utför aborten, så barnmorskor får handlägga medicinska aborter självständigt. Regeringen vill att läkemedlen i första hand lämnas ut vid en vårdverksamhet. Enligt utredningen, vars bedömning regeringen delar, kostar en medicinsk abort på klinik i genomsnitt 3 349 kronor och en som avslutas i hemmet 3 065 kronor.",
+        "Utredningen uppskattar att barnmorskor kan ta över arbetsuppgifter i upp till fem procent av de medicinska aborterna, vilket motsvarade 1 708 aborter år 2023. Regionerna sparar då totalt 910 364 kronor enligt utredningen, som själv kallar det mycket små kostnadsbesparingar. Myndigheten för vård- och omsorgsanalys fick i juni 2026 i uppdrag av regeringen att följa upp ändringarna under 2027–2030."
+      ],
+      "cites": ["HD03271", "HE01SoU3"]
+    },
+    "opposition": {
+      "text": "Moderaterna, Sverigedemokraterna, Kristdemokraterna och Liberalerna vill avslå båda uppmaningarna till regeringen. De hänvisar till att propositionen säger att lagen omfattar alla som kan bli gravida och att abortlagen inte har några begränsningar för asylsökande och papperslösa. Socialdemokraterna, Vänsterpartiet och Miljöpartiet vill att regeringen ser till att hemaborterna följs av tydliga rutiner för att upptäcka mäns våld mot kvinnor och annan utsatthet. Socialdemokraterna och Miljöpartiet vill dessutom att lagen anger vilka yrkesgrupper som får utföra abort. Deras skäl är att Inspektionen för vård och omsorg annars kan få svårt att pröva nya mottagningar.",
+      "cites": ["HE01SoU3"]
+    },
+    "basis": "f5102908b428148e",
+    "model": "claude-opus-5-5"
   }
 }
