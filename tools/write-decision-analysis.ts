@@ -8,8 +8,8 @@
  *
  * Takes decisions linked to a promise that have no current Analys (`decisionAnalysisBasis`), newest
  * first. --ids / --ids-file <f.json> take only those; with --stale, also every stored Analys that is
- * out of date (--stale alone: only those). One writing call (--model, Opus) and one screen
- * (--check-model, Sonnet) per decision; a paragraph that fails the code checks or the screen is left
+ * out of date (--stale alone: only those). One writing call (--model, Opus) and one check
+ * against the whole betänkande and proposition (--check-model, Opus) per decision; a paragraph that fails the code checks or the screen is left
  * out, and an Analys with nothing left is stored empty, so it is not paid for again. The betänkande
  * and proposition text come from --text-dir (tools/out/riksdag-text), fetched when missing; a
  * decision without it is skipped.
@@ -56,7 +56,7 @@ const { values: args } = parseArgs({
     judge: { type: 'string', default: 'claude' },
     'ci-api-billing': { type: 'boolean', default: false },
     model: { type: 'string', default: 'claude-opus-5-5' },
-    'check-model': { type: 'string', default: 'claude-sonnet-5-5' },
+    'check-model': { type: 'string', default: 'claude-opus-5-5' },
     concurrency: { type: 'string', default: '1' },
     'max-cost': { type: 'string', default: '5' },
     offline: { type: 'boolean', default: false },
@@ -143,8 +143,9 @@ async function handle(d: Decision): Promise<void> {
       ask,
       run: {
         maxUsd: maxCostUsd,
-        // The local login reports no price beforehand: a flat reserve of one writing call.
-        estimateUsd: judge === 'api' ? estimateCostUsd : judge === 'fake' ? () => 0 : () => 0.2,
+        // The checker reads whole documents, so the reserve goes by the request's own size (the
+        // local login reports no price beforehand).
+        estimateUsd: judge === 'fake' ? () => 0 : estimateCostUsd,
         meter,
       },
       log: (l) => l.includes('skipped') && console.log(l),
@@ -164,7 +165,12 @@ async function handle(d: Decision): Promise<void> {
     return answers[0];
   };
 
-  const material = await decisionMaterial(d, data.linked.get(d.id)!, fetchText);
+  const material = await decisionMaterial(
+    d,
+    data.linked.get(d.id)!,
+    fetchText,
+    data.governing.get(d.term) ?? new Set(),
+  );
   if ('missing' in material) {
     outcome.skipped = `no text for ${material.missing.join(', ')}`;
     outcomes.push(outcome);

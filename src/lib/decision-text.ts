@@ -23,6 +23,15 @@ export const SECTION_TITLES = {
   suggest: 'Föreslå ett löfte',
 } as const;
 
+export const ANALYSIS_TAG = 'Analys';
+/** The headings of the Analys sections; the first one shown titles the card. */
+export const ANALYSIS_TITLES = {
+  meaning: 'Vad beslutet betyder',
+  votes: 'Löftena och rösterna',
+  opposition: 'Vad oppositionen vill i stället',
+} as const;
+export const ANALYSIS_SOURCES_LEAD = 'Uppgifterna kommer från';
+
 export const SAME_DIRECTION_TITLE = 'Beslutet går i löftets riktning';
 export const AGAINST_TITLE = 'Beslutet motverkar löftet';
 export const VOTE_NOTE = 'Röstmarkeringen visar hur löftets parti röstar om beslutet.';

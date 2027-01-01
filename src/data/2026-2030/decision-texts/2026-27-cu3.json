@@ -5,5 +5,18 @@
     "past": "Riksdagen förtydligade bygglovskraven nära flygplatser och skjutfält",
     "basis": "8b2a7bac09d57ccc",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 mars 2027 krävs bygglov för komplementbostadshus, ekonomibyggnader för hästhållning och inredning av ytterligare en bostad i ett enbostadshus inom eller nära områden av riksintresse för totalförsvarets flygplatser och övnings- eller skjutfält bara om platsen kan antas utsättas för buller därifrån. Regeringen skriver att den tidigare lydelsen kunde tolkas som att bygglov krävdes även där det inte finns buller. Enligt regeringen blir konsekvenserna inte större än vad som avsågs när kravet infördes, och förslagen kostar ingenting för kommunerna."
+      ],
+      "cites": ["HD03312", "HE01CU3"]
+    },
+    "votes": {
+      "text": "Beslutet genomför bara en liten del av Liberalernas löfte om färre åtgärder som kräver bygglov. Lagtexten begränsar bygglovskravet nära försvarets flygplatser och skjutfält till platser som kan antas vara utsatta för buller. Regeringen beskriver ändringen som ett förtydligande av hur kravet var tänkt från början och inte som en ny lättnad."
+    },
+    "basis": "fef5f1a2600ff39d",
+    "model": "claude-opus-5-5"
   }
 }

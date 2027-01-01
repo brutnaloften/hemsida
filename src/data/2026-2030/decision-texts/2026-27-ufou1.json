@@ -5,5 +5,16 @@
     "past": "Riksdagen lät svenska styrkor bidra till Natos försvar under 2027",
     "basis": "992af4d7cc327042",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Regeringen får under 2027 sätta in upp till 3 900 personer i markdomänen. Huvuddelen är avsedd för Natos framskjutna närvaro i Finland: normalt högst 600 personer, som tillfälligt kan förstärkas med ytterligare 1 900. Till Lettland planerar regeringen normalt högst 600 personer, som kan förstärkas med 600 till, och högst 200 personer till andra operationer. Regeringen bedömer att kostnaderna ryms inom de befintliga ramarna för utgiftsområde 6 Försvar och samhällets krisberedskap.",
+        "Riksdagen låter också Nato vidta militära försvarsåtgärder på svenskt territorium under 2027, men bara inom Natos framskjutna närvaro i Finland, vars svenska förband är baserat i Boden. Åtgärderna får syfta till att hindra kränkningar av svenskt och allierades territorium och möta väpnade angrepp. År 2026 fattade regeringen själv ett sådant beslut för tiden 6 juni till 31 december. Eftersom åtagandet är långsiktigt anser regeringen att riksdagen måste besluta, med minst tre fjärdedels majoritet. Enligt regeringen kostar överlåtelsen i sig ingenting."
+      ],
+      "cites": ["HE036", "HE01UFöU1"]
+    },
+    "basis": "2dac59eab44a0b90",
+    "model": "claude-opus-5-5"
   }
 }

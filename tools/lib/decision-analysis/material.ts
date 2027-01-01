@@ -25,9 +25,11 @@ export interface DecisionMaterial {
   decision: Decision;
   linked: LinkedPromise[];
   documents: AnalysisDocument[];
-  /** Parties with a reservation or a motion against the proposal here. */
+  /** Opposition parties with a reservation or a motion against the proposal here. */
   opposing: string[];
   prompt: string;
+  /** What the checker gets besides `prompt`: the documents without annexes, as whole as they fit. */
+  checkText: string;
 }
 
 /** Fetches a document's `.text`, or null when there is none. */
@@ -35,14 +37,37 @@ export type FetchText = (dokId: string) => Promise<string | null>;
 
 /** Propositions read per decision: a budget betänkande handles many. */
 const MAX_PROPOSITIONS = 2;
-const RESERVATION_CHARS = 2800;
-const RESERVATIONS_TOTAL = 16_000;
-/** What a reservation past the total still gets: what it proposes. */
-const PROPOSAL_ONLY_CHARS = 600;
-/** Marks left-out text, so the writer and the screen know that a reservation is not whole. */
+/** What the writer gets of the betänkande and the proposition, in characters. */
+const COMMITTEE_CHARS = 60_000;
+const PROPOSITION_CHARS = 30_000;
+const IMPACT_CHARS = 12_000;
+/** Marks left-out text, so the writer and the checker know that a statement is not whole. */
 export const CUT = '[… förkortat …]';
+/** The writer gets reservations and särskilda yttranden whole, up to this far past any seen. */
+const STATEMENT_CHARS = 150_000;
+/** What the checker gets of all documents together; about 300 000 tokens. */
+export const CHECK_CHARS = 750_000;
 /** Under this many characters a document counts as having no text. */
 const MIN_TEXT_CHARS = 200;
+
+/** The utgiftsområde each committee's budget betänkande ("xxU1") decides, where it has just one. */
+const BUDGET_AREAS: Record<string, number> = {
+  KU1: 1,
+  SkU1: 3,
+  JuU1: 4,
+  FöU1: 6,
+  UFöU1: 6,
+  UU1: 5,
+  SfU1: 8,
+  SoU1: 9,
+  AU1: 14,
+  UbU1: 16,
+  KrU1: 17,
+  CU1: 18,
+  MJU1: 20,
+  TU1: 22,
+  NU1: 24,
+};
 
 const plain = (paras: readonly Paragraph[]) => paras.map((p) => p.text).join('\n');
 
@@ -94,37 +119,32 @@ function promiseLines(d: Decision, linked: readonly LinkedPromise[]): string[] {
 }
 
 /**
- * Where the betänkande's reservations start and end. The shared annotator stops calling a paragraph
- * a reservation at "Förslag till riksdagsbeslut", so the section is cut out here by its headings.
+ * The betänkande cut into the committee's text, the reservations and the särskilda yttranden. The
+ * shared annotator stops calling a paragraph a reservation at "Förslag till riksdagsbeslut", so the
+ * sections are cut out here by their headings.
  */
 export function splitReservations(paras: readonly Paragraph[]) {
-  const start = paras.findIndex((p) => p.heading && /^Reservation(er)?$/.test(p.text));
-  if (start < 0) return { committee: [...paras], reservations: [] };
-  const after = paras.findIndex(
-    (p, i) => i > start && p.heading && /^(Särskil|Bilaga|Förteckning)/.test(p.text),
-  );
+  const at = (pattern: RegExp, from: number) => {
+    const i = paras.findIndex((p, j) => j > from && p.heading && pattern.test(p.text));
+    return i < 0 ? paras.length : i;
+  };
+  const start = at(/^Reservation(er)?$/, -1);
+  const special = at(/^Särskil(t|da) yttrande/, -1);
+  const first = Math.min(start, special);
+  const annex = at(/^(Bilaga|Förteckning)/, first);
   return {
-    committee: paras.slice(0, start),
-    reservations: paras.slice(start, after < 0 ? paras.length : after),
+    committee: paras.slice(0, first),
+    reservations:
+      start === paras.length ? [] : paras.slice(start, start < special ? special : annex),
+    statements: special === paras.length ? [] : paras.slice(special, annex),
   };
 }
 
 /**
- * At most about `max` characters: the start and the end, since reservations close with what they
- * want ("Med hänvisning till det anförda anser vi ...").
+ * The reservations or särskilda yttranden, whole, those on the main point first. Each reservation's
+ * proposed decision comes before its reasons.
  */
-function clip(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const head = Math.floor(max * 0.4);
-  return `${text.slice(0, head)} ${CUT} ${text.slice(head - max)}`;
-}
-
-/**
- * The reservations' text, those on the main point first. Each one's proposed decision comes first,
- * then its reasons. What is too long loses its middle, marked: mostly the reasons, but a proposal
- * longer than its half of the room is cut too.
- */
-export function reservations(paras: readonly Paragraph[], mainPunkt: number | null) {
+export function statements(paras: readonly Paragraph[], mainPunkt: number | null, label: string) {
   const groups: { parties: string[]; title: string; proposal: string[]; reasons: string[] }[] = [];
   let reasons = false;
   for (const p of paras) {
@@ -147,19 +167,35 @@ export function reservations(paras: readonly Paragraph[], mainPunkt: number | nu
   const parties = new Set<string>();
   for (const g of groups) {
     g.parties.forEach((x) => parties.add(x));
-    const full = used < RESERVATIONS_TOTAL;
-    const proposal = clip(g.proposal.join(' '), full ? RESERVATION_CHARS / 2 : PROPOSAL_ONLY_CHARS);
-    const why = full ? clip(g.reasons.join(' '), RESERVATION_CHARS - proposal.length) : CUT;
-    const text = [
-      proposal ? `Förslag till beslut: ${proposal}` : '',
-      g.reasons.length > 0 ? `Motivering: ${why}` : '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+    const whole =
+      g.reasons.length === 0
+        ? g.proposal.join(' ')
+        : [
+            g.proposal.length > 0 ? `Förslag till beslut: ${g.proposal.join(' ')}` : '',
+            `Motivering: ${g.reasons.join(' ')}`,
+          ]
+            .filter(Boolean)
+            .join(' ');
+    const room = Math.max(0, STATEMENT_CHARS - used);
+    const text = whole.length <= room ? whole : `${whole.slice(0, room)} ${CUT}`;
     used += text.length;
-    lines.push(`[Reservation (${g.parties.join(', ')}) · ${g.title}] ${text}`);
+    lines.push(`[${label} (${g.parties.join(', ')}) · ${g.title}] ${text}`);
   }
   return { text: lines.join('\n'), parties: [...parties] };
+}
+
+/**
+ * The part of a budget bill on one utgiftsområde, from its own heading to the next one's; all of
+ * the document when it has no such part.
+ */
+export function expenditureArea(paras: readonly Paragraph[], area: number): Paragraph[] {
+  const title = /^Utgiftsområde (\d{1,2}) – /;
+  const start = paras.findIndex((p) => Number(title.exec(p.text)?.[1]) === area);
+  if (start < 0) return [...paras];
+  const end = paras.findIndex(
+    (p, i) => i > start && Number(title.exec(p.text)?.[1] ?? area) !== area,
+  );
+  return paras.slice(start, end < 0 ? paras.length : end);
 }
 
 /** Undefined when the betänkande or a proposition has no text: nothing is written from thin air. */
@@ -167,6 +203,8 @@ export async function decisionMaterial(
   decision: Decision,
   linked: LinkedPromise[],
   fetchText: FetchText,
+  /** The parties in or behind the government this term: never part of the opposition. */
+  governing: ReadonlySet<string>,
 ): Promise<DecisionMaterial | { missing: string[] }> {
   const d = decision;
   const wanted = [
@@ -193,16 +231,29 @@ export async function decisionMaterial(
     keywords: linked.flatMap((p) => p.keywords),
   });
   const passages: string[] = [];
+  const whole: { heading: string; paragraphs: readonly Paragraph[] }[] = [];
   let opposing: string[] = [];
   let reservationText = '';
+  let statementText = '';
+  // A budget betänkande is about one utgiftsområde of a bill of millions of characters.
+  const area = Number(
+    /^Utgiftsområde (\d{1,2})\b/.exec(d.title)?.[1] ?? /uo(\d{1,2})$/i.exec(d.id)?.[1],
+  );
+  const budgetArea = /^(?!Fi)\p{L}+U1$/u.test(d.beteckning)
+    ? Number.isInteger(area)
+      ? area
+      : BUDGET_AREAS[d.beteckning]
+    : undefined;
   for (const doc of documents) {
     const heading = `${doc.label}, id ${doc.id}`;
     if (doc.kind === 'prop') {
+      const paragraphs = budgetArea ? expenditureArea(doc.paragraphs, budgetArea) : doc.paragraphs;
+      whole.push({ heading: `${heading} (regeringens proposition)`, paragraphs });
       passages.push(
         `${heading} (regeringens proposition):`,
-        renderUntrusted(heading, selectPassages(doc.paragraphs, terms, 10000)),
+        renderUntrusted(heading, selectPassages(paragraphs, terms, PROPOSITION_CHARS)),
       );
-      const impact = impactPassages(doc.paragraphs, terms, 7000);
+      const impact = impactPassages(paragraphs, terms, IMPACT_CHARS);
       if (impact) {
         passages.push(
           `${heading}, konsekvensanalysen:`,
@@ -210,22 +261,23 @@ export async function decisionMaterial(
         );
       }
     } else {
+      whole.push({ heading: `${heading} (utskottets betänkande)`, paragraphs: doc.paragraphs });
       const split = splitReservations(doc.paragraphs);
       passages.push(
         `${heading} (utskottets betänkande):`,
-        renderUntrusted(
-          heading,
-          selectPassages(split.committee, terms, documents.length > 1 ? 7000 : 14000),
-        ),
+        renderUntrusted(heading, selectPassages(split.committee, terms, COMMITTEE_CHARS)),
       );
-      const r = reservations(split.reservations, d.main_point);
+      const r = statements(split.reservations, d.main_point, 'Reservation');
       reservationText = r.text;
       opposing = r.parties;
+      statementText = statements(split.statements, d.main_point, 'Särskilt yttrande').text;
     }
   }
   const against = d.points.flatMap((p) => p.vote?.against ?? []);
   const motionParties = d.motions.flatMap((m) => (m.follow_up && m.party ? [m.party] : []));
-  opposing = [...new Set([...opposing, ...against, ...motionParties])].sort();
+  opposing = [...new Set([...opposing, ...against, ...motionParties])]
+    .filter((p) => !governing.has(p))
+    .sort();
 
   const prompt = [
     `Beslut: ${d.title} (Bet. ${d.rm}:${d.beteckning}), beslutat ${d.date}.`,
@@ -243,6 +295,8 @@ export async function decisionMaterial(
     'Löften som beslutet rör (listan visas redan på sidan, med varje partis röst):',
     ...promiseLines(d, linked),
     '',
+    `Regeringspartier under mandatperioden: ${[...governing].join(', ') || 'inga'}. De är inte oppositionen.`,
+    '',
     'Dokument:',
     ...passages,
     ...(reservationText
@@ -252,7 +306,30 @@ export async function decisionMaterial(
           renderUntrusted('reservationer', reservationText),
         ]
       : []),
+    ...(statementText
+      ? [
+          '',
+          `Särskilda yttranden i ${documents[0]!.label} (partier som röstar med eller avstår men har en egen ståndpunkt):`,
+          renderUntrusted('särskilda yttranden', statementText),
+        ]
+      : []),
   ].join('\n');
+
+  // The betänkande first and whole; each proposition gets what is left, and passages when too long.
+  const checked: string[] = [];
+  let left = CHECK_CHARS;
+  for (const { heading, paragraphs: withAnnexes } of whole) {
+    // A proposition's annexes are the inquiry's summary and drafts, not what is decided.
+    const annex = withAnnexes.findIndex((p) => p.heading && /^Bilaga 1 /.test(p.text));
+    const paragraphs = annex > 0 ? withAnnexes.slice(0, annex) : withAnnexes;
+    const all = plain(paragraphs);
+    const text = all.length <= left ? all : selectPassages(paragraphs, terms, left);
+    left = Math.max(0, left - text.length);
+    checked.push(
+      `${heading}${text === all ? ', hela texten' : ', utdrag'}:`,
+      renderUntrusted(heading, text),
+    );
+  }
 
   return {
     decision: d,
@@ -260,5 +337,6 @@ export async function decisionMaterial(
     documents: documents.map(({ paragraphs: _, ...doc }) => doc),
     opposing,
     prompt,
+    checkText: checked.join('\n'),
   };
 }

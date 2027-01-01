@@ -13,6 +13,9 @@ name: Riksdag incremental pipeline
 # Headlines for linked decisions (src/data/<term>/decision-texts/, billed, step 9e) come last, under
 # the same vars.ANALYSIS_MAX_COST_USD cap as the stale analyses; 0 turns both off.
 #
+# The Analys of linked decisions (step 9g) is off unless the repository variable
+# DECISION_ANALYSIS_AUTO is "true" (hemsida-3da9): nobody reads those texts before publication.
+#
 # The motion files (src/data/<term>/motions/, no model, no cost) follow (step 9d): at most 500
 # requests a run within 12 minutes, the rest the next week; a failure is `ingest-motions` incomplete.
 #
@@ -248,6 +251,7 @@ jobs:
             --max-cost "${{ steps.cost.outputs.max_cost_usd }}" \
             --analysis-max-cost "${{ steps.cost.outputs.analysis_max_cost_usd }}" \
             --ci-api-billing \
+            ${{ vars.DECISION_ANALYSIS_AUTO == 'true' && '--decision-analyses' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }}
 
       # Always runs, even when the pipeline step above was interrupted (budget_exceeded exits 0;

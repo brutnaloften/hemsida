@@ -3,7 +3,7 @@
  * analyses' shared ones plus vote numbers, tense and parties. Used by the writer, the data test and
  * the data-PR review.
  */
-import { commonProblems, unsupportedNumbers, words } from '../analysis/checks.ts';
+import { AI_WORD, commonProblems, unsupportedNumbers, words } from '../analysis/checks.ts';
 import { quoteFoundInText } from '../quote-found.ts';
 import type { Decision, DecisionAnalysis } from '../schema.ts';
 
@@ -161,7 +161,9 @@ export interface SectionInput {
 export function sectionProblems(input: SectionInput): string[] {
   const { kind, text, decision, allowedParties, sources } = input;
   // Always as for a running term: the text stays on the site, and "only a proposal" is never a fault.
-  const out = commonProblems(text, { termRunning: true });
+  // A decision about AI is written about with the word; elsewhere it is talk about the writer.
+  const aboutAi = AI_WORD.test([decision.title, ...decision.summary].join(' '));
+  const out = commonProblems(text, { termRunning: true, aboutAi });
   if (text.length > MAX_LENGTH[kind]) {
     out.push(`${text.length} characters, at most ${MAX_LENGTH[kind]}`);
   }

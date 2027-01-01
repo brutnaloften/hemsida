@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Layout from '@/layouts/Layout.astro';
+import DecisionAnalysis from '@/components/decision/DecisionAnalysis.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
 import PromiseList from '@/components/decision/PromiseList.astro';
 import VoteTable from '@/components/decision/VoteTable.astro';
@@ -9,6 +10,7 @@ import VoteTally from '@/components/decision/VoteTally.astro';
 import { AiTag } from '@/components/ui/ai-tag';
 import { PartyChip } from '@/components/ui/party-chip';
 import { TimelineMarker } from '@/components/ui/timeline-marker';
+import { analysisView } from '@/lib/decision-analysis-view';
 import {
   buildPromiseIndex,
   countHandlers,
@@ -49,6 +51,7 @@ export const getStaticPaths = (async () => {
   const acts = baseActIndex(decisions);
   const byLaw = lawIndex(decisions);
   const headlines = await getDecisionHeadlines();
+  const texts = new Map((await getCollection('decisionTexts')).map((e) => [e.data.id, e.data]));
   const motionTerms = await termsWithMotions();
   const motionPages = new Map(
     (await getCollection('motions')).map((e) => [e.data.dok_id, e.data.id]),
@@ -58,13 +61,15 @@ export const getStaticPaths = (async () => {
   return decisions.map((decision) => {
     const later = laterDecisions(decision, acts);
     const term = terms.find((t) => t.id === decision.term);
+    const touched = touchedPromises(decision, index, handlers);
     return {
       params: { id: decision.id },
       props: {
         decision,
         headline: headlines.get(decision.id),
         parties: orderedParties(term),
-        touched: touchedPromises(decision, index, handlers),
+        touched,
+        analysis: analysisView(decision, texts.get(decision.id), touched),
         state: decisionState(decision, later, today, byLaw),
         hasMotionList: motionTerms.includes(decision.term),
         motionIds: Object.fromEntries(
@@ -85,7 +90,7 @@ export const getStaticPaths = (async () => {
   });
 }) satisfies GetStaticPaths;
 
-const { decision: d, parties, touched, state, later, moreLater, motionIds, hasMotionList } = Astro.props;
+const { decision: d, parties, touched, analysis, state, later, moreLater, motionIds, hasMotionList } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
@@ -118,7 +123,7 @@ const meta = 'text-sm text-muted-foreground';
   title={branded.length <= 65 ? branded : `${d.title} (${designation})`}
   description={truncate(text.metaDescription(d, main, promiseCount > 0), 155)}
   term={d.term}
-  aiText={headline !== undefined}
+  aiText={headline !== undefined || analysis !== undefined}
   jsonLd={[
     breadcrumbLd(
       [
@@ -185,6 +190,25 @@ const meta = 'text-sm text-muted-foreground';
                 {text.SUMMARY_LABEL} &middot; <ExtLink href={betUrl}>Bet. {designation}</ExtLink>
               </p>
             </section>
+          )
+        }
+
+        {
+          analysis && (
+            <DecisionAnalysis view={analysis} class="mt-10">
+              {state.state === 'ended' && (
+                <p class="mt-3 text-sm font-medium">
+                  {text.ENDED_LABEL}. {text.endedNote(state.since, new Set(d.laws.map((l) => l.base_sfs)).size)}
+                  {later[0] && (
+                    <>
+                      {' '}
+                      {text.LATER_LABEL}:{' '}
+                      <a href={`${base}beslut/${later[0].id}/`} class="underline underline-offset-2">{later[0].title}</a>
+                    </>
+                  )}
+                </p>
+              )}
+            </DecisionAnalysis>
           )
         }
 

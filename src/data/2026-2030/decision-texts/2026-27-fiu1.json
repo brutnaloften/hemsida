@@ -5,5 +5,16 @@
     "past": "Riksdagen beslutade om utgiftsramar för statens budget 2027",
     "basis": "b64bd6bd4f592f28",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2027 får bara den som har fyllt 67 år vid årets ingång jobbskatteavdraget för seniorer. Tidigare gick gränsen vid 66 år. Regeringen räknar med att ändringen minskar skatteintäkterna med ca 120 miljoner kronor 2027. Enligt regeringen sänks skatten i genomsnitt för dem som fyller 67 år under 2027, men den höjs för dem i gruppen som har låga arbetsinkomster.",
+        "Riksdagen förlänger den utökade nedsättningen av skatten på jordbruksdiesel så att den gäller under 2027. Riksdagen höjer också ramarna för fyra utgiftsområden jämfört med regeringens förslag. Utskottet beräknar att ändringarna försämrar budgetsaldot med ca 3,2 miljarder kronor jämfört med regeringens förslag. Två skatteförslag som regeringen tidigare aviserat genomförs inte: höjd skatt på vissa tobaksprodukter och ändrade regler om fördelning av avdrag för mervärdesskatt. Regeringen räknar med att det ger ca 1,3 miljarder kronor mindre i skatteintäkter 2027."
+      ],
+      "cites": ["HE01FiU1", "HE031"]
+    },
+    "basis": "a95abacb30e0abe9",
+    "model": "claude-opus-5-5"
   }
 }

@@ -11,7 +11,12 @@ const vote = {
     totals: [148, 147, 0, 54],
   },
 };
-const d = { date: '2023-11-30', points: [vote] } as unknown as Decision;
+const d = {
+  title: 'Sänkning av reduktionsplikten',
+  summary: [],
+  date: '2023-11-30',
+  points: [vote],
+} as unknown as Decision;
 
 describe('pastClaims', () => {
   it('flags what the riksdag or a party does in this decision told in the past', () => {
@@ -89,5 +94,16 @@ describe('sectionProblems, dating', () => {
       const out = sectionProblems({ kind: 'opposition', text, decision: d });
       expect(out.join(' '), text).toContain('dates itself');
     }
+  });
+});
+
+describe('sectionProblems, AI', () => {
+  const text = 'Sverige får beräkningskraft från AI-gigafabriker.';
+  const banned = (decision: Decision) =>
+    sectionProblems({ kind: 'meaning', text, decision }).filter((p) => p.includes('"AI"'));
+
+  it('allows the word only when the decision is about AI', () => {
+    expect(banned(d)).toHaveLength(1);
+    expect(banned({ ...d, summary: ['En satsning på AI-infrastruktur.'] })).toEqual([]);
   });
 });
