@@ -14,9 +14,12 @@ durable summary.
 
 - One AI agent per place, following a shared brief. The municipalities are the 200 largest by population
   (SCB 2024), the regions 20 region reports. A request cap of 100 per site; no accounts, forms or personal data.
-- **199 municipalities and 20 regions have a report (219 places), not 220.** Habo (rank 172) has none:
-  Habo and Håbo produced the same file name and only the Håbo report survives. Its row below says
-  "not researched". Any ingest needs slugs that keep the two apart.
+- **All 200 municipalities and 20 regions have a report (220 places).**
+- **Habo and Håbo collide.** Dropping å/ä/ö from the names gave both (ranks 172 and 113) the same report file
+  name, so the first run kept only the Håbo report; Habo was researched separately as `habo-jonkoping.md`
+  (`habo.md` is Håbo). Any ingest needs slugs that keep the two apart (for example with the county or the
+  municipality code), and a check that a page or search hit belongs to the right one: they use different
+  domains (habokommun.se is Habo, habo.se is Håbo).
 - **Not independently verified.** Nobody has re-checked the reports. Agents mark their own claims as
   opened, seen only in search results, or guessed. Read the report before building on a row.
 - **Effort ratings are judgement**, each by a different agent with no common calibration. Compare them roughly.
@@ -49,7 +52,7 @@ Some values that look odd were checked against the report text:
 
 ## Summary counts
 
-Missing Habo is not counted. Counts come from the Facts block of each report.
+Counts come from the Facts block of each report.
 
 ### How documents can be fetched
 
@@ -57,7 +60,7 @@ Missing Habo is not counted. Counts come from the Facts block of each report.
 | ------------ | -------------- | ------- | --- |
 | api          | 94             | 6       | 100 |
 | json-in-page | 23             | 1       | 24  |
-| html         | 33             | 10      | 43  |
+| html         | 34             | 10      | 44  |
 | pdf-only     | 49             | 3       | 52  |
 
 ### Earliest protocols found
@@ -66,14 +69,14 @@ Missing Habo is not counted. Counts come from the Facts block of each report.
 | ------------- | -------------- | ------- | --- |
 | before 2015   | 30             | 2       | 32  |
 | 2015-2018     | 33             | 9       | 42  |
-| 2019-2022     | 72             | 6       | 78  |
+| 2019-2022     | 73             | 6       | 79  |
 | 2023 or later | 64             | 3       | 67  |
 
 ### Effort (1 easy, 5 hard)
 
 | Value | Municipalities | Regions | All |
 | ----- | -------------- | ------- | --- |
-| 2     | 103            | 8       | 111 |
+| 2     | 104            | 8       | 112 |
 | 3     | 92             | 11      | 103 |
 | 4     | 4              | 0       | 4   |
 | 5     | 0              | 1       | 1   |
@@ -82,14 +85,14 @@ Missing Habo is not counted. Counts come from the Facts block of each report.
 
 Grouping by where the meeting documents are fetched from. Halmstad, Ronneby and Vårgårda count as Ciceron,
 Kungsbacka and Säffle as Sitevision, although their reports name two systems. The population share is of the
-200 listed municipalities (Habo included in the total), not of Sweden.
+200 listed municipalities, not of Sweden.
 
 | Group                     | Municipalities | Regions | All | Share of the listed municipal population | Median effort | `yes` motion list |
 | ------------------------- | -------------- | ------- | --- | ---------------------------------------- | ------------- | ----------------- |
 | Sitevision: HTML links    | 40             | 0       | 40  | 11.0 %                                   | 3             | 5                 |
 | Netpublicator             | 34             | 6       | 40  | 14.6 %                                   | 2             | 19                |
 | Ciceron                   | 32             | 1       | 33  | 15.4 %                                   | 2             | 10                |
-| MeetingPlus               | 16             | 6       | 22  | 21.3 %                                   | 2             | 7                 |
+| MeetingPlus               | 17             | 6       | 23  | 21.4 %                                   | 2             | 8                 |
 | Sitevision: embedded JSON | 19             | 0       | 19  | 7.9 %                                    | 2             | 4                 |
 | Sitevision: JSON endpoint | 16             | 0       | 16  | 6.5 %                                    | 2             | 3                 |
 | Optimizely / Episerver    | 10             | 1       | 11  | 5.2 %                                    | 3             | 2                 |
@@ -108,10 +111,10 @@ a tested estimate of work.
 | 2    | Sitevision file lists (JSON endpoint and embedded JSON)                           | 35             | 0       | 75                | 29.0 %                                          |
 | 3    | Ciceron                                                                           | 32             | 1       | 108               | 44.4 %                                          |
 | 4    | Generic link crawler with per-site rules (Sitevision HTML, WordPress, Optimizely) | 57             | 1       | 166               | 61.8 %                                          |
-| 5    | MeetingPlus                                                                       | 16             | 6       | 188               | 83.1 %                                          |
-| 6    | Lex2 and Evolution / DocumentWeb (two modules)                                    | 14             | 0       | 202               | 87.5 %                                          |
-| 7    | Public 360 OpenGov (only with permission)                                         | 5              | 4       | 211               | 90.5 %                                          |
-| 8    | One-off sites                                                                     | 6              | 2       | 219               | 99.9 %                                          |
+| 5    | MeetingPlus                                                                       | 17             | 6       | 189               | 83.3 %                                          |
+| 6    | Lex2 and Evolution / DocumentWeb (two modules)                                    | 14             | 0       | 203               | 87.6 %                                          |
+| 7    | Public 360 OpenGov (only with permission)                                         | 5              | 4       | 212               | 90.7 %                                          |
+| 8    | One-off sites                                                                     | 6              | 2       | 220               | 100.0 %                                         |
 
 - **Netpublicator** is one JSON(P) reader used the same way across sites; the best first adapter.
 - **Sitevision file lists** are two discovery methods, with page and portlet ids to configure per site.
@@ -132,11 +135,11 @@ are their own sites.
 
 | Value      | Municipalities | Regions | All |
 | ---------- | -------------- | ------- | --- |
-| per-member | 185            | 18      | 203 |
+| per-member | 186            | 18      | 204 |
 | totals     | 11             | 2       | 13  |
 | none-seen  | 3              | 0       | 3   |
 
-- 203 of 219 places had a per-member list somewhere, but **votes are recorded only when votering is
+- 204 of 220 places had a per-member list somewhere, but **votes are recorded only when votering is
   requested**. Most items are decided by acclamation. Then party positions exist only as yrkanden,
   reservations and särskilda yttranden in the protocol text.
 - A party that did not reserve itself must not be shown as having voted yes.
@@ -147,7 +150,7 @@ are their own sites.
 
 | Value | Municipalities | Regions | All |
 | ----- | -------------- | ------- | --- |
-| yes   | 60             | 8       | 68  |
+| yes   | 61             | 8       | 69  |
 | no    | 139            | 12      | 151 |
 
 - A "yes" is a list or case search, rarely with a dependable status field. Elsewhere, motions have to be
@@ -471,7 +474,7 @@ verified; "inferred" and "minority" are the agent's words.
 | 169 | Hultsfred      | 13673  | WordPress                 | pdf    | 2013 | member    | no          | 2      | S+C+V (inferred), 23/45                                                                                                                  |
 | 170 | Tomelilla      | 13639  | Sitevision: HTML links    | pdf    | 2025 | member    | yes         | 3      | M, SD, KD, 23/41                                                                                                                         |
 | 171 | Strömstad      | 13482  | Sitevision: embedded JSON | json   | 2023 | member    | no          | 3      | S+M+V+KD, 23/39                                                                                                                          |
-| 172 | Habo           | 13456  | not researched            | -      | -    | -         | -           | -      | -                                                                                                                                        |
+| 172 | Habo           | 13456  | MeetingPlus               | html   | 2022 | member    | yes         | 2      | S, KD, C, V, MP, Liberalt initiativ, 18/35                                                                                               |
 | 173 | Sunne          | 13356  | Lex2                      | api    | 2021 | member    | no          | 3      | M+C+L (Sunnealliansen), 20/41                                                                                                            |
 | 174 | Götene         | 13286  | Netpublicator             | api    | 2019 | member    | yes         | 2      | GF 12 + M 3 + C 3 + KD 2 = 20/35 (Götenealliansen; composition for 2026-2030 inferred)                                                   |
 | 175 | Fagersta       | 13072  | Netpublicator             | api    | 2014 | member    | no          | 2      | S+V+C, 20/35                                                                                                                             |
