@@ -47,6 +47,9 @@ One radius, 4px, on the site and on the share cards. The owner decided it on 202
 
 - No lines under headings, including a top border on the list that follows a heading.
 - AI is marked only with the small `AiTag`, never with sentences about it.
+- The `AiTag` goes where a model wrote something of substance: a verdict, an analysis or its
+  reasoning. It does not go on a name (a decision's model-written headline), on a heading above a
+  list ("Senaste besluten", "Löften som beslutet rör") or on a list or its count.
 - Visible text is Swedish, in the present tense.
 
 ## The vote block

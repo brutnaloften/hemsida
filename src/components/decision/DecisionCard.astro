@@ -6,7 +6,6 @@
  */
 import FigureBlock from '@/components/FigureBlock.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
-import { AiTag } from '@/components/ui/ai-tag';
 import { VoteSummary } from '@/components/ui/vote-summary';
 import {
   cardPoint,
@@ -64,7 +63,6 @@ const documents = trail.map((t) => ({ ...trailParts(t, d), t, trailing: trailMar
   <div class="space-y-1">
     <p class="text-[1.0625rem] font-semibold leading-snug [overflow-wrap:anywhere]">
       <a href={href} class="underline underline-offset-2">{headline ?? d.title}</a>
-      {headline && <AiTag kind="text" className="ml-1 align-middle" />}
     </p>
     {stances.map((line) => <p class="text-sm text-muted-foreground">{line}</p>)}
   </div>

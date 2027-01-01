@@ -1,7 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import MotionList from '@/components/MotionList';
-import { AiTag } from '@/components/ui/ai-tag';
 import * as decisionText from '@/lib/decision-text';
 import { getMotionData, termsWithMotions } from '@/lib/motion-data';
 import { countRows, MOTION_PAGE_SIZE, partiesIn, resultsIn } from '@/lib/motion-filter';
@@ -55,10 +54,7 @@ const initialRows = rows.slice(0, MOTION_PAGE_SIZE).map((r) => ({ ...r, text: ''
             {text.LIST_SCOPE}{' '}
             <a href={text.RIKSDAG_MOTIONS_URL} class="underline underline-offset-2">{text.RIKSDAG_MOTIONS_LINK}</a>.
           </p>
-          <p class="mt-2 flex flex-wrap items-center gap-2">
-            <span>{text.listCountSentence(counts.total, counts.withPromises)}</span>
-            {counts.withPromises > 0 && <AiTag />}
-          </p>
+          <p class="mt-2">{text.listCountSentence(counts.total, counts.withPromises)}</p>
           <div class="mt-6">
             <MotionList
               client:load

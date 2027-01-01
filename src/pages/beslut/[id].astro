@@ -7,7 +7,6 @@ import ExtLink from '@/components/decision/ExtLink.astro';
 import PromiseList from '@/components/decision/PromiseList.astro';
 import VoteTable from '@/components/decision/VoteTable.astro';
 import VoteTally from '@/components/decision/VoteTally.astro';
-import { AiTag } from '@/components/ui/ai-tag';
 import { PartyChip } from '@/components/ui/party-chip';
 import { TimelineMarker } from '@/components/ui/timeline-marker';
 import { analysisView } from '@/lib/decision-analysis-view';
@@ -123,7 +122,7 @@ const meta = 'text-sm text-muted-foreground';
   title={branded.length <= 65 ? branded : `${d.title} (${designation})`}
   description={truncate(text.metaDescription(d, main, promiseCount > 0), 155)}
   term={d.term}
-  aiText={headline !== undefined || analysis !== undefined}
+  aiText={analysis !== undefined}
   jsonLd={[
     breadcrumbLd(
       [
@@ -150,7 +149,6 @@ const meta = 'text-sm text-muted-foreground';
         </p>
         <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
           {headline ?? d.title}
-          {headline && <AiTag kind="text" className="ml-2 align-middle font-sans" />}
         </h1>
         {headline && <p class="mt-3 text-muted-foreground [overflow-wrap:anywhere]">{d.title}</p>}
 
@@ -213,10 +211,7 @@ const meta = 'text-sm text-muted-foreground';
         }
 
         <section class="mt-10" aria-labelledby="loften">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="loften" class={h2}>{text.SECTION_TITLES.promises}</h2>
-            {promiseCount > 0 && <AiTag />}
-          </div>
+          <h2 id="loften" class={h2}>{text.SECTION_TITLES.promises}</h2>
           {
             promiseCount === 0 ? (
               <p class="mt-3 rounded border-[1.5px] border-dashed border-[var(--dashed)] p-4 text-muted-foreground">
