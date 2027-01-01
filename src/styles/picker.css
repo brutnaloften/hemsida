@@ -106,14 +106,9 @@ a.picker-place:focus-visible,
 .picker-hits li:first-child {
   border-top: 0;
 }
-.picker-hits .picker-place {
+/* A hit keeps the underline of a link: most kommuner have no page, and a phone has no hover. */
+.picker-hits a.picker-place {
   font-weight: 600;
-}
-.picker-hits a .picker-name {
-  text-decoration-color: transparent;
-}
-.picker-hits a.picker-place:hover .picker-name {
-  text-decoration-color: currentColor;
 }
 .picker-hit-region {
   text-align: right;

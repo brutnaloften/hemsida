@@ -96,17 +96,21 @@ const marked = groups.some((g) => g.kommuner.some((k) => k.reason));
     lists.hidden = found !== undefined;
     hits.hidden = !found?.length;
     hits.replaceChildren(
-      ...(found ?? []).map(({ li, region }) => {
+      ...(found ?? []).map(({ li, name: text, region }) => {
         const row = li.cloneNode(true) as HTMLElement;
         const where = document.createElement('span');
         where.className = 'picker-hit-region';
         where.textContent = region;
-        // The column is for the eye; a copy inside the link tells Habo from Håbo read aloud.
         where.setAttribute('aria-hidden', 'true');
+        // Read aloud, a hit is one string with its own punctuation; the parts on screen are hidden
+        // from screen readers, which would otherwise join them with spaces.
+        const place = row.querySelector('.picker-place')!;
+        const reason = place.querySelector('.picker-reason')?.textContent?.trim();
+        for (const part of place.children) part.setAttribute('aria-hidden', 'true');
         const spoken = document.createElement('span');
         spoken.className = 'sr-only';
-        spoken.textContent = `, ${region}`;
-        row.querySelector('.picker-name')!.append(spoken);
+        spoken.textContent = [`${text}, ${region}`, reason].filter(Boolean).join('. ');
+        place.append(spoken);
         row.append(where);
         return row;
       }),
