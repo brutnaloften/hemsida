@@ -187,15 +187,13 @@ async function query(entity: string, columns: string[]) {
 }
 const columns = ['Styrande partier', 'Styrets mandat', 'Mandat totalt', 'Majoritetsläge'];
 const styre = new Map<string, SkrStyre>();
-const officialNames = new Map<string, string>();
-for (const [entity, codeColumn, nameColumn, width] of [
-  ['factStyreKommun', 'Kommunkod', 'Kommun', 4],
-  ['factStyreRegion', 'län_kod', 'Region', 2],
+for (const [entity, codeColumn, width] of [
+  ['factStyreKommun', 'Kommunkod', 4],
+  ['factStyreRegion', 'län_kod', 2],
 ] as const) {
-  for (const row of await query(entity, [codeColumn, nameColumn, ...columns])) {
-    const [rawCode, name, parties, seats, total, majority] = row;
+  for (const row of await query(entity, [codeColumn, ...columns])) {
+    const [rawCode, parties, seats, total, majority] = row;
     const code = String(rawCode).padStart(width, '0');
-    if (width === 4) officialNames.set(code, String(name));
     if (!parties) continue;
     // Region Gotland is a kommun in the election data; its place is built from the kommun code.
     if (width === 2 && code === '09') continue;
@@ -218,7 +216,6 @@ const built = buildPlaces(
     kommunSeats,
     abbreviations,
     styre,
-    officialNames,
     seatsSource: { url: VAL_PAGE, date: today },
     styreSource: { url: SKR_PAGE, date: today },
   },

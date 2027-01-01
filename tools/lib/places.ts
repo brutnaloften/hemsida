@@ -34,6 +34,11 @@ export const placesConfigSchema = z.strictObject({
       checked: isoDateSchema,
     }),
   ),
+  /**
+   * Every kommun's official name by SCB code. Neither SCB nor Valmyndigheten lists them, and
+   * they do not follow a grammar rule (Åre kommun, Åres kommun is wrong; Landskrona stad).
+   */
+  officialNames: z.record(z.string().regex(/^\d{4}$/), z.string().regex(/ (kommun|[Ss]tad)$/)),
   /** Kommuner and regions that take "på" instead of "i". */
   pa: z.array(placeSlugSchema),
   /** A local party whose registered abbreviation is missing or unusable, by `<code>:<name>`. */
@@ -281,8 +286,6 @@ export interface PlaceSources {
   abbreviations: Map<string, string>;
   /** By SCB code (two digits for a region, four for a kommun). */
   styre: Map<string, SkrStyre>;
-  /** SKR's official names, by code. */
-  officialNames: Map<string, string>;
   seatsSource: { url: string; date: string };
   styreSource: { url: string; date: string };
 }
@@ -304,13 +307,14 @@ export function buildPlaces(sources: PlaceSources, config: PlacesConfig): Place[
     .map(({ code, name }) => {
       let slug = slugify(name);
       if (slug === 'habo') slug = code.startsWith('03') ? 'habo-uppsala' : 'habo-jonkoping';
-      const genitive = /[sxz]$/.test(name) ? name : `${name}s`;
+      const officialName = config.officialNames[code];
+      if (!officialName) throw new Error(`no official name for ${code} ${name}: add it to config`);
       return {
         level: 'kommun' as const,
         code,
         slug,
         name,
-        officialName: sources.officialNames.get(code) ?? `${genitive} kommun`,
+        officialName,
         region: regionSlugs.get(code.slice(0, 2))!,
       };
     });
@@ -381,6 +385,9 @@ export function buildPlaces(sources: PlaceSources, config: PlacesConfig): Place[
     ...Object.keys(config.minutesUrls),
     ...Object.keys(config.governing),
   ].filter((id) => !used.has(id));
+  unknown.push(
+    ...Object.keys(config.officialNames).filter((code) => !kommuner.some((k) => k.code === code)),
+  );
   if (unknown.length > 0) throw new Error(`no such place in the config: ${unknown.join(', ')}`);
   return places;
 }

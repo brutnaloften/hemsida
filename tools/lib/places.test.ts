@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  buildPlaces,
   decodeDsr,
   keepDates,
   partyAbbreviations,
   placeParties,
+  placesConfigSchema,
   regionName,
   scbAreas,
   skrParties,
@@ -154,5 +157,47 @@ describe('keepDates', () => {
   it('keeps the old date only while the fact is the same', () => {
     expect(date(keepDates(place('2027-02-01', 3), place('2027-01-01', 3)))).toBe('2027-01-01');
     expect(date(keepDates(place('2027-02-01', 4), place('2027-01-01', 3)))).toBe('2027-02-01');
+  });
+});
+
+describe('official kommun names', () => {
+  const config = placesConfigSchema.parse(
+    JSON.parse(readFileSync(new URL('../places-config.json', import.meta.url), 'utf8')),
+  );
+  const sources = {
+    regions: [{ code: '23', name: 'Region Jämtland Härjedalen' }],
+    kommuner: [{ code: '2321', name: 'Åre' }],
+    regionSeats: new Map(),
+    kommunSeats: new Map(),
+    abbreviations: new Map(),
+    styre: new Map(),
+    seatsSource: { url: 'https://example.org', date: '2027-01-01' },
+    styreSource: { url: 'https://example.org', date: '2027-01-01' },
+  };
+  const bare = {
+    ...config,
+    goal: { region: [], kommun: [] },
+    minutesUrls: {},
+    access: {},
+    governing: {},
+  };
+
+  it('come from the config and are never formed from the name', () => {
+    const named = { ...bare, officialNames: { '2321': 'Åre kommun' } };
+    expect(buildPlaces(sources, named).find((p) => p.slug === 'are')?.officialName).toBe(
+      'Åre kommun',
+    );
+    expect(() => buildPlaces(sources, { ...bare, officialNames: {} })).toThrow(/official name/);
+  });
+
+  it('are listed for all 289 kommun records, without a genitive guessed after a vowel', () => {
+    expect(Object.keys(config.officialNames)).toHaveLength(289);
+    expect(config.officialNames).toMatchObject({
+      '0127': 'Botkyrka kommun',
+      '0305': 'Håbo kommun',
+      '1233': 'Vellinge kommun',
+      '1282': 'Landskrona stad',
+      '2321': 'Åre kommun',
+    });
   });
 });
