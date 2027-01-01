@@ -1,6 +1,6 @@
 /**
  * What the method page says about regions and kommuner, computed from the place records and
- * meeting files so that no figure or place is written by hand. Pure functions, without Astro.
+ * meeting files so that no place or date is written by hand. Pure functions, without Astro.
  */
 import type { LocalMeeting } from '../schema/local-meeting';
 import type { Place, PlaceLevel } from '../schema/place';
@@ -20,9 +20,6 @@ export interface MarkedPlaces {
 export interface LocalMethod {
   /** The places we have decisions from, by name. */
   covered: CoveredPlace[];
-  /** Decisions and motion answers, and how many of them have a vote. */
-  decisions: number;
-  voted: number;
   /** Places whose site blocks automated fetching. */
   refused: string[];
   /** Places whose documents are on a site whose robots.txt disallows fetching. */
@@ -37,15 +34,10 @@ export function localMethod(
   term: string,
 ): LocalMethod {
   const covered: CoveredPlace[] = [];
-  let decisions = 0;
-  let voted = 0;
   for (const place of places) {
     let since: string | undefined;
     for (const meeting of meetings.filter(ofPlace(place, term))) {
-      const items = meeting.items.filter(isDecision);
-      if (items.length === 0) continue;
-      decisions += items.length;
-      voted += items.filter((item) => item.method === 'vote').length;
+      if (!meeting.items.some(isDecision)) continue;
       if (since === undefined || meeting.date < since) since = meeting.date;
     }
     if (since !== undefined) covered.push({ name: placeName(place), since });
@@ -59,8 +51,6 @@ export function localMethod(
 
   return {
     covered: covered.sort((a, b) => byName(a.name, b.name)),
-    decisions,
-    voted,
     refused: marked('refused'),
     disallowed: (['region', 'kommun'] as const).flatMap((level) => {
       const names = marked('robots-disallowed', level);

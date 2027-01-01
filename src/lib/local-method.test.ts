@@ -13,13 +13,13 @@ const place = (slug: string, extra: Partial<Place> = {}) =>
     ...extra,
   }) as Place;
 
-const meeting = (slug: string, date: string, items: [string, string][], term = '2026-2030') =>
+const meeting = (slug: string, date: string, kinds: string[], term = '2026-2030') =>
   ({
     level: 'kommun',
     place: slug,
     term,
     date,
-    items: items.map(([kind, method]) => ({ kind, method })),
+    items: kinds.map((kind) => ({ kind })),
   }) as unknown as LocalMeeting;
 
 const access = (status: 'refused' | 'robots-disallowed') => ({
@@ -29,19 +29,16 @@ const access = (status: 'refused' | 'robots-disallowed') => ({
 });
 
 describe('localMethod', () => {
-  it('lists places from their first meeting with a decision and counts the votes', () => {
+  it('lists places from their first meeting with a decision', () => {
     const result = localMethod(
       [place('b'), place('a'), place('none')],
       [
-        meeting('b', '2026-12-01', [['decision', 'vote']]),
-        meeting('b', '2026-11-01', [
-          ['motion_answer', 'no_vote'],
-          ['election', 'vote'],
-        ]),
-        meeting('b', '2026-10-15', [['election', 'vote']]),
-        meeting('a', '2026-11-15', [['decision', 'not_stated']]),
-        meeting('a', '2022-11-15', [['decision', 'vote']], '2022-2026'),
-        meeting('none', '2026-10-15', [['election', 'not_stated']]),
+        meeting('b', '2026-12-01', ['decision']),
+        meeting('b', '2026-11-01', ['motion_answer', 'election']),
+        meeting('b', '2026-10-15', ['election']),
+        meeting('a', '2026-11-15', ['decision']),
+        meeting('a', '2022-11-15', ['decision'], '2022-2026'),
+        meeting('none', '2026-10-15', ['election']),
       ],
       '2026-2030',
     );
@@ -49,8 +46,6 @@ describe('localMethod', () => {
       { name: 'a', since: '2026-11-15' },
       { name: 'b', since: '2026-11-01' },
     ]);
-    expect(result.decisions).toBe(3);
-    expect(result.voted).toBe(1);
   });
 
   it('keeps the two kinds of marked places apart', () => {
