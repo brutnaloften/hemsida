@@ -20,12 +20,22 @@ const PARTIES = `${PARTY}(?:(?:, | och )${PARTY})*`;
 
 /** Words that turn a decision around, limit it or point at something other than the item. */
 export const QUALIFIER =
-  /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig|delvis|utom|förutom|dock|men|utgår)(?!\p{L})|skjut(?:s|as) upp|avslå|avslag|bifall|yrkande|återremi|remitt|bordl|avskri|upphäv|besvar|att-sats|motion/iu;
+  /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig|delvis|utom|förutom|dock|men|utgår)(?!\p{L})|skjut(?:s|as) upp|avslå|avslag|bifall|yrkande|återremi|remitt|bordl|avskri|upphäv|besvar|att-sats|motion|vilande|(?:utred|bered)\p{L}*(?: [^.]*?)??(?<! tills) vidare(?!\p{L})|vidare (?:utred|bered)/iu;
+
+/** An assignment to look into something: beside a yes it changes nothing, alone it is no yes. */
+export const LOOKS_INTO =
+  /(?<!\p{L})(utreda|utvärdera|undersöka|analysera|överväga|pröva|se över)(?!\p{L})/iu;
 
 // ---- Outcomes
 
 /** The verbs with which the council says yes to something. */
 const VERBS = 'antar|godkänner|fastställer|utser|utökar|ändrar|beviljar|befriar|uppdrar|uppmanar';
+
+/**
+ * Verbs that, inside the reason of a referral, make it unclear whether more was decided
+ * ("återremitterar ärendet för vidare beredning och anslår 5 mnkr").
+ */
+const ALSO_DECIDES = `${VERBS}|anslår|avsätter|tillför|anvisar|omfördelar|avslår|bifaller|beslutar|begär|upphäver|avbryter|stoppar`;
 
 /** What an approval is about; free text without a qualifier or a second verb. */
 const OBJECT = String.raw`(?<object>.+?)`;
@@ -87,13 +97,13 @@ export const OUTCOME_SHAPES: readonly [LocalOutcome, RegExp][] = [
     'referred',
     whole(
       // The reason may not go on into a second decision.
-      String.raw`${COUNCIL} återremitterar ärendet(?: till \p{Ll}+(?:nämnden|styrelsen))?(?: för (?:att )?(?:(?! (?:inte|samtidigt|${VERBS}) ).)+)?`,
+      String.raw`${COUNCIL} återremitterar ärendet(?: till \p{Ll}+(?:nämnden|styrelsen))?(?: för (?:att )?(?:(?! (?:inte|samtidigt|${ALSO_DECIDES}) ).)+)?`,
     ),
   ],
   [
     'referred',
     whole(
-      'Ärendet återremitteras med stöd av kommunallagens regler om minoritetsåterremiss(?: och med motivering som anförs i (?:(?! inte ).)+)?',
+      String.raw`Ärendet återremitteras med stöd av kommunallagens regler om minoritetsåterremiss(?: och med motivering som anförs i (?:(?! (?:inte|samtidigt|${ALSO_DECIDES}) ).)+)?`,
     ),
   ],
   [
@@ -202,6 +212,17 @@ const DATE = String.raw`(?:den )?(?:\d{4}-\d\d-\s?\d\d|\d{1,2} \p{Ll}+ \d{4})`;
 const AFTER = String.raw`(?:,? att (?:börja )?gälla (?:från(?: och med)?|till(?: och med)?) ${DATE}(?: till (?:och med )?${DATE})?|,? och börjar gälla från ${DATE}|,? (?:enligt|i enlighet med) bilaga(?: [\d\-]+)?(?: till utlåtandet)?| med hänvisning till vad som sägs i utlåtandet| med föreslagna förändringar| i sin helhet)*`;
 const ASSEMBLY = String.raw`(?:Kommunful+mäktige|Regionfullmäktige|Fullmäktige)`;
 
+/** A number as the minutes write how many of something there are to be. */
+const COUNT = String.raw`(?:\d+|en|ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv)`;
+
+/** What "att X ska …" may go on with; anything else ("ska vara avslagen") is not read. */
+const SHALL = [
+  String.raw`vara ${COUNT}(?:, med befattningar motsvarande heltid \(\d+/\d+\))?`,
+  String.raw`(?:utbetalas|betalas ut) till [^:]+(?:: .+)?`,
+  String.raw`gälla (?:till och med|från(?: och med)?) ${DATE}`,
+  String.raw`gälla med omedelbar verkan fr\.o\.m\. ${ASSEMBLY}s beslut i ärendet`,
+].join('|');
+
 /**
  * The sentences of a decision that say yes to something or carry it out. A decision is read as the
  * board's proposal adopted only when each of its sentences is one of these, an approval
@@ -219,7 +240,7 @@ export const AFFIRMATIVE: readonly RegExp[] = [
     String.raw`${ASSEMBLY} beslutar att tillsammans med (?<object>${THING}) bilda (?:den|en) ideella föreningen ${THING}`,
   ),
   whole(
-    String.raw`${ASSEMBLY} beslutar att (?<object>${THING}) (?:ska (?:vara|utbetalas|betalas ut|gälla) ${THING}|avvecklas från och med ${DATE}|utbetalas till ${THING})(?:: .+)?`,
+    String.raw`${ASSEMBLY} beslutar att (?<object>${THING}) (?:ska (?:${SHALL})|avvecklas från och med ${DATE}|utbetalas till ${THING}(?:: .+)?)`,
   ),
   whole(String.raw`(?<object>${THING}),? (?:godkänns|antas|fastställs)${AFTER}`),
   whole(

@@ -196,7 +196,10 @@ says how a member voted.
   handling is known (`FOR_THE_PROPOSAL`, `HANDLING`), with a finding for the board's or the
   presidium's proposal or, where nothing is found, the decision word for word the one "Förslag till
   beslut". Never where the item mentions a vote, or the title or decision a motion or a proposal
-  from the public. One unknown sentence gives `not_stated`.
+  from the public. One unknown sentence gives `not_stated`. So does a doubtful one: a word of
+  `QUALIFIER` anywhere in the sentence, an "att ... ska ..." that does not go on in a listed way
+  ("ska vara avslagen"), or a matter to be looked into further ("utreda frågan vidare"). Another
+  assignment to look into something (`LOOKS_INTO`) is not a yes by itself.
   The lists hold the wordings of the pilot's minutes, so expect more `not_stated` for a new place
   until its wordings are added.
 - The outcome is never derived from vote figures (a minority can win a referral), and a
@@ -220,14 +223,11 @@ Limits, to look for in a hand check:
 - A listed figures sentence under "Beslutsgång" right after one about kommunstyrelsen is read as the
   council's vote.
 - The same figures twice under one heading give two votes, and a corrected result gives both.
-- A proposal from the public under a title that calls it "E-petition", "Petition", "Folkförslag" or
-  "Förslag från invånare" is not recognised as one, so "godkänner svaret" under it gives `approved`.
-  Check the local name for each new place.
-- Only the words before "ska" are checked for a negation or limit: with a finding for the board,
-  "beslutar att ansökan ska vara avslagen" gives `approved`.
-- An assignment to investigate further ("får i uppdrag att utreda frågan vidare"), adopted as the
-  board proposed, gives `approved`.
-- "återremitterar ärendet för vidare beredning och anslår 5 mnkr" gives `referred`.
+- A proposal from the public is recognised by the names in `PUBLIC_PROPOSAL` (`classify.ts`). Under
+  a title that calls it something else, "godkänner svaret" gives `approved`. Check the local name for
+  each new place.
+- A referral whose reason goes on to a second decision is `not_stated` only when the verb is in
+  `ALSO_DECIDES` (`shapes.ts`); with another verb it is `referred`.
 - "antar planen med undantag av kapitel 3" gives `approved`.
 - Titles and meanings keep a name written in lower case, and titles keep a personal identity number.
   Check all titles by eye.

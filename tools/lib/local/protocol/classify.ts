@@ -8,6 +8,7 @@ import {
   BESIDE,
   FOR_THE_PROPOSAL,
   HANDLING,
+  LOOKS_INTO,
   MORE_THAN_NOTING,
   MOTION_POINTS,
   NOTING,
@@ -164,11 +165,16 @@ function sentenceOutcome(
 
 /** A motion or a proposal from the public, about which a yes to the board may be a no. */
 const PUBLIC_PROPOSAL =
-  /motion|medborgarförslag|medborgarinitiativ|invånarförslag|ungdomsförslag|e-förslag|initiativ/iu;
+  /motion|medborgarförslag|medborgarinitiativ|invånarförslag|ungdomsförslag|e-förslag|folkförslag|petition|förslag från (?:\p{L}+ )?(?:invånar|medborgar|allmänhet|ungdom)|initiativ/iu;
+
+/** "dock längst till …", which may name the decision that would end the delegation. */
+const DELEGATION_END =
+  /, dock längst till (?:dess att kommunfullmäktige beslutar om att revidera eller upphäva )?/u;
 
 /**
  * Whether a sentence of a decision is a known yes, or neutral. `undefined`: not known.
- * The object of a yes is held to the same words as the object of an approval.
+ * The whole of a yes is held to the same words as the object of an approval. An assignment to look
+ * into something is neutral: a yes to it alone is not a yes to the matter.
  */
 function affirmed(sentence: string): 'yes' | 'neutral' | undefined {
   if ([...NEUTRAL, ...BESIDE].some((shape) => shape.test(sentence))) return 'neutral';
@@ -176,7 +182,10 @@ function affirmed(sentence: string): 'yes' | 'neutral' | undefined {
     const match = shape.exec(sentence);
     if (!match) continue;
     const object = match.groups?.object ?? '';
-    return /^att(?!\p{L})/iu.test(object) || QUALIFIER.test(joined(object)) ? undefined : 'yes';
+    // Not doubtful: how long a delegation lasts.
+    const whole = joined(sentence).replace(DELEGATION_END, ' till ');
+    if (/^att(?!\p{L})/iu.test(object) || QUALIFIER.test(whole)) return undefined;
+    return LOOKS_INTO.test(whole) ? 'neutral' : 'yes';
   }
   return undefined;
 }

@@ -132,6 +132,74 @@ describe('a yes to the proposal of the board', () => {
     ).not.toBe('referred');
   });
 
+  it.each([
+    'Kommunfullmäktige beslutar att ansökan ska vara avslagen.',
+    'Kommunfullmäktige beslutar att frågan ska vara vilande tills vidare.',
+    'Kommunfullmäktige beslutar att taxan ska vara vilande.',
+    'Kommunfullmäktige beslutar att taxan ska gälla från 2027 men inte för skolor.',
+    'Kommunfullmäktige beslutar att stödet ska betalas ut till ingen.',
+    'Kommunstyrelsen får i uppdrag att utreda frågan vidare.',
+    'Kommunstyrelsen får i uppdrag att utreda frågan vidare och återkomma med ett nytt förslag.',
+    'Kommunstyrelsen får i uppdrag att utreda frågan.',
+    'Kommunfullmäktige uppdrar åt nämnden att se över taxan.',
+    'Kommunfullmäktige godkänner förslaget om vidare utredning.',
+  ])('is not read from: %s', (said) => {
+    expect(decided(said)).toBe('not_stated');
+  });
+
+  it('reads the known ways to say what something shall be', () => {
+    for (const said of [
+      'Kommunfullmäktige beslutar att antalet kommunalråd ska vara tre, med befattningar motsvarande heltid (40/40).',
+      'Kommunfullmäktige beslutar att organisationen ska gälla till och med den 31 oktober 2030.',
+      'Kommunfullmäktige beslutar att partistöd för 2027 ska betalas ut till partierna enligt följande: Exempelpartiet: 1 000 kronor',
+    ]) {
+      expect(decided(said)).toBe('approved');
+    }
+  });
+
+  it('is still a yes to a delegation that lasts until the council changes it', () => {
+    expect(
+      decided(
+        'Delegation enligt punkterna 1 och 2 ovan gäller tills vidare, dock längst till dess att kommunfullmäktige beslutar om att revidera eller upphäva Riktlinjer för omsorg.',
+      ),
+    ).toBe('approved');
+  });
+
+  it('is still a yes when an assignment to look into something is beside one', () => {
+    expect(decided(`${yes} Kommunstyrelsen får i uppdrag att utreda frågan.`)).toBe('approved');
+    expect(decided(`${yes} Kommunstyrelsen får i uppdrag att utreda frågan vidare.`)).toBe(
+      'not_stated',
+    );
+  });
+
+  it.each([
+    'E-petition om busskort',
+    'Petition om busskort',
+    'Folkförslag om busskort',
+    'Förslag från invånare om busskort',
+    'Förslag från en medborgare om busskort',
+  ])('is no yes under the title "%s"', (title) => {
+    expect(decided('Kommunfullmäktige godkänner svaret på förslaget.', chair, title)).toBe(
+      'not_stated',
+    );
+    expect(decided(yes, chair, title)).toBe('not_stated');
+  });
+
+  it.each([
+    'för vidare beredning och anslår 5 mnkr',
+    'för att nämnden ska räkna om och avsätter 5 mnkr',
+    'för att komplettera underlaget samt uppdrar åt nämnden att bygga',
+  ])('is no referral: återremitterar ärendet %s', (reason) => {
+    expect(outcome(`Beslut\nKommunfullmäktige återremitterar ärendet ${reason}.`)).toBe(
+      'not_stated',
+    );
+    expect(
+      outcome(
+        `Beslut\nÄrendet återremitteras med stöd av kommunallagens regler om minoritetsåterremiss och med motivering som anförs i reservationen ${reason}.`,
+      ),
+    ).toBe('not_stated');
+  });
+
   it('is never read for a motion or a citizen’s proposal', () => {
     expect(outcome(found(board), 'motion_answer', 'Motion om busskort')).toBe('not_stated');
     expect(outcome(found(board), 'decision', 'Medborgarförslag om busskort')).toBe('not_stated');
