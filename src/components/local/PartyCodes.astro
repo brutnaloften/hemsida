@@ -1,0 +1,36 @@
+---
+/**
+ * Chips for the parties of a place. A local party's code grows the chip; every chip's full name is
+ * its title and what a screen reader says.
+ */
+import { PartyChip } from '@/components/ui/party-chip';
+import type { LocalParty } from '@/lib/place-page';
+
+interface Props {
+  codes: readonly string[];
+  parties: readonly LocalParty[];
+  /** Governing codes; without it the chips carry no role. */
+  governing?: readonly string[] | undefined;
+}
+
+const { codes, parties, governing } = Astro.props;
+const names = new Map(parties.map((p) => [p.code, p.name]));
+---
+
+<span class="flex flex-wrap gap-1">
+  {
+    codes.map((code) => (
+      <span>
+        <PartyChip
+          party={code}
+          role={governing ? (governing.includes(code) ? 'government' : 'opposition') : undefined}
+          size="compact"
+          title={names.get(code) ?? code}
+          aria-hidden="true"
+          style={{ width: 'auto', minWidth: '30px', paddingInline: '2px' }}
+        />
+        <span class="sr-only">{names.get(code) ?? code}</span>
+      </span>
+    ))
+  }
+</span>

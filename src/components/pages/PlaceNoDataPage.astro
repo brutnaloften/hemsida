@@ -1,0 +1,41 @@
+---
+/**
+ * A place in a term we have nothing for (docs/design/level-tabs.md, section 1): it says so, and
+ * keeps the period picker and the place row, so that the visitor gets back.
+ */
+import PlaceBar from '@/components/PlaceBar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { placeName } from '@/lib/place-page';
+import { siteBase } from '@/lib/site-base';
+import { getDefaultTerm } from '@/lib/term-data';
+import type { Place } from '@/schema/place';
+
+interface Props {
+  place: Place;
+  term: string;
+}
+
+const { place, term } = Astro.props;
+const base = siteBase();
+const current = await getDefaultTerm();
+const years = (id: string) => id.replace('-', '–');
+const name = placeName(place);
+const title = `${name} ${years(term)}`;
+const text = `Vi har inga uppgifter om ${name} för mandatperioden ${years(term)}.`;
+---
+
+<Layout
+  title={`${title} – Brutna Löften`}
+  description={text}
+  period={{ kind: 'start', term }}
+  noindex
+>
+  <PlaceBar place={place} />
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">{name} <span class="whitespace-nowrap">{years(term)}</span></h1>
+    <p class="mt-3">{text}</p>
+    <p class="mt-2">
+      <a href={`${base}${place.level}/${place.slug}/`} class="underline underline-offset-2">Se {name} {years(current)}</a>
+    </p>
+  </div>
+</Layout>

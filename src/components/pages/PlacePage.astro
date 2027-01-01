@@ -1,0 +1,235 @@
+---
+/**
+ * A region's or kommun's overview (docs/design/level-tabs.md, section 4): the latest decisions and
+ * motions when there are any, who governs, and a link to the minutes. A section with nothing is left
+ * out. A marked place says why we have no decisions from it.
+ */
+import ExtLink from '@/components/decision/ExtLink.astro';
+import LocalDecisionRow from '@/components/local/LocalDecisionRow.astro';
+import LocalMotionRow from '@/components/local/LocalMotionRow.astro';
+import PlaceBar from '@/components/PlaceBar.astro';
+import SeatSplit from '@/components/SeatSplit.astro';
+import Layout from '@/layouts/Layout.astro';
+import {
+  accessNotice,
+  hasPlacePage,
+  latestDecisions,
+  latestMotions,
+  linkDomain,
+  placeDescription,
+  placeHeading,
+  placeName,
+  seatSplit,
+} from '@/lib/place-page';
+import type { PlaceData } from '@/lib/place-static-paths';
+import { siteBase } from '@/lib/site-base';
+import { getDefaultTerm } from '@/lib/term-data';
+import type { Place } from '@/schema/place';
+
+interface Props {
+  place: Place;
+  data: PlaceData;
+}
+
+const {
+  place,
+  data: { places, meetings, motionLists },
+} = Astro.props;
+const base = siteBase();
+const term = await getDefaultTerm();
+const decisions = latestDecisions(meetings, place, term);
+const motions = latestMotions(motionLists, meetings, place, term);
+const has = { decisions: decisions.length > 0, motions: motions.length > 0 };
+const hasData = has.decisions || has.motions;
+const notice = accessNotice(place);
+const record = place.terms[term];
+const split = record && seatSplit(place, record);
+const governing = record?.governing?.parties;
+
+const region = place.region
+  ? places.find((p) => p.level === 'region' && p.slug === place.region)
+  : undefined;
+const kommuner =
+  place.level === 'region'
+    ? places
+        .filter((p) => p.level === 'kommun' && p.region === place.slug)
+        .sort((a, b) => a.name.localeCompare(b.name, 'sv'))
+    : [];
+const sources = record
+  ? [
+      { label: 'Mandat', url: record.seatsSource.url },
+      ...(record.governing ? [{ label: 'Styre', url: record.governing.source.url }] : []),
+    ]
+  : [];
+const heading = placeHeading(place, has);
+---
+
+<Layout
+  title={`${heading} – Brutna Löften`}
+  description={placeDescription(place, has)}
+  period={{ kind: 'start', term }}
+  noindex={!hasData || notice !== undefined}
+>
+  <PlaceBar place={place} />
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">{heading}</h1>
+    {
+      notice && (
+        <div class="access-notice">
+          <h2>
+            {/* Text and a symbol say it too, never the red alone. */}
+            <span class="access-mark" aria-hidden="true">!</span>
+            {notice.heading}
+          </h2>
+          <p>{notice.text}</p>
+        </div>
+      )
+    }
+    {!notice && !hasData && <p class="mt-3">Vi har inte lagt in några beslut från {placeName(place)} ännu.</p>}
+    {
+      place.minutesUrl && (
+        <p class="mt-3">
+          <ExtLink href={place.minutesUrl}>Läs protokollen på {linkDomain(place.minutesUrl)}</ExtLink>
+        </p>
+      )
+    }
+    {
+      has.decisions && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Senaste besluten</h2>
+          <ul class="divide-y">
+            {decisions.map((d) => (
+              <LocalDecisionRow decision={d} parties={place.parties} governing={governing} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      has.motions && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Senaste motionerna</h2>
+          <ul class="divide-y">
+            {motions.map((m) => (
+              <LocalMotionRow motion={m} parties={place.parties} governing={governing} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      split && (
+        <section class="mt-8">
+          {hasData && <h2 class="mb-4 font-serif text-2xl font-bold">Så styrs {placeName(place)}</h2>}
+          <SeatSplit split={split} parties={place.parties} level={hasData ? 3 : 2} />
+        </section>
+      )
+    }
+    {
+      region && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Region</h2>
+          <p class="mt-2">
+            {hasPlacePage(region, term) ? (
+              <a href={`${base}region/${region.slug}/`} class="underline underline-offset-2">
+                {region.officialName}
+              </a>
+            ) : (
+              region.officialName
+            )}
+          </p>
+        </section>
+      )
+    }
+    {
+      kommuner.length > 0 && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Kommuner i regionen</h2>
+          <ul class="kommun-list">
+            {kommuner.map((k) => (
+              <li>
+                {hasPlacePage(k, term) ? (
+                  <a href={`${base}kommun/${k.slug}/`} class="underline underline-offset-2">
+                    {k.name}
+                  </a>
+                ) : (
+                  k.name
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      sources.length > 0 && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold">Källa</h2>
+          <dl class="source-grid">
+            {sources.map((s) => (
+              <div class="contents">
+                <dt class="text-muted-foreground">{s.label}</dt>
+                <dd>
+                  <ExtLink href={s.url}>{linkDomain(s.url)}</ExtLink>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+  </div>
+</Layout>
+
+<style>
+  .access-notice {
+    margin-top: 1.5rem;
+    max-width: 44rem;
+    border: 2px solid var(--verdict-broken-bar);
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  :global(.dark) .access-notice {
+    border-color: #f87171;
+  }
+  .access-notice h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .access-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 4px;
+    background: #b91c1c;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .kommun-list {
+    margin-top: 0.75rem;
+    columns: 2;
+    column-gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .kommun-list {
+      columns: 4;
+    }
+  }
+  .kommun-list li {
+    break-inside: avoid;
+    padding-block: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+  .source-grid {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.25rem 0.5rem;
+    margin-top: 0.75rem;
+  }
+</style>

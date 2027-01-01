@@ -1,0 +1,8 @@
+---
+import PlacePage from '@/components/pages/PlacePage.astro';
+import { overviewPaths } from '@/lib/place-static-paths';
+
+export const getStaticPaths = () => overviewPaths('region');
+---
+
+<PlacePage place={Astro.props.place} data={Astro.props.data} />

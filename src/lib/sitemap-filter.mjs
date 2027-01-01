@@ -17,14 +17,15 @@ export function publishedDefaultTerm(dataDir) {
 /**
  * Leaves out the redirect stubs, /budget/, the default term's start page (canonical is `/`) and
  * the submission status page /inskick/ (noindex; its URL can carry a reply link's secret).
- * An Analys page is also left out when it was built as noindex, which is what a stale one is.
+ * An Analys page is also left out when it was built as noindex, which is what a stale one is; so is a
+ * region or kommun page (no decisions yet, marked, or a term we have no data for).
  * @param {string} page absolute URL
  * @param {string | undefined} defaultTerm
  * @param {string} [outDir] the built site, complete by the time the sitemap is written
  */
 export function isSitemapPage(page, defaultTerm, outDir) {
   const { pathname } = new URL(page);
-  if (outDir && /^\/lofte\/[^/]+\/analys\/?$/.test(pathname)) {
+  if (outDir && /^\/(lofte\/[^/]+\/analys|(region|kommun)(\/[^/]+)+)\/?$/.test(pathname)) {
     const file = `${outDir}/${pathname.replace(/\/?$/, '/')}index.html`;
     if (existsSync(file) && readFileSync(file, 'utf8').includes('content="noindex"')) return false;
   }

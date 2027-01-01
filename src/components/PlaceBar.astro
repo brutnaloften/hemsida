@@ -1,0 +1,34 @@
+---
+/**
+ * The place row under the period bar, on every page of a region or kommun
+ * (docs/design/level-tabs.md, section 2). "Byt kommun" is a link to the picker.
+ */
+import { levelHref } from '@/lib/level';
+import { siteBase } from '@/lib/site-base';
+import type { Place } from '@/schema/place';
+
+interface Props {
+  place: Place;
+}
+
+const { place } = Astro.props;
+const base = siteBase();
+// Gotland is one council for both, so it has both pickers.
+const both = place.kommunCode !== undefined;
+const label = both ? 'Region och kommun' : place.level === 'region' ? 'Region' : 'Kommun';
+const pickers = both ? (['region', 'kommun'] as const) : [place.level];
+---
+
+<div class="place-row border-b bg-background">
+  <div class="container mx-auto flex flex-wrap items-center gap-x-4 px-4 md:px-6">
+    <span class="hidden text-xs font-medium uppercase tracking-wide text-muted-foreground sm:inline">{label}</span>
+    <a href={`${base}${place.level}/${place.slug}/`} class="inline-flex min-h-11 items-center font-semibold">{place.name}</a>
+    {
+      pickers.map((level) => (
+        <a href={levelHref(base, level)} class="inline-flex min-h-11 items-center text-sm underline underline-offset-2">
+          Byt {level}
+        </a>
+      ))
+    }
+  </div>
+</div>
