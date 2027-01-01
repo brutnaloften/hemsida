@@ -22,6 +22,11 @@ export interface MinutesProfile {
    * other capitalised word could be a person's, and the title is cut before it.
    */
   titleWords: readonly string[];
+  /**
+   * Names of districts, projects and organisations that titles alone may keep (`titleWords` also
+   * clears URLs). A word, or a whole name of several words where one of them could be a person's.
+   */
+  titleNames: readonly string[];
 }
 
 const DEFAULT: MinutesProfile = {
@@ -29,6 +34,7 @@ const DEFAULT: MinutesProfile = {
   voteLists: ['named'],
   parties: {},
   titleWords: [],
+  titleNames: [],
 };
 
 const PROFILES: Record<string, Partial<MinutesProfile>> = {
@@ -36,16 +42,38 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     diarienummer: /\bSTK-\d{4}-\d+\b/,
     parties: { Malmölistan: 'Mal', ML: 'Mal' },
     titleWords: ['Malmö', 'Malmöbor', 'Länsstyrelsen', 'Skåne'],
+    titleNames: [
+      ...['Hyllie', 'Jägersro', 'Malmöhus', 'MKB', 'NET', 'Residenset', 'Rådhus', 'Sydvatten'],
+      'Forum för demokrati',
+      'Fri från våld',
+      'Ramar för upplåning',
+      'Räddningstjänsten Syd',
+      'Sydsvenska Handelskammaren',
+    ],
   },
   'kommun/stockholm': {
     diarienummer: /\bKS \d{4}\/\d+\b/,
     voteLists: ['grouped'],
     titleWords: ['Stockholm'],
+    titleNames: [
+      ...['Bjursätragatan', 'Djursätra', 'Farsta', 'Färgarplan', 'Hammarbyhöjden', 'Hyppinge'],
+      ...['Högdalen', 'Liljeholmen', 'Lövholmen', 'Nykroppagatan', 'Risinge', 'Rågsved'],
+      ...['Stadshustornet', 'Storsthlm', 'Sätra', 'Södermalm', 'Tensta', 'Älvsjö', 'Årstafältet'],
+      'Folkhem Ceder AB',
+      'Högdalens Centrum Rangstaplan',
+      'Nytt vattenverk Lovö Södra',
+      'Stockholm Vatten',
+    ],
   },
   'region/vastmanland': {
     diarienummer: /\b[A-ZÅÄÖ]{2,4}\d{6}\b/,
     voteLists: ['grouped'],
     titleWords: ['Västmanland', 'Västerås'],
+    titleNames: [
+      ...['Folktandvården', 'Godsstråket', 'Malmkärra', 'Uppsala'],
+      'Mobilt Akutpsykiatriskt team',
+      'Västmanlands Teater',
+    ],
   },
   'region/halland': {
     diarienummer: /\bRS\d{6}\b/,

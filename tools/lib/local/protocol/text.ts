@@ -37,6 +37,9 @@ const isHeading = (line: string) => (SECTION_HEADINGS as readonly string[]).incl
 const HEADER_LINES = 15;
 const FOOTER_LINES = 6;
 
+const BEFORE_YEAR =
+  /(?:[-–]|(?<!\p{L})(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december))$/iu;
+
 /**
  * All pages as lines, without the headers and footers that at least half of the pages repeat.
  * `keep` protects lines that look alike with their digits blanked, such as case numbers.
@@ -56,8 +59,13 @@ export function documentLines(pages: readonly string[], keep: RegExp): string[] 
     }
   }
   const threshold = Math.max(3, Math.ceil(pages.length / 2));
+  let previous = '';
   return perPage.flat().flatMap(({ line, edge }) => {
     const text = squash(line);
+    // A year that a title or a sentence wrapped onto its own line is not a page number.
+    const wrappedYear = /^20\d\d[,.]?$/.test(text) && BEFORE_YEAR.test(previous);
+    if (text) previous = text;
+    if (wrappedYear) return [line];
     const content = !edge || !text || isHeading(text) || /^(§|•|Voteringslista)/.test(text);
     return content || keep.test(text) || (seen.get(shape(line)) ?? 0) < threshold ? [line] : [];
   });
