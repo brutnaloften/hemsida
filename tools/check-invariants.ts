@@ -1,6 +1,6 @@
 /**
- * Report-only invariant checks over every promise of every term (hemsida-vr32) and the committed
- * decision files (hemsida-5l60.7).
+ * Report-only invariant checks over every promise of every term (hemsida-vr32), the committed
+ * decision files (hemsida-5l60.7) and the local data (hemsida-iemu.10).
  *   node --experimental-strip-types tools/check-invariants.ts [--today YYYY-MM-DD] [--out report.md]
  *     [--json report.json] [--limit N] [--root <dir>] [--out-dir <tools/out>] [--write-judged-none]
  *
@@ -20,12 +20,22 @@ import {
   runRules,
   type DecisionData,
   type InvariantInput,
+  type LocalPlace,
   type MatchingData,
 } from './lib/invariants.ts';
 import { manifestoYear, RECORD_FILE } from './lib/match/record.ts';
 import { withdrawnPropsSchema } from './lib/withdrawn-props.ts';
 import { loadJson, writeJsonAtomic } from './lib/json.ts';
-import { decisionSchema, motionSchema, promiseSchema } from './lib/schema.ts';
+import {
+  decisionSchema,
+  localMeetingSchema,
+  localMotionsSchema,
+  motionSchema,
+  PLACE_LEVELS,
+  placeFileName,
+  placeSchema,
+  promiseSchema,
+} from './lib/schema.ts';
 import {
   applySfsPropCorrections,
   sfsPropCorrectionsSchema,
@@ -136,6 +146,34 @@ const motionsOf = (term: string) => {
     .map((f) => motionSchema.parse(loadJson(resolve(dir, f))));
 };
 
+/** The places with local data in the term, or undefined when it has none. */
+const localOf = (term: string): LocalPlace[] | undefined => {
+  const places = PLACE_LEVELS.flatMap((level) => {
+    const levelDir = resolve(root, 'src/data', term, 'local', level);
+    if (!existsSync(levelDir)) return [];
+    return readdirSync(levelDir)
+      .sort()
+      .map((slug): LocalPlace => {
+        const name = `${placeFileName({ level, slug })}.json`;
+        const place = placeSchema.parse(loadJson(resolve(root, 'src/data/places', name)));
+        const meetingDir = resolve(levelDir, slug, 'meetings');
+        const meetings = existsSync(meetingDir)
+          ? readdirSync(meetingDir)
+              .filter((f) => f.endsWith('.json'))
+              .sort()
+              .map((f) => localMeetingSchema.parse(loadJson(resolve(meetingDir, f))))
+          : [];
+        const motions = resolve(levelDir, slug, 'motions.json');
+        return {
+          place,
+          meetings,
+          ...(existsSync(motions) && { motions: localMotionsSchema.parse(loadJson(motions)) }),
+        };
+      });
+  });
+  return places.length > 0 ? places : undefined;
+};
+
 const inputs: InvariantInput[] = terms.map((term) => {
   const promises = byTerm.get(term)!;
 
@@ -166,6 +204,7 @@ const inputs: InvariantInput[] = terms.map((term) => {
     matching,
     decisions,
     motions: motionsOf(term),
+    local: localOf(term),
     ...(store && {
       sfs: { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
     }),

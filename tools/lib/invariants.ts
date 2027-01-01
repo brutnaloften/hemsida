@@ -6,8 +6,17 @@
  *
  * Pure logic; tools/check-invariants.ts loads the files and prints the report.
  */
-import { isRiksdagEvidence } from './schema.ts';
-import type { Decision, Motion, PromiseRecord } from './schema.ts';
+import { isRiksdagEvidence, meetingFileName } from './schema.ts';
+import type {
+  Decision,
+  LocalItem,
+  LocalMeeting,
+  LocalMotions,
+  Motion,
+  Place,
+  PromiseRecord,
+} from './schema.ts';
+import { daysBetween, daysOutsideSummer } from './freshness-check.ts';
 import { decisionState, lawIndex } from '../../src/lib/decision-state.ts';
 import { termOfRm } from './decisions.ts';
 import { betRef } from './fill-votes.ts';
@@ -30,7 +39,9 @@ export interface Finding {
   term: string;
   /**
    * What the finding is about: a promise id (several for a pair rule); for the decision rules a
-   * betänkande's dok_id, an sfs evidence key or `<decision id>#<point>`.
+   * betänkande's dok_id, an sfs evidence key or `<decision id>#<point>`; for the local rules a
+   * place (`<level>/<slug>`), a meeting (`<place>/<date>`), a vote (`<meeting>#<§>:<n>`) or a
+   * motion (`<place>#<diarienummer>`).
    */
   ids: string[];
   /** Stable key for `tools/invariant-exceptions.json`: `<rule>:<ids joined by +>`. */
@@ -57,6 +68,14 @@ export interface InvariantInput {
   decisions?: DecisionData;
   /** The term's committed motion files. */
   motions?: readonly Motion[];
+  /** The places with committed council meetings or motion lists in the term. */
+  local?: readonly LocalPlace[];
+}
+
+export interface LocalPlace {
+  place: Place;
+  meetings: readonly LocalMeeting[];
+  motions?: LocalMotions;
 }
 
 export interface DecisionData {
@@ -98,7 +117,13 @@ export type RuleId =
   | 'decision-vote-missing'
   | 'decision-votes-disagree'
   | 'decision-repeal-unsupported'
-  | 'motion-yrkanden-unmatched';
+  | 'motion-yrkanden-unmatched'
+  | 'local-votes-over-seats'
+  | 'local-votes-over-council'
+  | 'local-meeting-unread'
+  | 'local-protocol-late'
+  | 'local-place-quiet'
+  | 'local-motion-still-open';
 
 type Draft = Pick<Finding, 'ids' | 'reason' | 'pairs'>;
 
@@ -573,6 +598,171 @@ function motionYrkandenUnmatched({ term, motions }: InvariantInput): RuleResult 
   return found('motion-yrkanden-unmatched', term, drafts);
 }
 
+const NO_LOCAL = 'no local data';
+
+const placeId = (p: Place) => `${p.level}/${p.slug}`;
+const meetingId = (p: Place, m: LocalMeeting) => `${placeId(p)}/${meetingFileName(m)}`;
+
+/** A local rule: `run` gives the findings of one place. */
+const localRule =
+  (rule: RuleId, run: (local: LocalPlace, input: InvariantInput) => Draft[]) =>
+  (input: InvariantInput): RuleResult => {
+    if (!input.local) return { findings: [], skipped: NO_LOCAL };
+    return found(
+      rule,
+      input.term,
+      input.local.flatMap((l) => run(l, input)),
+    );
+  };
+
+/** Every vote of a place with its id. */
+const votesOf = ({ place, meetings }: LocalPlace) =>
+  meetings.flatMap((m) =>
+    m.items.flatMap((item) =>
+      item.votes.map((vote, i) => ({
+        id: `${meetingId(place, m)}#${item.paragraph}:${i + 1}`,
+        vote,
+      })),
+    ),
+  );
+
+const rowSum = (row: readonly (number | null)[]) => row.reduce<number>((a, b) => a + (b ?? 0), 0);
+
+/** Places whose record has no seats for the term: their votes cannot be checked. */
+const unseated = ({ term, local }: InvariantInput) =>
+  (local ?? []).filter((l) => !l.place.terms[term]).map((l) => placeId(l.place));
+
+const withSeats =
+  (run: (input: InvariantInput) => RuleResult) =>
+  (input: InvariantInput): RuleResult => {
+    const result = run(input);
+    const missing = unseated(input);
+    return missing.length > 0
+      ? { ...result, skipped: `no seats for ${missing.join(', ')}` }
+      : result;
+  };
+
+/** A party cannot cast more votes than it has seats: a substitute takes a seat, adds none. */
+const localVotesOverSeats = withSeats(
+  localRule('local-votes-over-seats', (l, { term }) => {
+    const seats = l.place.terms[term]?.seats;
+    if (!seats) return [];
+    return votesOf(l).flatMap(({ id, vote }) => {
+      if (vote.detail !== 'per_party') return [];
+      const over = Object.entries(vote.parties)
+        .filter(([code, row]) => rowSum(row) > (seats[code] ?? 0))
+        .map(([code, row]) => `${code} ${rowSum(row)} of ${seats[code] ?? 0} seats`);
+      return over.length > 0 ? [{ ids: [id], reason: listed(over) }] : [];
+    });
+  }),
+);
+
+const localVotesOverCouncil = withSeats(
+  localRule('local-votes-over-council', (l, { term }) => {
+    const size = l.place.terms[term]?.councilSize;
+    if (size === undefined) return [];
+    return votesOf(l).flatMap(({ id, vote }) => {
+      const total = rowSum(vote.totals);
+      return total > size
+        ? [{ ids: [id], reason: `totals add up to ${total}, the council has ${size}` }]
+        : [];
+    });
+  }),
+);
+
+/**
+ * Fewer decisions and motion answers than this say nothing about a meeting: a short meeting with
+ * one unread item is not a sign that its minutes are read badly.
+ */
+export const UNREAD_MIN_ITEMS = 3;
+/** The items whose outcome the reading is judged by (docs/local-ingest.md, "Adding a place"). */
+const decided = (i: LocalItem) => i.kind === 'decision' || i.kind === 'motion_answer';
+
+const localMeetingUnread = localRule('local-meeting-unread', ({ place, meetings }) =>
+  meetings.flatMap((m) => {
+    const ids = [meetingId(place, m)];
+    if (m.documents.length > 0 && m.items.length === 0) {
+      return [{ ids, reason: 'the minutes gave no items' }];
+    }
+    const items = m.items.filter(decided);
+    const unread = items.filter((i) => i.outcome === 'not_stated').length;
+    return items.length >= UNREAD_MIN_ITEMS && unread * 2 > items.length
+      ? [
+          {
+            ids,
+            reason: `${unread} of ${items.length} decisions and motion answers are not_stated`,
+          },
+        ]
+      : [];
+  }),
+);
+
+export const PROTOCOL_LATE_DAYS = 45;
+
+const localProtocolLate = localRule('local-protocol-late', ({ place, meetings }, { today }) =>
+  meetings
+    .filter((m) => m.documents.length === 0 && daysBetween(m.date, today) > PROTOCOL_LATE_DAYS)
+    .map((m) => ({
+      ids: [meetingId(place, m)],
+      reason: `held ${m.date}, no protocol after ${PROTOCOL_LATE_DAYS} days`,
+    })),
+);
+
+export const QUIET_DAYS = 90;
+
+const localPlaceQuiet = localRule('local-place-quiet', ({ place, meetings }, { term, today }) => {
+  // Councils take office on 15 October, so a term's last day is 14 October of its end year.
+  if (today > `${term.slice(5)}-10-14`) return [];
+  const last = meetings
+    .map((m) => m.date)
+    .sort()
+    .at(-1);
+  if (!last) return [];
+  const days = daysOutsideSummer(last, today);
+  return days > QUIET_DAYS
+    ? [
+        {
+          ids: [placeId(place)],
+          reason: `newest meeting ${last}, ${days} days ago not counting June to August`,
+        },
+      ]
+    : [];
+});
+
+/** Outcomes that leave a motion open (referred back, tabled) or say nothing. */
+const UNSETTLED: ReadonlySet<LocalItem['outcome']> = new Set(['referred', 'tabled', 'not_stated']);
+const caseNumber = (s: string) => s.replace(/\s+/g, '').toUpperCase();
+
+const localMotionStillOpen = localRule(
+  'local-motion-still-open',
+  ({ place, meetings, motions }) => {
+    if (!motions) return [];
+    const answers = new Map<string, string>();
+    for (const m of [...meetings].sort((a, b) => a.date.localeCompare(b.date))) {
+      for (const item of m.items) {
+        if (item.kind !== 'motion_answer' || UNSETTLED.has(item.outcome)) continue;
+        if (!item.diarienummer) continue;
+        answers.set(
+          caseNumber(item.diarienummer),
+          `${meetingFileName(m)} § ${item.paragraph} (${item.outcome})`,
+        );
+      }
+    }
+    return motions.motions.flatMap((motion) => {
+      if (motion.status !== 'open' || !motion.diarienummer) return [];
+      const answer = answers.get(caseNumber(motion.diarienummer));
+      return answer
+        ? [
+            {
+              ids: [`${placeId(place)}#${motion.diarienummer}`],
+              reason: `listed as open, answered ${answer}`,
+            },
+          ]
+        : [];
+    });
+  },
+);
+
 export const RULES: readonly Rule[] = [
   {
     id: 'stuck-in-progress',
@@ -626,6 +816,32 @@ export const RULES: readonly Rule[] = [
     id: 'motion-yrkanden-unmatched',
     title: 'Fewer motion yrkanden matched to a point than usual',
     run: motionYrkandenUnmatched,
+  },
+  {
+    id: 'local-votes-over-seats',
+    title: 'A party with more council votes than seats',
+    run: localVotesOverSeats,
+  },
+  {
+    id: 'local-votes-over-council',
+    title: 'More council votes than the council has members',
+    run: localVotesOverCouncil,
+  },
+  {
+    id: 'local-meeting-unread',
+    title: 'A council meeting mostly not read',
+    run: localMeetingUnread,
+  },
+  {
+    id: 'local-protocol-late',
+    title: 'A council meeting without a protocol',
+    run: localProtocolLate,
+  },
+  { id: 'local-place-quiet', title: 'A place with no new meeting', run: localPlaceQuiet },
+  {
+    id: 'local-motion-still-open',
+    title: 'A motion listed as open but answered in a meeting',
+    run: localMotionStillOpen,
   },
 ];
 
