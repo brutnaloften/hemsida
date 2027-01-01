@@ -7,19 +7,21 @@ import { PartyChip } from '@/components/ui/party-chip';
 import VerdictBar from '@/components/VerdictBar.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { buildRecentChanges } from '@/lib/recent-changes';
-import { outcomeBreakdownText } from '@/lib/party-stats';
 import { organizationLd, pageUrl } from '@/lib/seo';
 import { getTerms } from '@/lib/term-data';
 import { partyName } from '@/lib/promise-labels';
 import { defaultTerm, isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 import { roleChangeSentences, roleHistoryText } from '@/lib/role-changes';
 import {
-  agreementSplitText,
+  agreementRows,
   buildStartModel,
   electionYear,
   formatDate,
   latestDecisions,
+  type PartyCardData,
   previousEndedTerm,
+  verdictRows,
+  type CountRow,
 } from '@/lib/start-page';
 import { AiTag } from '@/components/ui/ai-tag';
 import { DecisionRow } from '@/components/DecisionRow';
@@ -57,6 +59,31 @@ const latestTerm = defaultTerm(terms);
 // Mid-term role changes; the role groups and cards show each party's role at the start of the term.
 const roleChanges = roleChangeSentences(termRecord);
 // `/` shows the default term, so that term's own start page points its canonical URL there.
+const raisedLabel = ended ? 'Kom upp i riksdagsarbetet' : 'Uppe i riksdagsarbetet';
+// A party card's label/figure grids: its promises by verdict, then one block per agreement.
+const countGrid = 'grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm';
+const verdictGrid = (c: PartyCardData): CountRow[] => [
+  { label: 'Vallöften', n: c.promises },
+  ...verdictRows(c.verdicts, ended),
+];
+const agreementBlocks = (c: PartyCardData) =>
+  model.agreements.flatMap((a) => {
+    const points = c.agreementPoints.find((s) => s.agreement.id === a.id && s.points > 0);
+    const split = c.agreementSplits.find((s) => s.agreement.id === a.id && s.total > 0);
+    if (!points && !split) return [];
+    return [
+      {
+        name: a.name,
+        points: points
+          ? [
+              { label: 'Punkter', n: points.points },
+              { label: raisedLabel, n: points.raised },
+            ]
+          : [],
+        split: split ? agreementRows(split.counts) : [],
+      },
+    ];
+  });
 const canonical = !home && term === latestTerm ? pageUrl('', Astro.site!) : undefined;
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
@@ -311,33 +338,57 @@ const keyList = [
           <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {g.cards.map((c) => (
               <li class="rounded border">
-                <a href={path('party', c.party)} class="rounded flex min-h-11 flex-col gap-3 p-4 outline-offset-2 hover:bg-muted focus-visible:outline focus-visible:outline-2">
-                  <span class="flex items-center gap-3">
+                <a href={path('party', c.party)} class="rounded flex h-full min-h-11 flex-col gap-4 p-4 outline-offset-2 hover:bg-muted focus-visible:outline focus-visible:outline-2">
+                  <div class="flex flex-col items-start gap-2">
                     <PartyChip party={c.party} role={c.role} size="card" decorative />
                     <span class="font-semibold">{partyName(c.party)}</span>
-                  </span>
-                  {roleHistoryText(termRecord, c.party) && (
-                    <span class="text-sm text-muted-foreground">{roleHistoryText(termRecord, c.party)}</span>
+                    {roleHistoryText(termRecord, c.party) && (
+                      <span class="text-sm text-muted-foreground">{roleHistoryText(termRecord, c.party)}</span>
+                    )}
+                  </div>
+                  {c.promises > 0 ? (
+                    <>
+                      <VerdictBar counts={c.verdicts} total={c.promises} decorative />
+                      <dl class={countGrid}>
+                        {verdictGrid(c).map((r) => (
+                          <>
+                            <dt class="text-muted-foreground">{r.label}</dt>
+                            <dd class="text-right font-semibold tabular-nums">{num(r.n)}</dd>
+                          </>
+                        ))}
+                      </dl>
+                    </>
+                  ) : (
+                    <span class="text-sm text-muted-foreground">Inga vallöften insamlade ännu</span>
                   )}
-                  <span class="text-sm text-muted-foreground">
-                    {c.promises > 0 ? `${num(c.promises)} ${c.promises === 1 ? 'vallöfte' : 'vallöften'}: ${outcomeBreakdownText(c.verdicts)}` : 'Inga vallöften insamlade ännu'}
-                  </span>
-                  {c.promises > 0 && <VerdictBar counts={c.verdicts} total={c.promises} decorative />}
-                  {c.agreementPoints
-                    .filter((s) => s.points > 0)
-                    .map((s) => (
-                      <span class="text-sm text-muted-foreground">
-                        {s.agreement.name}: {num(s.points)} {s.points === 1 ? 'punkt' : 'punkter'}, {num(s.raised)} {ended ? 'kom upp' : 'uppe'} i riksdagsarbetet
-                      </span>
-                    ))}
-                  {c.agreementSplits
-                    .filter((s) => s.total > 0)
-                    .map((s) => (
-                      <span class="flex flex-wrap items-center gap-2 text-sm">
-                        <span class="agreement-badge h-7 px-2.5">{s.agreement.name}</span>
-                        <span>{agreementSplitText(s.counts)}</span>
-                      </span>
-                    ))}
+                  {agreementBlocks(c).map((block) => (
+                    <div class="flex flex-col gap-2">
+                      <span class="text-sm font-semibold">{block.name}</span>
+                      {block.points.length > 0 && (
+                        <dl class={countGrid}>
+                          {block.points.map((r) => (
+                            <>
+                              <dt class="text-muted-foreground">{r.label}</dt>
+                              <dd class="text-right font-semibold tabular-nums">{num(r.n)}</dd>
+                            </>
+                          ))}
+                        </dl>
+                      )}
+                      {block.split.length > 0 && (
+                        <>
+                          <span class="text-sm">Vallöftena jämfört med överenskommelsen</span>
+                          <dl class={countGrid}>
+                            {block.split.map((r) => (
+                              <>
+                                <dt class="text-muted-foreground">{r.label}</dt>
+                                <dd class="text-right font-semibold tabular-nums">{num(r.n)}</dd>
+                              </>
+                            ))}
+                          </dl>
+                        </>
+                      )}
+                    </div>
+                  ))}
                 </a>
               </li>
             ))}
