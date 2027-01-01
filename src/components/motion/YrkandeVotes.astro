@@ -30,7 +30,7 @@ const blocks = votes.flatMap((v) => {
   const label = several && (v.motion || !v.point.vote) ? `punkt ${v.point.punkt}` : undefined;
   const notes = [
     v.ref.part && text.PART_NOTE,
-    v.motion && count > 1 && 'en gemensam omröstning',
+    v.motion && count > 1 && 'omröstningen gäller alla yrkandena gemensamt',
     !v.motion && text.lostPointNote(v, answer, count),
   ].filter((n): n is string => !!n);
   return [{ motion: !!v.motion, tally, said, label, notes }];

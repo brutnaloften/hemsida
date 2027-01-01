@@ -156,7 +156,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
               <h2 class="text-lg font-semibold">{ended ? 'Vallöften och utfall' : 'Vallöften och bedömningar'}</h2>
               <div class="mt-3">
                 {model.manifesto.length > 0 ? (
-                  <VerdictCounts promises={model.manifesto.map((p) => ({ verdict: { value: p.verdict.value } }))} />
+                  <VerdictCounts promises={model.manifesto} ended={ended} />
                 ) : (
                   <p class="text-sm text-muted-foreground">Vi har inte samlat in några vallöften för {term} ännu.</p>
                 )}
@@ -214,6 +214,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
             <PartyList
               client:load
               encodedRows={encodePartyRows(rows)}
+              ended={ended}
               base={base}
               areas={areas}
               agreement={agreement && { shortTitle: agreement.source.shortTitle, title: agreement.source.title }}

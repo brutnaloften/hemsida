@@ -5,12 +5,14 @@ import type { VERDICTS } from '@/schema/promise';
 interface Props {
   counts: Record<(typeof VERDICTS)[number], number>;
   total: number;
+  /** The counts belong to an ended term (see `verdictLabel`); only read without `decorative`. */
+  ended?: boolean;
   /** Tailwind classes for the bar track (height, margin). */
   class?: string;
   /** Hide from assistive tech when the same numbers are in the text beside the bar. */
   decorative?: boolean;
 }
-const { counts, total, class: cls = 'h-2.5', decorative = false } = Astro.props;
+const { counts, total, class: cls = 'h-2.5', decorative = false, ended = false } = Astro.props;
 const segments = verdictBarSegments(counts);
 const pct = (n: number) => `${(n / total) * 100}%`;
 // Only a still-unjudged share (or one with no evidence found) is hatched; a finished term has a plain, fully coloured bar.
@@ -21,7 +23,7 @@ const hatch =
 <div
   class:list={['flex w-full overflow-hidden rounded border bg-muted', cls]}
   role={decorative ? undefined : 'img'}
-  aria-label={decorative ? undefined : verdictAriaLabel(total, counts)}
+  aria-label={decorative ? undefined : verdictAriaLabel(total, counts, ended)}
   aria-hidden={decorative ? 'true' : undefined}
 >
   {

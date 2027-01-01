@@ -12,7 +12,7 @@ import { outcomeBreakdownText } from '@/lib/party-stats';
 import { partyName } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
 import { termOfFilePath, termPagePath } from '@/lib/terms';
-import { VERDICT_LABELS } from '@/schema/promise';
+import { verdictLabel } from '@/schema/promise';
 
 interface Props {
   term: string;
@@ -86,7 +86,7 @@ const lead = model.ended
                             .map((r) => (
                               <>
                                 <div class="flex justify-between gap-3 border-t py-1">
-                                  <dt>{VERDICT_LABELS[r.verdict]}</dt>
+                                  <dt>{verdictLabel(r.verdict, p.ended)}</dt>
                                   <dd class="font-semibold tabular-nums">{num(r.n)}</dd>
                                 </div>
                                 {r.sub && (
@@ -95,6 +95,12 @@ const lead = model.ended
                                       <dt>med dokument</dt>
                                       <dd class="tabular-nums">{num(p.expired.withDocuments)}</dd>
                                     </div>
+                                    {p.expired.onlyAgainst > 0 && (
+                                      <div class="flex justify-between gap-3 pl-4 text-muted-foreground">
+                                        <dt>bara dokument som motverkar</dt>
+                                        <dd class="tabular-nums">{num(p.expired.onlyAgainst)}</dd>
+                                      </div>
+                                    )}
                                     <div class="flex justify-between gap-3 pb-1 pl-4 text-muted-foreground">
                                       <dt>utan dokument</dt>
                                       <dd class="tabular-nums">{num(p.expired.withoutDocuments)}</dd>
@@ -129,7 +135,7 @@ const lead = model.ended
                       {a.name} · {num(a.points)} punkter
                     </a>
                     <VerdictBar counts={a.counts} total={a.points} decorative />
-                    <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts)}</p>
+                    <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts, model.ended)}</p>
                   </li>
                 ))}
               </ul>

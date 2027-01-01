@@ -133,7 +133,7 @@ describe('buildStartModel', () => {
       promise('valmanifest-2022-m', ['M'], 'expired', [{ kind: 'prop', designation: '1' }]),
       promise('valmanifest-2022-m', ['M'], 'expired'),
     ]);
-    expect(m.keyNumbers.expired).toEqual({ withDocuments: 1, withoutDocuments: 1 });
+    expect(m.keyNumbers.expired).toEqual({ withDocuments: 1, onlyAgainst: 0, withoutDocuments: 1 });
   });
 
   it('finds the previous finished term with promises', () => {

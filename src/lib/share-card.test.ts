@@ -23,6 +23,7 @@ const card: ShareCard = {
   verdict: 'fulfilled',
   ai: true,
   term: '2022-2026',
+  ended: false,
 };
 
 describe('share cards', () => {

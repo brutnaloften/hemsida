@@ -5,7 +5,7 @@
 import { partyName } from './promise-labels';
 import { PUBLISHER } from './publisher';
 import { REPO_URL } from './repo';
-import { VERDICT_LABELS, type VERDICTS } from '../schema/promise';
+import { VERDICT_LABELS, verdictLabel, type VERDICTS } from '../schema/promise';
 
 export const SITE_NAME = 'Brutna Löften';
 const MAX_TITLE = 65;
@@ -71,13 +71,15 @@ export function promiseDescription(p: {
   term: string | undefined;
   description: string;
   verdict: Verdict;
+  /** The term has ended (see `verdictLabel`). */
+  ended: boolean;
   ai: boolean;
 }): string {
   const who = `${listParties(p.parties)} lovade${p.term ? ` ${p.term}` : ''}`;
   const marker = p.ai ? ' AI-bedömning.' : '';
   // One character is held back for the period added to a text that lacks one.
   const body = truncate(
-    `${VERDICT_LABELS[p.verdict]}. ${who}: ${p.description}`,
+    `${verdictLabel(p.verdict, p.ended)}. ${who}: ${p.description}`,
     MAX_DESCRIPTION - marker.length - 1,
   );
   return `${body}${/[.!?…]$/.test(body) ? '' : '.'}${marker}`;

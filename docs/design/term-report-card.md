@@ -445,7 +445,7 @@ Each item is one bead. 1 to 4 are the feature; the rest are follow-ups.
 5. **Use `isTermEnded` for the "utfall" wording** on Start, Partier and Party. Files: the three page components, `src/lib/start-page.ts`, `src/lib/partier-table.ts` and their tests.
 6. **Party page list reads filters from the URL** (`bedomning`, `omrade`), reusing the parsing in `src/lib/lofter-filter.ts`; then turn the report card counts and area names into links. Files: `src/components/PartyList.tsx`, `src/lib/party-page.ts` (+ test), `OutcomeTable.astro`, `AreaRows.astro`.
 7. **Sitemap and canonical for the new routes.** Coordinate with `hemsida-9ugw.1`. Files: whatever `.1` introduces.
-8. **CSV endpoint.** Files: `src/pages/[term]/facit.csv.ts`, `src/lib/facit.ts` (+ test). Columns: term, party, role, total, one per verdict, expired_with_documents, expired_without_documents, data_date.
+8. **CSV endpoint.** Files: `src/pages/[term]/facit.csv.ts`, `src/lib/facit.ts` (+ test). Columns: term, party, role, total, one per verdict, expired_with_documents, expired_without_documents, data_date, expired_contrary_documents_only.
 9. **Share image per party and term**, after `hemsida-9ugw.7` has chosen the build-time image approach. Files: decided by `.7`.
 10. **Method page section "Facit"** that defines the groups and the expired split, so the report card can link to a stable anchor. Coordinate with `hemsida-9ugw.3`. File: `src/pages/om-metoden.astro`.
 

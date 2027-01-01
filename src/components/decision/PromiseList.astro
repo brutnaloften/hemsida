@@ -6,6 +6,8 @@ import { VoteBadge } from '@/components/ui/vote-badge';
 import { ownVotes, type PartyRef, type TouchedPromise } from '@/lib/decision-page';
 import { partyName } from '@/lib/promise-labels';
 import { siteBase } from '@/lib/site-base';
+import { getTerms } from '@/lib/term-data';
+import { isTermEnded } from '@/lib/terms';
 import { promisePath } from '@/lib/timeline';
 import type { DecisionVote } from '@/schema/decision';
 
@@ -18,6 +20,7 @@ interface Props {
 }
 const { title, promises, parties, vote, against = false } = Astro.props;
 const base = siteBase();
+const terms = await getTerms();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 
 ---
@@ -56,7 +59,7 @@ const roles = new Map(parties.map((p) => [p.party, p.role]));
                 ))}
               </span>
             ))}
-          <VerdictBadge verdict={promise.verdict.value} />
+          <VerdictBadge verdict={promise.verdict.value} ended={isTermEnded({ id: promise.term }, terms)} />
         </li>
       );
     })

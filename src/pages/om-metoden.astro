@@ -40,7 +40,7 @@ const years = (id: string) => id.replace("-", "–");
 // The report card's groups as an ended term shows them, with every verdict present.
 const facitGroups = outcomeGroups(
   Object.fromEntries(VERDICTS.map((v) => [v, 1])) as Record<(typeof VERDICTS)[number], number>,
-  { withDocuments: 1, withoutDocuments: 1 },
+  { withDocuments: 1, onlyAgainst: 1, withoutDocuments: 1 },
   true,
 );
 const expiredRow = facitGroups.flatMap((g) => g.rows).find((r) => r.verdict === "expired");
@@ -318,11 +318,12 @@ const stages = [
       </dl>
       <h3 class="text-lg font-medium pt-2">Löpt ut, med och utan dokument</h3>
       <p>
-        Löften som har löpt ut delar vi upp i två delar. I den första finns löften där minst ett
+        Löften som har löpt ut delar vi upp i tre delar. I den första finns löften där minst ett
         riksdagsdokument som talar för löftet är kopplat, till exempel en utredning, en proposition eller
-        ett betänkande, men där det inte finns någon beslutad lag. I den andra finns löften utan kopplade
+        ett betänkande, men där det inte finns någon beslutad lag. I den andra finns löften där de
+        kopplade riksdagsdokumenten bara motverkar löftet. I den tredje finns löften utan kopplade
         riksdagsdokument. Vi räknar inte överenskommelser, budgetuppgifter eller statistik som dokument
-        här, och inte heller ett dokument som talar emot löftet.
+        här.
       </p>
       {expiredRow?.subNote && <p>{expiredRow.subNote}</p>}
       <p>

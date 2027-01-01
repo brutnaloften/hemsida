@@ -109,7 +109,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                       <p class="mt-1.5 text-sm text-muted-foreground">
                         {row.promiseCount === 0
                           ? 'Inga löften insamlade'
-                          : partyStatusText(row)}
+                          : partyStatusText(row, ended)}
                       </p>
                     </td>
                     {row.agreements.map((cell, i) => (

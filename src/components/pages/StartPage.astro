@@ -275,6 +275,9 @@ const keyList = [
           </p>
           <ul class="mt-1 list-disc pl-5">
             <li>För {num(k.expired.withDocuments)} finns riksdagsdokument som talar för löftet, men ingen beslutad lag.</li>
+            {k.expired.onlyAgainst > 0 && (
+              <li>För {num(k.expired.onlyAgainst)} finns bara riksdagsdokument som motverkar löftet.</li>
+            )}
             <li>För {num(k.expired.withoutDocuments)} finns inga kopplade riksdagsdokument.</li>
           </ul>
           {k.expired.withoutDocuments > 0 && (

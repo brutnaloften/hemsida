@@ -8,13 +8,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import satori, { type Font } from 'satori';
 import sharp from 'sharp';
-import {
-  VERDICT_LABELS,
-  verdictLabel,
-  type VERDICTS,
-  type PARTIES,
-  type ROLES,
-} from '@/schema/promise';
+import { verdictLabel, type VERDICTS, type PARTIES, type ROLES } from '@/schema/promise';
 import { partyName } from '@/lib/promise-labels';
 
 export const CARD_WIDTH = 1200;
@@ -32,6 +26,8 @@ export interface ShareCard {
   /** True when a model set the verdict; the card then says so, like the AI tag on the page. */
   ai: boolean;
   term?: string | undefined;
+  /** The promise's term has ended (see `verdictLabel`). */
+  ended: boolean;
 }
 
 export interface BadgeColors {
@@ -166,7 +162,7 @@ export function cardTree(card: ShareCard, css: string): Node {
     box({ justifyContent: 'space-between', alignItems: 'center' }, [
       box({ alignItems: 'center', gap: 20 }, [
         box({ fontSize: 26, fontWeight: 600 }, 'Vår bedömning'),
-        verdictPill(css, card.verdict, VERDICT_LABELS[card.verdict], 36),
+        verdictPill(css, card.verdict, verdictLabel(card.verdict, card.ended), 36),
       ]),
       card.ai ? box({ fontSize: 22, color: SOFT }, 'Bedömd av en AI-modell') : box({}),
     ]),

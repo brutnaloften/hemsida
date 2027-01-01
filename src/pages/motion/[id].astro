@@ -19,7 +19,7 @@ import { roleHistoryText } from '@/lib/role-changes';
 import { breadcrumbLd, SITE_NAME, truncate } from '@/lib/seo';
 import { siteBase } from '@/lib/site-base';
 import { getTerms } from '@/lib/term-data';
-import { partyRole, ROLE_LABELS, termPagePath } from '@/lib/terms';
+import { isTermEnded, partyRole, ROLE_LABELS, termPagePath } from '@/lib/terms';
 import { promisePath } from '@/lib/timeline';
 import { webSubmissions } from '@/lib/web-submission-site';
 import { COMMITTEE_NAMES } from '@/schema/promise';
@@ -68,6 +68,7 @@ export const getStaticPaths = (async () => {
 
 const { motion: m, term, parties, reports: entries, linked, later, moreLater } = Astro.props;
 const base = siteBase();
+const allTerms = await getTerms();
 const reports = new Map(entries);
 const decisions = entries.map(([, d]) => d);
 const roles = new Map(parties.map((p) => [p.party, p.role]));
@@ -211,7 +212,7 @@ const sourceLinks = decisions.map((d) => ({
                     >
                       {promise.title}
                     </a>
-                    <VerdictBadge verdict={promise.verdict.value} />
+                    <VerdictBadge verdict={promise.verdict.value} ended={isTermEnded({ id: promise.term }, allTerms)} />
                   </div>
                   {(note || relevance === 'contradicts') && (
                     <p class="mt-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">

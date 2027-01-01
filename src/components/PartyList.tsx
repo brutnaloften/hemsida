@@ -25,7 +25,7 @@ import {
   AGREEMENT_OUTCOMES,
   AGREEMENT_OUTCOME_PHRASES,
   VERDICTS,
-  VERDICT_LABELS,
+  verdictLabel,
 } from '@/schema/promise';
 
 const PAGE_SIZE = 50;
@@ -36,6 +36,8 @@ interface Props {
   /** Site base path with a trailing slash; promise links are built from it and the row id. */
   base: string;
   areas: string[];
+  /** The term has ended (see `verdictLabel`). */
+  ended: boolean;
   /** The agreement the party stands behind, only when the term has one. */
   agreement?: { shortTitle?: string; title: string };
 }
@@ -83,7 +85,7 @@ const KIND_LABELS: Record<PartyKind, string> = {
   ovrigt: 'Övriga utfästelser',
 };
 
-export default function PartyList({ encodedRows, base, areas, agreement }: Props) {
+export default function PartyList({ encodedRows, base, areas, ended, agreement }: Props) {
   const rows = useMemo(() => decodePartyRows(encodedRows), [encodedRows]);
   const [filter, setFilter] = useState<PartyFilter>(EMPTY_PARTY_FILTER);
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -129,7 +131,7 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
   // Options come from all rows, so a ticked or empty option never disappears while filtering.
   const verdictOptions = VERDICTS.filter((v) => rows.some((r) => r.verdict === v)).map((v) => ({
     value: v,
-    label: VERDICT_LABELS[v],
+    label: verdictLabel(v, ended),
     count: counts.verdict[v],
   }));
   const outcomeOptions = AGREEMENT_OUTCOMES.filter((o) => rows.some((r) => r.outcome === o)).map(
@@ -256,6 +258,7 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
             <ul className="divide-y">
               {g.rows.map((r) => (
                 <PromiseRow
+                  ended={ended}
                   key={r.id}
                   id={r.id}
                   href={`${base}${promisePath(r.id)}`}

@@ -33,7 +33,13 @@ describe('titles and descriptions', () => {
   });
 
   it('leads with the verdict and closes with the AI marker, also when cut', () => {
-    const p = { parties: ['M', 'KD'], term: '2022-2026', verdict: 'expired' as const, ai: true };
+    const p = {
+      parties: ['M', 'KD'],
+      term: '2022-2026',
+      verdict: 'expired' as const,
+      ended: true,
+      ai: true,
+    };
     const long = promiseDescription({ ...p, description: 'Mer pengar till vården. '.repeat(20) });
     expect(long).toMatch(/^Löpt ut\. M och KD lovade 2022-2026: Mer pengar .*… AI-bedömning\.$/);
     expect(long.length).toBeLessThanOrEqual(160);
@@ -54,9 +60,20 @@ describe('titles and descriptions', () => {
         term: undefined,
         description: 'Fler poliser.',
         verdict: 'unassessed',
+        ended: false,
         ai: false,
       }),
     ).toBe('Väntar. S lovade: Fler poliser.');
+    expect(
+      promiseDescription({
+        parties: ['S'],
+        term: undefined,
+        description: 'Fler poliser.',
+        verdict: 'unassessed',
+        ended: true,
+        ai: false,
+      }),
+    ).toBe('Inte bedömt. S lovade: Fler poliser.');
   });
 
   it('counts a party’s verdicts', () => {

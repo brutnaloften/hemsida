@@ -6,13 +6,14 @@ import { getCollection } from 'astro:content';
 import type { LofterRow } from '@/lib/lofter-filter';
 import { TYPE_LABELS, aiTagKind } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
-import { partyRole, termOfFilePath } from '@/lib/terms';
+import { isTermEnded, partyRole, termOfFilePath } from '@/lib/terms';
 import { isAgreement } from '@/lib/timeline';
 import { AREAS } from '@/schema/areas';
 import { PARTIES, type ROLES } from '@/schema/promise';
 
 export async function getLofterData(term: string) {
-  const termRecord = (await getTerms()).find((t) => t.id === term);
+  const terms = await getTerms();
+  const termRecord = terms.find((t) => t.id === term);
   const promises = (await getCollection('promises'))
     .filter((e) => termOfFilePath(e.filePath ?? '') === term)
     .map((e) => e.data);
@@ -55,6 +56,7 @@ export async function getLofterData(term: string) {
 
   return {
     rows,
+    ended: isTermEnded({ id: term }, terms),
     roles,
     areas: AREAS.filter((a) => promises.some((p) => p.area === a)),
     agreement: source && { shortTitle: source.shortTitle, title: source.title },

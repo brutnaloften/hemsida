@@ -17,7 +17,8 @@ import Effects from '@/components/analysis/Effects.astro';
 import Ideology from '@/components/analysis/Ideology.astro';
 import { partyName } from '@/lib/promise-labels';
 import { analysisTitle, breadcrumbLd, truncate } from '@/lib/seo';
-import { termOfFilePath, termPagePath } from '@/lib/terms';
+import { getTerms } from '@/lib/term-data';
+import { isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 import { analysisPath, promisePath } from '@/lib/timeline';
 import {
   analysisState,
@@ -44,6 +45,7 @@ export const getStaticPaths = (async () => {
 
 const { promise, term, source } = Astro.props;
 const base = siteBase();
+const termEnded = isTermEnded({ id: promise.term }, await getTerms());
 const analysis = promise.analysis!;
 const current = analysisState(promise) === 'current';
 const cite = citeResolver(promise, source);
@@ -107,7 +109,7 @@ const ai = sections.some((k) =>
         ))
       }
       {source?.kind === 'manifesto' && term && <span>Vallöfte {term.slice(0, 4)}</span>}
-      <VerdictBadge verdict={promise.verdict.value} />
+      <VerdictBadge verdict={promise.verdict.value} ended={termEnded} />
       <span>Djupare analys</span>
     </div>
     <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">

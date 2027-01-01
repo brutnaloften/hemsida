@@ -110,14 +110,14 @@ describe('facitCsv', () => {
     );
     const lines = csv.split('\r\n');
     expect(lines[0]).toBe(
-      'term,party,role,total,unassessed,no_evidence,in_progress,fulfilled,partially_fulfilled,unfulfilled,abandoned,broken,not_assessable,expired,expired_with_documents,expired_without_documents,data_date',
+      'term,party,role,total,unassessed,no_evidence,in_progress,fulfilled,partially_fulfilled,unfulfilled,abandoned,broken,not_assessable,expired,expired_with_documents,expired_without_documents,data_date,expired_contrary_documents_only',
     );
     expect(lines.slice(1, 4).map((l) => l.split(',').slice(0, 4).join(','))).toEqual([
       '2022-2026,M,government,2',
       '2022-2026,L,government,0',
       '2022-2026,S,opposition,1',
     ]);
-    expect(lines[1]).toMatch(/,2026-12-01$/);
+    expect(lines[1]).toMatch(/,2026-12-01,0$/);
     expect(lines.at(-1)).toBe('');
   });
 
@@ -183,6 +183,24 @@ describe('outcomeGroups', () => {
     const groups = outcomeGroups(verdictCounts(list), expiredSplit(list), true);
     const row = groups.flatMap((g) => g.rows).find((r) => r.verdict === 'expired');
     expect(row?.sub?.map((s) => s.n)).toEqual([0, 1]);
+  });
+
+  it('lists documents that only work against the promise as their own part', () => {
+    const against = { kind: 'bet', relevance: 'contradicts' };
+    const list = [{ ...p('expired'), evidence: [against] } as unknown as FacitPromise];
+    const groups = outcomeGroups(verdictCounts(list), expiredSplit(list), true);
+    const row = groups.flatMap((g) => g.rows).find((r) => r.verdict === 'expired');
+    expect(row?.sub?.map((s) => s.n)).toEqual([0, 1, 0]);
+  });
+
+  it('does not say an unassessed promise with a document has not come up', () => {
+    const list = [p('unassessed')];
+    const text = (raised: number) =>
+      outcomeGroups(verdictCounts(list), expiredSplit(list), false, raised)
+        .flatMap((g) => g.rows)
+        .find((r) => r.verdict === 'unassessed')?.explanation;
+    expect(text(0)).toBe('Löftet har inte kommit upp i riksdagsarbetet ännu.');
+    expect(text(1)).toBe('Löftet har inte bedömts ännu.');
   });
 });
 

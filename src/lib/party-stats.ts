@@ -38,31 +38,40 @@ type Raisable = Pick<PartyPromise, 'verdict'> & { evidence?: readonly Evidence[]
 const hasSupportingDocument = (p: Raisable): boolean =>
   (p.evidence ?? []).some((e) => isRiksdag(e) && e.relevance !== 'contradicts');
 
+/** Any Riksdag document is linked, for or against the promise. */
+const hasDocument = (p: Raisable): boolean => (p.evidence ?? []).some(isRiksdag);
+
 /**
- * Promises that have come up in the Riksdag's work: every real verdict (not `unassessed` or
- * `not_assessable`), and the `expired` ones with a document speaking for them.
+ * Promises that have come up in the Riksdag's work: every real verdict (not `unassessed`,
+ * `expired` or `not_assessable`), and the `unassessed` and `expired` ones with a Riksdag document,
+ * also one that works against the promise.
  */
 export function raisedCount(promises: readonly Raisable[]): number {
   return promises.filter((p) => {
     const v = p.verdict.value;
-    if (v === 'expired') return hasSupportingDocument(p);
-    return v !== 'unassessed' && v !== 'not_assessable';
+    if (v === 'expired' || v === 'unassessed') return hasDocument(p);
+    return v !== 'not_assessable';
   }).length;
 }
 
 /**
- * Splits the `expired` ("Löpt ut") promises by whether any Riksdag document speaking for the
- * promise is linked. Agreement, budget and statistic entries are not documents here, and neither is
- * an entry that works against the promise. `withoutDocuments` means none is linked, not that
- * nothing was done.
+ * Splits the `expired` ("Löpt ut") promises by the Riksdag documents linked to them:
+ * `withDocuments` has one speaking for the promise, `onlyAgainst` only ones working against it,
+ * `withoutDocuments` none (not that nothing was done). Agreement, budget and statistic entries are
+ * not documents here.
  */
 export function expiredSplit(
   promises: readonly (Pick<PartyPromise, 'verdict'> & { evidence: readonly Evidence[] })[],
-): { withDocuments: number; withoutDocuments: number } {
-  const split = { withDocuments: 0, withoutDocuments: 0 };
+): { withDocuments: number; onlyAgainst: number; withoutDocuments: number } {
+  const split = { withDocuments: 0, onlyAgainst: 0, withoutDocuments: 0 };
   for (const p of promises) {
     if (p.verdict.value !== 'expired') continue;
-    split[hasSupportingDocument(p) ? 'withDocuments' : 'withoutDocuments']++;
+    const bucket = hasSupportingDocument(p)
+      ? 'withDocuments'
+      : hasDocument(p)
+        ? 'onlyAgainst'
+        : 'withoutDocuments';
+    split[bucket]++;
   }
   return split;
 }
@@ -135,6 +144,9 @@ const OUTCOME_PHRASES: Record<VerdictValue, readonly [string, string]> = {
   unassessed: ['väntar', 'väntar'],
 };
 
+/** `unassessed` once the term has ended (see `verdictLabel`). */
+const ENDED_UNASSESSED_PHRASES = ['inte bedömt', 'inte bedömda'] as const;
+
 /**
  * The term is complete for a set of promises when it has promises and none is `unassessed`. Data
  * driven, so a term that still has unjudged promises keeps the "väntar" framing.
@@ -149,19 +161,46 @@ export function verdictBarSegments(counts: Counts): { verdict: VerdictValue; n: 
 }
 
 /** "5 uppfyllda, 3 pågår, 2 väntar": outcome phrases in bar order, zero counts left out. */
-export function outcomeBreakdownText(counts: Counts, skip: readonly VerdictValue[] = []): string {
+export function outcomeBreakdownText(
+  counts: Counts,
+  ended: boolean,
+  skip: readonly VerdictValue[] = [],
+): string {
   return BAR_ORDER.filter((v) => counts[v] > 0 && !skip.includes(v))
-    .map(
-      (v) => `${counts[v].toLocaleString('sv-SE')} ${OUTCOME_PHRASES[v][counts[v] === 1 ? 0 : 1]}`,
-    )
+    .map((v) => {
+      const phrases = ended && v === 'unassessed' ? ENDED_UNASSESSED_PHRASES : OUTCOME_PHRASES[v];
+      return `${counts[v].toLocaleString('sv-SE')} ${phrases[counts[v] === 1 ? 0 : 1]}`;
+    })
     .join(', ');
 }
 
+/** What to say about the `unassessed` promises; `raised` is `raisedCount` of all the promises. */
+function unassessedSentence(total: number, counts: Counts, ended: boolean, raised: number): string {
+  const n = counts.unassessed;
+  if (n === 0) return '';
+  const num = n.toLocaleString('sv-SE');
+  if (n < total) {
+    return ended ? `Av löftena har ${num} inte bedömts.` : `Av löftena väntar ${num} fortfarande.`;
+  }
+  const subject = total === 1 ? 'Löftet' : `Inget av de ${num} löftena`;
+  // With a linked document it has come up, it is only not assessed.
+  if (raised > 0) {
+    const negation = total === 1 ? ' inte' : '';
+    return `${subject} har${negation} ${ended ? 'bedömts' : 'bedömts ännu'}.`;
+  }
+  if (ended) return `${subject}${total === 1 ? ' kom inte' : ' kom'} upp i riksdagsarbetet.`;
+  return `${subject} har${total === 1 ? ' inte' : ''} kommit upp i riksdagsarbetet ännu.`;
+}
+
 /** Summary sentences under the verdict bar; lead with the outcome, zero counts are left out. */
-export function verdictSummaryText(total: number, counts: Counts): string {
+export function verdictSummaryText(
+  total: number,
+  counts: Counts,
+  { ended, raised }: { ended: boolean; raised: number },
+): string {
   const num = (n: number) => n.toLocaleString('sv-SE');
   const promises = (n: number) => `${num(n)} ${n === 1 ? 'löfte' : 'löften'}`;
-  const parts = outcomeBreakdownText(counts, ['unassessed', 'expired']);
+  const parts = outcomeBreakdownText(counts, ended, ['unassessed', 'expired']);
   const lead = isTermComplete(counts)
     ? `${total === 1 ? 'Löftet har' : `Alla ${num(total)} löften har`} gåtts igenom${parts ? `: ${parts}` : ''}.`
     : parts
@@ -173,21 +212,14 @@ export function verdictSummaryText(total: number, counts: Counts): string {
     counts.expired > 0
       ? `För ${promises(counts.expired)} tog mandatperioden slut utan att ${counts.expired === 1 ? 'det' : 'de'} fick en avgörande bedömning.`
       : '';
-  const unassessed =
-    counts.unassessed === 0
-      ? ''
-      : counts.unassessed === total
-        ? total === 1
-          ? 'Löftet har inte kommit upp i riksdagsarbetet ännu.'
-          : `Inget av de ${num(total)} löftena har kommit upp i riksdagsarbetet ännu.`
-        : `Av löftena väntar ${num(counts.unassessed)} fortfarande.`;
+  const unassessed = unassessedSentence(total, counts, ended, raised);
   return [lead, expired, unassessed].filter(Boolean).join(' ');
 }
 
 /** Screen-reader label for the verdict bar; zero counts are left out. */
-export function verdictAriaLabel(total: number, counts: Counts): string {
+export function verdictAriaLabel(total: number, counts: Counts, ended: boolean): string {
   const n = `${total.toLocaleString('sv-SE')} ${total === 1 ? 'löfte' : 'löften'}`;
   const lead = isTermComplete(counts) ? `${n}, alla genomgångna` : n;
-  const parts = outcomeBreakdownText(counts);
+  const parts = outcomeBreakdownText(counts, ended);
   return parts ? `${lead}: ${parts}` : lead;
 }
