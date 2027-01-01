@@ -207,7 +207,7 @@ Structure and behaviour:
 - **Headline bar**: existing `VerdictBar` with `class="h-4"`, not decorative (`role="img"` with `verdictAriaLabel`). One segment for "Löpt ut"; the split is in the rows, not in the bar, so no new colour token is needed.
 - **Outcome rows**: a `<table>` with a visually hidden caption and three columns (Bedömning, Antal, Andel). Group headings are `<tbody>` sections each with a `<th scope="rowgroup" colspan="3">`. Each verdict cell is the existing `VerdictBadge`. Sub-rows for "Löpt ut" are indented rows with `<th scope="row">` text "varav …". Explanatory sentences are a full-width row under their verdict in `text-sm text-muted-foreground`. Counts are `tabular-nums`, right-aligned. On 320px the Andel column stays (three short columns fit; badge 26px high, numbers 3 to 4 characters).
 - **Row links**: the count links to the party page filtered to that verdict. Until the PartyList URL bead is done, rows are plain text; do not link to `lofter?parti=…` because that list also contains agreement points and the numbers would not match.
-- **Per område**: a `<ul>`, one `<li>` per area the party has promises in, sorted by number of promises. Each item: area name (link, same condition as above), "N löften", a `VerdictBar` wrapped in a div whose width is `max(N / maxAreaTotal, 0.04) * 100%` so a one-promise area is a short stub instead of a full bar, and one line from `outcomeBreakdownText(counts)`. The bar is `decorative`; the sentence carries the numbers. The first 8 areas are visible; the rest sit in a native `<details>` ("Visa alla N områden"). With 8 or fewer areas there is no `<details>`.
+- **Per område**: a `<ul>`, one `<li>` per area the party has promises in, sorted by number of promises. Each item: area name (link, same condition as above), "N löften", a `VerdictBar` wrapped in a div whose width is `max(N / maxAreaTotal, 0.04) * 100%` so a one-promise area is a short stub instead of a full bar, and a label/figure grid (`CountGrid` with `verdictRows`). The bar is `decorative`; the grid carries the numbers. The first 8 areas are visible; the rest sit in a native `<details>` ("Visa alla N områden"). With 8 or fewer areas there is no `<details>`.
 - **Agreement block**: one per agreement the party stands behind that has points. Heading "Punkter i {agreementName(source)}", one sentence, `VerdictBar` + the same outcome table without the Andel column and without group explanations (they are already on the page), link to the agreement page.
 - **Reading guide**: plain paragraphs with bold lead-ins, not an accordion. It is the honesty content; it must be visible in print and to in-page search.
 - **Cite or share**: the sentence from `shareText`, the canonical URL as visible text, and the data date. No share buttons, no JavaScript. Optional progressive enhancement later: a "Kopiera länk" button hidden without JS.
@@ -241,7 +241,7 @@ Container `max-w-[1200px]`, as the Partier page.
   | Delvis uppfyllt     37   |  | Delvis uppfyllt     11   |
   | Pågår               47   |  | Pågår                6   |
   | Löpt ut            151   |  | Löpt ut             39   |
-  |   med dokument      55   |  |   med dokument      19   |
+  |   talar för         55   |  |   talar för         19   |
   |   utan dokument     96   |  |   utan dokument     20   |
   | Brutet               0   |  | Brutet               0   |
   | Ej bedömbart         4   |  | Ej bedömbart         2   |
@@ -252,7 +252,11 @@ Container `max-w-[1200px]`, as the Partier page.
   OPPOSITION ...
 
   Överenskommelser                                    (h2)
-  Tidöavtalet · 295 punkter  [bar]  58 uppfyllda, 59 delvis ...  ->
+  Tidöavtalet · 295 punkter                           ->
+  [bar]
+  Uppfyllt            58
+  Delvis uppfyllt     59
+  ...
 
   Så läser du facit                                   (h2)
   Ladda ner siffrorna (CSV)
