@@ -553,6 +553,18 @@ node --experimental-strip-types tools/build-decisions.ts [--term T[,T]] [--check
 - A published definite `outcome` that becomes another one (`adopted` -> `rejected`) is written, and listed with the kept files in the run's output and the GitHub job summary.
 - `tools/check-invariants.ts` checks the committed files against the promises (report only, `ci.yml` job summary and the weekly `invariants.yml` issue): `decision-missing` (a cited betänkande without a file, the open riksmöte included), `decision-law-missing` (a law linked together with a decision that no decision lists), `decision-vote-missing` (a point without a tally that was not decided by acclamation) and `decision-votes-disagree` (evidence `votes` that differ from the file's vote on the same point), `decision-repeal-unsupported` (a decision shown as no longer in force without a repeal date and repealing act, or decision files that disagree on when an act is repealed).
 
+### Decision texts
+
+Model-written text about a decision is in `src/data/<term>/decision-texts/<id>.json`, apart from the facts file, so a facts rebuild never touches it (`src/schema/decision-text.ts`). Today it holds `headline`: one sentence in the present tense and the same sentence in the past, with the `basis` it was written from (`decisionTextBasis` in `src/schema/basis.ts`: title, outcome, the riksdag's summary and the points' subject, kind and winner) and the model. A headline whose basis no longer matches is stale and not shown.
+
+```text
+node --experimental-strip-types tools/write-decision-texts.ts [--ids <id,...>] [--ids-file <f.json>] [--term T] [--limit N] [--force] [--feedback <f.json>] [--judge claude|api|fake] [--ci-api-billing] [--model M] [--max-cost <usd>] [--concurrency N] [--no-write] [--report <f.json>] [--summary-out <f.json>] [--dry-run] [--root <dir>]
+```
+
+- Without `--ids` it writes the decisions linked to a promise (the decision page's linking rule) that have no current headline. The default judge is the local Claude login with Sonnet; answers are cached in `tools/out/decision-text-cache`, so a run resumes. `--feedback` takes `{"<id>": "<objection>"}` and writes those headlines again. `--max-cost` (default 10 USD) caps the run. The weekly pipeline does not run it yet (`hemsida-5l60.12`).
+- Checks in code (`tools/lib/decision-texts/checks.ts`): both forms start with "Riksdagen", are at most 90 characters, have no em dash and no full stop, every figure is in the title, summary or point subjects (number words count), the two forms have the same figures and differ in one to three words. A refused answer is asked for once more, then the decision is left without a headline. `pnpm test` runs the same checks on the committed current headlines.
+- Pages take the headline from `decisionHeadline` in `src/lib/decision-text.ts`: present, past only when `decisionState` is `ended`, otherwise the betänkande title. It heads the decision page (with the title under it), the list rows and the promise page's decision cards, each with the "AI-text" tag.
+
 ### Later decisions and repealed acts
 
 A wrong "Gäller inte längre" or a wrong link is a false public claim, so everything here leaves a case out when unsure (`src/lib/decision-state.ts`, computed at build time over all terms).

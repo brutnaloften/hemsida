@@ -27,7 +27,7 @@ function evidenceKey(e: object): unknown {
 
 /** 64-bit FNV-1a over the UTF-16 code units, as 16 hex digits. A change detector, not a security
  * hash. */
-function fnv1a64(s: string): string {
+export function fnv1a64(s: string): string {
   let h = 0xcbf29ce484222325n;
   const prime = 0x100000001b3n;
   const mask = 0xffffffffffffffffn;
@@ -56,4 +56,29 @@ export const BASIS_PATTERN = /^[0-9a-f]{16}$/;
 /** True when `field` (a `progress` or `analysis` record) was written from the promise as it is now. */
 export function isCurrent(p: BasisInput, field: { basis: string } | undefined): boolean {
   return field !== undefined && field.basis === evidenceBasis(p);
+}
+
+/** What a decision's headline is written from (bead hemsida-5l60.11): the title, the outcome, the
+ * riksdag's summary and the points. Vote tallies, laws and motions are left out, so filling them in
+ * later does not make a text stale. */
+export function decisionTextBasis(d: {
+  title: string;
+  outcome: string;
+  summary: readonly string[];
+  points: readonly {
+    punkt: number;
+    rubrik: string;
+    kind: string;
+    winner: string;
+    vilande?: true | undefined;
+  }[];
+}): string {
+  return fnv1a64(
+    JSON.stringify([
+      d.title,
+      d.outcome,
+      d.summary,
+      d.points.map((p) => [p.punkt, p.rubrik, p.kind, p.winner, p.vilande ?? false]),
+    ]),
+  );
 }

@@ -22,6 +22,7 @@ export function decisionRow(
   parties: readonly PartyRef[],
   index: PromiseIndex,
   handlers: ReadonlyMap<string, number>,
+  headline?: string,
 ): DecisionRowData {
   const touched = touchedPromises(d, index, handlers);
   const main = mainPoint(d);
@@ -47,6 +48,7 @@ export function decisionRow(
   return {
     id: d.id,
     title: d.title,
+    ...(headline && { headline }),
     date: d.date,
     committee: d.committee,
     designation: `${d.rm}:${d.beteckning}`,

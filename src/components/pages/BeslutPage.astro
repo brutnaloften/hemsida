@@ -30,6 +30,7 @@ const initialRows = rows.slice(0, DECISION_PAGE_SIZE).map((r) => ({ ...r, text: 
   description={text.listDescription(years, counts)}
   term={term}
   period={{ kind: 'beslut', term }}
+  aiText={rows.some((r) => r.headline)}
 >
   <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
     <h1 class="font-serif text-3xl font-bold tracking-tight md:text-4xl">{text.LIST_TITLE} <span class="whitespace-nowrap">{years}</span></h1>

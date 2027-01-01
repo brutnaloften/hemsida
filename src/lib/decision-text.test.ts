@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { decisionTextBasis } from '@/schema/basis';
 import { DECISION_OUTCOMES, type Decision, type DecisionPoint } from '@/schema/decision';
 import {
+  decisionHeadline,
   decisionStep,
   mainPointNote,
   metaDescription,
@@ -207,5 +209,28 @@ describe('stanceLines', () => {
       'Liberalerna avstår från att rösta',
     ]);
     expect(stanceLines([], 2, true)).toEqual([]);
+  });
+});
+
+describe('the headline accessor', () => {
+  const record = {
+    headline: {
+      present: 'Riksdagen sänker',
+      past: 'Riksdagen sänkte',
+      basis: decisionTextBasis(mju5),
+      model: 'm',
+    },
+  };
+
+  it('is present until the decision has ended', () => {
+    expect(decisionHeadline(mju5, record, 'current')).toBe('Riksdagen sänker');
+    expect(decisionHeadline(mju5, record, 'amended')).toBe('Riksdagen sänker');
+    expect(decisionHeadline(mju5, record, 'ended')).toBe('Riksdagen sänkte');
+  });
+
+  it('is nothing without a text written from the decision as it is', () => {
+    expect(decisionHeadline(mju5, undefined, 'current')).toBeUndefined();
+    const changed = { ...mju5, summary: [...mju5.summary, 'Mer.'] };
+    expect(decisionHeadline(changed, record, 'current')).toBeUndefined();
   });
 });

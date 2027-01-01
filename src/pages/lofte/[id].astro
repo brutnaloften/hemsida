@@ -15,6 +15,7 @@ import { TimelineMarker } from '@/components/ui/timeline-marker';
 import { agreementName, VERDICT_LABELS } from '@/schema/promise';
 import RiksdagEntry from '@/components/RiksdagEntry.astro';
 import DecisionCard from '@/components/decision/DecisionCard.astro';
+import { getDecisionHeadlines } from '@/lib/decision-data';
 import {
   buildDecisionIndex,
   cardRelevance,
@@ -66,6 +67,7 @@ export const getStaticPaths = (async () => {
   const decisions = buildDecisionIndex(
     (await getCollection('decisions')).map((e) => e.data),
     ruledOutPairs(judgedNone, sfsOverrides),
+    await getDecisionHeadlines(),
   );
   const all = promises.map((e) => e.data);
   const titles = new Map(all.map((p) => [p.id, p.title]));
@@ -206,7 +208,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
   })}
   term={term}
   image={`og/${promise.id}.png`}
-  aiText={cited.length > 0}
+  aiText={cited.length > 0 || decisions.headlines.size > 0}
   analysisTag={cited.length > 0}
   aiReasoning={aiTag === 'reasoning' || historyRows.some((h) => h.aiTag === 'reasoning')}
   jsonLd={jsonLd}

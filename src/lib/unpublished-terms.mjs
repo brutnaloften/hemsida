@@ -69,6 +69,7 @@ export function collectionPatterns(dataDir) {
     statistics: ['*/statistics/*.json', ...skip],
     decisions: ['*/decisions/*.json', ...skip],
     motions: ['*/motions/*.json', ...skip],
+    decisionTexts: ['*/decision-texts/*.json', ...skip],
     sources: ['*.json', ...hiddenSourceFiles(dataDir).map((file) => `!${file}`)],
   };
 }

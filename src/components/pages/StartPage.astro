@@ -98,6 +98,7 @@ const keyList = [
   description={home ? undefined : `Partiernas löften under mandatperioden ${term} och hur det har gått med dem i riksdagens dokument.`}
   canonical={canonical}
   jsonLd={home ? [organizationLd(Astro.site!)] : []}
+  aiText={newDecisions.some((r) => r.headline)}
   period={{ kind: 'start', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
   <!-- Hero -->
   <section class="border-b">

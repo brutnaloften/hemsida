@@ -5,8 +5,8 @@
  * can be tested without Astro. Paths are relative to the site base (no leading
  * slash), e.g. `2022-2026/partier/m`.
  */
-import { PARTIES } from '@/schema/promise';
-import type { Term } from '@/schema/term';
+import { PARTIES } from '../schema/promise.ts';
+import type { Term } from '../schema/term.ts';
 
 export type PageKind =
   | 'start'

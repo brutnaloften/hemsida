@@ -6,6 +6,7 @@
  */
 import FigureBlock from '@/components/FigureBlock.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
+import { AiTag } from '@/components/ui/ai-tag';
 import { VoteSummary } from '@/components/ui/vote-summary';
 import {
   cardPoint,
@@ -35,6 +36,7 @@ interface Props {
 }
 const { group, decisions, parties, termRecord, promise, ownPromise = false } = Astro.props;
 const d = group.decision;
+const headline = decisions.headlines.get(d.id);
 const href = `${siteBase()}beslut/${d.id}/`;
 const point = cardPoint(group);
 const vote = point?.vote;
@@ -61,7 +63,8 @@ const documents = trail.map((t) => ({ ...trailParts(t, d), t, trailing: trailMar
 <div class="mt-2 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 rounded border p-4 sm:p-5">
   <div class="space-y-1">
     <p class="text-[1.0625rem] font-semibold leading-snug [overflow-wrap:anywhere]">
-      <a href={href} class="underline underline-offset-2">{d.title}</a>
+      <a href={href} class="underline underline-offset-2">{headline ?? d.title}</a>
+      {headline && <AiTag kind="text" className="ml-1 align-middle" />}
     </p>
     {stances.map((line) => <p class="text-sm text-muted-foreground">{line}</p>)}
   </div>
