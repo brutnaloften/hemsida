@@ -27,7 +27,7 @@ Rules:
   - A plan or a goal is not a result: "vill", "öppnar för", "beslutar om mål". A spending frame over many years is a frame ("beslutar om en ram"), not money already granted.
   - A right given to the government to do something is not the thing done: "Riksdagen låter regeringen ...".
   - A temporary measure is "tillfälligt".
-- Several unrelated things: name the most important one and add "och mer", or name the shared subject.
+- Several unrelated things: name the most important one, or name the shared subject. Do not end with "och mer".
 - A total for a whole expenditure area (utgiftsområde) or a whole budget belongs to all of it; never attach it to one part of it.
 - A figure only if it is in the source and carries the point. Write it as digits ("6 procent", "2,5 miljarder kronor").
 - Do not write "i dag" or "nu": the sentence stays on the site for years.

@@ -141,12 +141,9 @@ const meta = 'text-sm text-muted-foreground';
         </p>
         <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
           {headline ?? d.title}
+          {headline && <AiTag kind="text" className="ml-2 align-middle font-sans" />}
         </h1>
-        {headline && (
-          <p class="mt-3 text-muted-foreground [overflow-wrap:anywhere]">
-            {d.title} <AiTag kind="text" className="ml-1 align-middle" />
-          </p>
-        )}
+        {headline && <p class="mt-3 text-muted-foreground [overflow-wrap:anywhere]">{d.title}</p>}
 
         <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="beslutet">
           <div class="mb-3 flex flex-wrap items-center gap-3">

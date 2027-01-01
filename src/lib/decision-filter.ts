@@ -133,7 +133,8 @@ const compare: Record<
   senaste: newestFirst,
   aldst: (a, b) => newestFirst(b, a),
   loften: mostPromisesFirst,
-  titel: (a, b) => shownTitle(a).localeCompare(shownTitle(b), 'sv') || newestFirst(a, b),
+  // The betänkande's title: the headlines all start with "Riksdagen".
+  titel: (a, b) => a.title.localeCompare(b.title, 'sv') || newestFirst(a, b),
 };
 
 /**

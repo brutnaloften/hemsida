@@ -12,7 +12,7 @@ import { AgreementBadge } from '@/components/ui/agreement-badge';
 import { PartyChip } from '@/components/ui/party-chip';
 import { VoteBadge } from '@/components/ui/vote-badge';
 import { TimelineMarker } from '@/components/ui/timeline-marker';
-import { agreementName, VERDICT_LABELS } from '@/schema/promise';
+import { agreementName, isRiksdagEvidence, VERDICT_LABELS } from '@/schema/promise';
 import RiksdagEntry from '@/components/RiksdagEntry.astro';
 import DecisionCard from '@/components/decision/DecisionCard.astro';
 import { getDecisionHeadlines } from '@/lib/decision-data';
@@ -131,6 +131,12 @@ const links = source ? sourceLinks(source) : undefined;
 const { verdict } = promise;
 const timeline = buildTimelineSteps(promise, source);
 const steps = groupSteps(timeline, decisions);
+// A headline on one of this page's own decision cards, for the AI-text popup.
+const showsHeadline = [promise.evidence, ...linkedTimelines.map((t) => t.evidence)].some((docs) =>
+  groupEvidence(docs.filter(isRiksdagEvidence), decisions).some(
+    (g) => g.type === 'decision' && decisions.headlines.has(g.group.decision.id),
+  ),
+);
 const hasRealContext = timeline.some((s) => s.type === 'budget' && formatBudgetChange(s.evidence).realContext);
 const link = 'underline underline-offset-2';
 const base = siteBase();
@@ -208,7 +214,7 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
   })}
   term={term}
   image={`og/${promise.id}.png`}
-  aiText={cited.length > 0 || decisions.headlines.size > 0}
+  aiText={cited.length > 0 || showsHeadline}
   analysisTag={cited.length > 0}
   aiReasoning={aiTag === 'reasoning' || historyRows.some((h) => h.aiTag === 'reasoning')}
   jsonLd={jsonLd}
