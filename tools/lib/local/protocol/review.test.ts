@@ -181,12 +181,12 @@ describe('outcomes', () => {
     'Första att-satsen avslås. Andra att-satsen anses besvarad.',
     'Fullmäktige avslår yrkandet om återremiss.',
   ])('has no single outcome: %s', (text) => {
-    expect(outcome(text)).toBe('other');
+    expect(outcome(text)).toBe('not_stated');
   });
 
   it("does not know what adopting someone's proposal does to a motion", () => {
     const text = 'Fullmäktige bifaller kommunstyrelsens förslag.';
-    expect(outcome(text, 'motion_answer')).toBe('other');
+    expect(outcome(text, 'motion_answer')).toBe('not_stated');
     expect(outcome('Fullmäktige bifaller motionen.', 'motion_answer')).toBe('approved');
   });
 });
@@ -330,8 +330,8 @@ describe('second review', () => {
     ['Fullmäktige upphäver beslutet att anta planen.'],
     ['Fullmäktige skjuter upp beslutet att anta planen.'],
     ['Fullmäktige nekar att godkänna planen.'],
-  ] as [string, LocalItem['kind']?][])('is other: %s', (text, kind) => {
-    expect(itemOutcome(sections(['Beslut', text]), kind)).toBe('other');
+  ] as [string, LocalItem['kind']?][])('is not read: %s', (text, kind) => {
+    expect(itemOutcome(sections(['Beslut', text]), kind)).toBe('not_stated');
   });
 
   /** A known sentence, and the same with something changed or added. */
@@ -353,7 +353,7 @@ describe('second review', () => {
     ['lapsed', 'Kommunfullmäktige avskriver motionen.', 'Kommunfullmäktige avskriver fordran.'],
   ])('%s only as written: "%s", not "%s"', (outcome, known, variant) => {
     expect(itemOutcome(sections(['Beslut', known]))).toBe(outcome);
-    expect(itemOutcome(sections(['Beslut', variant]))).toBe('other');
+    expect(itemOutcome(sections(['Beslut', variant]))).toBe('not_stated');
   });
 
   it.each([
@@ -434,8 +434,8 @@ describe('third review', () => {
     'Regionfullmäktige bifaller motion om busskort med undantag för punkt 2.',
     'Regionfullmäktige bifaller motion om busskort, punkt 1.',
     'Regionfullmäktige avslår motion om busskort i den del som avser punkt 2.',
-  ])('is other when the subject says more than the title: %s', (decision) => {
-    expect(answer(decision).outcome).toBe('other');
+  ])('is not read when the subject says more than the title: %s', (decision) => {
+    expect(answer(decision).outcome).toBe('not_stated');
   });
 
   it('reads the motion when the subject is the title', () => {
@@ -450,7 +450,7 @@ describe('third review', () => {
     'Kommunfullmäktige godkänner att ärendet dras tillbaka.',
     'Kommunfullmäktige beslutar att godkänna att planen skjuts upp.',
   ])('is no approval: %s', (decision) => {
-    expect(itemOutcome(sections(['Beslut', decision]))).toBe('other');
+    expect(itemOutcome(sections(['Beslut', decision]))).toBe('not_stated');
   });
 
   it.each([
@@ -460,7 +460,7 @@ describe('third review', () => {
     'Busskort - svar på motion',
   ])('takes no approval from an adopted proposal under "%s"', (title) => {
     expect(answer('Regionfullmäktige antar regionstyrelsens förslag.', title).outcome).toBe(
-      'other',
+      'not_stated',
     );
   });
 

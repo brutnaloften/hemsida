@@ -14,11 +14,35 @@ import {
   splitItems,
   votingSections,
   withoutVoteLists,
+  type Section,
 } from './text.ts';
 import type { MinutesText, ParseResult, ParseWarning } from './types.ts';
 import { groupedLists, itemStatements, itemVotes, resultLists, type VoteList } from './votes.ts';
 
 export type { MinutesText, ParseResult, ParseWarning } from './types.ts';
+
+/**
+ * A motion that has only been taken in and sent out for an opinion: the council notes it, and it is
+ * not yet answered.
+ */
+function justFiled(parts: readonly Section[]): boolean {
+  const said = (heading: string) =>
+    parts
+      .filter((p) => p.heading === heading)
+      .map((p) => p.text.replace(/\s+/g, ' ').trim())
+      .join(' ');
+  return (
+    /^Informationen noteras\.?$/.test(said('Beslut')) &&
+    /^Motion från .+ inkommen [\d-]+ .*har överlämnat motionen till .+ för yttrande\.$/.test(
+      said('Ärendet i korthet'),
+    )
+  );
+}
+
+/** An item taken off the agenda: nothing was decided on it. */
+const struck = (parts: readonly Section[]) =>
+  parts.every((p) => p.heading !== 'Beslut') &&
+  parts.some((p) => /^\s*Ärendet utgår från dagens sammanträde\.\s*$/u.test(p.text));
 
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
   const lines = documentLines(text.pages, profile.diarienummer);
@@ -37,7 +61,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     // Printed inside the item it belongs to.
     for (const list of groupedLists(lines)) {
       const block = blocks.filter((b) => b.start < list.line).at(-1);
-      lists.push({ ...list, paragraph: block?.paragraph });
+      lists.push({ ...list, paragraph: list.paragraph ?? block?.paragraph });
     }
   }
   if (profile.voteLists.includes('columns') && text.layoutPages) {
@@ -60,8 +84,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
     const raw = itemTitle(block, profile.diarienummer);
     if (!raw) warn('title_not_read');
-    const kind = itemKind(raw);
     const parts = sections(block.lines);
+    const kind = justFiled(parts) ? 'motions_filed' : struck(parts) ? 'procedural' : itemKind(raw);
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');
     const diarienummer = profile.diarienummer.exec(head)?.[0];
 
@@ -80,7 +104,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const reservations = itemReservations(parts, profile);
     if (reservations.unclear) warn('reservation_unclear');
     const outcome = itemOutcome(parts, kind, raw);
-    if (outcome === 'other') warn('outcome_not_recognised');
+    const decided = parts.some((p) => p.heading === 'Beslut' && p.text.trim());
+    if (outcome === 'not_stated' && decided) warn('outcome_not_recognised');
     const named = raw ? safeTitle(raw, kind, names, profile) : undefined;
     if (named?.shortened) warn('title_shortened');
 

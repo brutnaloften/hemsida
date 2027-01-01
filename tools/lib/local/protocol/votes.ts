@@ -8,6 +8,9 @@ import {
   ABSTAINED_ABSENT,
   BEFORE_FIGURES,
   FIGURES,
+  NUMBERED_FIGURES,
+  NUMBERED_NO,
+  NUMBERED_YES,
   WORDING_BOTH,
   WORDING_NO,
   WORDING_YES,
@@ -153,6 +156,11 @@ export function resultLists(lines: readonly string[], format: 'named' | 'columns
 }
 
 const GROUP = /^\s*(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))\s*$/i;
+/** Stockholm's appendix names the agenda item and the vote. */
+const NUMBERED_LIST = /Voteringsbeskrivning:\s*Ärende (\d+) votering \d+/;
+/** Paired members, who neither vote nor count as absent; the stored figures have no column. */
+const PAIRED = /^\s*Kvittade\s*$/;
+
 const GROUP_END = /^\s*(§|Reservationslista|Voteringsbilaga|Beslutsunderlag)/;
 const COUNTS =
   /Antal Ja:\s*(\d+)\s*Antal Nej:\s*(\d+)\s*Antal Avstår:\s*(\d+)(?:\s*Antal Frånvarande:\s*(\d+))?/;
@@ -170,9 +178,15 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
     const groups: Record<number, string> = {};
     let current: Answer | undefined;
     let preamble = '';
+    let paired = false;
+    let pairedMembers = false;
     for (; i < lines.length && !GROUP_END.test(lines[i]!); i++) {
       const group = GROUP.exec(lines[i]!);
-      if (group) current = ANSWERS[(group[1] ?? group[2])!.toLowerCase()];
+      if (PAIRED.test(lines[i]!)) paired = true;
+      else if (group) {
+        paired = false;
+        current = ANSWERS[(group[1] ?? group[2])!.toLowerCase()];
+      } else if (paired) pairedMembers ||= hasPartyMark(lines[i]!);
       else if (current === undefined) preamble += ` ${lines[i]}`;
       else groups[current] = `${groups[current] ?? ''} ${lines[i]}`;
     }
@@ -191,7 +205,14 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
           counts[4] === undefined ? null : Number(counts[4]),
         ] satisfies Figures)
       : undefined;
-    lists.push({ line: start, rows, ...(stated ? { stated } : {}) });
+    const paragraph = NUMBERED_LIST.exec(squash(preamble))?.[1];
+    lists.push({
+      line: start,
+      rows,
+      ...(paragraph ? { paragraph } : {}),
+      ...(pairedMembers ? { unclear: true } : {}),
+      ...(stated ? { stated } : {}),
+    });
   }
   return lists;
 }
@@ -217,6 +238,15 @@ function wordingBefore(said: readonly string[], at: number, profile: MinutesProf
   return { yes: safeMeaning(found.yes!, profile), no: safeMeaning(found.no!, profile) };
 }
 
+/** The wording of the vote with this number in a section that words several before their figures. */
+function wordingNumbered(said: readonly string[], n: string, profile: MinutesProfile) {
+  const at = said.findIndex((s) => NUMBERED_YES.exec(s)?.groups?.n === n);
+  const yes = at < 0 ? undefined : NUMBERED_YES.exec(said[at]!)!.groups!.yes;
+  const no = at < 0 ? undefined : NUMBERED_NO.exec(said[at + 1] ?? '')?.groups?.no;
+  if (!yes || !no) return undefined;
+  return { yes: safeMeaning(yes, profile), no: safeMeaning(no, profile) };
+}
+
 const figuresOf = (sentence: string) =>
   FIGURES.map((shape) => shape.exec(sentence)).find(Boolean) ?? undefined;
 
@@ -235,12 +265,16 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
       abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
       both ? count(both[2]!) : null,
     ];
-    return [{ totals, meaning: wordingBefore(said, i, profile) }];
+    const n = NUMBERED_FIGURES.exec(sentence)?.[1];
+    const meaning = n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile);
+    return [{ totals, meaning, numbered: n !== undefined && meaning !== undefined }];
   });
   // With several votes every one needs its own wording, and none may be left over.
   const wordings = said.filter((s) => matches([...WORDING_BOTH, WORDING_NO], s)).length;
   const tied =
-    votes.length < 2 || (wordings === votes.length && votes.every((v) => v.meaning !== undefined));
+    votes.length < 2 ||
+    votes.every((v) => v.numbered) ||
+    (wordings === votes.length && votes.every((v) => v.meaning !== undefined));
   return votes.map((v) => ({
     totals: v.totals,
     meaning: (tied ? v.meaning : undefined) ?? noMeaning(),
@@ -280,7 +314,16 @@ export function itemStatements(
   const known = (s: string) =>
     figuresOf(s) !== undefined ||
     matches(
-      [...WORDING_BOTH, WORDING_YES, WORDING_NO, ...BEFORE_FIGURES, ABSTAINED, ABSTAINED_ABSENT],
+      [
+        ...WORDING_BOTH,
+        WORDING_YES,
+        WORDING_NO,
+        NUMBERED_YES,
+        NUMBERED_NO,
+        ...BEFORE_FIGURES,
+        ABSTAINED,
+        ABSTAINED_ABSENT,
+      ],
       s,
     );
   const unread = parts
