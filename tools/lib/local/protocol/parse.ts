@@ -85,7 +85,11 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const raw = itemTitle(block, profile.diarienummer);
     if (!raw) warn('title_not_read');
     const parts = sections(block.lines);
-    const kind = justFiled(parts) ? 'motions_filed' : struck(parts) ? 'procedural' : itemKind(raw);
+    const kind = justFiled(parts)
+      ? 'motions_filed'
+      : struck(parts)
+        ? 'procedural'
+        : itemKind(raw, parts);
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');
     const diarienummer = profile.diarienummer.exec(head)?.[0];
 

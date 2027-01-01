@@ -6,6 +6,7 @@ import {
   AFFIRMATIVE,
   APPROVALS,
   BESIDE,
+  ELECTION_HELD,
   FOR_THE_PROPOSAL,
   HANDLING,
   LOOKS_INTO,
@@ -26,7 +27,18 @@ import {
 import { sentences, votingSections, type Section } from './text.ts';
 import type { LocalItemKind, LocalOutcome } from './types.ts';
 
-export function itemKind(title: string): LocalItemKind {
+/**
+ * From the title, and from the decision where the title names only the body that is manned
+ * ("Regionstyrelse 2026-10-15 - 2030-10-14").
+ */
+export function itemKind(title: string, parts: readonly Section[] = []): LocalItemKind {
+  const kind = titleKind(title);
+  if (kind !== 'decision') return kind;
+  const decision = parts.find((p) => p.heading === 'Beslut');
+  return decision && ELECTION_HELD.test(squash(decision.text)) ? 'election' : kind;
+}
+
+function titleKind(title: string): LocalItemKind {
   const t = title.toLowerCase();
   if (
     /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|föredragningspromemoria)(?!\p{L})/u.test(
@@ -49,9 +61,11 @@ export function itemKind(title: string): LocalItemKind {
     return 'interpellation';
   }
   if (
-    /(?<!\p{L})(val|valärenden?|valförslag|fyllnadsval|avsägelser?)(?!\p{L})|entlediga|^ny ledamot|^val av/u.test(
+    /(?<!\p{L})(val|valärenden?|valförslag|fyllnadsval|avsägelser?)(?!\p{L})|entlediga|^val av|rösträkning och mandatfördelning/u.test(
       t,
-    )
+    ) ||
+    // A replacement, also as the county administrative board reports it.
+    /^(beslut från länsstyrelsen.* om )?(ny|nya) (ledamot|ledamöter|ersättare)(?!\p{L})/u.test(t)
   ) {
     return 'election';
   }

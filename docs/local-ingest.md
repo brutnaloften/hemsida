@@ -251,7 +251,10 @@ Limits, to look for in a hand check:
   any other number that wraps onto its own line can be lost from a title or a sentence.
 - The object of a known yes is free text: a second decision joined to it with "och" is not seen,
   unless it holds a word an approval may not (`QUALIFIER`).
-- An election's outcome is often `not_stated`; elections are not counted as decisions.
+- An election's outcome is often `not_stated`; elections are not counted as decisions. Appointments and
+  replacements are elections too: by the title ("Ny ersättare …", "Slutgiltig rösträkning och
+  mandatfördelning"), or where the decision begins "Fullmäktige förrättar valen". Another wording stays a
+  `decision`. Decisions on the pay (arvode) of named members are decisions.
 - Paragraph headings written "RF § 219 …" with decisions under "Regionfullmäktiges beslut" (Region
   Gotland) are not read: the meeting gives `no_items`.
 - Where the figures in the text are an unknown sentence ("Med 26 ja-röster och 29 nej-röster finner
