@@ -22,7 +22,6 @@ import {
 } from '@/lib/start-page';
 import { agreementRows, pointRows, verdictRows, type CountRow } from '@/lib/count-rows';
 import CountGrid from '@/components/CountGrid.astro';
-import { AiTag } from '@/components/ui/ai-tag';
 import { DecisionRow } from '@/components/DecisionRow';
 import { getDecisionData } from '@/lib/decision-data';
 import { countRows } from '@/lib/decision-filter';
@@ -90,7 +89,6 @@ const keyList = [
   description={home ? undefined : `Partiernas löften under mandatperioden ${term} och hur det har gått med dem i riksdagens dokument.`}
   canonical={canonical}
   jsonLd={home ? [organizationLd(Astro.site!)] : []}
-  aiText={newDecisions.some((r) => r.headline)}
   period={{ kind: 'start', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
   <!-- Hero -->
   <section class="border-b">
@@ -305,10 +303,7 @@ const keyList = [
   {newDecisions.length > 0 && (
   <section class="container mx-auto px-4 pt-10 md:px-6" aria-labelledby="beslut-rubrik">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <h2 id="beslut-rubrik" class="font-serif text-2xl font-semibold">Senaste besluten</h2>
-        <AiTag />
-      </div>
+      <h2 id="beslut-rubrik" class="font-serif text-2xl font-semibold">Senaste besluten</h2>
       <a href={path('beslut')} class="text-sm underline underline-offset-2">Se alla beslut ({num(decisionCounts.total)})</a>
     </div>
     <div class="mt-4" data-nosnippet>

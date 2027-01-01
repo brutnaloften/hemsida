@@ -13,7 +13,7 @@ import { documentUrl, mainPoint, orderedParties } from '@/lib/decision-page';
 import { baseActIndex, laterDecisions } from '@/lib/decision-state';
 import * as decisionText from '@/lib/decision-text';
 import * as text from '@/lib/motion-page';
-import { partyName } from '@/lib/promise-labels';
+import { aiTagKind, partyName } from '@/lib/promise-labels';
 import { suggestPromiseUrl } from '@/lib/promise-page';
 import { roleHistoryText } from '@/lib/role-changes';
 import { breadcrumbLd, SITE_NAME, truncate } from '@/lib/seo';
@@ -107,6 +107,7 @@ const sourceLinks = decisions.map((d) => ({
 ---
 
 <Layout
+  aiText={linked.some((l) => l.note && aiTagKind(l.promise.verdict) !== 'verdict')}
   title={branded.length <= 65 ? branded : full}
   description={truncate(text.metaDescription(m, reports), 155)}
   term={m.term}
@@ -188,10 +189,7 @@ const sourceLinks = decisions.map((d) => ({
         )}
 
         <section class="mt-10" aria-labelledby="loften">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="loften" class={h2}>{text.PROMISES_TITLE}</h2>
-            {linked.length > 0 && <AiTag />}
-          </div>
+          <h2 id="loften" class={h2}>{text.PROMISES_TITLE}</h2>
           {linked.length === 0 ? (
             <p class="mt-3 rounded border-[1.5px] border-dashed border-[var(--dashed)] p-4 text-muted-foreground">
               {text.NO_PROMISE_TEXT} <a href={submitHref} class="underline underline-offset-2">{decisionText.SECTION_TITLES.suggest}</a>
@@ -221,11 +219,13 @@ const sourceLinks = decisions.map((d) => ({
                         </>
                       )}
                       {note}
+                      {note && aiTagKind(promise.verdict) !== 'verdict' && <AiTag kind="text" className="ml-1 align-middle" />}
                     </p>
                   )}
   </div>
-                  <div class="justify-self-start">
+                  <div class="flex items-center gap-2 justify-self-start">
                     <VerdictBadge verdict={promise.verdict.value} ended={isTermEnded({ id: promise.term }, allTerms)} />
+                    {aiTagKind(promise.verdict) === 'verdict' && <AiTag />}
                   </div>
                 </li>
               ))}

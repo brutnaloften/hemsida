@@ -38,6 +38,9 @@ interface Props {
 }
 
 /**
+ * Use it only on judgements, analyses and reasoning, never on a name, a heading above a list or a
+ * list (`docs/design/layout-rules.md`).
+ *
  * Small "AI" tag next to a verdict set by a model, next to a model-written text (`kind="text"`), or
  * next to a swept "Löpt ut" verdict whose reasoning a model wrote (`kind="reasoning"`, see aiTagKind).
  * Hover, focus or tap shows the matching shared warning popup (positioned by a delegated script in

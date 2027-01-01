@@ -1,10 +1,11 @@
 ---
 /** The promises on one side of the decision, with their own parties' votes (`ownVotes`). */
+import { AiTag } from '@/components/ui/ai-tag';
 import { PartyChip } from '@/components/ui/party-chip';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { VoteBadge } from '@/components/ui/vote-badge';
 import { ownVotes, type PartyRef, type TouchedPromise } from '@/lib/decision-page';
-import { partyName } from '@/lib/promise-labels';
+import { aiTagKind, partyName } from '@/lib/promise-labels';
 import { siteBase } from '@/lib/site-base';
 import { getTerms } from '@/lib/term-data';
 import { isTermEnded } from '@/lib/terms';
@@ -61,8 +62,9 @@ const roles = new Map(parties.map((p) => [p.party, p.role]));
                 </span>
               ))}
           </div>
-          <div class="justify-self-start">
+          <div class="flex items-center gap-2 justify-self-start">
             <VerdictBadge verdict={promise.verdict.value} ended={isTermEnded({ id: promise.term }, terms)} />
+            {aiTagKind(promise.verdict) === 'verdict' && <AiTag />}
           </div>
         </li>
       );
