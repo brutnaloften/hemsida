@@ -262,6 +262,12 @@ export function subprocessTimeoutMs(...limits: number[]): number {
 /** Step name of the decision headlines (`tools/write-decision-texts.ts`, hemsida-5l60.12). */
 export const HEADLINES_STEP = 'write-decision-headlines';
 
+/** Step name of the decisions' Analys (`tools/write-decision-analysis.ts`, hemsida-5l60.15). */
+export const DECISION_ANALYSIS_STEP = 'write-decision-analysis';
+
+/** Analyses one run writes at most: the touched and out-of-date ones, never a backfill. */
+export const MAX_DECISION_ANALYSES_PER_RUN = 5;
+
 /** Headlines one run writes at most; the rest, older, wait for a later run. */
 export const MAX_HEADLINES_PER_RUN = 40;
 
@@ -308,6 +314,7 @@ const OUTSIDE_WINDOW_STEPS: ReadonlySet<string> = new Set([
   PROGRESS_STEP,
   ANALYSIS_STEP,
   HEADLINES_STEP,
+  DECISION_ANALYSIS_STEP,
 ]);
 
 /**
@@ -697,6 +704,15 @@ function committedFollowUp(step: string, status: string): string {
         : '') +
       'This step does not hold the freshness watermark back; the next run writes the headlines that ' +
       'are missing.'
+    );
+  }
+  if (step === DECISION_ANALYSIS_STEP) {
+    return (
+      (status === 'budget_exceeded'
+        ? 'Its cap is vars.ANALYSIS_MAX_COST_USD (or the analysis_max_cost_usd input), within the shared one. '
+        : '') +
+      'This step does not hold the freshness watermark back; what it did not write stays missing or ' +
+      'stale (the site hides both) until tools/write-decision-analysis.ts writes it.'
     );
   }
   if (step === MOTIONS_STEP) {

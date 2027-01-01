@@ -5,5 +5,20 @@
     "past": "Riksdagen tillät anonyma vittnen vid allvarliga brott för att skydda vittnen",
     "basis": "2081446513364f95",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2025 kan både åklagaren och den misstänkte eller tilltalade ansöka om att ett vittne ska höras anonymt. Vittnets identitet och kontaktuppgifter undantas från partens rätt till insyn i offentlighets- och sekretesslagen. Vittnet får också vägra svara på frågor som kan avslöja vem hen är. Domstolen ska bedöma ett anonymt vittnesmål med större försiktighet än ett vanligt vittnesmål.",
+        "Polisen måste kunna ordna förklädnad, skärmar och röstförvrängning. Regeringen räknar med att det blir få ärenden och att kostnadsökningarna för polis, åklagare, domstolar, Tullverket, Säkerhetspolisen och Ekobrottsmyndigheten blir marginella och ryms inom befintliga ramar. Den räknar också med att reformen kan spara pengar när ett vittne hörs anonymt i stället för att ingå i ett vittnesskyddsprogram."
+      ],
+      "cites": ["HC0320"]
+    },
+    "opposition": {
+      "text": "Vänsterpartiet, Centerpartiet och Miljöpartiet vill avslå lagen helt. De pekar på att Lagrådet avstyrkte anonymitet i domstol och menar att anonyma vittnesmål får så lågt bevisvärde att systemet blir kontraproduktivt. I stället vill de att regeringen tillsätter en utredning om ett nytt och tydligare personsäkerhetsprogram för vittnen. Socialdemokraterna röstar för lagen men vill ha en grundlig utvärdering, en löpande redovisning till riksdagen av hur reglerna tillämpas och ett starkare skydd för alla hotade vittnen och deras anhöriga.",
+      "cites": ["HC01JuU6"]
+    },
+    "basis": "deb1a96f5e3ad10c",
+    "model": "claude-opus-5-5"
   }
 }

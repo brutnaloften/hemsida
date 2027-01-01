@@ -5,5 +5,23 @@
     "past": "Riksdagen tillät nya kärnreaktorer på fler platser och fler än tio i drift samtidigt",
     "basis": "ebbb64ac200ea50e",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2024 tar riksdagen bort regeln i miljöbalken som sedan 2011 bara tillät en ny kärnkraftsreaktor om den ersatte en reaktor som stängts permanent och byggdes där en reaktor varit i drift efter den 31 maj 2005. Regeringen får nu tillåta reaktorer på nya platser och fler än tio i drift samtidigt. Kommunfullmäktige måste fortfarande säga ja, och övriga regler för prövningen ändras inte.",
+        "Regeringen räknar inte med att antalet ansökningar ökar i närtid, eftersom det tar tid för företag att hitta lämpliga platser. Därför räknar den inte heller med några ökade kostnader för domstolar eller myndigheter i nuläget. Sökanden betalar Strålsäkerhetsmyndighetens granskning genom avgifter. Förbudet mot nya reaktorer på nya platser i de områden som avses i 4 kap. 3 och 4 §§ miljöbalken ligger kvar."
+      ],
+      "cites": ["HB0319"]
+    },
+    "votes": {
+      "text": "Moderaterna, Kristdemokraterna, Liberalerna och Sverigedemokraterna lovade gemensamt att ta bort förbuden i miljöbalken. Beslutet tar bort förbuden mot nya platser och mot fler än tio reaktorer, men rör inte förbudet mot att starta om stängda reaktorer eller regler för små modulära reaktorer. Moderaternas löfte om statliga lånegarantier ingår inte heller i det här beslutet. Regeringen har föreslagit dem i budgetpropositionen för 2024, med en ram på högst 400 miljarder kronor."
+    },
+    "opposition": {
+      "text": "Socialdemokraterna, Vänsterpartiet, Centerpartiet och Miljöpartiet vill alla avslå lagförslaget, men av olika skäl. Socialdemokraterna och Centerpartiet vill bara tillåta nya reaktorer vid de platser som redan har kärnkraft, eftersom infrastruktur, elnätsanslutningar och lokal acceptans redan finns där. Centerpartiet vill däremot ta bort taket på tio reaktorer och att regeringen kommer tillbaka med ett förslag som bara gäller det. Vänsterpartiet och Miljöpartiet vill inte bygga ut kärnkraften alls och vill att förnybar energi står för elproduktionen i framtiden.",
+      "cites": ["HB01NU5"]
+    },
+    "basis": "289bb2ee83eadd7a",
+    "model": "claude-opus-5-5"
   }
 }

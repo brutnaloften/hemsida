@@ -5,5 +5,23 @@
     "past": "Riksdagen införde ett oberoende tvistlösningsorgan för hyresförhandlingar",
     "basis": "27a9e3425c1a515f",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 januari 2023 kan en hyresvärd eller en hyresgästorganisation begära att hyresnämnden utser en särskild skiljeman när den årliga hyresförhandlingen strandar. Det gäller bara om parterna har avtalat om det. Ansökan får göras tidigast tre månader och senast fyra månader efter att motparten har fått förhandlingsframställningen. Skiljemannen avgör tvisten med en rekommendation, och parterna ska som utgångspunkt ingå en överenskommelse som följer den.",
+        "Parterna betalar själva skiljemannen, en eventuell ekonomisk expert och sina egna kostnader. I promemorian bedöms kostnaden för Hyresgästföreningen kunna uppgå till ett par miljoner kronor per år. Regeringen räknar med att hyresgästerna slipper en del retroaktiva hyreshöjningar och att hyresnämnderna får färre tunga ärenden. Den part som uteblir från ett sammanträde inom den lagstadgade treveckorsfristen kan få betala skadestånd, och ett minimiskadestånd införs."
+      ],
+      "cites": ["H903277"]
+    },
+    "votes": {
+      "text": "Socialdemokraterna, Miljöpartiet, Centerpartiet och Liberalerna får det skiljeförfarande och de sanktioner som avtalet lovade. Skiljemannen kan dock bara pröva en tvist om parterna själva har avtalat om det, och de ekonomiska sanktionerna består av skadestånd. Lagen börjar gälla 2023, senare än avtalets tidplan, som angav att reformen skulle träda i kraft 2021."
+    },
+    "opposition": {
+      "text": "Vänsterpartiet välkomnar att det privata hyresbeståndet får ett tvistlösningsförfarande men vill att regeringen ser över det. Partiet vill att parterna själva ska ordna tvistlösningen genom frivilliga avtal och att lagen bara ska ge dem möjlighet till medling. Vänsterpartiet vill också att hyresmarknadens lokala parter även i fortsättningen ska avgöra vilken betydelse bruksvärdesfaktorerna har för en skälig hyra, i stället för en skiljeman.",
+      "cites": ["HA01CU2"]
+    },
+    "basis": "10f2413b72b55290",
+    "model": "claude-opus-5-5"
   }
 }

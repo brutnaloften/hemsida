@@ -5,5 +5,20 @@
     "past": "Riksdagen lät den som ville bygga kärnteknisk anläggning ansöka direkt hos regeringen",
     "basis": "ee14cb96148db192",
     "model": "claude-sonnet-5-6"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 17 juni 2026 kan den som vill bygga till exempel en reaktor eller ett slutförvar ansöka direkt hos regeringen om ett godkännande. Godkännandet ersätter regeringens tillåtlighetsprövning enligt miljöbalken. Regeringen måste först besluta om en plan för området och anläggningarna. Den nya vägen är frivillig, och den gamla prövningen finns kvar. Efter ett godkännande beslutar en myndighet och inte regeringen om tillståndet enligt kärntekniklagen.",
+        "Kärntekniklagens förbud mot att starta om en permanent avstängd reaktor tas bort. Regeringen skriver själv att syftet i första hand inte är kortare handläggningstider. För domstolarna ökar anslaget med 4 miljoner kronor för 2026, och regeringen beräknar ökningen till 8 miljoner kronor för 2027 och 10 miljoner kronor från och med 2028. Regeringen räknar också med att Regeringskansliets kostnader blir större än med den tidigare prövningen."
+      ],
+      "cites": ["HD03171", "HD01NU19"]
+    },
+    "opposition": {
+      "text": "Socialdemokraterna, Vänsterpartiet, Centerpartiet och Miljöpartiet vill avslå hela propositionen, men av olika skäl. Socialdemokraterna och Centerpartiet vill att regeringen kommer tillbaka med ett nytt förslag som förenklar prövningen på riktigt och samtidigt garanterar höga krav på säkerhet och miljö. Centerpartiet vänder sig särskilt mot att regeringen får godkänna vissa anläggningar utan att kommunen tillstyrker. Vänsterpartiet anser i princip att kärnkraften inte ska byggas ut, och Miljöpartiet menar att mer kärnkraft bromsar klimatomställningen och höjer hushållens elkostnader.",
+      "cites": ["HD01NU19"]
+    },
+    "basis": "590cc2b5ab47aa0d",
+    "model": "claude-opus-5-5"
   }
 }

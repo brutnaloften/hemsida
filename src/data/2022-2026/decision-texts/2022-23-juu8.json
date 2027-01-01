@@ -5,5 +5,22 @@
     "past": "Riksdagen skärpte straffen för brott i kriminella nätverk",
     "basis": "420d66770e00802c",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 juli 2023 höjs flera minimistraff. Grovt olaga hot går från nio månader till ett års fängelse, och rån får ett minimistraff på fängelse i ett år och sex månader. Försäljning av narkotika får ett minimistraff på sex månaders fängelse, något regeringen själv beskriver som en flerdubbling av straffvärdet för små mängder. Den som involverar någon under 18 år i brott kan dömas till fängelse i högst fyra år."
+      ],
+      "cites": ["HA0353", "HA01JuU8"]
+    },
+    "votes": {
+      "text": "Moderaterna, Kristdemokraterna, Liberalerna och Sverigedemokraterna har lovat att gränsen för obligatorisk häktning ska sänkas till ett års fängelse. Beslutet sänker gränsen till ett år och sex månader och går alltså bara en bit på vägen. Moderaternas löfte om dubbla straff för gängkriminella motsvaras här av höjda minimistraff för enskilda brott, inte av någon fördubbling. Sverigedemokraternas krav på att avskaffa mängdrabatten tas inte upp i beslutet."
+    },
+    "opposition": {
+      "text": "Vänsterpartiet vill avslå hela förslaget och satsa på att förebygga brott i stället. Partiet vill sprida Sluta skjut till hela landet, inrätta sociala insatsgrupper, en haverikommission mot skjutningarna och en nationell avhopparverksamhet. Vänsterpartiet vill också att den nya straffskärpningsregeln för våldsamma uppgörelser arbetas in i den regel som redan finns. Miljöpartiet ställer sig bakom det mesta men vill stoppa den utvidgade häktningspresumtionen och de skärpta straffen för narkotikaförsäljning.",
+      "cites": ["HA01JuU8"]
+    },
+    "basis": "feb59d178af2fb93",
+    "model": "claude-opus-5-5"
   }
 }

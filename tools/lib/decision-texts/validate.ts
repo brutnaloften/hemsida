@@ -2,7 +2,14 @@
  * Whether a changed decision text file may be committed by an automated run (hemsida-5l60.12): used
  * by the weekly pipeline on what it wrote and by the data-PR review.
  */
-import { decisionSchema, decisionTextBasis, decisionTextSchema } from '../schema.ts';
+import { analysisProblems } from '../decision-analysis/checks.ts';
+import {
+  decisionSchema,
+  decisionTextBasis,
+  decisionTextSchema,
+  type Decision,
+  type DecisionText,
+} from '../schema.ts';
 import { headlineFailures } from './checks.ts';
 import { sourceText } from './prompt.ts';
 
@@ -36,13 +43,33 @@ export function decisionTextProblem(change: DecisionTextChange): string | undefi
   if (id !== d.id || change.path !== `src/data/${d.term}/decision-texts/${d.id}.json`) {
     return `does not match its own id ${id} and decision ${d.id}`;
   }
-  const before = decisionTextSchema.safeParse(parse(change.base)).data?.headline;
-  if (!headline) return before ? 'dropped the headline' : undefined;
+  const before = decisionTextSchema.safeParse(parse(change.base)).data;
+  return headlineProblem(d, before, text.data) ?? analysisProblem(d, before, text.data);
+}
+
+function headlineProblem(
+  d: Decision,
+  before: DecisionText | undefined,
+  { headline }: DecisionText,
+): string | undefined {
+  if (!headline) return before?.headline ? 'dropped the headline' : undefined;
   if (headline.basis !== decisionTextBasis(d)) {
-    return JSON.stringify(headline) === JSON.stringify(before)
+    return JSON.stringify(headline) === JSON.stringify(before?.headline)
       ? undefined
       : 'has a new headline that was not written from the current decision';
   }
   const failures = headlineFailures(headline, sourceText(d));
   return failures.length > 0 ? `has a refused headline: ${failures.join('; ')}` : undefined;
+}
+
+/** A new or changed Analys is held to the checks that need neither the documents nor the promises. */
+function analysisProblem(
+  d: Decision,
+  before: DecisionText | undefined,
+  { analysis }: DecisionText,
+): string | undefined {
+  if (!analysis) return before?.analysis ? 'dropped the Analys' : undefined;
+  if (JSON.stringify(analysis) === JSON.stringify(before?.analysis)) return undefined;
+  const failures = analysisProblems(analysis, d);
+  return failures.length > 0 ? `has a refused Analys: ${failures.join('; ')}` : undefined;
 }

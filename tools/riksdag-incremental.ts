@@ -164,7 +164,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
@@ -177,6 +177,11 @@ import {
   writeCompleteThrough,
 } from './lib/reasoning-completeness.ts';
 import { decisionTextProblem } from './lib/decision-texts/validate.ts';
+import {
+  decisionsOfPromises,
+  loadAnalysisData,
+  selectDecisions,
+} from './lib/decision-analysis/data.ts';
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
 import {
   aggregateStatus,
@@ -192,6 +197,8 @@ import {
   decisionTextReserveUsd,
   githubOutputLines,
   HEADLINES_STEP,
+  DECISION_ANALYSIS_STEP,
+  MAX_DECISION_ANALYSES_PER_RUN,
   MAX_HEADLINES_PER_RUN,
   interruptedOutcome,
   jobSummaryLines,
@@ -270,6 +277,7 @@ const MOTION_MAX_REQUESTS = 500;
 const MOTION_TIMEOUT_MS = 12 * 60 * 1000;
 const DECISION_TEXT_TIMEOUT_MS = 5 * 60 * 1000;
 const REVERSE_CHECK_TIMEOUT_MS = 5 * 60 * 1000;
+const DECISION_ANALYSIS_TIMEOUT_MS = 5 * 60 * 1000;
 /** No decision text step runs past this much of the whole run: the commit comes after it. */
 const DECISION_TEXT_END_MS = 80 * 60 * 1000;
 /** The writers of step 9e, each under what the one before it left. Later texts are added here. */
@@ -365,6 +373,12 @@ if (dryRun) {
     console.log(
       `9f. reverse-check: at most ${MAX_REVERSE_CHECKS_PER_RUN} contested decisions of ${term} with no ` +
         `linked promise, under at most $${REVERSE_CHECK_MAX_COST_USD} of the shared cap.`,
+    );
+    console.log(
+      Number(analysisCapText) > 0
+        ? `9g. write-decision-analysis: at most ${MAX_DECISION_ANALYSES_PER_RUN} touched or out-of-date ` +
+            'analyses of linked decisions, last, under what is left of --analysis-max-cost.'
+        : '9g. Skipped: --analysis-max-cost is 0, so no decision analyses are written.',
     );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
     console.log(
@@ -641,6 +655,85 @@ function writeDecisionTexts(
     }
   }
   return true;
+}
+
+/**
+ * Step 9g (hemsida-5l60.15): the Analys of decisions linked to a promise this run changed, of new
+ * decision files that are linked, and of stored ones that are out of date. The last billed step,
+ * so it only gets what every other one has left, and nothing in it can fail the run.
+ */
+function writeDecisionAnalyses(
+  capUsd: number,
+  budget: ReturnType<typeof createBudget>,
+  linkRunName: string,
+  touchedIds: readonly string[],
+): void {
+  try {
+    const cap = Math.min(capUsd, budget.remaining());
+    const timeLeft = DECISION_TEXT_END_MS - process.uptime() * 1000;
+    if (analysisCapUsd <= 0 || cap <= 0 || timeLeft < 60_000) {
+      console.error('No budget or time left for decision analyses; they wait.');
+      return;
+    }
+    const data = loadAnalysisData(root);
+    const newFiles = changedPathsAt(root, ['src/data'])
+      .filter((p) => p.includes('/decisions/') && !dirtyAtStart.has(p))
+      .filter((p) => gitAt(root, 'ls-files', '--', p) === '')
+      .map((p) => basename(p, '.json'));
+    const ids = [...new Set([...decisionsOfPromises(data, touchedIds), ...newFiles])];
+    if (selectDecisions(data, { ids, stale: true }).length === 0) {
+      console.error('No touched or out-of-date decision analysis; nothing to write.');
+      return;
+    }
+    const idsPath = resolve(scoreOutDir, `${linkRunName}-decision-analysis-ids.json`);
+    writeFileSync(idsPath, JSON.stringify(ids));
+    const summaryPath = resolve(
+      scoreOutDir,
+      `${linkRunName}-${DECISION_ANALYSIS_STEP}-summary.json`,
+    );
+    const summary = runOptionalBilled(
+      [
+        '--experimental-strip-types',
+        resolve(scriptRoot, 'tools/write-decision-analysis.ts'),
+        '--judge',
+        fake ? 'fake' : 'api',
+        ...(fake ? ['--offline'] : ciApiBilling ? ['--ci-api-billing'] : []),
+        '--ids-file',
+        idsPath,
+        '--stale',
+        '--limit',
+        String(MAX_DECISION_ANALYSES_PER_RUN),
+        '--max-cost',
+        String(cap),
+        '--summary-out',
+        summaryPath,
+        '--report',
+        resolve(scoreOutDir, `${linkRunName}-${DECISION_ANALYSIS_STEP}-report.json`),
+        '--text-dir',
+        resolve(scoreOutDir, 'riksdag-text'),
+        '--root',
+        root,
+      ],
+      summaryPath,
+      DECISION_ANALYSIS_STEP,
+      linkRunName,
+      { timeout: subprocessTimeoutMs(DECISION_ANALYSIS_TIMEOUT_MS, timeLeft) },
+    );
+    budget.recordRegardless(DECISION_ANALYSIS_STEP, summary.cost_usd);
+    dropBadDecisionTexts();
+    if (!fake && changedPathsAt(root, ['src/data']).some((p) => p.includes('/decision-texts/'))) {
+      run('pnpm', ['fmt'], root);
+    }
+  } catch (err) {
+    console.error(
+      `::warning::riksdag-incremental: decision analyses failed (${err instanceof Error ? err.message : String(err)}).`,
+    );
+    try {
+      dropBadDecisionTexts();
+    } catch {
+      // The staging guard and the review still check what is left.
+    }
+  }
 }
 
 /**
@@ -1683,6 +1776,18 @@ try {
   runReverseCheck(budget, linkRunName);
   pruneCheckedRecords();
 
+  // --- 9g. Decision analyses (hemsida-5l60.15): the last billed step. -------------------------------
+  const headlinesSpentUsd = budget
+    .summary()
+    .entries.filter((e) => e.step === HEADLINES_STEP)
+    .reduce((sum, e) => sum + e.cost_usd, 0);
+  writeDecisionAnalyses(
+    analysisCapUsd - analysisSpentUsd - headlinesSpentUsd,
+    budget,
+    linkRunName,
+    touchedIds,
+  );
+
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
   // `BilledStepInterrupted`, caught at the bottom of this file, before this point) leaves real
@@ -1797,7 +1902,8 @@ try {
       for (const r of partialSteps) {
         const outcome = interruptedOutcome(r.step, r.run_name, r.status);
         console.error(outcome.annotation);
-        if (outcome.exitCode !== 0) exitCode = 1;
+        // The decision analyses never fail a run.
+        if (outcome.exitCode !== 0 && r.step !== DECISION_ANALYSIS_STEP) exitCode = 1;
       }
     }
     // An advanced considered-laws ledger is reverted with freshness.json below: it changed no

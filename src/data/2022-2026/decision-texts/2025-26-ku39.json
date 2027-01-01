@@ -5,5 +5,19 @@
     "past": "Riksdagen införde register för lobbyister och förbjöd anonyma partibidrag",
     "basis": "8bf0fa915a82daa2",
     "model": "sonnet"
+  },
+  "analysis": {
+    "meaning": {
+      "paragraphs": [
+        "Från den 1 juli 2027 får partier, ledamöter och valkandidater inte ta emot anonyma eller utländska bidrag, oavsett belopp. Partiernas redovisning ska också omfatta kostnader, tillgångar och skulder. Lobbyister ska registrera sig hos Kammarkollegiet och redovisa sina kontakter med politiska beslutsfattare. Medlemmar i fackförbund och arbetsgivarförbund kan kräva att deras medlemsavgift inte används till partipolitiska bidrag.",
+        "Regeringen räknar med att Kammarkollegiets anslag ökar med 8,7 miljoner kronor 2027 och med 6,3 miljoner kronor per år från och med 2028. Det nya lobbyregistret kostar enligt regeringens beräkning 5,1 miljoner kronor första året och därefter 3,6 miljoner kronor per år. Regeringen konstaterar att redovisningen blir mer betungande för små partiföreningar, men räknar inte med att det minskar viljan att engagera sig politiskt i någon nämnvärd utsträckning."
+      ],
+      "cites": ["HD03258", "HD01KU39"]
+    },
+    "votes": {
+      "text": "Centerpartiet har lovat skärpta regler för partiers finansiering och starkare motståndskraft mot yttre påverkan. Ändå röstar partiet nej till ett beslut som förbjuder anonyma och utländska bidrag och utökar partiernas redovisning. Omröstningen gäller hela paketet i en enda punkt, så nejet gäller även lobbyregistret och reglerna om partibidrag från arbetsmarknadsorganisationer. Beslutet går igenom med 174 röster mot 172."
+    },
+    "basis": "04e57ede5487ef29",
+    "model": "claude-opus-5-5"
   }
 }
