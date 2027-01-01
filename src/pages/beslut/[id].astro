@@ -27,6 +27,7 @@ import {
   voteUrl,
 } from '@/lib/decision-page';
 import { baseActIndex, decisionState, laterDecisions, lawIndex } from '@/lib/decision-state';
+import { getDecisionHeadlines } from '@/lib/decision-data';
 import * as text from '@/lib/decision-text';
 import { partyName } from '@/lib/promise-labels';
 import { suggestPromiseUrl } from '@/lib/promise-page';
@@ -45,6 +46,7 @@ export const getStaticPaths = (async () => {
   const handlers = countHandlers(decisions);
   const acts = baseActIndex(decisions);
   const byLaw = lawIndex(decisions);
+  const headlines = await getDecisionHeadlines();
   const motionPages = new Map(
     (await getCollection('motions')).map((e) => [e.data.dok_id, e.data.id]),
   );
@@ -57,6 +59,7 @@ export const getStaticPaths = (async () => {
       params: { id: decision.id },
       props: {
         decision,
+        headline: headlines.get(decision.id),
         parties: orderedParties(term),
         touched: touchedPromises(decision, index, handlers),
         state: decisionState(decision, later, today, byLaw),
@@ -84,6 +87,7 @@ const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
 const proposer = proposedBy(d);
 const result = text.resultOf(d);
+const headline = Astro.props.headline;
 const winner = text.winnerNote(main, d.laws.length > 0);
 const summary = text.quotedSummary(d);
 const promiseCount = touched.same.length + touched.against.length;
@@ -110,6 +114,7 @@ const meta = 'text-sm text-muted-foreground';
   title={branded.length <= 65 ? branded : `${d.title} (${designation})`}
   description={truncate(text.metaDescription(d, main, promiseCount > 0), 155)}
   term={d.term}
+  aiText={headline !== undefined}
   jsonLd={[
     breadcrumbLd(
       [
@@ -135,8 +140,10 @@ const meta = 'text-sm text-muted-foreground';
           <span>{committee}</span>
         </p>
         <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
-          {d.title}
+          {headline ?? d.title}
+          {headline && <AiTag kind="text" className="ml-2 align-middle font-sans" />}
         </h1>
+        {headline && <p class="mt-3 text-muted-foreground [overflow-wrap:anywhere]">{d.title}</p>}
 
         <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="beslutet">
           <div class="mb-3 flex flex-wrap items-center gap-3">

@@ -6,7 +6,7 @@
  * agreements apply (zero or more) and dated role changes mid-term.
  */
 import { z } from 'zod';
-import { PARTIES, ROLES, partySchema } from './promise';
+import { PARTIES, ROLES, partySchema } from './promise.ts';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD');
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'expected a lowercase slug');

@@ -4,7 +4,9 @@
  * no longer apply (hemsida-5l60.14) is chosen here and nowhere else.
  */
 import { partyName } from '@/lib/promise-labels';
+import { decisionTextBasis } from '@/schema/basis';
 import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
+import type { DecisionText } from '@/schema/decision-text';
 import type { VoteValue } from '@/schema/promise';
 
 export const SECTION_TITLES = {
@@ -298,6 +300,23 @@ export function metaDescription(
 /** The summary line that opens the list of a decision's many laws among the sources. */
 export function moreLawsSummary(firstSfs: string, total: number): string {
   return `SFS ${firstSfs} och ${total - 1} lagar till`;
+}
+
+// --- the model-written headline ---------------------------------------------------------------------
+
+/**
+ * The headline of a decision, the one accessor every page uses: present tense, past only when the
+ * decision has ended. Nothing without a headline written from the decision as it is now; the caller
+ * then shows the betänkande title.
+ */
+export function decisionHeadline(
+  d: Parameters<typeof decisionTextBasis>[0],
+  record: Pick<DecisionText, 'headline'> | undefined,
+  state: 'current' | 'amended' | 'ended',
+): string | undefined {
+  const headline = record?.headline;
+  if (!headline || headline.basis !== decisionTextBasis(d)) return undefined;
+  return state === 'ended' ? headline.past : headline.present;
 }
 
 // --- the decision card on the promise page --------------------------------------------------------

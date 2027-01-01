@@ -4,6 +4,7 @@
  * only recorded data. Approvals are not stored per verdict, so the page never claims one.
  */
 import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
+import { AiTag } from '@/components/ui/ai-tag';
 import ControlDocument from '@/components/ControlDocument.astro';
 import { inPageHref } from '@/lib/in-page-link';
 import { isSweptVerdict } from '@/lib/promise-labels';
@@ -78,8 +79,9 @@ const heading = 'mt-4 font-semibold';
               return (
                 <li class="[overflow-wrap:anywhere]">
                   <a href={`${base}beslut/${g.group.decision.id}/`} class={link}>
-                    {g.group.decision.title}
+                    {decisions.headlines.get(g.group.decision.id) ?? g.group.decision.title}
                   </a>{' '}
+                  {decisions.headlines.has(g.group.decision.id) && <AiTag kind="text" />}{' '}
                   <span class="text-muted-foreground">
                     {CARD_LABEL}
                     {mark === 'partial' && ', delvis relevant'}

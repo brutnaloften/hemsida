@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { collectionPatterns } from './lib/unpublished-terms.mjs';
 import { promiseSchema, statisticSeriesSchema, sourceSchema } from './schema/promise';
 import { decisionSchema } from './schema/decision';
+import { decisionTextSchema } from './schema/decision-text';
 import { motionSchema } from './schema/motion';
 import { termSchema } from './schema/term';
 
@@ -46,10 +47,24 @@ const decisions = defineCollection({
   schema: decisionSchema,
 });
 
+// Model-written texts about decisions: src/data/<term>/decision-texts/<id>.json
+const decisionTexts = defineCollection({
+  loader: glob({ pattern: patterns.decisionTexts, base: 'src/data' }),
+  schema: decisionTextSchema,
+});
+
 // Party and committee motions with a page: src/data/<term>/motions/<id>.json
 const motions = defineCollection({
   loader: glob({ pattern: patterns.motions, base: 'src/data' }),
   schema: motionSchema,
 });
 
-export const collections = { promises, sources, terms, statistics, decisions, motions };
+export const collections = {
+  promises,
+  sources,
+  terms,
+  statistics,
+  decisions,
+  decisionTexts,
+  motions,
+};

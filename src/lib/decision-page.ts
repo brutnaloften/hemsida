@@ -1,9 +1,12 @@
-/** View logic of /beslut/<id>/, pure so it can be tested without Astro. */
-import { isRiksdagEvidence, PARTIES } from '@/schema/promise';
-import type { PromiseRecord, RiksdagEvidence, VoteValue } from '@/schema/promise';
-import type { Decision, DecisionPoint, DecisionVote, VoteRow } from '@/schema/decision';
-import type { Term } from '@/schema/term';
-import { partyRole, type Role } from '@/lib/terms';
+/**
+ * View logic of /beslut/<id>/, pure so it can be tested without Astro. Plain Node loads this too
+ * (tools/write-decision-texts.ts): runtime imports are relative.
+ */
+import { isRiksdagEvidence, PARTIES } from '../schema/promise.ts';
+import type { PromiseRecord, RiksdagEvidence, VoteValue } from '../schema/promise.ts';
+import type { Decision, DecisionPoint, DecisionVote, VoteRow } from '../schema/decision.ts';
+import type { Term } from '../schema/term.ts';
+import { partyRole, type Role } from './terms.ts';
 
 type Party = (typeof PARTIES)[number];
 type Relevance = RiksdagEvidence['relevance'];

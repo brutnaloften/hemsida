@@ -8,3 +8,4 @@ export * from '../../src/schema/progress.ts';
 export * from '../../src/schema/analysis.ts';
 export * from '../../src/schema/decision.ts';
 export * from '../../src/schema/motion.ts';
+export * from '../../src/schema/decision-text.ts';

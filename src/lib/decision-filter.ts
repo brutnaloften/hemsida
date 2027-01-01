@@ -13,7 +13,10 @@ export const DECISION_PAGE_SIZE = 50;
 /** One decision in the list, as served in `<term>/beslut.json`. */
 export interface DecisionRowData {
   id: string;
+  /** The betänkande's title. */
   title: string;
+  /** The model-written headline, shown instead of the title. */
+  headline?: string;
   /** The day the chamber decides. */
   date: string;
   /** Committee code. */
@@ -119,6 +122,10 @@ export function mostPromisesFirst(a: DecisionRowData, b: DecisionRowData): numbe
   return b.promises - a.promises || newestFirst(a, b);
 }
 
+/** What the row is headed with. */
+export const shownTitle = (row: Pick<DecisionRowData, 'title' | 'headline'>) =>
+  row.headline ?? row.title;
+
 const compare: Record<
   Exclude<DecisionSort, ''>,
   (a: DecisionRowData, b: DecisionRowData) => number
@@ -126,6 +133,7 @@ const compare: Record<
   senaste: newestFirst,
   aldst: (a, b) => newestFirst(b, a),
   loften: mostPromisesFirst,
+  // The betänkande's title: the headlines all start with "Riksdagen".
   titel: (a, b) => a.title.localeCompare(b.title, 'sv') || newestFirst(a, b),
 };
 
@@ -134,14 +142,17 @@ const compare: Record<
  * "utskottet", and the committee filter covers it.
  */
 export function searchText(row: DecisionRowData): string {
-  return [row.title, row.designation, row.text].join(' ').toLocaleLowerCase('sv');
+  return [row.headline ?? '', row.title, row.designation, row.text]
+    .join(' ')
+    .toLocaleLowerCase('sv');
 }
 
 /** 0: every word starts a word in the title; 1: every word is in the title; 2: the rest. */
 function rank(row: DecisionRowData, words: readonly string[]): number {
-  const title = row.title.toLocaleLowerCase('sv');
-  if (words.every((w) => title.startsWith(w) || title.includes(` ${w}`))) return 0;
-  return words.every((w) => title.includes(w)) ? 1 : 2;
+  const titles = [row.title, row.headline ?? ''].map((t) => t.toLocaleLowerCase('sv'));
+  const startsWord = (t: string, w: string) => t.startsWith(w) || t.includes(` ${w}`);
+  if (titles.some((t) => words.every((w) => startsWord(t, w)))) return 0;
+  return titles.some((t) => words.every((w) => t.includes(w))) ? 1 : 2;
 }
 
 /**

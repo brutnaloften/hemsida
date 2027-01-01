@@ -44,6 +44,7 @@ describe('unpublished terms', () => {
     expect(patterns.statistics).toEqual(['*/statistics/*.json', ...skip]);
     expect(patterns.decisions).toEqual(['*/decisions/*.json', ...skip]);
     expect(patterns.motions).toEqual(['*/motions/*.json', ...skip]);
+    expect(patterns.decisionTexts).toEqual(['*/decision-texts/*.json', ...skip]);
     expect([...patterns.sources].sort()).toEqual(
       ['*.json', '!old-deal.json', '!old-manifesto.json'].sort(),
     );

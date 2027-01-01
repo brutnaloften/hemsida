@@ -27,6 +27,8 @@ export interface DecisionIndex {
   handlers: ReadonlyMap<string, number>;
   /** `<promise id>::<sfs dok_id>`: laws judged not to deliver that promise (`ruledOutPairs`). */
   ruledOut: ReadonlySet<string>;
+  /** Decision id to its headline (`getDecisionHeadlines`). */
+  headlines: ReadonlyMap<string, string>;
 }
 
 /**
@@ -49,13 +51,14 @@ export function ruledOutPairs(
 export function buildDecisionIndex(
   decisions: readonly Decision[],
   ruledOut: ReadonlySet<string> = new Set(),
+  headlines: ReadonlyMap<string, string> = new Map(),
 ): DecisionIndex {
   const handlers = countHandlers(decisions);
   const byDocument = new Map<string, Decision>();
   for (const d of decisions) {
     for (const [dokId, kind] of documentKeys(d, handlers)) byDocument.set(`${kind}:${dokId}`, d);
   }
-  return { byDocument, handlers, ruledOut };
+  return { byDocument, handlers, ruledOut, headlines };
 }
 
 export interface DecisionGroup {
