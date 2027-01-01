@@ -244,7 +244,6 @@ describe('party rows island encoding', () => {
         area: 'Vård',
         verdict: 'fulfilled',
         aiTag: true,
-        page: 0,
         outcome: 'included',
         other: true,
       },

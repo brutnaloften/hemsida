@@ -47,7 +47,7 @@ const pageSuffix = page > 1 ? `, sida ${page}` : '';
             <h2 class="font-serif text-xl font-semibold">
               <time datetime={g.date}>{formatDate(g.date)}</time>
             </h2>
-            <ul class="mt-3 space-y-3">
+            <ul class="mt-1 divide-y">
               {g.changes.map((c) => <RecentChangeRow change={c} ended={ended} />)}
             </ul>
           </div>

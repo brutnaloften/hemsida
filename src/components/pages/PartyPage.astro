@@ -57,7 +57,6 @@ const toRow =
       area: p.area,
       verdict: p.verdict.value,
       ...(aiTagKind(p.verdict) === 'verdict' && { aiTag: true as const }),
-      ...(p.source.page !== undefined && { page: p.source.page }),
       ...(outcome && { outcome }),
       ...(other && { other: true as const }),
     };

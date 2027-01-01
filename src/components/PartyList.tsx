@@ -241,7 +241,7 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
           </label>
         </div>
         {groups.map((g) => (
-          <section key={g.area ?? 'other'} className="mt-5">
+          <section key={g.area ?? 'other'} className="mt-8">
             <h3 className="mb-2 text-base font-semibold">
               {g.area ?? 'Övriga utfästelser'}{' '}
               <span className="text-sm font-normal text-muted-foreground">
@@ -253,14 +253,13 @@ export default function PartyList({ encodedRows, base, areas, agreement }: Props
                 Utfästelser som partiet gjort utanför valmanifestet.
               </p>
             )}
-            <ul className="divide-y border">
+            <ul className="divide-y">
               {g.rows.map((r) => (
                 <PromiseRow
                   key={r.id}
                   id={r.id}
                   href={`${base}${promisePath(r.id)}`}
                   title={r.title}
-                  page={r.page}
                   verdict={r.verdict}
                   aiTag={r.aiTag}
                   outcome={r.outcome}
