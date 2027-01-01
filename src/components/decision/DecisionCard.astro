@@ -1,27 +1,27 @@
 ---
 /**
- * One Riksdag decision in a promise's timeline: what it is, the tally, how the promise's parties
- * vote, the notes on the promise's documents and the document trail.
+ * One Riksdag decision in a promise's timeline: what it is and how the promise's parties vote, the
+ * result and the tally, the notes on the promise's documents and the documents themselves
+ * (`docs/design/layout-rules.md`). The title is the one link to the decision.
  */
 import FigureBlock from '@/components/FigureBlock.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
-import { VoteBadge } from '@/components/ui/vote-badge';
-import { PartyChip } from '@/components/ui/party-chip';
+import { VoteSummary } from '@/components/ui/vote-summary';
 import {
   cardPoint,
   cardRelevance,
   cardVotes,
   documentTrail,
   trailMark,
+  trailParts,
   type DecisionGroup,
   type DecisionIndex,
   type TrailPromise,
 } from '@/lib/decision-group';
+import { orderedParties, roleRecord, sideParties } from '@/lib/decision-page';
 import * as text from '@/lib/decision-text';
-import { partyName } from '@/lib/promise-labels';
 import { siteBase } from '@/lib/site-base';
-import { partyRole } from '@/lib/terms';
-import { PARTIES, VOTE_VALUES } from '@/schema/promise';
+import { PARTIES } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 
 interface Props {
@@ -30,22 +30,25 @@ interface Props {
   parties: readonly (typeof PARTIES)[number][];
   termRecord: Term | undefined;
   promise: TrailPromise;
+  /** The card is about the page's own promise, not one of a linked agreement's. */
+  ownPromise?: boolean;
 }
-const { group, decisions, parties, termRecord, promise } = Astro.props;
+const { group, decisions, parties, termRecord, promise, ownPromise = false } = Astro.props;
 const d = group.decision;
 const href = `${siteBase()}beslut/${d.id}/`;
-const result = text.resultOf(d);
 const point = cardPoint(group);
 const vote = point?.vote;
-const votes = cardVotes(group, parties);
+const stances = text.stanceLines(cardVotes(group, parties), parties.length, ownPromise);
+const termParties = orderedParties(termRecord);
 const { mark, mixed } = cardRelevance(group.entries);
 const trail = documentTrail(group, decisions, promise);
 // With several documents in the card, a note or a figure block names the one it is about.
 const several = trail.length > 1;
+const documents = trail.map((t) => ({ ...trailParts(t, d), t, trailing: trailMark(t, mixed) }));
 ---
 
 <p class="text-sm text-muted-foreground">
-  {d.date} &middot; {text.CARD_LABEL}
+  {text.longDate(d.date)} &middot; {text.CARD_LABEL}
   {mark === 'partial' && ' (delvis relevant)'}
   {mark === 'contradicts' && (
     <>
@@ -55,46 +58,18 @@ const several = trail.length > 1;
     </>
   )}
 </p>
-<div class="mt-2 grid min-w-0 gap-2.5 rounded border-2 border-foreground p-3 sm:p-4">
-  <p class="text-base font-semibold [overflow-wrap:anywhere]">
-    <a href={href} class="underline underline-offset-2">{d.title}</a>
-  </p>
-  <p><span class="result-tag" data-tone={result.tone}>{result.label}</span></p>
-  {
-    vote && (
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <div class="vote-bar max-w-56" role="img" aria-label={text.tallyLabel(vote.totals)}>
-          {VOTE_VALUES.map((v, i) => vote.totals[i]! > 0 && <span data-vote={v} style={`flex:${vote.totals[i]} 0 0`} />)}
-        </div>
-        <p class="text-sm">
-          <strong>{vote.totals[0]}</strong> ja &middot; <strong>{vote.totals[1]}</strong> nej
-          {vote.totals[2] > 0 && <> &middot; <strong>{vote.totals[2]}</strong> avstår</>}
-        </p>
-      </div>
-    )
-  }
-  {text.cardNotes(d, point).map((n) => <p class="text-sm text-muted-foreground">{n}</p>)}
-  {
-    votes.length > 0 && (
-      <ul class="space-y-1.5">
-        {votes.map(({ party, stance }) => (
-          <li class="flex flex-wrap items-center gap-2 text-sm font-medium">
-            <PartyChip party={party} role={termRecord && partyRole(termRecord, party)} size="inline" decorative />
-            {stance === 'absent' ? (
-              <span>{partyName(party)} är frånvarande</span>
-            ) : stance === 'abstain' ? (
-              <span>{partyName(party)} avstår från att rösta</span>
-            ) : (
-              <>
-                <span>{partyName(party)} röstar</span>
-                <VoteBadge vote={stance} />
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
-    )
-  }
+<div class="mt-2 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 rounded border p-4 sm:p-5">
+  <div class="space-y-1">
+    <p class="text-[1.0625rem] font-semibold leading-snug [overflow-wrap:anywhere]">
+      <a href={href} class="underline underline-offset-2">{d.title}</a>
+    </p>
+    {stances.map((line) => <p class="text-sm text-muted-foreground">{line}</p>)}
+  </div>
+  <div class="grid min-w-0 gap-2.5">
+    <p class="text-[0.9375rem] font-semibold">{text.resultOf(d).label}</p>
+    {vote && <VoteSummary totals={vote.totals} sides={sideParties(vote.parties, termParties)} roles={roleRecord(termParties)} />}
+    {text.cardNotes(d, point).map((n) => <p class="max-w-[60ch] text-sm text-muted-foreground">{n}</p>)}
+  </div>
   {
     group.entries.map(
       (e) =>
@@ -111,35 +86,27 @@ const several = trail.length > 1;
       <FigureBlock figures={e.figures ?? []} designation={several ? e.designation : undefined} />
     ))
   }
-  <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-2 text-[0.8125rem] text-muted-foreground">
-    <span class="text-[0.6875rem] font-semibold uppercase tracking-wider">{text.TRAIL_LABEL}</span>
-    <ul class="contents">
-      {
-        trail.map((t, i) => {
-          const trailing = trailMark(t, mixed);
-          return (
-            <li class="[overflow-wrap:anywhere]">
-              {i > 0 && <span aria-hidden="true">&rarr; </span>}
-              <ExtLink href={t.url}>{t.label}</ExtLink>
-              {t.entry?.kind === 'sfs' && ` (${text.lawDateNote(t.entry.date, t.entry.in_force_unset === true)})`}
-              {trailing === 'unlinked' && ` (${text.notLinkedNote(t.kind)})`}
-              {trailing === 'partial' && ' (delvis relevant)'}
-              {trailing === 'contradicts' && (
-                <>
-                  {' '}
-                  <span class="evidence-against">Motverkar</span>
-                  <span class="sr-only"> löftet</span>
-                </>
-              )}
-            </li>
-          );
-        })
-      }
-    </ul>
-  </div>
-  <p class="text-sm">
-    <a href={href} class="inline-flex min-h-11 items-center underline underline-offset-2">
-      {text.readMore(d.points.some((p) => p.vote))}
-    </a>
-  </p>
+  <dl class="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+    {
+      documents.map(({ term, value, t, trailing }, i) => (
+        <>
+          {term !== documents[i - 1]?.term && <dt class="col-start-1 text-muted-foreground">{term}</dt>}
+          <dd class="col-start-2 [overflow-wrap:anywhere]">
+            <ExtLink href={t.url}>{value}</ExtLink>
+            {t.entry?.kind === 'sfs' && (
+              <span class="block text-muted-foreground">{text.lawDateNote(t.entry.date, t.entry.in_force_unset === true)}</span>
+            )}
+            {trailing === 'unlinked' && <span class="block text-muted-foreground">{text.notLinkedNote(t.kind)}</span>}
+            {trailing === 'partial' && <span class="block text-muted-foreground">delvis relevant</span>}
+            {trailing === 'contradicts' && (
+              <span class="block">
+                <span class="evidence-against">Motverkar</span>
+                <span class="sr-only"> löftet</span>
+              </span>
+            )}
+          </dd>
+        </>
+      ))
+    }
+  </dl>
 </div>

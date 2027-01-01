@@ -13,6 +13,8 @@ import {
   splitMotions,
   touchedPromises,
   voteSides,
+  sideParties,
+  roleRecord,
   type LinkedPromiseData,
 } from './decision-page';
 
@@ -226,4 +228,14 @@ describe('motions and laws', () => {
     expect(groups).toHaveLength(1);
     expect(sfsRange(groups[0]!.laws)).toBe('SFS 2024:535–556');
   });
+});
+
+it('gives VoteSummary the parties on yes, no and abstain, with an empty side kept', () => {
+  const parties = orderedParties(term);
+  expect(sideParties(mju5.points[0]!.vote!.parties, parties)).toEqual([
+    ['M', 'KD', 'L', 'SD'],
+    ['S', 'V', 'C', 'MP'],
+    [],
+  ]);
+  expect(roleRecord([{ party: 'M', role: undefined }])).toEqual({});
 });

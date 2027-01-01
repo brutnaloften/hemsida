@@ -183,6 +183,22 @@ export function voteSides(
   });
 }
 
+/** `voteSides` as `VoteSummary` takes it: the parties on yes, no and abstain. */
+export function sideParties(
+  rows: Partial<Record<Party, VoteRow>>,
+  parties: readonly PartyRef[],
+): Party[][] {
+  const sides = voteSides(rows, parties);
+  return (['yes', 'no', 'abstain'] as const).map(
+    (value) => sides.find((s) => s.value === value)?.parties.map((p) => p.party) ?? [],
+  );
+}
+
+/** The role of each party that has one, for the chips. */
+export function roleRecord(parties: readonly PartyRef[]): Partial<Record<Party, Role>> {
+  return Object.fromEntries(parties.flatMap((p) => (p.role ? [[p.party, p.role]] : [])));
+}
+
 export function mainPoint(d: Decision): DecisionPoint | undefined {
   return d.points.find((p) => p.punkt === d.main_point);
 }

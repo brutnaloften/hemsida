@@ -9,6 +9,7 @@ import {
   otherVoteSentence,
   quotedSummary,
   resultOf,
+  stanceLines,
   tableCaption,
   tallyNote,
   winnerNote,
@@ -171,5 +172,40 @@ describe('quotedSummary', () => {
     );
     expect(omitted).toBe(true);
     expect(paragraphs[0]).toBe('Sedan.');
+  });
+});
+
+describe('stanceLines', () => {
+  const votes = (stances: [string, 'yes' | 'no' | 'abstain'][]) =>
+    stances.map(([party, stance]) => ({ party, stance }));
+
+  it('says "Löftets partier" when all of several are on one side', () => {
+    const all = votes([
+      ['M', 'yes'],
+      ['L', 'yes'],
+    ]);
+    expect(stanceLines(all, 2, true)).toEqual(['Löftets partier röstar ja']);
+  });
+
+  it("names the parties on another promise's card", () => {
+    const all = votes([
+      ['M', 'yes'],
+      ['L', 'yes'],
+    ]);
+    expect(stanceLines(all, 2, false)).toEqual(['Moderaterna och Liberalerna röstar ja']);
+  });
+
+  it('names a single party, parties with a recorded vote, and each side when they differ', () => {
+    expect(stanceLines(votes([['M', 'no']]), 1, true)).toEqual(['Moderaterna röstar nej']);
+    expect(stanceLines(votes([['M', 'yes']]), 2, true)).toEqual(['Moderaterna röstar ja']);
+    const split = votes([
+      ['M', 'yes'],
+      ['L', 'abstain'],
+    ]);
+    expect(stanceLines(split, 2, true)).toEqual([
+      'Moderaterna röstar ja',
+      'Liberalerna avstår från att rösta',
+    ]);
+    expect(stanceLines([], 2, true)).toEqual([]);
   });
 });

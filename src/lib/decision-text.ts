@@ -5,6 +5,7 @@
  */
 import { partyName } from '@/lib/promise-labels';
 import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
+import type { VoteValue } from '@/schema/promise';
 
 export const SECTION_TITLES = {
   decision: 'Beslutet',
@@ -73,8 +74,12 @@ export function countWord(n: number, neuter = false): string {
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** "148 ja, 147 nej, 0 avstår, 54 frånvarande", the vote bar's text alternative. */
-export function tallyLabel([yes, no, abstain, absent]: readonly number[]): string {
-  return `${yes} ja, ${no} nej, ${abstain} avstår, ${absent} frånvarande`;
+export function tallyLabel(
+  [yes, no, abstain, absent]: readonly number[],
+  labels: readonly string[] = ['ja', 'nej', 'avstår'],
+): string {
+  const [a, b, c] = labels.map((l) => l.toLowerCase());
+  return `${yes} ${a}, ${no} ${b}, ${abstain} ${c}, ${absent} frånvarande`;
 }
 
 export function joinNames(names: readonly string[]): string {
@@ -298,19 +303,46 @@ export function moreLawsSummary(firstSfs: string, total: number): string {
 // --- the decision card on the promise page --------------------------------------------------------
 
 export const CARD_LABEL = 'Riksdagsbeslut';
-export const TRAIL_LABEL = 'Dokument';
 export const CONTROL_HEADING = 'Beslut och dokument att kontrollera mot';
 
 /** Said after a document in the trail that the promise does not cite. */
 export const notLinkedNote = (kind: 'prop' | 'bet' | 'sfs') =>
   kind === 'bet' ? 'inte kopplat till löftet' : 'inte kopplad till löftet';
 
-export const readMore = (hasVotes: boolean) =>
-  hasVotes ? 'Läs om beslutet och se alla röster' : 'Läs om beslutet';
+const STANCE_PHRASES: Record<VoteValue, string> = {
+  yes: 'röstar ja',
+  no: 'röstar nej',
+  abstain: 'avstår från att rösta',
+  absent: 'är frånvarande',
+};
+
+/**
+ * How the promise's parties vote, one line per side they are on. "Löftets partier" when a promise
+ * of several parties has them all on one side, and only where the promise is the page's own: on
+ * another promise's card the words would point at the wrong one.
+ */
+export function stanceLines(
+  votes: readonly { party: string; stance: VoteValue }[],
+  promiseParties: number,
+  ownPromise: boolean,
+): string[] {
+  const [first] = votes;
+  if (!first) return [];
+  const together = ownPromise && promiseParties > 1 && votes.length === promiseParties;
+  if (together && votes.every((v) => v.stance === first.stance)) {
+    return [`Löftets partier ${STANCE_PHRASES[first.stance]}`];
+  }
+  return [...new Set(votes.map((v) => v.stance))].map((stance) => {
+    const names = votes.filter((v) => v.stance === stance).map((v) => partyName(v.party));
+    return `${joinNames(names)} ${STANCE_PHRASES[stance]}`;
+  });
+}
 
 /** What the card says about a law's date: the evidence's date is the day it starts, or was issued. */
 export function lawDateNote(date: string, unset: boolean): string {
-  return unset ? `utfärdad ${date}, datum för ikraftträdande inte bestämt` : `börjar gälla ${date}`;
+  return unset
+    ? `utfärdad ${longDate(date)}, datum för ikraftträdande inte bestämt`
+    : `börjar gälla ${longDate(date)}`;
 }
 
 /**

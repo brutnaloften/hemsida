@@ -1,12 +1,12 @@
 ---
 /**
- * A yrkande group's votes: for and against the yrkande where the data says so, else what is known
- * about the vote on the committee's point.
+ * A yrkande group's votes: för and emot the yrkande where the data says so, else what is known
+ * about the vote on the committee's point. The figures are the shared vote block, with the notes
+ * under it one per line.
  */
-import { PartyChip } from '@/components/ui/party-chip';
-import { voteSides, type PartyRef } from '@/lib/decision-page';
+import { VoteSummary } from '@/components/ui/vote-summary';
+import { roleRecord, sideParties, type PartyRef } from '@/lib/decision-page';
 import * as text from '@/lib/motion-page';
-import { partyName } from '@/lib/promise-labels';
 
 interface Props {
   votes: text.YrkandeVote[];
@@ -16,49 +16,45 @@ interface Props {
   answer: text.Answer;
 }
 const { votes, parties, count, answer } = Astro.props;
-// With several points, each line names its own.
+// With several points, each block names its own.
 const several = votes.length > 1;
+const roles = roleRecord(parties);
+const labels = text.MOTION_VOTE_LABELS;
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const blocks = votes.flatMap((v) => {
+  const tally = v.motion ?? v.point.vote;
+  const said = v.motion ? undefined : text.pointVoteText(v);
+  // Nothing is known of the vote: say nothing.
+  if (!tally && !said) return [];
+  // First in the block, so that it is read with it; a vote on the point already names it.
+  const label = several && (v.motion || !v.point.vote) ? `punkt ${v.point.punkt}` : undefined;
+  const notes = [
+    v.ref.part && text.PART_NOTE,
+    v.motion && count > 1 && 'en gemensam omröstning',
+    !v.motion && text.lostPointNote(v, answer, count),
+  ].filter((n): n is string => !!n);
+  return [{ motion: !!v.motion, tally, said, label, notes }];
+});
 ---
 
 {
-  votes.map((v) => {
-    const notes = [
-      // A vote on the point already names it.
-      several && (v.motion || !v.point.vote) && `punkt ${v.point.punkt}`,
-      v.ref.part && text.PART_NOTE,
-      v.motion && count > 1 && 'en gemensam omröstning',
-    ].filter(Boolean);
-    if (!v.motion) {
-      const said = text.pointVoteText(v);
-      const lost = text.lostPointNote(v, answer, count);
-      return (
-        said && (
-          <div class="space-y-1 text-sm text-muted-foreground">
-            <p>{[said.charAt(0).toUpperCase() + said.slice(1), ...notes].join(' · ')}</p>
-            {lost && <p>{lost}</p>}
-          </div>
-        )
-      );
-    }
-    const [yes, no, abstain] = v.motion.totals;
-    return (
-      <div class="space-y-1">
-        <p class="text-sm">
-          <strong>{yes}</strong> för &middot; <strong>{no}</strong> emot
-          {abstain > 0 && <> &middot; <strong>{abstain}</strong> avstår</>}
-          {notes.length > 0 && <span class="text-muted-foreground"> &middot; {notes.join(' · ')}</span>}
-        </p>
-        <ul class="flex flex-wrap gap-x-4 gap-y-2">
-          {voteSides(v.motion.parties, parties).map((side) => (
-            <li class="flex flex-wrap items-center gap-1">
-              <span class="mr-1 text-xs text-muted-foreground">{text.MOTION_VOTE_LABELS[side.value as 'yes' | 'no' | 'abstain']}</span>
-              {side.parties.map(({ party, role }) => (
-                <PartyChip party={party} role={role} size="inline" title={partyName(party)} />
-              ))}
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  })
+  blocks.length > 0 && (
+    <div class="grid gap-4">
+      {blocks.map(({ motion, tally, said, label, notes }) => (
+        <div class="grid max-w-sm gap-2">
+          {label && <p class="text-sm font-medium">{capitalize(label)}</p>}
+          {said && <p class="text-sm text-muted-foreground">{capitalize(said)}</p>}
+          {tally && (
+            <VoteSummary
+              totals={tally.totals}
+              sides={sideParties(tally.parties, parties)}
+              roles={roles}
+              labels={motion ? [labels.yes, labels.no, labels.abstain] : undefined}
+            />
+          )}
+          {notes.map((n) => <p class="text-sm text-muted-foreground">{capitalize(n)}</p>)}
+        </div>
+      ))}
+    </div>
+  )
 }
