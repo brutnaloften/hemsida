@@ -1,0 +1,85 @@
+{
+  "level": "kommun",
+  "slug": "orebro",
+  "code": "1880",
+  "name": "Örebro",
+  "officialName": "Örebro kommun",
+  "preposition": "i",
+  "region": "orebro-lan",
+  "minutesUrl": "https://www.orebro.se/kommun--politik/politik--beslut/kommunfullmaktige.html",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "ÖrP",
+      "name": "Örebropartiet",
+      "national": null
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 65,
+      "seats": {
+        "S": 19,
+        "ÖrP": 11,
+        "M": 10,
+        "V": 7,
+        "C": 4,
+        "KD": 4,
+        "SD": 4,
+        "L": 3,
+        "MP": 3
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["S", "C", "M"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

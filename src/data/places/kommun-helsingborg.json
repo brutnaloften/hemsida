@@ -1,0 +1,79 @@
+{
+  "level": "kommun",
+  "slug": "helsingborg",
+  "code": "1283",
+  "name": "Helsingborg",
+  "officialName": "Helsingborgs stad",
+  "preposition": "i",
+  "region": "skane",
+  "minutesUrl": "https://diariet.helsingborg.se/",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 65,
+      "seats": {
+        "S": 20,
+        "M": 17,
+        "SD": 12,
+        "V": 6,
+        "C": 3,
+        "MP": 3,
+        "KD": 2,
+        "L": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["L", "KD", "M", "SD"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

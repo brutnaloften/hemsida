@@ -1,0 +1,78 @@
+{
+  "level": "region",
+  "slug": "gavleborg",
+  "code": "21",
+  "name": "Gävleborg",
+  "officialName": "Region Gävleborg",
+  "preposition": "i",
+  "minutesUrl": "https://moten.lg.se/committees/regionfullmaktige",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    },
+    {
+      "code": "SJPG",
+      "name": "Sjukvårdspartiet Gävleborg",
+      "national": null
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 75,
+      "seats": {
+        "S": 24,
+        "M": 14,
+        "SD": 14,
+        "V": 7,
+        "C": 6,
+        "KD": 5,
+        "MP": 3,
+        "SJPG": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["V", "S", "MP", "C"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "level": "kommun",
+  "slug": "goteborg",
+  "code": "1480",
+  "name": "Göteborg",
+  "officialName": "Göteborgs Stad",
+  "preposition": "i",
+  "region": "vastra-gotaland",
+  "minutesUrl": "https://goteborg.se/wps/portal/start/kommun-och-politik/handlingar-och-protokoll/namndhandlingar/valj-namnd-och-ar",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "DEM",
+      "name": "Demokraterna",
+      "national": null
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 81,
+      "seats": {
+        "S": 23,
+        "M": 15,
+        "V": 13,
+        "MP": 7,
+        "SD": 7,
+        "DEM": 6,
+        "C": 4,
+        "KD": 3,
+        "L": 3
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["V", "S", "MP"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

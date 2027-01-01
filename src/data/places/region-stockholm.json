@@ -1,0 +1,78 @@
+{
+  "level": "region",
+  "slug": "stockholm",
+  "code": "01",
+  "name": "Stockholm",
+  "officialName": "Region Stockholm",
+  "preposition": "i",
+  "minutesUrl": "https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 149,
+      "seats": {
+        "S": 42,
+        "M": 36,
+        "V": 18,
+        "SD": 15,
+        "KD": 11,
+        "MP": 11,
+        "C": 10,
+        "L": 6
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["S", "MP", "C", "L", "KD"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

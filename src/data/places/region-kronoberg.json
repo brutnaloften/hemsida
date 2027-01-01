@@ -1,0 +1,78 @@
+{
+  "level": "region",
+  "slug": "kronoberg",
+  "code": "07",
+  "name": "Kronoberg",
+  "officialName": "Region Kronoberg",
+  "preposition": "i",
+  "minutesUrl": "https://www.regionkronoberg.se/politik-och-demokrati/protokoll/",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "ViK",
+      "name": "Vård i Kronoberg",
+      "national": null
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 61,
+      "seats": {
+        "S": 17,
+        "M": 12,
+        "SD": 9,
+        "KD": 6,
+        "ViK": 6,
+        "V": 5,
+        "C": 4,
+        "MP": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["S", "M", "ViK"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

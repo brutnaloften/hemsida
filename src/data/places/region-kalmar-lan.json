@@ -1,0 +1,72 @@
+{
+  "level": "region",
+  "slug": "kalmar-lan",
+  "code": "08",
+  "name": "Kalmar län",
+  "officialName": "Region Kalmar län",
+  "preposition": "i",
+  "minutesUrl": "https://regionkalmar.se/politik-och-demokrati/moten-och-handlingar/protokoll/",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 67,
+      "seats": {
+        "S": 22,
+        "M": 13,
+        "SD": 12,
+        "KD": 8,
+        "C": 5,
+        "V": 5,
+        "MP": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["V", "S", "MP", "C"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}
