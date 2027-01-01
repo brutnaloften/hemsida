@@ -20,11 +20,12 @@ const link = 'underline underline-offset-4 hover:text-foreground';
 <section id="lokala-beslut" class="space-y-3 scroll-mt-20">
   <h2 class="text-xl font-semibold">Så visar vi beslut i regioner och kommuner</h2>
   <p>
-    Vi visar beslut som region- och kommunfullmäktige fattar. Val och interpellationer finns
-    inte med i listorna över beslut. Ett program läser besluten ur
-    fullmäktiges egna protokoll, utan någon AI-modell. Ett möte kommer med först när protokollet
-    är publicerat. Programmet förstår inte alla formuleringar, och då kan resultatet,
-    omröstningen eller en reservation saknas. Vi följer ännu inte löften i regioner och kommuner.
+    Vi visar beslut som region- och kommunfullmäktige fattar. Val finns bara med på mötets egen
+    sida, och bara när fullmäktige röstade om dem eller någon reserverade sig. Interpellationer
+    visar vi inte. Ett program läser besluten ur fullmäktiges egna protokoll, utan någon
+    AI-modell. Ett möte kommer med först när protokollet är publicerat. Programmet förstår inte
+    alla formuleringar, och då kan resultatet, omröstningen eller en reservation saknas. Vi följer
+    ännu inte löften i regioner och kommuner.
   </p>
   {
     covered.length > 0 && (
