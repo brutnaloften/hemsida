@@ -1,0 +1,20 @@
+{
+  "level": "region",
+  "slug": "vasterbotten",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "meetingsplus.vll.se",
+      "schedule": "ask-first",
+      "reason": "timed out 2026-12-31 and 2027-01-01, robots.txt never read (hemsida-iemu.25)",
+      "robotsRead": null
+    },
+    {
+      "host": "www.regionvasterbotten.se",
+      "schedule": "ask-first",
+      "reason": "waits for hemsida-iemu.25",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://meetingsplus.vll.se/committees/regionfullmaktige"]
+}

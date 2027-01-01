@@ -1,0 +1,20 @@
+{
+  "level": "kommun",
+  "slug": "malmo",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "motenmedborgarportal.malmo.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "malmo.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://motenmedborgarportal.malmo.se/committees/kommunfullmaktige"]
+}

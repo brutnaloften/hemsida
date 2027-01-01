@@ -1,0 +1,20 @@
+{
+  "level": "region",
+  "slug": "gotland",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "sammantraden.gotland.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "gotland.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://sammantraden.gotland.se/committees/regionfullmaktige"]
+}

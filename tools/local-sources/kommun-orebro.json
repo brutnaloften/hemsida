@@ -1,0 +1,14 @@
+{
+  "level": "kommun",
+  "slug": "orebro",
+  "adapter": "sitevision",
+  "hosts": [
+    {
+      "host": "www.orebro.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://www.orebro.se/kommun--politik/politik--beslut/kommunfullmaktige.html"]
+}

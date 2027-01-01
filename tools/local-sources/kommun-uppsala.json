@@ -1,0 +1,14 @@
+{
+  "level": "kommun",
+  "slug": "uppsala",
+  "adapter": "linklist",
+  "hosts": [
+    {
+      "host": "www.uppsala.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://www.uppsala.se/kommun-och-politik/organisation/ledning/kommunfullmaktige/"]
+}

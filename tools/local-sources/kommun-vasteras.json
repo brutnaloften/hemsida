@@ -1,0 +1,16 @@
+{
+  "level": "kommun",
+  "slug": "vasteras",
+  "adapter": "sitevision",
+  "hosts": [
+    {
+      "host": "www.vasteras.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": [
+    "https://www.vasteras.se/kommun-och-politik/moten-handlingar-och-protokoll/namndhandlingssok.html"
+  ]
+}

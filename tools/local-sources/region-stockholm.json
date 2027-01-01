@@ -1,0 +1,31 @@
+{
+  "level": "region",
+  "slug": "stockholm",
+  "adapter": "region-stockholm",
+  "hosts": [
+    {
+      "host": "www.regionstockholm.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "docs.netpublicator.com",
+      "schedule": "allowed",
+      "reason": "no robots.txt, undocumented API; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "www.netpublicator.com",
+      "schedule": "allowed",
+      "reason": "docs.netpublicator.com/robots.txt redirects here; no robots.txt; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": [
+    "https://www.regionstockholm.se/demokrati-politik/protokoll-och-handlingar/hitta-politiska-sammantradeshandlingar/arkiv---leta-bland-aldre-handlingar/regionfullmaktiges-arkiv-for-moteshandlingar/"
+  ],
+  "ids": {
+    "account": "r01124007"
+  }
+}

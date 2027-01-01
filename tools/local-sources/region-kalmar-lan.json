@@ -1,0 +1,14 @@
+{
+  "level": "region",
+  "slug": "kalmar-lan",
+  "adapter": "linklist",
+  "hosts": [
+    {
+      "host": "regionkalmar.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://regionkalmar.se/politik-och-demokrati/moten-och-handlingar/protokoll/"]
+}

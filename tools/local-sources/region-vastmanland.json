@@ -1,0 +1,20 @@
+{
+  "level": "region",
+  "slug": "vastmanland",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "meetingsplus.regionvastmanland.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    },
+    {
+      "host": "regionvastmanland.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://meetingsplus.regionvastmanland.se/committees/regionfullmaktige"]
+}

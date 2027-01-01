@@ -1,0 +1,14 @@
+{
+  "level": "kommun",
+  "slug": "stockholm",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "meetingspublic.stockholm.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://meetingspublic.stockholm.se/committees/kommunfullmaktige"]
+}

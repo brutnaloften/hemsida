@@ -1,0 +1,14 @@
+{
+  "level": "region",
+  "slug": "orebro-lan",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "politiskamoten.regionorebrolan.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://politiskamoten.regionorebrolan.se/committees/regionfullmaktige"]
+}

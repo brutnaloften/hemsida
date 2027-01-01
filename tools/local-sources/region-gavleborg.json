@@ -1,0 +1,14 @@
+{
+  "level": "region",
+  "slug": "gavleborg",
+  "adapter": "meetingplus",
+  "hosts": [
+    {
+      "host": "moten.lg.se",
+      "schedule": "allowed",
+      "reason": "robots.txt permits it",
+      "robotsRead": "2027-01-01"
+    }
+  ],
+  "start": ["https://moten.lg.se/committees/regionfullmaktige"]
+}
