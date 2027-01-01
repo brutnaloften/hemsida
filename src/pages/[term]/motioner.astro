@@ -1,0 +1,78 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import MotionList from '@/components/MotionList';
+import { AiTag } from '@/components/ui/ai-tag';
+import * as decisionText from '@/lib/decision-text';
+import { getMotionData, termsWithMotions } from '@/lib/motion-data';
+import { countRows, MOTION_PAGE_SIZE, partiesIn, resultsIn } from '@/lib/motion-filter';
+import * as text from '@/lib/motion-page';
+import { siteBase } from '@/lib/site-base';
+import { getDefaultTerm } from '@/lib/term-data';
+import { termPaths } from '@/lib/term-paths';
+import { termPagePath } from '@/lib/terms';
+
+export const getStaticPaths = termPaths;
+
+const term = Astro.params.term!;
+const base = siteBase();
+const { rows, roles } = await getMotionData(term);
+const counts = countRows(rows);
+const withRows = (await termsWithMotions()).filter((t) => t !== term);
+const defaultTerm = await getDefaultTerm();
+const other = withRows.includes(defaultTerm) ? defaultTerm : withRows.at(-1);
+const years = decisionText.termYears(term);
+// Only the first page is rendered into the HTML; the island fetches the rest.
+const initialRows = rows.slice(0, MOTION_PAGE_SIZE).map((r) => ({ ...r, text: '' }));
+---
+
+<Layout
+  title={`${text.LIST_TITLE} ${years} – Brutna Löften`}
+  description={text.listDescription(years, counts.total)}
+  term={term}
+  period={{ kind: 'motioner', term }}
+>
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <a href={`${base}${termPagePath('beslut', term)}`} class="text-sm text-muted-foreground hover:text-foreground">
+      &larr; {decisionText.LIST_TITLE} {years}
+    </a>
+    <h1 class="mt-5 font-serif text-3xl font-bold tracking-tight md:text-4xl">{text.LIST_TITLE} <span class="whitespace-nowrap">{years}</span></h1>
+    {
+      rows.length === 0 ? (
+        <div class="mt-6">
+          <p>{text.noMotions(years)}</p>
+          {other && (
+            <p class="mt-2">
+              <a href={`${base}${termPagePath('motioner', other)}`} class="underline underline-offset-2">
+                {text.listLink(decisionText.termYears(other))}
+              </a>
+            </p>
+          )}
+        </div>
+      ) : (
+        <>
+          <p class="mt-3 max-w-prose">{text.LIST_INTRO}</p>
+          <p class="mt-2 max-w-prose">
+            {text.LIST_SCOPE}{' '}
+            <a href={text.RIKSDAG_MOTIONS_URL} class="underline underline-offset-2">{text.RIKSDAG_MOTIONS_LINK}</a>.
+          </p>
+          <p class="mt-2 flex flex-wrap items-center gap-2">
+            <span>{text.listCountSentence(counts.total, counts.withPromises)}</span>
+            {counts.withPromises > 0 && <AiTag />}
+          </p>
+          <div class="mt-6">
+            <MotionList
+              client:load
+              initialRows={initialRows}
+              total={counts.total}
+              parties={partiesIn(rows)}
+              results={resultsIn(rows)}
+              roles={roles}
+              base={base}
+              dataUrl={`${base}${term}/motioner.json`}
+            />
+          </div>
+        </>
+      )
+    }
+  </div>
+</Layout>

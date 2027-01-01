@@ -14,6 +14,7 @@ export type PageKind =
   | 'party'
   | 'lofter'
   | 'beslut'
+  | 'motioner'
   | 'agreement'
   | 'senaste'
   | 'facit'
@@ -96,6 +97,8 @@ export function termPagePath(kind: PageKind, term: string, param?: string): stri
       return `${term}/lofter/`;
     case 'beslut':
       return `${term}/beslut/`;
+    case 'motioner':
+      return `${term}/motioner/`;
     case 'agreement':
       return `${term}/overenskommelse/${param ?? ''}/`;
     case 'senaste':

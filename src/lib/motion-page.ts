@@ -327,6 +327,46 @@ export function metaDescription(
   return `${answerSentence(m, decisions, today)}. Motion ${m.rm}:${m.number}${from}.`;
 }
 
+// --- the motion list ----------------------------------------------------------------------------
+
+export const LIST_TITLE = 'Motioner';
+
+export const LIST_INTRO =
+  'Här ser du partiernas egna förslag till riksdagen under mandatperioden och hur riksdagen svarar på dem.';
+
+/** Which motions have a page, as `tools/ingest-motions.ts` selects them. */
+export const LIST_SCOPE =
+  'Listan visar parti- och kommittémotioner som är kopplade till ett löfte eller som riksdagen tar ställning till i en omröstning. Andra motioner, till exempel enskilda ledamöters, finns';
+export const RIKSDAG_MOTIONS_LINK = 'hos riksdagen';
+export const RIKSDAG_MOTIONS_URL = 'https://www.riksdagen.se/sv/dokument-och-lagar/?doktyp=mot';
+
+/** Said on the decision list, before the link. */
+export const FROM_LIST_TEXT = 'Partiernas egna förslag finns under';
+
+export const listLink = (years: string) => `Se motionerna ${years}`;
+
+export const noMotions = (years: string) =>
+  `Vi har inte lagt in några motioner från mandatperioden ${years} ännu.`;
+
+const num = (n: number) => n.toLocaleString('sv-SE');
+
+/** How many of the list's motions are tied to a promise; the list has at least one motion. */
+export function listCountSentence(total: number, withPromises: number): string {
+  if (total === 1) {
+    return withPromises === 0
+      ? 'Motionen har inget kopplat löfte.'
+      : 'Motionen hör ihop med minst ett löfte.';
+  }
+  if (withPromises === 0) return `Ingen av de ${num(total)} motionerna har ett kopplat löfte.`;
+  if (withPromises === 1) return `En av ${num(total)} motioner hör ihop med minst ett löfte.`;
+  return `Av ${num(total)} motioner hör ${num(withPromises)} ihop med minst ett löfte.`;
+}
+
+export const listDescription = (years: string, total: number) =>
+  total === 0
+    ? noMotions(years)
+    : `Se vad partierna föreslår i riksdagen ${years} och hur riksdagen svarar.`;
+
 // --- linked promises ----------------------------------------------------------------------------
 
 export interface MotionPromise {

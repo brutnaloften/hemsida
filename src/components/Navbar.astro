@@ -31,7 +31,7 @@ const segments = Astro.url.pathname.slice(base.length - 1).split('/').filter(Boo
 const isCurrent = (section: string) =>
   segments.includes(section) ||
   (section === 'lofter' && segments[0] === 'lofte') ||
-  (section === 'beslut' && segments[0] === 'motion');
+  (section === 'beslut' && (segments[0] === 'motion' || segments.includes('motioner')));
 // "page" only on the section's own page; sub-pages (a party, a promise) mark their parent with "true".
 const current = (section: string) =>
   !isCurrent(section) ? undefined : segments.at(-1) === section ? 'page' : 'true';

@@ -4,6 +4,8 @@ import Layout from '../../layouts/Layout.astro';
 import DecisionList from '../DecisionList';
 import { AiTag } from '@/components/ui/ai-tag';
 import { getDecisionData, termsWithDecisions } from '@/lib/decision-data';
+import { termsWithMotions } from '@/lib/motion-data';
+import * as motionText from '@/lib/motion-page';
 import { committeeOptions, countRows, DECISION_PAGE_SIZE } from '@/lib/decision-filter';
 import * as text from '@/lib/decision-text';
 import { getDefaultTerm } from '@/lib/term-data';
@@ -21,6 +23,7 @@ const withRows = (await termsWithDecisions()).filter((t) => t !== term);
 const defaultTerm = await getDefaultTerm();
 const other = withRows.includes(defaultTerm) ? defaultTerm : withRows.at(-1);
 const years = text.termYears(term);
+const hasMotions = (await termsWithMotions()).includes(term);
 // Only the first page is rendered into the HTML; the island fetches the rest.
 const initialRows = rows.slice(0, DECISION_PAGE_SIZE).map((r) => ({ ...r, text: '' }));
 ---
@@ -56,6 +59,12 @@ const initialRows = rows.slice(0, DECISION_PAGE_SIZE).map((r) => ({ ...r, text: 
           <p class="mt-2 text-sm">
             <a href={`${base}om-metoden/#beslut`} class="underline underline-offset-2">Så visar vi besluten</a>
           </p>
+          {hasMotions && (
+            <p class="mt-2 text-sm">
+              {motionText.FROM_LIST_TEXT}{' '}
+              <a href={`${base}${termPagePath('motioner', term)}`} class="underline underline-offset-2">{motionText.LIST_TITLE}</a>.
+            </p>
+          )}
           <div class="mt-6">
             <DecisionList
               client:load
