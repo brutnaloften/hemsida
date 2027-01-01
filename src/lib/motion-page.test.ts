@@ -55,6 +55,17 @@ describe('answers', () => {
     );
   });
 
+  it('has a badge also when the answers differ', () => {
+    const m = withYrkanden(['Avslag', 'Bifall']);
+    expect(page.answerBadge(m, decisions)).toEqual({ label: 'Bifalls delvis', tone: 'mixed' });
+    const open = withYrkanden(['Avslag', null], null);
+    expect(page.answerBadge(open, decisions, '2026-09-30')).toEqual({
+      label: 'Svar återstår',
+      tone: 'neutral',
+    });
+    expect(page.answerBadge(withYrkanden(['Avslag']), decisions)).toEqual(page.ANSWERS.rejected);
+  });
+
   it('separates not decided from an answer the data lacks', () => {
     expect(page.commonAnswer(withYrkanden([null]), decisions)).toBe('missing');
     const during = '2026-09-30';

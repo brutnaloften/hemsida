@@ -1,5 +1,5 @@
 /** View logic and Swedish strings of /motion/<id>/, pure so it can be tested without Astro. */
-import type { MotionResult } from '@/lib/motion-filter';
+import { MOTION_RESULT_LABELS, MOTION_RESULT_TONES, type MotionResult } from '@/lib/motion-filter';
 import { isRiksdagEvidence } from '@/schema/promise';
 import type { RiksdagEvidence } from '@/schema/promise';
 import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
@@ -92,6 +92,18 @@ export function commonAnswer(
   return answers.size === 1 ? [...answers][0]! : null;
 }
 
+/** The badge for a motion as a whole: the one answer to all yrkanden, or their summary. */
+export function answerBadge(
+  m: Motion,
+  decisions: DecisionsByReport,
+  today = todayDate(),
+): { label: string; tone: 'yes' | 'no' | 'mixed' | 'neutral' } {
+  const common = commonAnswer(m, decisions, today);
+  if (common) return ANSWERS[common];
+  const result = motionResult(m.yrkanden.map((y) => answerOf(y, decisions, m.term, today)));
+  return { label: MOTION_RESULT_LABELS[result], tone: MOTION_RESULT_TONES[result] };
+}
+
 const yrkanden = (n: number) => `${countWord(n, true)} yrkande${n === 1 ? '' : 'n'}`;
 
 const allOf = (n: number) =>
@@ -106,18 +118,27 @@ export function answerSentence(
   decisions: DecisionsByReport,
   today = todayDate(),
 ): string {
+  return answerSentences(m, decisions, today).join('. ');
+}
+
+/** `answerSentence` as its sentences: the answers given, then those still open or without data. */
+export function answerSentences(
+  m: Motion,
+  decisions: DecisionsByReport,
+  today = todayDate(),
+): string[] {
   const n = m.yrkanden.length;
   switch (commonAnswer(m, decisions, today)) {
     case 'rejected':
-      return `Riksdagen avslår ${allOf(n)}`;
+      return [`Riksdagen avslår ${allOf(n)}`];
     case 'adopted':
-      return `Riksdagen bifaller ${allOf(n)}`;
+      return [`Riksdagen bifaller ${allOf(n)}`];
     case 'partly':
-      return `Riksdagen bifaller ${allOf(n)} delvis`;
+      return [`Riksdagen bifaller ${allOf(n)} delvis`];
     case 'pending':
-      return 'Riksdagen har inte avgjort motionen än';
+      return ['Riksdagen har inte avgjort motionen än'];
     case 'missing':
-      return `Riksdagens öppna data visar inget svar på ${n === 1 ? 'yrkandet' : 'yrkandena'}`;
+      return [`Riksdagens öppna data visar inget svar på ${n === 1 ? 'yrkandet' : 'yrkandena'}`];
   }
   const count = (a: Answer) =>
     m.yrkanden.filter((y) => answerOf(y, decisions, m.term, today) === a).length;
@@ -145,7 +166,7 @@ export function answerSentence(
   if (missing > 0) {
     parts.push(`Riksdagens öppna data visar inget svar på ${yrkanden(missing)}`);
   }
-  return parts.join('. ');
+  return parts;
 }
 
 /** Said after the sentence when the answers come in several decisions. */
