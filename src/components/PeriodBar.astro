@@ -3,10 +3,16 @@
  * Period bar: one segment per term, directly under the header on term-dependent
  * pages. Server-rendered links, no JS: segments from `sm` up (up to three terms),
  * a <details> dropdown on narrow screens or with more than three terms.
+ *
+ * With local levels on it also carries the level tabs, and on a region or kommun page the periods
+ * lead to that place's own pages (docs/design/level-tabs.md).
  */
+import LevelTabs from '@/components/LevelTabs.astro';
+import { activeLevels, isLocal, localPeriodPath, locatePath, showLevelTabs } from '@/lib/level';
+import { localLevelsConfig } from '@/lib/local-levels-config.mjs';
 import { siteBase } from '@/lib/site-base';
 import { getTerms } from '@/lib/term-data';
-import { dataStatusLabel, termPagePath, type PageKind } from '@/lib/terms';
+import { dataStatusLabel, defaultTerm, termPagePath, type PageKind } from '@/lib/terms';
 
 interface Props {
   kind: PageKind;
@@ -22,17 +28,28 @@ const { kind, term, param, subtitles = {} } = Astro.props;
 const base = siteBase();
 
 const allTerms = await getTerms();
+const defaultTermId = defaultTerm(allTerms);
+const location = locatePath(Astro.url.pathname.slice(base.length));
+const showTabs =
+  localLevelsConfig(process.env).enabled && showLevelTabs(location.level, term, defaultTermId);
 const items = allTerms.map((t) => ({
   id: t.id,
-  href: `${base}${termPagePath(kind, t.id, param)}`,
-  subtitle: subtitles[t.id] ?? dataStatusLabel(t, allTerms),
+  href: `${base}${
+    isLocal(location)
+      ? localPeriodPath(location, t.id, defaultTermId)
+      : termPagePath(kind, t.id, param)
+  }`,
+  // A place's periods say nothing about the national promises, only whether the term is over.
+  subtitle:
+    subtitles[t.id] ??
+    dataStatusLabel(isLocal(location) ? { ...t, promiseCount: 1, complete: false } : t, allTerms),
   current: t.id === term,
 }));
 const dropdownOnly = items.length > 3;
 const current = items.find((i) => i.current);
 ---
 
-<div class="border-b bg-muted" data-period-bar>
+<div class="border-b bg-muted" data-period-bar data-levels={showTabs ? '' : undefined}>
   <nav
     aria-label="Period"
     class="container mx-auto flex items-center gap-3 px-4 py-2 md:px-6"
@@ -92,4 +109,5 @@ const current = items.find((i) => i.current);
       </ul>
     </details>
   </nav>
+  {showTabs && <LevelTabs active={activeLevels(location)} />}
 </div>

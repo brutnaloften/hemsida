@@ -13,6 +13,7 @@ import {
 import { ANALYSIS_TAG_TEXT, ANALYSIS_TAG_TEXT_ID } from '../components/ui/analysis-tag';
 import { inPageHref } from '../lib/in-page-link';
 import { serializeJsonLd, type JsonLd } from '../lib/seo';
+import type { LocalSection } from '../lib/level';
 import type { PageKind } from '../lib/terms';
 import '../styles/globals.css';
 
@@ -32,6 +33,8 @@ interface Props {
   jsonLd?: (JsonLd | undefined)[];
   /** Share card for this page, a path relative to the site root. Defaults to the site-wide image. */
   image?: string;
+  /** On a region or kommun page: the sections the place has, for the header links. */
+  localSections?: LocalSection[];
   /** Renders the period bar under the header; set on term-dependent pages only. */
   period?: { kind: PageKind; term: string; param?: string; subtitles?: Record<string, string> };
   /**
@@ -57,6 +60,7 @@ const {
   feed,
   image,
   jsonLd = [],
+  localSections,
   period,
   noindex = false,
   privateUrl = false,
@@ -138,7 +142,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
       Hoppa till innehållet
     </a>
     <div class="flex flex-col min-h-screen">
-      <Navbar term={period?.term ?? term} />
+      <Navbar term={period?.term ?? term} sections={localSections} />
       {period && <PeriodBar {...period} />}
       <main id="innehall" tabindex="-1" class="flex-1 scroll-mt-16 focus:outline-none">
         <slot />

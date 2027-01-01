@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { LOCAL_LEVEL_ROUTES, localLevelsConfig } from './src/lib/local-levels-config.mjs';
 import { isSitemapPage, publishedDefaultTerm } from './src/lib/sitemap-filter.mjs';
 import { visibleRedirects } from './src/lib/unpublished-terms.mjs';
 import { WEB_SUBMISSION_ROUTES, webSubmissionConfig } from './src/lib/web-submission-config.mjs';
@@ -31,6 +32,7 @@ export default defineConfig({
   integrations: [
     react(),
     webSubmissionPages(),
+    localLevelPages(),
     // Leave out pages that are not their own canonical URL.
     sitemap({ filter: (page) => isSitemapPage(page, defaultTerm, outDir) }),
   ],
@@ -57,6 +59,23 @@ function webSubmissionPages() {
           );
         }
         for (const route of WEB_SUBMISSION_ROUTES) injectRoute(route);
+      },
+    },
+  };
+}
+
+/**
+ * Routes the region and kommun pages only while local levels are on
+ * (src/lib/local-levels-config.mjs).
+ * @returns {import('astro').AstroIntegration}
+ */
+function localLevelPages() {
+  return {
+    name: 'local-level-pages',
+    hooks: {
+      'astro:config:setup': ({ injectRoute }) => {
+        if (!localLevelsConfig(process.env).enabled) return;
+        for (const route of LOCAL_LEVEL_ROUTES) injectRoute(route);
       },
     },
   };
