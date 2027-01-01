@@ -21,6 +21,11 @@ export const SECTION_HEADINGS = [
   'Reservationer och särskilda yttranden',
   'Reservationslista',
   'Anteckning',
+  'Protokollsanteckning',
+  'Särskilt yttrande',
+  'Jäv',
+  'Deltar inte i beslutet',
+  'Beslutet skickas till',
   'Beslutsunderlag',
   'Expedieras till',
   'Handlingar i ärendet',
@@ -181,7 +186,8 @@ export function splitItems(lines: readonly string[]): {
  * heading (which may name people) is not taken for part of it.
  */
 const wraps = (line: string) =>
-  line.length >= 40 || /(-|,|\s(och|av|för|om|i|på|till|med|samt|den|det|en|ett))$/.test(line);
+  line.length >= 40 ||
+  /(-|,|\s(och|av|för|om|i|på|till|med|samt|den|det|en|ett|enligt))$/.test(line);
 
 const NEW_LINE =
   /^(Motion av|Motion från|Interpellation av|Hemställan|Framställan|Rekommendation från|Svarstid|Dnr)(?!\p{L})/u;

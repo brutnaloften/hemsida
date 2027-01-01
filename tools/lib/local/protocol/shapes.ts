@@ -15,14 +15,17 @@ const COUNCIL = String.raw`(?:Kommunful+mäktige|Regionfullmäktige|Fullmäktige
 const NAME = String.raw`\p{Lu}[\p{L}'’\-]*(?: (?:(?:af|von|van|de) )*\p{Lu}[\p{L}'’\-]*){1,4}(?: \((?:\p{Lu}{1,3}|[-–])\)s?)?`;
 const NAMES = `${NAME}(?:(?:, | och )${NAME})*`;
 
-const PARTY = String.raw`(?:Socialdemokraterna|Moderaterna|Sverigedemokraterna|Vänsterpartiet|Centerpartiet|Kristdemokraterna|Liberalerna|Miljöpartiet de gröna|Miljöpartiet De Gröna|Miljöpartiet)`;
+const PARTY = String.raw`(?:Malmölistan|Socialdemokraterna|Moderaterna|Sverigedemokraterna|Vänsterpartiet|Centerpartiet|Kristdemokraterna|Liberalerna|Miljöpartiet de gröna|Miljöpartiet De Gröna|Miljöpartiet)`;
 const PARTIES = `${PARTY}(?:(?:, | och )${PARTY})*`;
 
 /** Words that turn a decision around, limit it or point at something other than the item. */
 export const QUALIFIER =
-  /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig|delvis|utom|förutom|dock|men)(?!\p{L})|avslå|avslag|bifall|yrkande|återremi|remitt|bordl|avskri|upphäv|besvar|att-sats|motion/iu;
+  /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig|delvis|utom|förutom|dock|men|utgår)(?!\p{L})|skjut(?:s|as) upp|avslå|avslag|bifall|yrkande|återremi|remitt|bordl|avskri|upphäv|besvar|att-sats|motion/iu;
 
 // ---- Outcomes
+
+/** The verbs with which the council says yes to something. */
+const VERBS = 'antar|godkänner|fastställer|utser|utökar|ändrar|beviljar|befriar|uppdrar|uppmanar';
 
 /** What an approval is about; free text without a qualifier or a second verb. */
 const OBJECT = String.raw`(?<object>.+?)`;
@@ -40,7 +43,7 @@ export const APPROVALS: readonly RegExp[] = [
 
 /** The reason given after the subject of a motion. */
 const REASON = '(?: med hänvisning till vad som redovisas i ärendet)?';
-const MOTION_ABOUT = String.raw`motion(?:en)?(?: av ${NAMES})? om (?<object>.+?)${REASON}`;
+const MOTION_ABOUT = String.raw`motion(?:en)?(?: (?:av|från) (?<movers>${NAMES}))? om (?<object>.+?)${REASON}`;
 
 /** The council's own verb on the motion itself. */
 export const ON_THE_MOTION: readonly [LocalOutcome, RegExp][] = [
@@ -49,6 +52,28 @@ export const ON_THE_MOTION: readonly [LocalOutcome, RegExp][] = [
   ['rejected', whole(`(?:${COUNCIL} avslår motionen|Motionen avslås)`)],
   ['approved', whole(`${COUNCIL} bifaller ${MOTION_ABOUT}`)],
   ['approved', whole(`(?:${COUNCIL} bifaller motionen|Motionen bifalls)`)],
+  ['answered', whole(`${COUNCIL} anser ${MOTION_ABOUT.replace(REASON, '')} besvarad${REASON}`)],
+];
+
+/**
+ * The council takes note of something and decides nothing else: an outcome that is none of the
+ * others (`other`). Not with a word that says more than that.
+ */
+export const NOTING: readonly RegExp[] = [
+  whole('(?:Informationen|Redovisningen) noteras'),
+  whole(`${COUNCIL} lägger .+? till handlingarna`),
+  whole(String.raw`.+? läggs till handlingarna`),
+  whole(String.raw`.+? noteras inkomna`),
+];
+
+export const MORE_THAN_NOTING =
+  /(?<!\p{L})(inte|ej|men|dock)(?!\p{L})|avslå|avslag|bifall|återremi|godkän|fastställ|antas|antar/iu;
+
+/** One point of a decision on a motion with several. */
+export const MOTION_POINTS: readonly [LocalOutcome, RegExp][] = [
+  ['answered', whole(String.raw`Motionens \p{L}+ yrkande anses besvarat`)],
+  ['rejected', whole(String.raw`Motionens \p{L}+ yrkande avslås`)],
+  ['approved', whole(String.raw`Motionens \p{L}+ yrkande bifalls`)],
 ];
 
 export const OUTCOME_SHAPES: readonly [LocalOutcome, RegExp][] = [
@@ -56,7 +81,21 @@ export const OUTCOME_SHAPES: readonly [LocalOutcome, RegExp][] = [
   ['answered', whole('(?:Motionen|Interpellationen|Frågan) anses besvarad')],
   ['answered', whole('Interpellationen är besvarad')],
   ['answered', whole('Motionen besvaras med hänvisning till vad som sägs i utlåtandet')],
-  ['answered', whole(`${COUNCIL} anser motionen besvarad`)],
+  ['answered', whole(`${COUNCIL} anser motionen besvarad${REASON}`)],
+  ['tabled', whole(`${COUNCIL} bordlägger ärendet till ett kommande sammanträde`)],
+  [
+    'referred',
+    whole(
+      // The reason may not go on into a second decision.
+      String.raw`${COUNCIL} återremitterar ärendet(?: till \p{Ll}+(?:nämnden|styrelsen))?(?: för (?:att )?(?:(?! (?:inte|samtidigt|${VERBS}) ).)+)?`,
+    ),
+  ],
+  [
+    'referred',
+    whole(
+      'Ärendet återremitteras med stöd av kommunallagens regler om minoritetsåterremiss(?: och med motivering som anförs i (?:(?! inte ).)+)?',
+    ),
+  ],
   [
     'tabled',
     whole(
@@ -84,7 +123,7 @@ export const OUTCOME_SHAPES: readonly [LocalOutcome, RegExp][] = [
   [
     'lapsed',
     whole(
-      String.raw`Motioner som väckts under föregående mandatperiod(?:(?! inte ).)*, avskrivs från vidare behandling`,
+      String.raw`(?:Motioner|Interpellationer) som väckts under föregående mandatperiod(?:(?! inte ).)*, avskrivs från vidare behandling`,
     ),
   ],
 ];
@@ -99,12 +138,16 @@ export const NEUTRAL: readonly RegExp[] = [
   whole(String.raw`Ärendet anmäls till \p{Ll}+nämnden`),
   whole(String.raw`Utgifterna(?: för [^,]+?)? (?:ska rymmas inom|behandlas i) [^,]+`),
   whole(String.raw`Sammanträdet ajourneras mellan kl\. [\d.\- ]+`),
+  whole('Paragrafen förklaras omedelbart justerad'),
+  whole(String.raw`Sammanträdet ajourneras för \p{Ll}+ överläggning kl\. [\d.\- ]+`),
   whole(String.raw`Justering sker \p{L}+ [\d\-]+ klockan [\d:.]+ i [^.]+`),
 ];
 
 /** "Informationen noteras" with this account of the item means the motion was withdrawn. */
 export const NOTED = whole('Informationen noteras');
-export const WITHDRAWN_ACCOUNT = whole(`Anmäls att motionen från ${NAME} har dragits tillbaka`);
+export const WITHDRAWN_ACCOUNT = whole(
+  String.raw`Anmäls att motionen från ${NAMES}(?:, alla \(\p{Lu}{1,3}\))?,? har dragits tillbaka`,
+);
 
 // ---- Acclamation
 
@@ -122,6 +165,13 @@ export const ACCLAMATION: readonly RegExp[] = [
   ),
   whole(
     String.raw`Ordföranden ställer (?:först|sedan|slutligen) (?:[\p{L} ]+?(?:yrkandet|yrkandena|yrkande|yrkanden|förslag)) under proposition, bifall mot avslag(?: mot avslag)?, och finner att ${MEMBERS} (?:beslutat att avslå(?: avslagit)? \p{Ll}+|avslagit \p{Ll}+|beslutat ${PROPOSAL})`,
+  ),
+  whole(`Ordföranden finner att ${MEMBERS} (?:beslutar|beslutat) ${PROPOSAL}`),
+  whole(
+    'Ordföranden konstaterar att det finns ett förslag till beslut och att kommunfullmäktige beslutar enligt det förslaget',
+  ),
+  whole(
+    `${COUNCIL} beslutar utan omröstning med bifall till de föreliggande och framställda förslagen`,
   ),
   whole(
     `Ordförande ställer proposition(?: (?:på|mellan) förslagen)? och finner att ${MEMBERS} beslutar (?:${PROPOSAL}|enligt detta)`,
@@ -143,12 +193,128 @@ export const PROCEDURE: readonly RegExp[] = [
   ),
 ];
 
+// ---- A yes to the proposal of the board
+
+/** Free text inside one sentence, without an "att" clause, which may hold any decision. */
+const THING = String.raw`(?:(?! att ).)+?`;
+const DATE = String.raw`(?:den )?(?:\d{4}-\d\d-\s?\d\d|\d{1,2} \p{Ll}+ \d{4})`;
+/** What may follow "godkänns", "antas" and "fastställs". */
+const AFTER = String.raw`(?:,? att (?:börja )?gälla (?:från(?: och med)?|till(?: och med)?) ${DATE}(?: till (?:och med )?${DATE})?|,? och börjar gälla från ${DATE}|,? (?:enligt|i enlighet med) bilaga(?: [\d\-]+)?(?: till utlåtandet)?| med hänvisning till vad som sägs i utlåtandet| med föreslagna förändringar| i sin helhet)*`;
+const ASSEMBLY = String.raw`(?:Kommunful+mäktige|Regionfullmäktige|Fullmäktige)`;
+
+/**
+ * The sentences of a decision that say yes to something or carry it out. A decision is read as the
+ * board's proposal adopted only when each of its sentences is one of these, an approval
+ * (`APPROVALS`) or neutral. The object of one is held to the same words as an approval's.
+ */
+export const AFFIRMATIVE: readonly RegExp[] = [
+  whole(
+    String.raw`${ASSEMBLY} (?:${VERBS}) (?<object>${THING}(?:,? att (?:börja )?gälla ${THING})?)`,
+  ),
+  whole(String.raw`${ASSEMBLY} anser uppdrag (?<object>${THING}) som fullgjort`),
+  whole(
+    String.raw`${ASSEMBLY} beslutar(?: att)? (?:godkänna|anta|fastställa|uppdra) (?<object>.+?)`,
+  ),
+  whole(
+    String.raw`${ASSEMBLY} beslutar att tillsammans med (?<object>${THING}) bilda (?:den|en) ideella föreningen ${THING}`,
+  ),
+  whole(
+    String.raw`${ASSEMBLY} beslutar att (?<object>${THING}) (?:ska (?:vara|utbetalas|betalas ut|gälla) ${THING}|avvecklas från och med ${DATE}|utbetalas till ${THING})(?:: .+)?`,
+  ),
+  whole(String.raw`(?<object>${THING}),? (?:godkänns|antas|fastställs)${AFTER}`),
+  whole(
+    String.raw`\p{Lu}[\p{Ll}\-]+(?:nämnden|styrelsen) medges (?:rätt att (?:genomföra|fortsätta planera)|finansiering (?:om|med)) (?<object>.+?)`,
+  ),
+  whole(
+    String.raw`\p{Lu}[\p{Ll}\-]+(?:nämnden|styrelsen) (?:ges delegation att|får i uppdrag att|ska (?:genomföra|besluta om|utveckla|i den centrala upphandlingen)) (?<object>.+?)`,
+  ),
+  whole(
+    String.raw`(?:\p{Lu}\p{Ll}+ )?Stadshus AB uppmanas (?:att för egen del |ge )(?<object>.+?)`,
+  ),
+  whole(String.raw`Samtliga nämnder ska inarbeta (?<object>.+?)`),
+  whole(
+    String.raw`Arvode för (?<object>${THING}) om \d+ % av helt arvode (?:ska utges|upphör) från(?: och med)? ${THING}`,
+  ),
+  whole(
+    String.raw`(?:Kommunal inkomstskatt|Begravningsavgift) utdebiteras år \d{4} med (?<object>.+?)`,
+  ),
+  whole(String.raw`Partistöd utbetalas för \d{4} till (?<object>.+?)`),
+  whole(String.raw`(?<object>Revisorskollegiet) tilldelas \d[\d ]* tkr${THING}`),
+  whole(String.raw`(?<object>${THING}),? upphör därmed att gälla`),
+  // Wordings met in the pilot. Each is held to what it says there.
+  whole(
+    String.raw`(?<object>(?:Riktlinjer|Finanspolicy) .+?),? upphör därmed att gälla(?: när den nya enligt punkt \d+ börjar att gälla)?`,
+  ),
+  whole(
+    String.raw`(?<object>${THING}) godkänns och \p{Ll}+(?:nämnden|styrelsen) medges rätt att träffa (?:överenskommelsen?|erforderliga)(?: ${THING})?`,
+  ),
+  whole(
+    String.raw`${ASSEMBLY} uppmanar (?<object>\p{Ll}+ (?:nämnden|styrelsen)) att beakta ${THING}`,
+  ),
+  whole(
+    String.raw`\p{Lu}\p{Ll}+styrelsen utgör pensionsmyndighet och har i uppgift att tolka och tillämpa (?<object>${THING})`,
+  ),
+  whole(
+    String.raw`Delegation enligt punkt(?:en|erna) (?<object>[\d och,]+) ovan gäller tills vidare(?:, dock längst till .+)?`,
+  ),
+];
+
+/** Sentences in a decision that decide nothing: a lead-in, a publication, an answer to a referral. */
+export const BESIDE: readonly RegExp[] = [
+  whole('Kommunstyrelsen föreslår kommunfullmäktige besluta'),
+  whole(
+    'Föreskrifterna kungörs genom att det på kommunens digitala anslagstavla tillkännages att protokoll för de beslutade föreskrifterna har justerats',
+  ),
+  whole(String.raw`Som svar på minoritetsåterremissen hänvisas till vad som sägs i ${THING}`),
+];
+
+/** A finding by the chair, or by the council itself, that the board's proposal is the decision. */
+const BOARD = String.raw`(?:(?:kommun|region)styrelsens|presidiets) förslag(?: till beslut)?`;
+const BODY = String.raw`(?:kommun|region)?fullmäktige`;
+const PUT = String.raw`(?:ställer (?:(?! finner | bifalls| avslås).)+? och )?`;
+export const FOR_THE_PROPOSAL: readonly RegExp[] = [
+  whole(
+    String.raw`Ordföranden? ${PUT}finner att ${BODY} (?:beslutar|beslutat) (?:enligt|i enlighet med) ${BOARD}(?: med tillägg från borgarråd(?:et)? ${NAMES})?`,
+  ),
+  whole(
+    String.raw`Ordföranden? ${PUT}(?:finner|konstaterar) att ${BODY} (?:beslutat att bifalla|bifallit(?: samtliga beslutspunkter i)?) ${BOARD}(?: samt att kommunfullmäktige avslagit (?:ändringsyrkandet|tilläggsyrkandet))?`,
+  ),
+  whole(
+    String.raw`Ordföranden? (?:finner|konstaterar) att det (?:finns|bara föreligger) ett förslag till beslut och att ${BODY} (?:beslutar enligt det(?:ta)? förslag(?:et)?|bifallit detsamma)`,
+  ),
+  whole(
+    `${COUNCIL} beslutar utan omröstning med bifall till de föreliggande och framställda förslagen`,
+  ),
+];
+
+/** Other sentences of the handling that conclude nothing. */
+export const HANDLING: readonly RegExp[] = [
+  whole(
+    String.raw`Ordföranden konstaterar att det finns ett förslag till beslut och det är kommunstyrelsens förslag(?: med tillägg från borgarråd(?:et)? ${NAMES})?`,
+  ),
+  whole(
+    String.raw`Ordföranden konstaterar att det finns (?:två|tre|fyra|fem|sex|sju) förslag till beslut, kommunstyrelsens förslag(?:(?:,| samt| och) (?:\p{Lu}\p{Ll}+s(?: och \p{Lu}\p{Ll}+s)? förslag))+`,
+  ),
+  whole(String.raw`Under överläggningen i ärendet yttrar sig även ${NAMES}`),
+  whole(`${COUNCIL} godkänner följande propositionsordning`),
+  whole(
+    String.raw`${COUNCIL} godkänner en propositionsordning som innebär att (?:samtliga förslag ställs mot varandra|ordföranden först ställer varje beslutspunkt (?:(?! finner ).)+)`,
+  ),
+  whole('Protokollet för detta ärende läses upp och förklaras omedelbart justerat'),
+  whole(
+    'Ordföranden frågar om kommunfullmäktige godtar kompletteringen av ärendets beslutsunderlag och finner att så är fallet',
+  ),
+];
+
 // ---- Votes
 
 /** The figures of a vote: yes, no. */
 export const FIGURES: readonly RegExp[] = [
   whole(
     String.raw`Omröstning(?:en)? (?:genomförs med omröstningsapparat och )?utfaller med (\d+) ja-röster mot (\d+) nej-röster`,
+  ),
+  whole(
+    String.raw`(?:Omröstningsresultat )?Omröstning \d+, med (\d+) ja-röster (?:mot|och) (\d+) nej-röster beslutar kommunfullmäktige enligt .+?`,
   ),
   whole(String.raw`Vid omröstning lämnas (\d+) JA-röster och (\d+) NEJ-röster`),
   whole(
@@ -176,6 +342,13 @@ export const WORDING_YES = whole(
 );
 export const WORDING_NO = whole('Den röstar nej som vill (?<no>.+?)');
 
+/** A wording with the number of its vote: "Omröstning 2, den som vill … röstar ja." */
+export const NUMBERED_YES = whole(
+  String.raw`Omröstning (?<n>\d+), den som vill (?<yes>(?:(?! röstar ).)+) röstar ja`,
+);
+export const NUMBERED_NO = whole(String.raw`Den som vill (?<no>(?:(?! röstar ).)+) röstar nej`);
+export const NUMBERED_FIGURES = /^(?:Omröstningsresultat )?Omröstning (\d+),/u;
+
 /** May stand between the wording and its figures. */
 export const BEFORE_FIGURES: readonly RegExp[] = [
   whole('Vinner nej har (?:kommunfullmäktige|regionfullmäktige?) beslutat .+'),
@@ -184,31 +357,53 @@ export const BEFORE_FIGURES: readonly RegExp[] = [
 
 // ---- Reservations
 
-/** A reservation; the parties are the party marks and the party names after "ledamöter". */
+const COURT = String.raw`(?:kommun|region)fullmäktiges`;
+const ALL_OF = String.raw`(?:,? som samtliga ledamöter i (?<all>${PARTIES})(?: ställer)? sig bakom)?`;
+const MARK = String.raw`\(\p{Lu}{1,3}\)`;
+
+/**
+ * A reservation; the parties are the party marks (`who`, `marks`), the party names after
+ * "ledamöter" (`all`) and, in a list of group reservations, the abbreviations after "för" (`list`).
+ */
 export const RESERVATIONS: readonly RegExp[] = [
   whole(
-    String.raw`Mot (?:kommun|region)fullmäktiges beslut anmäler (?<who>${NAME}) reservation(?:,? som samtliga ledamöter i (?<all>${PARTIES})(?: ställer)? sig bakom)?`,
+    String.raw`Mot (?:${COURT} beslut(?: i ärendet)?|(?:kommun|region)fullmäktige) anmäler (?<who>${NAME}) (?:grupp)?reservation${ALL_OF}`,
   ),
   whole(
-    String.raw`Mot (?:kommun|region)fullmäktiges beslut har (?<who>${NAMES}) inkommit med en (?:gemensam )?(?:skriftlig )?reservation(?:,? som samtliga ledamöter i (?<all>${PARTIES}) ställer sig bakom)?`,
+    String.raw`Mot (?:${COURT} beslut(?: i ärendet)?|(?:kommun|region)fullmäktige) har (?<who>${NAMES}) inkommit med en (?:gemensam )?(?:skriftlig )?(?:grupp)?reservation${ALL_OF}`,
   ),
   whole(
-    String.raw`Samtliga ledamöter för (?<all>${PARTIES}) reserverar sig mot beslutet till förmån för det egna förslaget`,
+    String.raw`Mot ${COURT} beslut anmäler (?<marks>${MARK}(?:(?:, | och )${MARK})*) gruppreservation till förmån för respektive förslag`,
   ),
   whole(
-    String.raw`Ledamöter från (?<all>${PARTIES}) reserverar sig (?:till förmån för ${NAME}s? yrkande|enligt bilaga)`,
+    String.raw`Efter avslutad behandling av budgetärendet anmäls gruppreservation, som samtliga ledamöter i respektive parti ställer sig bakom, mot ${COURT} beslut i hela ärendet enligt följande:(?<list>(?: - av ${NAME} för \p{Lu}{1,3} till förmån för eget budgetförslag \(bilaga \d+\) - (?:muntlig|skriftlig(?: \([^)]*\))?))+)(?: Mot ${COURT} beslut har (?<who>${NAMES}) inkommit med en gruppreservation${ALL_OF})?`,
+  ),
+  whole(
+    String.raw`Samtliga ledamöter för (?<all>${PARTIES}) reserverar sig mot beslutet (?:till förmån för (?:det egna förslaget|eget förslag till beslut)|och hänvisar till \p{Lu}\p{Ll}+s förslag till budget)`,
+  ),
+  whole(
+    String.raw`Ledamöter från (?<all>${PARTIES}) reserverar sig (?:till förmån för ${NAME}s? yrkande|till förmån för yrkandet från ${NAME} med flera enligt bilaga|enligt bilaga)`,
   ),
   whole(String.raw`Mot beslutet reserverar sig (?<who>${NAMES})`),
   whole(String.raw`Till förmån för \p{Lu}\p{Ll}+s förslag reserverar sig (?<who>${NAMES})`),
 ];
 
+/** A reservation followed by its own text, which may be any sentences. */
+export const RESERVATION_WITH_TEXT = whole(
+  String.raw`Samtliga ledamöter för (?<all>${PARTIES}) reserverar sig mot beslutet enligt följande`,
+);
+
 /** Other statements printed under a reservation heading. */
 export const NOT_A_RESERVATION: readonly RegExp[] = [
-  whole(String.raw`Reservationen intas som bilaga \d+ § \d+ till \p{Ll}+ protokoll`),
   whole(
-    String.raw`Till (?:kommun|region)fullmäktiges beslut (?:anmäler|har) ${NAMES}(?: inkommit med)? ett (?:gemensamt )?särskilt yttrande`,
+    String.raw`(?:Den skriftliga r|R)eservationen intas som bilaga \d+,? § \d+,? till \p{Ll}+ protokoll`,
   ),
-  whole(String.raw`Det särskilda yttrandet intas som bilaga \d+ § \d+ till \p{Ll}+ protokoll`),
+  whole(
+    String.raw`Till ${COURT} beslut(?: i ärendet)? (?:anmäler|har) ${NAMES}(?: inkommit med)? ett (?:gemensamt )?särskilt yttrande(?: som samtliga ledamöter inom ${PARTIES} ställer sig bakom)?`,
+  ),
+  whole(
+    String.raw`Det särskilda yttrandet intas som bilaga \d+,? § \d+(?:,? till \p{Ll}+ protokoll)?`,
+  ),
   whole(String.raw`${NAME} anmäler (?:ett )?särskilt yttrande`),
   whole(String.raw`Ledamöter från ${PARTIES} lämnar protokollsanteckning enligt bilaga`),
 ];

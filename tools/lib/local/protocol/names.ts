@@ -66,7 +66,12 @@ const ALLOWED = new Set(
     'Mötet Mötets Närvaro Ny Nya Nyväckta Partistöd Policy Prisceremonier Redovisning Regionfullmäktiges Reglemente ' +
     'Rekommendation Reviderad Reviderat Revidering Revisionsrapport Riktlinjer Sammanträdet Skrivelse Stadsgemensam ' +
     'Strategi Svar Tecknande Tillväxtkommissionen Trafik Upprop Uppdrag Uppräkning Utnämning Utredning Utseende ' +
-    'Val Valförslag Valärende Valärenden Vägledning Återrapport Ändring Överenskommelse Överlåtelse Övriga'
+    'Val Valförslag Valärende Valärenden Vägledning Återrapport Ändring Överenskommelse Överlåtelse Övriga ' +
+    'Antagande Arbetsordning Arvoden Avtalssamverkan Avveckling Bordläggning Borgensram Centrala Demokratiberedning ' +
+    'Exploateringsavtal Fastighets Finanspolicy God Granskning Hälso Investeringsstrategi Kollektivtrafiknämnd Ledning ' +
+    'Lokalanskaffning Miljöredovisning Minnesdokument Objektsgodkännande Omställningsstöd Organisation Patientnämnd ' +
+    'Protokoll Rapport Regionplan Regionstyrelse Regional Regler Revisionsrapport Revisorernas Sammanträdesdagar SoL ' +
+    'Taxa Tillstånd Uppdatering Uppföljning Valberedning Återrapportering'
   ).split(' '),
 );
 

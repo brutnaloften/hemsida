@@ -178,16 +178,29 @@ says how a member voted.
   per place.
 - Outcomes, acclamation, vote figures, the wording of yes and no, and reservations are read only
   from the sentences listed in `shapes.ts`, each matched against a whole sentence as these places
-  write it. A paraphrase or an added clause is not understood: the outcome is `other`, the method
-  `not_stated`, the meaning null or the reservations empty. An unknown sentence in a decision, in
-  vote figures or under a reservation heading gives a warning; a reservation written elsewhere may
-  not (see the limits below). To cover another sentence, add its exact shape there with a test, and
-  never a pattern that matches part of one.
-- The subject of a motion must be the one in the item's title, an approval of "att ..." is not read,
-  and adopting a proposal says nothing under a title that mentions a motion. A reservation by a
-  member whose party cannot be told gives no parties for the item.
-- The outcome needs every sentence of the decision to be known and to agree. It is never derived
-  from vote figures (a minority can win a referral), and a reservation is never a no vote.
+  write it. A paraphrase or an added clause is not understood: the outcome is `not_stated`, the
+  method `not_stated`, the meaning null or the reservations empty. An unknown sentence in a
+  decision, in vote figures or under a reservation heading gives a warning; a reservation written
+  elsewhere may not (see the limits below). To cover another sentence, add its exact shape there
+  with a test, and never a pattern that matches part of one.
+- `other` is an outcome that was read and is none of the rest: the council noted something, or
+  decided more than one thing. `not_stated` is everything that was not read.
+- The subject of a motion must be the one in the item's title, or the sentence must name the same
+  movers and word for word the same subject as the title of the item's only motion ("om att
+  stärka …" for "om stärk …"). An approval
+  of "att ..." is not read, and adopting a proposal says nothing under a title that mentions a
+  motion. A reservation by a member whose party cannot be told gives no parties for the item.
+- A decision with a sentence no outcome shape knows is still `approved` when it is an ordinary
+  decision that follows what the board proposed, read from known sentences only: every sentence of
+  the decision is a known yes (`APPROVALS`, `AFFIRMATIVE`) or neutral, and every sentence of the
+  handling is known (`FOR_THE_PROPOSAL`, `HANDLING`), with a finding for the board's or the
+  presidium's proposal or, where nothing is found, the decision word for word the one "Förslag till
+  beslut". Never where the item mentions a vote, or the title or decision a motion or a proposal
+  from the public. One unknown sentence gives `not_stated`.
+  The lists hold the wordings of the pilot's minutes, so expect more `not_stated` for a new place
+  until its wordings are added.
+- The outcome is never derived from vote figures (a minority can win a referral), and a
+  reservation is never a no vote.
 - Vote figures are read from the item's decision and voting sections and the appendix's result line.
   Where the members' answers do not add up to them, or a mark in a table cannot be tied to one
   member, the vote keeps totals only. This also happens when the minutes contradict themselves.
@@ -199,7 +212,7 @@ says how a member voted.
   (`title_shortened`), never a word that could be a person's name.
 - The result counts `other` and `not_stated` outcomes and lists warnings by paragraph and code.
 
-Limits to check in the pilot, where every vote and one full meeting per place is read by hand:
+Limits, to look for in a hand check:
 
 - A reservation sentence under "Beslutsgång", "Omröstning", "Yrkanden" or "Anteckning", or a
   "Reservationslista" with no "Reservationer" section, gives no parties and no warning. Region
@@ -217,6 +230,16 @@ Limits to check in the pilot, where every vote and one full meeting per place is
 - In a named list, a member with an unknown answer (such as "Jäv"), followed by a member without a
   party mark, takes that member's answer.
 - A "Reservationer" heading after the last item without a paragraph number is read as that item's.
+- A referral that takes only part of a motion ("överlämnar motion … för beredning") gives
+  `referred`. A title naming two motions whose decision words only the last is `not_stated` only if
+  the subjects differ.
+- What follows "reserverar sig mot beslutet enligt följande" is the party's own text and is passed
+  over: a reservation worded in an unknown way after it is lost without a warning.
+- A secret ballot at an election is not a vote: the method is `not_stated`.
+- A page number rule drops a line that holds only a number, so a title can end before its year.
+- The object of a known yes is free text: a second decision joined to it with "och" is not seen,
+  unless it holds a word an approval may not (`QUALIFIER`).
+- An election's outcome is often `not_stated`; elections are not counted as decisions.
 
 ## Ingest
 
@@ -253,8 +276,14 @@ its minutes, and one file per meeting that has minutes.
 - A second meeting on a day is `<date>-2`. A stored meeting keeps its name, also when its page is renamed.
 - URLs are stored as the pages link them, never as a redirect ended up.
 
-Known limits, to watch in the pilot:
+Known limits:
 
+- With two PDFs listed for a meeting, the merge takes per paragraph the one read fullest by count,
+  which may lack something the other has (`merge.ts`). A later run then keeps the stored file and
+  warns `paragraph_weaker_kept` for the whole meeting: compare the PDFs, then use `--allow-removal`.
+  None of the pilot's meetings lists two.
+- A new reading may drop `diarienummer`, or move members from a party to "without a party", without
+  a warning.
 - A page renamed and its PDF changed between two runs gives a second file, `<date>-2`, beside the old one,
   without a warning.
 - A page renamed while its PDF links stay the same keeps the old `url` in its file, and is asked for on every
@@ -279,6 +308,58 @@ Add a word to the list when a harmless link is withheld, never one that could be
 The report and the log hold URLs, counts and warning codes, no text from a document. The exit code is 1 when a
 PDF could not be read or a meeting did not pass the schema; a stopped place or a failed request is reported
 only.
+
+## Adding a place
+
+1. **Place record.** The place needs seats and parties, local ones included, in
+   `src/data/places/<level>-<slug>.json` (`docs/data-model.md`, "Building the records").
+2. **Config.** Add or check `tools/local-sources/<level>-<slug>.json`: hosts with schedule, reason and
+   `robotsRead`, and the start URL. A system without an adapter needs one first
+   (`tools/lib/local/adapters/`).
+3. **Dry run.** `ingest-local.ts --place <level>/<slug> --dry-run --report r.json`. The report lists
+   warnings by paragraph and code.
+4. **Profile.** Add the place to `profile.ts`: the case number's shape, the vote appendix format
+   (`voteLists`; search the text for "Voter", "Omröstning" and "ja-röster" before leaving it empty),
+   local party names as the minutes write them (to the record's codes) and `titleWords` (never a
+   word that could be a person's name). Add sentence shapes to `shapes.ts` for the commonest
+   unread decisions, each with a test using invented names. Run again with `--offline`.
+5. **Hand check** against the PDFs: every item of one full meeting, and every recorded vote and
+   every reservation of all meetings. Read every title and wording of yes and no for names.
+6. **Bar** for committing the data: all paragraphs accounted for; votes exact; no wrong party on any
+   reservation and at least 95 % of reserving parties found; `not_stated` at most 10 % of items of
+   kind `decision` and `motion_answer`. If reasonable profile work does not get there, stop and file
+   a decision bead with the numbers.
+
+## Pilot (hemsida-iemu.8, 2027-01-01)
+
+Stockholm, Malmö and Region Västmanland: every meeting from 2026-10-15 with minutes, 12 meetings and
+285 items. The shapes were written from these same minutes, so later minutes will read somewhat
+worse; run the hand check again on the first new meetings. The `not_stated` share is just inside the
+bar of 10 % (14 of 147 at most), and it includes the budgets of Stockholm and Region Västmanland.
+
+| Check                                                   | Result                 |
+| ------------------------------------------------------- | ---------------------- |
+| Paragraphs                                              | all accounted for      |
+| Recorded votes (yes, no, abstain, absent and per party) | 8 of 8 exact           |
+| Reserving parties in 56 items                           | 139 of 139, none wrong |
+| `not_stated` among 147 decisions and motion answers     | 14 (10 %)              |
+| Titles cut with "…" or generic among those              | 32 and 14              |
+
+No model is used: API cost 0 USD. Per place, with one run a week (4.3 a month):
+
+| Place       | Requests a run / month | MB downloaded a run / month | Committed, KB a month |
+| ----------- | ---------------------- | --------------------------- | --------------------- |
+| Stockholm   | 10 / 43                | 15.2 / 66                   | about 14              |
+| Malmö       | 7 / 30                 | 5.2 / 23                    | about 10              |
+| Västmanland | 7 / 30                 | 7.0 / 30                    | about 11              |
+| Average     | 8 / 35                 | 9.1 / 40                    | about 12              |
+| 26 places   | 208 / 900              | 240 / 1,030                 | about 300             |
+
+A run takes 52 s for the three places when nothing has changed (78 s with an empty cache, 32
+requests and 35 MB), so about 1.3 CI minutes a month per place, about 35 for 26, plus the job's own
+setup once a run. A meeting file is 2 to 14 KB, 7 KB on average: 1,040 meetings in a term are about
+7 MB of data. The pages that show them do not exist yet, so the 200 MB budget for local pages is not
+measured.
 
 ## MeetingPlus
 

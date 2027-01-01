@@ -16,17 +16,18 @@ export type MergedWarning = Omit<ParseWarning, 'code'> & {
   code: ParseWarning['code'] | 'split_items_differ';
 };
 
+/** `other` is a read outcome: the council noted something, or decided more than one thing. */
+const unread = (outcome: LocalItem['outcome']) => outcome === 'not_stated';
+
 /** How much of a decision was read. */
 const read = (item: LocalItem) =>
-  Number(item.outcome !== 'not_stated' && item.outcome !== 'other') +
+  Number(!unread(item.outcome)) +
   Number(item.method !== 'not_stated') +
   item.votes.length +
   item.reservations.length;
 
 const facts = (item: LocalItem) =>
   JSON.stringify([item.outcome, item.method, item.votes, item.reservations]);
-
-const unread = (outcome: LocalItem['outcome']) => outcome === 'not_stated' || outcome === 'other';
 
 /**
  * What an item holds, each counted on its own so that a gain in one cannot hide a loss in another:

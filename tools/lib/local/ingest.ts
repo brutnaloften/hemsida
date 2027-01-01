@@ -310,7 +310,7 @@ export async function ingestPlace(
     result.counts.items += data.items.length;
     result.counts.votes += data.items.reduce((n, i) => n + i.votes.length, 0);
     result.counts.decisionsNotRead += data.items.filter(
-      (i) => i.kind === 'decision' && (i.outcome === 'not_stated' || i.outcome === 'other'),
+      (i) => i.kind === 'decision' && i.outcome === 'not_stated',
     ).length;
 
     if (before) stored.splice(stored.indexOf(before), 1);

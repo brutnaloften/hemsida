@@ -34,12 +34,12 @@ const DEFAULT: MinutesProfile = {
 const PROFILES: Record<string, Partial<MinutesProfile>> = {
   'kommun/malmo': {
     diarienummer: /\bSTK-\d{4}-\d+\b/,
-    titleWords: ['Malmö', 'Malmöbor'],
+    parties: { Malmölistan: 'Mal', ML: 'Mal' },
+    titleWords: ['Malmö', 'Malmöbor', 'Länsstyrelsen', 'Skåne'],
   },
-  // No vote appendix seen in the term's minutes: reservations only.
   'kommun/stockholm': {
     diarienummer: /\bKS \d{4}\/\d+\b/,
-    voteLists: [],
+    voteLists: ['grouped'],
     titleWords: ['Stockholm'],
   },
   'region/vastmanland': {
