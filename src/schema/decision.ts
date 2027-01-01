@@ -153,6 +153,8 @@ export const decisionSchema = z
         /** The proposed or sitting prime minister, or the minister the declaration is about. */
         person: z.string().min(1),
         party: partySchema.optional(),
+        /** On a declaration of no confidence: it is about the prime minister, not another minister. */
+        prime_minister: z.literal(true).optional(),
         /** The protocol, as `<rm>:<number>`. */
         protocol: z.string().regex(/^\d{4}\/\d{2}:\d+$/),
       })

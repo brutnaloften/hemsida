@@ -6,6 +6,7 @@ import {
   protocolParagraphs,
   type MemberRow,
 } from './chamber-votes.ts';
+import { decisionId } from './decisions.ts';
 
 const p = (lines: string[]) => lines.map((l) => `<p>${l}</p>`).join('\n');
 
@@ -117,5 +118,30 @@ describe('chamberSections', () => {
   it('ignores the same heading without a vote, as in the table of contents', () => {
     const paragraphs = protocolParagraphs(p(['§ 1 Statsministeromröstning', '§ 2 Annat']));
     expect(chamberSections(paragraphs)).toEqual([]);
+  });
+});
+
+describe('two votes on one day', () => {
+  const vote = (beteckning: string, html: string) =>
+    chamberDecisionFile({
+      rm: '2022/23',
+      beteckning,
+      rows: rows(40, 150, 159),
+      protocol: { dok_id: 'HX099', number: '9', html },
+    });
+  const one = pm(
+    ['40 för godkännande', '150 för avslag', '159 avstod'],
+    'Mindre än hälften av riksdagens ledamöter hade röstat mot förslaget. Riksdagen hade alltså utsett Anna Testsson (S) till statsminister.',
+  ).html;
+
+  it('names the later one by its number', () => {
+    expect(vote('1017-1', one)!.id).toBe('2022-23-statsminister1017');
+    const second = vote('1017-2', one)!;
+    expect(second.id).toBe(decisionId(second.rm, second.beteckning));
+    expect(second.id).toBe('2022-23-statsminister1017n2');
+  });
+
+  it('refuses a tally that fits two items of the protocol', () => {
+    expect(() => vote('1017-1', one + one)).toThrow('2 protocol items');
   });
 });

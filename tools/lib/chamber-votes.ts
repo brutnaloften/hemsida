@@ -236,11 +236,15 @@ export function chamberDecisionFile(input: ChamberVoteInput): Decision | undefin
   if (!date) return undefined;
   const { parties, other, totals } = tallyRows(rows);
   const paragraphs = protocolParagraphs(protocol.html);
-  const section = chamberSections(paragraphs).find((s) =>
+  const [section, ...same] = chamberSections(paragraphs).filter((s) =>
     // Yes, no and abstentions: a protocol can leave out the line for the absent.
     s.tally.slice(0, 3).every((n, i) => n === totals[i]),
   );
   if (!section) return undefined;
+  // The tally is all that ties a section to its vote.
+  if (same.length > 0) {
+    throw new Error(`${rm} ${beteckning}: ${same.length + 1} protocol items have this tally`);
+  }
   const { kind } = section;
   const person = subject(kind, section);
   const party = partyOf(person, paragraphs);
@@ -259,7 +263,9 @@ export function chamberDecisionFile(input: ChamberVoteInput): Decision | undefin
   }
   const ids = new Set(rows.map((r) => r.votering_id));
   if (ids.size !== 1) throw new Error(`${rm} ${beteckning}: ${ids.size} vote ids`);
-  const slug = `${SLUGS[kind]}${beteckning.slice(0, 4)}`;
+  // A day's first vote is named by its date alone, a later one also by its number.
+  const number = Number(beteckning.slice(5));
+  const slug = `${SLUGS[kind]}${beteckning.slice(0, 4)}${number > 1 ? `n${number}` : ''}`;
   return decisionSchema.parse({
     id: `${rm.replace('/', '-')}-${slug}`,
     term: termOfRm(rm),
@@ -274,6 +280,8 @@ export function chamberDecisionFile(input: ChamberVoteInput): Decision | undefin
       kind,
       person,
       ...(party && { party }),
+      ...(kind === 'no_confidence' &&
+        /mot statsminister /.test(stated) && { prime_minister: true as const }),
       protocol: `${rm}:${protocol.number}`,
     },
     outcome: carried ? 'adopted' : 'rejected',

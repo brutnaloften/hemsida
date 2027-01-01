@@ -8,6 +8,7 @@ import {
   resultOf,
   touchedLine,
   YES_MEANS,
+  chamberStatement,
 } from './decision-text';
 import { orderedParties } from './decision-page';
 
@@ -160,5 +161,21 @@ describe('decisionRow on a chamber vote', () => {
 
   it('leaves the rule out where the tally says the result', () => {
     expect(row(chamber('2022-23-statsminister1017', '2022-2026')).note).toBeUndefined();
+  });
+});
+
+describe('chamberStatement', () => {
+  const vote = (term: string, id: string): Decision =>
+    JSON.parse(
+      readFileSync(new URL(`../data/${term}/decisions/${id}.json`, import.meta.url), 'utf8'),
+    );
+
+  it('is written in the present tense from the figures', () => {
+    expect(chamberStatement(vote('2026-2030', '2026-27-statsminister1015'))).toBe(
+      'Riksdagen säger nej till talmannens förslag att Magdalena Andersson (S) ska bli statsminister. 248 ledamöter röstar nej, och det räcker med 175 för att stoppa förslaget.',
+    );
+    expect(chamberStatement(vote('2018-2022', '2020-21-misstroende0621'))).toContain(
+      'entledigar talmannen statsministern',
+    );
   });
 });

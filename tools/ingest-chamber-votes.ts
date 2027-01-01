@@ -72,6 +72,8 @@ const latest = [...riksmoten].sort().at(-1);
 let written = 0;
 let unchanged = 0;
 const skipped: string[] = [];
+// One vote that fails does not stop the ones after it; the run still fails.
+const errors: string[] = [];
 for (const rm of riksmoten) {
   const slug = rm.replace('/', '-');
   const grouped = await get(
@@ -87,56 +89,65 @@ for (const rm of riksmoten) {
   if (rows.length >= 10_000) throw new Error(`${rm}: the list of votes is cut off`);
   const votes = [...new Set(rows.map((r) => r.bet))].filter((b) => CHAMBER_BETECKNING.test(b));
   for (const bet of votes) {
-    const date = chamberVoteDate(rm, bet)!;
-    const days = await get(
-      `protocols-${date}.json`,
-      `${BASE}/dokumentlista/?doktyp=prot&from=${date}&tom=${date}&utformat=json`,
-      rm === latest,
-    );
-    const members = await get(
-      `votes-${slug}-${bet}.json`,
-      `${BASE}/voteringlista/?rm=${encodeURIComponent(rm)}&bet=${bet}&sz=500&utformat=json`,
-    );
-    if (days === undefined || members === undefined) {
-      skipped.push(`${rm} ${bet}: not cached`);
-      continue;
-    }
-    const memberRows = list<MemberRow>(JSON.parse(members).voteringlista.votering);
-    let decision;
-    for (const p of list<{ dok_id: string; beteckning: string; rm: string }>(
-      JSON.parse(days).dokumentlista.dokument,
-    )) {
-      if (p.rm !== rm) continue;
-      const html = await get(`${p.dok_id}.html`, `${BASE}/dokument/${p.dok_id}.html`);
-      if (html === undefined) continue;
-      decision = chamberDecisionFile({
-        rm,
-        beteckning: bet,
-        rows: memberRows,
-        protocol: { dok_id: p.dok_id, number: p.beteckning, html },
-      });
-      if (decision) break;
-    }
-    if (!decision) {
-      // A Speaker election or a procedural vote, or a protocol not yet published.
-      skipped.push(`${rm} ${bet}: no prime minister or no-confidence vote in the protocol`);
-      continue;
-    }
-    const file = resolve(root, 'src/data', decision.term, 'decisions', `${decision.id}.json`);
-    const out = await format(`${decision.id}.json`, `${JSON.stringify(decision, null, 2)}\n`);
-    if (out.errors.length > 0) throw new Error(`${decision.id}: oxfmt: ${out.errors[0]!.message}`);
-    const { code } = out;
-    if (existsSync(file) && readFileSync(file, 'utf8') === code) {
-      unchanged++;
-      continue;
-    }
-    written++;
-    console.log(`${values['dry-run'] ? 'would write' : 'wrote'} ${decision.id}: ${decision.title}`);
-    if (!values['dry-run']) {
-      mkdirSync(dirname(file), { recursive: true });
-      writeFileAtomic(file, code);
+    try {
+      const date = chamberVoteDate(rm, bet)!;
+      const days = await get(
+        `protocols-${date}.json`,
+        `${BASE}/dokumentlista/?doktyp=prot&from=${date}&tom=${date}&utformat=json`,
+        rm === latest,
+      );
+      const members = await get(
+        `votes-${slug}-${bet}.json`,
+        `${BASE}/voteringlista/?rm=${encodeURIComponent(rm)}&bet=${bet}&sz=500&utformat=json`,
+      );
+      if (days === undefined || members === undefined) {
+        skipped.push(`${rm} ${bet}: not cached`);
+        continue;
+      }
+      const memberRows = list<MemberRow>(JSON.parse(members).voteringlista.votering);
+      let decision;
+      for (const p of list<{ dok_id: string; beteckning: string; rm: string }>(
+        JSON.parse(days).dokumentlista.dokument,
+      )) {
+        if (p.rm !== rm) continue;
+        const html = await get(`${p.dok_id}.html`, `${BASE}/dokument/${p.dok_id}.html`);
+        if (html === undefined) continue;
+        decision = chamberDecisionFile({
+          rm,
+          beteckning: bet,
+          rows: memberRows,
+          protocol: { dok_id: p.dok_id, number: p.beteckning, html },
+        });
+        if (decision) break;
+      }
+      if (!decision) {
+        // A Speaker election or a procedural vote, or a protocol not yet published.
+        skipped.push(`${rm} ${bet}: no prime minister or no-confidence vote in the protocol`);
+        continue;
+      }
+      const file = resolve(root, 'src/data', decision.term, 'decisions', `${decision.id}.json`);
+      const out = await format(`${decision.id}.json`, `${JSON.stringify(decision, null, 2)}\n`);
+      if (out.errors.length > 0)
+        throw new Error(`${decision.id}: oxfmt: ${out.errors[0]!.message}`);
+      const { code } = out;
+      if (existsSync(file) && readFileSync(file, 'utf8') === code) {
+        unchanged++;
+        continue;
+      }
+      written++;
+      console.log(
+        `${values['dry-run'] ? 'would write' : 'wrote'} ${decision.id}: ${decision.title}`,
+      );
+      if (!values['dry-run']) {
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileAtomic(file, code);
+      }
+    } catch (err) {
+      errors.push(`${rm} ${bet}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 }
 console.log(`chamber votes: ${written} written, ${unchanged} unchanged, ${skipped.length} skipped`);
 for (const s of skipped) console.log(`  ${s}`);
+for (const e of errors) console.error(`  failed ${e}`);
+if (errors.length > 0) process.exit(1);

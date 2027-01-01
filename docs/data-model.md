@@ -562,7 +562,7 @@ node --experimental-strip-types tools/ingest-chamber-votes.ts [--term T[,T]] [--
 ```
 
 - The open data files such a vote under the beteckning `MMDD-n`. What it was about is only in the protocol of that day, so a vote becomes a decision only when a protocol item with one of the three headings prints the same tally as the member rows. Speaker elections and procedural votes are listed and skipped.
-- `id` is `<rm>-statsminister<MMDD>` or `<rm>-misstroende<MMDD>`, `committee` is `KAM`, `dok_id` is the protocol's, `summary` is the protocol's own statement of the rule and the result, and the one point has `winner: chamber`.
+- `id` is `<rm>-statsminister<MMDD>` or `<rm>-misstroende<MMDD>`, with `n<number>` added for a day's later votes, `committee` is `KAM`, `dok_id` is the protocol's, `summary` is the protocol's own statement of the rule and the result (kept as the source; the page writes its own sentences from the figures), and the one point has `winner: chamber`.
 - `outcome` says whether what was put to the vote carried: a proposed or sitting prime minister falls only if at least 175 members vote no, so abstaining does not count against; a declaration of no confidence passes only if at least 175 vote yes. The schema rejects an outcome that does not follow from the totals.
 - The weekly pipeline runs it after `build-decisions` (step 9c). No model. A new vote gets no promise evidence by itself.
 

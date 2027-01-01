@@ -60,12 +60,27 @@ export const getStaticPaths = (async () => {
   const today = new Date().toISOString().slice(0, 10);
   return decisions.map((decision) => {
     const later = laterDecisions(decision, acts);
+    // The next time the chamber votes on a prime minister, after a vote that had one at stake.
+    const v = decision.chamber_vote;
+    const nextVote =
+      v && (v.kind !== 'no_confidence' || (v.prime_minister && decision.outcome === 'adopted'))
+        ? decisions
+            .filter(
+              (o) =>
+                o.term === decision.term &&
+                o.chamber_vote !== undefined &&
+                o.chamber_vote.kind !== 'no_confidence' &&
+                o.date > decision.date,
+            )
+            .sort((a, b) => a.date.localeCompare(b.date))[0]
+        : undefined;
     const term = terms.find((t) => t.id === decision.term);
     const touched = touchedPromises(decision, index, handlers);
     return {
       params: { id: decision.id },
       props: {
         decision,
+        nextVote: nextVote && { id: nextVote.id, date: nextVote.date },
         headline: headlines.get(decision.id),
         parties: orderedParties(term),
         touched,
@@ -90,7 +105,7 @@ export const getStaticPaths = (async () => {
   });
 }) satisfies GetStaticPaths;
 
-const { decision: d, parties, touched, analysis, state, later, moreLater, motionIds, hasMotionList } = Astro.props;
+const { decision: d, parties, touched, analysis, state, later, moreLater, motionIds, hasMotionList, nextVote } = Astro.props;
 const base = siteBase();
 const roles = new Map(parties.map((p) => [p.party, p.role]));
 const main = mainPoint(d);
@@ -98,6 +113,7 @@ const proposer = proposedBy(d);
 const result = text.resultOf(d);
 const headline = Astro.props.headline;
 const winner = text.winnerNote(main, d.laws.length > 0);
+const statement = text.chamberStatement(d);
 const summary = text.quotedSummary(d);
 const promiseCount = touched.same.length + touched.against.length;
 const showsVotes = [
@@ -181,7 +197,25 @@ const meta = 'text-sm text-muted-foreground';
         </section>
 
         {
-          summary.paragraphs.length > 0 && (
+          statement && (
+            <section class="mt-10" aria-labelledby="vad">
+              <h2 id="vad" class={h2}>{text.SECTION_TITLES.what}</h2>
+              <p class="mt-3">{statement}</p>
+              {nextVote && (
+                <p class="mt-2 text-sm">
+                  {text.NEXT_VOTE_LABEL}:{' '}
+                  <a href={`${base}beslut/${nextVote.id}/`} class="underline underline-offset-2">{text.longDate(nextVote.date)}</a>
+                </p>
+              )}
+              <p class="mt-2 text-sm text-muted-foreground">
+                {text.PROTOCOL_LABEL} &middot; <ExtLink href={betUrl}>{sourceName}</ExtLink>
+              </p>
+            </section>
+          )
+        }
+
+        {
+          !statement && summary.paragraphs.length > 0 && (
             <section class="mt-10" aria-labelledby="vad">
               <h2 id="vad" class={h2}>{text.SECTION_TITLES.what}</h2>
               <blockquote class="mt-3 space-y-2 border-l-4 border-foreground bg-muted py-3 pl-4 pr-4">
@@ -189,7 +223,7 @@ const meta = 'text-sm text-muted-foreground';
                 {summary.paragraphs.map((p) => <p>{p}</p>)}
               </blockquote>
               <p class="mt-2 text-sm text-muted-foreground">
-                {chamber ? text.PROTOCOL_LABEL : text.SUMMARY_LABEL} &middot; <ExtLink href={betUrl}>{sourceName}</ExtLink>
+                {text.SUMMARY_LABEL} &middot; <ExtLink href={betUrl}>{sourceName}</ExtLink>
               </p>
             </section>
           )

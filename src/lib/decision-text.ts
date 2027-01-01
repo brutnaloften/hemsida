@@ -44,12 +44,51 @@ export const YES_MEANS =
 type ChamberKind = NonNullable<Decision['chamber_vote']>['kind'];
 
 export const CHAMBER_BADGE = 'Omröstning i kammaren';
-export const PROTOCOL_LABEL = 'Ur riksdagens protokoll';
+export const PROTOCOL_LABEL = 'Källa';
 export const CHAMBER_INTRO =
   'För den här mandatperioden visar vi hittills bara omröstningarna om statsministern och om misstroende.';
 export const chamberDescription = (years: string) =>
   `Se hur partierna röstar om statsministern och om misstroende ${years}.`;
 export const protocolName = (protocol: string) => `Protokoll ${protocol}`;
+
+const chamberPerson = (v: NonNullable<Decision['chamber_vote']>) =>
+  v.party ? `${v.person} (${v.party})` : v.person;
+
+/** What a chamber vote decides, in place of a summary: written from the figures of the vote. */
+export function chamberStatement(d: Decision): string | undefined {
+  const v = d.chamber_vote;
+  if (!v) return undefined;
+  const who = chamberPerson(v);
+  const [yes, no] = d.points[0]!.vote!.totals;
+  const carried = d.outcome === 'adopted';
+  if (v.kind === 'prime_minister') {
+    return carried
+      ? `Riksdagen godkänner talmannens förslag att ${who} ska bli statsminister. ${no} ledamöter röstar nej, och det krävs 175 för att stoppa förslaget.`
+      : `Riksdagen säger nej till talmannens förslag att ${who} ska bli statsminister. ${no} ledamöter röstar nej, och det räcker med 175 för att stoppa förslaget.`;
+  }
+  if (v.kind === 'prime_minister_support') {
+    const opening = `Riksdagen prövar efter valet om ${who} har tillräckligt stöd som statsminister.`;
+    return carried
+      ? `${opening} ${no} ledamöter röstar nej, och det krävs 175 för att statsministern ska behöva avgå. Statsministern sitter kvar.`
+      : `${opening} ${no} ledamöter röstar nej och det krävs 175, så statsministern måste avgå.`;
+  }
+  if (!carried) {
+    return `Riksdagen säger nej till att förklara att ${who} inte har riksdagens förtroende. ${yes} ledamöter röstar ja, och det krävs 175.`;
+  }
+  const declared = `Riksdagen förklarar att ${who} inte har riksdagens förtroende. ${yes} ledamöter röstar ja, och det krävs 175.`;
+  return v.prime_minister
+    ? `${declared} Regeringen har en vecka på sig att besluta om extra val. Annars entledigar talmannen statsministern och de övriga statsråden.`
+    : `${declared} Talmannen entledigar statsrådet, om inte regeringen inom en vecka beslutar om extra val.`;
+}
+
+/** What the votes of a chamber vote are about, as the object of "röstar om". */
+function chamberSubject(v: NonNullable<Decision['chamber_vote']>): string {
+  const who = chamberPerson(v);
+  if (v.kind === 'no_confidence') return `misstroendeförklaringen mot ${who}`;
+  return `${who} som statsminister${v.kind === 'prime_minister_support' ? ' efter valet' : ''}`;
+}
+
+export const NEXT_VOTE_LABEL = 'Nästa omröstning om statsminister';
 
 /** What it takes, said above the tally: a member who abstains does not count against. */
 const CHAMBER_RULES: Record<ChamberKind, string> = {
@@ -352,6 +391,9 @@ export function metaDescription(
   point: DecisionPoint | undefined,
   hasPromises: boolean,
 ): string {
+  if (d.chamber_vote) {
+    return `${resultOf(d).label}. Se hur partierna röstar om ${chamberSubject(d.chamber_vote)}${hasPromises ? ' och vilka löften beslutet rör' : ''}.`;
+  }
   const hasVotes = d.points.some((p) => p.vote);
   const title = `”${d.title}”`;
   const shows = hasVotes

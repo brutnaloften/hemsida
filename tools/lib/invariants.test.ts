@@ -146,6 +146,12 @@ describe('decision-missing', () => {
     );
   });
 
+  it('does not count a chamber vote as the files of a term', () => {
+    const p = [promise('a', { evidence: [bet('B2')] })];
+    const vote = decision({ chamber_vote: {} as Decision['chamber_vote'] });
+    expect(ids(withDecisions(p, [vote]), 'decision-missing')).toEqual([]);
+  });
+
   it('flags a designation it cannot read a riksmöte from', () => {
     const p = [promise('a', { evidence: [bet('B2', { designation: 'JuU1' })] })];
     expect(ids(withDecisions(p, [decision()]), 'decision-missing')).toEqual(['B2']);
