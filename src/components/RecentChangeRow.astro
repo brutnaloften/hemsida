@@ -31,8 +31,8 @@ const base = siteBase();
     <a
       href={`${base}${promisePath(change.id)}`}
       class:list={[
-        'break-words font-medium focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring',
-        card && 'after:rounded',
+        'break-words focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring',
+        card ? 'text-pretty text-lg font-semibold leading-snug after:rounded' : 'font-medium',
       ]}
     >
       {change.title}

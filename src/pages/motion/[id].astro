@@ -147,7 +147,7 @@ const sourceLinks = decisions.map((d) => ({
 
         <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="svar">
           <h2 id="svar" class="mb-3 text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.answer}</h2>
-          {answer && <p class="mb-3"><ResultBadge {...text.ANSWERS[answer]} /></p>}
+          {answer && <p class="mb-3"><ResultBadge {...text.ANSWERS[answer]} size="box" /></p>}
           <p class="[overflow-wrap:anywhere]">
             {sentence}{single ? (
               <>

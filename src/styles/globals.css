@@ -435,7 +435,8 @@
     @apply min-w-0 underline underline-offset-2;
   }
   .verdict-badge,
-  .agreement-badge {
+  .agreement-badge,
+  .result-tag {
     @apply rounded;
     display: inline-flex;
     align-items: center;
@@ -625,30 +626,36 @@
     background-color: hsl(var(--border));
     background-image: none;
   }
-  /* `ResultBadge`: how a decision, motion or vote ends. */
+  /* `ResultBadge`: how a decision, motion or vote ends. The same filled tag as `.verdict-badge`
+     (shared rule above) with its palette; unlike a verdict, a long label may wrap. */
   .result-tag {
-    @apply inline-flex min-h-8 items-center gap-2 justify-self-start rounded border-2 px-3 py-0.5 text-sm font-semibold leading-snug;
+    @apply min-h-[26px] gap-1.5 justify-self-start px-3 py-0.5 leading-tight whitespace-normal;
+  }
+  .result-tag[data-size="box"] {
+    @apply min-h-8 px-4 text-sm;
   }
   .result-tag > svg {
-    @apply h-4 w-4 shrink-0;
+    @apply h-3.5 w-3.5 shrink-0;
   }
   .result-tag[data-tone="yes"] {
-    background-color: var(--vote-yes-bg);
-    color: var(--vote-yes-fg);
-    border-color: var(--vote-yes-border);
+    background-color: var(--verdict-fulfilled-bg);
+    color: var(--verdict-fulfilled-fg);
+    border-color: var(--verdict-fulfilled-border);
   }
   .result-tag[data-tone="no"] {
-    background-color: var(--vote-no-bg);
-    color: var(--vote-no-fg);
-    border-color: var(--vote-no-border);
+    background-color: var(--verdict-broken-bg);
+    color: var(--verdict-broken-fg);
+    border-color: var(--verdict-broken-border);
   }
   .result-tag[data-tone="mixed"] {
-    background-color: var(--vote-abstain-bg);
-    color: var(--vote-abstain-fg);
-    border-color: var(--vote-abstain-border);
+    background-color: var(--verdict-partially_fulfilled-bg);
+    color: var(--verdict-partially_fulfilled-fg);
+    border-color: var(--verdict-partially_fulfilled-border);
   }
   .result-tag[data-tone="neutral"] {
-    @apply border-foreground;
+    background-color: var(--verdict-not_assessable-bg);
+    color: var(--verdict-not_assessable-fg);
+    border-color: var(--verdict-not_assessable-border);
   }
   .vote-table {
     @apply mt-3 w-full border-collapse text-sm md:text-[0.9375rem];

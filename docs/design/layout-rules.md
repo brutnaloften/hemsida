@@ -60,9 +60,15 @@ It draws an 8px bar, then one row per side that has votes: label, figure, party 
 members are in the bar and its spoken label, not in a row. The result ("Riksdagen säger ja") goes
 above it and any note about the vote below.
 
-## The result badge
+## Verdict and outcome tags
 
-How a decision, motion, chamber vote or council item ends is always `ResultBadge` in
-`src/components/ui/result-badge.tsx`, on a line of its own: a check for yes, a cross for no, a
-half-filled square for partly, no icon for a neutral outcome. The label carries the meaning; the
-icon is hidden from screen readers. The owner picked this on 2027-01-01 (bead `hemsida-tk9v`).
+There is one filled tag style for verdicts and outcomes: flat fill, 4px corners, 13px semibold,
+26px high in lists and cards, 32px in the box at the top of a page (owner, 2027-01-01, bead
+`hemsida-tql6`). A verdict is `VerdictBadge`. How a decision, motion, chamber vote or council item
+ends is always `ResultBadge` in `src/components/ui/result-badge.tsx`, on a line of its own, with
+the verdict palette: yes as `fulfilled`, no as `broken`, partly as `partially_fulfilled`, neutral
+as `not_assessable`. It adds a check for yes, a cross for no, a half-filled square for partly, no
+icon for a neutral outcome (bead `hemsida-tk9v`). The label carries the meaning and may wrap; the
+icon is hidden from screen readers. The vote colours belong to vote displays only.
+
+Card titles have one size and weight in every card list: `text-lg font-semibold leading-snug`.
