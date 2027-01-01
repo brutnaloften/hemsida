@@ -263,8 +263,8 @@ node --experimental-strip-types tools/ingest-local.ts --place kommun/malmo [--pl
 
 `--term` (default: the term of today), `--scheduled`, `--offline` (cache only), `--recheck`, `--allow-removal`, `--dry-run` (no data
 file is written; documents are still fetched), `--root`, `--report <file.json>`, `--python` (python3 with
-`tools/requirements-pdf.txt`). `--all` takes the places whose hosts are all `allowed`; an `ask-first` place must
-be named. `--scheduled` takes only `allowed` places. A place with an `access` mark, or without an adapter, is
+`tools/requirements-pdf.txt`). `--all` takes the places a cron run would: hand-checked (`handChecked` in the
+source config) with hosts that are all `allowed`; any other must be named. `--scheduled` takes only those. A place with an `access` mark, or without an adapter, is
 skipped.
 
 For each place (`tools/lib/local/ingest.ts`): the meeting list, then every meeting of the term held by today,
@@ -333,6 +333,9 @@ reported only.
 | Dispatch with `places`    | `--place` for each, `ask-first` ones included |
 | Dispatch without `places` | `--all`                                       |
 
+The cron run, and a dispatch without places, take only places with `handChecked` in their source config: the
+date their data passed the hand check and the bar in "Adding a place". A dispatch may name any other place.
+
 ```bash
 gh workflow run local-ingest.yml -f places="kommun/stockholm kommun/malmo region/vastmanland"
 ```
@@ -344,6 +347,8 @@ minutes, so a meeting is polled until its protocol is there.
   stopping or failing does not stop the others.
 - The job summary has one line per place: new and updated meetings, nothing new, skipped, stopped or failed,
   with its requests and run time.
+- A place where a meeting names a party its record does not have is left out: nothing of it is written, it is a
+  warning annotation, and the other places go on. Add the party to the record or the profile, then run again.
 - A stopped place is a warning annotation on the run. A stop lasts one run only: if the site objects, set its
   hosts to `ask-first` or `never` in `tools/local-sources/` before the next cron run.
 - Changes are gated (`build`, `fmt:check`, `test`) and go into one PR labelled `local-ingest`, which holds only
@@ -374,6 +379,7 @@ minutes, so a meeting is polled until its protocol is there.
    reservation and at least 95 % of reserving parties found; `not_stated` at most 10 % of items of
    kind `decision` and `motion_answer`. If reasonable profile work does not get there, stop and file
    a decision bead with the numbers.
+7. **Weekly run.** When the data passes, set `handChecked` (today's date) in the config.
 
 ## Pilot (hemsida-iemu.8, 2027-01-01)
 

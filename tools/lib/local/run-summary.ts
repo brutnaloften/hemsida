@@ -37,6 +37,7 @@ function placeOutcome(p: RunReport['places'][number], newFiles: ReadonlySet<stri
     const status = p.stopped.status === undefined ? '' : ` ${p.stopped.status}`;
     parts.push(`**stopped** (${p.stopped.reason}${status})`);
   }
+  if (p.leftOut) parts.push(`**left out**: ${p.leftOut}`);
   if (added > 0) parts.push(plural(added, 'new meeting'));
   if (updated > 0) parts.push(plural(updated, 'updated meeting'));
   if (p.failures.length > 0) parts.push(plural(p.failures.length, 'failure'));
@@ -97,7 +98,7 @@ function escape(text: string, property = false): string {
 const warning = (title: string, message: string) =>
   `::warning title=${escape(title, true)}::${escape(message)}`;
 
-/** One warning annotation per stopped, failed or partly failed place. */
+/** Warning annotations for places that were stopped, left out or (partly) failed. */
 export function annotations(report: RunReport): string[] {
   const out: string[] = [];
   for (const p of report.places) {
@@ -110,6 +111,9 @@ export function annotations(report: RunReport): string[] {
             'if the site objects, set its hosts to ask-first or never before the next cron run.',
         ),
       );
+    }
+    if (p.leftOut) {
+      out.push(warning(`Left out: ${p.place}`, `${p.leftOut}; none of its changes are in the PR`));
     }
     if (p.failures.length > 0) {
       out.push(

@@ -23,6 +23,7 @@ const report: RunReport = {
   places: [
     place('kommun/malmo', { written: ['new.json', 'old.json'] }),
     place('kommun/stockholm'),
+    place('region/gotland', { leftOut: 'unknown party' }),
     place('region/vastmanland', {
       stopped: { reason: 'status', status: 403, url: 'https://example.se/list' },
     }),
@@ -37,6 +38,7 @@ describe('renderSummary', () => {
   it('has one line per place with its result, requests and time', () => {
     expect(summary).toContain('| kommun/malmo | 1 new meeting, 1 updated meeting | 5 | 12 s |');
     expect(summary).toContain('| kommun/stockholm | nothing new | 5 | 12 s |');
+    expect(summary).toContain('| region/gotland | **left out**: unknown party | 5 | 12 s |');
     expect(summary).toContain('| region/vastmanland | **stopped** (status 403) | 5 | 12 s |');
     expect(summary).toContain(
       '| region/vasterbotten | skipped (policy): ask-first: example.se | 0 | - |',
@@ -47,10 +49,11 @@ describe('renderSummary', () => {
 });
 
 describe('annotations', () => {
-  it('warns about a stopped and a failed place, and no other', () => {
+  it('warns about a stopped, a left out and a failed place, and no other', () => {
     const lines = annotations(report);
-    expect(lines).toHaveLength(2);
-    expect(lines[0]).toMatch(/^::warning title=Stopped%3A region\/vastmanland::status 403 at /);
-    expect(lines[1]).toBe('::warning title=Failed%3A region/halland::a | b%0Ac');
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toMatch(/^::warning title=Left out%3A region\/gotland::unknown party; /);
+    expect(lines[1]).toMatch(/^::warning title=Stopped%3A region\/vastmanland::status 403 at /);
+    expect(lines[2]).toBe('::warning title=Failed%3A region/halland::a | b%0Ac');
   });
 });

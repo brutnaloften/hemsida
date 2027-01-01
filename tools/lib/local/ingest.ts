@@ -84,6 +84,8 @@ export interface MeetingWarning extends Omit<MergedWarning, 'document' | 'code'>
 export interface PlaceResult {
   place: string;
   skipped?: string;
+  /** Why nothing of the place was written: its data would fail the checks of the repository. */
+  leftOut?: string;
   requests: number;
   downloadedBytes: number;
   stopped?: { reason: string; url: string; status?: number };
@@ -150,6 +152,8 @@ export async function ingestPlace(
   /** What the log and the report may call a URL: itself, or else a page that is safe to name. */
   const shown = (url: string, instead = config.start[0]!) => (isClear(url) ? url : instead);
   const listed = new Set<string>();
+  /** Written when the whole place has been read, so that a bad meeting can hold back all of it. */
+  const pending: { path: string; code: string }[] = [];
 
   const get = async (url: string) => {
     const doc = await fetcher.get(url);
@@ -326,10 +330,7 @@ export async function ingestPlace(
     }
     result.written.push(file);
     result.bytesWritten += Buffer.byteLength(out.code);
-    if (!dryRun) {
-      mkdirSync(dirname(path), { recursive: true });
-      writeFileAtomic(path, out.code);
-    }
+    pending.push({ path, code: out.code });
   }
 
   try {
@@ -358,6 +359,18 @@ export async function ingestPlace(
   } catch (err) {
     // Reported by the fetcher below.
     if (!(err instanceof PlaceStopped)) throw err;
+  }
+
+  // A party the place record lacks fails src/data/local.test.ts, and with it a whole CI run.
+  if (result.warnings.some((w) => w.code === 'unknown_party')) {
+    result.leftOut = 'a meeting names a party the place record does not have';
+    result.written = [];
+    result.bytesWritten = 0;
+  } else if (!dryRun) {
+    for (const { path, code } of pending) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileAtomic(path, code);
+    }
   }
 
   const report = fetcher.report();

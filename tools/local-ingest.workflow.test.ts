@@ -82,7 +82,7 @@ describe('local-ingest.yml', () => {
     return { ...result, args: args.split('ingest-local.ts ')[1]?.split(' --report')[0] };
   }
 
-  it('takes all allowed places as a scheduled run on the cron, whatever else is set', () => {
+  it('takes a scheduled run over all places on the cron, whatever else is set', () => {
     expect(fetchArgs('schedule', 'region/dalarna').args).toBe('--all --scheduled');
   });
 

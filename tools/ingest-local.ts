@@ -6,8 +6,8 @@
  *     [--term T] [--scheduled] [--offline] [--recheck] [--allow-removal] [--dry-run]
  *     [--root <dir>] [--report <file.json>] [--python path]
  *
- * `--all` takes the places whose hosts are all `allowed`; an `ask-first` place must be named.
- * `--scheduled` (a cron run) takes only `allowed` places, named or not. Reading the PDFs needs
+ * `--all` takes what a cron run would: the hand-checked places whose hosts are all `allowed`; any
+ * other must be named. `--scheduled` (a cron run) takes only those, named or not. Reading the PDFs needs
  * python3 with pypdf (tools/requirements-pdf.txt). Exits 1 when a document could not be read or a
  * meeting was invalid; a stopped place or a failed request is only reported.
  */
@@ -122,6 +122,7 @@ for (const p of places) {
       `${p.counts.decisionsNotRead} decisions without a read outcome; ${p.requests} requests, ` +
       `${(p.downloadedBytes / 1e6).toFixed(1)} MB; ${p.warnings.length} warnings`,
   );
+  if (p.leftOut) console.log(`  LEFT OUT, nothing written: ${p.leftOut}`);
   if (p.stopped) console.log(`  STOPPED (${p.stopped.reason}): ${p.stopped.url}`);
   for (const f of p.failures) console.log(`  failed: ${f.detail}: ${f.url}`);
   for (const w of p.warnings.filter((w) => NOTABLE.has(w.code))) {

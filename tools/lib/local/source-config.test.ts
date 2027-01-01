@@ -18,10 +18,20 @@ describe('tools/local-sources', () => {
     expect(configs.filter((c) => c.level === 'kommun')).toHaveLength(10);
   });
 
-  it('lets a cron run take every place but the two open ones', () => {
+  it('lets a cron run take only the hand-checked places', () => {
     const { selected, skipped } = selectPlaces(configs, { mode: 'scheduled' });
-    expect(skipped.map((s) => s.place)).toEqual(['region/vasterbotten', 'region/vasternorrland']);
-    expect(selected).toHaveLength(24);
+    expect(selected.map(placeKey)).toEqual([
+      'kommun/malmo',
+      'kommun/stockholm',
+      'region/vastmanland',
+    ]);
+    expect(skipped).toHaveLength(23);
+    expect(skipped).toContainEqual({ place: 'region/halland', reason: 'not hand-checked' });
+  });
+
+  it('lets a manual run name a place that is not hand-checked', () => {
+    const names = ['region/halland'];
+    expect(selectPlaces(configs, { mode: 'manual', names }).selected.map(placeKey)).toEqual(names);
   });
 
   it('lets a manual run take only the places it names', () => {

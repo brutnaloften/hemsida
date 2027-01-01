@@ -77,6 +77,11 @@ export const sourceConfigSchema = z
     hosts: z.array(sourceHostSchema).min(1),
     /** Where the adapter starts. */
     start: z.array(httpUrl).min(1),
+    /**
+     * When the place's data was checked by hand against its minutes (docs/local-ingest.md,
+     * "Adding a place"). A scheduled run takes only places that have it.
+     */
+    handChecked: isoDateSchema.optional(),
     /** Adapter-specific ids, e.g. a Netpublicator account. */
     ids: z.record(z.string(), z.string().min(1)).optional(),
   })
@@ -122,9 +127,10 @@ export function loadSourceConfigs(dir: string): SourceConfig[] {
 }
 
 /**
- * The places a run takes. A scheduled run takes the places whose hosts are all `allowed`, among the
- * named ones or among all. A manual run takes only named places, `ask-first` ones included. A place
- * with no host left to request (every one `never`) is never taken.
+ * The places a run takes. A scheduled run takes the hand-checked places whose hosts are all
+ * `allowed`, among the named ones or among all. A manual run takes only named places, `ask-first`
+ * and unchecked ones included. A place with no host left to request (every one `never`) is never
+ * taken.
  */
 export function selectPlaces(
   configs: readonly SourceConfig[],
@@ -144,6 +150,8 @@ export function selectPlaces(
       skipped.push({ place, reason: 'never' });
     } else if (mode === 'scheduled' && askFirst.length > 0) {
       skipped.push({ place, reason: `ask-first: ${askFirst.map((h) => h.host).join(', ')}` });
+    } else if (mode === 'scheduled' && !config.handChecked) {
+      skipped.push({ place, reason: 'not hand-checked' });
     } else {
       selected.push(config);
     }
