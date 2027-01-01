@@ -240,6 +240,7 @@ const { values } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     'skip-cache-restore': { type: 'boolean', default: false },
     fake: { type: 'boolean', default: false },
+    'decision-analyses': { type: 'boolean', default: false },
     root: { type: 'string' },
   },
 });
@@ -375,10 +376,12 @@ if (dryRun) {
         `linked promise, under at most $${REVERSE_CHECK_MAX_COST_USD} of the shared cap.`,
     );
     console.log(
-      Number(analysisCapText) > 0
-        ? `9g. write-decision-analysis: at most ${MAX_DECISION_ANALYSES_PER_RUN} touched or out-of-date ` +
+      !values['decision-analyses']
+        ? '9g. Skipped: decision analyses are off (no --decision-analyses).'
+        : Number(analysisCapText) > 0
+          ? `9g. write-decision-analysis: at most ${MAX_DECISION_ANALYSES_PER_RUN} touched or out-of-date ` +
             'analyses of linked decisions, last, under what is left of --analysis-max-cost.'
-        : '9g. Skipped: --analysis-max-cost is 0, so no decision analyses are written.',
+          : '9g. Skipped: --analysis-max-cost is 0, so no decision analyses are written.',
     );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
     console.log(
@@ -1781,12 +1784,15 @@ try {
     .summary()
     .entries.filter((e) => e.step === HEADLINES_STEP)
     .reduce((sum, e) => sum + e.cost_usd, 0);
-  writeDecisionAnalyses(
-    analysisCapUsd - analysisSpentUsd - headlinesSpentUsd,
-    budget,
-    linkRunName,
-    touchedIds,
-  );
+  // Off unless asked for: nobody reads these texts before they are published (hemsida-3da9).
+  if (values['decision-analyses']) {
+    writeDecisionAnalyses(
+      analysisCapUsd - analysisSpentUsd - headlinesSpentUsd,
+      budget,
+      linkRunName,
+      touchedIds,
+    );
+  }
 
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw

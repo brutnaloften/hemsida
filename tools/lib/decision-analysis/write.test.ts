@@ -36,6 +36,7 @@ describe('writeAnalysisFor', () => {
           key,
           reason: 'r',
           unsupported: key === 'meaning_1' ? 'yes' : 'no',
+          omission: 'no',
           unrelated: 'no',
           obvious: 'no',
           verdict: key === 'meaning_1' ? 'drop' : 'keep',

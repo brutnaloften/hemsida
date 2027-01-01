@@ -29,28 +29,40 @@ export interface AnalysisData {
   /** Only decisions that touch a promise. */
   linked: Map<string, LinkedPromise[]>;
   texts: Map<string, DecisionText>;
+  /** By term: the parties in government or supporting it. */
+  governing: Map<string, Set<string>>;
 }
 
 export function loadAnalysisData(root: string): AnalysisData {
   const { decisions, texts } = loadDecisionData(root);
   const data = resolve(root, 'src/data');
-  const promises = readdirSync(data)
+  const terms = readdirSync(data)
     .filter((n) => /^\d{4}-\d{4}$/.test(n))
-    .sort()
-    .flatMap((t) => {
-      const dir = resolve(data, t, 'promises');
-      if (!existsSync(dir)) return [];
-      return readdirSync(dir)
-        .filter((f) => f.endsWith('.json'))
-        .sort()
-        .map(
-          (f) =>
-            ({
-              evidence: [],
-              ...JSON.parse(readFileSync(resolve(dir, f), 'utf8')),
-            }) as PromiseFile,
-        );
-    });
+    .sort();
+  const governing = new Map(
+    terms.map((t) => {
+      const file = resolve(data, t, 'term.json');
+      const roles: Record<string, string> = existsSync(file)
+        ? (JSON.parse(readFileSync(file, 'utf8')).roles ?? {})
+        : {};
+      const parties = Object.keys(roles).filter((p) => roles[p] !== 'opposition');
+      return [t, new Set(parties)] as const;
+    }),
+  );
+  const promises = terms.flatMap((t) => {
+    const dir = resolve(data, t, 'promises');
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .sort()
+      .map(
+        (f) =>
+          ({
+            evidence: [],
+            ...JSON.parse(readFileSync(resolve(dir, f), 'utf8')),
+          }) as PromiseFile,
+      );
+  });
   const index = buildPromiseIndex(promises);
   const handlers = countHandlers(decisions);
   const linked = new Map<string, LinkedPromise[]>();
@@ -74,7 +86,7 @@ export function loadAnalysisData(root: string): AnalysisData {
     });
     if (list.length > 0) linked.set(d.id, list);
   }
-  return { decisions, linked, texts };
+  return { decisions, linked, texts, governing };
 }
 
 /** True when the stored Analys was written from the decision and its promises as they are now. */

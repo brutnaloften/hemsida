@@ -60,6 +60,8 @@ export function analysisView(
     ...(analysis.meaning?.cites ?? []),
     ...(analysis.opposition?.cites ?? []),
   ]);
+  // The votes section cites nothing of its own: it rests on the betänkande.
+  if (cited.size === 0) cited.add(d.dok_id);
   const sources = [...cited].flatMap((id) => {
     const label = sourceLabel(d, id);
     return label ? [{ label, href: documentUrl(id) }] : [];

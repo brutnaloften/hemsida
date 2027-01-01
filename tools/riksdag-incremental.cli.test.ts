@@ -1651,8 +1651,8 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
       git(root, 'commit', '-q', '-am', 'link the decision');
       return root;
     }
-    const run = (root: string, cap: string) =>
-      runPipeline(root, term, ['--analysis-max-cost', cap], {
+    const run = (root: string, cap: string, ...flags: string[]) =>
+      runPipeline(root, term, ['--analysis-max-cost', cap, ...flags], {
         GITHUB_RUN_ID: undefined,
         GITHUB_RUN_ATTEMPT: undefined,
       });
@@ -1689,7 +1689,7 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
     it('commits an Analys beside the headline', () => {
       const root = setupLinked();
       addText(root);
-      const result = run(root, '1');
+      const result = run(root, '1', '--decision-analyses');
       expect(result.status, result.output).toBe(0);
       expect(JSON.parse(readText(root))).toHaveProperty('analysis.meaning');
     });
@@ -1701,14 +1701,22 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
         join(root, `tools/out/${term}-2026-08-14-local-write-decision-analysis-report.json`),
         { recursive: true },
       );
-      const result = run(root, '1');
+      const result = run(root, '1', '--decision-analyses');
       expect(result.status, result.output).toBe(0);
       expect(committed(root)).toContain(textFile);
     });
 
+    it('writes no Analys unless asked to', () => {
+      const root = setupLinked();
+      addText(root);
+      const result = run(root, '1');
+      expect(result.status, result.output).toBe(0);
+      expect(JSON.parse(readText(root))).not.toHaveProperty('analysis');
+    });
+
     it('writes none with an analysis cap of 0', () => {
       const root = setupLinked();
-      const result = run(root, '0');
+      const result = run(root, '0', '--decision-analyses');
       expect(result.status, result.output).toBe(0);
       expect(committed(root)).not.toContain(textFile);
     });

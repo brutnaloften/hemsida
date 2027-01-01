@@ -1,37 +1,28 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { analysisView } from './decision-analysis-view';
-import {
-  buildPromiseIndex,
-  countHandlers,
-  touchedPromises,
-  type LinkedPromiseData,
-} from './decision-page';
+import type { touchedPromises } from './decision-page';
 import { decisionAnalysisBasis } from '@/schema/basis';
 import { decisionSchema } from '@/schema/decision';
-import { decisionTextSchema, type DecisionAnalysis } from '@/schema/decision-text';
+import type { DecisionAnalysis } from '@/schema/decision-text';
 
-const dir = 'src/data/2022-2026';
-const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
-const decisions = readdirSync(`${dir}/decisions`).map((f) =>
-  decisionSchema.parse(json(`${dir}/decisions/${f}`)),
+/** A decision as committed; the texts and promises are fixed, so a data run cannot break this. */
+const mju5 = decisionSchema.parse(
+  JSON.parse(readFileSync('src/data/2022-2026/decisions/2023-24-mju5.json', 'utf8')),
 );
-const index = buildPromiseIndex(
-  readdirSync(`${dir}/promises`).map((f) => ({
-    evidence: [],
-    ...(json(`${dir}/promises/${f}`) as Omit<LinkedPromiseData, 'evidence'>),
-  })),
-);
-const mju5 = decisions.find((d) => d.id === '2023-24-mju5')!;
-const touched = touchedPromises(mju5, index, countHandlers(decisions));
-const record = decisionTextSchema.parse(json(`${dir}/decision-texts/2023-24-mju5.json`));
-const stored = record.analysis!;
-/** The stored text with the basis of the data as it is today, so the test outlives new evidence. */
+const promise = (id: string) => ({ promise: { id }, relevance: 'partial' });
+const touched = {
+  same: [promise('a')],
+  against: [promise('b')],
+} as unknown as ReturnType<typeof touchedPromises>;
 const current: DecisionAnalysis = {
-  ...stored,
+  meaning: { paragraphs: ['Ett.'], cites: ['HB0328', 'HB01MJU5'] },
+  votes: { text: 'Två.' },
+  opposition: { text: 'Tre.', cites: ['HB01MJU5'] },
+  model: 'test',
   basis: decisionAnalysisBasis(mju5, [
-    ...touched.same.map((t) => ({ id: t.promise.id, relevance: t.relevance, against: false })),
-    ...touched.against.map((t) => ({ id: t.promise.id, relevance: t.relevance, against: true })),
+    { id: 'a', relevance: 'partial', against: false },
+    { id: 'b', relevance: 'partial', against: true },
   ]),
 };
 
@@ -49,6 +40,13 @@ describe('analysisView', () => {
         href: 'https://data.riksdagen.se/dokument/HB0328.html',
       },
       { label: 'Bet. 2023/24:MJU5', href: 'https://data.riksdagen.se/dokument/HB01MJU5.html' },
+    ]);
+  });
+
+  it('names the betänkande when no section cites anything', () => {
+    const analysis = { votes: current.votes, model: 'test', basis: current.basis };
+    expect(analysisView(mju5, { analysis }, touched)!.sources.map((s) => s.label)).toEqual([
+      'Bet. 2023/24:MJU5',
     ]);
   });
 
