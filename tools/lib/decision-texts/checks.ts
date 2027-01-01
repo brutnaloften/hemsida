@@ -77,6 +77,9 @@ export function headlineFailures({ present, past }: Headline, source: string): s
     if (unknown.length > 0) {
       out.push(`${form}: figure ${unknown.join(', ')} is not in the source text`);
     }
+    for (const [, quote] of text.matchAll(/["“”]([^"“”]+)["“”]/g)) {
+      if (!source.includes(quote!)) out.push(`${form}: quote "${quote}" is not in the source text`);
+    }
   }
   if (figures(present).sort().join() !== figures(past).sort().join()) {
     out.push('present and past do not have the same figures');

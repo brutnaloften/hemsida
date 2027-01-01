@@ -10,6 +10,9 @@ name: Riksdag incremental pipeline
 # A failed billed step still opens a PR with the decision and motion files alone (hemsida-xuhh); the
 # run stays red and the `review` job handles that PR as usual.
 #
+# Headlines for linked decisions (src/data/<term>/decision-texts/, billed, step 9e) come last, under
+# the same vars.ANALYSIS_MAX_COST_USD cap as the stale analyses; 0 turns both off.
+#
 # The motion files (src/data/<term>/motions/, no model, no cost) follow (step 9d): at most 500
 # requests a run within 12 minutes, the rest the next week; a failure is `ingest-motions` incomplete.
 #
@@ -57,7 +60,7 @@ on:
         type: string
         default: ""
       analysis_max_cost_usd:
-        description: "Override the separate cap for rewriting stale analyses (USD, 0 turns it off). Leave empty to use the vars.ANALYSIS_MAX_COST_USD repo variable, or 1 if that is also unset."
+        description: "Override the separate cap for rewriting stale analyses and writing decision headlines (USD, 0 turns both off). Leave empty to use the vars.ANALYSIS_MAX_COST_USD repo variable, or 1 if that is also unset."
         type: string
         default: ""
 

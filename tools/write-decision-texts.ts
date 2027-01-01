@@ -6,7 +6,8 @@
  *   node --experimental-strip-types tools/write-decision-texts.ts --ids <id,...>
  *
  * Writes `headline` into src/data/<term>/decision-texts/<id>.json for the decisions linked to a
- * promise that have none written from their current facts (`decisionTextBasis`). The answer is
+ * promise, and those with a stored text, that have none written from their current facts
+ * (`decisionTextBasis`), newest decision first. The weekly pipeline runs it with `--limit`. The answer is
  * checked (tools/lib/decision-texts/checks.ts), a refused one is asked for once more and then left
  * without a headline. --judge claude (default) runs on the local subscription login and refuses
  * ANTHROPIC_API_KEY; `api` is billed and for CI only (--ci-api-billing); `fake` is offline.
@@ -80,11 +81,14 @@ for (const id of Object.keys(feedback)) {
   listed.push(id);
 }
 for (const id of listed) if (!known.has(id)) throw new Error(`no decision ${id}`);
-const selected = decisions.filter(
-  (d) =>
-    (listed.length ? listed.includes(d.id) : linked.has(d.id)) &&
-    (!args.term || d.term === args.term),
-);
+const selected = decisions
+  .filter(
+    (d) =>
+      (listed.length ? listed.includes(d.id) : linked.has(d.id) || texts.has(d.id)) &&
+      (!args.term || d.term === args.term),
+  )
+  // Newest first, so that `--limit` and the cost cap leave the oldest for later.
+  .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 const stale = selected.filter(
   (d) =>
     args.force || d.id in feedback || texts.get(d.id)?.headline?.basis !== decisionTextBasis(d),

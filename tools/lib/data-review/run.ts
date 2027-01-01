@@ -31,6 +31,7 @@ import type { FileReviewResult, ReviewRunReport } from './report.ts';
 
 const PROMISE_PATH_RE = /^src\/data\/(\d{4}-\d{4})\/promises\/([^/]+)\.json$/;
 const DECISION_PATH_RE = /^src\/data\/\d{4}-\d{4}\/decisions\/[^/]+\.json$/;
+const DECISION_TEXT_PATH_RE = /^src\/data\/\d{4}-\d{4}\/decision-texts\/[^/]+\.json$/;
 const MOTION_PATH_RE = /^src\/data\/\d{4}-\d{4}\/motions\/[^/]+\.json$/;
 
 /** Every path the base/head diff touched, `git diff --name-only <base>...<head>` (the standard
@@ -366,6 +367,10 @@ export function runPrLevelChecks(
       }));
   const decisions = factsFiles(DECISION_PATH_RE);
   const motions = factsFiles(MOTION_PATH_RE);
+  const decisionTexts = factsFiles(DECISION_TEXT_PATH_RE).map((f) => ({
+    ...f,
+    decision: showAt(root, headRef, f.path.replace('/decision-texts/', '/decisions/')),
+  }));
   // A run with no promise change (decision files, a quiet week) still names its term in the
   // freshness dataset it moved or in a per-term file.
   const term =
@@ -381,7 +386,7 @@ export function runPrLevelChecks(
         )
       : undefined);
   if (term === undefined) {
-    return runPrChecks({ changedPaths, term: '', decisions, motions });
+    return runPrChecks({ changedPaths, term: '', decisions, motions, decisionTexts });
   }
   const pendingPath = `src/data/${term}/reasoning-pending.json`;
   const ledgerPath = `src/data/${term}/sfs-considered-laws.json`;
@@ -390,6 +395,7 @@ export function runPrLevelChecks(
     term,
     decisions,
     motions,
+    decisionTexts,
     freshness: changedPaths.includes(freshnessPath)
       ? {
           base: safeJsonParse(showAt(root, baseRef, freshnessPath)) ?? {},

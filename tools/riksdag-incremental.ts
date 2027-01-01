@@ -93,6 +93,12 @@
  *  9d. (hemsida-5l60.25) `ingest-motions.ts` for the same terms (offline under `--fake`): motion
  *      files for new motions of the decisions and new `mot` evidence, answers and points for those
  *      awaiting them. Bounded requests; a failure is `incomplete` and never loses the run.
+ *  9e. (hemsida-5l60.12) Decision texts, after the decision files they are written from: headlines
+ *      (`write-decision-texts.ts`) for linked decisions and stored texts without a current one,
+ *      newest first, at most MAX_HEADLINES_PER_RUN, under what is left of `--analysis-max-cost`
+ *      (0: off) and of the shared budget; the rewrite in 9b leaves `decisionTextReserveUsd` of that
+ *      cap for it. Any failure is `incomplete`, never loses the run or holds the watermark back, and
+ *      a file that fails `decisionTextProblem` is put back.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -161,6 +167,7 @@ import {
   shouldAdvanceCompleteness,
   writeCompleteThrough,
 } from './lib/reasoning-completeness.ts';
+import { decisionTextProblem } from './lib/decision-texts/validate.ts';
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
 import {
   aggregateStatus,
@@ -173,7 +180,10 @@ import {
   buildPrBody,
   buildPrTitle,
   DECISIONS_STEP,
+  decisionTextReserveUsd,
   githubOutputLines,
+  HEADLINES_STEP,
+  MAX_HEADLINES_PER_RUN,
   interruptedOutcome,
   jobSummaryLines,
   lastEndedTerm,
@@ -244,6 +254,17 @@ const REPEAL_REFRESH_TIMEOUT_MS = 12 * 60 * 1000;
 /** Requests to data.riksdagen.se one run spends on motions, at one a second; the rest wait. */
 const MOTION_MAX_REQUESTS = 500;
 const MOTION_TIMEOUT_MS = 12 * 60 * 1000;
+const DECISION_TEXT_TIMEOUT_MS = 5 * 60 * 1000;
+/** No decision text step runs past this much of the whole run: the commit comes after it. */
+const DECISION_TEXT_END_MS = 80 * 60 * 1000;
+/** The writers of step 9e, each under what the one before it left. Later texts are added here. */
+const DECISION_TEXT_WRITERS = [
+  {
+    step: HEADLINES_STEP,
+    script: 'tools/write-decision-texts.ts',
+    args: ['--limit', String(MAX_HEADLINES_PER_RUN)],
+  },
+];
 /** The refresh never runs past this much of the whole run: the commit comes after it, inside the
  * workflow step's own 85-minute timeout. */
 const ENDED_TERM_REFRESH_END_MS = 75 * 60 * 1000;
@@ -320,6 +341,12 @@ if (dryRun) {
       `9d. Motion files (ingest-motions, free) for ${decisionTerms.join(' and ')}, at most ` +
         `${MOTION_MAX_REQUESTS} requests.`,
     );
+    console.log(
+      Number(analysisCapText) > 0
+        ? `9e. write-decision-texts: headlines for at most ${MAX_HEADLINES_PER_RUN} decisions without ` +
+            'a current one, newest first, under what is left of --analysis-max-cost.'
+        : '9e. Skipped: --analysis-max-cost is 0, so no decision texts are written.',
+    );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
     console.log(
       `11. One PR labelled "${PR_LABEL}", only if a promise, a decision or motion file or freshness.json changed.`,
@@ -344,9 +371,9 @@ if (!Number.isFinite(analysisCapUsd) || analysisCapUsd < 0) {
   throw new Error('--analysis-max-cost must be a non-negative number');
 }
 
-function run(cmd: string, args: string[], cwd = scriptRoot): void {
+function run(cmd: string, args: string[], cwd = scriptRoot, timeout?: number): void {
   console.error(`$ ${cmd} ${args.join(' ')}`);
-  execFileSync(cmd, args, { cwd, stdio: 'inherit' });
+  execFileSync(cmd, args, { cwd, stdio: 'inherit', timeout });
 }
 function nodeRun(script: string, args: string[] = []): void {
   run('node', ['--experimental-strip-types', resolve(scriptRoot, script), ...args]);
@@ -427,11 +454,12 @@ function runBilled(
   summaryPath: string,
   step: string,
   runName: string,
+  timeout?: number,
 ): StepSummary {
   let summary: StepSummary;
   let caughtErr: unknown;
   try {
-    run('node', args);
+    run('node', args, scriptRoot, timeout);
     summary = readSummary(summaryPath, step);
   } catch (err) {
     if (!existsSync(summaryPath)) throw err;
@@ -443,6 +471,157 @@ function runBilled(
     throw new BilledStepInterrupted(step, runName, summary, caughtErr);
   }
   return summary;
+}
+
+function safeReadSummary(path: string, step: string): StepSummary | undefined {
+  try {
+    return readSummary(path, step);
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * A billed step that writes optional text: any error in it (a crash or time-out before the summary
+ * is written, a `failed` summary, a bad judge setup) is recorded as `incomplete` and never loses
+ * the run's evidence, verdicts and reasoning. Every file write of these tools is a whole-file write,
+ * so a run cut short leaves valid files.
+ */
+function runOptionalBilled(
+  args: string[],
+  summaryPath: string,
+  step: string,
+  runName: string,
+  opts: { total?: number; timeout?: number } = {},
+): StepSummary {
+  try {
+    // A summary left by an earlier run must never stand in for this one's.
+    rmSync(summaryPath, { force: true });
+    return runBilled(args, summaryPath, step, runName, opts.timeout);
+  } catch (err) {
+    const known =
+      err instanceof BilledStepInterrupted
+        ? err.summary
+        : existsSync(summaryPath)
+          ? safeReadSummary(summaryPath, step)
+          : undefined;
+    const summary: StepSummary = {
+      status: 'incomplete',
+      cost_usd: known?.cost_usd ?? 0,
+      sent: known?.sent ?? 0,
+      cached: known?.cached ?? 0,
+      skipped: known?.skipped ?? 0,
+      total: opts.total ?? known?.total,
+      remaining: known?.remaining ?? opts.total,
+    };
+    // runBilled already pushed a `failed` report for a BilledStepInterrupted: replace it.
+    const last = stepReports.at(-1);
+    if (last && last.step === step && last.run_name === runName) stepReports.pop();
+    stepReports.push(reportOf(step, runName, summary));
+    console.error(
+      `::warning::riksdag-incremental: ${step} failed (${err instanceof Error ? err.message : String(err)}); ` +
+        'recorded as incomplete, the rest of the run is committed as usual.',
+    );
+    return summary;
+  }
+}
+
+/** Removes or puts back every decision text this run wrote that may not be committed. */
+function dropBadDecisionTexts(): void {
+  for (const path of changedPathsAt(root, ['src/data'])) {
+    if (!path.includes('/decision-texts/') || dirtyAtStart.has(path)) continue;
+    const read = (p: string): string | undefined =>
+      existsSync(resolve(root, p)) ? readFileSync(resolve(root, p), 'utf8') : undefined;
+    let base: string | undefined;
+    try {
+      base = gitAt(root, 'show', `HEAD:${path}`);
+    } catch {
+      base = undefined;
+    }
+    const head = read(path);
+    const problem =
+      head === undefined
+        ? 'was deleted'
+        : !path.endsWith('.json')
+          ? 'is a leftover of a cut-off write'
+          : decisionTextProblem({
+              path,
+              base,
+              head,
+              decision: read(path.replace('/decision-texts/', '/decisions/')),
+            });
+    if (!problem) continue;
+    console.error(`::warning::riksdag-incremental: ${path} ${problem}; not committed.`);
+    if (base === undefined) rmSync(resolve(root, path), { force: true });
+    else gitAt(root, 'checkout', 'HEAD', '--', path);
+  }
+}
+
+/**
+ * Step 9e (hemsida-5l60.12): model-written text about decisions, under `capUsd` together and never
+ * above what the shared budget has left. Returns whether any writer ran. Never throws.
+ */
+function writeDecisionTexts(
+  capUsd: number,
+  budget: ReturnType<typeof createBudget>,
+  linkRunName: string,
+): boolean {
+  if (analysisCapUsd <= 0) {
+    console.error('--analysis-max-cost is 0: no decision texts are written.');
+    return false;
+  }
+  let left = capUsd;
+  try {
+    for (const writer of DECISION_TEXT_WRITERS) {
+      const summaryPath = resolve(scoreOutDir, `${linkRunName}-${writer.step}-summary.json`);
+      const summary = runOptionalBilled(
+        [
+          '--experimental-strip-types',
+          resolve(scriptRoot, writer.script),
+          '--judge',
+          fake ? 'fake' : 'api',
+          ...(!fake && ciApiBilling ? ['--ci-api-billing'] : []),
+          // One at a time, so the reserve of one call is all the cap has to hold back.
+          '--concurrency',
+          '1',
+          '--max-cost',
+          String(Math.max(0, Math.min(left, budget.remaining()))),
+          '--summary-out',
+          summaryPath,
+          '--report',
+          resolve(scoreOutDir, `${linkRunName}-${writer.step}-report.json`),
+          '--root',
+          root,
+          ...writer.args,
+        ],
+        summaryPath,
+        writer.step,
+        linkRunName,
+        {
+          timeout: subprocessTimeoutMs(
+            DECISION_TEXT_TIMEOUT_MS,
+            DECISION_TEXT_END_MS - process.uptime() * 1000,
+          ),
+        },
+      );
+      budget.recordRegardless(writer.step, summary.cost_usd);
+      left -= summary.cost_usd;
+    }
+    dropBadDecisionTexts();
+    if (!fake && changedPathsAt(root, ['src/data']).some((p) => p.includes('/decision-texts/'))) {
+      run('pnpm', ['fmt'], root);
+    }
+  } catch (err) {
+    console.error(
+      `::warning::riksdag-incremental: decision texts failed (${err instanceof Error ? err.message : String(err)}).`,
+    );
+    try {
+      dropBadDecisionTexts();
+    } catch {
+      // The staging guard and the review still check what is left.
+    }
+  }
+  return true;
 }
 
 /**
@@ -1294,6 +1473,7 @@ try {
     : [];
   const analysisIds = analysisStepIds(touchedIds, reasoningIds, stillPending);
   let analysisRan = false;
+  let analysisSpentUsd = 0;
   if (!isTermRunning(term, today)) {
     console.error(`Term ${term} has ended; no progress lists or analyses are written.`);
   } else if (analysisIds.length === 0) {
@@ -1301,58 +1481,11 @@ try {
   } else {
     const analysisIdsPath = resolve(scoreOutDir, `${linkRunName}-analysis-ids.json`);
     writeFileSync(analysisIdsPath, JSON.stringify(analysisIds));
-    // Optional text about promises this run already changed: any error in it (a crash before the
-    // summary is written, a `failed` summary, a bad judge setup) is recorded as `incomplete` and
-    // never loses the run's evidence, verdicts and reasoning. Every promise file write in
-    // write-analysis is a whole-file write, so a run cut short leaves valid files.
+    // Optional text about promises this run already changed (`runOptionalBilled`).
     const writeAnalysis = (step: string, cap: number, args: string[]): StepSummary => {
       const summaryPath = resolve(scoreOutDir, `${linkRunName}-${step}-summary.json`);
       analysisRan = true;
-      try {
-        // A summary left by an earlier run must never stand in for this one's.
-        rmSync(summaryPath, { force: true });
-        return runWriteAnalysis(step, cap, args, summaryPath);
-      } catch (err) {
-        const known =
-          err instanceof BilledStepInterrupted
-            ? err.summary
-            : existsSync(summaryPath)
-              ? safeReadSummary(summaryPath, step)
-              : undefined;
-        const summary: StepSummary = {
-          status: 'incomplete',
-          cost_usd: known?.cost_usd ?? 0,
-          sent: known?.sent ?? 0,
-          cached: known?.cached ?? 0,
-          skipped: known?.skipped ?? 0,
-          total: analysisIds.length,
-          remaining: known?.remaining ?? analysisIds.length,
-        };
-        // runBilled already pushed a `failed` report for a BilledStepInterrupted: replace it.
-        const last = stepReports.at(-1);
-        if (last && last.step === step && last.run_name === linkRunName) stepReports.pop();
-        stepReports.push(reportOf(step, linkRunName, summary));
-        console.error(
-          `::warning::riksdag-incremental: ${step} failed (${err instanceof Error ? err.message : String(err)}); ` +
-            'recorded as incomplete, the rest of the run is committed as usual.',
-        );
-        return summary;
-      }
-    };
-    const safeReadSummary = (path: string, step: string): StepSummary | undefined => {
-      try {
-        return readSummary(path, step);
-      } catch {
-        return undefined;
-      }
-    };
-    const runWriteAnalysis = (
-      step: string,
-      cap: number,
-      args: string[],
-      summaryPath: string,
-    ): StepSummary => {
-      return runBilled(
+      return runOptionalBilled(
         [
           '--experimental-strip-types',
           resolve(scriptRoot, 'tools/write-analysis.ts'),
@@ -1387,6 +1520,7 @@ try {
         summaryPath,
         step,
         linkRunName,
+        { total: analysisIds.length },
       );
     };
     const skippedForBudget = (step: string): void => {
@@ -1425,9 +1559,10 @@ try {
     } else {
       const analysisSummary = writeAnalysis(
         ANALYSIS_STEP,
-        Math.min(analysisCapUsd, budget.remaining()),
+        Math.min(analysisCapUsd - decisionTextReserveUsd(analysisCapUsd), budget.remaining()),
         ['--sections', 'meaning,perspectives,effects,ideology', '--stale-only'],
       );
+      analysisSpentUsd = analysisSummary.cost_usd;
       budget.record(ANALYSIS_STEP, analysisSummary.cost_usd);
     }
   }
@@ -1437,6 +1572,9 @@ try {
 
   freeFilesStarted = true;
   writeFreeFiles(linkRunName);
+
+  // --- 9e. Decision texts (hemsida-5l60.12): after the decision files they are written from. -------
+  writeDecisionTexts(analysisCapUsd - analysisSpentUsd, budget, linkRunName);
 
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
@@ -1527,11 +1665,13 @@ try {
   const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
   const decisionsChanged = allChanged.some((p) => p.includes('/decisions/'));
   const motionsChanged = allChanged.some((p) => p.includes('/motions/'));
+  const decisionTextsChanged = allChanged.some((p) => p.includes('/decision-texts/'));
 
   if (
     !shouldOpenPr({
       promiseChanged: promiseChanges.length > 0,
       decisionsChanged,
+      decisionTextsChanged,
       motionsChanged,
       watermarkAdvanced,
     })
@@ -1554,7 +1694,7 @@ try {
     // An advanced considered-laws ledger is reverted with freshness.json below: it changed no
     // promise, so the next run plans the same laws again and judges them from the cache.
     console.error(
-      'No promise, decision or motion changes and the watermark did not advance; no PR to open.',
+      'No promise, decision, decision text or motion changes and the watermark did not advance; no PR to open.',
     );
     try {
       gitAt(root, 'checkout', '--', 'src/data/freshness.json');

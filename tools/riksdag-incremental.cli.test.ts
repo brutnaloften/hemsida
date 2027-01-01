@@ -11,6 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { prepareReviewFiles } from './lib/data-review/run.ts';
 import { disallowedStagingPaths } from './lib/riksdag-incremental.ts';
 
 // Every run starts a dozen node processes; since hemsida-jpgr a running-term run also starts
@@ -1555,6 +1556,76 @@ describe('riksdag-incremental.ts --fake: decision files (hemsida-5l60.6)', () =>
   it('--dry-run names the step', () => {
     const result = runPipeline(setupDecision(xml), term, ['--dry-run']);
     expect(result.output).toContain('9c. Decision files');
+    expect(result.output).toContain('9e. Skipped');
+  });
+
+  // hemsida-5l60.12: step 9e writes a headline for a decision a promise is linked to.
+  describe('decision headlines', () => {
+    const textFile = `src/data/${term}/decision-texts/2023-24-mju5.json`;
+
+    function setupLinked(): string {
+      const root = setupDecision(xml);
+      const path = join(root, `src/data/${term}/promises/tido-unrelated.json`);
+      const promise = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+      promise['evidence'] = [
+        {
+          kind: 'bet',
+          dok_id: 'HB01MJU5',
+          designation: '2023/24:MJU5',
+          title: 't',
+          date: '2023-11-01',
+          url: 'https://example.invalid',
+          relevance: 'partial',
+          note: null,
+        },
+      ];
+      writeFileSync(path, JSON.stringify(promise, null, 2));
+      git(root, 'commit', '-q', '-am', 'link the decision');
+      return root;
+    }
+    const run = (root: string, cap: string) =>
+      runPipeline(root, term, ['--analysis-max-cost', cap], {
+        GITHUB_RUN_ID: undefined,
+        GITHUB_RUN_ATTEMPT: undefined,
+      });
+    const branchOf = (root: string) =>
+      git(root, 'branch', '--list', 'data/riksdag-incremental-*', '--format=%(refname:short)');
+    const committed = (root: string) =>
+      git(root, 'diff', '--name-only', 'HEAD', branchOf(root)).split('\n');
+
+    it('commits the headline, and the data review accepts it', async () => {
+      const root = setupLinked();
+      const result = run(root, '1');
+      expect(result.status, result.output).toBe(0);
+      expect(committed(root)).toEqual(expect.arrayContaining([file, textFile]));
+      const prepared = await prepareReviewFiles({
+        root,
+        baseRef: 'HEAD',
+        headRef: branchOf(root),
+        fetchText: async () => null,
+      });
+      expect(prepared.prFindings).toEqual([]);
+    });
+
+    it('writes none with an analysis cap of 0', () => {
+      const root = setupLinked();
+      const result = run(root, '0');
+      expect(result.status, result.output).toBe(0);
+      expect(committed(root)).not.toContain(textFile);
+    });
+
+    it('keeps the rest of the run when the writer fails', () => {
+      const root = setupLinked();
+      // A directory where the writer's report goes: it throws before writing its summary.
+      mkdirSync(
+        join(root, `tools/out/${term}-2026-08-14-local-write-decision-headlines-report.json`),
+        { recursive: true },
+      );
+      const result = run(root, '1');
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toMatch(/write-decision-headlines failed .*recorded as incomplete/);
+      expect(committed(root)).toContain(file);
+    });
   });
 });
 
