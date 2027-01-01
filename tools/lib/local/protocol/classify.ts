@@ -24,7 +24,7 @@ export function itemKind(title: string): LocalItemKind {
     return 'motions_filed';
   }
   if (/^(avskrivning|återrapport|redovisning)/.test(t)) return 'decision';
-  if (/^(svar på )?motion/.test(t)) return 'motion_answer';
+  if (/^(svar på |besvarande av )?motion/.test(t)) return 'motion_answer';
   if (
     /interpellation|frågestund|^(svar på |besvarande av |inkomna |enkla? )?fråg(a|or)(?!\p{L})/u.test(
       t,
@@ -57,30 +57,34 @@ function decisionSentences(text: string): string[] {
   return points.flatMap((point) => sentences(point.trim())).filter(Boolean);
 }
 
+const plain = (text: string) => squash(text).replace(/["”“]/g, '').replace(/\.$/, '').toLowerCase();
+
+/** Whether the sentence's subject of a motion is the whole subject the item's title gives. */
+const isSubjectOf = (title: string, object: string) =>
+  plain(title).endsWith(` om ${plain(object)}`);
+
 /** The outcome one sentence states, `none` for a known sentence without one, else undefined. */
 function sentenceOutcome(
   sentence: string,
   kind: LocalItemKind | undefined,
+  title: string,
 ): LocalOutcome | 'none' | undefined {
   if (NEUTRAL.some((shape) => shape.test(sentence))) return 'none';
   for (const [outcome, shape] of [...ON_THE_MOTION, ...OUTCOME_SHAPES]) {
     const match = shape.exec(sentence);
-    // The subject of a motion may hold any word but a second decision.
-    if (
-      match &&
-      !/(avslå|bifall|bifaller|anser|besvar|delvis|att-sats|yrkande)/iu.test(
-        match.groups?.object ?? '',
-      )
-    ) {
-      return outcome;
-    }
+    if (!match) continue;
+    // A subject that says more than the title does may limit the decision to a part.
+    const object = match.groups?.object;
+    return object === undefined || isSubjectOf(title, object) ? outcome : undefined;
   }
   // Adopting something says nothing about a motion.
-  if (kind === 'motion_answer') return undefined;
+  if (kind === 'motion_answer' || /motion/i.test(title)) return undefined;
   for (const shape of APPROVALS) {
     const match = shape.exec(sentence);
     if (!match) continue;
-    return QUALIFIER.test(match.groups?.object ?? '') ? undefined : 'approved';
+    const object = match.groups?.object ?? '';
+    // "godkänner att ärendet utgår" may do anything.
+    return /^att(?!\p{L})/iu.test(object) || QUALIFIER.test(object) ? undefined : 'approved';
   }
   return undefined;
 }
@@ -89,14 +93,18 @@ function sentenceOutcome(
  * The outcome of the decision: every sentence in it must be known, and those that state an outcome
  * must state the same one. Anything else is `other`.
  */
-export function itemOutcome(parts: readonly Section[], kind?: LocalItemKind): LocalOutcome {
+export function itemOutcome(
+  parts: readonly Section[],
+  kind?: LocalItemKind,
+  title = '',
+): LocalOutcome {
   const decision = parts.filter((p) => p.heading === 'Beslut').map((p) => p.text);
   const body = parts.map((p) => p.text).join('\n');
   // Without a "Beslut" heading, only a known sentence that tables something counts.
   if (decision.length === 0) {
     const own = /^\s*Kommunfullmäktige bordlägger(?!\p{L})[^]*/mu.exec(body)?.[0] ?? '';
     const first = sentences(own)[0];
-    return first && sentenceOutcome(first, kind) === 'tabled' ? 'tabled' : 'not_stated';
+    return first && sentenceOutcome(first, kind, title) === 'tabled' ? 'tabled' : 'not_stated';
   }
   const said = decision.flatMap(decisionSentences);
   if (said.length === 0) return 'not_stated';
@@ -109,7 +117,7 @@ export function itemOutcome(parts: readonly Section[], kind?: LocalItemKind): Lo
   }
   const stated = new Set<LocalOutcome>();
   for (const sentence of said) {
-    const outcome = sentenceOutcome(sentence, kind);
+    const outcome = sentenceOutcome(sentence, kind, title);
     if (outcome === undefined) return 'other';
     if (outcome !== 'none') stated.add(outcome);
   }
@@ -164,11 +172,22 @@ export function itemReservations(
       continue;
     }
     const { who = '', all = '' } = match.groups ?? {};
-    for (const mark of who.matchAll(partyMarks())) {
-      const code = partyCode(mark[1]!, profile);
+    const stated = partiesNamed(all, profile);
+    const members = who ? who.split(/, | och /) : [];
+    for (const member of members) {
+      const mark = [...member.matchAll(partyMarks())].at(-1)?.[1];
+      // "(-)" is known to have no party.
+      if (mark === '-' || mark === '–') continue;
+      if (mark === undefined) {
+        // One member's party may be given by "som samtliga ledamöter i X".
+        if (members.length > 1 || stated.length === 0) unclear = true;
+        continue;
+      }
+      const code = partyCode(mark, profile);
       if (code && code !== 'other') parties.add(code);
+      else unclear = true;
     }
-    for (const code of partiesNamed(all, profile)) parties.add(code);
+    for (const code of stated) parties.add(code);
   }
   return { parties: unclear ? [] : [...parties].sort(), unclear };
 }

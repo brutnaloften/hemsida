@@ -38,12 +38,14 @@ export const APPROVALS: readonly RegExp[] = [
   whole(`${COUNCIL} förrättar valen enligt valberedningens förslag`),
 ];
 
-const MOTION_ABOUT = String.raw`motion(?:en)?(?: av ${NAMES})? om (?<object>.+?)`;
+/** The reason given after the subject of a motion. */
+const REASON = '(?: med hänvisning till vad som redovisas i ärendet)?';
+const MOTION_ABOUT = String.raw`motion(?:en)?(?: av ${NAMES})? om (?<object>.+?)${REASON}`;
 
 /** The council's own verb on the motion itself. */
 export const ON_THE_MOTION: readonly [LocalOutcome, RegExp][] = [
   ['rejected', whole(`${COUNCIL} avslår ${MOTION_ABOUT}`)],
-  ['rejected', whole(String.raw`${COUNCIL} avslår ${NAMES} motion om (?<object>.+?)`)],
+  ['rejected', whole(String.raw`${COUNCIL} avslår ${NAMES} motion om (?<object>.+?)${REASON}`)],
   ['rejected', whole(`(?:${COUNCIL} avslår motionen|Motionen avslås)`)],
   ['approved', whole(`${COUNCIL} bifaller ${MOTION_ABOUT}`)],
   ['approved', whole(`(?:${COUNCIL} bifaller motionen|Motionen bifalls)`)],

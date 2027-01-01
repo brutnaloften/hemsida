@@ -74,8 +74,13 @@ says how a member voted.
 - Outcomes, acclamation, vote figures, the wording of yes and no, and reservations are read only
   from the sentences listed in `shapes.ts`, each matched against a whole sentence as these places
   write it. A paraphrase or an added clause is not understood: the outcome is `other`, the method
-  `not_stated`, the meaning null or the reservations empty, with a warning. To cover another
-  sentence, add its exact shape there with a test, and never a pattern that matches part of one.
+  `not_stated`, the meaning null or the reservations empty. An unknown sentence in a decision, in
+  vote figures or under a reservation heading gives a warning; a reservation written elsewhere may
+  not (see the limits below). To cover another sentence, add its exact shape there with a test, and
+  never a pattern that matches part of one.
+- The subject of a motion must be the one in the item's title, an approval of "att ..." is not read,
+  and adopting a proposal says nothing under a title that mentions a motion. A reservation by a
+  member whose party cannot be told gives no parties for the item.
 - The outcome needs every sentence of the decision to be known and to agree. It is never derived
   from vote figures (a minority can win a referral), and a reservation is never a no vote.
 - Vote figures are read from the item's decision and voting sections and the appendix's result line.
@@ -88,6 +93,25 @@ says how a member voted.
   party's name becomes null. Add a place's own words to `titleWords` when its titles are cut
   (`title_shortened`), never a word that could be a person's name.
 - The result counts `other` and `not_stated` outcomes and lists warnings by paragraph and code.
+
+Limits to check in the pilot, where every vote and one full meeting per place is read by hand:
+
+- A reservation sentence under "Beslutsgång", "Omröstning", "Yrkanden" or "Anteckning", or a
+  "Reservationslista" with no "Reservationer" section, gives no parties and no warning. Region
+  Västmanland prints a "Reservationslista", so compare it with the result.
+- A listed figures sentence under "Beslutsgång" right after one about kommunstyrelsen is read as the
+  council's vote.
+- The same figures twice under one heading give two votes, and a corrected result gives both.
+- A medborgarförslag where the council "godkänner kommunstyrelsens svar" gives `approved`.
+- "antar planen med undantag av kapitel 3" gives `approved`.
+- Titles and meanings keep a name written in lower case, and titles keep a personal identity number.
+  Check all titles by eye.
+- A vote list printed twice gives two votes without a warning.
+- In a column table, a member with an X and no party mark, followed by a member without an X, gives
+  that X to the second member's party.
+- In a named list, a member with an unknown answer (such as "Jäv"), followed by a member without a
+  party mark, takes that member's answer.
+- A "Reservationer" heading after the last item without a paragraph number is read as that item's.
 
 ## Reachability
 

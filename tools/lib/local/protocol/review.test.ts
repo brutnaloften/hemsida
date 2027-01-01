@@ -423,3 +423,68 @@ describe('paraphrased or extended sentences fall to the safe output', () => {
     });
   });
 });
+
+describe('third review', () => {
+  const answer = (decision: string, title = 'Motion om busskort') =>
+    parse(`§ 1 ${title}\nBeslut\n${decision}`).items[0]!;
+
+  it.each([
+    'Regionfullmäktige bifaller motion om busskort i den del som avser punkt 1.',
+    'Regionfullmäktige bifaller motion om busskort vad gäller äldre och lämnar den i övrigt utan åtgärd.',
+    'Regionfullmäktige bifaller motion om busskort med undantag för punkt 2.',
+    'Regionfullmäktige bifaller motion om busskort, punkt 1.',
+    'Regionfullmäktige avslår motion om busskort i den del som avser punkt 2.',
+  ])('is other when the subject says more than the title: %s', (decision) => {
+    expect(answer(decision).outcome).toBe('other');
+  });
+
+  it('reads the motion when the subject is the title', () => {
+    expect(answer('Regionfullmäktige bifaller motion om busskort.').outcome).toBe('approved');
+    expect(answer('Regionfullmäktige avslår motion av Bo Testsson (S) om busskort.').outcome).toBe(
+      'rejected',
+    );
+  });
+
+  it.each([
+    'Kommunfullmäktige godkänner att ärendet utgår.',
+    'Kommunfullmäktige godkänner att ärendet dras tillbaka.',
+    'Kommunfullmäktige beslutar att godkänna att planen skjuts upp.',
+  ])('is no approval: %s', (decision) => {
+    expect(itemOutcome(sections(['Beslut', decision]))).toBe('other');
+  });
+
+  it.each([
+    'Besvarande av motion om busskort',
+    'Svar på motion om busskort',
+    'Yttrande över motion om busskort',
+    'Busskort - svar på motion',
+  ])('takes no approval from an adopted proposal under "%s"', (title) => {
+    expect(answer('Regionfullmäktige antar regionstyrelsens förslag.', title).outcome).toBe(
+      'other',
+    );
+  });
+
+  it('knows "Besvarande av motion" as a motion answer', () => {
+    expect(answer('Motionen avslås.', 'Besvarande av motion om busskort').kind).toBe(
+      'motion_answer',
+    );
+  });
+
+  const reserved = (who: string) =>
+    itemReservations(sections(['Reservationer', `Mot beslutet reserverar sig ${who}.`]), profile);
+
+  it.each([
+    'Nils Testsson (M) och Vera Testsson (VL)',
+    'Nils Testsson (M) och Vera Testsson',
+    'Nils Testsson (SBÄ)',
+  ])('gives no party when one cannot be told: %s', (who) => {
+    expect(reserved(who)).toEqual({ parties: [], unclear: true });
+  });
+
+  it('keeps the others beside a member without a party', () => {
+    expect(reserved('Nils Testsson (M) och Vera Testsson (-)')).toEqual({
+      parties: ['M'],
+      unclear: false,
+    });
+  });
+});

@@ -79,7 +79,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     if (unread || read.unread) warn('vote_figures_not_read');
     const reservations = itemReservations(parts, profile);
     if (reservations.unclear) warn('reservation_unclear');
-    const outcome = itemOutcome(parts, kind);
+    const outcome = itemOutcome(parts, kind, raw);
     if (outcome === 'other') warn('outcome_not_recognised');
     const named = raw ? safeTitle(raw, kind, names, profile) : undefined;
     if (named?.shortened) warn('title_shortened');
