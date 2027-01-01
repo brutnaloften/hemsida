@@ -121,7 +121,8 @@ function clip(text: string, max: number): string {
 
 /**
  * The reservations' text, those on the main point first. Each one's proposed decision comes first,
- * then its reasons: a long reservation loses the middle of its reasons, never what it proposes.
+ * then its reasons. What is too long loses its middle, marked: mostly the reasons, but a proposal
+ * longer than its half of the room is cut too.
  */
 export function reservations(paras: readonly Paragraph[], mainPunkt: number | null) {
   const groups: { parties: string[]; title: string; proposal: string[]; reasons: string[] }[] = [];
