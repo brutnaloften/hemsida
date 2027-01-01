@@ -1,0 +1,71 @@
+{
+  "level": "region",
+  "slug": "blekinge",
+  "code": "10",
+  "name": "Blekinge",
+  "officialName": "Region Blekinge",
+  "preposition": "i",
+  "minutesUrl": "https://opengov.360online.com/Meetings/REGIONBLEKINGE",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 57,
+      "seats": {
+        "S": 21,
+        "SD": 13,
+        "M": 10,
+        "KD": 5,
+        "C": 4,
+        "V": 4
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["S", "C", "M"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  },
+  "access": {
+    "status": "robots-disallowed",
+    "host": "opengov.360online.com",
+    "checked": "2026-12-31"
+  }
+}

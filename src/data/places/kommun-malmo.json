@@ -1,0 +1,79 @@
+{
+  "level": "kommun",
+  "slug": "malmo",
+  "code": "1280",
+  "name": "Malmö",
+  "officialName": "Malmö stad",
+  "preposition": "i",
+  "region": "skane",
+  "minutesUrl": "https://motenmedborgarportal.malmo.se/committees/kommunfullmaktige",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    },
+    {
+      "code": "Mal",
+      "name": "Malmölistan",
+      "national": null
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 61,
+      "seats": {
+        "S": 19,
+        "M": 12,
+        "V": 11,
+        "SD": 7,
+        "MP": 5,
+        "C": 3,
+        "L": 2,
+        "Mal": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["V", "S", "MP"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

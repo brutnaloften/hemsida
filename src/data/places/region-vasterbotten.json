@@ -1,0 +1,78 @@
+{
+  "level": "region",
+  "slug": "vasterbotten",
+  "code": "24",
+  "name": "Västerbotten",
+  "officialName": "Region Västerbotten",
+  "preposition": "i",
+  "minutesUrl": "https://meetingsplus.vll.se/committees/regionfullmaktige",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 71,
+      "seats": {
+        "S": 24,
+        "M": 14,
+        "V": 8,
+        "C": 6,
+        "KD": 6,
+        "SD": 6,
+        "MP": 5,
+        "L": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["V", "S"],
+        "minority": true,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}

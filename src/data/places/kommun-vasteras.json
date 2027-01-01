@@ -1,0 +1,79 @@
+{
+  "level": "kommun",
+  "slug": "vasteras",
+  "code": "1980",
+  "name": "Västerås",
+  "officialName": "Västerås stad",
+  "preposition": "i",
+  "region": "vastmanland",
+  "minutesUrl": "https://www.vasteras.se/kommun-och-politik/moten-handlingar-och-protokoll/namndhandlingssok.html",
+  "parties": [
+    {
+      "code": "S",
+      "name": "Socialdemokraterna",
+      "national": "S"
+    },
+    {
+      "code": "M",
+      "name": "Moderaterna",
+      "national": "M"
+    },
+    {
+      "code": "SD",
+      "name": "Sverigedemokraterna",
+      "national": "SD"
+    },
+    {
+      "code": "V",
+      "name": "Vänsterpartiet",
+      "national": "V"
+    },
+    {
+      "code": "L",
+      "name": "Liberalerna",
+      "national": "L"
+    },
+    {
+      "code": "C",
+      "name": "Centerpartiet",
+      "national": "C"
+    },
+    {
+      "code": "KD",
+      "name": "Kristdemokraterna",
+      "national": "KD"
+    },
+    {
+      "code": "MP",
+      "name": "Miljöpartiet",
+      "national": "MP"
+    }
+  ],
+  "terms": {
+    "2026-2030": {
+      "councilSize": 61,
+      "seats": {
+        "S": 19,
+        "M": 15,
+        "SD": 8,
+        "V": 6,
+        "L": 5,
+        "C": 3,
+        "KD": 3,
+        "MP": 2
+      },
+      "seatsSource": {
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026",
+        "date": "2027-01-01"
+      },
+      "governing": {
+        "parties": ["V", "S", "C", "KD"],
+        "minority": false,
+        "source": {
+          "url": "https://skr.se/demokratiutveckling/310valikommunerochregioner.9469.html",
+          "date": "2027-01-01"
+        }
+      }
+    }
+  }
+}
