@@ -133,8 +133,8 @@ function wordTest(word: string): (text: string) => boolean {
 
 /**
  * Rows matching the query and the filters. Every word of the query must be in the row, letter for
- * letter, as on the decision list, but a number only as a whole number. Without a chosen sort: rows with every word in the title first
- * when there is a query, otherwise row order (newest first).
+ * letter, as on the decision list, but a number only as a whole number. Without a chosen sort: rows
+ * with every word in the title first when there is a query, otherwise row order (newest first).
  * `haystack` is `rows.map(searchText)`, passed in so the caller can memoise it.
  */
 export function searchRows(

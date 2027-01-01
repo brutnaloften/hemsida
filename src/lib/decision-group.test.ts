@@ -309,4 +309,28 @@ describe('motionCard', () => {
     expect(mixed.votes).toBeUndefined();
     expect(card('2024-25-2151')).toMatchObject({ countNote: undefined });
   });
+
+  it('says how many yrkanden there are when the answer to all of them is not in', () => {
+    const base = motions.find((m) => m.yrkanden.length > 1)!;
+    const unanswered = (count: number) => {
+      const motion: Motion = {
+        ...base,
+        term: '2026-2030',
+        yrkanden: Array.from({ length: count }, (_, i) => ({
+          number: String(i + 1),
+          text: 'x',
+          committee: null,
+          chamber: null,
+          report: null,
+        })),
+      };
+      return (today: string) =>
+        motionCard(entry('mot', motion.dok_id), buildMotionIndex([motion], []), today)!;
+    };
+    // Pending during the term, missing from the data once it is over.
+    for (const today of ['2027-01-01', '2031-01-01']) {
+      expect(unanswered(5)(today).countNote).toBe('Motionen har fem yrkanden.');
+      expect(unanswered(1)(today).countNote).toBeUndefined();
+    }
+  });
 });

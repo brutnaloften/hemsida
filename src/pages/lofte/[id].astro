@@ -141,6 +141,15 @@ const links = source ? sourceLinks(source) : undefined;
 const { verdict } = promise;
 const timeline = buildTimelineSteps(promise, source);
 const steps = groupSteps(timeline, decisions);
+// Per `mot` entry with a motion page, here or in a linked agreement's timeline.
+const motionCards = new Map(
+  [promise.evidence, ...linkedTimelines.map((t) => t.evidence)]
+    .flatMap((docs) => docs.filter(isRiksdagEvidence))
+    .flatMap((e) => {
+      const card = motionCard(e, motions);
+      return card ? [[e, card] as const] : [];
+    }),
+);
 // A headline on one of this page's own decision cards, for the AI-text popup.
 const showsHeadline = [promise.evidence, ...linkedTimelines.map((t) => t.evidence)].some((docs) =>
   groupEvidence(docs.filter(isRiksdagEvidence), decisions).some(
@@ -488,10 +497,10 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                   {s.type === 'document' && (
                     <>
                       <TimelineMarker step={s.evidence.relevance === 'contradicts' ? 'against' : 'document'} />
-                      {motionCard(s.evidence, motions) ? (
+                      {motionCards.has(s.evidence) ? (
                         <MotionCard
                           evidence={s.evidence}
-                          card={motionCard(s.evidence, motions)!}
+                          card={motionCards.get(s.evidence)!}
                           termRecord={termRecord}
                         />
                       ) : (
@@ -584,10 +593,10 @@ const stepClass = 'relative pb-8 pl-6 last:pb-0';
                         g.type === 'document' ? (
                           <li class="relative pb-6 pl-6 last:pb-0">
                             <TimelineMarker step={g.evidence.relevance === 'contradicts' ? 'against' : 'document'} />
-                            {motionCard(g.evidence, motions) ? (
+                            {motionCards.has(g.evidence) ? (
                               <MotionCard
                                 evidence={g.evidence}
-                                card={motionCard(g.evidence, motions)!}
+                                card={motionCards.get(g.evidence)!}
                                 termRecord={termRecord}
                               />
                             ) : (

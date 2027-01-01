@@ -316,14 +316,14 @@ export function motionCard(
   if (!motion) return undefined;
   const groups = groupYrkanden(motion, index.reports, today);
   const n = motion.yrkanden.length;
+  const common = commonAnswer(motion, index.reports, today);
+  // Only the sentences about one given answer for all name the count ("alla fem yrkanden").
+  const uncounted = common === null || common === 'pending' || common === 'missing';
   return {
     motion,
     heading: motionHeading(motion),
     answer: `${answerSentence(motion, index.reports, today)}.`,
-    countNote:
-      commonAnswer(motion, index.reports, today) === null
-        ? `Motionen har ${countWord(n, true)} yrkanden.`
-        : undefined,
+    countNote: n > 1 && uncounted ? `Motionen har ${countWord(n, true)} yrkanden.` : undefined,
     votes: groups.length === 1 && groups[0]!.votes.length > 0 ? groups[0] : undefined,
   };
 }
