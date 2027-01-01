@@ -1,3 +1,4 @@
+import { ResultBadge } from '@/components/ui/result-badge';
 import { VoteSummary } from '@/components/ui/vote-summary';
 import {
   DECISION_COMMITTEE_NAMES,
@@ -49,7 +50,7 @@ export function DecisionRow({ row, href, roles, card }: Props) {
         {touched && <p className="text-sm text-muted-foreground">{touched}</p>}
       </div>
       <div className="grid min-w-0 gap-2.5">
-        <p className="text-[0.9375rem] font-semibold">{resultOf(row).label}</p>
+        <ResultBadge {...resultOf(row)} />
         {row.totals && row.sides ? (
           <VoteSummary totals={row.totals} sides={row.sides} roles={roles} />
         ) : (

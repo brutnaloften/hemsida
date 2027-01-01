@@ -1,4 +1,5 @@
 /** View logic and Swedish strings of /motion/<id>/, pure so it can be tested without Astro. */
+import type { MotionResult } from '@/lib/motion-filter';
 import { isRiksdagEvidence } from '@/schema/promise';
 import type { RiksdagEvidence } from '@/schema/promise';
 import type { Decision, DecisionPoint, DecisionVote } from '@/schema/decision';
@@ -37,6 +38,15 @@ export const ANSWERS: Record<Answer, { label: string; tone: 'yes' | 'no' | 'mixe
     pending: { label: 'Svar återstår', tone: 'neutral' },
     missing: { label: 'Svar saknas', tone: 'neutral' },
   };
+
+/** How the Riksdag answers a motion as a whole, from the answers to its yrkanden. */
+export function motionResult(answers: readonly Answer[]): MotionResult {
+  const all = (a: Answer) => answers.every((x) => x === a);
+  if (all('rejected')) return 'avslas';
+  if (all('adopted')) return 'bifalls';
+  if (answers.some((a) => a === 'adopted' || a === 'partly')) return 'delvis';
+  return answers.includes('pending') ? 'oavgjort' : 'saknas';
+}
 
 const todayDate = () => new Date().toISOString().slice(0, 10);
 

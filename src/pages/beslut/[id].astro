@@ -6,6 +6,7 @@ import DecisionAnalysis from '@/components/decision/DecisionAnalysis.astro';
 import ExtLink from '@/components/decision/ExtLink.astro';
 import PromiseList from '@/components/decision/PromiseList.astro';
 import VoteTable from '@/components/decision/VoteTable.astro';
+import { ResultBadge } from '@/components/ui/result-badge';
 import VoteTally from '@/components/decision/VoteTally.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { TimelineMarker } from '@/components/ui/timeline-marker';
@@ -171,12 +172,10 @@ const meta = 'text-sm text-muted-foreground';
         {headline && <p class="mt-3 text-muted-foreground [overflow-wrap:anywhere]">{d.title}</p>}
 
         <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="beslutet">
-          <div class="mb-3 flex flex-wrap items-center gap-3">
-            <h2 id="beslutet" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.decision}</h2>
-            <span class="result-tag" data-tone={result.tone}>{result.label}</span>
-            {state.state === 'ended' && (
-              <span class="result-tag" data-tone="neutral">{text.ENDED_LABEL}</span>
-            )}
+          <h2 id="beslutet" class="text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.decision}</h2>
+          <div class="my-3 flex flex-wrap items-center gap-3">
+            <ResultBadge {...result} />
+            {state.state === 'ended' && <ResultBadge tone="neutral" label={text.ENDED_LABEL} />}
             {promiseCount === 0 && (
               <span class="inline-flex min-h-[26px] items-center rounded border-[1.5px] border-dashed border-[var(--dashed)] px-2.5 text-[0.8125rem] font-medium text-muted-foreground">
                 {text.NO_PROMISE_TAG}

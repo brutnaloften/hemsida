@@ -287,8 +287,14 @@ describe('latestMotions', () => {
       ],
     });
     expect(latestMotions([list], meetings, place('kommun', 'malmo'), '2026-2030')).toEqual([
-      { title: 'Besvarad', filed: '2026-11-02', status: 'Fullmäktige säger ja', parties: ['V'] },
-      { title: 'Öppen', filed: undefined, status: 'Väntar på svar', parties: [] },
+      {
+        title: 'Besvarad',
+        filed: '2026-11-02',
+        status: 'Fullmäktige säger ja',
+        tone: 'yes',
+        parties: ['V'],
+      },
+      { title: 'Öppen', filed: undefined, status: 'Väntar på svar', tone: 'neutral', parties: [] },
     ]);
   });
 });

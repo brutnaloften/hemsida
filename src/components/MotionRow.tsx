@@ -1,6 +1,7 @@
 import { PartyChip } from '@/components/ui/party-chip';
+import { ResultBadge } from '@/components/ui/result-badge';
 import { longDate, touchedByMotion, yrkandeCount } from '@/lib/decision-text';
-import type { MotionRowData } from '@/lib/motion-filter';
+import { MOTION_RESULT_TONES, type MotionRowData } from '@/lib/motion-filter';
 import type { ROLES } from '@/schema/promise';
 
 interface Props {
@@ -43,8 +44,8 @@ export function MotionRow({ row, href, roles }: Props) {
         )}
         {touched && <p className="text-sm text-muted-foreground">{touched}</p>}
       </div>
-      <div className="grid min-w-0 gap-1">
-        <p className="text-[0.9375rem] font-semibold">{row.label}</p>
+      <div className="grid min-w-0 gap-2.5">
+        <ResultBadge tone={MOTION_RESULT_TONES[row.result]} label={row.label} />
         {row.counts ? (
           <dl className="grid grid-cols-[auto_auto] justify-start gap-x-4 text-sm text-muted-foreground">
             {row.counts.map(([label, count]) => (
