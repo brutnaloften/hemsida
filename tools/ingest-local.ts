@@ -3,8 +3,8 @@
  * "Ingest"). No model; never deletes a file.
  *
  *   node --experimental-strip-types tools/ingest-local.ts (--place <level>/<slug>... | --all)
- *     [--term T] [--scheduled] [--offline] [--recheck] [--dry-run] [--root <dir>]
- *     [--report <file.json>] [--python path]
+ *     [--term T] [--scheduled] [--offline] [--recheck] [--allow-removal] [--dry-run]
+ *     [--root <dir>] [--report <file.json>] [--python path]
  *
  * `--all` takes the places whose hosts are all `allowed`; an `ask-first` place must be named.
  * `--scheduled` (a cron run) takes only `allowed` places, named or not. Reading the PDFs needs
@@ -35,6 +35,7 @@ const { values: args } = parseArgs({
     scheduled: { type: 'boolean', default: false },
     offline: { type: 'boolean', default: false },
     recheck: { type: 'boolean', default: false },
+    'allow-removal': { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
     root: { type: 'string', default: resolve(import.meta.dirname, '..') },
     report: { type: 'string' },
@@ -78,6 +79,7 @@ try {
         session,
         offline: args.offline,
         recheck: args.recheck,
+        allowRemoval: args['allow-removal'],
         dryRun: args['dry-run'],
         parsePdf: (bytes, profile) => {
           const file = join(scratch, 'minutes.pdf');
@@ -95,6 +97,15 @@ try {
   rmSync(scratch, { recursive: true, force: true });
 }
 
+/** Warnings that a person should act on, printed one by one. */
+const NOTABLE = new Set([
+  'documents_gone',
+  'paragraph_lost_kept',
+  'paragraph_removed',
+  'document_replaced',
+  'meeting_withheld',
+]);
+
 for (const p of places) {
   if (p.skipped) {
     console.log(`${p.place}: skipped, ${p.skipped}`);
@@ -109,6 +120,10 @@ for (const p of places) {
   );
   if (p.stopped) console.log(`  STOPPED (${p.stopped.reason}): ${p.stopped.url}`);
   for (const f of p.failures) console.log(`  failed: ${f.detail}: ${f.url}`);
+  for (const w of p.warnings.filter((w) => NOTABLE.has(w.code))) {
+    const what = [w.code, w.paragraph && `§ ${w.paragraph}`, w.date].filter(Boolean).join(' ');
+    console.log(`  ${what}: ${w.meeting}`);
+  }
 }
 for (const s of skipped) console.log(`${s.place}: skipped, ${s.reason}`);
 for (const e of errors) console.error(`${e.place}: ${e.error}`);

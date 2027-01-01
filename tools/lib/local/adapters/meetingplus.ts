@@ -79,8 +79,8 @@ const AFTER_BUTTONS = [
 ];
 
 /**
- * A transcript of the debate, or an appendix on its own: left out when minutes are also listed.
- * Minutes "med bilagor" are still minutes.
+ * A transcript of the debate, or an appendix on its own: never the minutes, so a meeting with only
+ * these has none yet. Minutes "med bilagor" are still minutes.
  */
 const NOT_THE_MINUTES = /\bmed[ _-]debatt|^bilag/i;
 
@@ -96,9 +96,9 @@ function minutes(html: string, meetingUrl: string): DocumentRef[] {
     const id = lastSegment(url);
     if (id && !documents.has(id)) documents.set(id, { url: url.href, id, label: textOf(inner) });
   }
-  const all = [...documents.values()];
-  const chosen = all.filter((d) => ![d.label, d.id].some((s) => NOT_THE_MINUTES.test(s)));
-  return chosen.length > 0 ? chosen : all;
+  return [...documents.values()].filter(
+    (d) => ![d.label, d.id].some((s) => NOT_THE_MINUTES.test(s)),
+  );
 }
 
 export const meetingplus: Adapter = { listMeetings, minutes };

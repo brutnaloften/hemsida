@@ -62,6 +62,14 @@ describe('MeetingPlus traps', () => {
     ]);
   });
 
+  it('takes a transcript or an appendix on its own as no minutes yet', () => {
+    const html = tab(
+      '<a href="/a/protocol/protokoll-med-debattpdf">Protokoll med debatt.pdf</a>' +
+        '<a href="/a/protocol/bilaga-1pdf">Bilaga 1.pdf</a>',
+    );
+    expect(meetingplus.minutes(html, `${council}/mote-1`)).toEqual([]);
+  });
+
   it('finds no minutes without the tab, its links or an end to its buttons', () => {
     const url = `${council}/mote-1`;
     expect(meetingplus.minutes('<h1>404</h1>', url)).toEqual([]);

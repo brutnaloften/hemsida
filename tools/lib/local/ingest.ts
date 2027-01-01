@@ -1,7 +1,9 @@
 /**
  * The local ingest of one place: meeting list, meeting pages, minutes, one file per meeting
  * (docs/local-ingest.md, "Ingest"). No model. It writes and never deletes, stores only URLs as the
- * pages link them (never the URL after a redirect) and no person's name.
+ * pages link them (never the URL after a redirect) and no person's name: a link whose words are
+ * not all known (`slugs.ts`) is neither stored nor logged. Stored items are not lost to a worse
+ * parse.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -22,6 +24,7 @@ import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from 
 import { mergeMinutes, type DocumentParse, type MergedWarning } from './merge.ts';
 import { minutesProfile, type MinutesProfile } from './protocol/profile.ts';
 import type { ParseResult } from './protocol/types.ts';
+import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
 export const ADAPTERS: Readonly<Record<string, Adapter>> = { meetingplus };
@@ -48,13 +51,30 @@ export interface IngestOptions {
   parsePdf: (bytes: Uint8Array, profile: MinutesProfile) => ParseResult;
   offline?: boolean;
   recheck?: boolean;
+  /** Write a meeting although stored paragraphs are missing from the new reading. */
+  allowRemoval?: boolean;
   dryRun?: boolean;
 }
 
 export interface MeetingWarning extends Omit<MergedWarning, 'document' | 'code'> {
   meeting: string;
   document?: string;
-  code: MergedWarning['code'] | 'documents_gone' | 'unknown_party';
+  /** Given when the meeting's own URL may not be named. */
+  date?: string;
+  code:
+    | MergedWarning['code']
+    | 'documents_gone'
+    | 'unknown_party'
+    /** A stored paragraph was not read again: the file is kept as it was. */
+    | 'paragraph_lost_kept'
+    /** The same, written because `allowRemoval`. */
+    | 'paragraph_removed'
+    /** A stored document is no longer listed under its id. */
+    | 'document_replaced'
+    /** Stored under a neutral id and the meeting's URL: its link may name a person. */
+    | 'name_withheld'
+    /** Nothing written: the meeting page's own link may name a person. */
+    | 'meeting_withheld';
 }
 
 export interface PlaceResult {
@@ -95,7 +115,7 @@ export async function ingestPlace(
   config: SourceConfig,
   options: IngestOptions,
 ): Promise<PlaceResult> {
-  const { root, term, today, session, parsePdf, offline, recheck, dryRun } = options;
+  const { root, term, today, session, parsePdf, offline, recheck, allowRemoval, dryRun } = options;
   const result: PlaceResult = {
     place: placeKey(config),
     requests: 0,
@@ -121,6 +141,12 @@ export async function ingestPlace(
   const stored = storedMeetings(resolve(root, relativeDir));
   const profile = minutesProfile(placeKey(config));
 
+  const isClear = (url: string) =>
+    config.hosts.some((h) => h.host === new URL(url).host) && isClearUrl(url, profile.titleWords);
+  /** What the log and the report may call a URL: itself, or else a page that is safe to name. */
+  const shown = (url: string, instead = config.start[0]!) => (isClear(url) ? url : instead);
+  const listed = new Set<string>();
+
   const get = async (url: string) => {
     const doc = await fetcher.get(url);
     if (!doc.fromCache) result.downloadedBytes += doc.bytes.length;
@@ -128,7 +154,8 @@ export async function ingestPlace(
   };
 
   /** One URL that could not be had; anything else ends the place. */
-  const failed = (url: string, err: unknown) => {
+  const failed = (link: string, err: unknown, instead?: string) => {
+    const url = shown(link, instead);
     if (err instanceof FetchFailed) {
       result.failures.push({ url, detail: err.detail, kind: 'fetch' });
     } else if (err instanceof PolicyError) {
@@ -140,9 +167,14 @@ export async function ingestPlace(
   };
 
   async function meeting(ref: MeetingRef) {
+    if (!isClear(ref.url)) {
+      result.warnings.push({ meeting: config.start[0]!, date: ref.date, code: 'meeting_withheld' });
+      return;
+    }
     const known = stored.find((m) => m.url === ref.url);
     const old = daysBetween(ref.date, today) > RECHECK_DAYS;
-    if (known && known.documents.length > 0 && old && !recheck && !offline) {
+    // One stored with no items is still asked for: its minutes may have been replaced.
+    if (known && known.items.length > 0 && old && !recheck && !offline) {
       result.notRechecked++;
       return;
     }
@@ -164,27 +196,36 @@ export async function ingestPlace(
 
     const documents: LocalMeeting['documents'] = [];
     const files: Uint8Array[] = [];
+    let withheld = 0;
     for (const document of refs) {
       try {
         const doc = await get(document.url);
         if (doc.kind !== 'pdf') {
           const detail = `expected a PDF, got ${doc.kind}`;
-          result.failures.push({ url: document.url, detail, kind: 'fetch' });
+          result.failures.push({ url: shown(document.url, ref.url), detail, kind: 'fetch' });
           return;
         }
-        documents.push({ url: document.url, id: document.id, sha256: doc.sha256 });
+        if (isClear(document.url)) {
+          documents.push({ url: document.url, id: document.id, sha256: doc.sha256 });
+        } else {
+          withheld++;
+          const id = `dokument-${doc.sha256.slice(0, 12)}`;
+          documents.push({ url: ref.url, id, sha256: doc.sha256 });
+        }
         files.push(doc.bytes);
       } catch (err) {
-        return failed(document.url, err);
+        return failed(document.url, err, ref.url);
       }
     }
 
-    // A renamed meeting page links the same files from new URLs, and keeps its stored file.
+    // A renamed meeting page links the same files, and keeps its stored file. A meeting whose page
+    // is still listed is another one, whatever it shares.
     const before =
       known ??
       stored.find(
         (m) =>
           m.date === ref.date &&
+          !listed.has(m.url) &&
           m.documents.some((d) => documents.some((n) => n.sha256 === d.sha256)),
       );
     if (before && sameDocuments(before.documents, documents) && !recheck && !offline) {
@@ -204,6 +245,18 @@ export async function ingestPlace(
       }
     }
     const merged = mergeMinutes(parses);
+    if (before && before.items.length > 0 && merged.items.length === 0) {
+      const detail = 'no items read; the stored file is kept';
+      result.failures.push({ url: ref.url, detail, kind: 'parse' });
+      return;
+    }
+    const read = new Set(merged.items.map((i) => i.paragraph));
+    const lost = (before?.items ?? []).filter((i) => !read.has(i.paragraph));
+    for (const { paragraph } of lost) {
+      const code = allowRemoval ? 'paragraph_removed' : 'paragraph_lost_kept';
+      result.warnings.push({ meeting: ref.url, paragraph, code });
+    }
+    if (lost.length > 0 && !allowRemoval) return;
 
     let sequence = before?.sequence;
     if (!before) {
@@ -230,6 +283,12 @@ export async function ingestPlace(
     }
     const data = built.data;
     result.warnings.push(...merged.warnings.map((w) => ({ meeting: ref.url, ...w })));
+    if (withheld > 0) result.warnings.push({ meeting: ref.url, code: 'name_withheld' });
+    for (const { id } of before?.documents ?? []) {
+      if (!documents.some((d) => d.id === id)) {
+        result.warnings.push({ meeting: ref.url, document: id, code: 'document_replaced' });
+      }
+    }
     if (unknownMeetingParties(data, record).length > 0) {
       result.warnings.push({ meeting: ref.url, code: 'unknown_party' });
     }
@@ -263,19 +322,20 @@ export async function ingestPlace(
   try {
     const meetings = new Map<string, MeetingRef>();
     for (const start of config.start) {
-      let listed: MeetingRef[];
+      let found: MeetingRef[];
       try {
-        listed = adapter.listMeetings((await get(start)).text(), start);
+        found = adapter.listMeetings((await get(start)).text(), start);
       } catch (err) {
         failed(start, err);
         continue;
       }
       // A list with no meetings at all means the page is not the one the adapter knows.
-      if (listed.length === 0) {
+      if (found.length === 0) {
         result.failures.push({ url: start, detail: 'no meetings in the list', kind: 'invalid' });
       }
-      for (const m of listed) meetings.set(m.url, m);
+      for (const m of found) meetings.set(m.url, m);
     }
+    for (const url of meetings.keys()) listed.add(url);
     const held = [...meetings.values()]
       .filter((m) => m.date <= today && termOfDate(m.date) === term)
       .sort((a, b) =>
@@ -289,6 +349,8 @@ export async function ingestPlace(
 
   const report = fetcher.report();
   result.requests = report.requests;
-  if (report.stopped) result.stopped = report.stopped;
+  if (report.stopped) {
+    result.stopped = { ...report.stopped, url: shown(report.stopped.url) };
+  }
   return result;
 }

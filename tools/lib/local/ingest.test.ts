@@ -182,28 +182,140 @@ describe('the local ingest', () => {
   });
 
   it('numbers a second meeting of a day and keeps the numbers', async () => {
-    site['/committees/kf'] = list(['mote-a', '2026-11-25'], ['mote-b', '2026-11-25']);
-    for (const slug of ['mote-a', 'mote-b']) {
+    site['/committees/kf'] = list(
+      ['mote-2026-11-25-1', '2026-11-25'],
+      ['mote-2026-11-25-2', '2026-11-25'],
+    );
+    for (const slug of ['mote-2026-11-25-1', 'mote-2026-11-25-2']) {
       site[`/committees/kf/${slug}`] = meetingPage(slug, 'protokoll');
       site[`/committees/kf/${slug}/protocol/protokoll`] = pdf(`§ 1 approved`, slug);
     }
     await run();
-    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/mote-a`);
-    expect(stored('2026-11-25-2').url).toBe(`${COUNCIL}/mote-b`);
+    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/mote-2026-11-25-1`);
+    expect(stored('2026-11-25-2').url).toBe(`${COUNCIL}/mote-2026-11-25-2`);
     expect((await run()).written).toEqual([]);
   });
 
   it('keeps the file of a meeting whose page was renamed', async () => {
     await run();
-    site['/committees/kf'] = list(['mote-nytt', '2026-11-25']);
-    site['/committees/kf/mote-nytt'] = meetingPage('mote-nytt', 'omedelbar', 'protokoll');
+    site['/committees/kf'] = list(['extra-mote', '2026-11-25']);
+    site['/committees/kf/extra-mote'] = meetingPage('extra-mote', 'omedelbar', 'protokoll');
     for (const d of ['omedelbar', 'protokoll']) {
-      site[`/committees/kf/mote-nytt/protocol/${d}`] =
+      site[`/committees/kf/extra-mote/protocol/${d}`] =
         site[`/committees/kf/mote-2026-11-25/protocol/${d}`]!;
     }
     await run();
     expect(readdirSync(dir())).toEqual(['2026-11-25.json']);
-    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/mote-nytt`);
+    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/extra-mote`);
+  });
+
+  const file = () => readFileSync(join(dir(), '2026-11-25.json'), 'utf8');
+  const parts = '/committees/kf/mote-2026-11-25/protocol';
+
+  it('never empties a stored meeting, even with removal allowed', async () => {
+    await run();
+    const before = file();
+    site[`${parts}/omedelbar`] = pdf('scanned');
+    site[`${parts}/protokoll`] = pdf('scanned');
+    const result = await run({ allowRemoval: true });
+    expect(result.failures.map((f) => f.kind)).toEqual(['parse']);
+    expect(file()).toBe(before);
+  });
+
+  it.each([
+    [
+      'a part is no longer listed',
+      () => {
+        site['/committees/kf/mote-2026-11-25'] = meetingPage('mote-2026-11-25', 'omedelbar');
+      },
+      ['1', '3'],
+    ],
+    [
+      'a correction is read short',
+      () => {
+        site[`${parts}/protokoll`] = pdf('§ 1 approved');
+      },
+      ['3'],
+    ],
+  ])('keeps stored paragraphs when %s, unless removal is allowed', async (_, change, lost) => {
+    await run();
+    const before = file();
+    change();
+    const kept = await run();
+    expect(kept.written).toEqual([]);
+    expect(kept.warnings.map((w) => [w.code, w.paragraph])).toEqual(
+      lost.map((p) => ['paragraph_lost_kept', p]),
+    );
+    expect(file()).toBe(before);
+    const allowed = await run({ allowRemoval: true });
+    expect(allowed.written).toHaveLength(1);
+    expect(allowed.warnings.filter((w) => w.code === 'paragraph_removed')).toHaveLength(
+      lost.length,
+    );
+  });
+
+  it('warns when a document is replaced under another name', async () => {
+    await run();
+    site['/committees/kf/mote-2026-11-25'] = meetingPage('mote-2026-11-25', 'signerat-protokoll');
+    site[`${parts}/signerat-protokoll`] = pdf('§ 1 approved', '§ 2 approved', '§ 3 approved');
+    const result = await run();
+    expect(result.written).toHaveLength(1);
+    expect(result.warnings.map((w) => [w.code, w.document])).toEqual([
+      ['document_replaced', 'omedelbar'],
+      ['document_replaced', 'protokoll'],
+    ]);
+  });
+
+  it('neither stores nor reports a link that may name a person', async () => {
+    const slug = 'protokollsutdrag-avsagelse-anna-anderssonpdf';
+    site['/committees/kf/mote-2026-11-25'] = meetingPage('mote-2026-11-25', slug);
+    site[`${parts}/${slug}`] = pdf('§ 1 approved');
+    const result = await run();
+    expect(result.warnings.map((w) => w.code)).toEqual(['name_withheld']);
+    const { documents } = stored('2026-11-25');
+    expect(documents[0].url).toBe(`${COUNCIL}/mote-2026-11-25`);
+    expect(documents[0].id).toMatch(/^dokument-[0-9a-f]{12}$/);
+    expect(file() + JSON.stringify(result)).not.toContain('andersson');
+    expect((await run()).written).toEqual([]);
+
+    delete site[`${parts}/${slug}`];
+    const failed = await run({ recheck: true });
+    expect(failed.failures.map((f) => f.url)).toEqual([`${COUNCIL}/mote-2026-11-25`]);
+    expect(JSON.stringify(failed)).not.toContain('andersson');
+  });
+
+  it('writes and asks nothing for a meeting page whose link may name a person', async () => {
+    site['/committees/kf'] = list(['avsked-anna-andersson', '2026-11-25']);
+    const result = await run();
+    expect(result.written).toEqual([]);
+    expect(asked).toEqual(['/committees/kf']);
+    expect(result.warnings).toEqual([
+      { meeting: COUNCIL, date: '2026-11-25', code: 'meeting_withheld' },
+    ]);
+  });
+
+  it('names the meeting page, not a link to a host outside the config', async () => {
+    site['/committees/kf/mote-2026-11-25'] =
+      '<div id="protocolTabContent"><a href="https://relay.example.net/a/protocol/protokoll">' +
+      'Protokoll</a><a id="downloadAllFromProtocol" href="/x">Allt</a></div>';
+    const result = await run();
+    expect(result.failures.map((f) => f.url)).toEqual([`${COUNCIL}/mote-2026-11-25`]);
+    expect(JSON.stringify(result)).not.toContain('relay');
+  });
+
+  it('keeps two listed meetings that share their minutes apart', async () => {
+    site['/committees/kf'] = list(
+      ['mote-2026-11-25-1', '2026-11-25'],
+      ['mote-2026-11-25-2', '2026-11-25'],
+    );
+    for (const slug of ['mote-2026-11-25-1', 'mote-2026-11-25-2']) {
+      site[`/committees/kf/${slug}`] = meetingPage(slug, 'protokoll');
+      site[`/committees/kf/${slug}/protocol/protokoll`] = pdf('§ 1 approved');
+    }
+    await run();
+    expect(readdirSync(dir())).toEqual(['2026-11-25-2.json', '2026-11-25.json']);
+    expect(stored('2026-11-25').url).toBe(`${COUNCIL}/mote-2026-11-25-1`);
+    expect(await run()).toMatchObject({ written: [], unchanged: 2 });
   });
 
   it('writes nothing for minutes that are not a PDF or could not be fetched', async () => {
