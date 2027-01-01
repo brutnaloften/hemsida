@@ -1,0 +1,45 @@
+---
+/**
+ * The vote block of a local row: the same bar and label grid as VoteSummary
+ * (src/components/ui/vote-summary.tsx), for figures that can be unknown or have no party split, and
+ * for local parties. An unknown figure is left out, not drawn or read as 0.
+ */
+import PartyCodes from '@/components/local/PartyCodes.astro';
+import { voteLabel, type LocalParty, type VoteView } from '@/lib/place-page';
+import { VOTE_VALUES } from '@/schema/promise';
+
+interface Props {
+  vote: VoteView;
+  parties: readonly LocalParty[];
+  governing?: readonly string[] | undefined;
+}
+
+const { vote, parties, governing } = Astro.props;
+const LABELS = ['Ja', 'Nej', 'Avstår'];
+---
+
+<div class="grid min-w-0 gap-2.5">
+  <div class="vote-bar vote-bar-slim" role="img" aria-label={voteLabel(vote.totals)}>
+    {
+      VOTE_VALUES.map((v, i) =>
+        (vote.totals[i] ?? 0) > 0 ? <span data-vote={v} style={`flex:${vote.totals[i]} 0 0`} /> : null,
+      )
+    }
+  </div>
+  <dl class="grid grid-cols-[3.25rem_2.25rem_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5 text-sm">
+    {
+      LABELS.map((label, i) =>
+        (vote.totals[i] ?? 0) > 0 ? (
+          <div class="contents">
+            <dt class="text-muted-foreground">{label}</dt>
+            <dd class="text-right font-semibold tabular-nums">{vote.totals[i]}</dd>
+            <dd class="pl-2">
+              <PartyCodes codes={vote.sides[i]!} parties={parties} governing={governing} />
+            </dd>
+          </div>
+        ) : null,
+      )
+    }
+  </dl>
+  {vote.notes.map((note) => <p class="max-w-[60ch] text-sm text-muted-foreground">{note}</p>)}
+</div>

@@ -22,9 +22,16 @@ export function localLevelsConfig(env) {
 }
 
 /**
- * The pages that exist only while local levels are on, and their entry files (src/local-pages/).
- * The beads that build the pickers and the place pages add theirs here; until then the Region and
- * Kommun tabs have no page to lead to, which is why the flag stays off.
+ * The pages that exist only while local levels are on, and their entry files (src/local-pages/):
+ * each place's overview, and its page for a term we have no data for. The beads that build the
+ * pickers and the other place pages add theirs here; until the pickers exist the Region and Kommun
+ * tabs have no page to lead to, which is why the flag stays off.
  * @type {{ pattern: string, entrypoint: string }[]}
  */
-export const LOCAL_LEVEL_ROUTES = [];
+export const LOCAL_LEVEL_ROUTES = ['region', 'kommun'].flatMap((level) => [
+  { pattern: `/${level}/[place]`, entrypoint: `./src/local-pages/${level}-place.astro` },
+  {
+    pattern: `/${level}/[place]/[term]`,
+    entrypoint: `./src/local-pages/${level}-place-term.astro`,
+  },
+]);

@@ -1,0 +1,39 @@
+---
+/**
+ * One local decision in a list (docs/design/level-tabs.md, section 4): title and date on the left,
+ * how it went in the fixed column on the right, stacked on phones (docs/design/layout-rules.md).
+ * A reservation is not a no vote and is never drawn as one.
+ */
+import LocalVote from '@/components/local/LocalVote.astro';
+import PartyCodes from '@/components/local/PartyCodes.astro';
+import { longDate } from '@/lib/decision-text';
+import type { DecisionView, LocalParty } from '@/lib/place-page';
+
+interface Props {
+  decision: DecisionView;
+  parties: readonly LocalParty[];
+  governing?: readonly string[] | undefined;
+}
+
+const { decision, parties, governing } = Astro.props;
+---
+
+<li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 py-6 md:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="min-w-0 space-y-1">
+    <h3 class="text-pretty break-words text-lg font-semibold leading-snug">{decision.title}</h3>
+    <p class="text-sm text-muted-foreground">{longDate(decision.date)}</p>
+  </div>
+  <div class="grid min-w-0 gap-2.5">
+    {decision.result && <p class="text-[0.9375rem] font-semibold">{decision.result}</p>}
+    {decision.method && <p class="text-sm text-muted-foreground">{decision.method}</p>}
+    {decision.votes.map((vote) => <LocalVote vote={vote} parties={parties} governing={governing} />)}
+    {
+      decision.reservations.length > 0 && (
+        <div class="grid gap-1.5">
+          <p class="text-sm text-muted-foreground">Reserverar sig</p>
+          <PartyCodes codes={decision.reservations} parties={parties} governing={governing} />
+        </div>
+      )
+    }
+  </div>
+</li>

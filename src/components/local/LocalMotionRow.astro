@@ -1,0 +1,32 @@
+---
+/** One local motion in a list, laid out as LocalDecisionRow. */
+import PartyCodes from '@/components/local/PartyCodes.astro';
+import { longDate } from '@/lib/decision-text';
+import type { LocalParty, MotionView } from '@/lib/place-page';
+
+interface Props {
+  motion: MotionView;
+  parties: readonly LocalParty[];
+  governing?: readonly string[] | undefined;
+}
+
+const { motion, parties, governing } = Astro.props;
+---
+
+<li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 py-6 md:grid-cols-[minmax(0,1fr)_20rem]">
+  <div class="min-w-0 space-y-1">
+    <h3 class="text-pretty break-words text-lg font-semibold leading-snug">{motion.title}</h3>
+    {motion.filed && <p class="text-sm text-muted-foreground">Inlämnad {longDate(motion.filed)}</p>}
+  </div>
+  <div class="grid min-w-0 gap-2.5">
+    {motion.status && <p class="text-[0.9375rem] font-semibold">{motion.status}</p>}
+    {
+      motion.parties.length > 0 && (
+        <div class="grid gap-1.5">
+          <p class="text-sm text-muted-foreground">Från</p>
+          <PartyCodes codes={motion.parties} parties={parties} governing={governing} />
+        </div>
+      )
+    }
+  </div>
+</li>

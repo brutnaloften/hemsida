@@ -1,0 +1,114 @@
+---
+/**
+ * A council's seats, governing parties and opposition: a bar, one sentence, and an aligned grid of
+ * party, name and seats. Chips are filled for the parties that govern, outlined for the others.
+ */
+import PartyCodes from '@/components/local/PartyCodes.astro';
+import type { LocalParty, SeatSplit } from '@/lib/place-page';
+
+interface Props {
+  split: SeatSplit;
+  parties: readonly LocalParty[];
+  /** Heading level of the groups: 2 right under the h1, 3 inside a section. */
+  level: 2 | 3;
+}
+
+const { split, parties, level } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const governing = split.groups.find((g) => g.role === 'government')?.parties.map((p) => p.code);
+---
+
+<div class="seat-split">
+  {
+    split.sentence && (
+      <>
+        {/* The sentence below says the same in words. */}
+        <div class="seat-bar" aria-hidden="true">
+          {split.groups.map((g) => (
+            <span data-role={g.role} style={`flex:${g.seats} 0 0`} />
+          ))}
+        </div>
+        <p>{split.sentence}</p>
+      </>
+    )
+  }
+  <div class="seat-groups">
+    {
+      split.groups.map((g) => (
+        <div>
+          <Heading class="seat-head">
+            <span>{g.label}</span>
+            <span class="seat-count">
+              {g.seats}
+              <span class="sr-only"> mandat</span>
+            </span>
+          </Heading>
+          <ul>
+            {g.parties.map((p) => (
+              <li>
+                <PartyCodes codes={[p.code]} parties={parties} governing={governing} />
+                <span aria-hidden="true">{p.name}</span>
+                <span class="seat-count">
+                  {p.seats}
+                  <span class="sr-only"> mandat</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .seat-split {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .seat-bar {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .seat-bar > [data-role='government'] {
+    background: hsl(var(--foreground));
+  }
+  /* The opposition is outlined, as its chips are. */
+  .seat-bar > [data-role='opposition'] {
+    border: 2px solid hsl(var(--foreground));
+  }
+  .seat-groups {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 40rem) {
+    .seat-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+  }
+  .seat-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+  }
+  li > span:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+  .seat-count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

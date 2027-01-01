@@ -43,4 +43,27 @@ describe('sitemap filter', () => {
       rmSync(dist, { recursive: true, force: true });
     }
   });
+
+  it('leaves out a region or kommun page that was built as noindex', () => {
+    const dist = mkdtempSync(join(tmpdir(), 'sitemap-'));
+    try {
+      for (const [path, head] of [
+        ['region/skane', '<meta name="robots" content="noindex">'],
+        ['kommun/malmo/2022-2026', '<meta name="robots" content="noindex">'],
+        ['kommun/malmo', ''],
+      ] as const) {
+        mkdirSync(join(dist, path), { recursive: true });
+        writeFileSync(join(dist, path, 'index.html'), head);
+      }
+      const keep = (path: string) =>
+        isSitemapPage(`https://example.se/${path}/`, '2026-2030', dist);
+      expect(['region/skane', 'kommun/malmo/2022-2026', 'kommun/malmo'].map(keep)).toEqual([
+        false,
+        false,
+        true,
+      ]);
+    } finally {
+      rmSync(dist, { recursive: true, force: true });
+    }
+  });
 });

@@ -1,0 +1,8 @@
+---
+import PlaceNoDataPage from '@/components/pages/PlaceNoDataPage.astro';
+import { olderTermPaths } from '@/lib/place-static-paths';
+
+export const getStaticPaths = () => olderTermPaths('region');
+---
+
+<PlaceNoDataPage place={Astro.props.place} term={Astro.props.term} />
