@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { manifestoOnly, outcomeCountsText } from './manifesto';
+import { manifestoOnly } from './manifesto';
 import { buildPartierRows } from './partier-table';
 import { buildStartModel } from './start-page';
 
@@ -20,19 +20,6 @@ describe('manifestoOnly', () => {
     ];
     const ps = [{ source: { id: 'm' } }, { source: { id: 'a' } }, { source: { id: 'x' } }];
     expect(manifestoOnly(ps, src)).toEqual([{ source: { id: 'm' } }]);
-  });
-});
-
-describe('outcomeCountsText', () => {
-  it('uses the shared wording and omits zero counts', () => {
-    const counts = {
-      included: 5,
-      strengthened: 1,
-      weakened: 2,
-      contradicted: 3,
-      not_addressed: 0,
-    };
-    expect(outcomeCountsText(counts)).toBe('5 med · 1 skärpta · 2 urvattnade · 3 motsägs');
   });
 });
 

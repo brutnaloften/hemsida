@@ -174,48 +174,6 @@ export function outcomeBreakdownText(
     .join(', ');
 }
 
-/** What to say about the `unassessed` promises; `raised` is `raisedCount` of all the promises. */
-function unassessedSentence(total: number, counts: Counts, ended: boolean, raised: number): string {
-  const n = counts.unassessed;
-  if (n === 0) return '';
-  const num = n.toLocaleString('sv-SE');
-  if (n < total) {
-    return ended ? `Av löftena har ${num} inte bedömts.` : `Av löftena väntar ${num} fortfarande.`;
-  }
-  const subject = total === 1 ? 'Löftet' : `Inget av de ${num} löftena`;
-  // With a linked document it has come up, it is only not assessed.
-  if (raised > 0) {
-    const negation = total === 1 ? ' inte' : '';
-    return `${subject} har${negation} ${ended ? 'bedömts' : 'bedömts ännu'}.`;
-  }
-  if (ended) return `${subject}${total === 1 ? ' kom inte' : ' kom'} upp i riksdagsarbetet.`;
-  return `${subject} har${total === 1 ? ' inte' : ''} kommit upp i riksdagsarbetet ännu.`;
-}
-
-/** Summary sentences under the verdict bar; lead with the outcome, zero counts are left out. */
-export function verdictSummaryText(
-  total: number,
-  counts: Counts,
-  { ended, raised }: { ended: boolean; raised: number },
-): string {
-  const num = (n: number) => n.toLocaleString('sv-SE');
-  const promises = (n: number) => `${num(n)} ${n === 1 ? 'löfte' : 'löften'}`;
-  const parts = outcomeBreakdownText(counts, ended, ['unassessed', 'expired']);
-  const lead = isTermComplete(counts)
-    ? `${total === 1 ? 'Löftet har' : `Alla ${num(total)} löften har`} gåtts igenom${parts ? `: ${parts}` : ''}.`
-    : parts
-      ? `Läget för ${total === 1 ? 'löftet' : `de ${num(total)} löftena`}: ${parts}.`
-      : counts.unassessed === total
-        ? ''
-        : `Det finns ${promises(total)}.`;
-  const expired =
-    counts.expired > 0
-      ? `För ${promises(counts.expired)} tog mandatperioden slut utan att ${counts.expired === 1 ? 'det' : 'de'} fick en avgörande bedömning.`
-      : '';
-  const unassessed = unassessedSentence(total, counts, ended, raised);
-  return [lead, expired, unassessed].filter(Boolean).join(' ');
-}
-
 /** Screen-reader label for the verdict bar; zero counts are left out. */
 export function verdictAriaLabel(total: number, counts: Counts, ended: boolean): string {
   const n = `${total.toLocaleString('sv-SE')} ${total === 1 ? 'löfte' : 'löften'}`;

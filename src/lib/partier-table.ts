@@ -1,10 +1,9 @@
-import { verdictLabel, type AgreementOutcome, type Evidence, type Source } from '@/schema/promise';
+import type { AgreementOutcome, Evidence, Source } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import {
   agreementOutcomeCounts,
   agreementPointStats,
   raisedCount,
-  outcomeBreakdownText,
   promisesForParty,
   verdictCounts,
   type PartyPromise,
@@ -87,13 +86,4 @@ const rank = (r: Role | undefined) => (r ? ROLE_ORDER.indexOf(r) : ROLE_ORDER.le
 /** Roles present in the rows, in display order, for the filter chips. */
 export function rolesPresent(rows: readonly PartierRow[]): Role[] {
   return ROLE_ORDER.filter((r) => rows.some((row) => row.role === r));
-}
-
-/** Status text for the Partier table: the same outcome phrases and order as the bar and the Start cards. */
-export function partyStatusText(
-  row: Pick<PartierRow, 'promiseCount' | 'verdicts'>,
-  ended: boolean,
-): string {
-  if (row.promiseCount === 0) return 'Inga löften insamlade';
-  return outcomeBreakdownText(row.verdicts, ended) || verdictLabel('unassessed', ended);
 }

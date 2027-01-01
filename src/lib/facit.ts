@@ -207,7 +207,7 @@ export function outcomeGroups(
       ...(expired.onlyAgainst > 0
         ? [
             {
-              label: 'varav med riksdagsdokument som bara motverkar löftet',
+              label: 'varav bara med riksdagsdokument som motverkar löftet',
               n: expired.onlyAgainst,
             },
           ]
