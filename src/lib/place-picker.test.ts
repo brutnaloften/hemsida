@@ -23,7 +23,7 @@ describe('regionEntries', () => {
   it('says blocked only of the host that refuses us', () => {
     const reason = (name: string) => regions.find((r) => r.name === name)?.reason;
     expect(reason('Region Skåne')).toContain('blockerar');
-    expect(reason('Region Uppsala')).toContain('ber automatiska program att inte hämta');
+    expect(reason('Region Uppsala')).toContain('tillåter inte automatisk hämtning');
     expect(reason('Region Uppsala')).not.toContain('blockerar');
     expect(reason('Region Halland')).toBeUndefined();
   });

@@ -98,7 +98,7 @@ describe('accessNotice', () => {
       const notice = accessNotice(p)!;
       expect(`${notice.heading} ${notice.text}`).not.toMatch(/blocker|nekar|stänger/i);
       expect(notice.text).toContain(p.access!.host);
-      expect(notice.text).toContain('ber automatiska program att inte hämta');
+      expect(notice.text).toContain('tillåter inte att de hämtas automatiskt (robots.txt)');
     }
   });
 

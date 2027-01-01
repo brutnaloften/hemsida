@@ -138,7 +138,7 @@ export function accessNotice(place: Place): AccessNotice | undefined {
   }
   return {
     heading: 'Vi hämtar inga beslut härifrån',
-    text: `${genitive(name)} handlingar ligger på ${access.host}. Webbplatsens robots.txt ber automatiska program att inte hämta dem, och vi följer det. ${checked}`,
+    text: `${genitive(name)} handlingar ligger på ${access.host}. Webbplatsen tillåter inte att de hämtas automatiskt (robots.txt), och vi följer det. ${checked}`,
   };
 }
 
