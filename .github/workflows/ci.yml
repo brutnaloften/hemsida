@@ -83,6 +83,8 @@ jobs:
           test -f dist/region/index.html
           test -f dist/kommun/index.html
           test -f dist/kommun/gotland/index.html
+          test -f dist/region/vastmanland/mote/2026-11-10/index.html
+          test -f dist/region/vastmanland/2026-2030/beslut/index.html
           grep -q 'aria-label="Nivå"' dist/index.html
           ! grep -q 'aria-label="Nivå"' dist/2022-2026/index.html
 

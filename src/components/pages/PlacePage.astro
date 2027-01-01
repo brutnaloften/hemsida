@@ -70,6 +70,7 @@ const heading = placeHeading(place, has);
   description={placeDescription(place, has)}
   period={{ kind: 'start', term }}
   noindex={!hasData || notice !== undefined}
+  localSections={has.decisions ? ['beslut'] : []}
 >
   <PlaceBar place={place} />
   <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
@@ -97,7 +98,15 @@ const heading = placeHeading(place, has);
     {
       has.decisions && (
         <section class="mt-10">
-          <h2 class="font-serif text-2xl font-bold">Senaste besluten</h2>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 class="font-serif text-2xl font-bold">Senaste besluten</h2>
+            <a
+              href={`${base}${place.level}/${place.slug}/${term}/beslut/`}
+              class="inline-flex min-h-11 items-center text-sm underline underline-offset-2"
+            >
+              Alla beslut
+            </a>
+          </div>
           <ul class="divide-y">
             {decisions.map((d) => (
               <LocalDecisionRow decision={d} parties={place.parties} governing={governing} />

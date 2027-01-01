@@ -1,0 +1,41 @@
+---
+/**
+ * All decisions of a place in a term, newest first; each links to its item on the meeting page.
+ * Elections and procedural items are left out.
+ */
+import LocalDecisionRow from '@/components/local/LocalDecisionRow.astro';
+import PlaceBar from '@/components/PlaceBar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { decisionsDescription, decisionsHeading } from '@/lib/local-meeting-view';
+import type { DecisionView } from '@/lib/place-page';
+import type { Place } from '@/schema/place';
+
+interface Props {
+  place: Place;
+  term: string;
+  decisions: DecisionView[];
+}
+
+const { place, term, decisions } = Astro.props;
+const governing = place.terms[term]?.governing?.parties;
+const heading = decisionsHeading(place);
+---
+
+<Layout
+  title={`${heading} – Brutna Löften`}
+  description={decisionsDescription(place)}
+  period={{ kind: 'start', term }}
+  localSections={['beslut']}
+>
+  <PlaceBar place={place} />
+  <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <h1 class="break-words font-serif text-3xl font-bold tracking-tight md:text-4xl">{heading}</h1>
+    <ul class="mt-4 divide-y">
+      {
+        decisions.map((d) => (
+          <LocalDecisionRow decision={d} parties={place.parties} governing={governing} />
+        ))
+      }
+    </ul>
+  </div>
+</Layout>

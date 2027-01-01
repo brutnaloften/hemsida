@@ -24,8 +24,9 @@ export function localLevelsConfig(env) {
 /**
  * The pages that exist only while local levels are on, and their entry files (src/local-pages/):
  * the two pickers and their page for a term we have no data for, each place's overview and the same
- * for it, and Gotland's stub under /kommun/. `[term]` and `[place]` share a shape; their static
- * paths never overlap. The beads that build the other place pages add theirs here.
+ * for it, its meetings and its list of decisions, and Gotland's stub under /kommun/. `[term]` and
+ * `[place]` share a shape, as do `mote/[date]` and `[term]/beslut`; their static paths never
+ * overlap. The beads that build the other place pages add theirs here.
  * @type {{ pattern: string, entrypoint: string }[]}
  */
 export const LOCAL_LEVEL_ROUTES = [
@@ -36,6 +37,14 @@ export const LOCAL_LEVEL_ROUTES = [
     {
       pattern: `/${level}/[place]/[term]`,
       entrypoint: `./src/local-pages/${level}-place-term.astro`,
+    },
+    {
+      pattern: `/${level}/[place]/mote/[date]`,
+      entrypoint: `./src/local-pages/${level}-place-meeting.astro`,
+    },
+    {
+      pattern: `/${level}/[place]/[term]/beslut`,
+      entrypoint: `./src/local-pages/${level}-place-decisions.astro`,
     },
   ]),
   // One council, both a region and a kommun; its pages are under /region/.

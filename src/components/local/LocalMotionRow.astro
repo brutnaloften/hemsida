@@ -4,6 +4,7 @@ import PartyCodes from '@/components/local/PartyCodes.astro';
 import { ResultBadge } from '@/components/ui/result-badge';
 import { longDate } from '@/lib/decision-text';
 import type { LocalParty, MotionView } from '@/lib/place-page';
+import { siteBase } from '@/lib/site-base';
 
 interface Props {
   motion: MotionView;
@@ -16,7 +17,17 @@ const { motion, parties, governing } = Astro.props;
 
 <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-4 py-6 md:grid-cols-[minmax(0,1fr)_20rem]">
   <div class="min-w-0 space-y-1">
-    <h3 class="text-pretty break-words text-lg font-semibold leading-snug">{motion.title}</h3>
+    <h3 class="text-pretty break-words text-lg font-semibold leading-snug">
+      {
+        motion.path ? (
+          <a href={`${siteBase()}${motion.path}`} class="underline-offset-2 hover:underline">
+            {motion.title}
+          </a>
+        ) : (
+          motion.title
+        )
+      }
+    </h3>
     {motion.filed && <p class="text-sm text-muted-foreground">Inlämnad {longDate(motion.filed)}</p>}
   </div>
   <div class="grid min-w-0 gap-2.5">

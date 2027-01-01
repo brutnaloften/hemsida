@@ -293,6 +293,7 @@ describe('latestMotions', () => {
         status: 'Fullmäktige säger ja',
         tone: 'yes',
         parties: ['V'],
+        path: 'kommun/malmo/mote/2026-11-01/#p3',
       },
       { title: 'Öppen', filed: undefined, status: 'Väntar på svar', tone: 'neutral', parties: [] },
     ]);

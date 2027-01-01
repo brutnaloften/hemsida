@@ -4,7 +4,13 @@
  * depends on them. Pure functions over the place records and local files, without Astro.
  */
 import type { ResultTone } from '@/lib/decision-text';
-import type { LocalItem, LocalMeeting, LocalMotions, LocalVote } from '../schema/local-meeting';
+import {
+  meetingFileName,
+  type LocalItem,
+  type LocalMeeting,
+  type LocalMotions,
+  type LocalVote,
+} from '../schema/local-meeting';
 import type { Place, PlaceLevel, PlaceTerm } from '../schema/place';
 import { joinNames, longDate } from './decision-text';
 
@@ -233,8 +239,23 @@ function motionOutcomeLabel(outcome: LocalItem['outcome']): string | undefined {
   return outcomeLabel(outcome);
 }
 
+/** The anchor of an item on its meeting page. */
+export const itemAnchor = (paragraph: string) => `p${paragraph}`;
+
+/** `kommun/boras/mote/2026-12-14/`, relative to the site base. */
+export function meetingPath(
+  meeting: Pick<LocalMeeting, 'level' | 'place' | 'date' | 'sequence'>,
+): string {
+  return `${meeting.level}/${meeting.place}/mote/${meetingFileName(meeting)}/`;
+}
+
+const itemPath = (meeting: LocalMeeting, paragraph: string) =>
+  `${meetingPath(meeting)}#${itemAnchor(paragraph)}`;
+
 export interface DecisionView {
-  id: string;
+  paragraph: string;
+  /** The item on its meeting page, relative to the site base. */
+  path: string;
   title: string;
   date: string;
   result: string | undefined;
@@ -245,9 +266,10 @@ export interface DecisionView {
   reservations: string[];
 }
 
-function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionView {
+export function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionView {
   return {
-    id: `${meeting.date}-${meeting.sequence ?? 1}-${item.paragraph}`,
+    paragraph: item.paragraph,
+    path: itemPath(meeting, item.paragraph),
     title: item.title,
     date: meeting.date,
     result: outcomeLabel(item.outcome),
@@ -263,11 +285,18 @@ function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionView {
   };
 }
 
-const ofPlace =
+export const ofPlace =
   (place: Place, term: string) => (f: { level: string; place: string; term: string }) =>
     f.level === place.level && f.place === place.slug && f.term === term;
 
-/** Newest meeting first, in paragraph order within it. Elections and procedure are left out. */
+export const byParagraph = (a: LocalItem, b: LocalItem) =>
+  a.paragraph.localeCompare(b.paragraph, 'sv', { numeric: true });
+
+/** What the lists of decisions show. Elections, interpellations and procedure are left out. */
+export const isDecision = (item: LocalItem) =>
+  item.kind === 'decision' || item.kind === 'motion_answer';
+
+/** Newest meeting first, in paragraph order within it. */
 export function latestDecisions(
   meetings: readonly LocalMeeting[],
   place: Place,
@@ -278,9 +307,9 @@ export function latestDecisions(
     .filter(ofPlace(place, term))
     .sort((a, b) => b.date.localeCompare(a.date) || (b.sequence ?? 1) - (a.sequence ?? 1))
     .flatMap((meeting) =>
-      [...meeting.items]
-        .sort((a, b) => a.paragraph.localeCompare(b.paragraph, 'sv', { numeric: true }))
-        .filter((item) => item.kind === 'decision' || item.kind === 'motion_answer')
+      meeting.items
+        .filter(isDecision)
+        .sort(byParagraph)
         .map((item) => decisionView(meeting, item)),
     )
     .slice(0, limit);
@@ -288,6 +317,8 @@ export function latestDecisions(
 
 export interface MotionView {
   title: string;
+  /** The answering item on its meeting page; absent without one. */
+  path: string | undefined;
   filed: string | undefined;
   status: string | undefined;
   tone: ResultTone;
@@ -310,11 +341,11 @@ export function latestMotions(
     .slice(0, limit)
     .map((motion) => {
       const { answer } = motion;
-      const item =
-        answer &&
-        own
-          .find((m) => m.date === answer.date && m.sequence === answer.sequence)
-          ?.items.find((i) => i.paragraph === answer.paragraph);
+      const meeting =
+        answer && own.find((m) => m.date === answer.date && m.sequence === answer.sequence);
+      const item = meeting?.items.find((i) => i.paragraph === answer!.paragraph);
+      // Only an item the meeting page lists has an anchor there.
+      const path = item && isDecision(item) ? itemPath(meeting!, item.paragraph) : undefined;
       const status = {
         open: 'Väntar på svar',
         answered: (item && motionOutcomeLabel(item.outcome)) ?? 'Besvarad',
@@ -323,7 +354,14 @@ export function latestMotions(
         unknown: undefined,
       }[motion.status];
       const tone = outcomeTone(motion.status === 'answered' ? item?.outcome : undefined);
-      return { title: motion.title, filed: motion.filed, status, tone, parties: motion.parties };
+      return {
+        title: motion.title,
+        path,
+        filed: motion.filed,
+        status,
+        tone,
+        parties: motion.parties,
+      };
     });
 }
 
