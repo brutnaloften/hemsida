@@ -1,0 +1,102 @@
+---
+/**
+ * The method page's section on regions and kommuner. Only rendered while the local levels are on.
+ */
+import { longDate } from '@/lib/decision-text';
+import type { LocalMethod } from '@/lib/local-method';
+import { joinSwedish } from '@/lib/method-page';
+import { genitive } from '@/lib/place-page';
+import { PUBLISHER } from '@/lib/publisher';
+import { REPO_URL } from '@/lib/repo';
+
+interface Props {
+  method: LocalMethod;
+}
+
+const { covered, refused, disallowed } = Astro.props.method;
+const link = 'underline underline-offset-4 hover:text-foreground';
+---
+
+<section id="lokala-beslut" class="space-y-3 scroll-mt-20">
+  <h2 class="text-xl font-semibold">Så visar vi beslut i regioner och kommuner</h2>
+  <p>
+    Vi visar beslut som region- och kommunfullmäktige fattar. Val finns bara med på mötets egen
+    sida, och bara när fullmäktige röstade om dem eller någon reserverade sig. Interpellationer
+    visar vi inte. Ett program läser besluten ur fullmäktiges egna protokoll, utan någon
+    AI-modell. Ett möte kommer med först när protokollet är publicerat. Programmet förstår inte
+    alla formuleringar, och då kan resultatet, omröstningen eller en reservation saknas. Vi följer
+    ännu inte löften i regioner och kommuner.
+  </p>
+  {
+    covered.length > 0 && (
+      <>
+        <p>Hittills har vi beslut från de här regionerna och kommunerna:</p>
+        <ul class="list-disc pl-5">
+          {covered.map((p) => (
+            <li>
+              {p.name}, från och med {longDate(p.since)}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <h3 class="text-lg font-medium pt-2">Omröstningar och reservationer</h3>
+  <p>
+    Fullmäktige fattar ofta beslut utan att rösta. Då står det &quot;Utan omröstning&quot; vid
+    beslutet. Står det ingenting om någon omröstning vet vi inte om fullmäktige röstade.
+  </p>
+  <p>
+    En ledamot som inte står bakom ett beslut kan reservera sig, och det antecknas i protokollet.
+    Det går också när fullmäktige beslutar utan omröstning. Ett parti kan vara emot ett beslut
+    utan att reservera sig.
+  </p>
+  <p>
+    En del protokoll anger bara hur många som röstade ja och nej. Då visar vi siffrorna utan att
+    dela upp dem på partier. Det gör vi också när programmet inte kan koppla rösterna till
+    partierna.
+  </p>
+
+  {
+    (refused.length > 0 || disallowed.length > 0) && (
+      <>
+        <h3 class="text-lg font-medium pt-2">Regioner och kommuner som vi inte hämtar beslut från</h3>
+        <p>
+          De är markerade med rött i våra listor över regioner och kommuner. På vår sida om varje
+          region eller kommun står vilken webbplats det gäller och när vi kontrollerade den.
+        </p>
+        {refused.length > 0 && (
+          <p>
+            {refused.length === 1
+              ? `${genitive(refused[0]!)} webbplats`
+              : `Webbplatserna för ${joinSwedish(refused)}`}{' '}
+            blockerar automatisk hämtning.
+          </p>
+        )}
+        {disallowed.length > 0 && (
+          <>
+            <p>
+              De här regionerna och kommunerna har sina handlingar på en webbplats som inte tillåter
+              automatisk hämtning (robots.txt), och därför hämtar vi dem inte:
+            </p>
+            <ul class="list-disc space-y-1 pl-5">
+              {disallowed.map((g) => (
+                <li>
+                  {g.level === 'region' ? 'Regioner' : 'Kommuner'}: {joinSwedish(g.names)}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </>
+    )
+  }
+
+  <h3 class="text-lg font-medium pt-2">Hittar du ett fel?</h3>
+  <p>
+    Då kan du öppna ett ärende i{' '}
+    <a href={`${REPO_URL}/issues`} class={link}>projektets arkiv på GitHub</a> eller mejla{' '}
+    <a href={`mailto:${PUBLISHER.email}`} class={link}>{PUBLISHER.email}</a>.
+  </p>
+</section>

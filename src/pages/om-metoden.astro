@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import LocalMethod from "../components/local/LocalMethod.astro";
 import Layout from "../layouts/Layout.astro";
 import {
   AGREEMENT_OUTCOMES,
@@ -12,12 +13,14 @@ import {
 import { MIN_SHARE_TOTAL, outcomeGroups } from "../lib/facit";
 import { termsWithDecisions, termsWithReports } from "../lib/decision-data";
 import { termYears, YES_MEANS } from "../lib/decision-text";
+import { localLevelsConfig } from "../lib/local-levels-config.mjs";
+import { localMethod } from "../lib/local-method";
 import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
 import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
 import { suggestPromiseUrl } from "../lib/promise-page";
 import { PUBLISHER } from "../lib/publisher";
 import { REPO_URL } from "../lib/repo";
-import { getTerms } from "../lib/term-data";
+import { getDefaultTerm, getTerms } from "../lib/term-data";
 import { termOfFilePath } from "../lib/terms";
 import { webSubmissions } from "../lib/web-submission-site";
 
@@ -36,6 +39,13 @@ const decisionTerms = await termsWithReports();
 const votesOnlyTerms = (await termsWithDecisions()).filter((t) => !decisionTerms.includes(t));
 const usage = verdictUsage(entries.map((e) => e.data));
 const unused = VERDICTS.filter((v) => usage[v] === 0);
+const local = localLevelsConfig(process.env).enabled
+  ? localMethod(
+      (await getCollection("places")).map((e) => e.data),
+      (await getCollection("localMeetings")).map((e) => e.data),
+      await getDefaultTerm(),
+    )
+  : undefined;
 const number = (n: number) => n.toLocaleString("sv-SE");
 const years = (id: string) => id.replace("-", "–");
 // The report card's groups as an ended term shows them, with every verdict present.
@@ -214,6 +224,8 @@ const stages = [
         utan omröstning.
       </p>
     </section>
+
+    {local && <LocalMethod method={local} />}
 
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">Vi jämför valmanifesten med regeringsavtalen</h2>

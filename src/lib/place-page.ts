@@ -55,7 +55,7 @@ export function inPlace(place: Place): string {
   return `${place.preposition} ${name}`;
 }
 
-const genitive = (name: string) => (/[sxz]$/i.test(name) ? name : `${name}s`);
+export const genitive = (name: string) => (/[sxz]$/i.test(name) ? name : `${name}s`);
 
 /** "www.skane.se/x" -> "skane.se": the domain a link text names. */
 export function linkDomain(url: string): string {
