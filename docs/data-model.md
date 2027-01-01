@@ -565,6 +565,18 @@ node --experimental-strip-types tools/write-decision-texts.ts [--ids <id,...>] [
 - Checks in code (`tools/lib/decision-texts/checks.ts`): both forms start with "Riksdagen", are at most 90 characters, have no em dash and no full stop, no "avslutar granskningen" and no trailing "och mer", every figure and quoted phrase is in the title, summary or point subjects (number words count), the two forms have the same figures and differ in one to three words. A headline that passes them is read by a second model against the decision (`--check-model`, Sonnet). A refused answer is asked for once more, then the decision is left without a headline; so is one whose check fails or does not fit under the cap. `pnpm test` runs the same checks on the committed current headlines.
 - Pages take the headline from `decisionHeadline` in `src/lib/decision-text.ts`: present, past only when `decisionState` is `ended`, otherwise the betänkande title. It heads the decision page (with the title under it), the list rows and the promise page's decision cards, each with the "AI-text" tag.
 
+### Decisions checked for a missing link
+
+Before the site says a contested decision has no linked promise, the reverse check has to have looked (`tools/reverse-check.ts`, `hemsida-5l60.19`). Contested means a bill (a proposition) with a recorded vote on the main point. For each such decision without a linked promise, the script picks up to 8 promises of the term (`tools/lib/reverse-check.ts`: the promises' keywords and title words found in the decision's title, summary, points, proposals and laws, rare words counting most, plus the promise's own committee; budget promises are left out, they get no Riksdag evidence), a link judge reads the betänkande against each, `apply-links --incremental` writes what it finds with the normal rules and `write-reasoning` words the changed promises.
+
+The decisions still without a promise are recorded in `src/data/<term>/decisions-checked-unlinked.json`: `id`, the date `checked` and the `promises` read. `related` lists promises the judge found to be about the decision that still got no evidence (a budget promise, a directive `apply-links` does not take); such a decision has no _linked_ promise but should not be presented as touching none. A recorded decision is not checked again. An entry whose decision has got a promise is dropped (`--prune`; the weekly pipeline and the submission pipeline do it before they commit), and `src/data/decisions.test.ts` fails if one is left.
+
+```text
+node --experimental-strip-types tools/reverse-check.ts [--dry-run] [--prune] [--term T[,T]] [--ids <decision,...>] [--also <promise>::<decision>,...] [--per 8] [--max-decisions N] [--judge claude|api|fake] [--ci-api-billing] [--max-cost <usd>] [--root <dir>] [--out-dir <dir>] [--summary-out <f.json>]
+```
+
+The selection reads only committed files, so `--dry-run` prints the exact candidate list and an estimate. Top 8 holds at least one linked promise for 108 of the 121 linked contested bills of 2022-2026 (293 of 450 links, measured 2027-01-01), so a recorded decision means "none among the closest", not "none exists". The score cache, which the bead named, has no scores for manifesto promises of 2022-2026.
+
 ### Later decisions and repealed acts
 
 A wrong "Gäller inte längre" or a wrong link is a false public claim, so everything here leaves a case out when unsure (`src/lib/decision-state.ts`, computed at build time over all terms).

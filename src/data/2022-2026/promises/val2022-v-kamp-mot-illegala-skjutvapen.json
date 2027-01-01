@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i februari 2026 fram en proposition med en ny vapenlag som syftar till att motverka förekomsten av illegala vapen och den brottsliga användningen av vapen, bland annat genom en tydligare uppdelning mellan brott som typiskt begås av illegala vapeninnehavare och andra överträdelser. I april 2024 föreslog regeringen att tulltjänstemän får utökade befogenheter, bland annat att hålla kvar försändelser som kan innehålla skjutvapen. Förslagen täcker en del av löftet.",
+    "reasoning": "Regeringen lade i april 2024 fram ett förslag om en ny tullbefogenhetslag, och riksdagen beslutade om den i oktober 2024. Regeringen lade i februari 2026 fram ett förslag om en ny vapenlag, och riksdagen beslutade om den i april 2026. Riksdagen beslutade i juni 2026 om ett regelverk för krigsmateriel med krav på tillstånd för att tillverka skjutvapen och högre straff för allvarliga överträdelser. Dokumenten gäller en del av löftet.",
     "date": "2026-11-25",
     "history": [
       {
@@ -32,6 +32,26 @@
   "evidence": [
     {
       "kind": "prop",
+      "dok_id": "HB03132",
+      "designation": "Prop. 2023/24:132",
+      "title": "Ny tullbefogenhetslag",
+      "date": "2024-04-16",
+      "url": "https://data.riksdagen.se/dokument/HB03132.html",
+      "relevance": "partial",
+      "note": "Utökar Tullverkets befogenheter, bland annat att hålla kvar försändelser som kan innehålla skjutvapen."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SkU2",
+      "designation": "Bet. 2024/25:SkU2",
+      "title": "Ny tullbefogenhetslag",
+      "date": "2024-09-27",
+      "url": "https://data.riksdagen.se/dokument/HC01SkU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
       "dok_id": "HD03141",
       "designation": "Prop. 2025/26:141",
       "title": "En ny vapenlag",
@@ -41,14 +61,24 @@
       "note": "Ny vapenlag som syftar till att motverka förekomsten av illegala vapen och den brottsliga användningen av vapen."
     },
     {
-      "kind": "prop",
-      "dok_id": "HB03132",
-      "designation": "Prop. 2023/24:132",
-      "title": "Ny tullbefogenhetslag",
-      "date": "2024-04-16",
-      "url": "https://data.riksdagen.se/dokument/HB03132.html",
+      "kind": "bet",
+      "dok_id": "HD01JuU10",
+      "designation": "Bet. 2025/26:JuU10",
+      "title": "En ny vapenlag",
+      "date": "2026-04-24",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU10.html",
       "relevance": "partial",
-      "note": "Utökar Tullverkets befogenheter, bland annat att hålla kvar försändelser som kan innehålla skjutvapen."
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UU18",
+      "designation": "Bet. 2025/26:UU18",
+      "title": "Ett modernt och anpassat regelverk för krigsmateriel",
+      "date": "2026-05-27",
+      "url": "https://data.riksdagen.se/dokument/HD01UU18.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

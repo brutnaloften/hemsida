@@ -100,6 +100,13 @@
  *      (0: off) and of the shared budget, each approved by a second model before it is written; the rewrite in 9b leaves `decisionTextReserveUsd` of that
  *      cap for it. Any failure is `incomplete`, never loses the run or holds the watermark back, and
  *      a file that fails `decisionTextProblem` is put back.
+ *  9f. (hemsida-5l60.19) Reverse check (`reverse-check.ts`): the run term's contested bills that have
+ *      no linked promise and are not yet recorded, at most MAX_REVERSE_CHECKS_PER_RUN, judged against
+ *      their 8 closest promises under at most REVERSE_CHECK_MAX_COST_USD of what the shared budget has
+ *      left; findings are applied and worded, the rest recorded in decisions-checked-unlinked.json.
+ *      Only the run's own term, so a PR never changes two terms' promises (the review's freshness
+ *      check takes its term from the changed promise files). A failure is `incomplete`. Then, always
+ *      and free, record entries whose decision has got a promise are dropped.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -199,6 +206,9 @@ import {
   type OpenPr,
   parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
+  MAX_REVERSE_CHECKS_PER_RUN,
+  REVERSE_CHECK_MAX_COST_USD,
+  REVERSE_CHECK_STEP,
   shouldHoldBackWatermark,
   shouldOpenPr,
   type StepReport,
@@ -259,6 +269,7 @@ const REPEAL_REFRESH_TIMEOUT_MS = 12 * 60 * 1000;
 const MOTION_MAX_REQUESTS = 500;
 const MOTION_TIMEOUT_MS = 12 * 60 * 1000;
 const DECISION_TEXT_TIMEOUT_MS = 5 * 60 * 1000;
+const REVERSE_CHECK_TIMEOUT_MS = 5 * 60 * 1000;
 /** No decision text step runs past this much of the whole run: the commit comes after it. */
 const DECISION_TEXT_END_MS = 80 * 60 * 1000;
 /** The writers of step 9e, each under what the one before it left. Later texts are added here. */
@@ -350,6 +361,10 @@ if (dryRun) {
         ? `9e. write-decision-texts: headlines for at most ${MAX_HEADLINES_PER_RUN} decisions without ` +
             'a current one, newest first, under what is left of --analysis-max-cost.'
         : '9e. Skipped: --analysis-max-cost is 0, so no decision texts are written.',
+    );
+    console.log(
+      `9f. reverse-check: at most ${MAX_REVERSE_CHECKS_PER_RUN} contested decisions of ${term} with no ` +
+        `linked promise, under at most $${REVERSE_CHECK_MAX_COST_USD} of the shared cap.`,
     );
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
     console.log(
@@ -629,6 +644,76 @@ function writeDecisionTexts(
 }
 
 /**
+ * Step 9f (hemsida-5l60.19): contested decisions of the run's term with no linked promise, judged
+ * against their closest promises before the site may say they have none. Never throws; the tool
+ * calls no model when there is nothing to check.
+ */
+function runReverseCheck(budget: ReturnType<typeof createBudget>, linkRunName: string): void {
+  if (budget.remaining() <= 0) {
+    console.error('No budget remaining; contested decisions wait for a later reverse check.');
+    return;
+  }
+  const summaryPath = resolve(scoreOutDir, `${linkRunName}-${REVERSE_CHECK_STEP}-summary.json`);
+  const timeout = subprocessTimeoutMs(
+    REVERSE_CHECK_TIMEOUT_MS,
+    DECISION_TEXT_END_MS - process.uptime() * 1000,
+  );
+  const summary = runOptionalBilled(
+    [
+      '--experimental-strip-types',
+      resolve(scriptRoot, 'tools/reverse-check.ts'),
+      '--term',
+      term,
+      '--judge',
+      fake ? 'fake' : 'api',
+      ...(!fake && ciApiBilling ? ['--ci-api-billing'] : []),
+      '--max-decisions',
+      String(MAX_REVERSE_CHECKS_PER_RUN),
+      '--max-cost',
+      String(Math.min(REVERSE_CHECK_MAX_COST_USD, budget.remaining())),
+      '--today',
+      today,
+      '--root',
+      root,
+      '--out-dir',
+      scoreOutDir,
+      '--summary-out',
+      summaryPath,
+      // Its own child processes stop before it is stopped: a timeout only kills the direct child.
+      '--time-limit',
+      String(timeout),
+    ],
+    summaryPath,
+    REVERSE_CHECK_STEP,
+    linkRunName,
+    { timeout },
+  );
+  budget.recordRegardless(REVERSE_CHECK_STEP, summary.cost_usd);
+  try {
+    if (!fake && changedPathsAt(root, ['src/data']).some((p) => !dirtyAtStart.has(p))) {
+      run('pnpm', ['fmt'], root);
+    }
+  } catch (err) {
+    console.error(
+      `::warning::riksdag-incremental: pnpm fmt after the reverse check failed: ` +
+        (err instanceof Error ? err.message : String(err)),
+    );
+  }
+}
+
+/** Drops record entries of decisions that now have a promise (a data test). Free, never throws. */
+function pruneCheckedRecords(): void {
+  try {
+    nodeRun('tools/reverse-check.ts', ['--prune', '--root', root]);
+  } catch (err) {
+    console.error(
+      `::warning::riksdag-incremental: could not prune the reverse-check record: ` +
+        (err instanceof Error ? err.message : String(err)),
+    );
+  }
+}
+
+/**
  * Writes the job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`), or prints
  * the same table to stderr when that env var is unset (a local run, or a test). Called whenever one
  * or more billed steps ended anything but `complete`, whether the run then aborted (`committed:
@@ -833,9 +918,13 @@ function publishFreeFiles(linkRunName: string): boolean {
       }
     }
     writeFreeFiles(linkRunName);
+    // A rebuilt decision file can give a recorded decision a promise.
+    pruneCheckedRecords();
 
     const paths = changedPathsAt(root, ['src/data']).filter(
-      (p) => !dirtyAtStart.has(p) && /\/(decisions|motions)\//.test(p),
+      (p) =>
+        !dirtyAtStart.has(p) &&
+        /\/(decisions|motions)\/|\/decisions-checked-unlinked\.json$/.test(p),
     );
     if (paths.length === 0) return false;
     assertStagingGuard(paths);
@@ -1590,6 +1679,10 @@ try {
   // --- 9e. Decision texts (hemsida-5l60.12): after the decision files they are written from. -------
   writeDecisionTexts(analysisCapUsd - analysisSpentUsd, budget, linkRunName);
 
+  // --- 9f. Reverse check (hemsida-5l60.19): last, so it only spends what is left. ------------------
+  runReverseCheck(budget, linkRunName);
+  pruneCheckedRecords();
+
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
   // `BilledStepInterrupted`, caught at the bottom of this file, before this point) leaves real
@@ -1680,6 +1773,7 @@ try {
   const decisionsChanged = allChanged.some((p) => p.includes('/decisions/'));
   const motionsChanged = allChanged.some((p) => p.includes('/motions/'));
   const decisionTextsChanged = allChanged.some((p) => p.includes('/decision-texts/'));
+  const checkedChanged = allChanged.some((p) => p.endsWith('/decisions-checked-unlinked.json'));
 
   if (
     !shouldOpenPr({
@@ -1687,6 +1781,7 @@ try {
       decisionsChanged,
       decisionTextsChanged,
       motionsChanged,
+      checkedChanged,
       watermarkAdvanced,
     })
   ) {

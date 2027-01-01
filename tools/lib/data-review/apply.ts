@@ -355,8 +355,11 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
           round === 1 &&
           report.totals.reviewed_promise_files === 0 &&
           report.pr_findings.length === 0 &&
-          // Decision and motion files that passed their checks are the run's whole point: merge them.
-          !diffPaths(opts.root, opts.baseRef, 'HEAD').some((p) => /\/(decisions|motions)\//.test(p))
+          // Decision and motion files that passed their checks are the run's whole point: merge them,
+          // and so is the record of decisions checked for a missing link (an open PR blocks the next run).
+          !diffPaths(opts.root, opts.baseRef, 'HEAD').some((p) =>
+            /\/(decisions|motions)\/|\/decisions-checked-unlinked\.json$/.test(p),
+          )
             ? 'nothing_to_do'
             : 'merge';
         finalReasons = decision.reasons;

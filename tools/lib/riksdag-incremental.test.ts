@@ -53,6 +53,12 @@ describe('staging guard', () => {
     expect(() => assertStagingGuard(paths)).not.toThrow();
   });
 
+  it('accepts a term reverse-check record', () => {
+    expect(disallowedStagingPaths(['src/data/2026-2030/decisions-checked-unlinked.json'])).toEqual(
+      [],
+    );
+  });
+
   // hemsida-bss6.9: admits exactly this one new path.
   it('accepts a term verdict-history.json', () => {
     const paths = ['src/data/2026-2030/verdict-history.json'];
@@ -265,6 +271,7 @@ describe('shouldOpenPr', () => {
         decisionsChanged: false,
         decisionTextsChanged: false,
         motionsChanged: false,
+        checkedChanged: false,
         watermarkAdvanced: false,
       }),
     ).toBe(true);
@@ -274,6 +281,7 @@ describe('shouldOpenPr', () => {
         decisionsChanged: false,
         decisionTextsChanged: false,
         motionsChanged: false,
+        checkedChanged: false,
         watermarkAdvanced: true,
       }),
     ).toBe(true);
@@ -286,6 +294,7 @@ describe('shouldOpenPr', () => {
         decisionsChanged: false,
         decisionTextsChanged: false,
         motionsChanged: false,
+        checkedChanged: false,
         watermarkAdvanced: true,
       }),
     ).toBe(true);
@@ -298,6 +307,20 @@ describe('shouldOpenPr', () => {
         decisionsChanged: true,
         decisionTextsChanged: false,
         motionsChanged: false,
+        checkedChanged: false,
+        watermarkAdvanced: false,
+      }),
+    ).toBe(true);
+  });
+
+  it('opens a PR when only the reverse-check record changed', () => {
+    expect(
+      shouldOpenPr({
+        promiseChanged: false,
+        decisionsChanged: false,
+        decisionTextsChanged: false,
+        motionsChanged: false,
+        checkedChanged: true,
         watermarkAdvanced: false,
       }),
     ).toBe(true);
@@ -310,6 +333,7 @@ describe('shouldOpenPr', () => {
         decisionsChanged: false,
         decisionTextsChanged: false,
         motionsChanged: false,
+        checkedChanged: false,
         watermarkAdvanced: false,
       }),
     ).toBe(false);
@@ -778,6 +802,7 @@ describe('motion files', () => {
         decisionsChanged: false,
         decisionTextsChanged: false,
         motionsChanged: true,
+        checkedChanged: false,
         watermarkAdvanced: false,
       }),
     ).toBe(true);
@@ -824,6 +849,7 @@ describe('decision texts (hemsida-5l60.12)', () => {
         decisionsChanged: false,
         decisionTextsChanged: true,
         motionsChanged: false,
+        checkedChanged: false,
         watermarkAdvanced: false,
       }),
     ).toBe(true);

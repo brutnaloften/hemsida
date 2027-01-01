@@ -41,6 +41,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { loadDecisionData } from './lib/decision-texts/data.ts';
+import { pruneChecked } from './lib/reverse-check.ts';
 import { createJudge, DEFAULT_REVIEW_MODEL } from './lib/data-review/judge.ts';
 import { createReviewFileCache } from './lib/data-review/cache.ts';
 import { createRelabelJudge, DEFAULT_RELABEL_MODEL } from './lib/data-review/retry-judge.ts';
@@ -229,6 +231,19 @@ try {
     { issueNumber: issue.number, issueBody: issue.body, prComment },
     deps,
   );
+  // New evidence can give a decision the reverse check found nothing for a promise: its entry must
+  // go in the same PR (a data test).
+  if (outcome.action === 'open_pr' && outcome.files.length > 0) {
+    try {
+      const pruned = pruneChecked(root, loadDecisionData(root).linked);
+      outcome = { ...outcome, files: [...outcome.files, ...pruned] };
+    } catch (err) {
+      console.error(
+        `process-submission: could not prune the reverse-check record: ` +
+          (err instanceof Error ? err.message : String(err)),
+      );
+    }
+  }
   // `--revise` only: `./lib/submission/run.ts` always reports `open_pr` for this shape of
   // outcome (first-time submission and re-review are otherwise identical) — this tool is the one
   // that knows it is running against an ALREADY-OPEN PR's own checkout, so it is the one that

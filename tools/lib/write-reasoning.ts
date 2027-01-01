@@ -574,6 +574,16 @@ function templateVersion(instructions: string): string {
 }
 const ABSENCE_BAN_MARKER = '- Skriv aldrig vad som saknas';
 
+/** Added to the note of a betänkande that only laid a skrivelse or redogörelse to the handlingar. */
+export const FILED_BET_NOTE =
+  'Riksdagen lade ärendet (en skrivelse eller redogörelse från regeringen) till handlingarna. ' +
+  'Skriv inte att riksdagen beslutade om det som ärendet handlar om.';
+
+/** The note of a bet item: the judge's reason, with FILED_BET_NOTE for a filed decision. */
+export function betNote(note: string, outcome: string | undefined): string {
+  return outcome === 'filed' ? `${note} ${FILED_BET_NOTE}` : note;
+}
+
 /** A hand-written reasoning kept in tools/reasoning-pins.json. */
 export interface Pin {
   /** Prompt key the text was written for (changes with instructions and evidence). */

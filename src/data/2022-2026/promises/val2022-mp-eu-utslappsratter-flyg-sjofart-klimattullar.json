@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2023 fram en proposition om nya verksamheter i EU:s utsläppshandelssystem, där sjöfarten ska kunna omfattas och reglerna för flyget ändras. I mars 2024 följde en proposition med kompletterande svenska bestämmelser till EU:s klimattull, mekanismen för koldioxidjustering vid gränsen. Dokumenten gäller flyg och sjöfart i systemet samt klimattullar och täcker en del av löftet.",
+    "reasoning": "Regeringen lade i september 2023 fram ett förslag om nya verksamheter i EU:s utsläppshandel, och riksdagen beslutade i november 2023 att sjöfarten omfattas av systemet och att reglerna för flyget ändras. Regeringen lade i mars 2024 fram kompletterande bestämmelser till EU:s koldioxidjustering vid gränsen, det vill säga klimattullen, och riksdagen beslutade om dem i maj 2024. Dokumenten gäller flyg, sjöfart och klimattullar.",
     "date": "2026-11-25",
     "history": [
       {
@@ -41,6 +41,16 @@
       "note": "Föreslår regler som gör det möjligt att låta sjöfarten omfattas av utsläppshandelssystemet och ändrade regler för flyget i systemet."
     },
     {
+      "kind": "bet",
+      "dok_id": "HB01MJU4",
+      "designation": "Bet. 2023/24:MJU4",
+      "title": "Nya verksamheter i utsläppshandelssystemet",
+      "date": "2023-11-07",
+      "url": "https://data.riksdagen.se/dokument/HB01MJU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "prop",
       "dok_id": "HB0377",
       "designation": "Prop. 2023/24:77",
@@ -49,6 +59,16 @@
       "url": "https://data.riksdagen.se/dokument/HB0377.html",
       "relevance": "partial",
       "note": "Kompletterande svenska bestämmelser till EU:s förordning om en mekanism för koldioxidjustering vid gränsen, klimattullen."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SkU22",
+      "designation": "Bet. 2023/24:SkU22",
+      "title": "Kompletterande bestämmelser till EU:s förordning om inrättande av en mekanism för koldioxidjustering vid gränsen",
+      "date": "2024-05-16",
+      "url": "https://data.riksdagen.se/dokument/HB01SkU22.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

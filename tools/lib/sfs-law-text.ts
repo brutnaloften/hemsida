@@ -104,14 +104,14 @@ export function lawTextFromPages(pages: readonly string[]): string {
 }
 
 /** A crude Swedish stem: the word lower-cased, cut to at most `len - 2` letters but never under 5. */
-function stem(word: string): string {
+export function stem(word: string): string {
   const w = word.toLowerCase();
   return w.length <= 6 ? w : w.slice(0, Math.max(5, w.length - 2));
 }
 
 /** Words of a keyword phrase that carry meaning (four letters or more, not a stop word). */
 const STOP = new Set(['inom', 'samt', 'eller', 'för', 'från', 'till', 'över', 'under', 'genom']);
-function contentWords(phrase: string): string[] {
+export function contentWords(phrase: string): string[] {
   return (phrase.toLowerCase().match(/[a-zåäöéü]+/g) ?? []).filter(
     (w) => w.length >= 4 && !STOP.has(w),
   );
