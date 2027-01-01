@@ -1,24 +1,36 @@
 # Nation / Region / Kommun: top-level tabs
 
-Bead: `hemsida-iemu.1`. Design only, 2026-12-31. Mocks were rendered in a browser at 1280 and 375 px
-(light, two pages also dark) and checked for sideways scroll at 1280, 375 and 320 px. They use the
-live site's stylesheet and header markup. No site build was run.
+Bead: `hemsida-iemu.1`. Design only, 2026-12-31. The placement and look of the tabs were decided by
+the owner on 2027-01-01 (sections 1 and 2); tabs above the header were rejected. The rest of the
+proposal dates from 2026-12-31. No site build was run.
 
-The mocks and screenshots are not kept.
+## Mockups
+
+Outside the repo, in `/home/andreas/projects/brutnaloften/saved-mockups-2027-01-01-tabs/`
+(`mocks/` HTML, `shots/` screenshots). The chosen design:
+
+| View    | Kommun                      | Nation                             |
+| ------- | --------------------------- | ---------------------------------- |
+| Desktop | `desktop-2-shared-row.html` | `nation-desktop-2-shared-row.html` |
+| Phone   | `mobile-alt2-kommun.html`   | `mobile-alt2-nation.html`          |
+
+The other files are rejected alternatives or older page mocks (the pickers, the place and meeting
+pages); where those show tabs or a place bar, sections 1 and 2 below win. The mocks' stylesheet is
+an old copy of the site's, so take sizes and corners from the current site, not from them.
 
 ## Goal
 
 A visitor who cares about their own kommun or region gets to it in two steps (tab, then place) and
 sees what its council decides. A visitor who came for national politics notices nothing except
-three tabs at the top, and every existing URL still works.
+three cells at the period picker, and every existing URL still works.
 
 ## Findings
 
 What the current code and the research mean for this design:
 
-1. **The header is `fixed`** (`src/components/Navbar.astro:43-44`) with a spacer above it. Adding a
-   tab row inside it would pin about 107 px to the top of a phone screen. The tabs go above the
-   header and scroll away; the header becomes `sticky`.
+1. **The header is `fixed`** (`src/components/Navbar.astro:43-44`) with a spacer above it. A
+   row added inside it would stay pinned on a phone screen. The tabs therefore sit under the
+   header, with the period bar, and scroll away with it; the header does not change.
 2. **Navigation assumes one level.** `Navbar.astro:27-41` and `navTermHrefs`
    (`src/lib/terms.ts`) build every link from the base and the term. `segments[0] === 'lofte'` and
    `'motion'` fail for a page under `/kommun/<x>/`.
@@ -45,49 +57,66 @@ What the current code and the research mean for this design:
 
 ### 1. The tabs
 
-Three links in a grey strip at the very top of every page. The active one is white, joins the
-header below, and has a 3 px bar on top, so it does not depend on colour. They are links in
-`<nav aria-label="Nivå">` with `aria-current="true"`, not ARIA tabs, since each loads a page.
+Three cells, Nation, Region and Kommun, under the header. The header keeps its layout, with the
+logo first. They are links in `<nav aria-label="Nivå">` with `aria-current="true"`, not ARIA tabs,
+since each loads a page.
 
-| Property       | Value                                                             |
-| -------------- | ----------------------------------------------------------------- |
-| Strip          | `bg-muted`, bottom border                                         |
-| Tab height     | 38 px from 768 px, 44 px below                                    |
-| Width          | natural from 768 px; three equal parts below                      |
-| Text           | 15 px, weight 500 (`muted-foreground`), active 600 (`foreground`) |
-| Corners        | 4 px at the top only                                              |
-| Contrast       | inactive text 6.3:1 light, 7.4:1 dark                             |
-| When scrolling | tabs scroll away, the header stays (56 px on a phone, as today)   |
+The period picker stays exactly as `src/components/PeriodBar.astro` has it today: segments on
+desktop, a dropdown on phones, and no "Period" label on phones.
 
-Nation goes to `/`, Region to `/region/`, Kommun to `/kommun/`. The Kommun tab always opens the
-picker, also from inside a kommun. Site-wide pages (Om metoden, Integritet, Föreslå ett löfte)
-show Nation as active, because their header carries the national links.
+- **Desktop:** the three cells are on the right of the period bar, separated by vertical lines.
+- **Phone:** a full-width row of three equal cells under the period row, with lines between them.
 
-### 2. Header and period bar
+| Property        | Value                                                                      |
+| --------------- | -------------------------------------------------------------------------- |
+| Bar, unselected | the muted grey (`bg-muted`), `muted-foreground` text, a line at the bottom |
+| Selected        | white (the page background), `foreground` text, **no** line under it       |
+| Flows into      | the place row, also white; on Nation (no place row) the page itself        |
+| Size in mocks   | desktop 150 px wide, full bar height (at least 61 px); phone 48 px high    |
+| Text            | 15 px, weight 500, selected 600                                            |
+| Corners         | 4 px as everywhere on the site; the mocks' cells are divided by lines only |
+| Contrast        | unselected text 6.3:1 light, 7.4:1 dark                                    |
+| When scrolling  | the cells scroll away with the period bar, the header stays as today       |
+
+"White" means the page background token, so dark mode follows; the chosen design was not mocked in
+dark.
+
+Nation goes to `/`, Region to `/region/`, Kommun to `/kommun/`. The Kommun cell always opens the
+picker, also from inside a kommun.
+
+### 2. Header, period bar and place row
 
 ```
 desktop
- Nation  Region [Kommun]
  Brutna Löften                              Beslut  Motioner  Om metoden  (tema)
- KOMMUN Borås  Byt kommun      PERIOD  2022-2026  [2026-2030]
+ PERIOD  2022-2026  [2026-2030]            | Nation | Region | Kommun |
+ KOMMUN Borås  Byt kommun
 
 phone
- [ Nation | Region | Kommun ]     scrolls away
- Brutna Löften      (tema) (meny)  stays
- Borås               [2026-2030 v]
- Byt kommun
+ Brutna Löften      (tema) (meny)
+ [2026-2030 ... v]
+ |   Nation   |   Region   |   Kommun   |
+ Borås  Byt kommun
 ```
 
 - **The header links belong to the level.** Nation keeps today's links unchanged. Inside a place
   they are only the sections that place has: Löften, Beslut, Motioner, then Om metoden. On the
   pickers only Om metoden is left.
-- **The place bar is the period bar** with the place in front. It is on every page of a place and
-  the place name links to its overview. "Byt kommun" links to the picker, so no script is needed.
-- **Periods show only when the place has data for two or more.** Term ids are the national ones;
-  the elections are held on the same day.
+- **The place row** is its own white row under the period bar (and, on phones, under the cells),
+  with a line at the bottom. It is on every page of a place, and the place name links to its
+  overview. "Byt kommun" links to the picker, so no script is needed. The label in front of the
+  name ("Kommun") shows on desktop only. Nation has no place row.
 - **"Föreslå ett löfte" is hidden** on Region and Kommun pages until the submission flow can take a
   place. Otherwise a local proposal ends up in the national pipeline.
 - The logo always goes to `/`.
+
+Details the mocks do not settle, for the implementation:
+
+- The shared desktop row with three terms needs roughly 1040 px (estimated from the 1280 px
+  screenshot). The mocks switch layout at 768 px and were not checked in between.
+- `PeriodBar.astro` is only on term-dependent pages. Whether site-wide pages (Om metoden,
+  Integritet, Föreslå ett löfte) get the cells, with Nation selected, is open.
+- So is which terms the picker offers for a place that has data for only one.
 
 ### 3. Picking a place
 
@@ -110,7 +139,7 @@ away once more than about 40 kommuner have data. No map: it is slow to use on a 
 make accessible. No location request and no remembered place.
 
 **Gotland** is in both lists, and both lead to `/region/gotland/`. Both tabs are active there, the
-bar says "Region och kommun", and it has both "Byt region" and "Byt kommun".
+place row says "Region och kommun", and it has both "Byt region" and "Byt kommun".
 
 ### 4. What a place page shows
 
@@ -199,7 +228,7 @@ The rule is one prefix in front of the national path. National URLs do not chang
 | Pickers, h1          | Välj region · Välj kommun                                                                                               |
 | Search label         | Sök kommun                                                                                                              |
 | Picker sections      | Med beslut och motioner · Alla kommuner                                                                                 |
-| Bar                  | Byt kommun · Byt region                                                                                                 |
+| Place row            | Kommun · Region · Byt kommun · Byt region                                                                               |
 | Overview sections    | Senaste besluten · Senaste motionerna · Så styrs {plats} · Region · Källa                                               |
 | Section links        | Alla beslut · Alla motioner                                                                                             |
 | Seats                | Styre · Opposition                                                                                                      |
@@ -217,7 +246,8 @@ The rule is one prefix in front of the national path. National URLs do not chang
 - **No "Budget" and no "Partier"** in the local header until there is something behind them.
 - **No local search across all places.** A search over 290 councils needs its own design.
 - **No numbers in the picker** (decisions per kommun). They would measure our ingest, not politics.
-- **Merge** the place selector into the period bar rather than adding a fourth strip.
+- **No tabs above or inside the header.** The owner rejected them; the cells share the period bar
+  on desktop.
 
 ## Data requests
 
@@ -234,8 +264,8 @@ Seats should come from Valmyndigheten and the governing parties from one nationa
 
 ## Priority list
 
-1. **Tabs and sticky header.** `Navbar.astro`, `Layout.astro`, new `LevelTabs.astro`, a pure
-   `src/lib/level.ts` (level and place from a path) with tests. Behind a flag until 3 exists.
+1. **Level cells.** `PeriodBar.astro`, new `LevelTabs.astro`, `Navbar.astro` (links per level), a
+   pure `src/lib/level.ts` (level and place from a path) with tests. Behind a flag until 3 exists.
 2. **Place records and slugs.** Schema, content collection, the 290 + 20 records, a test for
    unique slugs. Includes the source for seats and governing parties.
 3. **Pickers.** `src/pages/region/index.astro`, `src/pages/kommun/index.astro`,
@@ -256,7 +286,7 @@ ingest from any council site.
 
 ## Open question
 
-**When do the tabs go live?**
+**When do the tabs go live?** Not decided.
 
 - **A. When facts exist for all places and at least one region and one kommun have decisions
   (recommended).** Every tab leads somewhere useful. Costs waiting for the first ingest.
@@ -265,12 +295,11 @@ ingest from any council site.
 - **C. One level at a time, Kommun first.** Fits if kommuner are ready long before regions. The
   header then changes twice.
 
-## About the mocks
+## About the mock data
 
 - Borås decisions, reservations, motions and seats are from the minutes of 14 December 2026, the
   vote list of 17 June 2026 and the research notes. Borås seats per party are from preliminary
   results. Seats for Göteborg and Västra Götaland are from the research notes.
 - Huddinge, Nacka and Sundsvall under "Med beslut och motioner" are placeholders. The governing
   parties in the 2022-2026 vote mock (S, C, L, MP) come from a search result and are not verified.
-- The national mock is the live start page with the tabs added; its own boxes have square corners,
-  from before the 4 px corners (#690).
+- The Nation mocks are the live start page with the cells added.
