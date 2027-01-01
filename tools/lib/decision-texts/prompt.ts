@@ -11,7 +11,7 @@ export const INSTRUCTIONS = `You write a one-sentence headline in Swedish for a 
 
 Give the same sentence twice:
 - "present": present tense, for example "Riksdagen sänker reduktionsplikten till 6 procent".
-- "past": the past tense. Copy the present sentence and change only the verb forms (sänker -> sänkte, säger -> sade, vill -> ville, tar bort -> tog bort). Change every verb, also in a clause after "som" or "att" ("en lag som ger" -> "en lag som gav"). Every other word, and every figure, stays the same. At most three words differ.
+- "past": the past tense. Copy the present sentence and change only the verb forms (sänker -> sänkte, säger -> sade, vill -> ville, tar bort -> tog bort). Change every verb, also in a clause after "som" or "att" ("en lag som ger" -> "en lag som gav"). An infinitive after "låter" stays unchanged ("låter utvinning prövas" -> "lät utvinning prövas"). Every other word, and every figure, stays the same. At most three words differ.
 
 Rules:
 - Start with "Riksdagen". Aim for 55 to 70 characters and never more than ${MAX_HEADLINE - 8}, spaces included: leave out details rather than run long. One sentence, no full stop, no colon, no dash.
