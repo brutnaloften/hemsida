@@ -1,63 +1,68 @@
-import { AgreementBadge } from '@/components/ui/agreement-badge';
 import { AiTag } from '@/components/ui/ai-tag';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
-import type { AgreementOutcome, VERDICTS } from '@/schema/promise';
+import { agreementOutcomeLabel, type AgreementOutcome, type VERDICTS } from '@/schema/promise';
 
 interface Props {
   id: string;
   href: string;
   title: string;
   area?: string;
-  /** Page of the source document. */
-  page?: number;
   verdict: (typeof VERDICTS)[number];
   aiTag?: boolean;
   outcome?: AgreementOutcome;
-  /** The agreement `outcome` refers to; without it no agreement badge is shown. */
+  /** The agreement `outcome` refers to; without it no agreement outcome is shown. */
   agreement?: { shortTitle?: string; title: string };
-  /** Shown before the title, e.g. party chips. */
-  leading?: React.ReactNode;
+  /** The party chips, on the line under the title. */
+  chips?: React.ReactNode;
 }
 
-/** One promise in a list; the whole row is one link. */
+/**
+ * One promise in a divided list: title, chips and area on the left, the verdict with the
+ * agreement outcome under it on the right, stacked on phones (`docs/design/layout-rules.md`). The
+ * whole row is one link.
+ */
 export function PromiseRow({
   id,
   href,
   title,
   area,
-  page,
   verdict,
   aiTag,
   outcome,
   agreement,
-  leading,
+  chips,
 }: Props) {
+  const outcomeText = agreement && outcome && agreementOutcomeLabel(outcome, agreement);
   return (
-    <li className="relative flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-      <span className="flex min-w-0 items-center gap-3">
-        {leading}
+    <li className="relative grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 py-4 hover:bg-accent sm:grid-cols-[minmax(0,1fr)_11rem]">
+      <div className="grid min-w-0 gap-2">
         <a
           href={href}
-          aria-describedby={`status-${id}`}
-          className="block min-w-0 focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+          aria-describedby={outcomeText ? `status-${id} outcome-${id}` : `status-${id}`}
+          className="break-words font-medium focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
         >
-          <span className="block break-words font-medium">{title}</span>
-          {(area || page !== undefined) && (
-            <span className="block text-xs text-muted-foreground">
-              {area}
-              {area && page !== undefined && ' · '}
-              {page !== undefined && <span className="font-mono">s. {page}</span>}
-            </span>
-          )}
+          {title}
         </a>
-      </span>
-      <span className="flex flex-wrap items-center gap-2 sm:justify-end">
-        <span id={`status-${id}`} className="flex flex-wrap gap-2">
-          {agreement && outcome && <AgreementBadge outcome={outcome} source={agreement} />}
-          <VerdictBadge verdict={verdict} />
-        </span>
-        {aiTag && <AiTag className="relative z-10" />}
-      </span>
+        {(chips || area) && (
+          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            {chips}
+            {area && <span>{area}</span>}
+          </div>
+        )}
+      </div>
+      <div className="grid min-w-0 justify-items-start gap-1.5">
+        <div className="flex items-center gap-2">
+          <span id={`status-${id}`}>
+            <VerdictBadge verdict={verdict} />
+          </span>
+          {aiTag && <AiTag className="relative z-10" />}
+        </div>
+        {outcomeText && (
+          <p id={`outcome-${id}`} className="break-words text-sm text-muted-foreground">
+            {outcomeText}
+          </p>
+        )}
+      </div>
     </li>
   );
 }

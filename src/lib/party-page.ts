@@ -116,8 +116,6 @@ export interface PartyRow {
   verdict: PromiseRecord['verdict']['value'];
   /** A model set the verdict (see aiTagKind); left out otherwise. */
   aiTag?: true;
-  /** Page in the source document. */
-  page?: number;
   /** Outcome in the (first) agreement the party stands behind. */
   outcome?: AgreementOutcome;
   /** Mid-term pledge ("Övriga utfästelser"); left out when false to keep the island props small. */
@@ -138,7 +136,6 @@ export function encodePartyRows(rows: readonly PartyRow[]): string {
         clean(r.title),
         clean(r.area),
         VERDICTS.indexOf(r.verdict),
-        r.page ?? '',
         r.outcome ? AGREEMENT_OUTCOMES.indexOf(r.outcome) : '',
         r.aiTag ? 1 : '',
         r.other ? 1 : '',
@@ -152,14 +149,13 @@ export function encodePartyRows(rows: readonly PartyRow[]): string {
 export function decodePartyRows(encoded: string): PartyRow[] {
   if (encoded === '') return [];
   return encoded.split('\n').map((line) => {
-    const [id, title, area, verdict, page, outcome, aiTag, other] = line.split('\t');
+    const [id, title, area, verdict, outcome, aiTag, other] = line.split('\t');
     return {
       id: id!,
       title: title!,
       area: area!,
       verdict: VERDICTS[Number(verdict)]!,
       ...(aiTag && { aiTag: true as const }),
-      ...(page && { page: Number(page) }),
       ...(outcome && { outcome: AGREEMENT_OUTCOMES[Number(outcome)]! }),
       ...(other && { other: true as const }),
     };

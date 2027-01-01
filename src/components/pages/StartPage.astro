@@ -273,7 +273,7 @@ const keyList = [
       <a href={path('senaste')} class="text-sm underline underline-offset-2">Se alla ändringar ({num(recentChanges.length)})</a>
     </div>
     <ul class="mt-4 space-y-3">
-      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} showDate ended={ended} />)}
+      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} card showDate ended={ended} />)}
     </ul>
   </section>
   )}

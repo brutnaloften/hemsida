@@ -324,7 +324,7 @@ export default function LofterList({
             fler.
           </p>
         )}
-        <ul className="mt-2 divide-y border">
+        <ul className="mt-2 divide-y">
           {visible.map((r) => (
             <PromiseRow
               key={r.id}
@@ -332,12 +332,11 @@ export default function LofterList({
               href={`${base}${promisePath(r.id)}`}
               title={r.title}
               area={r.area}
-              page={r.page}
               verdict={r.verdict}
               aiTag={r.aiTag}
               outcome={r.outcome}
               agreement={agreement}
-              leading={
+              chips={
                 <span className="flex shrink-0 gap-1">
                   {r.parties.map((p) => (
                     <PartyChip

@@ -5,6 +5,7 @@ import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { partyName } from '@/lib/promise-labels';
 import { promisePath } from '@/lib/timeline';
 import { formatDate } from '@/lib/start-page';
+import { verdictLabel } from '@/schema/promise';
 import type { RecentChange } from '@/lib/recent-changes';
 
 interface Props {
@@ -13,30 +14,45 @@ interface Props {
   showDate?: boolean;
   /** The term has ended (see `verdictLabel`). */
   ended?: boolean;
+  /** A bordered card, as on the start page; otherwise a row in a divided list. */
+  card?: boolean;
 }
-const { change, showDate = false, ended = false } = Astro.props;
+const { change, showDate = false, ended = false, card = false } = Astro.props;
 const base = siteBase();
 ---
 
-<li class="flex flex-col gap-2 rounded border p-4 sm:flex-row sm:items-center sm:gap-4">
-  <span class="flex shrink-0 gap-1.5">
-    {
-      change.parties.map((party) => (
-        <span title={partyName(party)}>
-          <PartyChip party={party} role={change.roles[party]} size="inline" decorative />
-          <span class="sr-only">{partyName(party)}</span>
-        </span>
-      ))
-    }
-  </span>
-  <a href={`${base}${promisePath(change.id)}`} class="min-w-0 flex-1 font-medium underline-offset-2 hover:underline">
-    {change.title}
-  </a>
-  <span class="flex flex-wrap items-center gap-2 text-sm">
-    <VerdictBadge verdict={change.from} ended={ended} />
-    <span aria-hidden="true">→</span>
-    <span class="sr-only">ändrades till</span>
+<li
+  class:list={[
+    'relative grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 hover:bg-accent sm:grid-cols-[minmax(0,1fr)_11rem]',
+    card ? 'rounded border p-4' : 'py-4',
+  ]}
+>
+  <div class="grid min-w-0 gap-2">
+    <a
+      href={`${base}${promisePath(change.id)}`}
+      class:list={[
+        'break-words font-medium focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring',
+        card && 'after:rounded',
+      ]}
+    >
+      {change.title}
+    </a>
+    <div class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+      <span class="flex flex-wrap gap-1">
+        {
+          change.parties.map((party) => (
+            <span title={partyName(party)}>
+              <PartyChip party={party} role={change.roles[party]} size="inline" decorative />
+              <span class="sr-only">{partyName(party)}</span>
+            </span>
+          ))
+        }
+      </span>
+      {showDate && <time datetime={change.date}>{formatDate(change.date)}</time>}
+    </div>
+  </div>
+  <div class="grid min-w-0 justify-items-start gap-1.5">
     <VerdictBadge verdict={change.to} ended={ended} />
-    {showDate && <time datetime={change.date} class="text-muted-foreground">{formatDate(change.date)}</time>}
-  </span>
+    <p class="text-sm text-muted-foreground">Tidigare: {verdictLabel(change.from, ended).toLowerCase()}</p>
+  </div>
 </li>
