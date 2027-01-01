@@ -64,6 +64,17 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 }
 
+/** Days after `from` up to and including `to`, leaving out June, July and August, when councils
+ * hold no meetings. */
+export function daysOutsideSummer(from: string, to: string): number {
+  let n = 0;
+  for (let t = Date.parse(from) + 86_400_000; t <= Date.parse(to); t += 86_400_000) {
+    const month = new Date(t).getUTCMonth();
+    if (month < 5 || month > 7) n++;
+  }
+  return n;
+}
+
 /** A `max-age` rule that actually has a `closeAfter` date set (narrows `rule.kind` and
  * `rule.closeAfter` together, so callers never need to cast to read `closeAfter`). */
 export type ClosableRule = Extract<Rule, { kind: 'max-age' }> & { closeAfter: string };

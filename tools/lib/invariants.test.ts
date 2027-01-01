@@ -6,7 +6,7 @@ import {
   titleTokens,
   type InvariantInput,
 } from './invariants.ts';
-import type { Decision, PromiseRecord } from './schema.ts';
+import type { Decision, LocalMeeting, LocalMotions, Place, PromiseRecord } from './schema.ts';
 
 const prop = { kind: 'prop', dok_id: 'P1', designation: 'Prop. 2024/25:1a', relevance: 'full' };
 
@@ -265,5 +265,112 @@ describe('motion-yrkanden-unmatched', () => {
     expect(flagged(96, 4)).toEqual([]);
     expect(flagged(94, 6)).toEqual(['2024/25']);
     expect(flagged(5, 5)).toEqual([]);
+  });
+});
+
+const place = {
+  level: 'region',
+  slug: 'x',
+  terms: { '2026-2030': { councilSize: 10, seats: { S: 6, M: 4 } } },
+} as unknown as Place;
+
+const item = (over: Record<string, unknown> = {}) => ({
+  paragraph: '1',
+  kind: 'decision',
+  outcome: 'approved',
+  votes: [],
+  ...over,
+});
+
+const meeting = (over: Record<string, unknown> = {}) =>
+  ({ date: '2026-11-01', documents: [{}], items: [item()], ...over }) as unknown as LocalMeeting;
+
+const local = (meetings: LocalMeeting[], today = '2026-12-01', motions?: LocalMotions) =>
+  input([], { term: '2026-2030', today, local: [{ place, meetings, motions }] });
+
+const voted = (totals: (number | null)[], parties: Record<string, (number | null)[]>) =>
+  local([meeting({ items: [item({ votes: [{ detail: 'per_party', totals, parties }] })] })]);
+
+describe('local-votes-over-seats', () => {
+  it('flags a party with more votes than seats, absent members included', () => {
+    const ok = voted([6, 4, null, null], { S: [6, 0, null, null], M: [0, 4, null, null] });
+    expect(ids(ok, 'local-votes-over-seats')).toEqual([]);
+    const over = voted([6, 4, 0, 1], { S: [6, 0, 0, 1], M: [0, 4, 0, 0] });
+    expect(ids(over, 'local-votes-over-seats')).toEqual(['region/x/2026-11-01#1:1']);
+    const noSeats = voted([1, 0, 0, 0], { L: [1, 0, 0, 0] });
+    expect(ids(noSeats, 'local-votes-over-seats')).toHaveLength(1);
+  });
+
+  it('says so when a place has no seats for the term', () => {
+    const report = runRules([{ ...local([meeting()]), term: '2030-2034' }]);
+    const rule = report.rules.find((r) => r.id === 'local-votes-over-seats')!;
+    expect(rule.skipped).toEqual(['2030-2034: no seats for region/x']);
+  });
+});
+
+describe('local-votes-over-council', () => {
+  it('flags totals above the council size', () => {
+    expect(ids(voted([6, 4, 0, 0], {}), 'local-votes-over-council')).toEqual([]);
+    expect(ids(voted([7, 4, null, null], {}), 'local-votes-over-council')).toHaveLength(1);
+  });
+});
+
+describe('local-meeting-unread', () => {
+  const of = (...outcomes: string[]) =>
+    local([meeting({ items: outcomes.map((outcome) => item({ outcome })) })]);
+
+  it('flags a meeting where most decisions are not read, or none at all', () => {
+    expect(ids(of('approved', 'approved', 'not_stated'), 'local-meeting-unread')).toEqual([]);
+    expect(ids(of('approved', 'not_stated', 'not_stated'), 'local-meeting-unread')).toEqual([
+      'region/x/2026-11-01',
+    ]);
+    expect(ids(local([meeting({ items: [] })]), 'local-meeting-unread')).toHaveLength(1);
+  });
+
+  it('is quiet on a short meeting and on unread elections', () => {
+    expect(ids(of('not_stated', 'not_stated'), 'local-meeting-unread')).toEqual([]);
+    const election = item({ kind: 'election', outcome: 'not_stated' });
+    const m = local([meeting({ items: [election, election, election] })]);
+    expect(ids(m, 'local-meeting-unread')).toEqual([]);
+  });
+});
+
+describe('local-protocol-late', () => {
+  it('flags a meeting without a document after 45 days', () => {
+    const none = meeting({ documents: [], items: [] });
+    expect(ids(local([none], '2026-12-16'), 'local-protocol-late')).toEqual([]);
+    expect(ids(local([none], '2026-12-17'), 'local-protocol-late')).toHaveLength(1);
+    expect(ids(local([meeting()], '2027-03-01'), 'local-protocol-late')).toEqual([]);
+  });
+});
+
+describe('local-place-quiet', () => {
+  it('flags more than 90 days without a meeting, summer not counted', () => {
+    const at = (date: string, today: string) =>
+      ids(local([meeting({ date })], today), 'local-place-quiet');
+    expect(at('2026-11-01', '2027-01-30')).toEqual([]);
+    expect(at('2026-11-01', '2027-01-31')).toEqual(['region/x']);
+    // 160 days, of which 68 outside June to August.
+    expect(at('2027-05-01', '2027-10-08')).toEqual([]);
+    expect(at('2027-05-01', '2027-11-01')).toEqual(['region/x']);
+    expect(at('2030-05-01', '2031-03-01')).toEqual([]);
+  });
+});
+
+describe('local-motion-still-open', () => {
+  const answer = (outcome: string) =>
+    meeting({
+      items: [item({ kind: 'motion_answer', outcome, diarienummer: 'RV 1', paragraph: '7' })],
+    });
+  const list = (status: string) =>
+    ({ motions: [{ diarienummer: 'rv1', status }] }) as unknown as LocalMotions;
+  const run = (outcome: string, status = 'open') =>
+    ids(local([answer(outcome)], '2026-12-01', list(status)), 'local-motion-still-open');
+
+  it('flags an open motion that a meeting settled', () => {
+    expect(run('rejected')).toEqual(['region/x#rv1']);
+    expect(run('rejected', 'answered')).toEqual([]);
+    expect(run('referred')).toEqual([]);
+    expect(run('tabled')).toEqual([]);
   });
 });

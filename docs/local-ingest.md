@@ -366,6 +366,23 @@ minutes, so a meeting is polled until its protocol is there.
 - The fetch step gets the `LOCAL_PROXY_URL` and `LOCAL_PROXY_KEY` secrets ("Proxy for Malmö"); no other step
   does.
 
+## Checks
+
+`tools/check-invariants.ts` (report only, in the CI job summary and `invariants.yml`) checks the committed
+local data:
+
+| Rule                       | Finding                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------- |
+| `local-votes-over-seats`   | A party has more votes (absent included) than seats.                                            |
+| `local-votes-over-council` | A vote's totals are above the council size.                                                     |
+| `local-meeting-unread`     | Minutes gave no items, or more than half of at least 3 decisions and motion answers are unread. |
+| `local-protocol-late`      | A stored meeting is older than 45 days and has no document.                                     |
+| `local-place-quiet`        | A place's newest meeting is more than 90 days old, June to August not counted.                  |
+| `local-motion-still-open`  | A motion is `open` in the list and a motion answer with its diarienummer settled it.            |
+
+The ingest writes a meeting only when it has minutes, so `local-protocol-late` does not see a meeting that
+never got a file.
+
 ## Adding a place
 
 1. **Place record.** The place needs seats and parties, local ones included, in
