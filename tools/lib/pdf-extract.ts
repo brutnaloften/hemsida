@@ -24,8 +24,13 @@ export const EXTRACT_PDF_PAGES_SCRIPT = resolve(here, '../extract-pdf-pages.py')
  * call in its own try/catch and parse separately. Throws (with the subprocess's stderr in the
  * error message) if python3/pypdf is missing or the PDF cannot be read.
  */
-export function runPdfExtractScript(pdfPath: string, python = 'python3'): string {
-  return execFileSync(python, ['-I', EXTRACT_PDF_PAGES_SCRIPT, resolve(pdfPath)], {
+export function runPdfExtractScript(
+  pdfPath: string,
+  python = 'python3',
+  { layout = false }: { layout?: boolean } = {},
+): string {
+  const args = ['-I', EXTRACT_PDF_PAGES_SCRIPT, resolve(pdfPath), ...(layout ? ['--layout'] : [])];
+  return execFileSync(python, args, {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
   });
@@ -35,6 +40,10 @@ export function runPdfExtractScript(pdfPath: string, python = 'python3'): string
  * Extracts raw per-page text from a PDF file. Throws if python3/pypdf is missing, the PDF
  * cannot be read, or the subprocess's stdout is not valid JSON.
  */
-export function extractPdfPages(pdfPath: string, python = 'python3'): string[] {
-  return JSON.parse(runPdfExtractScript(pdfPath, python)) as string[];
+export function extractPdfPages(
+  pdfPath: string,
+  python = 'python3',
+  options: { layout?: boolean } = {},
+): string[] {
+  return JSON.parse(runPdfExtractScript(pdfPath, python, options)) as string[];
 }

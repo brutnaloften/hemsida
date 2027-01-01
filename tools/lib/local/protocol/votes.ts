@@ -1,0 +1,385 @@
+/** Vote appendices (who voted what, summed by party) and the totals the items state. */
+import type { LocalVote, LocalVoteRow } from '../../schema.ts';
+import { safeMeaning } from './names.ts';
+import { hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
+import type { MinutesProfile } from './profile.ts';
+import {
+  ABSTAINED,
+  ABSTAINED_ABSENT,
+  BEFORE_FIGURES,
+  FIGURES,
+  WORDING_BOTH,
+  WORDING_NO,
+  WORDING_YES,
+} from './shapes.ts';
+import { sentences, type Section } from './text.ts';
+import type { ParseWarning } from './types.ts';
+
+type Answer = 0 | 1 | 2 | 3;
+
+export interface VoteList {
+  /** From the list's own heading; else the item it is printed in. */
+  paragraph?: string;
+  /** Line number where it was found, plain or layout text. */
+  line: number;
+  /** One entry per member: the party as written, and the answer. Names are not kept. */
+  rows: { party: string; answer: Answer }[];
+  /** A mark could not be tied to one member: the rows are not used. */
+  unclear?: boolean;
+  /** The result the list itself states: yes, no, abstain, absent. */
+  stated?: Figures;
+}
+
+export type Figures = [number, number, number | null, number | null];
+
+const ANSWERS: Record<string, Answer> = { ja: 0, nej: 1, avstår: 2, avst: 2, frånvarande: 3 };
+
+const LIST_START = /^\s*Voteringslista:?\s*§\s*(\d+[a-z]?)/;
+const RESULT = /^\s*Resultat\s+(\d+)\s+(\d+)(?:\s+(\d+))?(?:\s+(\d+))?\s*$/;
+
+const columnAnswers = (header: string) =>
+  [...header.matchAll(/(?<!\p{L})(Ja|Nej|Avstår|Avst|Frånv\p{L}*)/gu)].map((m) => ({
+    at: m.index,
+    answer: m[1]!.startsWith('Frånv') ? 3 : ANSWERS[m[1]!.toLowerCase()]!,
+  }));
+
+/**
+ * A result line's figures by the header's columns. Undefined when they cannot be told apart: fewer
+ * or more figures than columns, or a third figure without a header.
+ */
+function resultFigures(m: RegExpExecArray, header: string): Figures | undefined {
+  const values = m
+    .slice(1)
+    .filter((v) => v !== undefined)
+    .map(Number);
+  const answers = header ? columnAnswers(header).map((c) => c.answer) : [0, 1];
+  if (values.length !== answers.length || !answers.includes(0) || !answers.includes(1)) return;
+  const of = (answer: number) => {
+    const at = answers.indexOf(answer as Answer);
+    return at < 0 ? null : values[at]!;
+  };
+  return [of(0)!, of(1)!, of(2), of(3)];
+}
+
+/** "Name (P), Ledamot Ja", one per line with wrapping or several in a line. */
+function namedRows(block: string): VoteList['rows'] {
+  const pattern = new RegExp(
+    String.raw`${partyMarks().source}([^()]{0,60}?)\s(Ja|Nej|Avstår|Frånvarande)(?=\s|[,;.]|$)`,
+    'gu',
+  );
+  return [...squash(block).matchAll(pattern)].map((m) => ({
+    party: m[1]!,
+    answer: ANSWERS[m[3]!.toLowerCase()]!,
+  }));
+}
+
+const COLUMN_HEADER = /\bLedamot\b.*\bJa\b.*\bNej\b/;
+
+/**
+ * A table with an X per member: the column nearest the X is the answer. A member's row without an X
+ * is closed when the next member starts; `unclear` when an X cannot be tied to one member.
+ */
+function columnRows(lines: readonly string[]): { rows: VoteList['rows']; unclear: boolean } {
+  let columns: { at: number; answer: Answer }[] = [];
+  let tolerance = 0;
+  let buffer = '';
+  let mark: number | undefined;
+  let unclear = false;
+  const rows: VoteList['rows'] = [];
+  for (const line of lines) {
+    if (COLUMN_HEADER.test(line)) {
+      columns = columnAnswers(line);
+      const gaps = columns.slice(1).map((c, i) => c.at - columns[i]!.at);
+      tolerance = Math.floor(Math.min(...gaps) * 0.6);
+      buffer = '';
+      mark = undefined;
+      continue;
+    }
+    const x = /\sX\s*$/.exec(line);
+    const named = hasPartyMark(line);
+    // The member before had no X.
+    if (named && mark === undefined && hasPartyMark(buffer)) buffer = '';
+    // An X below a member who had none may be the next one's, whose name has wrapped.
+    if (x && !named && hasPartyMark(buffer)) unclear = true;
+    if (x) mark = x.index + 1;
+    buffer += ` ${x ? line.slice(0, x.index) : line}`;
+    const party = partyMarks().exec(buffer);
+    // A wrapped name may put the X on its first line.
+    if (mark === undefined || !party) continue;
+    const nearest = [...columns].sort((a, b) => Math.abs(a.at - mark!) - Math.abs(b.at - mark!))[0];
+    // A row that fits no column is left out, and the sums then do not match the totals.
+    if (nearest && Math.abs(nearest.at - mark) <= tolerance) {
+      rows.push({ party: party[1]!, answer: nearest.answer });
+    }
+    buffer = '';
+    mark = undefined;
+  }
+  return { rows, unclear };
+}
+
+/** Lists that start at "Voteringslista: § n" and end at "Resultat a b c", one per vote. */
+export function resultLists(lines: readonly string[], format: 'named' | 'columns'): VoteList[] {
+  const lists: VoteList[] = [];
+  let paragraph: string | undefined;
+  let block: string[] = [];
+  let header = '';
+  let start = 0;
+  lines.forEach((line, i) => {
+    const heading = LIST_START.exec(line);
+    if (heading) {
+      paragraph = heading[1];
+      block = [];
+      header = '';
+      start = i;
+      return;
+    }
+    if (paragraph === undefined) return;
+    if (COLUMN_HEADER.test(line) && !hasPartyMark(line)) header = line;
+    const result = RESULT.exec(line);
+    if (!result) {
+      block.push(line);
+      return;
+    }
+    const table =
+      format === 'columns'
+        ? columnRows(header && !block.includes(header) ? [header, ...block] : block)
+        : { rows: namedRows(block.join('\n')), unclear: false };
+    const stated = resultFigures(result, header);
+    lists.push({ paragraph, line: start, ...table, ...(stated ? { stated } : {}) });
+    block = [];
+    start = i;
+  });
+  return lists;
+}
+
+const GROUP = /^\s*(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))\s*$/i;
+const GROUP_END = /^\s*(§|Reservationslista|Voteringsbilaga|Beslutsunderlag)/;
+const COUNTS =
+  /Antal Ja:\s*(\d+)\s*Antal Nej:\s*(\d+)\s*Antal Avstår:\s*(\d+)(?:\s*Antal Frånvarande:\s*(\d+))?/;
+
+/** A heading per answer followed by "Name (P), Name (P), …". */
+export function groupedLists(lines: readonly string[]): VoteList[] {
+  const lists: VoteList[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    if (!/^\s*Voteringsbilaga\s*$/.test(lines[i]!)) {
+      i++;
+      continue;
+    }
+    const start = i++;
+    const groups: Record<number, string> = {};
+    let current: Answer | undefined;
+    let preamble = '';
+    for (; i < lines.length && !GROUP_END.test(lines[i]!); i++) {
+      const group = GROUP.exec(lines[i]!);
+      if (group) current = ANSWERS[(group[1] ?? group[2])!.toLowerCase()];
+      else if (current === undefined) preamble += ` ${lines[i]}`;
+      else groups[current] = `${groups[current] ?? ''} ${lines[i]}`;
+    }
+    const counts = COUNTS.exec(squash(preamble));
+    const rows = Object.entries(groups).flatMap(([answer, text]) =>
+      [...squash(text).matchAll(partyMarks())].map((m) => ({
+        party: m[1]!,
+        answer: Number(answer) as Answer,
+      })),
+    );
+    const stated = counts
+      ? ([
+          Number(counts[1]),
+          Number(counts[2]),
+          Number(counts[3]),
+          counts[4] === undefined ? null : Number(counts[4]),
+        ] satisfies Figures)
+      : undefined;
+    lists.push({ line: start, rows, ...(stated ? { stated } : {}) });
+  }
+  return lists;
+}
+
+export interface Statement {
+  totals: Figures;
+  meaning: LocalVote['meaning'];
+}
+
+const noMeaning = (): LocalVote['meaning'] => ({ yes: null, no: null });
+const matches = (shapes: readonly RegExp[], s: string) => shapes.some((shape) => shape.test(s));
+const count = (word: string) => (/^inga$/i.test(word) ? 0 : Number(word));
+
+/** The wording in the sentences right before figures, if it is complete and nothing intervenes. */
+function wordingBefore(said: readonly string[], at: number, profile: MinutesProfile) {
+  let i = at - 1;
+  while (i >= 0 && matches(BEFORE_FIGURES, said[i]!)) i--;
+  const both = i >= 0 ? WORDING_BOTH.map((shape) => shape.exec(said[i]!)).find(Boolean) : undefined;
+  const no = i >= 0 ? WORDING_NO.exec(said[i]!) : null;
+  const yes = no && i > 0 ? WORDING_YES.exec(said[i - 1]!) : null;
+  const found = both?.groups ?? (yes && no ? { ...yes.groups, ...no.groups } : undefined);
+  if (!found) return undefined;
+  return { yes: safeMeaning(found.yes!, profile), no: safeMeaning(found.no!, profile) };
+}
+
+const figuresOf = (sentence: string) =>
+  FIGURES.map((shape) => shape.exec(sentence)).find(Boolean) ?? undefined;
+
+/** The votes one section reports in known sentences. */
+export function statements(text: string, profile: MinutesProfile): Statement[] {
+  const said = sentences(text);
+  const votes = said.flatMap((sentence, i) => {
+    const m = figuresOf(sentence);
+    if (!m) return [];
+    const next = said[i + 1] ?? '';
+    const abstained = ABSTAINED.exec(next);
+    const both = ABSTAINED_ABSENT.exec(next);
+    const totals: Figures = [
+      Number(m[1]),
+      Number(m[2]),
+      abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
+      both ? count(both[2]!) : null,
+    ];
+    return [{ totals, meaning: wordingBefore(said, i, profile) }];
+  });
+  // With several votes every one needs its own wording, and none may be left over.
+  const wordings = said.filter((s) => matches([...WORDING_BOTH, WORDING_NO], s)).length;
+  const tied =
+    votes.length < 2 || (wordings === votes.length && votes.every((v) => v.meaning !== undefined));
+  return votes.map((v) => ({
+    totals: v.totals,
+    meaning: (tied ? v.meaning : undefined) ?? noMeaning(),
+  }));
+}
+
+/** Looks like figures or a wording of a vote. */
+const SPEAKS_OF_FIGURES =
+  /\d+[^.]{0,40}röst|röst[^.]{0,40}\d|\d+ (ja|nej)(?!\p{L})|(?<!\p{L})röstar(?!\p{L})/iu;
+
+/**
+ * The votes of one item, from its voting sections. The same figures under two headings are one
+ * vote restated. `unread`: a sentence about figures or answers was not understood, and then no
+ * wording is tied to any vote.
+ */
+export function itemStatements(
+  parts: readonly Section[],
+  profile: MinutesProfile,
+): { votes: Statement[]; repeated: boolean; unread: boolean } {
+  const read = parts.flatMap((p) =>
+    statements(p.text, profile).map((s) => ({ heading: p.heading, s })),
+  );
+  const votes: Statement[] = [];
+  const from: string[] = [];
+  let repeated = false;
+  for (const { heading, s } of read) {
+    const same = votes.findIndex(
+      (v, i) => from[i] !== heading && v.totals[0] === s.totals[0] && v.totals[1] === s.totals[1],
+    );
+    if (same >= 0) {
+      repeated = true;
+      continue;
+    }
+    votes.push(s);
+    from.push(heading);
+  }
+  const known = (s: string) =>
+    figuresOf(s) !== undefined ||
+    matches(
+      [...WORDING_BOTH, WORDING_YES, WORDING_NO, ...BEFORE_FIGURES, ABSTAINED, ABSTAINED_ABSENT],
+      s,
+    );
+  const unread = parts
+    .flatMap((p) => sentences(p.text))
+    .some((s) => SPEAKS_OF_FIGURES.test(s) && !known(s));
+  if (unread) for (const v of votes) v.meaning = noMeaning();
+  return { votes, repeated, unread };
+}
+
+/** The list summed by party, or undefined with the reason when it does not add up. */
+function perParty(
+  list: VoteList,
+  totals: Figures,
+  meaning: LocalVote['meaning'],
+  profile: MinutesProfile,
+): LocalVote | 'vote_unknown_party' | 'vote_sum_mismatch' {
+  const blank = (): LocalVoteRow => [
+    0,
+    0,
+    totals[2] === null ? null : 0,
+    totals[3] === null ? null : 0,
+  ];
+  const sums = new Map<string, LocalVoteRow>();
+  const count: number[] = [0, 0, 0, 0];
+  for (const { party, answer } of list.rows) {
+    const code = partyCode(party, profile, true);
+    if (!code) return 'vote_unknown_party';
+    const row = sums.get(code) ?? blank();
+    sums.set(code, row);
+    if (row[answer] !== null) row[answer]++;
+    count[answer]!++;
+  }
+  // A column without a stated total must have no members in it either.
+  if (totals.some((total, i) => count[i] !== (total ?? 0))) return 'vote_sum_mismatch';
+  const other = sums.get('other');
+  sums.delete('other');
+  return {
+    detail: 'per_party',
+    meaning,
+    totals,
+    parties: Object.fromEntries(sums),
+    ...(other ? { other } : {}),
+  };
+}
+
+/** The text's and the list's figures for one vote together, or undefined when they differ. */
+function combine(text: Figures, list: Figures | undefined): Figures | undefined {
+  if (!list) return text;
+  const out = text.map((v, i) => v ?? list[i]!) as Figures;
+  return out.every((v, i) => list[i] === null || list[i] === v) ? out : undefined;
+}
+
+/** One item's votes from what its text states and the lists printed for it. */
+export function itemVotes(
+  stated: readonly Statement[],
+  lists: readonly VoteList[],
+  profile: MinutesProfile,
+): { votes: LocalVote[]; warnings: ParseWarning['code'][] } {
+  const warnings: ParseWarning['code'][] = [];
+  const rest = [...lists];
+  const take = (index: number) => (index < 0 ? undefined : rest.splice(index, 1)[0]);
+  const paired: (VoteList | undefined)[] = stated.map((s) =>
+    take(rest.findIndex((l) => l.stated?.[0] === s.totals[0] && l.stated[1] === s.totals[1])),
+  );
+  // What is left is paired in order, and then shows up as a mismatch below.
+  for (let i = 0; i < paired.length; i++) paired[i] ??= take(rest.length ? 0 : -1);
+
+  const build = (
+    list: VoteList | undefined,
+    totals: Figures | undefined,
+    fallback: Figures,
+    meaning: LocalVote['meaning'],
+  ): LocalVote => {
+    const only: LocalVote = { detail: 'totals', meaning, totals: fallback };
+    if (!list) return only;
+    if (list.unclear) {
+      warnings.push('vote_rows_unclear');
+      return { ...only, totals: totals ?? fallback };
+    }
+    if (!totals) {
+      warnings.push('vote_sum_mismatch');
+      return only;
+    }
+    const summed = perParty(list, totals, meaning, profile);
+    if (typeof summed !== 'string') return summed;
+    warnings.push(summed);
+    return { ...only, totals };
+  };
+
+  const votes = stated.map((s, i) => {
+    const list = paired[i];
+    return build(list, list && combine(s.totals, list.stated), s.totals, s.meaning);
+  });
+  for (const list of rest) {
+    if (!list.stated) {
+      warnings.push('vote_list_without_totals');
+      continue;
+    }
+    votes.push(build(list, list.stated, list.stated, { yes: null, no: null }));
+  }
+  return { votes, warnings };
+}

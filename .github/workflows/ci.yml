@@ -79,6 +79,13 @@ jobs:
       - name: Check formatting
         run: pnpm fmt:check
 
+      # The runner's system python has no pypdf; the council-minutes layout test runs it.
+      - name: Install pypdf
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdfvenv"
+          "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
+          echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
+
       - name: Test
         run: pnpm test
 
