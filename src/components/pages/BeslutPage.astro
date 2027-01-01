@@ -50,7 +50,9 @@ const initialRows = rows.slice(0, DECISION_PAGE_SIZE).map((r) => ({ ...r, text: 
       ) : (
         <>
           <p class="mt-3 max-w-prose">{text.LIST_INTRO}</p>
-          <p class="mt-2">{text.listCountSentence(counts)}</p>
+          <p class="mt-2 flex flex-wrap items-center gap-2">
+            <span>{text.listCountSentence(counts)}</span>
+          </p>
           <p class="mt-2 text-sm">
             <a href={`${base}om-metoden/#beslut`} class="underline underline-offset-2">Så visar vi besluten</a>
           </p>
