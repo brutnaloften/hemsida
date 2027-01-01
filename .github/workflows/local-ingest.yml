@@ -1,0 +1,171 @@
+name: Local ingest
+
+# Weekly ingest of council minutes (tools/ingest-local.ts, docs/local-ingest.md, "Weekly run in
+# CI"). No model and no API key. Changes go into one PR labelled local-ingest; nothing here merges.
+#
+# The cron run takes only places whose hosts are all allowed. A dispatch takes the named places,
+# ask-first ones included.
+on:
+  schedule:
+    - cron: "15 3 * * 3"
+  workflow_dispatch:
+    inputs:
+      places:
+        description: "Places, e.g. kommun/malmo region/vastmanland (empty: all allowed places)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: local-ingest
+  cancel-in-progress: false
+
+jobs:
+  # One job, so that all places share one fetch session and hosts are paced together.
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+
+      - name: Check for an already-open PR
+        id: existing_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT=$(gh pr list --state open --limit 200 --json headRefName,labels \
+            --jq '[.[] | select((.headRefName | startswith("data/local-ingest-")) or any(.labels[]; .name == "local-ingest"))] | length')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          if [ "$COUNT" != "0" ]; then
+            echo "::warning title=Local ingest skipped::A local-ingest PR is open; nothing is fetched until it is merged or closed."
+            echo "Skipped: a local-ingest PR is open." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Setup pnpm
+        if: steps.existing_pr.outputs.count == '0'
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        if: steps.existing_pr.outputs.count == '0'
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        if: steps.existing_pr.outputs.count == '0'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        if: steps.existing_pr.outputs.count == '0'
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      # The runner's system python has no pypdf; a venv put first on PATH does.
+      - name: Install pypdf
+        if: steps.existing_pr.outputs.count == '0'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdfvenv"
+          "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
+          echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
+
+      # The tool exits 1 when a document could not be read or a meeting was invalid. The other
+      # places' changes still go into the PR, and the job fails at the end. No report means the
+      # run itself broke.
+      - name: Fetch minutes
+        id: fetch
+        if: steps.existing_pr.outputs.count == '0'
+        env:
+          PLACES: ${{ inputs.places }}
+          # Unset secrets leave the proxy off (docs/local-ingest.md, "Proxy for Malmö").
+          LOCAL_PROXY_URL: ${{ secrets.LOCAL_PROXY_URL }}
+          LOCAL_PROXY_KEY: ${{ secrets.LOCAL_PROXY_KEY }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            ARGS=(--all --scheduled)
+          else
+            read -r -a NAMES <<< "$(printf '%s' "$PLACES" | tr ',\n' '  ')"
+            ARGS=()
+            for name in "${NAMES[@]}"; do
+              if [[ ! "$name" =~ ^(region|kommun)/[a-z0-9-]+$ ]]; then
+                echo "::error::Places must look like kommun/malmo or region/halland."
+                exit 1
+              fi
+              ARGS+=(--place "$name")
+            done
+            if [ "${#ARGS[@]}" = "0" ]; then ARGS=(--all); fi
+          fi
+          code=0
+          node --experimental-strip-types tools/ingest-local.ts "${ARGS[@]}" \
+            --report "$RUNNER_TEMP/local-report.json" || code=$?
+          if [ ! -f "$RUNNER_TEMP/local-report.json" ]; then
+            echo "::error::The ingest wrote no report (exit $code)."
+            exit 1
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Summarise
+        id: summary
+        if: steps.existing_pr.outputs.count == '0' && success()
+        run: |
+          git ls-files --others --exclude-standard -- src/data > "$RUNNER_TEMP/new-files.txt"
+          node --experimental-strip-types tools/local-ingest-summary.ts \
+            --report "$RUNNER_TEMP/local-report.json" \
+            --new-files "$RUNNER_TEMP/new-files.txt" \
+            --out "$RUNNER_TEMP/local-summary.md"
+          cat "$RUNNER_TEMP/local-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          CHANGED=false
+          if [ -n "$(git status --porcelain -- src/data/freshness.json ':(glob)src/data/*/local/**')" ]; then
+            CHANGED=true
+          fi
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        if: steps.summary.outputs.changed == 'true' && success()
+        run: pnpm build
+
+      - name: Format check
+        if: steps.summary.outputs.changed == 'true' && success()
+        run: pnpm fmt:check
+
+      - name: Test
+        if: steps.summary.outputs.changed == 'true' && success()
+        run: pnpm test
+
+      - name: Open PR
+        if: steps.summary.outputs.changed == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Skips the husky hooks, which need the bd binary the runner does not have.
+          HUSKY: "0"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          BRANCH="data/local-ingest-$(date -u +%F)-${{ github.run_id }}-${{ github.run_attempt }}"
+          git checkout -B "$BRANCH"
+          git add -- src/data/freshness.json ':(glob)src/data/*/local/**'
+          OUTSIDE=$(git diff --cached --name-only |
+            grep -Ev '^src/data/([0-9]{4}-[0-9]{4}/local/|freshness\.json$)' || true)
+          if [ -n "$OUTSIDE" ]; then
+            echo "::error::Staged files outside the local data: $OUTSIDE"
+            exit 1
+          fi
+          git commit -m "chore(data): local council meetings"
+          git push -u origin "$BRANCH"
+          gh label create local-ingest --color 0E8A16 --force || true
+          gh pr create --label local-ingest \
+            --title "chore(data): local council meetings ($(date -u +%F))" \
+            --body-file "$RUNNER_TEMP/local-summary.md"
+
+      - name: Fail on unread documents
+        if: steps.fetch.outputs.code != '' && steps.fetch.outputs.code != '0' && !cancelled()
+        run: |
+          echo "::error::A document could not be read or a meeting was invalid; see the summary."
+          exit 1

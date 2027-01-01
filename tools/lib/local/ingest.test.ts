@@ -1,5 +1,6 @@
 /** The ingest over a pretend site: no network, and the PDF parser replaced by a line format. */
 import {
+  existsSync,
   cpSync,
   mkdirSync,
   mkdtempSync,
@@ -36,7 +37,7 @@ const parsePdf = (bytes: Uint8Array): ParseResult => {
     .toString('utf8')
     .split('\n')
     .flatMap((line) => {
-      const [, paragraph, outcome] = /^§ (\d+) (\w+)$/.exec(line) ?? [];
+      const [, paragraph, outcome, party] = /^§ (\d+) (\w+)(?: (\w+))?$/.exec(line) ?? [];
       if (!paragraph) return [];
       return [
         {
@@ -46,7 +47,7 @@ const parsePdf = (bytes: Uint8Array): ParseResult => {
           outcome: outcome as 'approved' | 'not_stated',
           method: 'not_stated' as const,
           votes: [],
-          reservations: [],
+          reservations: party ? [party] : [],
         },
       ];
     });
@@ -144,6 +145,22 @@ describe('the local ingest', () => {
     expect(file.documents.map((d: { id: string }) => d.id)).toEqual(['omedelbar', 'protokoll']);
     // The upcoming meeting and the one from the last term are not asked for.
     expect(asked.filter((p) => /2027|2026-09/.test(p))).toEqual([]);
+  });
+
+  it('writes nothing of a place with a party its record does not have', async () => {
+    site['/committees/kf'] = list(
+      ['mote-2026-11-04', '2026-11-04'],
+      ['mote-2026-11-25', '2026-11-25'],
+    );
+    site['/committees/kf/mote-2026-11-04'] = meetingPage('mote-2026-11-04', 'protokoll');
+    site['/committees/kf/mote-2026-11-04/protocol/protokoll'] = pdf('§ 1 approved');
+    site['/committees/kf/mote-2026-11-25/protocol/protokoll'] = pdf('§ 3 approved Zz');
+    const result = await run();
+    expect(result.leftOut).toContain('party');
+    expect(result).toMatchObject({ written: [], bytesWritten: 0, failures: [] });
+    expect(result.warnings.map((w) => w.code)).toContain('unknown_party');
+    // The good meeting is held back with the bad one.
+    expect(existsSync(dir())).toBe(false);
   });
 
   it('is a no-op on a rerun with an empty cache', async () => {
