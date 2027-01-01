@@ -319,9 +319,40 @@ config. Otherwise:
 
 Add a word to the list when a harmless link is withheld, never one that could be a person's name.
 
-The report and the log hold URLs, counts and warning codes, no text from a document. The exit code is 1 when a
-PDF could not be read or a meeting did not pass the schema; a stopped place or a failed request is reported
-only.
+The report and the log hold URLs, counts, run times and warning codes, no text from a document. The exit code
+is 1 when a PDF could not be read or a meeting did not pass the schema; a stopped place or a failed request is
+reported only.
+
+## Weekly run in CI
+
+`.github/workflows/local-ingest.yml` runs the ingest on GitHub, with no model and no API key.
+
+| Trigger                   | Command                                       |
+| ------------------------- | --------------------------------------------- |
+| Cron, Wednesdays          | `ingest-local --all --scheduled`              |
+| Dispatch with `places`    | `--place` for each, `ask-first` ones included |
+| Dispatch without `places` | `--all`                                       |
+
+```bash
+gh workflow run local-ingest.yml -f places="kommun/stockholm kommun/malmo region/vastmanland"
+```
+
+Minutes appear one to three weeks after a meeting. Every run asks again for each meeting held without stored
+minutes, so a meeting is polled until its protocol is there.
+
+- All places run in one process and one fetch session, so places sharing a host are paced together. One place
+  stopping or failing does not stop the others.
+- The job summary has one line per place: new and updated meetings, nothing new, skipped, stopped or failed,
+  with its requests and run time.
+- A stopped place is a warning annotation on the run. A stop lasts one run only: if the site objects, set its
+  hosts to `ask-first` or `never` in `tools/local-sources/` before the next cron run.
+- Changes are gated (`build`, `fmt:check`, `test`) and go into one PR labelled `local-ingest`, which holds only
+  `src/data/<term>/local/` and `src/data/freshness.json`. Nothing merges it. While it is open, later runs fetch
+  nothing and warn. The PR is opened with the workflow's own token, so CI does not run on it again.
+- A document that could not be read, or a meeting that did not pass the schema, fails the job after the PR is
+  opened.
+- The fetch step gets the `LOCAL_PROXY_URL` and `LOCAL_PROXY_KEY` secrets ("Proxy for Malmö"); no other step
+  does.
 
 ## Adding a place
 

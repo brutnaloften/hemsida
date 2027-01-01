@@ -67,10 +67,12 @@ const session = createFetchSession({
 });
 
 const scratch = mkdtempSync(join(tmpdir(), 'ingest-local-'));
-const places: PlaceResult[] = [];
+/** With each place's run time. */
+const places: (PlaceResult & { seconds: number })[] = [];
 const errors: { place: string; error: string }[] = [];
 try {
   for (const config of selected) {
+    const started = Date.now();
     try {
       const result = await ingestPlace(config, {
         root,
@@ -87,7 +89,7 @@ try {
           return parseMinutesPdf(file, profile, args.python);
         },
       });
-      places.push(result);
+      places.push({ ...result, seconds: Math.round((Date.now() - started) / 1000) });
     } catch (err) {
       // One place's fault must not lose the others.
       errors.push({ place: placeKey(config), error: (err as Error).message });
