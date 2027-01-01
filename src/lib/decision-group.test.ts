@@ -2,12 +2,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   buildDecisionIndex,
+  buildMotionIndex,
   cardRelevance,
   cardVotes,
   documentTrail,
   trailParts,
   groupEvidence,
   groupSteps,
+  motionCard,
   ruledOutPairs,
   trailMark,
   type GroupedStep,
@@ -15,6 +17,7 @@ import {
 import { buildPromiseIndex, touchedPromises } from '@/lib/decision-page';
 import { buildTimelineSteps, uniqueDocuments } from '@/lib/promise-page';
 import { decisionSchema, type Decision } from '@/schema/decision';
+import { motionSchema, type Motion } from '@/schema/motion';
 import {
   isRiksdagEvidence,
   promiseSchema,
@@ -272,4 +275,62 @@ it('splits a trail document into a label and a value', () => {
     { term: 'Betänkande', value: '2023/24:a' },
     { term: 'Lag', value: 'SFS 2023:823' },
   ]);
+});
+
+describe('motionCard', () => {
+  const motions = read<Motion>('motions', (v) => motionSchema.parse(v));
+  const motionIndex = buildMotionIndex(motions, decisions);
+  const byDokId = new Map(motions.map((m) => [m.dok_id, m]));
+  const entries = promises.flatMap((p) =>
+    p.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'mot'),
+  );
+  const card = (id: string) =>
+    motionCard(entry('mot', motions.find((m) => m.id === id)!.dok_id), motionIndex, '2027-01-01')!;
+
+  it('makes a card of every mot entry whose motion has a page, and of no other', () => {
+    expect(entries.length).toBeGreaterThan(0);
+    for (const e of entries) {
+      expect(motionCard(e, motionIndex)?.motion).toBe(byDokId.get(e.dok_id));
+    }
+    expect(motionCard(entry('mot', 'none'), motionIndex)).toBeUndefined();
+    expect(motionCard(entry('bet', motions[0]!.dok_id), motionIndex)).toBeUndefined();
+  });
+
+  it('shows a vote only when it is about every yrkande', () => {
+    for (const m of motions) {
+      const { votes } = motionCard(entry('mot', m.dok_id), motionIndex, '2027-01-01')!;
+      if (votes) expect(votes.yrkanden).toHaveLength(m.yrkanden.length);
+    }
+  });
+
+  it('says how many yrkanden there are when their answers differ', () => {
+    const mixed = card('2024-25-3109');
+    expect(mixed.countNote).toMatch(/^Motionen har .+ yrkanden\.$/);
+    expect(mixed.votes).toBeUndefined();
+    expect(card('2024-25-2151')).toMatchObject({ countNote: undefined });
+  });
+
+  it('says how many yrkanden there are when the answer to all of them is not in', () => {
+    const base = motions.find((m) => m.yrkanden.length > 1)!;
+    const unanswered = (count: number) => {
+      const motion: Motion = {
+        ...base,
+        term: '2026-2030',
+        yrkanden: Array.from({ length: count }, (_, i) => ({
+          number: String(i + 1),
+          text: 'x',
+          committee: null,
+          chamber: null,
+          report: null,
+        })),
+      };
+      return (today: string) =>
+        motionCard(entry('mot', motion.dok_id), buildMotionIndex([motion], []), today)!;
+    };
+    // Pending during the term, missing from the data once it is over.
+    for (const today of ['2027-01-01', '2031-01-01']) {
+      expect(unanswered(5)(today).countNote).toBe('Motionen har fem yrkanden.');
+      expect(unanswered(1)(today).countNote).toBeUndefined();
+    }
+  });
 });

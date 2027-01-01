@@ -70,7 +70,7 @@ describe('motionRow', () => {
 
   it('has an open answer without a yes, also without yrkanden', () => {
     expect(row()).toMatchObject({ result: 'oavgjort', yrkanden: 0 });
-    expect(row(null)).toMatchObject({ result: 'oavgjort', label: 'Inte avgjort' });
+    expect(row(null)).toMatchObject({ result: 'oavgjort', label: 'Svar återstår' });
   });
 
   it('heads a follow-up motion with the party and keeps the formal title', () => {

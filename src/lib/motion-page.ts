@@ -34,7 +34,7 @@ export const ANSWERS: Record<Answer, { label: string; tone: 'yes' | 'no' | 'mixe
     rejected: { label: 'Avslås', tone: 'no' },
     adopted: { label: 'Bifalls', tone: 'yes' },
     partly: { label: 'Bifalls delvis', tone: 'mixed' },
-    pending: { label: 'Inte avgjort', tone: 'neutral' },
+    pending: { label: 'Svar återstår', tone: 'neutral' },
     missing: { label: 'Svar saknas', tone: 'neutral' },
   };
 

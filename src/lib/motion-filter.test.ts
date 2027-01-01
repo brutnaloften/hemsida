@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   countRows,
   EMPTY_FILTERS,
+  motionCount,
   parseFilters,
   partiesIn,
   resultsIn,
@@ -54,6 +55,21 @@ describe('motion filters', () => {
     expect(ids('?q=Mot.%202023%2F24%3A2')).toEqual(['2023-24-2']);
     expect(ids('?q=v%C3%A5rd')).toEqual(['2023-24-1']);
     expect(ids('?q=bensin')).toEqual(['2023-24-3', '2023-24-2']);
+  });
+
+  it('matches a number only as a whole number', () => {
+    const numbered = [row('2023-24-2761'), row('2023-24-27')];
+    const find = (q: string) =>
+      searchRows(numbered, numbered.map(searchText), { ...EMPTY_FILTERS, q }).map((r) => r.id);
+    expect(find('27')).toEqual(['2023-24-27']);
+    expect(find('mot. 2023/24:2761')).toEqual(['2023-24-2761']);
+    expect(find('761')).toEqual([]);
+    expect(find('2023')).toHaveLength(2);
+  });
+
+  it('counts motions in the singular and the plural', () => {
+    expect(motionCount(1)).toBe('1 motion');
+    expect(motionCount(2)).toBe('2 motioner');
   });
 
   it('sorts on date and promises', () => {
