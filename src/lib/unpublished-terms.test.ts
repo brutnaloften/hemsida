@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -45,6 +45,8 @@ describe('unpublished terms', () => {
     expect(patterns.decisions).toEqual(['*/decisions/*.json', ...skip]);
     expect(patterns.motions).toEqual(['*/motions/*.json', ...skip]);
     expect(patterns.decisionTexts).toEqual(['*/decision-texts/*.json', ...skip]);
+    expect(patterns.localMeetings).toEqual(['*/local/*/*/meetings/*.json', ...skip]);
+    expect(patterns.localMotions).toEqual(['*/local/*/*/motions.json', ...skip]);
     expect([...patterns.sources].sort()).toEqual(
       ['*.json', '!old-deal.json', '!old-manifesto.json'].sort(),
     );
@@ -64,6 +66,21 @@ describe('unpublished terms', () => {
   });
 });
 
+describe('local data of a hidden term', () => {
+  it('is matched by no local pattern', () => {
+    const files = ['2022-2026', '2026-2030'].flatMap((term) => [
+      `${term}/local/kommun/malmo/meetings/2026-12-14.json`,
+      `${term}/local/kommun/malmo/motions.json`,
+    ]);
+    for (const file of files) write(file, {});
+    const { localMeetings, localMotions } = collectionPatterns(dir);
+    const loaded = [localMeetings, localMotions].flatMap(([include, ...exclude]) =>
+      globSync(include!, { cwd: dir, exclude: exclude.map((p) => p.slice(1)) }),
+    );
+    expect(loaded.sort()).toEqual(files.filter((f) => f.startsWith('2022-2026/')).sort());
+  });
+});
+
 describe('content collections', () => {
   it('all load through the shared patterns', async () => {
     const seen: unknown[] = [];
@@ -74,6 +91,7 @@ describe('content collections', () => {
     const { collections } = await import('../content.config');
     const expected = collectionPatterns(resolve('src/data'));
     expect(seen).toHaveLength(Object.keys(collections).length);
-    expect(seen).toEqual(expect.arrayContaining(Object.values(expected)));
+    // Place records belong to no term, so they are the one collection without a shared pattern.
+    expect(seen).toEqual(expect.arrayContaining([...Object.values(expected), '*.json']));
   });
 });

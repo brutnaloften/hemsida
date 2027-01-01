@@ -70,6 +70,8 @@ export function collectionPatterns(dataDir) {
     decisions: ['*/decisions/*.json', ...skip],
     motions: ['*/motions/*.json', ...skip],
     decisionTexts: ['*/decision-texts/*.json', ...skip],
+    localMeetings: ['*/local/*/*/meetings/*.json', ...skip],
+    localMotions: ['*/local/*/*/motions.json', ...skip],
     sources: ['*.json', ...hiddenSourceFiles(dataDir).map((file) => `!${file}`)],
   };
 }

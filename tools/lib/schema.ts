@@ -9,3 +9,5 @@ export * from '../../src/schema/analysis.ts';
 export * from '../../src/schema/decision.ts';
 export * from '../../src/schema/motion.ts';
 export * from '../../src/schema/decision-text.ts';
+export * from '../../src/schema/place.ts';
+export * from '../../src/schema/local-meeting.ts';

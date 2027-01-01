@@ -7,6 +7,8 @@ import { decisionSchema } from './schema/decision';
 import { decisionTextSchema } from './schema/decision-text';
 import { motionSchema } from './schema/motion';
 import { termSchema } from './schema/term';
+import { placeSchema } from './schema/place';
+import { localMeetingSchema, localMotionsSchema } from './schema/local-meeting';
 
 // Unpublished terms are never loaded, so nothing on the site can show or link them. Always go
 // through these patterns for term data.
@@ -59,6 +61,29 @@ const motions = defineCollection({
   schema: motionSchema,
 });
 
+// The default id of the glob loader is a file's `slug` field, which a region and a kommun can
+// share (Stockholm), so the local collections are keyed by path.
+const idFromPath = ({ entry }: { entry: string }) => entry.replace(/\.json$/, '');
+
+// Regions and kommuner: src/data/places/<level>-<slug>.json. Not term data: a record's `terms`
+// can include a term that is not published, so pages read it only for published ones.
+const places = defineCollection({
+  loader: glob({ pattern: '*.json', base: 'src/data/places', generateId: idFromPath }),
+  schema: placeSchema,
+});
+
+// Council meetings: src/data/<term>/local/<level>/<slug>/meetings/<date>.json
+const localMeetings = defineCollection({
+  loader: glob({ pattern: patterns.localMeetings, base: 'src/data', generateId: idFromPath }),
+  schema: localMeetingSchema,
+});
+
+// A place's motion list: src/data/<term>/local/<level>/<slug>/motions.json
+const localMotions = defineCollection({
+  loader: glob({ pattern: patterns.localMotions, base: 'src/data', generateId: idFromPath }),
+  schema: localMotionsSchema,
+});
+
 export const collections = {
   promises,
   sources,
@@ -67,4 +92,7 @@ export const collections = {
   decisions,
   decisionTexts,
   motions,
+  places,
+  localMeetings,
+  localMotions,
 };
