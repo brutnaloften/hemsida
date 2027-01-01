@@ -191,7 +191,7 @@ export function tallyRows(rows: readonly MemberRow[]) {
 const TITLES: Record<ChamberVoteKind, (who: string) => string> = {
   prime_minister: (who) => `Omröstning om ${who} som statsminister`,
   prime_minister_support: (who) => `Omröstning efter valet om ${who} som statsminister`,
-  no_confidence: (who) => `Misstroendeförklaring mot ${who}`,
+  no_confidence: (who) => `Omröstning om misstroendeförklaring mot ${who}`,
 };
 const RUBRIKS: Record<ChamberVoteKind, string> = {
   prime_minister: 'Förslaget till statsminister',

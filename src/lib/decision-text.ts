@@ -63,19 +63,19 @@ export function chamberStatement(d: Decision): string | undefined {
   const carried = d.outcome === 'adopted';
   if (v.kind === 'prime_minister') {
     return carried
-      ? `Riksdagen godkänner talmannens förslag att ${who} ska bli statsminister. ${no} ledamöter röstar nej, och det krävs 175 för att stoppa förslaget.`
-      : `Riksdagen säger nej till talmannens förslag att ${who} ska bli statsminister. ${no} ledamöter röstar nej, och det räcker med 175 för att stoppa förslaget.`;
+      ? `Riksdagen godkänner talmannens förslag att ${who} ska bli statsminister. I omröstningen röstar ${no} ledamöter nej, och det krävs 175 för att stoppa förslaget.`
+      : `Riksdagen säger nej till talmannens förslag att ${who} ska bli statsminister. I omröstningen röstar ${no} ledamöter nej, och det räcker med 175 för att stoppa förslaget.`;
   }
   if (v.kind === 'prime_minister_support') {
     const opening = `Riksdagen prövar efter valet om ${who} har tillräckligt stöd som statsminister.`;
     return carried
-      ? `${opening} ${no} ledamöter röstar nej, och det krävs 175 för att statsministern ska behöva avgå. Statsministern sitter kvar.`
-      : `${opening} ${no} ledamöter röstar nej och det krävs 175, så statsministern måste avgå.`;
+      ? `${opening} I omröstningen röstar ${no} ledamöter nej, och det krävs 175 för att statsministern ska behöva avgå. Statsministern sitter kvar.`
+      : `${opening} I omröstningen röstar ${no} ledamöter nej. Det krävs 175, så statsministern måste avgå.`;
   }
   if (!carried) {
-    return `Riksdagen säger nej till att förklara att ${who} inte har riksdagens förtroende. ${yes} ledamöter röstar ja, och det krävs 175.`;
+    return `Riksdagen säger nej till en misstroendeförklaring mot ${who}. I omröstningen röstar ${yes} ledamöter ja, men det krävs 175.`;
   }
-  const declared = `Riksdagen förklarar att ${who} inte har riksdagens förtroende. ${yes} ledamöter röstar ja, och det krävs 175.`;
+  const declared = `Riksdagen förklarar att ${who} inte har riksdagens förtroende. I omröstningen röstar ${yes} ledamöter ja, och det krävs 175.`;
   return v.prime_minister
     ? `${declared} Regeringen har en vecka på sig att besluta om extra val. Annars entledigar talmannen statsministern och de övriga statsråden.`
     : `${declared} Talmannen entledigar statsrådet, om inte regeringen inom en vecka beslutar om extra val.`;
@@ -102,8 +102,8 @@ const CHAMBER_RULES: Record<ChamberKind, string> = {
 
 const CHAMBER_CAPTIONS: Record<ChamberKind, string> = {
   prime_minister: 'Ja godkänner talmannens förslag och nej förkastar det.',
-  prime_minister_support: 'Ja stöder att statsministern sitter kvar och nej är emot det.',
-  no_confidence: 'Ja är ett ja till misstroendeförklaringen.',
+  prime_minister_support: 'Ett ja stöder att statsministern sitter kvar och ett nej är emot det.',
+  no_confidence: 'Ett ja är ett ja till misstroendeförklaringen.',
 };
 
 export function tableCaption(point: DecisionPoint, kind?: ChamberKind): string {

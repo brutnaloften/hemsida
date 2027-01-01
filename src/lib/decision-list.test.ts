@@ -172,7 +172,7 @@ describe('chamberStatement', () => {
 
   it('is written in the present tense from the figures', () => {
     expect(chamberStatement(vote('2026-2030', '2026-27-statsminister1015'))).toBe(
-      'Riksdagen säger nej till talmannens förslag att Magdalena Andersson (S) ska bli statsminister. 248 ledamöter röstar nej, och det räcker med 175 för att stoppa förslaget.',
+      'Riksdagen säger nej till talmannens förslag att Magdalena Andersson (S) ska bli statsminister. I omröstningen röstar 248 ledamöter nej, och det räcker med 175 för att stoppa förslaget.',
     );
     expect(chamberStatement(vote('2018-2022', '2020-21-misstroende0621'))).toContain(
       'entledigar talmannen statsministern',

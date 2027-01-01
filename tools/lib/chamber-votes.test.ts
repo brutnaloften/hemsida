@@ -86,7 +86,7 @@ describe('chamberDecisionFile', () => {
       ),
     })!;
     expect(decision.outcome).toBe('rejected');
-    expect(decision.title).toBe('Misstroendeförklaring mot Anna Testsson (S)');
+    expect(decision.title).toBe('Omröstning om misstroendeförklaring mot Anna Testsson (S)');
   });
 
   it('skips a vote whose tally no item of the protocol prints', () => {
