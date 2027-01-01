@@ -211,7 +211,8 @@ says how a member voted.
   capitalised word only if it is a party or a listed word (`names.ts`, `titleWords`); no ending or
   pattern clears a word. At the first other one, a decision's title is cut and marked "…", and other
   kinds become generic ("Motion", "Valärende"). A wording of yes or no with any capital outside a
-  party's name becomes null. Add a place's own words to `titleWords` when its titles are cut
+  party's name becomes null. Add a place's own words to `titleWords` (which also clears URLs) or, for
+  districts, projects and organisations, to `titleNames` (titles only) when its titles are cut
   (`title_shortened`), never a word that could be a person's name.
 - The result counts `other` and `not_stated` outcomes and lists warnings by paragraph and code.
 
@@ -246,7 +247,8 @@ Limits, to look for in a hand check:
   over: a later sentence with "reserverar sig" gives `reservation_unclear`, and a reservation worded
   otherwise is lost without a warning.
 - A secret ballot at an election is not a vote: the method is `not_stated`.
-- A page number rule drops a line that holds only a number, so a title can end before its year.
+- A page number rule drops a line that holds only a number. A year after a month or a dash is kept;
+  any other number that wraps onto its own line can be lost from a title or a sentence.
 - The object of a known yes is free text: a second decision joined to it with "och" is not seen,
   unless it holds a word an approval may not (`QUALIFIER`).
 - An election's outcome is often `not_stated`; elections are not counted as decisions.
@@ -397,6 +399,10 @@ bar of 10 % (14 of 147 at most), and it includes the budgets of Stockholm and Re
 | Reserving parties in 56 items                           | 139 of 139, none wrong |
 | `not_stated` among 147 decisions and motion answers     | 14 (10 %)              |
 | Titles cut with "…" or generic among those              | 32 and 14              |
+
+After `hemsida-iemu.35` 1 of those titles is cut (a law named after a person) and none is generic. The
+words and names that made the difference were listed from these same minutes, so later minutes will
+have more cut titles.
 
 No model is used: API cost 0 USD. Per place, with one run a week (4.3 a month):
 

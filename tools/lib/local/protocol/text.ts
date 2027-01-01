@@ -37,6 +37,9 @@ const isHeading = (line: string) => (SECTION_HEADINGS as readonly string[]).incl
 const HEADER_LINES = 15;
 const FOOTER_LINES = 6;
 
+const BEFORE_YEAR =
+  /(?:[-–]|(?<!\p{L})(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december))$/iu;
+
 /**
  * All pages as lines, without the headers and footers that at least half of the pages repeat.
  * `keep` protects lines that look alike with their digits blanked, such as case numbers.
@@ -56,8 +59,13 @@ export function documentLines(pages: readonly string[], keep: RegExp): string[] 
     }
   }
   const threshold = Math.max(3, Math.ceil(pages.length / 2));
+  let previous = '';
   return perPage.flat().flatMap(({ line, edge }) => {
     const text = squash(line);
+    // A year that a title or a sentence wrapped onto its own line is not a page number.
+    const wrappedYear = /^20\d\d[,.]?$/.test(text) && BEFORE_YEAR.test(previous);
+    if (text) previous = text;
+    if (wrappedYear) return [line];
     const content = !edge || !text || isHeading(text) || /^(§|•|Voteringslista)/.test(text);
     return content || keep.test(text) || (seen.get(shape(line)) ?? 0) < threshold ? [line] : [];
   });
@@ -192,9 +200,13 @@ const wraps = (line: string) =>
 const NEW_LINE =
   /^(Motion av|Motion från|Interpellation av|Hemställan|Framställan|Rekommendation från|Svarstid|Dnr)(?!\p{L})/u;
 
+/** More lines than a title takes; one that still runs on here is marked as cut. */
+const TITLE_LINES = 10;
+
 /** The title: the heading line and what follows, up to the case number, a heading or a blank. */
 export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
   const parts: string[] = block.head ? [block.head.trim()] : [];
+  let cut = false;
   for (const line of block.lines) {
     const text = squash(line);
     if (!text) {
@@ -203,16 +215,20 @@ export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
     }
     if (isHeading(text) || diarienummer.test(text) || /^[•§]/.test(text)) break;
     if (parts.length && (!wraps(parts.at(-1)!) || NEW_LINE.test(text))) break;
+    if (parts.length === TITLE_LINES) {
+      cut = true;
+      break;
+    }
     parts.push(text);
-    if (parts.length === 5) break;
   }
-  return squash(
+  const title = squash(
     parts.reduce((title, part) => {
       // "Hyppinge-\nRisinge" joins; "social- och" keeps its space.
       if (/\p{L}-$/u.test(title) && /^\p{Lu}/u.test(part)) return title + part;
       return title ? `${title} ${part}` : part;
     }, ''),
   );
+  return cut ? `${title} …` : title;
 }
 
 export interface Section {

@@ -4,14 +4,7 @@
  * out cleanly, a generic title or no meaning is returned instead.
  */
 import type { LocalItemKind } from './types.ts';
-import {
-  escapeRegExp,
-  hasPartyMark,
-  isPartyName,
-  partyCode,
-  partyMarks,
-  squash,
-} from './parties.ts';
+import { escapeRegExp, isPartyName, partyCode, partyMarks, squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 
 const WORD = String.raw`\p{Lu}[\p{L}'’\-]*`;
@@ -20,7 +13,8 @@ const NAME = String.raw`${WORD}(?:\s+${PARTICLE}*${WORD}){0,4}`;
 const PARTY_MARK = partyMarks().source;
 
 /** Words that can stand before "(P)" without being a surname. */
-const NOT_A_SURNAME = /^(Region|Regionen|Kommun|Kommunen|Stad|Staden|Län|Länet|Ledamot|Ersättare)$/;
+const NOT_A_SURNAME =
+  /^(Region|Regionen|Kommun|Kommunen|Kommunfullmäktige|Regionfullmäktige|Stad|Staden|Län|Länet|Ledamot|Ersättare)$/;
 
 export interface KnownNames {
   /** "Anna Andersson". */
@@ -71,8 +65,38 @@ const ALLOWED = new Set(
     'Exploateringsavtal Fastighets Finanspolicy God Granskning Hälso Investeringsstrategi Kollektivtrafiknämnd Ledning ' +
     'Lokalanskaffning Miljöredovisning Minnesdokument Objektsgodkännande Omställningsstöd Organisation Patientnämnd ' +
     'Protokoll Rapport Regionplan Regionstyrelse Regional Regler Revisionsrapport Revisorernas Sammanträdesdagar SoL ' +
-    'Taxa Tillstånd Uppdatering Uppföljning Valberedning Återrapportering'
+    'Taxa Tillstånd Uppdatering Uppföljning Valberedning Återrapportering ' +
+    // Common words the pilot's titles also capitalise, and abbreviations of plans and rules.
+    'Ajournering Allmänpolitisk Anförande Anordna Arbetsmarknad Avfallstaxa Avsägelser Bestämmande Budgetdebatt ' +
+    'Centrum DP Dp Enklare Entledigad Ersätt FM Finans Forum Funktionsstöd Föredragningspromemoria Förlängning ' +
+    'Förvaltningsrätten Ingen Inför Inledningsanförande Kommunfullmäktige Kultur Linje Miljö Minoritetsåterremiss ' +
+    'Nytt Projekt Regionfullmäktige Reinvesteringsprogram Renovering Riksväg Samlad Skifte Skola Slutgiltig Slutlig ' +
+    'Stadsbyggnad Stadshus Stadshuset Särskild Teknik Tertialrapport Yttrandefrihets Äldreomsorg Öp'
   ).split(' '),
+);
+
+/** Names of more than one word that hold a word which alone could be a person's. */
+const PHRASES = ['Svea hovrätt'];
+
+/**
+ * A property designation ("Hyllie 20:1", "fastigheterna Älvsjö 1:1 och Cikadan 1"): the official
+ * name of a piece of land, never a person's.
+ */
+const PROPERTY = String.raw`\p{Lu}[\p{Ll}\-]+ \d+(?::\d+)?`;
+const PROPERTIES = new RegExp(
+  String.raw`(?<!\p{L})[Ff]astighete(?:n|rna) ${PROPERTY}(?:(?:,| och)(?: del av(?: fastigheten)?)? ${PROPERTY})*|(?<!\p{L})\p{Lu}[\p{Ll}\-]+ \d+:\d+`,
+  'gu',
+);
+
+/** The party marks of a title; "(OPF)" and other listed abbreviations are not parties. */
+const titleMarks = (text: string) =>
+  [...text.matchAll(partyMarks())].filter((m) => !ALLOWED.has(m[1]!));
+
+const MOVER = String.raw`(?:${NAME})\s*${PARTY_MARK}`;
+/** "bifallen motion av A (M) och B (S) om X", anywhere in a title: the movers go. */
+const MOVERS_INSIDE = new RegExp(
+  String.raw`(?<=(?<!\p{L})[Mm]otion(?:en)? )(?:av|från) ${MOVER}(?:(?:,| och) ${MOVER})* (?=(?:om|angående|gällande|rörande) )`,
+  'gu',
 );
 
 const GENERIC: Record<LocalItemKind, string> = {
@@ -92,7 +116,7 @@ function cutMover(title: string): string {
   const head = new RegExp(`^${TYPES}`, 'u').exec(title);
   if (!head) return title;
   const rest = title.slice(head[0].length);
-  const marks = [...rest.matchAll(partyMarks())];
+  const marks = titleMarks(rest);
   if (marks.length === 0) return title;
   const after = marks.at(-1)!.index + marks.at(-1)![0].length;
   const connector = new RegExp(String.raw`(?<=\s)${CONNECTOR}(?=\s)`, 'u').exec(rest.slice(after));
@@ -101,12 +125,48 @@ function cutMover(title: string): string {
   return `${head[0]}${subject.startsWith(':') ? '' : ' '}${subject}`;
 }
 
+const MOTION_SUBJECT = new RegExp(String.raw`^(?:Svar på )?[Mm]otion ?${CONNECTOR} `, 'u');
+
 /** Whether a word with a capital in it is known not to be a person's name. */
 function explained(word: string, names: KnownNames, profile: MinutesProfile): boolean {
   const bare = word.replace(/s$/, '');
   if (names.last.has(word) || names.last.has(bare)) return false;
   if (isPartyName(word, profile)) return true;
-  return [word, bare].some((w) => ALLOWED.has(w) || profile.titleWords.includes(w));
+  return [word, bare].some(
+    (w) => ALLOWED.has(w) || profile.titleWords.includes(w) || profile.titleNames.includes(w),
+  );
+}
+
+/**
+ * The title with every known name of more than one word, and every property designation, in lower
+ * case, so that their capitals need no other explanation. The length and the positions are kept.
+ * One holding a surname the document writes next to a party stays as it is.
+ */
+function maskKnown(title: string, names: KnownNames, profile: MinutesProfile): string {
+  const lower = (found: string) =>
+    (found.match(/[\p{L}]+/gu) ?? []).some((word) => names.last.has(word))
+      ? found
+      : found.toLowerCase();
+  const phrases = [...PHRASES, ...profile.titleNames.filter((n) => n.includes(' '))];
+  let out = title;
+  for (const phrase of phrases) {
+    const pattern = new RegExp(`(?<![\\p{L}])${escapeRegExp(phrase)}(?![\\p{L}])`, 'gu');
+    out = out.replace(pattern, lower);
+  }
+  out = out.replace(PROPERTIES, lower);
+  // A property's name is often a surname too, so it is cleared elsewhere only where it names the
+  // project: "fastigheten Cikadan 1, projekt Cikadan", but not before another capitalised word.
+  const properties = [...title.matchAll(PROPERTIES)].flatMap(
+    (m) => m[0].match(/\p{Lu}[\p{Ll}\-]+(?= \d)/gu) ?? [],
+  );
+  for (const word of properties) {
+    const pattern = new RegExp(
+      `(?<=(?<![\\p{L}])[Pp]rojekt(?:et)? )${escapeRegExp(word)}(?![\\p{L}\\-]| \\p{Lu})`,
+      'gu',
+    );
+    out = out.replace(pattern, lower);
+  }
+  return out;
 }
 
 export interface SafeTitle {
@@ -126,24 +186,30 @@ export function safeTitle(
   names: KnownNames,
   profile: MinutesProfile,
 ): SafeTitle {
-  const title = cutMover(squash(raw));
+  const title = cutMover(squash(raw)).replace(MOVERS_INSIDE, '');
   const generic = { title: GENERIC[kind], shortened: title !== GENERIC[kind] };
-  const words = [...title.matchAll(/[\p{L}\p{N}'’]+/gu)];
+  const masked = maskKnown(title, names, profile);
+  const words = [...masked.matchAll(/[\p{L}\p{N}'’]+/gu)];
   const first = words[0]?.[0];
   if (!first || !/\p{Ll}/u.test(title)) return generic;
-  if (!explained(first, names, profile)) {
+  // A first word that the mask lowered begins a known name.
+  const masks = title.slice(words[0]!.index, words[0]!.index + first.length) !== first;
+  if (!masks && !explained(first, names, profile)) {
     return generic;
   }
   const unclear =
-    hasPartyMark(title) || [...names.full].some((name) => hasWord(title, name))
+    titleMarks(title).length > 0 || [...names.full].some((name) => hasWord(title, name))
       ? words[1]
       : words.slice(1).find((w) => /\p{Lu}/u.test(w[0]) && !explained(w[0], names, profile));
-  if (!unclear) return { title, shortened: squash(raw) !== title };
-  if (kind !== 'decision' && kind !== 'procedural') return generic;
+  // A title that ran on past the lines read already ends in "…".
+  if (!unclear) return { title, shortened: squash(raw) !== title || title.endsWith('…') };
+  // A motion's subject may be cut too; other kinds carry movers and candidates.
+  const subject = kind === 'motion_answer' && MOTION_SUBJECT.test(title);
+  if (kind !== 'decision' && kind !== 'procedural' && !subject) return generic;
   // "el-Hajs": the cut is before the whole word, not at its capital.
   const at = title.slice(0, unclear.index).search(/\s\S*$/);
   const kept = title.slice(0, Math.max(at, 0)).replace(/[\s,;:\-–(”"]+$/u, '');
-  return kept.split(' ').length < 2 || hasPartyMark(kept)
+  return kept.split(' ').length < (subject ? 3 : 2) || titleMarks(kept).length > 0
     ? generic
     : { title: `${kept} …`, shortened: true };
 }
