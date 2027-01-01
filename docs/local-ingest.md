@@ -529,8 +529,8 @@ minutes, so later minutes will read worse.
 | ------------ | -------------- | ------------------- | --------------------- |
 | Östergötland | 7              | 5.2                 | about 7               |
 
-No model is used. The place has no `handChecked` in its config, so no scheduled run takes it: a person starts it
-with `--place region/ostergotland`. Setting `handChecked` adds it to the weekly run.
+No model is used. Its config has `handChecked`, and its hosts are `allowed` (`hemsida-iemu.28`), so the weekly
+run takes it. The other four places have no `handChecked` until their data passes.
 
 ## Reachability
 

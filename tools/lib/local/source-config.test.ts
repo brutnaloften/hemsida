@@ -23,9 +23,10 @@ describe('tools/local-sources', () => {
     expect(selected.map(placeKey)).toEqual([
       'kommun/malmo',
       'kommun/stockholm',
+      'region/ostergotland',
       'region/vastmanland',
     ]);
-    expect(skipped).toHaveLength(23);
+    expect(skipped).toHaveLength(22);
     expect(skipped).toContainEqual({ place: 'region/halland', reason: 'not hand-checked' });
   });
 
