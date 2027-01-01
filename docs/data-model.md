@@ -685,6 +685,8 @@ Rules:
 
 ### Meetings
 
+A meeting's date lies in its term, which starts when the councils take office (15 October) and ends on 14 October four years later.
+
 `level`, `place` (slug), `term`, `date`, `sequence?`, `url` (the meeting's page), `documents` (`{ url, id, sha256 }`, empty until there are minutes) and `items`. An item is:
 
 | Field          | Values                                                                                                 |
@@ -698,8 +700,8 @@ Rules:
 | `votes`        | any number, only with `method: vote`; empty there when the figures could not be read                   |
 | `reservations` | party codes                                                                                            |
 
-A vote has `meaning` (`yes`, `no`), `totals` as `[yes, no, abstain, absent]` (the order of Riksdag votes) and `detail`. `per_party` adds `parties` (a row per party code) and `other` (members without a party), which must sum to the totals. `totals` has no party figures.
+A vote has `meaning` (`yes`, `no`), `totals` as `[yes, no, abstain, absent]` (the order of Riksdag votes) and `detail`. `abstain` and `absent` are null when the minutes do not give them, never 0; such a column is null in the totals and in every row. `per_party` adds `parties` (a row per party code) and `other` (members without a party), which must sum to the totals. `totals` has no party figures.
 
 ### Motion lists
 
-`level`, `place`, `term`, `sourceUrl` and `motions`: `diarienummer?`, `title` (authors' names removed), `parties`, `filed?`, `status` (`open`, `answered`, `withdrawn`, `lapsed`, `unknown`) and `answer?` (`date`, `sequence?`, `paragraph` of the meeting item; not on an open or unknown motion).
+`level`, `place`, `term`, `sourceUrl` and `motions`: `diarienummer?`, `title` (authors' names removed), `parties`, `filed?`, `status` (`open`, `answered`, `withdrawn`, `lapsed`, `unknown`) and `answer?` (`date`, `sequence?`, `paragraph` of the meeting item; not on an open or unknown motion). An `answer` must point to an item in a committed meeting.

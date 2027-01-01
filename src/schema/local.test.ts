@@ -6,6 +6,7 @@ import {
   localMotionsSchema,
   localVoteSchema,
   meetingFileName,
+  unmatchedAnswers,
   unknownMeetingParties,
   unknownMotionParties,
 } from './local-meeting.ts';
@@ -98,6 +99,11 @@ describe('place schema', () => {
     ).toBe(true);
   });
 
+  it.each(['not a url', ''])('rejects the source url %o without throwing', (url) => {
+    const bad = { ...term, seatsSource: { url, date: '2027-01-01' } };
+    expect(ok(placeSchema, { ...kommun, terms: { '2026-2030': bad } })).toBe(false);
+  });
+
   it('keeps Habo and Håbo apart and rejects plain habo', () => {
     expect(ok(placeSlugSchema, 'habo-jonkoping')).toBe(true);
     expect(ok(placeSlugSchema, 'habo-uppsala')).toBe(true);
@@ -137,6 +143,10 @@ describe('place schema', () => {
     [
       'a local party marked national',
       { ...kommun, parties: [...kommun.parties, { code: 'X', name: 'X', national: 'S' }] },
+    ],
+    [
+      'a miscased national code',
+      { ...kommun, parties: [...kommun.parties, { code: 'Mp', name: 'MP', national: null }] },
     ],
     ['a kommun without a region', { ...kommun, region: undefined }],
     ['a region code on a kommun', { ...kommun, code: '06' }],
@@ -199,6 +209,22 @@ describe('local meeting schema', () => {
     expect(ok(localVoteSchema, { ...partyVote, totals: [22, 19, 1, 0] })).toBe(false);
   });
 
+  it('lets abstentions and absences be not stated, in the totals and every row', () => {
+    const vote = {
+      ...partyVote,
+      totals: [21, 20, null, null],
+      parties: { S: [15, 0, null, null], M: [0, 20, null, null], D: [6, 0, null, null] },
+    };
+    expect(ok(localVoteSchema, vote)).toBe(true);
+    expect(ok(localVoteSchema, { ...totalsVote, totals: [33, 23, 5, null] })).toBe(true);
+    // Yes and no are always stated.
+    expect(ok(localVoteSchema, { ...totalsVote, totals: [null, 23, 5, 0] })).toBe(false);
+    // Null in the totals only, or in the rows only.
+    expect(ok(localVoteSchema, { ...partyVote, totals: [21, 19, null, 0] })).toBe(false);
+    expect(ok(localVoteSchema, { ...vote, totals: [21, 20, 0, null] })).toBe(false);
+    expect(ok(localVoteSchema, { ...vote, other: [0, 0, 0, null] })).toBe(false);
+  });
+
   it('gives totals-only votes no party figures', () => {
     expect(ok(localVoteSchema, { ...totalsVote, parties: partyVote.parties })).toBe(false);
     expect(ok(localVoteSchema, { ...totalsVote, other: [0, 0, 0, 0] })).toBe(false);
@@ -228,6 +254,29 @@ describe('local meeting schema', () => {
     expect(ok(localItemSchema, { ...item, method: 'not_stated' })).toBe(false);
     expect(ok(localItemSchema, { ...item, method: 'no_vote', votes: [] })).toBe(true);
     expect(ok(localItemSchema, { ...item, votes: [] })).toBe(true);
+  });
+
+  it('starts a term when the councils take office', () => {
+    const on = (date: string) => ok(localMeetingSchema, { ...meeting, date });
+    expect(['2026-10-14', '2026-10-15', '2030-10-14', '2030-10-15'].map(on)).toEqual([
+      false,
+      true,
+      true,
+      false,
+    ]);
+  });
+
+  it('finds motion answers that point to no item', () => {
+    const answered = (paragraph: string) =>
+      localMotionsSchema.parse({
+        ...motions,
+        motions: [
+          { ...motions.motions[0], status: 'answered', answer: { date: meeting.date, paragraph } },
+        ],
+      });
+    const parsed = [localMeetingSchema.parse(meeting)];
+    expect(unmatchedAnswers(answered('182'), parsed)).toEqual([]);
+    expect(unmatchedAnswers(answered('183'), parsed)).toEqual(['2026-12-14 § 183']);
   });
 
   it('rejects repeated paragraphs, items without minutes and a date outside the term', () => {

@@ -47,8 +47,9 @@ const placePartySchema = z
     national: partySchema.nullable(),
   })
   .superRefine((p, ctx) => {
-    const isNationalCode = (PARTIES as readonly string[]).includes(p.code);
-    if (p.national !== (isNationalCode ? p.code : null)) {
+    // Case is ignored to find the party, so that `Mp` cannot pass as a local one.
+    const nationalId = PARTIES.find((id) => id === p.code.toUpperCase());
+    if (p.national !== (nationalId ?? null) || (nationalId && p.code !== nationalId)) {
       ctx.addIssue({
         code: 'custom',
         path: ['national'],
@@ -59,7 +60,11 @@ const placePartySchema = z
 
 /** Where a fact was read. svt.se's robots.txt excludes AI assistants, so it is never a source. */
 const factSourceSchema = z.strictObject({
-  url: httpUrl.refine((url) => !/(^|\.)svt\.se$/.test(new URL(url).hostname), 'svt.se'),
+  // Zod runs a refinement even when the URL check has failed, so it must not throw on one.
+  url: httpUrl.refine(
+    (url) => !URL.canParse(url) || !/(^|\.)svt\.se$/.test(new URL(url).hostname),
+    'svt.se',
+  ),
   date: isoDateSchema,
 });
 

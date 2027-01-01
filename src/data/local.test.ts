@@ -7,8 +7,11 @@ import {
   localMeetingSchema,
   localMotionsSchema,
   meetingFileName,
+  unmatchedAnswers,
   unknownMeetingParties,
   unknownMotionParties,
+  type LocalMeeting,
+  type LocalMotions,
 } from '../schema/local-meeting.ts';
 import { placeFileName, placeSchema, placeSetIssues, type Place } from '../schema/place.ts';
 
@@ -37,6 +40,9 @@ const localFiles = readdirSync(DATA)
   .filter((d) => /^\d{4}-\d{4}$/.test(d))
   .flatMap((term) => files(join(DATA, term, 'local')));
 
+const meetings: LocalMeeting[] = [];
+const lists: LocalMotions[] = [];
+
 for (const file of localFiles) {
   const name = relative(DATA, file).split(sep).join('/');
   const isList = name.endsWith('/motions.json');
@@ -46,6 +52,8 @@ for (const file of localFiles) {
     continue;
   }
   const record = parsed.data;
+  if ('motions' in record) lists.push(record);
+  else meetings.push(record);
   const dir = `${record.term}/local/${record.level}/${record.place}`;
   const expected =
     'motions' in record ? `${dir}/motions.json` : `${dir}/meetings/${meetingFileName(record)}.json`;
@@ -60,6 +68,15 @@ for (const file of localFiles) {
       ? unknownMotionParties(record, place)
       : unknownMeetingParties(record, place);
   if (unknown.length > 0) problems.push(`${name}: unknown parties ${unknown.join(', ')}`);
+}
+
+for (const list of lists) {
+  const unmatched = unmatchedAnswers(list, meetings);
+  if (unmatched.length > 0) {
+    problems.push(
+      `${list.term}/${list.level}/${list.place}: answers without an item: ${unmatched.join(', ')}`,
+    );
+  }
 }
 
 describe('local data files', () => {

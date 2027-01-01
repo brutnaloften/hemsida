@@ -8,7 +8,6 @@
  * Node can load it.
  */
 import { z } from 'zod';
-import { voteRowSchema } from './decision.ts';
 import {
   isoDateSchema,
   partyCodeSchema,
@@ -45,11 +44,19 @@ export const LOCAL_OUTCOMES = [
 
 export const LOCAL_METHODS = ['vote', 'no_vote', 'not_stated'] as const;
 
+const count = z.number().int().nonnegative();
+
+/**
+ * `[yes, no, abstain, absent]`, the order of Riksdag votes. Minutes do not always give the last
+ * two, which are then null: never 0, which would say that nobody abstained or was absent.
+ */
+export const localVoteRowSchema = z.tuple([count, count, count.nullable(), count.nullable()]);
+export type LocalVoteRow = z.infer<typeof localVoteRowSchema>;
+
 const voteCommon = {
   /** What a yes and a no stood for; null when the minutes do not say. */
   meaning: z.strictObject({ yes: z.string().min(1).nullable(), no: z.string().min(1).nullable() }),
-  /** `[yes, no, abstain, absent]`, as on Riksdag votes. */
-  totals: voteRowSchema,
+  totals: localVoteRowSchema,
 };
 
 export const localVoteSchema = z.discriminatedUnion('detail', [
@@ -59,14 +66,21 @@ export const localVoteSchema = z.discriminatedUnion('detail', [
     .strictObject({
       detail: z.literal('per_party'),
       ...voteCommon,
-      parties: z.record(partyCodeSchema, voteRowSchema),
+      parties: z.record(partyCodeSchema, localVoteRowSchema),
       /** Members without a party. */
-      other: voteRowSchema.optional(),
+      other: localVoteRowSchema.optional(),
     })
     .superRefine((v, ctx) => {
       const rows = [...Object.values(v.parties), v.other].filter((r) => r !== undefined);
       v.totals.forEach((total, i) => {
-        if (rows.reduce((sum, r) => sum + r[i]!, 0) !== total) {
+        // A column is stated for the totals and every row, or for none of them.
+        if (rows.some((r) => (r[i] === null) !== (total === null))) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['totals', i],
+            message: 'a column must be null in the totals and every row alike',
+          });
+        } else if (total !== null && rows.reduce((sum, r) => sum + r[i]!, 0) !== total) {
           ctx.addIssue({
             code: 'custom',
             path: ['totals', i],
@@ -132,9 +146,9 @@ export const localMeetingSchema = z
     items: z.array(localItemSchema),
   })
   .superRefine((m, ctx) => {
-    const [from, to] = m.term.split('-').map(Number);
-    const year = Number(m.date.slice(0, 4));
-    if (year < from! || year > to!) {
+    // Regional and municipal councils take office on 15 October after the election.
+    const [from, to] = m.term.split('-');
+    if (m.date < `${from}-10-15` || m.date > `${to}-10-14`) {
       ctx.addIssue({ code: 'custom', path: ['date'], message: 'date is outside the term' });
     }
     if (m.items.length > 0 && m.documents.length === 0) {
@@ -210,6 +224,20 @@ export type LocalMotions = z.infer<typeof localMotionsSchema>;
 function unknownParties(codes: Iterable<string>, place: Place): string[] {
   const known = new Set(place.parties.map((p) => p.code));
   return [...new Set(codes)].filter((code) => !known.has(code));
+}
+
+/** Motion answers that point to no item in the place's meetings of the term. */
+export function unmatchedAnswers(list: LocalMotions, meetings: readonly LocalMeeting[]): string[] {
+  const items = new Set(
+    meetings
+      .filter((m) => m.level === list.level && m.place === list.place && m.term === list.term)
+      .flatMap((m) => m.items.map((item) => `${meetingFileName(m)} § ${item.paragraph}`)),
+  );
+  return list.motions.flatMap(({ answer }) => {
+    if (!answer) return [];
+    const ref = `${meetingFileName(answer)} § ${answer.paragraph}`;
+    return items.has(ref) ? [] : [ref];
+  });
 }
 
 /** Party codes in a meeting that its place record does not have. */
