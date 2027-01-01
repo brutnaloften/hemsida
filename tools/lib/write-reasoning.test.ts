@@ -5,6 +5,8 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   BET_DATE_RULE,
+  betNote,
+  FILED_BET_NOTE,
   buildReasoningPrompt,
   earlierBreak,
   createApiReasoningJudge,
@@ -43,6 +45,12 @@ const item: ReasoningItem = {
 };
 
 describe('write-reasoning', () => {
+  it('tells the writer that a filed betänkande decided nothing on the matter', () => {
+    expect(betNote('', 'filed').trim()).toBe(FILED_BET_NOTE);
+    expect(betNote('Om saken.', 'filed')).toBe(`Om saken. ${FILED_BET_NOTE}`);
+    expect(betNote('Om saken.', 'adopted')).toBe('Om saken.');
+  });
+
   it('describes documents in words and never includes designations in the prompt', () => {
     const prompt = buildReasoningPrompt({ title: 'T', description: 'D' }, [item]);
     expect(prompt).toContain('proposition, 2026-03-17');

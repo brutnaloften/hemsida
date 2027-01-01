@@ -42,6 +42,8 @@
  * --allow-downgrade (a plain error, since the point of --incremental is that nothing is ever lowered).
  * --touched-out <file>: with --incremental, write the ids of every promise this run actually changed
  * to <file> as a JSON array (for a later CI step that re-writes reasoning for just those promises).
+ * --extra-docs <file>: a JSON array of documents (the riksdag store's shape) to use for the ids the
+ * store does not hold: CI's store only has the documents of the run's own window.
  * Without --sfs-store and --sfs-run no SFS evidence is written and no fulfilled verdict is set.
  * Rules and limits: tools/lib/apply-links.ts. Run `pnpm fmt` afterwards.
  */
@@ -128,6 +130,7 @@ const { values } = parseArgs({
     'touched-out': { type: 'string' },
     'reopen-expired': { type: 'boolean', default: false },
     'outside-props-out': { type: 'string' },
+    'extra-docs': { type: 'string' },
     'refresh-sfs-notes': { type: 'boolean', default: false },
     'sfs-text': { type: 'string' },
   },
@@ -208,6 +211,11 @@ let pairsBy = withLabelOverrides(
 const store = loadJson(defaultStorePath(root, values.term!)) as {
   documents: Record<string, StoreDocument>;
 };
+if (values['extra-docs']) {
+  for (const d of loadJson(resolve(values['extra-docs'])) as StoreDocument[]) {
+    store.documents[d.dok_id] ??= d;
+  }
+}
 // Register dates known to be wrong (SOUs dated 1 January of the next year) are corrected here, so
 // evidence dates, the timeline and the date-based verdict rules use the real date.
 const dateOverridesFile = resolve(root, 'tools/document-date-overrides.json');

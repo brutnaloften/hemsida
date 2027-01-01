@@ -30,7 +30,7 @@ export function contestedUnlinked(
 export interface RankPromise {
   id: string;
   title: string;
-  keywords: readonly string[];
+  keywords?: readonly string[];
   committee?: string;
 }
 
@@ -103,7 +103,7 @@ export function rankPromises(
       const key = stems.join(' ');
       if (stems.length && !terms.has(key)) terms.set(key, { stems, weight });
     };
-    for (const k of p.keywords) add(k, 1);
+    for (const k of p.keywords ?? []) add(k, 1);
     for (const w of contentWords(p.title)) add(w, TITLE_WORD_WEIGHT);
     return { promise: p, terms: [...terms.values()] };
   });

@@ -61,6 +61,11 @@ const DOC_XML = `<dokumentstatus><dokument>
 &lt;p&gt;&lt;span&gt;${DOC_TEXT}&lt;/span&gt;&lt;/p&gt;
 </html>
 </dokument></dokumentstatus>`;
+// The same text as a decided betänkande, which apply-links needs before it attaches one.
+const BET_XML = DOC_XML.replace('</dok_id>', '</dok_id><doktyp>bet</doktyp>').replace(
+  '</dokumentstatus>',
+  '<dokuppgift><uppgift><kod>rdbeslut</kod><text>Bifall</text></uppgift></dokuppgift></dokumentstatus>',
+);
 // Shares 2+ words (aktivitetskrav, mottagare) with the promise TITLE, so the fake SFS coverage judge
 // (word overlap against the title only, confidence always "low") labels it "full".
 const LAW_TITLE = 'Lag om aktivitetskrav för mottagare av bidrag';
@@ -431,6 +436,69 @@ describe.each(TERM_FIXTURES)(
       expect(result.output).toContain('Dry run: no network call made');
       // Nothing was committed.
       expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+    });
+
+    // Step 9f (hemsida-5l60.19): a contested decision about the promise gets linked, one about
+    // something else is recorded as checked.
+    it('checks contested decisions with no linked promise', () => {
+      const root = setup({ term, promiseId, watermark, docDate });
+      const decision = (id: string, dokId: string, title: string) => ({
+        ...JSON.parse(
+          readFileSync(
+            join(import.meta.dirname, '../src/data/2022-2026/decisions/2023-24-sou24.json'),
+            'utf8',
+          ),
+        ),
+        id,
+        term,
+        dok_id: dokId,
+        title,
+      });
+      const record = `src/data/${term}/decisions-checked-unlinked.json`;
+      // A second promise, so that the other decision has a candidate and words carry weight.
+      const other = JSON.parse(
+        readFileSync(join(root, `src/data/${term}/promises/${promiseId}.json`), 'utf8'),
+      );
+      writeFileSync(
+        join(root, `src/data/${term}/promises/${promiseId}-jakt.json`),
+        JSON.stringify(
+          {
+            ...other,
+            id: `${promiseId}-jakt`,
+            title: 'Mer jakt på björn',
+            description: 'Jägare får skjuta fler björnar.',
+          },
+          null,
+          2,
+        ),
+      );
+      for (const [id, dokId, title, body] of [
+        ['2026-27-au1', 'BET1', PROMISE_TITLE, BET_XML],
+        ['2026-27-au2', 'BET2', 'Jakt på björn', '<dokumentstatus>Älgar</dokumentstatus>'],
+      ] as const) {
+        const path = join(root, `src/data/${term}/decisions/${id}.json`);
+        mkdirSync(join(path, '..'), { recursive: true });
+        writeFileSync(path, JSON.stringify(decision(id, dokId, title), null, 2));
+        writeFileSync(join(root, 'tools/out/riksdag-text', `${dokId}.xml`), body);
+      }
+      git(root, 'add', 'src');
+      git(root, 'commit', '-q', '-m', 'two decisions');
+
+      const result = runPipeline(root, term);
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toContain(`found: match ${promiseId} BET1`);
+      const dataBranch = git(
+        root,
+        'branch',
+        '--list',
+        'data/riksdag-incremental-*',
+        '--format=%(refname:short)',
+      );
+      const show = (path: string) => JSON.parse(git(root, 'show', `${dataBranch}:${path}`));
+      expect(show(`src/data/${term}/promises/${promiseId}.json`).evidence).toContainEqual(
+        expect.objectContaining({ kind: 'bet', dok_id: 'BET1' }),
+      );
+      expect((show(record) as { id: string }[]).map((e) => e.id)).toEqual(['2026-27-au2']);
     });
 
     // Recovery (hemsida-4np.21.9): a run interrupted by the cost cap commits nothing and opens no PR,

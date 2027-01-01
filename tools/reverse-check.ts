@@ -16,7 +16,8 @@
  * --judge claude (default, the local subscription login) | api (billed, CI only, with
  * --ci-api-billing and an explicit --max-cost) | fake, --max-cost <usd> (10; covers the judge and
  * the reasoning), --today, --base-ref (origin/main), --root, --out-dir (<root>/tools/out),
- * --summary-out. Needs the betänkande text in <out-dir>/riksdag-text and the term's store for
+ * --summary-out, --time-limit <ms> (each child tool is stopped before this runs out, so that none
+ * outlives a caller that stops this one). Needs the betänkande text in <out-dir>/riksdag-text and the term's store for
  * apply-links; a decision without text is listed and left unchecked.
  */
 import { execFileSync } from 'node:child_process';
@@ -41,6 +42,7 @@ import {
 } from './lib/reverse-check.ts';
 import { stepSummarySchema, writeStepSummary, type StepSummary } from './lib/run-budget.ts';
 import { rejectedCandidatesFileSchema, rejectedKey, rejectedKeys } from '../src/schema/rejected.ts';
+import type { Decision } from '../src/schema/decision.ts';
 import type { CheckedUnlinked } from '../src/schema/decisions-checked.ts';
 
 const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,6 +63,7 @@ const { values } = parseArgs({
     root: { type: 'string' },
     'out-dir': { type: 'string' },
     'summary-out': { type: 'string' },
+    'time-limit': { type: 'string' },
   },
 });
 const root = resolve(values.root ?? scriptRoot);
@@ -79,6 +82,12 @@ const maxDecisions =
   values['max-decisions'] === undefined ? Infinity : Number(values['max-decisions']);
 if (!(maxDecisions >= 1)) throw new Error('--max-decisions must be a positive integer');
 const today = values.today!;
+// A child is stopped this long before --time-limit, leaving time to write the records.
+const CHILD_MARGIN_MS = 30_000;
+const deadline =
+  values['time-limit'] === undefined
+    ? undefined
+    : Date.now() + Number(values['time-limit']) - CHILD_MARGIN_MS;
 
 const report: StepSummary = { status: 'complete', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
 const writeSummary = (): void => {
@@ -104,7 +113,11 @@ function tool(script: string, args: string[]): void {
   execFileSync(
     'node',
     ['--experimental-strip-types', resolve(scriptRoot, 'tools', script), ...args],
-    { cwd: scriptRoot, stdio: 'inherit' },
+    {
+      cwd: scriptRoot,
+      stdio: 'inherit',
+      timeout: deadline === undefined ? undefined : Math.max(1, deadline - Date.now()),
+    },
   );
 }
 
@@ -125,7 +138,7 @@ const rejectedPairs = (term: string): Set<string> => {
 async function checkTerm(
   term: string,
   pairs: Pair[],
-  titles: ReadonlyMap<string, { title: string; dok_id: string }>,
+  titles: ReadonlyMap<string, Decision>,
   promises: ReadonlyMap<string, PromiseFile>,
 ): Promise<void> {
   const name = `reverse-check-${term}-${today}-${process.env.GITHUB_RUN_ID ?? 'local'}`;
@@ -224,6 +237,20 @@ async function checkTerm(
     const store = resolve(outDir, 'sfs-store', `${term}.json`);
     const noLaws = resolve(workDir, `${name}-no-sfs.json`);
     writeJson(noLaws, { results: [] });
+    // CI's riksdag store only holds the run's own window, so the betänkanden are passed along.
+    const docsPath = resolve(workDir, `${name}-docs.json`);
+    writeJson(
+      docsPath,
+      [...titles.values()].map((d) => ({
+        dok_id: d.dok_id,
+        doktyp: 'bet',
+        rm: d.rm,
+        beteckning: d.beteckning,
+        titel: d.title,
+        datum: d.published,
+        url: `https://data.riksdagen.se/dokument/${d.dok_id}.html`,
+      })),
+    );
     tool('apply-links.ts', [
       '--root',
       root,
@@ -236,6 +263,8 @@ async function checkTerm(
       '--base-ref',
       judgeKind === 'fake' ? 'HEAD' : values['base-ref']!,
       '--incremental',
+      '--extra-docs',
+      docsPath,
       '--touched-out',
       touchedPath,
       ...(existsSync(store)
@@ -283,6 +312,11 @@ function writeReasoning(term: string, run: string, workDir: string, touched: str
   const skippedPath = resolve(workDir, `${run}-reasoning-skipped.json`);
   const summaryPath = resolve(workDir, `${run}-reasoning-summary.json`);
   writeJson(idsPath, touched);
+  // Pending before the call: if it is stopped or this process dies, the next run words them.
+  const pendingPath = resolve(root, 'src/data', term, 'reasoning-pending.json');
+  const existed = existsSync(pendingPath);
+  const before = existed ? (loadJson(pendingPath) as string[]) : [];
+  writeJson(pendingPath, [...new Set([...before, ...touched])].sort());
   rmSync(skippedPath, { force: true });
   rmSync(summaryPath, { force: true });
   const left = maxCostUsd - report.cost_usd;
@@ -318,11 +352,11 @@ function writeReasoning(term: string, run: string, workDir: string, touched: str
       if (s.status !== 'complete') report.status = 'incomplete';
     }
   }
-  if (pending.length === 0) return;
-  report.status = 'incomplete';
-  const pendingPath = resolve(root, 'src/data', term, 'reasoning-pending.json');
-  const before = existsSync(pendingPath) ? (loadJson(pendingPath) as string[]) : [];
-  writeJson(pendingPath, [...new Set([...before, ...pending])].sort());
+  if (pending.length > 0) report.status = 'incomplete';
+  const worded = new Set(touched.filter((id) => !pending.includes(id)));
+  const after = [...new Set([...before.filter((id) => !worded.has(id)), ...pending])].sort();
+  if (after.length === 0 && !existed) rmSync(pendingPath);
+  else writeJson(pendingPath, after);
 }
 
 async function main(): Promise<void> {
@@ -356,7 +390,9 @@ async function main(): Promise<void> {
     const promises = new Map(all.map((p) => [p.id, p]));
     const ofTerm = targets.filter((d) => d.term === term);
     const skip = new Set(
-      all.flatMap((p) => p.evidence.flatMap((e) => (e.dok_id ? [`${p.id}::${e.dok_id}`] : []))),
+      all.flatMap((p) =>
+        (p.evidence ?? []).flatMap((e) => (e.dok_id ? [`${p.id}::${e.dok_id}`] : [])),
+      ),
     );
     const ranked = rankPromises(
       ofTerm,

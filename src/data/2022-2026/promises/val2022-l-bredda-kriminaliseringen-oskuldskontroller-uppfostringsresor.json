@@ -25,7 +25,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juni 2025 fram ett förslag om att kriminalisera oskuldskontroller, oskuldsintyg och oskuldsingrepp, och riksdagen biföll det i oktober 2025. Ändringarna i brottsbalken och i lagen om förbud mot könsstympning trädde i kraft den 1 december 2025. De täcker oskuldskontroller, som är en del av löftet.",
+    "reasoning": "Riksdagen beslutade i maj 2024 att utvidga utreseförbudet för barn som riskerar skadliga vistelser utomlands, vilket rör bland annat uppfostringsresor. Regeringen lade i juni 2025 fram ett förslag om att kriminalisera oskuldskontroller, oskuldsintyg och oskuldsingrepp, och riksdagen beslutade om det i oktober 2025. Två lagändringar trädde i kraft den 1 december 2025 och täcker en del av löftet.",
     "date": "2026-11-15",
     "history": [
       {
@@ -49,6 +49,16 @@
       "promises": ["tido-skarpt-hedersforstryck-lagstiftning"],
       "outcome": "weakened",
       "note": "Avtalet kriminaliserar oskuldskontroller och kontrollerande beteende och vilseledande till tvångsäktenskapsresa, men nämner inte uppfostringsresor."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SoU24",
+      "designation": "Bet. 2023/24:SoU24",
+      "title": "Ett utvidgat utreseförbud för barn",
+      "date": "2024-04-25",
+      "url": "https://data.riksdagen.se/dokument/HB01SoU24.html",
+      "relevance": "partial",
+      "note": null
     },
     {
       "kind": "prop",

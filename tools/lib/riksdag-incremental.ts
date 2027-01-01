@@ -273,7 +273,6 @@ export function decisionTextReserveUsd(analysisCapUsd: number): number {
   return Math.min(0.25, analysisCapUsd / 2);
 }
 
-/** Step name of the motion files (`tools/ingest-motions.ts`, hemsida-5l60.25). */
 /** Step name of the reverse check of contested decisions with no linked promise (9f). */
 export const REVERSE_CHECK_STEP = 'reverse-check';
 /** What one run spends on the reverse check at most, out of what the shared budget has left. */
@@ -281,6 +280,7 @@ export const REVERSE_CHECK_MAX_COST_USD = 2;
 /** Decisions one run checks at most; the rest wait for the next run. */
 export const MAX_REVERSE_CHECKS_PER_RUN = 6;
 
+/** Step name of the motion files (`tools/ingest-motions.ts`, hemsida-5l60.25). */
 export const MOTIONS_STEP = 'ingest-motions';
 
 /**

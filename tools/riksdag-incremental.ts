@@ -654,6 +654,10 @@ function runReverseCheck(budget: ReturnType<typeof createBudget>, linkRunName: s
     return;
   }
   const summaryPath = resolve(scoreOutDir, `${linkRunName}-${REVERSE_CHECK_STEP}-summary.json`);
+  const timeout = subprocessTimeoutMs(
+    REVERSE_CHECK_TIMEOUT_MS,
+    DECISION_TEXT_END_MS - process.uptime() * 1000,
+  );
   const summary = runOptionalBilled(
     [
       '--experimental-strip-types',
@@ -675,16 +679,14 @@ function runReverseCheck(budget: ReturnType<typeof createBudget>, linkRunName: s
       scoreOutDir,
       '--summary-out',
       summaryPath,
+      // Its own child processes stop before it is stopped: a timeout only kills the direct child.
+      '--time-limit',
+      String(timeout),
     ],
     summaryPath,
     REVERSE_CHECK_STEP,
     linkRunName,
-    {
-      timeout: subprocessTimeoutMs(
-        REVERSE_CHECK_TIMEOUT_MS,
-        DECISION_TEXT_END_MS - process.uptime() * 1000,
-      ),
-    },
+    { timeout },
   );
   budget.recordRegardless(REVERSE_CHECK_STEP, summary.cost_usd);
   try {

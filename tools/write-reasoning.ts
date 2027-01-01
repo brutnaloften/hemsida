@@ -79,6 +79,7 @@ import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
 import { loadSourceDates, promiseMadeOn } from './lib/source-dates.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import {
+  betNote,
   buildReasoningPrompt,
   earlierBreak,
   createReasoningJudge,
@@ -221,6 +222,13 @@ async function run(): Promise<void> {
     const path = resolve(textDir, `${dokId}.xml`);
     return existsSync(path) ? betDecisionDate(readFileSync(path, 'utf8')) : undefined;
   };
+  const decisionsDir = resolve(root, 'src/data', values.term!, 'decisions');
+  const outcomes = new Map(
+    (existsSync(decisionsDir) ? readdirSync(decisionsDir) : [])
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => loadJson(resolve(decisionsDir, f)) as { dok_id: string; outcome: string })
+      .map((d) => [d.dok_id, d.outcome]),
+  );
   // When each promise was made, for the level-change rule (hemsida-k75u).
   const sourceDates = loadSourceDates(root);
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
@@ -244,8 +252,15 @@ async function run(): Promise<void> {
         : e.kind === 'bet' && { stage: 'definitive' as const }),
       // A law's own evidence note lists what the law lacks; it is not content, so the writer never sees it.
       note:
-        judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
-        (e.kind === 'bet' ? 'Riksdagens beslut om en proposition som hör till löftet.' : ''),
+        e.kind === 'bet'
+          ? betNote(
+              judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
+                (outcomes.get(e.dok_id) === 'filed'
+                  ? ''
+                  : 'Riksdagens beslut om en proposition som hör till löftet.'),
+              outcomes.get(e.dok_id),
+            ).trim()
+          : (judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ?? ''),
     }));
     const { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage, souVerifiedFromDir } =
       reasoningJobFlags(p, p.verdict.value, items);

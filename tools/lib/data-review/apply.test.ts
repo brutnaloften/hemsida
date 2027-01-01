@@ -246,6 +246,11 @@ describe('runApplyLoop — a PR with no promise file', () => {
     return runApplyLoop({ ...baseLoopOpts(root, sha), shadow: true });
   };
 
+  it('merges a record of decisions checked for a missing link', async () => {
+    const path = 'src/data/2022-2026/decisions-checked-unlinked.json';
+    expect((await run(path, '[]\n')).action).toBe('merge');
+  });
+
   describe.each([
     ['decision', 'src/data/2022-2026/decisions/2023-24-mju5.json', decision],
     ['motion', 'src/data/2022-2026/motions/2023-24-2761.json', motion],
