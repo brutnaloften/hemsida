@@ -7,20 +7,28 @@
 import { appendFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createFetchSession } from './lib/local/fetch.ts';
+import { createFetchSession, PolicyError } from './lib/local/fetch.ts';
 import { renderReachability, reachabilityTargets } from './lib/local/reachability.ts';
-import { defaultSourcesDir, loadSourceConfigs } from './lib/local/source-config.ts';
+import { defaultSourcesDir, loadSourceConfigs, neverReason } from './lib/local/source-config.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const targets = reachabilityTargets(loadSourceConfigs(defaultSourcesDir(root)));
+const configs = loadSourceConfigs(defaultSourcesDir(root));
+const targets = reachabilityTargets(configs);
+const hosts = new Set(targets.map((t) => new URL(t.origin).host));
+// A person starts this run, so ask-first hosts are included.
 const session = createFetchSession({
-  mode: 'scheduled',
+  mode: 'manual',
   cacheDir: resolve(root, 'tools/out/local-cache'),
 });
 
 const rows = [];
 for (const target of targets) {
-  const result = await session.robots(target.origin);
+  const result = await session.robots(target.origin, (url) => {
+    // A redirect may leave the host only for another configured one.
+    if (!hosts.has(url.host) || neverReason(url)) {
+      throw new PolicyError(`redirects to ${url.host}, which is not configured`);
+    }
+  });
   rows.push({ ...target, result });
   console.log(`${target.origin}: ${result.status ?? 'no response'}`);
 }

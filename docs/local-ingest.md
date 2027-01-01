@@ -30,8 +30,11 @@ The ten places without robots.txt and with an undocumented API are `allowed` by 
 ### Rules of a run
 
 - robots.txt is read for every host of a place before anything else, once per run. The groups naming
-  `brutna-loften-tools` apply, else `*`. `Crawl-delay` is honoured. 404 or 410 means no rules; a server
-  error or no answer stops the place.
+  `brutna-loften-tools` apply, else `*`. `Crawl-delay` is honoured up to 120 s; a longer one stops the place.
+  404 or 410 means no rules; a server error or no answer stops the place.
+- A redirect, of robots.txt or of a page, is followed only to a URL the place may request in this mode:
+  never list, config and schedule. Otherwise it is not requested and the place stops. A host that redirects
+  there must be listed too (`docs.netpublicator.com/robots.txt` redirects to `www.netpublicator.com`).
 - At most one request per second per host, shared by all places on it. One User-Agent, no cookies.
 - The place stops on a disallowed path, on 401, 403, 407, 429 or 451, on 503 with `Retry-After`, on a
   CAPTCHA or challenge page and on a redirect to a login. A 429 or a challenge also closes the host for the

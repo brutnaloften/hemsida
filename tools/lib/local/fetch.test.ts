@@ -151,9 +151,67 @@ describe('robots.txt', () => {
       ['a.example.se', 'allowed'],
       ['b.example.se', 'allowed'],
     ]);
-    await stopOf(session(server).place(both).get(DOC));
+    expect((await stopOf(session(server).place(both).get(DOC))).reason).toBe('robots');
     expect(server.urls()).not.toContain('https://b.example.se/private');
-    await expect(session(server).place(config()).get(DOC)).rejects.toThrow(PolicyError);
+    const alone = session(server).place(config());
+    expect((await stopOf(alone.get(DOC))).reason).toBe('redirect');
+    expect(alone.report().stopped?.reason).toBe('redirect');
+    await stopOf(alone.get('https://a.example.se/other'));
+    expect(server.urls()).not.toContain('https://a.example.se/other');
+  });
+
+  it.each<[string, string, Schedule | undefined]>([
+    ['a host the config marks never', 'b.example.se', 'never'],
+    ['an ask-first host in a scheduled run', 'b.example.se', 'ask-first'],
+    ['a host the config does not list', 'b.example.se', undefined],
+    ['a host on the never list', 'www.skane.se', undefined],
+  ])('does not follow its own redirect to %s', async (_, host, schedule) => {
+    const server = fakeServer({
+      [ROBOTS]: { status: 302, headers: { location: `https://${host}/robots.txt` } },
+    });
+    const place = session(server).place(
+      config('malmo', [
+        ['a.example.se', 'allowed'],
+        ...(schedule ? [[host, schedule] as [string, Schedule]] : []),
+      ]),
+    );
+    expect((await stopOf(place.get(DOC))).reason).toBe('redirect');
+    expect(server.urls()).toEqual([ROBOTS]);
+  });
+
+  it('follows its redirect for a place that lists the host, and only for that one', async () => {
+    const server = fakeServer({
+      [ROBOTS]: { status: 301, headers: { location: 'https://b.example.se/robots.txt' } },
+      'https://b.example.se/robots.txt': { body: 'User-agent: *\nDisallow: /admin\n' },
+      [DOC]: { body: 'ok' },
+    });
+    const run = session(server);
+    const both: [string, Schedule][] = [
+      ['a.example.se', 'allowed'],
+      ['b.example.se', 'allowed'],
+    ];
+    await run.place(config('malmo', both)).get(DOC);
+    expect((await stopOf(run.place(config('lund')).get(DOC))).reason).toBe('redirect');
+    expect((await stopOf(run.place(config('ystad', both)).get(`${DOC}/../admin`))).reason).toBe(
+      'robots',
+    );
+    expect(server.urls()).toEqual([ROBOTS, 'https://b.example.se/robots.txt', DOC]);
+  });
+
+  it('follows its redirect on the same host without a config entry for it', async () => {
+    const server = fakeServer({
+      [ROBOTS]: { status: 301, headers: { location: '/robots.txt/' } },
+    });
+    expect(await session(server).robots('https://a.example.se')).toMatchObject({
+      outcome: 'none',
+      status: 404,
+    });
+  });
+
+  it('stops the place on a Crawl-delay too long to wait for', async () => {
+    const server = fakeServer({ [ROBOTS]: { body: 'User-agent: *\nCrawl-delay: 3000000\n' } });
+    expect((await stopOf(session(server).place(config()).get(DOC))).reason).toBe('crawl-delay');
+    expect(server.urls()).toEqual([ROBOTS]);
   });
 });
 
@@ -257,7 +315,7 @@ describe('schedule and never list', () => {
     const server = fakeServer({
       [DOC]: { status: 301, headers: { location: 'https://www.skane.se/doc' } },
     });
-    await expect(session(server).place(config()).get(DOC)).rejects.toThrow(/never fetched/);
+    expect((await stopOf(session(server).place(config()).get(DOC))).reason).toBe('redirect');
     expect(server.urls()).toEqual([ROBOTS, DOC]);
   });
 

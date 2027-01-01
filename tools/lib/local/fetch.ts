@@ -2,8 +2,8 @@
  * The only way the local ingest talks to a council's servers (docs/local-ingest.md, "Fetching").
  * Every request, redirect hops included, passes the never list, the place's config, the schedule
  * for the run's mode and the host's robots.txt, and hosts get at most one request per second (or
- * their Crawl-delay). A refusal, a challenge, a login or a disallow stops the place; nothing is
- * retried and nothing is routed around.
+ * their Crawl-delay). A refusal, a challenge, a login, a disallow or a redirect to where the rules
+ * forbid stops the place; nothing is retried and nothing is routed around.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -21,6 +21,8 @@ const TIMEOUT_MS = 60_000;
 const MAX_BYTES = 100 * 1024 * 1024;
 const MAX_ROBOTS_BYTES = 500 * 1024;
 const MAX_REDIRECTS = 5;
+/** A site asking for more than this between requests stops the place instead of stalling the run. */
+const MAX_CRAWL_DELAY_S = 120;
 
 /** Statuses that mean the server does not want this client. */
 const REFUSALS = new Set([401, 403, 407, 429, 451]);
@@ -38,7 +40,15 @@ export function sniffKind(bytes: Uint8Array): ContentKind {
   return 'other';
 }
 
-export type StopReason = 'robots' | 'robots-unavailable' | 'status' | 'challenge' | 'login';
+export type StopReason =
+  | 'robots'
+  | 'robots-unavailable'
+  | 'crawl-delay'
+  | 'status'
+  | 'challenge'
+  | 'login'
+  /** To a host or URL the never list, the place's config or the mode forbids. */
+  | 'redirect';
 
 /** The place is stopped for the rest of the run. Report it; do not work around it. */
 export class PlaceStopped extends Error {
@@ -106,7 +116,7 @@ export interface PlaceFetcher {
   report(): PlaceReport;
 }
 
-/** What a robots.txt request gave, shared by the places on the same origin. */
+/** What an origin's robots.txt gave. */
 export interface RobotsResult {
   url: string;
   /** Absent when no response came. */
@@ -207,7 +217,8 @@ export function createFetchSession(options: FetchSessionOptions) {
   const delays = new Map<string, number>();
   /** Hosts that sent a 429 or a challenge: no place asks them again in this run. */
   const blocked = new Map<string, { reason: StopReason; status: number }>();
-  const robotsByOrigin = new Map<string, Promise<RobotsResult>>();
+  /** robots.txt responses by URL, so that each is requested once per session. */
+  const robotsResponses = new Map<string, Promise<RawResponse>>();
 
   async function readBody(response: Response, limit: number, url: string): Promise<Uint8Array> {
     const chunks: Uint8Array[] = [];
@@ -264,19 +275,28 @@ export function createFetchSession(options: FetchSessionOptions) {
     if (reason) throw new PolicyError(`never fetched (${reason}): ${url.href}`);
   }
 
-  async function fetchRobots(origin: string, count: () => void): Promise<RobotsResult> {
+  async function walkRobots(
+    origin: string,
+    permit: (url: URL) => void,
+    count: () => void,
+  ): Promise<RobotsResult> {
     let url = new URL('/robots.txt', origin);
     const result = (
       outcome: RobotsResult['outcome'],
       extra: Partial<RobotsResult> = {},
     ): RobotsResult => ({ url: url.href, outcome, rules: NO_RULES, ...extra });
+    permit(url);
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      assertNotNever(url);
       const held = blocked.get(url.hostname);
       if (held) return result('stop', { status: held.status, stop: held.reason });
+      let response = robotsResponses.get(url.href);
+      if (!response) {
+        response = request(url, {}, MAX_ROBOTS_BYTES, count);
+        robotsResponses.set(url.href, response);
+      }
       let res: RawResponse;
       try {
-        res = await request(url, {}, MAX_ROBOTS_BYTES, count);
+        res = await response;
       } catch (err) {
         if (!(err instanceof FetchFailed)) throw err;
         return result('stop', { stop: 'robots-unavailable', error: err.message });
@@ -291,6 +311,12 @@ export function createFetchSession(options: FetchSessionOptions) {
         const to = new URL(location, url);
         if (isLoginRedirect(to)) return result('stop', { status, stop: 'login' });
         url = to;
+        try {
+          permit(to);
+        } catch (err) {
+          if (!(err instanceof PolicyError)) throw err;
+          return result('stop', { status, stop: 'redirect', error: err.message });
+        }
         continue;
       }
       if (REFUSALS.has(status)) {
@@ -300,6 +326,9 @@ export function createFetchSession(options: FetchSessionOptions) {
       if (status === 404 || status === 410) return result('none', { status });
       if (status !== 200) return result('stop', { status, stop: 'robots-unavailable' });
       const rules = parseRobots(new TextDecoder().decode(res.bytes), PRODUCT_TOKEN);
+      if ((rules.crawlDelay ?? 0) > MAX_CRAWL_DELAY_S) {
+        return result('stop', { status, stop: 'crawl-delay', rules });
+      }
       return result(rules.rules.length > 0 || rules.crawlDelay ? 'rules' : 'none', {
         status,
         rules,
@@ -308,17 +337,25 @@ export function createFetchSession(options: FetchSessionOptions) {
     return result('stop', { stop: 'robots-unavailable', error: 'too many redirects' });
   }
 
-  /** robots.txt of an origin, requested once per session. */
-  function robots(origin: string, count: () => void = () => {}): Promise<RobotsResult> {
-    let found = robotsByOrigin.get(origin);
-    if (!found) {
-      found = fetchRobots(origin, count).then((r) => {
-        const host = new URL(origin).hostname;
-        delays.set(host, Math.max(delays.get(host) ?? 0, r.rules.crawlDelay ?? 0));
-        return r;
-      });
-      robotsByOrigin.set(origin, found);
-    }
+  /**
+   * robots.txt of an origin. A redirect is followed only where `permit` allows, which is the same
+   * host name unless the caller says otherwise; `permit` throws a PolicyError to forbid a URL.
+   */
+  async function robots(
+    origin: string,
+    permit: (url: URL) => void = (url) => {
+      assertNotNever(url);
+      if (url.hostname !== new URL(origin).hostname) {
+        throw new PolicyError(`robots.txt of ${origin} redirects to ${url.host}`);
+      }
+    },
+    count: () => void = () => {},
+  ): Promise<RobotsResult> {
+    const found = await walkRobots(origin, permit, count);
+    // A delay over the cap stops the place, so it is never waited for.
+    const host = new URL(origin).hostname;
+    const delay = found.outcome === 'stop' ? 0 : (found.rules.crawlDelay ?? 0);
+    delays.set(host, Math.max(delays.get(host) ?? 0, delay));
     return found;
   }
 
@@ -348,9 +385,14 @@ export function createFetchSession(options: FetchSessionOptions) {
       }
     }
 
-    async function checkRobots(url: URL) {
-      const found = await robots(url.origin, count);
+    async function readRobots(origin: string) {
+      const found = await robots(origin, checkPolicy, count);
       if (found.outcome === 'stop') stop(found.stop!, found.url, found.status);
+      return found;
+    }
+
+    async function checkRobots(url: URL) {
+      const found = await readRobots(url.origin);
       if (!isAllowed(found.rules, url)) stop('robots', url.href);
     }
 
@@ -364,8 +406,7 @@ export function createFetchSession(options: FetchSessionOptions) {
           const protocol =
             config.start.map((s) => new URL(s)).find((s) => s.host === host.host)?.protocol ??
             'https:';
-          const found = await robots(`${protocol}//${host.host}`, count);
-          if (found.outcome === 'stop') stop(found.stop!, found.url, found.status);
+          await readRobots(`${protocol}//${host.host}`);
         }
       })();
       return prepared;
@@ -417,8 +458,15 @@ export function createFetchSession(options: FetchSessionOptions) {
       if (stopped) throw stopped;
 
       let url = first;
+      let redirectStatus: number | undefined;
       for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-        checkPolicy(url);
+        try {
+          checkPolicy(url);
+        } catch (err) {
+          // The first URL passed above, so this is a redirect: the site moved, stop asking it.
+          if (err instanceof PolicyError) stop('redirect', url.href, redirectStatus);
+          throw err;
+        }
         await checkRobots(url);
         if (hop === 0 && getOptions.immutable && cached) {
           return document(cached.meta, cached.bytes, false, true);
@@ -448,6 +496,7 @@ export function createFetchSession(options: FetchSessionOptions) {
           to.hash = '';
           if (isLoginRedirect(to)) stop('login', to.href, status);
           url = to;
+          redirectStatus = status;
           continue;
         }
         if (REFUSALS.has(status) || (status === 503 && res.headers.has('retry-after'))) {
