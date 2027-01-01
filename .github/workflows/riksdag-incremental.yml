@@ -289,8 +289,8 @@ jobs:
       # step runs. Skipped on a dry run (`!inputs.dry_run`): a dry-run pipeline step still exits 0, but
       # must never cause a real network call or a real published Release — see the dry-run contract
       # near the top of this file. `continue-on-error: true` plus the explicit swallow below mean this
-      # auxiliary step can never fail the `run` job (and so can never block the `review` job, which only
-      # runs when `run` succeeds); only the two specific, expected no-op messages are swallowed, any
+      # auxiliary step can never turn the `run` job red (the `review` job needs only a PR number, so it
+      # runs either way); only the two specific, expected no-op messages are swallowed, any
       # other failure (gh auth, network, a corrupt remote manifest) still shows as a visible,
       # non-blocking step failure.
       - name: Publish score-cache delta
