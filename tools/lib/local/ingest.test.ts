@@ -156,7 +156,7 @@ describe('the local ingest', () => {
     site['/committees/kf/mote-2026-11-04/protocol/protokoll'] = pdf('§ 1 approved');
     site['/committees/kf/mote-2026-11-25/protocol/protokoll'] = pdf('§ 3 approved Zz');
     const result = await run();
-    expect(result.leftOut).toContain('party');
+    expect(result.leftOut).toBe('a meeting names a party the place record does not have: Zz');
     expect(result).toMatchObject({ written: [], bytesWritten: 0, failures: [] });
     expect(result.warnings.map((w) => w.code)).toContain('unknown_party');
     // The good meeting is held back with the bad one.

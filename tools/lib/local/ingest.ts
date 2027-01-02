@@ -154,6 +154,8 @@ export async function ingestPlace(
   const listed = new Set<string>();
   /** Written when the whole place has been read, so that a bad meeting can hold back all of it. */
   const pending: { path: string; code: string }[] = [];
+  /** Party codes in the meetings that the place record lacks. */
+  const unknownCodes = new Set<string>();
 
   const get = async (url: string) => {
     const doc = await fetcher.get(url);
@@ -306,7 +308,9 @@ export async function ingestPlace(
         result.warnings.push({ meeting: ref.url, document: id, code: 'document_replaced' });
       }
     }
-    if (unknownMeetingParties(data, record).length > 0) {
+    const unknown = unknownMeetingParties(data, record);
+    if (unknown.length > 0) {
+      for (const code of unknown) unknownCodes.add(code);
       result.warnings.push({ meeting: ref.url, code: 'unknown_party' });
     }
 
@@ -362,8 +366,9 @@ export async function ingestPlace(
   }
 
   // A party the place record lacks fails src/data/local.test.ts, and with it a whole CI run.
-  if (result.warnings.some((w) => w.code === 'unknown_party')) {
-    result.leftOut = 'a meeting names a party the place record does not have';
+  if (unknownCodes.size > 0) {
+    const codes = [...unknownCodes].sort().join(', ');
+    result.leftOut = `a meeting names a party the place record does not have: ${codes}`;
     result.written = [];
     result.bytesWritten = 0;
   } else if (!dryRun) {
