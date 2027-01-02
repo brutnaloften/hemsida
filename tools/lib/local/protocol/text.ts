@@ -379,9 +379,11 @@ export const votingSections = (parts: readonly Section[]): Section[] =>
   parts.filter((p) => VOTING.includes(p.heading));
 
 /**
- * Swedish sentences of a text. "m.fl." and "m.m." do not end one, and neither does a case number.
+ * Swedish sentences of a text. "m.fl.", "m.m." and "inkl." do not end one, and neither does a case number.
  */
 export const sentences = (text: string): string[] =>
   squash(text)
-    .split(/(?<=[\p{L}\d)”"]\.)(?<!m\.fl\.)(?<!m\.m\.)(?<!godkänd\.) (?=[\p{Lu}(]|\d+ ledamöter)/u)
+    .split(
+      /(?<=[\p{L}\d)”"]\.)(?<!m\.fl\.)(?<!m\.m\.)(?<!godkänd\.)(?<!inkl\.) (?=[\p{Lu}(]|\d+ ledamöter)/u,
+    )
     .filter(Boolean);

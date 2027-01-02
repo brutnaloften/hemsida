@@ -69,7 +69,7 @@ const renameHeadings = (page: string, profile: MinutesProfile) =>
 /** The lines without the decision's lead-in and the dashes that mark the points under it. */
 function withoutDecisionLead(
   lines: readonly string[],
-  { decisionLead: lead, bulletPoints }: MinutesProfile,
+  { decisionLead: lead, bulletPoints, attPoints }: MinutesProfile,
 ): string[] {
   if (!lead) return [...lines];
   const mark = bulletPoints ? /^\s*[-–•]\s+/u : /^\s*[-–]\s+/u;
@@ -84,6 +84,8 @@ function withoutDecisionLead(
     if (inside && isHeading(line)) inside = false;
     const text = squash(line);
     if (!inside || !text) return [line];
+    // Numbered, so that each point is read on its own (classify.ts, `decisionSentences`).
+    if (attPoints && /^\s*att\s{2,}/u.test(line)) return [line.replace(/^\s*att\s+/u, '1. att ')];
     const point = open ? line.replace(mark, '') : line;
     open = /\.$/.test(text);
     return [point];

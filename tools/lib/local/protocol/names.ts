@@ -16,6 +16,12 @@ const PARTY_MARK = partyMarks().source;
 const NOT_A_SURNAME =
   /^(Region|Regionen|Kommun|Kommunen|Kommunfullmäktige|Regionfullmäktige|Stad|Staden|Län|Länet|Ledamot|Ersättare)$/;
 
+/**
+ * Abbreviations of job titles that look like a party mark, as in "… Officer (CCO)". The words before
+ * one are not a name next to a party, and it is not a party in a title.
+ */
+const NOT_A_PARTY = new Set(['CCO']);
+
 export interface KnownNames {
   /** "Anna Andersson". */
   full: Set<string>;
@@ -29,6 +35,7 @@ export function namesIn(text: string): KnownNames {
   const last = new Set<string>();
   const pattern = new RegExp(String.raw`(${NAME})\s*${PARTY_MARK}`, 'gu');
   for (const match of squash(text).matchAll(pattern)) {
+    if (NOT_A_PARTY.has(match[2]!)) continue;
     const words = match[1]!.split(' ');
     const surname = words.at(-1)!;
     if (NOT_A_SURNAME.test(surname)) continue;
@@ -90,7 +97,7 @@ const PROPERTIES = new RegExp(
 
 /** The party marks of a title; "(OPF)" and other listed abbreviations are not parties. */
 const titleMarks = (text: string) =>
-  [...text.matchAll(partyMarks())].filter((m) => !ALLOWED.has(m[1]!));
+  [...text.matchAll(partyMarks())].filter((m) => !ALLOWED.has(m[1]!) && !NOT_A_PARTY.has(m[1]!));
 
 const MOVER = String.raw`(?:${NAME})\s*${PARTY_MARK}`;
 /** "bifallen motion av A (M) och B (S) om X", anywhere in a title: the movers go. */
@@ -132,7 +139,7 @@ function cutMover(title: string): string {
 }
 
 const MOTION_SUBJECT = new RegExp(
-  String.raw`^(?:Svar på |(?:(?:[Bb]ordlagd|[Åå]terremitterad) )+)?[Mm]otion ?${CONNECTOR} `,
+  String.raw`^(?:Svar på |Besvarande av |(?:(?:[Bb]ordlagd|[Åå]terremitterad) )+)?[Mm]otion ?${CONNECTOR} `,
   'u',
 );
 
@@ -142,7 +149,11 @@ function explained(word: string, names: KnownNames, profile: MinutesProfile): bo
   if (names.last.has(word) || names.last.has(bare)) return false;
   if (isPartyName(word, profile)) return true;
   return [word, bare].some(
-    (w) => ALLOWED.has(w) || profile.titleWords.includes(w) || profile.titleNames.includes(w),
+    (w) =>
+      ALLOWED.has(w) ||
+      NOT_A_PARTY.has(w) ||
+      profile.titleWords.includes(w) ||
+      profile.titleNames.includes(w),
   );
 }
 
@@ -227,7 +238,8 @@ export function safeTitle(
 
 /**
  * What a yes or a no stood for, or null. Strict: after "Name (P)" has become the party, the only
- * capitalised words allowed are parties, so no other name can pass.
+ * capitalised words allowed are parties and the place's `meaningNames`, each only as the whole
+ * phrase, so no other name can pass.
  */
 export function safeMeaning(raw: string, profile: MinutesProfile): string | null {
   const text = squash(raw)
@@ -238,6 +250,11 @@ export function safeMeaning(raw: string, profile: MinutesProfile): string | null
     .replace(/[.,;:]+$/, '');
   if (!text || text.includes('\u0000') || text.length > 200) return null;
   // Any word with a capital anywhere: "el-Hajs" counts.
-  const capitalised = (text.match(/[\p{L}-]+/gu) ?? []).filter((w) => /\p{Lu}/u.test(w));
+  const rest = (profile.meaningNames ?? []).reduce(
+    (left, name) =>
+      left.replace(new RegExp(`(?<![\\p{L}-])${escapeRegExp(name)}(?![\\p{L}-])`, 'gu'), ' '),
+    text,
+  );
+  const capitalised = (rest.match(/[\p{L}-]+/gu) ?? []).filter((w) => /\p{Lu}/u.test(w));
   return capitalised.every((word) => isPartyName(word, profile)) ? text : null;
 }

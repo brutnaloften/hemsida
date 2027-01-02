@@ -16,7 +16,9 @@
  *   spelled out, closed by "Resultat 34 31"; the item cites the appendix's number.
  */
 import {
+  HALLAND_SHAPES,
   KALMAR_SHAPES,
+  OREBRO_LAN_SHAPES,
   JONKOPING_SHAPES,
   OREBRO_SHAPES,
   STOCKHOLM_SHAPES,
@@ -36,6 +38,11 @@ export interface MinutesProfile {
    * the dashes that mark its points.
    */
   decisionLead?: RegExp;
+  /**
+   * The points under the lead-in are each opened by "att" and a wide space, with no number or dash
+   * to tell them apart.
+   */
+  attPoints?: boolean;
   /** The points under the lead-in may be marked with bullets, not only dashes. */
   bulletPoints?: boolean;
   /** Sentence shapes of this place alone (shapes.ts). */
@@ -56,6 +63,10 @@ export interface MinutesProfile {
    * clears URLs). A word, or a whole name of several words where one of them could be a person's.
    */
   titleNames: readonly string[];
+  /**
+   * Whole phrases with capitals that are no person's name and that the wording of a vote may keep.
+   */
+  meaningNames?: readonly string[];
   /**
    * The title is every line up to the case number, a heading or a blank, however short the lines:
    * without it a short line that does not end mid-phrase ends the title.
@@ -367,9 +378,49 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     ],
   },
   'region/halland': {
-    diarienummer: /\bRS\d{6}\b/,
+    // On a line of its own; one in running text is another matter's.
+    diarienummer: /(?<=^[^\S\n]*)RS\d{6}(?=[^\S\n]*$)/mu,
     voteLists: ['columns'],
-    titleWords: ['Halland', 'Vårdval'],
+    headings: { 'Regionfullmäktiges handläggning av ärendet': 'Beslutsgång' },
+    titleUntilBreak: true,
+    shapes: HALLAND_SHAPES,
+    titleWords: ['Halland', 'Hallands', 'Vårdval', 'Region'],
+    titleNames: [
+      ...['Information', 'Nominering', 'Nutritionsöverenskommelsens', 'Presentation'],
+      'Regionpensionärsrådets',
+      ...['Uppföljande', 'Viltförvaltningsdelegationen'],
+      'Stiftelsen Hallands Länsmuseer',
+      'Teater Halland AB',
+      'Omvärlds- och framtidsanalys',
+    ],
+    meaningNames: ['Vårdval Specialiserad öppenvård Halland'],
+  },
+  'region/orebro-lan': {
+    diarienummer: /(?<=Diarienummer:\s{0,3})\d{2}RS\d+\b/u,
+    voteLists: [],
+    headings: { 'Skickas till': 'Expedieras till', 'Fortsättning yrkanden': 'Yrkanden' },
+    decisionLead: /^\s*Regionfullmäktige beslutar\s*$/u,
+    attPoints: true,
+    titleUntilBreak: true,
+    titleStop:
+      /^(?:Regionfullmäktiges (?:ordförande|ålderspresident)|Ordföranden (?:meddelar|avslutade)|Region Örebro län har beslutat|Företas upprop)(?!\p{L})/u,
+    reservationSection: true,
+    shapes: OREBRO_LAN_SHAPES,
+    parties: { ÖrP: 'ÖrP', Örp: 'ÖrP' },
+    titleWords: ['Örebro', 'Region'],
+    titleNames: [
+      'Chief Compliance Officer',
+      ...[
+        'Aktuell',
+        'Allmän',
+        'Besvarande',
+        'Protokollsjustering',
+        'Resurser',
+        'Sammanträdets',
+        'Skrivelser',
+      ],
+      ...['Fellingsbro', 'Tobiasregistret', 'Upprop', 'Utdelning', 'Årsredovisningar'],
+    ],
   },
 };
 

@@ -507,6 +507,49 @@ Traps: `/api/v2.0/meetings/<id>/download/Protocol` packs the minutes with every 
 up to about 200 MB at Västmanland) and is never used; some links are relative `/welcome-sv/` ones; Stockholm
 redirects a date without a meeting to `/404`, so meeting URLs are only taken from the list.
 
+### Region Halland and Region Örebro län (hemsida-iemu.16, 2027-01-02)
+
+Every meeting from 2026-10-15 with minutes: 3 and 2 meetings, 64 and 40 items. Neither place's host
+challenged a request, and no minutes came as a ZIP. The shapes were written from these same minutes. Hand
+check by the model that wrote the profiles, not a person; the counts of Halland's vote table were also made
+by a separate script over the layout text.
+
+| Check                                            | Halland                           | Örebro län           |
+| ------------------------------------------------ | --------------------------------- | -------------------- |
+| Paragraphs                                       | all accounted for                 | all accounted for    |
+| Recorded votes                                   | 2: one per party, one totals only | none recorded        |
+| Reserving parties                                | 6 of 6, none wrong                | 35 of 35, none wrong |
+| `not_stated` among decisions and motion answers  | 0 of 16                           | 1 of 10 (10 %)       |
+| Decision titles cut with "…"                     | 0                                 | 0                    |
+| Generic titles ("Ärende", "Motion" and the like) | 4 of 64                           | 7 of 40              |
+
+Halland's § 137 (2026-11-18) keeps totals only because the minutes contradict themselves: 45-26 in the text,
+46-25 in the appendix. Örebro län's one unread decision prints the board's proposal where the decision
+should be.
+
+No generic title here replaces a printed title that was free of names. Halland: three are "Anmälan av
+motioner" as printed, and one election item prints a name. Örebro län: one is the printed "Valärenden", and
+six motions filed or interpellations and questions answered print names, so their subjects are lost too.
+
+**Neither place is `handChecked`.** On three older minutes each, from the previous council and not used for
+the shapes, decisions and motion answers are mostly unread, so the weekly run does not take the places
+(hemsida-iemu.58). All paragraphs of the six are read.
+
+| Older minutes                                 | `not_stated`                                            |
+| --------------------------------------------- | ------------------------------------------------------- |
+| Halland 2025-04-23, 2025-12-03, 2026-06-17    | 38 of 48 (79 %): 21 of 21, 12 of 12, 5 of 15            |
+| Örebro län 2025-12-12, 2026-04-08, 2026-06-15 | 33 of 38 (87 %); 29 of 38 after two of the shapes above |
+
+Örebro län prints vote totals only, never per party, and no vote of its older minutes is read
+(`vote_figures_not_read`).
+
+| Place      | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ---------- | -------------- | -------------------------------- | --------------------- |
+| Halland    | 9              | 7.9                              | about 9               |
+| Örebro län | 6              | 14.2                             | about 6               |
+
+No model is used.
+
 ## Link lists
 
 `tools/lib/local/adapters/link-list.ts`, adapter `linklist`: plain HTML pages that link the minutes as PDFs. One
