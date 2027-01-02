@@ -13,9 +13,12 @@
  * - `numbered`: a list per vote headed "Voteringslista 2, bilaga 3", with "Ja - 67" figures and
  *   "Name (P) Ja" rows; the item cites the list's number;
  * - `attached`: a "Protokollsbilaga 58" per vote, a table of two members a row with the answer
- *   spelled out, closed by "Resultat 34 31"; the item cites the appendix's number.
+ *   spelled out, closed by "Resultat 34 31"; the item cites the appendix's number;
+ * - `summed`: a table per vote headed "Voteringslista nr. 2" at the end of its item, an X per member
+ *   and "SUMMA:" with the figures (needs the grid layout).
  */
 import {
+  GAVLEBORG_SHAPES,
   HALLAND_SHAPES,
   KALMAR_SHAPES,
   OREBRO_LAN_SHAPES,
@@ -25,7 +28,14 @@ import {
   type PlaceShapes,
 } from './shapes.ts';
 
-export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets' | 'numbered' | 'attached';
+export type VoteListFormat =
+  | 'named'
+  | 'columns'
+  | 'grouped'
+  | 'sheets'
+  | 'numbered'
+  | 'attached'
+  | 'summed';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -83,6 +93,11 @@ export interface MinutesProfile {
   furnitureOnly?: boolean;
   /** Lists of documents wrap a "§ 117" onto a line of its own, which is no paragraph heading. */
   wrappedReferences?: boolean;
+  /**
+   * The case number is printed in the title, in parentheses: it does not end the title (`titleTail`
+   * takes it off), and only one in the title is stored.
+   */
+  caseNumberInTitle?: boolean;
   /** A line that ends the title of an item without a case number. */
   titleStop?: RegExp;
   /**
@@ -394,6 +409,48 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Omvärlds- och framtidsanalys',
     ],
     meaningNames: ['Vårdval Specialiserad öppenvård Halland'],
+  },
+  'region/gavleborg': {
+    diarienummer: /\bRS \d{4}\/\d+\b/u,
+    caseNumberInTitle: true,
+    titleTail: / ?\(RS \d{4}\/\d+\)$/u,
+    voteLists: ['summed'],
+    // A party alone after these words, which would otherwise make the whole title generic.
+    lineMarks: [
+      /(?<=Anmälan av (?:gruppledare|motion för fortsatt beredning)) \((?:S|M|SD|V|C|KD|L|MP|SVG)\)/u,
+    ],
+    furnitureOnly: true,
+    pageFurniture:
+      /^\s*(?:(?:\d{1,3} \(\d{1,3}\))?\s*Protokoll|Sammanträdesdatum|Regionfullmäktige\s+\d{4}-\d\d-\d\d|Justerande sign\s+Utdragsbestyrkande|\d{1,3} \(\d{1,3}\))\s*$/u,
+    titleUntilBreak: true,
+    shapes: GAVLEBORG_SHAPES,
+    parties: { SVG: 'SJPG', 'Sjukvårdspartiet Gävleborg': 'SJPG' },
+    titleWords: ['Gävleborg', 'Gävleborgs', 'Gävle', 'Region'],
+    titleNames: [
+      ...['AB', 'Allmän', 'Avgiftshandbok', 'Behovet', 'Bobygden', 'Bollnäs', 'BUP'],
+      ...['Byggnadsinvestering', 'Det', 'Etablera', 'Falun', 'Flickors', 'Folkteatern', 'För'],
+      ...['Företagshälsovårdsnämnden', 'Förstärkt', 'Ge', 'Generalplan', 'Hudiksvall'],
+      ...['Hudiksvalls', 'Inrätta', 'Jämlikhetsmotion', 'KOL', 'Låneram', 'Lära', 'ME', 'CFS'],
+      ...['Mobila', 'Nordanstig', 'Personalpolitisk', 'Plexus', 'Polisförberedande'],
+      ...['Professionella', 'Sandviken', 'Skattesats', 'Snabbspår', 'Stockholm', 'Stärk'],
+      ...['Sjukhus', 'Söderhamns', 'TalTjänst', 'TBE', 'Tillgänglighet', 'Uppgradering'],
+      ...['Utveckla', 'Utveckling', 'Västerbergs', 'Välkommen', 'Vad', 'Hur', 'Årsredovisning'],
+      ...[
+        'Öppna',
+        'Övervikt',
+        'Öka',
+        'Yttrandefrihet',
+        'Ökad',
+        'Angående',
+        'Om',
+        'Samordningsförbund',
+      ],
+      ...['Stärkta', 'Föräldraskapsstöd', 'Instifta', 'Främja', 'En', 'Förbättrad'],
+      'Din Hälsocentral',
+      'Stiftelsen Folkteatern',
+      'Folktandvården',
+      'Närsjukhus',
+    ],
   },
   'region/orebro-lan': {
     diarienummer: /(?<=Diarienummer:\s{0,3})\d{2}RS\d+\b/u,

@@ -159,6 +159,65 @@ export function resultLists(lines: readonly string[], format: 'named' | 'columns
   return lists;
 }
 
+const SUMMED_HEADING = /Voteringslista nr\. (\d+)\s*$/u;
+const SUMMED_COLUMNS = /^\s*Ledamöter\s+Parti(?!\p{L}).*\sJa\s+Nej\s+Avst\s+Frånv\s+Kvitt/u;
+const SUMMED_RESULT = /^\s*SUMMA:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$/u;
+
+/**
+ * A party mark that a narrow column wrapped around its member's line ("(SV", the name and the X,
+ * "G)"), put on the line after it.
+ */
+function joinWrappedMarks(lines: readonly string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const start = /^\s*\((\p{Lu}{1,3})\s*$/u.exec(lines[i]!)?.[1];
+    const end = /^\s*(\p{Lu}{1,3})\)\s*$/u.exec(lines[i + 2] ?? '')?.[1];
+    if (start && end) {
+      out.push(lines[i + 1]!, `(${start}${end})`);
+      i += 2;
+    } else out.push(lines[i]!);
+  }
+  return out;
+}
+
+/**
+ * Lists headed "Voteringslista nr. 2": a table with an X per member, its header repeated on each
+ * page after the "Transport:" sums, and "SUMMA:" with yes, no, abstain, absent and paired. Read from
+ * the grid layout. A list with paired members, who have no column in the stored figures, keeps
+ * totals only; a table without its sums is no list.
+ */
+export function summedLists(lines: readonly string[]): (VoteList & { number: string })[] {
+  const lists: (VoteList & { number: string })[] = [];
+  let open: { number: string; line: number; lines: string[] } | undefined;
+  lines.forEach((line, i) => {
+    const heading = SUMMED_HEADING.exec(line);
+    if (heading) {
+      open = { number: heading[1]!, line: i, lines: [] };
+      return;
+    }
+    if (!open) return;
+    const result = SUMMED_RESULT.exec(line);
+    if (!result) {
+      // The column reader knows the header by "Ledamot".
+      open.lines.push(SUMMED_COLUMNS.test(line) ? line.replace('Ledamöter', 'Ledamot  ') : line);
+      return;
+    }
+    const [yes, no, abstain, absent, paired] = result.slice(1).map(Number);
+    const table = columnRows(
+      joinWrappedMarks(open.lines).filter((l) => !/^\s*Transport:/u.test(l)),
+    );
+    lists.push({
+      number: open.number,
+      line: open.line,
+      ...table,
+      stated: [yes!, no!, abstain!, absent!],
+      ...(paired ? { unclear: true } : {}),
+    });
+    open = undefined;
+  });
+  return lists;
+}
+
 const GROUP =
   /^\s*(?:(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))|(Ja|Nej)-röst(?:er)? avger:|(Avstår) gör:)\s*$/i;
 /** Stockholm's appendix names the agenda item and the vote. */
@@ -392,7 +451,12 @@ function wordingBefore(said: readonly string[], at: number, profile: MinutesProf
   const place = profile.shapes ?? NO_PLACE_SHAPES;
   let i = at - 1;
   while (i >= 0 && matches(BEFORE_FIGURES, said[i]!)) i--;
-  const both = i >= 0 ? WORDING_BOTH.map((shape) => shape.exec(said[i]!)).find(Boolean) : undefined;
+  const both =
+    i >= 0
+      ? [...WORDING_BOTH, ...(place.wordingBoth ?? [])]
+          .map((shape) => shape.exec(said[i]!))
+          .find(Boolean)
+      : undefined;
   const first = (shapes: readonly RegExp[], s: string) =>
     shapes.map((shape) => shape.exec(s)).find(Boolean) ?? null;
   const no = i >= 0 ? first([WORDING_NO, ...(place.wordingNo ?? [])], said[i]!) : null;
@@ -427,21 +491,29 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     const next = said[i + 1] ?? '';
     const abstained = ABSTAINED.exec(next);
     const both = ABSTAINED_ABSENT.exec(next);
+    // A sentence that words the vote and gives its figures names them.
+    const { yes, no, for: ayes, against: noes } = m.groups ?? {};
+    const third = ayes === undefined ? m[3] : undefined;
     const totals: Figures = [
-      Number(m[1]),
-      Number(m[2]),
+      Number(ayes ?? m[1]),
+      Number(noes ?? m[2]),
       // Some places give the abstentions in the sentence of the figures.
-      m[3] ? Number(m[3]) : abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
+      third ? Number(third) : abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
       both ? count(both[2]!) : null,
     ];
     const n = NUMBERED_FIGURES.exec(sentence)?.[1];
-    const meaning = n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile);
+    const own =
+      yes !== undefined && no !== undefined
+        ? { yes: safeMeaning(yes, profile), no: safeMeaning(no, profile) }
+        : undefined;
+    const meaning =
+      own ?? (n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile));
     const list = CITES_APPENDIX.exec(next)?.[1];
     return [
       {
         totals,
         meaning,
-        numbered: n !== undefined && meaning !== undefined,
+        numbered: own !== undefined || (n !== undefined && meaning !== undefined),
         ...(list ? { list } : {}),
       },
     ];
@@ -462,7 +534,10 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
   }
   // With several votes every one needs its own wording, and none may be left over.
   const wordings = said.filter((s) =>
-    matches([...WORDING_BOTH, WORDING_NO, ...(place.wordingNo ?? [])], s),
+    matches(
+      [...WORDING_BOTH, ...(place.wordingBoth ?? []), WORDING_NO, ...(place.wordingNo ?? [])],
+      s,
+    ),
   ).length;
   const tied =
     votes.length < 2 ||
@@ -511,6 +586,7 @@ export function itemStatements(
     matches(
       [
         ...WORDING_BOTH,
+        ...(place.wordingBoth ?? []),
         WORDING_YES,
         WORDING_NO,
         ...(place.wordingYes ?? []),

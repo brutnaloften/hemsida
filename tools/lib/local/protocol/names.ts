@@ -14,7 +14,7 @@ const PARTY_MARK = partyMarks().source;
 
 /** Words that can stand before "(P)" without being a surname. */
 const NOT_A_SURNAME =
-  /^(Region|Regionen|Kommun|Kommunen|Kommunfullmäktige|Regionfullmäktige|Stad|Staden|Län|Länet|Ledamot|Ersättare)$/;
+  /^(Region|Regionen|Kommun|Kommunen|Kommunfullmäktige|Regionfullmäktige|Stad|Staden|Län|Länet|Ledamot|Ersättare|Motion|Fråga|Interpellation|Gävleborg)$/;
 
 /**
  * Abbreviations of job titles that look like a party mark, as in "… Officer (CCO)". The words before

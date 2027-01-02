@@ -12,6 +12,8 @@ export function parseMinutesPdf(
   const pages = extractPdfPages(path, python);
   const layoutPages = profile.voteLists.includes('columns')
     ? extractPdfPages(path, python, { layout: true })
-    : undefined;
+    : profile.voteLists.includes('summed')
+      ? extractPdfPages(path, python, { grid: true })
+      : undefined;
   return parseMinutes({ pages, layoutPages }, profile);
 }
