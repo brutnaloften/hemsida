@@ -72,6 +72,19 @@ describe('netpublicator', () => {
     ]);
   });
 
+  it('takes minutes named after the council’s initials', () => {
+    const page = answer(
+      item('document', DOCUMENT, 'RF protokoll 2026-02-24 justerat'),
+      item('document', 'a1', 'Protokoll RF 2026-04-22'),
+      item('document', 'a2', 'Kallelse RF 2026-02-24'),
+    );
+    const source = `${API}?hash=${FOLDER}-cccccccccccc&isr=false`;
+    expect(netpublicator.minutes(page, source).map((d) => d.label)).toEqual([
+      'RF protokoll 2026-02-24 justerat',
+      'Protokoll RF 2026-04-22',
+    ]);
+  });
+
   it('keys a meeting on its own id, whichever folder holds it', () => {
     const at = (path: string) => `https://www.netpublicator.com/reader/r00000000#--chn-${path}`;
     expect(netpublicator.meetingKey!(at('aaaaaaaaaaaa-cccccccccccc'))).toBe(

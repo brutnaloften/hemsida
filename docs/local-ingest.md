@@ -775,8 +775,8 @@ No model is used.
 `https://docs.netpublicator.com/api/public/<account>/read?hash=<ids joined by ->`, which answers JSON. A
 place's start URL is its council's folder. Meetings are items of type `meeting`, or folders named by date,
 directly in it or in a folder named after a year of the term; archive folders are not read. The minutes are the
-documents of the meeting whose name says both "protokoll" and "fullmäktige" and is not an extract, a notice, an
-appendix or another body's.
+documents of the meeting whose name says "protokoll" and either "fullmäktige" or "RF", and is not an extract, a
+notice, an appendix or another body's.
 
 A meeting is stored with its page in the reader (`www.netpublicator.com/reader/<account>#--chn-<ids>`) and a
 document with its API URL. The path in both changes when a meeting moves to another folder, so a stored meeting
@@ -785,7 +785,7 @@ with a query or a fragment that `slugs.ts` lets through.
 
 The API is undocumented and reader pages carry `noindex, nofollow`.
 
-Of the five places, only Region Östergötland has a profile and data. Not done:
+Of the five places, only Region Östergötland has a profile and data, and none is in the weekly run. Not done:
 
 - Jönköping (`hemsida-iemu.41`) and Region Kronoberg (`hemsida-iemu.43`): the minutes' outcome sentences are not
   yet in `shapes.ts`.
@@ -812,8 +812,22 @@ pages was dropped as a page header, six titles were cut without a mark and the i
 | ------------ | -------------- | ------------------- | --------------------- |
 | Östergötland | 7              | 5.2                 | about 7               |
 
-No model is used. Its config has `handChecked`, and its hosts are `allowed` (`hemsida-iemu.28`), so the weekly
-run takes it. The other four places have no `handChecked` until their data passes.
+**Older minutes, not fitted to:** the share of `not_stated` is far over the bar (10 %), so `handChecked` is
+not set and the weekly run does not take the place (`hemsida-iemu.60`). Three meetings of the previous
+council, measured before any change to how the text is read.
+
+| Minutes    | `not_stated` among decisions and motion answers |
+| ---------- | ----------------------------------------------- |
+| 2026-02-24 | 15 of 22                                        |
+| 2026-04-22 | 17 of 24                                        |
+| 2026-06-17 | 11 of 21                                        |
+| All        | 43 of 67 (64 %)                                 |
+
+The minutes of February and April are named "RF protokoll" and "Protokoll RF", which the adapter passed over
+without a warning before this measurement. April has a corrected version beside the first one; its figures are
+the corrected one's. Many titles are cut or read as "Ärende". The paragraph numbers of each run without a gap.
+
+No model is used. Its hosts are `allowed` (`hemsida-iemu.28`).
 
 ## Reachability
 

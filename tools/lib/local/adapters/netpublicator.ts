@@ -75,8 +75,11 @@ function moreLists(body: string, listUrl: string, term: string): string[] {
     .map((i) => readUrl(origin, account, `${path}-${i.id}`));
 }
 
-/** The council's own minutes: not an extract, another body's minutes or a vote appendix. */
-const MINUTES = /^(?=.*protokoll)(?=.*fullmäktige)/i;
+/**
+ * The council's own minutes, named after it ("fullmäktige" or "RF"): not an extract, another body's
+ * minutes or a vote appendix.
+ */
+const MINUTES = /^(?=.*protokoll)(?=.*(?:fullmäktige|\bRF\b))/i;
 const NOT_THE_MINUTES = /utdrag|beredning|utskott|kallelse|bilaga|anslag/i;
 
 function minutes(body: string, sourceUrl: string): DocumentRef[] {
