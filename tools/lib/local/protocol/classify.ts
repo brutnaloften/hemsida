@@ -57,6 +57,14 @@ function titleKind(title: string): LocalItemKind {
     return 'procedural';
   }
   if (/^(bordlagda motioner)/.test(t)) return 'procedural';
+  // The formalities a meeting opens with.
+  if (
+    /^(inledning och justering|bekräftande av fullmäktiges beslutsförhet|tillkännagivande av fullmäktiges sammanträde)(?!\p{L})/u.test(
+      t,
+    )
+  ) {
+    return 'procedural';
+  }
   if (/^(anmälan av |inkomna |nyväckta |nya )(inkomna |nya )?motion/.test(t)) {
     return 'motions_filed';
   }
@@ -75,6 +83,7 @@ function titleKind(title: string): LocalItemKind {
     /(?<!\p{L})(val|valärenden?|valförslag|fyllnadsval|avsägelser?)(?!\p{L})|entlediga|^val av|rösträkning och mandatfördelning/u.test(
       t,
     ) ||
+    /^(befrielse från uppdrag|valberedningens förslag$)/u.test(t) ||
     // A replacement, also as the county administrative board reports it.
     /^(beslut från länsstyrelsen.* om )?(ny|nya) (ledamot|ledamöter|ersättare)(?!\p{L})/u.test(t)
   ) {
@@ -209,6 +218,7 @@ function sentenceOutcome(
   }
   // Adopting something says nothing about a motion.
   if (kind === 'motion_answer' || PUBLIC_PROPOSAL.test(joined(title))) return undefined;
+  if (place.standalone?.some((shape) => shape.test(joined(sentence)))) return 'approved';
   for (const shape of APPROVALS) {
     const match = shape.exec(sentence);
     if (!match) continue;

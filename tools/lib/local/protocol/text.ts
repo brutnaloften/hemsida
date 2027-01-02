@@ -74,6 +74,17 @@ export function documentLines(pages: readonly string[], keep: RegExp): string[] 
   });
 }
 
+/** A page without the header and footer lines that `furniture` matches, and the blanks among them. */
+export function stripFurniture(page: string, furniture: RegExp): string {
+  const lines = page.split('\n');
+  const outside = (line: string) => !line.trim() || furniture.test(line);
+  let from = 0;
+  let to = lines.length;
+  while (from < to && outside(lines[from]!)) from++;
+  while (to > from && outside(lines[to - 1]!)) to--;
+  return lines.slice(from, to).join('\n');
+}
+
 export interface ItemBlock {
   paragraph: string;
   /** Text after the number on the heading line, possibly empty. */
@@ -131,6 +142,18 @@ function chainFrom(found: readonly Heading[], keys: readonly string[], first: He
 }
 
 /**
+ * The paragraphs the table of contents lists, and the headings after it: the list ends where a
+ * number does not rise, which is the first item itself.
+ */
+function contentsOf(lines: readonly string[], found: readonly Heading[]) {
+  const at = lines.findIndex((l) => squash(l) === 'Innehållsförteckning');
+  const after = at < 0 ? [] : found.filter((f) => f.start > at);
+  let end = after.findIndex((f, i) => i > 0 && f.n <= after[i - 1]!.n);
+  if (end < 0) end = 0;
+  return { keys: after.slice(0, end).map((f) => f.key), body: after.slice(end) };
+}
+
+/**
  * One block per agenda item. The paragraph numbers of a meeting are consecutive, so the agenda is
  * the longest such run. A table of contents and appendices repeat numbers: the items are the chain
  * with the most headings that are followed by sections, and the last one ends where an appendix or
@@ -146,6 +169,7 @@ export function splitItems(
     gaps = false,
     decisionLead,
     reservationSection = false,
+    contents = false,
   }: {
     /** Take numbers outside the run too: minutes of paragraphs adjusted apart skip numbers. */
     gaps?: boolean;
@@ -153,6 +177,8 @@ export function splitItems(
     decisionLead?: RegExp;
     /** "Reservation" heads a section of every item here, so it begins no appendix. */
     reservationSection?: boolean;
+    /** The items are the paragraphs of the table of contents; without one there are none. */
+    contents?: boolean;
   } = {},
 ): {
   items: ItemBlock[];
@@ -185,7 +211,8 @@ export function splitItems(
   const appended = first
     ? lines.findIndex((l, at) => at > first.start && APPENDIX_ALONE.test(l))
     : -1;
-  const before = appended < 0 ? found : found.filter((f) => f.start < appended);
+  const toc = contents ? contentsOf(lines, found) : undefined;
+  const before = toc ? toc.body : appended < 0 ? found : found.filter((f) => f.start < appended);
   const numbers = [...new Set(before.map((f) => f.n))].sort((a, b) => a - b);
   let best: number[] = [];
   let run: number[] = [];
@@ -199,9 +226,11 @@ export function splitItems(
         (n) => !best.includes(n) && before.some((f) => f.n === n && f.head && f.substance && f.led),
       )
     : [];
-  const keys = [...best, ...apart]
-    .sort((a, b) => a - b)
-    .flatMap((n) => [...new Set(before.filter((f) => f.n === n).map((f) => f.key))]);
+  const keys = toc
+    ? toc.keys.filter((key) => before.some((f) => f.key === key))
+    : [...best, ...apart]
+        .sort((a, b) => a - b)
+        .flatMap((n) => [...new Set(before.filter((f) => f.n === n).map((f) => f.key))]);
   const score = (chain: Heading[]) => chain.filter((f) => f.substance).length * 1000 + chain.length;
   let chosen: Heading[] = [];
   for (const first of before.filter((f) => f.key === keys[0])) {
@@ -210,9 +239,12 @@ export function splitItems(
     if (score(chain) >= score(chosen)) chosen = chain;
   }
 
-  const leftOut = gaps
-    ? found.filter((f) => f.head && f.substance && !chosen.some((c) => c.n === f.n))
-    : [];
+  const leftOut = toc
+    ? // A decision under a number the contents do not list.
+      toc.body.filter((f) => f.led && !toc.keys.includes(f.key))
+    : gaps
+      ? found.filter((f) => f.head && f.substance && !chosen.some((c) => c.n === f.n))
+      : [];
   let appendix = false;
   const items = chosen.map((c, i) => {
     let end = chosen[i + 1]?.start ?? lines.length;
@@ -234,8 +266,8 @@ export function splitItems(
     end = Math.min(end, leftOut.find((f) => f.start > c.start)?.start ?? end);
     return { paragraph: c.key, head: c.head, start: c.start, lines: lines.slice(c.start + 1, end) };
   });
-  const missing: string[] = [];
-  for (let n = best[0] ?? 0; n <= (best.at(-1) ?? -1); n++) {
+  const missing: string[] = toc ? toc.keys.filter((key) => !chosen.some((c) => c.key === key)) : [];
+  for (let n = best[0] ?? 0; !toc && n <= (best.at(-1) ?? -1); n++) {
     if (!chosen.some((c) => c.n === n)) missing.push(String(n));
   }
   for (const { n } of leftOut) {
@@ -259,7 +291,12 @@ const NEW_LINE =
 const TITLE_LINES = 10;
 
 /** The title: the heading line and what follows, up to the case number, a heading or a blank. */
-export function itemTitle(block: ItemBlock, diarienummer: RegExp, untilBreak = false): string {
+export function itemTitle(
+  block: ItemBlock,
+  diarienummer: RegExp,
+  untilBreak = false,
+  stop?: RegExp,
+): string {
   const parts: string[] = block.head ? [block.head.trim()] : [];
   let cut = false;
   for (const line of block.lines) {
@@ -269,6 +306,7 @@ export function itemTitle(block: ItemBlock, diarienummer: RegExp, untilBreak = f
       continue;
     }
     if (isHeading(text) || diarienummer.test(text) || /^[•§]/.test(text)) break;
+    if (stop?.test(text)) break;
     if (parts.length && ((!untilBreak && !wraps(parts.at(-1)!)) || NEW_LINE.test(text))) break;
     if (parts.length === TITLE_LINES) {
       cut = true;

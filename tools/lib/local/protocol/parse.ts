@@ -14,12 +14,20 @@ import {
   itemTitle,
   sections,
   splitItems,
+  stripFurniture,
   votingSections,
   withoutVoteLists,
   type Section,
 } from './text.ts';
 import type { MinutesText, ParseResult, ParseWarning } from './types.ts';
-import { groupedLists, itemStatements, itemVotes, resultLists, type VoteList } from './votes.ts';
+import {
+  groupedLists,
+  itemStatements,
+  itemVotes,
+  resultLists,
+  sheetLists,
+  type VoteList,
+} from './votes.ts';
 
 export type { MinutesText, ParseResult, ParseWarning } from './types.ts';
 
@@ -77,7 +85,10 @@ function withoutDecisionLead(lines: readonly string[], lead: RegExp | undefined)
 }
 
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
-  const pages = text.pages.map((page) => renameHeadings(page, profile));
+  const { pageFurniture } = profile;
+  const pages = text.pages.map((page) =>
+    renameHeadings(pageFurniture ? stripFurniture(page, pageFurniture) : page, profile),
+  );
   const lines = documentLines(pages, profile.diarienummer);
   const {
     items: found,
@@ -87,12 +98,18 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     gaps: profile.paragraphGaps,
     decisionLead: profile.decisionLead,
     reservationSection: profile.reservationSection,
+    contents: profile.contentsList,
   });
   // After the split, which looks for the lead-in.
-  const blocks = found.map((b) => ({
-    ...b,
-    lines: withoutDecisionLead(b.lines, profile.decisionLead),
-  }));
+  const blocks = found.map((b) => {
+    const own = withoutDecisionLead(b.lines, profile.decisionLead);
+    const end = profile.endsAtRecipients
+      ? own.findIndex((l) => squash(l) === 'Expedieras till')
+      : -1;
+    // Whether the item says that a list of its votes is appended. The list's own label does not.
+    const listsVotes = /framgår av (?:voterings|under)bilaga/iu.test(squash(own.join('\n')));
+    return { ...b, listsVotes, lines: end < 0 ? own : own.slice(0, end) };
+  });
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,
     code: 'missing_paragraph',
@@ -108,6 +125,13 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     for (const list of groupedLists(lines)) {
       const block = blocks.filter((b) => b.start < list.line).at(-1);
       lists.push({ ...list, paragraph: list.paragraph ?? block?.paragraph });
+    }
+  }
+  if (profile.voteLists.includes('sheets')) {
+    // Printed after the item it belongs to, which says so.
+    for (const list of sheetLists(lines)) {
+      const block = blocks.filter((b) => b.start < list.line).at(-1);
+      lists.push({ ...list, paragraph: block?.listsVotes ? block.paragraph : undefined });
     }
   }
   if (profile.voteLists.includes('columns') && text.layoutPages) {
@@ -128,7 +152,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   for (const block of blocks) {
     const { paragraph } = block;
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
-    const raw = itemTitle(block, profile.diarienummer, profile.titleUntilBreak);
+    const raw = itemTitle(block, profile.diarienummer, profile.titleUntilBreak, profile.titleStop);
     if (!raw) warn('title_not_read');
     const parts = sections(block.lines);
     const kind = justFiled(parts)

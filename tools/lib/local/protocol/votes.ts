@@ -218,6 +218,58 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
   return lists;
 }
 
+const SHEET_CHAIR = /^\s*Ordförande:\s/;
+const SHEET_FIGURE = /^\s*(Ja|Nej|Avstår|Frånvarande|Totalt)(?: - [\p{L} ]{1,20}?)? (\d+)\s*$/u;
+const SHEET_GROUP = /^\s*Följande personer har röstat: (Ja|Nej|Avstår|Frånvarande)(?![\p{L}])/u;
+// The attendance table ("Namn Titel …") names members with their parties too.
+const SHEET_END =
+  /^\s*(?:§\s*\d|Ordförande:|Namn\s+Titel\s|(?:Underbilaga|Voteringsbilaga)(?![\p{L}]))/u;
+
+/**
+ * A sheet per vote: "Ordförande: …", "Starttid …", the figures and the names per answer. A sheet
+ * whose figures do not add up to its own total keeps totals only.
+ */
+export function sheetLists(lines: readonly string[]): VoteList[] {
+  const lists: VoteList[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const next = lines.slice(i + 1, i + 4).find((l) => l.trim());
+    if (!SHEET_CHAIR.test(lines[i]!) || !/^\s*Starttid\s/.test(next ?? '')) continue;
+    const start = i;
+    const figures: Record<string, number> = {};
+    const groups: Record<number, string> = {};
+    let current: Answer | undefined;
+    for (i++; i < lines.length && !SHEET_END.test(lines[i]!); i++) {
+      const group = SHEET_GROUP.exec(lines[i]!);
+      const figure = current === undefined ? SHEET_FIGURE.exec(lines[i]!) : null;
+      if (group) current = ANSWERS[group[1]!.toLowerCase()];
+      else if (figure) figures[figure[1]!] = Number(figure[2]);
+      else if (current !== undefined) groups[current] = `${groups[current] ?? ''} ${lines[i]}`;
+    }
+    // The line that ended the sheet may start the next one.
+    i--;
+    const rows = Object.entries(groups).flatMap(([answer, text]) =>
+      [...squash(text).matchAll(partyMarks())].map((m) => ({
+        party: m[1]!,
+        answer: Number(answer) as Answer,
+      })),
+    );
+    const { Ja: yes, Nej: no, Avstår: abstain, Frånvarande: absent, Totalt: total } = figures;
+    if (yes === undefined || no === undefined) {
+      lists.push({ line: start, rows, unclear: true });
+      continue;
+    }
+    const stated: Figures = [yes, no, abstain ?? null, absent ?? null];
+    const sum = yes + no + (abstain ?? 0) + (absent ?? 0);
+    lists.push({
+      line: start,
+      rows,
+      stated,
+      ...(total !== undefined && total !== sum ? { unclear: true } : {}),
+    });
+  }
+  return lists;
+}
+
 export interface Statement {
   totals: Figures;
   meaning: LocalVote['meaning'];

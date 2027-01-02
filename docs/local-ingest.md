@@ -582,6 +582,43 @@ votes ("Ja-röst lämnas av …" in earlier terms) is not written.
 Västerås uses the same CMS with server-rendered links and is not ingested yet: three of its four meetings
 have image-only minutes.
 
+## Region Stockholm
+
+`www.regionstockholm.se` keeps the minutes in a server-rendered folder tree (`?path=<ids>`): the archive
+holds a folder per year, a year one per meeting named by its date, a meeting a folder "Protokoll", and
+that links the PDFs at `docs.netpublicator.com`. The adapter (`region-stockholm`) goes down the term's
+years, follows "Nästa Sida", and takes only documents labelled as the council's minutes. Paragraphs
+adjusted at once are PDFs of their own and join the meeting's file. The agenda entries beside "Protokoll"
+name members and are neither followed nor stored.
+
+The profile (`region/stockholm`) takes the paragraphs of the table of contents and no others, removes the
+running header before a sentence is read, and reads nothing after "Skickas till" (appendices and extracts
+of other bodies) except the vote sheets of an item that says its votes are in a "voteringsbilaga". A sheet
+lists every member under their answer; the names are counted by party mark and never kept, and a sheet
+whose counts differ from its own totals is kept as totals with `vote_sum_mismatch`. Its sentence shapes
+are tried for Region Stockholm only.
+
+### Hand check (hemsida-iemu.20, 2027-01-02)
+
+The three meetings since 2026-10-15 with minutes (2026-11-03, 2026-11-17 and 2026-12-08, six PDFs, 59
+items): every item of 2026-11-17, and every recorded vote and reservation of all three, against the PDFs,
+with a second count of the vote sheets by a separate script. The figures of the 41 sheets of 2026-12-08 also
+agree with those the minutes give in running text.
+
+| Check                                              | Result                                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Paragraphs                                         | 276-334, all accounted for                                                         |
+| Recorded votes (yes, no, abstain and per party)    | 44 of 44 exact                                                                     |
+| Reserving parties                                  | 9 of 9, none wrong                                                                 |
+| `not_stated` among 19 decisions and motion answers | 1 (5 %): the budget                                                                |
+| Titles cut with "…" or generic                     | interpellations that name a person, and titles with an unknown name or parenthesis |
+
+| Place            | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ---------------- | -------------- | -------------------------------- | --------------------- |
+| Region Stockholm | 17             | 12.9                             | about 20              |
+
+No model is used.
+
 ## Reachability
 
 A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host except Malmö's two

@@ -114,7 +114,7 @@ const GENERIC: Record<LocalItemKind, string> = {
   procedural: 'Ärende',
 };
 
-const TYPES = String.raw`([Ss]var på )?([Mm]otion|[Ii]nterpellation|[Ee]nkel fråga|[Ff]råga|[Mm]edborgarförslag|[Mm]edborgarinitiativ|[Ii]nitiativärende)(en)?`;
+const TYPES = String.raw`([Ss]var på |[Bb]ordlagd )?([Mm]otion|[Ii]nterpellation|[Ee]nkel fråga|[Ff]råga|[Mm]edborgarförslag|[Mm]edborgarinitiativ|[Ii]nitiativärende)(en)?`;
 const CONNECTOR = String.raw`(om|angående|gällande|rörande|beträffande|kring|-|–|:)`;
 
 /** "Motion Anna Andersson (V) om X" and "Interpellation från A (M) till B (S) om X" lose the movers. */
