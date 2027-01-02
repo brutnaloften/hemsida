@@ -174,8 +174,9 @@ says how a member voted.
   last item ends where an appendix or a repeated number begins, so what is appended after it is not
   read as that item's (`appendix_not_read` when it mentions a reservation).
 - What differs between places is a profile (`profile.ts`): the case number's shape, the vote appendix
-  format (`named`, `columns`, `grouped`), local party names and `titleWords`. The core has no branch
-  per place.
+  format (`named`, `columns`, `grouped`), local party names, `titleWords`, the place's own headings
+  (`headings`, renamed before page headers are dropped) and whether a title runs to the case number
+  line under it (`titleRunsToCaseNumber`). The core has no branch per place.
 - Outcomes, acclamation, vote figures, the wording of yes and no, and reservations are read only
   from the sentences listed in `shapes.ts`, each matched against a whole sentence as these places
   write it. A paraphrase or an added clause is not understood: the outcome is `not_stated`, the
@@ -810,6 +811,66 @@ items (three in § 305, one in § 330) was checked against the text; the other 4
 | Region Stockholm | 17             | 12.9                             | about 20              |
 
 No model is used.
+
+## Netpublicator
+
+`tools/lib/local/adapters/netpublicator.ts`. A public reader is a tree of folders behind
+`https://docs.netpublicator.com/api/public/<account>/read?hash=<ids joined by ->`, which answers JSON. A
+place's start URL is its council's folder. Meetings are items of type `meeting`, or folders named by date,
+directly in it or in a folder named after a year of the term; archive folders are not read. The minutes are the
+documents of the meeting whose name says "protokoll" and either "fullmäktige" or "RF", and is not an extract, a
+notice, an appendix or another body's.
+
+A meeting is stored with its page in the reader (`www.netpublicator.com/reader/<account>#--chn-<ids>`) and a
+document with its API URL. The path in both changes when a meeting moves to another folder, so a stored meeting
+is recognised by its own id, the last one. These two URL shapes hold only hexadecimal ids and are the only ones
+with a query or a fragment that `slugs.ts` lets through.
+
+The API is undocumented and reader pages carry `noindex, nofollow`.
+
+Of the five places, only Region Östergötland has a profile and data, and none is in the weekly run. Not done:
+
+- Jönköping (`hemsida-iemu.41`) and Region Kronoberg (`hemsida-iemu.43`): the minutes' outcome sentences are not
+  yet in `shapes.ts`.
+- Region Dalarna (`hemsida-iemu.42`): the vote tables of the current term are a new layout (a "1" in the column of the answer).
+- Region Värmland (`hemsida-iemu.44`): the minutes lie in a "Protokoll" folder inside the meeting, which the adapter does not open,
+  one meeting has several, and each vote is a PDF of its own.
+
+### Region Östergötland (hemsida-iemu.17, 2027-01-01)
+
+Both meetings from 2026-10-15 with minutes, 45 items. Hand check of every item of 2026-11-26 and of every
+reservation in both, by the model that wrote the profile, not a person. The shapes were written from these same
+minutes, so later minutes will read worse. Numbers after the review's fixes: a decision heading printed on most
+pages was dropped as a page header, six titles were cut without a mark and the interpellation read as `not_stated`.
+
+| Check                                        | Result                           |
+| -------------------------------------------- | -------------------------------- |
+| Paragraphs                                   | all accounted for (13 and 32)    |
+| Recorded votes                               | none in the minutes, none stored |
+| Reserving parties in 2 items                 | 8 of 8, none wrong               |
+| `not_stated` among decisions, motion answers | 1 of 22 (5 %)                    |
+| Titles cut with "…", titles cut otherwise    | 0 and 0 of 45                    |
+
+| Place        | Requests a run | MB downloaded a run | Committed, KB a month |
+| ------------ | -------------- | ------------------- | --------------------- |
+| Östergötland | 7              | 5.2                 | about 7               |
+
+**Older minutes, not fitted to:** the share of `not_stated` is far over the bar (10 %), so `handChecked` is
+not set and the weekly run does not take the place (`hemsida-iemu.60`). Three meetings of the previous
+council, measured before any change to how the text is read.
+
+| Minutes    | `not_stated` among decisions and motion answers |
+| ---------- | ----------------------------------------------- |
+| 2026-02-24 | 15 of 22                                        |
+| 2026-04-22 | 17 of 24                                        |
+| 2026-06-17 | 11 of 21                                        |
+| All        | 43 of 67 (64 %)                                 |
+
+The minutes of February and April are named "RF protokoll" and "Protokoll RF", which the adapter passed over
+without a warning before this measurement. April has a corrected version beside the first one; its figures are
+the corrected one's. Many titles are cut or read as "Ärende". The paragraph numbers of each run without a gap.
+
+No model is used. Its hosts are `allowed` (`hemsida-iemu.28`).
 
 ## Reachability
 

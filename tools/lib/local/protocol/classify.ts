@@ -58,6 +58,8 @@ function titleKind(title: string): LocalItemKind {
     return 'procedural';
   }
   if (/^(bordlagda motioner)/.test(t)) return 'procedural';
+  // What was sent round for the record, and motions their movers took back: nothing is decided.
+  if (/^(meddelanden och |återtagande av motion)/.test(t)) return 'procedural';
   // The formalities a meeting opens with.
   if (
     /^(inledning och justering|bekräftande av fullmäktiges beslutsförhet|tillkännagivande av fullmäktiges sammanträde)(?!\p{L})/u.test(
@@ -226,7 +228,7 @@ function sentenceOutcome(
     if (QUALIFIER.test(own)) return undefined;
     return LOOKS_INTO.test(own) ? 'none' : 'approved';
   }
-  for (const shape of APPROVALS) {
+  for (const shape of [...APPROVALS, ...(place.soleApprovals ?? [])]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     const object = match.groups?.object ?? '';
@@ -254,7 +256,13 @@ const DELEGATION_END =
 function affirmed(sentence: string, place: PlaceShapes): 'yes' | 'neutral' | undefined {
   if ([...NEUTRAL, ...BESIDE, ...place.neutral].some((shape) => shape.test(sentence)))
     return 'neutral';
-  for (const shape of [...APPROVALS, ...AFFIRMATIVE, ...ATT_APPROVALS, ...place.approvals]) {
+  for (const shape of [
+    ...APPROVALS,
+    ...AFFIRMATIVE,
+    ...ATT_APPROVALS,
+    ...(place.soleApprovals ?? []),
+    ...place.approvals,
+  ]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     const object = match.groups?.object ?? '';

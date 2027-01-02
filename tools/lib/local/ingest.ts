@@ -20,6 +20,7 @@ import {
 } from '../schema.ts';
 import { linklist } from './adapters/link-list.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
+import { netpublicator } from './adapters/netpublicator.ts';
 import { regionStockholm } from './adapters/region-stockholm.ts';
 import { sitevision } from './adapters/sitevision.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
@@ -33,6 +34,7 @@ import { placeKey, type SourceConfig } from './source-config.ts';
 export const ADAPTERS: Readonly<Record<string, Adapter>> = {
   linklist,
   meetingplus,
+  netpublicator,
   'region-stockholm': regionStockholm,
   sitevision,
 };
@@ -193,7 +195,8 @@ export async function ingestPlace(
       result.warnings.push({ meeting: config.start[0]!, date: ref.date, code: 'meeting_withheld' });
       return;
     }
-    const known = stored.find((m) => m.url === ref.url);
+    const keyOf = adapter!.meetingKey ?? ((url: string) => url);
+    const known = stored.find((m) => keyOf(m.url) === keyOf(ref.url));
     const old = daysBetween(ref.date, today) > RECHECK_DAYS;
     // One stored with no items is still asked for: its minutes may have been replaced.
     if (known && known.items.length > 0 && old && !recheck && !offline) {
@@ -202,7 +205,7 @@ export async function ingestPlace(
     }
 
     let refs: DocumentRef[];
-    let source = ref.url;
+    let source = ref.source ?? ref.url;
     try {
       if (ref.documents) refs = ref.documents;
       else if (adapter!.minutesPage) {
@@ -363,15 +366,16 @@ export async function ingestPlace(
       let found: MeetingRef[];
       let more: string[];
       try {
-        const html = (await get(start)).text();
-        found = adapter.listMeetings(html, start);
-        more = adapter.moreLists?.(html, start, term) ?? [];
-        for (const date of adapter.unread?.(html, start) ?? []) {
+        const body = (await get(start)).text();
+        found = adapter.listMeetings(body, start);
+        more = adapter.moreLists?.(body, start, term) ?? [];
+        for (const date of adapter.unread?.(body, start) ?? []) {
           if (date <= today && termOfDate(date) === term) {
             result.warnings.push({ meeting: start, date, code: 'file_not_understood' });
           }
         }
       } catch (err) {
+        // A configured start URL may be named; one a list gave only when its words are clear.
         failed(start, err);
         continue;
       }

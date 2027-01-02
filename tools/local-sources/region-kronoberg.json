@@ -14,15 +14,11 @@
       "schedule": "allowed",
       "reason": "docs.netpublicator.com/robots.txt redirects here; no robots.txt; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
       "robotsRead": "2027-01-01"
-    },
-    {
-      "host": "www.regionkronoberg.se",
-      "schedule": "allowed",
-      "reason": "robots.txt permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
-      "robotsRead": "2027-01-01"
     }
   ],
-  "start": ["https://www.regionkronoberg.se/politik-och-demokrati/protokoll/"],
+  "start": [
+    "https://docs.netpublicator.com/api/public/kronoberg/read?hash=6f8a4bac4fa861-b217e466a1893160998&isr=false"
+  ],
   "ids": {
     "account": "kronoberg"
   }

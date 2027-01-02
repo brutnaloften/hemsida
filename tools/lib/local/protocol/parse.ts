@@ -247,6 +247,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       profile.caseNumberInTitle ? /(?!)/u : profile.diarienummer,
       profile.titleUntilBreak,
       profile.titleStop,
+      profile.titleRunsToCaseNumber,
     );
     const raw = profile.titleTail ? whole.replace(profile.titleTail, '') : whole;
     if (!raw) warn('title_not_read');

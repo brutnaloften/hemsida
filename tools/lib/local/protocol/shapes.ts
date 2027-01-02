@@ -76,6 +76,9 @@ export const NOTING: readonly RegExp[] = [
   whole(`${COUNCIL} lägger .+? till handlingarna`),
   whole(String.raw`.+? läggs till handlingarna`),
   whole(String.raw`.+? noteras inkomna`),
+  whole(
+    String.raw`[Aa]tt (?:tillstyrka (?:att )?regionfullmäktige (?:besluta|beslutar) att )?lägga (?:(?! att ).)+? till handlingarna`,
+  ),
 ];
 
 export const MORE_THAN_NOTING =
@@ -393,6 +396,7 @@ export const BEFORE_FIGURES: readonly RegExp[] = [
 const COURT = String.raw`(?:kommun|region)fullmäktiges`;
 const ALL_OF = String.raw`(?:,? som samtliga ledamöter i (?<all>${PARTIES})(?: ställer)? sig bakom)?`;
 const MARK = String.raw`\(\p{Lu}{1,3}\)`;
+const ALL_SERVING = 'Samtliga tjänstgörande ledamöter och ersättare för';
 
 /**
  * A reservation; the parties are the party marks (`who`, `marks`), the party names after
@@ -423,7 +427,7 @@ export const RESERVATIONS: readonly RegExp[] = [
 
 /** A reservation followed by its own text, which may be any sentences. */
 export const RESERVATION_WITH_TEXT = whole(
-  String.raw`Samtliga ledamöter för (?<all>${PARTIES}) reserverar sig mot beslutet enligt följande`,
+  String.raw`(?:Samtliga ledamöter för|${ALL_SERVING}) (?<all>${PARTIES}) reserverar sig (?:mot beslutet enligt följande|till förmån sitt eget yrkande och lämnar följande som underlag för sin reservation: ”.*)`,
 );
 
 /** Other statements printed under a reservation heading. */
@@ -638,6 +642,8 @@ export interface PlaceShapes {
   outcomes: readonly [LocalOutcome, RegExp][];
   motionPoints: readonly [LocalOutcome, RegExp][];
   approvals: readonly RegExp[];
+  /** Approvals read like `APPROVALS`: also where one is the only known sentence of a decision. */
+  soleApprovals?: readonly RegExp[];
   forTheProposal: readonly RegExp[];
   handling: readonly RegExp[];
   reservations: readonly RegExp[];
@@ -1195,6 +1201,57 @@ export const OREBRO_LAN_SHAPES: PlaceShapes = {
   titleKinds: [
     ['procedural', /^(?:Aktuell regioninformation|Utdelning av kulturpris)(?!\p{L})/u],
     ['election', /^Skrivelser till regionfullmäktige$/u],
+  ],
+};
+
+// ---- Region Östergötland: decisions written as "att …" points under its own headings
+
+export const OSTERGOTLAND_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: [
+    ['answered', whole('att interpellationen anses ställd och besvarad')],
+    [
+      'referred',
+      whole(
+        '[Aa]tt överlämna (?:revisionsrapporten|medborgarförslaget) till regionstyrelsen för beredande(?: av)? svar',
+      ),
+    ],
+  ],
+  soleApprovals: [
+    // A decision written as points under the council's heading, "att godkänna …".
+    whole(String.raw`[Aa]tt (?:godkänna|fastställa|anta|välja|utse) ${OBJECT}`),
+    whole(
+      String.raw`att med omedelbar justering tillstyrka regionfullmäktige besluta godkänna ${OBJECT}`,
+    ),
+    whole(String.raw`att i enlighet med fullmäktiges presidiums förslag fastställa ${OBJECT}`),
+    // The ending is part of the object, so that "… men avslå förslaget i övrigt" is not a yes.
+    whole(String.raw`att uppdra till (?<object>.+? att revidera beslutade .+)`),
+    whole(
+      String.raw`att ge (?<object>.+? i uppdrag att under \d{4} besluta om mindre förändringar .+)`,
+    ),
+    whole(
+      String.raw`att (?<object>presidiet i avgående regionstyrelsen behåller sina nuvarande arvoden .+)`,
+    ),
+  ],
+  approvals: [
+    whole(String.raw`att delegera till (?<object>.+?) att besluta om .+`),
+    whole(String.raw`att dessa behandlingstaxor även ska gälla (?<object>.+?)`),
+    whole(String.raw`att (?<object>${THING}) ska ersättas enligt Folktandvårdens behandlingstaxor`),
+    whole(String.raw`att partistödet år \d{4} är (?<object>[\d ]+ kronor per mandat)`),
+    whole(
+      String.raw`Att i beredningen för (?<object>${THING}) ska arvodet höjas till \d+ procent för ordföranden och \d+ procent för vice ordföranden`,
+    ),
+  ],
+  reservations: [
+    whole(
+      String.raw`${ALL_SERVING} (?<all>${PARTIES}) reserverar sig till förmån(?: för)? (?:sitt eget|${NAME}) yrkande`,
+    ),
+  ],
+  neutral: [
+    whole('På ordförandes förslag beslutar [Rr]egionfullmäktige:?'),
+    whole(
+      String.raw`att (?:i )?(?:enlighet med Regionledningskontorets kommentarer )?beakta revisionsrapporten (?:och Regionledningskontorets kommentarer )?i det fortsatta arbetet`,
+    ),
   ],
 };
 

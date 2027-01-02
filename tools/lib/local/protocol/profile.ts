@@ -24,6 +24,7 @@ import {
   OREBRO_LAN_SHAPES,
   JONKOPING_SHAPES,
   OREBRO_SHAPES,
+  OSTERGOTLAND_SHAPES,
   STOCKHOLM_SHAPES,
   type PlaceShapes,
 } from './shapes.ts';
@@ -43,6 +44,11 @@ export interface MinutesProfile {
   voteLists: readonly VoteListFormat[];
   /** The place's own headings inside an item, to the ones in `SECTION_HEADINGS` (text.ts). */
   headings: Readonly<Record<string, string>>;
+  /**
+   * A title may wrap early and runs to the case number line under it, however short its lines are.
+   * Without one, the lengths of the lines decide.
+   */
+  titleRunsToCaseNumber?: boolean;
   /**
    * The line that leads into a decision ("Kommunfullmäktige beslutar:"): it is dropped, and so are
    * the dashes that mark its points.
@@ -172,6 +178,45 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       ...['Folktandvården', 'Godsstråket', 'Malmkärra', 'Uppsala'],
       'Mobilt Akutpsykiatriskt team',
       'Västmanlands Teater',
+    ],
+  },
+  'region/ostergotland': {
+    diarienummer: /\bRÖ \d{4}\/\d+\b/,
+    voteLists: [],
+    headings: {
+      'Regionfullmäktiges beslut': 'Beslut',
+      'Regionstyrelsens förslag till beslut': 'Förslag till beslut',
+      'Regionledningskontorets förslag till beslut': 'Förslag till beslut',
+      'Förslag till beslut på sammanträdet': 'Yrkanden',
+      'Beskrivning av ärendet': 'Ärendet',
+      Inlägg: 'Anteckning',
+      // Over the account of a debated interpellation, right after the decision.
+      Sammanträdet: 'Anteckning',
+    },
+    titleRunsToCaseNumber: true,
+    shapes: OSTERGOTLAND_SHAPES,
+    titleWords: ['Östergötland', 'Östergötlands', 'Region'],
+    titleNames: [
+      ...['Arvodesbestämmelser', 'Avgiftsbestämmelser', 'Bas', 'Bedömning', 'Folktandvården'],
+      ...[
+        'Folktandvårdens',
+        'Föredragningslistan',
+        'Förvaltningsberättelse',
+        'Granskning',
+        'IT',
+        'Meddelanden',
+      ],
+      ...[
+        'Nulägesanalys',
+        'Ordning',
+        'Patientnämnden',
+        'Reglering',
+        'Samverkansnämnden',
+        'Skänninge',
+        'Sydöstra',
+      ],
+      ...['Treårsbudget', 'Utse', 'Återtagande'],
+      'Hur skyddas förvaring',
     ],
   },
   'kommun/uppsala': {

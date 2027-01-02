@@ -14,15 +14,11 @@
       "schedule": "allowed",
       "reason": "docs.netpublicator.com/robots.txt redirects here; no robots.txt; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
       "robotsRead": "2027-01-01"
-    },
-    {
-      "host": "www.jonkoping.se",
-      "schedule": "allowed",
-      "reason": "robots.txt permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
-      "robotsRead": "2027-01-01"
     }
   ],
-  "start": ["https://www.jonkoping.se/kommun--politik/kommunens-organisation/kommunfullmaktige"],
+  "start": [
+    "https://docs.netpublicator.com/api/public/r86707370/read?hash=622e742871d759-456090e4db4475121&isr=false"
+  ],
   "ids": {
     "account": "r86707370"
   }

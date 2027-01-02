@@ -14,16 +14,10 @@
       "schedule": "allowed",
       "reason": "docs.netpublicator.com/robots.txt redirects here; no robots.txt; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
       "robotsRead": "2027-01-01"
-    },
-    {
-      "host": "www.regionvarmland.se",
-      "schedule": "allowed",
-      "reason": "robots.txt permits it; owner approved weekly fetching (hemsida-iemu.28, 2027-01-01)",
-      "robotsRead": "2027-01-01"
     }
   ],
   "start": [
-    "https://www.regionvarmland.se/regionvarmland/politik--demokrati/moteshandlingar-och-protokoll"
+    "https://docs.netpublicator.com/api/public/r43372529/read?hash=a0f665a6693987-90343901523e3446460&isr=false"
   ],
   "ids": {
     "account": "r43372529"
