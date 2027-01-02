@@ -577,7 +577,7 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
         : undefined;
     const meaning =
       own ?? (n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile));
-    const list = tail.list ?? CITES_APPENDIX.exec(next)?.[1];
+    const list = tail.list ?? m.groups?.list ?? CITES_APPENDIX.exec(next)?.[1];
     return [
       {
         totals,
@@ -781,4 +781,40 @@ export function itemVotes(
     votes.push(build(list, list.stated, list.stated, { yes: null, no: null }));
   }
   return { votes, warnings };
+}
+
+const RESULTED_HEADING = /^\s*Voteringsresultat\s*$/u;
+const RESULTED_NUMBER = /Omröstningslista(?: nr\.?)?\s*(\d+)\s*$/u;
+const RESULTED_ITEM = /^\s*Ärende:\s*§\s*(\d+[a-z]?)(?!\d)/u;
+const RESULTED_FIGURES =
+  /^\s*Antal Ja:\s*(\d+)\s+Antal Nej:\s*(\d+)\s+Antal Avstår:\s*(\d+)\s+Antal Frånvarande:\s*(\d+)\s*$/u;
+const RESULTED_ROW =
+  /^\s*\d{1,3}\s+\((\p{Lu}{1,3}|[-–])\)\s+\p{Lu}.*\s(Ja|Nej|Avstår|Frånvarande)\s*$/u;
+
+/**
+ * Pages headed "Voteringsresultat": the item's paragraph, "Antal Ja: 43 Antal Nej: 38 …" and one
+ * "2 (M) Name Ledamot Ja" row per member. The rows run on over the next pages of the list, up to
+ * the next list or paragraph. "Omröstningslista nr 3" is the number the item's text cites.
+ */
+export function headedResultLists(lines: readonly string[]): VoteList[] {
+  const lists: VoteList[] = [];
+  let current: VoteList | undefined;
+  lines.forEach((line, i) => {
+    if (RESULTED_HEADING.test(line)) {
+      current = { line: i, rows: [] };
+      lists.push(current);
+      return;
+    }
+    if (/^\s*§\s*\d+/u.test(line)) current = undefined;
+    if (!current) return;
+    const item = RESULTED_ITEM.exec(line);
+    if (item) current.paragraph = item[1];
+    const number = RESULTED_NUMBER.exec(line);
+    if (number) current.number = number[1];
+    const figures = RESULTED_FIGURES.exec(line);
+    if (figures) current.stated = figures.slice(1).map(Number) as Figures;
+    const row = RESULTED_ROW.exec(line);
+    if (row) current.rows.push({ party: row[1]!, answer: ANSWERS[row[2]!.toLowerCase()]! });
+  });
+  return lists.filter((l) => l.stated);
 }

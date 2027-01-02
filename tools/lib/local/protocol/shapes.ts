@@ -1459,3 +1459,105 @@ export const GOTEBORG_SHAPES: PlaceShapes = {
     ),
   ],
 };
+
+// ---- Jönköpings kommun: "Kommunfullmäktiges beslut" and points; a vote as "Ja-röst för …"
+
+const JKPG_PARTIES = PARTIES;
+const JKPG_NAME = String.raw`(?:(?:[Kk]ommunalråd(?:et)?|[Oo]ppositionsråd(?:et)?) )?${NAME}`;
+const JKPG_NAMES = `${JKPG_NAME}(?:(?:, | och )${JKPG_NAME})*`;
+const JKPG_AGAINST = String.raw`reserverar sig mot beslutet(?: (?:till förmån för|att) (?:(?! reserverar | men ).)+)?`;
+const JKPG_FOUND = String.raw`finner att kommunfullmäktige (?:bifallit (?:förslaget|detsamma)|beslutat enligt (?:detsamma|kommunstyrelsens förslag|presidiets förslag))`;
+
+/** Free text of a yes: no word of a second decision, and no "att" clause. */
+const JKPG_TEXT = without(
+  String.raw`${SECOND}|(?<!\p{L})(?:att|utom|förutom|delvis|utgår|upphävs|avslutas)(?!\p{L})`,
+);
+
+export const JONKOPING_KOMMUN_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: [
+    ['answered', whole('(?:Motionen|Interpellationen) (?:anses|förklaras)(?: vara)? besvarad')],
+    ['approved', whole('Motionen anses(?: vara)? bifallen')],
+    ['rejected', whole(String.raw`Avsiktsförklaring ${JKPG_TEXT} avslås`)],
+    // The account of the motions not yet answered, which its title calls motions.
+    ['approved', whole(String.raw`Motionsredovisningen godkänns enligt \d+ § i ${JKPG_TEXT}`)],
+    // A repeal of an earlier decision, beside what is decided instead.
+    ['other', whole(String.raw`Kommunfullmäktiges beslut \d{4}-\d\d-\d\d § \d+ upphävs`)],
+    [
+      'referred',
+      whole(
+        String.raw`(?:Jönköpingsförslaget|Ärendet) överlämnas till [\p{Ll}\- ]+?(?:nämnden|styrelsen) för beslut`,
+      ),
+    ],
+    [
+      'referred',
+      whole(
+        String.raw`Ärendet (?:avseende ${JKPG_TEXT} )?återremitteras till [\p{Ll}\- ]+?(?:nämnden|styrelsen)(?: för (?:(?! (?:inte|samtidigt|samt att|och att) ).)+)?`,
+      ),
+    ],
+  ],
+  motionPoints: [
+    ['answered', whole('Motionen förklaras i övrigt(?: vara)? besvarad')],
+    // Looked into rather than granted: with the "i övrigt" above, two things are decided.
+    ['other', whole(String.raw`[\p{Lu}\p{Ll}]+nämnden får i uppdrag att utreda om ${JKPG_TEXT}`)],
+    // An assignment given when a motion is granted; one to look into something is no yes.
+    [
+      'approved',
+      whole(
+        String.raw`[\p{Lu}\p{Ll}\- ]+?(?:nämnden|nämnderna) (?:ges|får) i uppdrag att (?!utreda|undersöka|pröva|se över)${JKPG_TEXT}`,
+      ),
+    ],
+  ],
+  standalone: [
+    whole(String.raw`Yttrande över ${JKPG_TEXT} överlämnas till Länsstyrelsen ${JKPG_TEXT}`),
+    whole(String.raw`${JKPG_TEXT} antas med följande ändring(?:ar)?: ${JKPG_TEXT}`),
+    whole(
+      String.raw`${JKPG_TEXT} (?:godkänns|antas|fastställs|utökas|läggs med godkännande till handlingarna)(?: i enlighet med ${JKPG_TEXT}| enligt ${JKPG_TEXT}| som redovisning av ${JKPG_TEXT})?`,
+    ),
+  ],
+  approvals: [
+    whole(
+      String.raw`(?<object>(?:\p{Lu}[\p{Ll}\-]*(?:nämnden|styrelsen)|Samtliga nämnder)) (?:ges|får) i uppdrag att ${JKPG_TEXT}`,
+    ),
+    whole(
+      String.raw`(?<object>Investeringsanslag ${JKPG_TEXT}) ställs till [\p{Ll} \-]+?(?:nämndens|styrelsens) förfogande för genomförande av projektet`,
+    ),
+  ],
+  titleKinds: [
+    ['procedural', /^(?:Godkännande av dagordning|Inledning)(?!\p{L})/u],
+    ['election', /^Nominering till uppdrag/u],
+    // A ceremony, with nothing decided.
+    ['procedural', /^Utdelning av kommunala stipendier/u],
+  ],
+  reservations: [
+    whole(String.raw`(?<who>${JKPG_NAMES}) ${JKPG_AGAINST}`),
+    whole(String.raw`Alla tjänstgörande inom (?<all>${JKPG_PARTIES}) ${JKPG_AGAINST}`),
+  ],
+  forTheProposal: [
+    whole(
+      String.raw`Ordföranden ställer (?:härefter )?proposition på (?:kommunstyrelsens|presidiets|det samstämmiga) förslag och ${JKPG_FOUND}`,
+    ),
+    whole(
+      String.raw`Ordföranden ställer proposition på kommunstyrelsens förslag respektive (?:(?! och finner ).)+ förslag och finner att kommunfullmäktige beslutat enligt kommunstyrelsens förslag`,
+    ),
+  ],
+  neutral: [
+    whole('Denna paragraf förklaras omedelbart justerad'),
+    whole(String.raw`Taxan gäller från och med \d{4}-\d\d-\d\d`),
+  ],
+  figures: [
+    whole(
+      // "nej-rösterpå" is a typing error in the minutes of 2026-12-16. The absent are not captured:
+      // the list states them.
+      String.raw`Upprop förrättas och därvid avges (\d+) ja-röster (?:mot|och) (\d+) nej-röster(?:, (\d+) ledam(?:öter|ot) avstår från att rösta)?(?:, \d+ ledam(?:öter|ot) är frånvarande)?,? ?på sätt som framgår av omröstningslista nr\.? (?<list>\d+)`,
+    ),
+  ],
+  wordingYes: [
+    /^(?:Omröstning begärs och följande propositionsordning godkänns: )?Ja-röst för (?<yes>.+?)\.?$/u,
+  ],
+  wordingNo: [/^Nej-röst för (?<no>.+?)\.?$/u],
+  besideVote: [
+    whole('Kommunfullmäktige har därmed beslutat enligt kommunstyrelsens förslag'),
+    whole('Omröstning begärs och följande propositionsordning godkänns:?'),
+  ],
+};

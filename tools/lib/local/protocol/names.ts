@@ -20,7 +20,7 @@ const NOT_A_SURNAME =
  * Abbreviations of job titles that look like a party mark, as in "… Officer (CCO)". The words before
  * one are not a name next to a party, and it is not a party in a title.
  */
-const NOT_A_PARTY = new Set(['CCO']);
+const NOT_A_PARTY = new Set(['CCO', 'SMR', 'VIP']);
 
 export interface KnownNames {
   /** "Anna Andersson". */

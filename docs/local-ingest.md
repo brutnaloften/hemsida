@@ -604,6 +604,42 @@ the shapes, decisions and motion answers are mostly unread, so the weekly run do
 
 No model is used.
 
+### Jönköpings kommun (hemsida-iemu.41, 2027-01-02)
+
+A decision is points under "Kommunfullmäktiges beslut". The board's handling is retold in the item with its
+own vote table and reservations, and is not read (`otherBodies`). A paragraph heading is a number alone on its
+line, since the last item is followed by tariffs with paragraphs of their own (`bareHeadings`). A word split
+over two lines is joined (`joinWraps`). A vote's list is headed "Voteringsresultat" (`resulted`), and the
+number of its "Omröstningslista" ties it to the sentence of figures that cites it. Approval of the agenda,
+the opening and the handing out of stipends are procedure.
+
+All four meetings from 2026-10-15 with minutes, 89 items. Hand check of every item of 2026-12-16 and of the
+votes and reservations of all four, by the model that wrote the profile, not a person; votes and reserving
+parties were also counted by separate scripts over the PDF text. The shapes were written from these same
+minutes, so later minutes will read worse.
+
+| Check                                                         | Result                            |
+| ------------------------------------------------------------- | --------------------------------- |
+| Paragraphs                                                    | 236-324, all                      |
+| Recorded votes (yes, no, abstain, absent and per party)       | 25 of 25 exact                    |
+| Reserving parties                                             | all found, none wrong (12 items)  |
+| `not_stated` among 50 decisions and motion answers            | 5 (10 %): 14 (28 %) by code alone |
+| Titles cut with "…" or generic for another reason than a name | 0                                 |
+
+The Haiku pass (`--judge claude`) filled 8 outcomes in the stored files. The five left are the budget, two
+plans adopted with changes, a set of principles and an ordinance.
+
+| Place     | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| --------- | -------------- | -------------------------------- | --------------------- |
+| Jönköping | 11             | 10.2                             | about 20              |
+
+**Not in the weekly run.** On four earlier meetings of the previous council, not used for the shapes
+(2026-01-22, 2026-03-26, 2026-06-17 and 2026-10-08), code leaves 49 of 85 decisions and motion answers
+`not_stated` (58 %) and 15 (18 %) after the pass, over the bar of 10 %, so `handChecked` is not set. All
+their paragraphs are read, their 24 votes match a count of the lists except one where the minutes contradict
+themselves (totals only), and reserving parties match in all four. Many of their titles are cut or generic,
+for words that are not listed.
+
 ## Link lists
 
 `tools/lib/local/adapters/link-list.ts`, adapter `linklist`: plain HTML pages that link the minutes as PDFs. One
