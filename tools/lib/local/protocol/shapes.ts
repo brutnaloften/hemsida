@@ -658,6 +658,8 @@ export interface PlaceShapes {
   forTheProposal: readonly RegExp[];
   handling: readonly RegExp[];
   reservations: readonly RegExp[];
+  /** Reservations followed by their own text, which may be any sentences. */
+  reservationsWithText?: readonly RegExp[];
   neutral: readonly RegExp[];
   withdrawn: readonly RegExp[];
   /**
@@ -1458,4 +1460,131 @@ export const GOTEBORG_SHAPES: PlaceShapes = {
       String.raw`Ledamöterna från (?<codes>\p{Lu}{1,3}(?:(?:, | och )\p{Lu}{1,3})*) reserverar sig mot beslutet(?: till förmån för (?:det egna yrkandet|eget yrkande))?`,
     ),
   ],
+};
+
+// ---- Region Gotland
+
+const GOTLAND_MEMBERS = `${MEMBER}(?:(?:, | och )${MEMBER})*`;
+const GOTLAND_BOARD = String.raw`regionstyrelse(?:ns|n|förvaltningens?) förslag`;
+const GOTLAND_MOTIONS = String.raw`(?:(?! finner ).)+? yrkande(?: om avslag)?`;
+
+export const GOTLAND_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: [
+    ['rejected', whole('Begäran om tilläggsanslag (?:(?! att ).)+ avslås')],
+    ['other', whole('(?:Informationen|Redovisningen|Socialnämndens rapportering) tas emot')],
+    [
+      'answered',
+      whole('Hemställan anses besvarad och kommer att hanteras i (?:(?! (?:inte|men) ).)+'),
+    ],
+    ['tabled', whole(String.raw`Motionen flyttas till regionfullmäktige i \p{Ll}+ \d{4}`)],
+  ],
+  approvals: [
+    // Party support: the amounts follow in one sentence, party by party.
+    whole(
+      String.raw`(?<object>I början av \p{Ll}+ \d{4} ska partistöd(?: inklusive utbildningsbidrag)? betalas ut till partierna) med mandat i regionfullmäktige enligt följande: (?:(?! att ).)+`,
+    ),
+    // A policy that a new one replaces.
+    whole(String.raw`(?<object>Riktlinjer (?:(?! att ).)+?),? upphör att gälla \d{4}-\d\d-\d\d`),
+    // Duties and money moved from one committee to another.
+    whole(
+      String.raw`(?<object>Ansvaret för (?:(?! att ).)+?) övergår från (?:(?! att ).)+? från och med den ${DATE}`,
+    ),
+    whole(
+      String.raw`(?<object>(?:Driftbudget|Budgetmedel) (?:(?! att ).)+?) överförs (?:från (?:(?! att ).)+? )?till (?:(?! att ).)+`,
+    ),
+    whole(
+      String.raw`(?<object>(?:(?! att ).)+?) förs organisatoriskt över till \p{Ll}+nämnden den ${DATE}`,
+    ),
+    whole(
+      String.raw`(?<object>All handläggning av (?:(?! att ).)+?) hanteras av (?:(?! att ).)+? från och med den ${DATE}(?: i enlighet med den nya lagstiftningen från ${DATE})?`,
+    ),
+    whole(
+      String.raw`(?<object>Giltighetstiden för (?:(?! att ).)+?) ändras till att gälla tills vidare`,
+    ),
+  ],
+  soleApprovals: [
+    whole(
+      String.raw`(?<object>Exploateringsbudgeten) beslutas enligt reviderad tabell (?:(?! att ).)+`,
+    ),
+    whole(String.raw`(?<object>(?:(?! att ).)+?),? bifalle?s`),
+    whole(
+      String.raw`(?<object>(?:(?! att ).)+?),? (?:antas|fastställs) att gälla från(?: och med| den)? ?(?:\d{4}-\d\d-\d\d|\d{1,2} ?\p{Ll}+ \d{4})(?: och ersätter tidigare (?:(?! att ).)+? beslutad av regionfullmäktige \([^)]*\))?`,
+    ),
+  ],
+  // What follows from the point before it, and decides nothing of its own.
+  neutral: [
+    whole(String.raw`Utgifterna för partistöd enligt ovan ska belasta konto \d+`),
+    whole(String.raw`(?:(?! att ).)+? ska aktualitetsprövas minst en gång per mandatperiod`),
+    whole(
+      String.raw`Reglementet ska gälla från och med den ${DATE}(?: och ersätter då (?:(?! (?:inte|men) ).)+)?`,
+    ),
+    whole(String.raw`Ändringarna gäller från den ${DATE}`),
+    whole('Finansiering sker genom ianspråktagande av eget kapital'),
+    whole(
+      String.raw`Återrapportering av uppdraget att redovisa (?:(?! (?:men|avslås) ).)+ tas emot`,
+    ),
+    whole(String.raw`Förvaltningarna ska redovisa utveckling av (?:(?! (?:inte|men) ).)+`),
+    whole(
+      String.raw`(?:Utvecklingen|Redovisningen) ska (?:redovisas|göras) (?:(?! (?:inte|men) ).)+`,
+    ),
+    whole(
+      'Regionstyrelsens ordförande och regiondirektören utses att tillsammans teckna (?:(?! (?:inte|men) ).)+',
+    ),
+  ],
+  forTheProposal: [
+    whole(
+      `Ordförande(?:n)? ställer proposition på ${GOTLAND_BOARD} och finner att (?:det bifalls|regionfullmäktige beslutar i enlighet med (?:det|${GOTLAND_BOARD}))`,
+    ),
+    whole(
+      `Ordförande(?:n)? ställer proposition på ${GOTLAND_BOARD} och ${GOTLAND_MOTIONS} och finner att (?:${GOTLAND_BOARD} vinner bifall|regionfullmäktige beslutar i enlighet med ${GOTLAND_BOARD})`,
+    ),
+    whole(`Ordförande(?:n)? finner att regionfullmäktige beslutar i enlighet med ${GOTLAND_BOARD}`),
+  ],
+  handling: [
+    whole(String.raw`Anföranden? hålls av ${NAMES}`),
+    whole(`${NAME} (?:tillstyrker|yrkar bifall till) ${GOTLAND_BOARD}`),
+    // One comma is sometimes left out between two of them.
+    whole(`I detta instämmer ${NAME}(?:(?:, | och | )${NAME})*`),
+    whole(`${NAME} yrkar att ärende(?:t|n) (?:ska )?avslås`),
+  ],
+  reservations: [
+    whole(
+      String.raw`(?<who>${GOTLAND_MEMBERS}) reserverar sig (?:mot regionfullmäktiges beslut|till förmån för (?:eget|sitt eget) yrkande)`,
+    ),
+    whole(
+      String.raw`Följande ledamöter reserverar sig (?:mot regionfullmäktiges beslut(?: (?:att|om) [^:]+)?|till förmån för eget yrkande(?: om [^:]+)?): (?<who>${GOTLAND_MEMBERS})`,
+    ),
+  ],
+  reservationsWithText: [
+    // A correction, followed by the members' names and the times they registered.
+    whole(
+      String.raw`Följande ledamöter från (?<all>${PARTIES}) reserverade sig mot beslutet i § \d+`,
+    ),
+    whole(
+      String.raw`\p{L}+ gruppen, genom (?<who>${MEMBER}), reserverar sig mot beslutet till förmån för eget yrkande, med följande reservationstext: .+`,
+    ),
+    whole(String.raw`(?<who>${MEMBER}) anmäler reservation med följande motivering: .+`),
+  ],
+  titleKinds: [
+    // Nothing is decided on information, or on a list of proposals another body has decided.
+    [
+      'procedural',
+      /^(?:(?:Övrig i|Revisorernas i|I)nformation(?!\p{L})|(?:Medborgar|Gotlands)förslag; beslutade)/u,
+    ],
+  ],
+  figures: [
+    whole(String.raw`Omröstning(?:en)? ger (\d+)(?:-ja)? (?:ja-)?röster och (\d+) nej- ?röster`),
+  ],
+  wordingBoth: [
+    whole(
+      String.raw`Som propositionsordning i omröstningen gäller ja-röst för (?<yes>(?:(?! nej-röst).)+?),? och nej-röst (?:för|till) (?<no>.+?)`,
+    ),
+  ],
+  besideVote: [whole('Av bilaga framgår hur var och en har röstat')],
+  figureTail: {
+    abstained: whole(String.raw`(?<n>\d+) ledamöter avstår (?:från )?att rösta`),
+    absent: /(?!)/u,
+    list: /(?!)/u,
+  },
 };

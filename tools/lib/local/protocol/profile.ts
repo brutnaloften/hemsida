@@ -17,11 +17,14 @@
  * - `summed`: a table per vote headed "Voteringslista nr. 2" at the end of its item, an X per member
  *   and "SUMMA:" with the figures (needs the grid layout);
  * - `seated`: an appendix per vote headed "Bilaga 2", "Antal Ja: 42" figures and a "Namn Parti Plats
- *   Funktion Resultat" table; the item cites the appendix's number.
+ *   Funktion Resultat" table; the item cites the appendix's number;
+ * - `appended`: an appendix per vote headed "Bilaga § 100 Votering.", "Ja: 55" figures and one
+ *   "seat name (P) Ja" row per member.
  */
 import {
   GAVLEBORG_SHAPES,
   GOTEBORG_SHAPES,
+  GOTLAND_SHAPES,
   HALLAND_SHAPES,
   KALMAR_SHAPES,
   OREBRO_LAN_SHAPES,
@@ -40,7 +43,8 @@ export type VoteListFormat =
   | 'numbered'
   | 'attached'
   | 'summed'
-  | 'seated';
+  | 'seated'
+  | 'appended';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -640,6 +644,41 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
         'Skrivelser',
       ],
       ...['Fellingsbro', 'Tobiasregistret', 'Upprop', 'Utdelning', 'Årsredovisningar'],
+    ],
+  },
+  'region/gotland': {
+    // After its label only: one in running text is another matter's.
+    diarienummer: /(?<=Ärendenummer:\s{0,3})RS \d{4}\/\d+\b/u,
+    voteLists: ['appended'],
+    headings: {
+      'Regionfullmäktiges beslut': 'Beslut',
+      'Ärendets behandling under mötet': 'Beslutsgång',
+      'Skickas till': 'Expedieras till',
+      // A correction printed on its own, which adds the reservations left out of the minutes.
+      Rättelse: 'Reservation',
+    },
+    // "RF § 219 Val av justerare", and the bullets before the points of a decision.
+    lineMarks: [/^\s*RF (?=§ ?\d{1,4} \p{Lu})/u, /^\s*[·•]\s+/u],
+    furnitureOnly: true,
+    pageFurniture:
+      /^\s*(?:Regionfullmäktige|Region Gotland|Sammanträdesdatum(?: \d{4}-\d\d-\d\d)?|\d{4}-\d\d-\d\d|Protokoll|Sida \d+ \(\d+\)|Digital justering)\s*$/u,
+    reservationSection: true,
+    titleUntilBreak: true,
+    shapes: GOTLAND_SHAPES,
+    // Printed for a member who has left a party.
+    parties: { O: 'other', '--': 'other' },
+    titleWords: ['Gotland', 'Gotlands', 'Visby', 'Region'],
+    // Words of the titles, none of them a person's name.
+    titleNames: [
+      ...['Angående', 'Avsägelser', 'Barn', 'Bolag', 'Bubbelbadet', 'Den', 'Enkla', 'Erbjud'],
+      ...['Exploateringsplan', 'Filmstrategi', 'Förlängd', 'Försäljning', 'Förrådet'],
+      ...['Gotlandsförslag', 'Gotlandshem', 'Handläggningen', 'Hemse', 'Hemställan', 'Hur'],
+      ...['Individrapportering', 'Information', 'Konstmuseum', 'Kulturpris', 'Lanternan'],
+      ...['Motverka', 'Nämnder', 'Omarbeta', 'Pensionsmedelspolicy', 'Program', 'Regionråd'],
+      'Revisorer',
+      ...['Rodret', 'Råd', 'Solbergaområdet', 'Stiftelser', 'Södervärnskolans', 'Södra', 'Taxor'],
+      ...['TBE', 'Tillgänglig', 'Tilläggsanslag', 'Utveckling', 'Utvärdering', 'Övrig'],
+      'Östercentrum',
     ],
   },
 };

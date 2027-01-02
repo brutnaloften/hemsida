@@ -256,8 +256,6 @@ Limits, to look for in a hand check:
   replacements are elections too: by the title ("Ny ersättare …", "Slutgiltig rösträkning och
   mandatfördelning"), or where the decision begins "Fullmäktige förrättar valen". Another wording stays a
   `decision`. Decisions on the pay (arvode) of named members are decisions.
-- Paragraph headings written "RF § 219 …" with decisions under "Regionfullmäktiges beslut" (Region
-  Gotland) are not read: the meeting gives `no_items`.
 - Where the figures in the text are an unknown sentence ("Med 26 ja-röster och 29 nej-röster finner
   …"), the appendix totals are stored unchecked against it. Region Jämtland Härjedalen 2026-12-08 § 167
   says 26 yes and 29 no in the text and 29 and 26 in its appendix, and 29 and 26 are read, with
@@ -293,7 +291,7 @@ its minutes, and one file per meeting that has minutes.
   60 days); this includes a parser fix that withdraws something it had read wrongly. A stored document that
   is no longer listed gives `document_replaced`.
 - Minutes split over several PDFs give one item per paragraph, the most fully read one
-  (`split_items_differ` when the parts disagree).
+  (`split_items_differ` when the parts disagree), with the reserving parties of all of them.
 - A document that is not a PDF, or cannot be fetched, leaves the meeting's file as it was.
 - A second meeting on a day is `<date>-2`. A stored meeting keeps its name, also when its page is renamed.
 - URLs are stored as the pages link them, never as a redirect ended up.
@@ -603,6 +601,35 @@ the shapes, decisions and motion answers are mostly unread, so the weekly run do
 | Örebro län | 6              | 14.2                             | about 6               |
 
 No model is used.
+
+### Region Gotland (hemsida-iemu.57, 2027-01-02)
+
+Every meeting from 2026-10-15 with minutes: 3 meetings, 82 items, and one correction printed on its own.
+Headings are "RF § 219 …" with decisions under "Regionfullmäktiges beslut". The profile and the shapes were
+written from these same minutes. A correction ("Rättelse") adds reservations, so the merge of a meeting's
+documents keeps the reserving parties of every part. Each vote's appendix lists the members who took part
+(`appended`). Code left 5 of 41 decisions and motion answers unread and the model pass read 1 of them. Hand
+check by the model that wrote the profile, not a person; the votes were also counted by a separate script.
+
+| Check                                           | Result                                 |
+| ----------------------------------------------- | -------------------------------------- |
+| Paragraphs                                      | all accounted for (179-260)            |
+| Recorded votes (yes, no, abstain and per party) | 5 of 5 exact                           |
+| Reserving parties                               | 13 of 13, none wrong                   |
+| `not_stated` among decisions and motion answers | 4 of 41 (9.8 %)                        |
+| Generic titles                                  | none but where the minutes name nobody |
+
+Titles keep only listed words, so later meetings will have more cut or generic titles until words are added.
+
+**Not `handChecked`.** Three older minutes from the previous council (2025-04-28, 2025-12-10, 2026-06-15),
+not used for the shapes, have all paragraphs read but 37 of 62 decisions and motion answers unread by code
+(60 %) and 31 after the model pass (50 %), so the weekly run does not take the place. Their appendices state
+the absent without listing them, and those votes give no figure for the absent, a rule written after looking
+at them. Where the text also states the absent, the vote keeps totals only (2026-06-15 § 109).
+
+| Requests a run | MB downloaded a run, empty cache | Committed, KB a month | Model pass, these 3 meetings |
+| -------------- | -------------------------------- | --------------------- | ---------------------------- |
+| 10             | 5.1                              | about 10              | about 0.02 USD on the login  |
 
 ## Link lists
 

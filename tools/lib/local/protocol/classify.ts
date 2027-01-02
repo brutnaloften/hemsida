@@ -438,7 +438,9 @@ export function itemReservations(
     )) {
     if (NOT_A_RESERVATION.some((shape) => shape.test(sentence))) continue;
     const withText =
-      RESERVATION_WITH_TEXT.exec(sentence) ?? MEMBERS_RESERVE_WITH_TEXT.exec(sentence);
+      RESERVATION_WITH_TEXT.exec(sentence) ??
+      MEMBERS_RESERVE_WITH_TEXT.exec(sentence) ??
+      profile.shapes?.reservationsWithText?.map((shape) => shape.exec(sentence)).find(Boolean);
     const match =
       withText ??
       [...(profile.shapes?.reservations ?? []), MEMBERS_RESERVE, ...RESERVATIONS]

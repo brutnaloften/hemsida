@@ -17,6 +17,7 @@ const WORDS = [
   'regionfullmaktige regionfullmaktiges rf',
   'budget budgetmote extra extrainsatt mote motet sammantrade sammantradet sammantradesprotokoll',
   // Minutes.
+  'av rattelse',
   'anslag bilaga bilagor debatt del den direktjusterad direktjustering for fran justerad justerat',
   'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer sign',
   'ojp protokoll protokollet protokollsutdrag reservationer reviderad s signerad signerat ss utan',

@@ -1,6 +1,7 @@
 /**
  * One meeting's items from minutes split over several PDFs (paragraphs adjusted at once are often
- * printed on their own, and may be repeated in the full minutes). One item per paragraph.
+ * printed on their own, and may be repeated in the full minutes). One item per paragraph, with the
+ * reserving parties of every part: a correction may add reservations the minutes left out.
  */
 import type { LocalItem } from '../schema.ts';
 import type { ParseResult, ParseWarning } from './protocol/types.ts';
@@ -72,7 +73,11 @@ export function mergeMinutes(parses: readonly DocumentParse[]): {
       if (facts(held) !== facts(item)) {
         warnings.push({ document: id, paragraph: item.paragraph, code: 'split_items_differ' });
       }
-      if (read(item) > read(held)) items.set(item.paragraph, item);
+      const parties = [...new Set([...held.reservations, ...item.reservations])].sort();
+      const kept = read(item) > read(held) ? item : held;
+      // In place: the model pass finds an item's text by the item itself.
+      kept.reservations = parties;
+      items.set(item.paragraph, kept);
     }
   }
   for (const { id, result } of parses) {
