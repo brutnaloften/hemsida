@@ -1,6 +1,8 @@
 /**
  * One meeting's items from minutes split over several PDFs (paragraphs adjusted at once are often
- * printed on their own, and may be repeated in the full minutes). One item per paragraph.
+ * printed on their own, and may be repeated in the full minutes). One item per paragraph, the most
+ * fully read one. A part of a correction that only adds reservations gives its parties and nothing
+ * else; any other part's parties are its own, so that a party a revised document removed is gone.
  */
 import type { LocalItem } from '../schema.ts';
 import type { ParseResult, ParseWarning } from './protocol/types.ts';
@@ -18,6 +20,10 @@ export type MergedWarning = Omit<ParseWarning, 'code'> & {
 
 /** `other` is a read outcome: the council noted something, or decided more than one thing. */
 const unread = (outcome: LocalItem['outcome']) => outcome === 'not_stated';
+
+/** No decision of its own: what a correction that adds reservations holds. */
+const addsOnly = (item: LocalItem) =>
+  unread(item.outcome) && item.method === 'not_stated' && item.votes.length === 0;
 
 /** How much of a decision was read. */
 const read = (item: LocalItem) =>
@@ -60,20 +66,38 @@ export function mergeMinutes(parses: readonly DocumentParse[]): {
 } {
   // The fullest document first, so that it wins a tie.
   const ordered = [...parses].sort((a, b) => b.result.items.length - a.result.items.length);
-  const items = new Map<string, LocalItem>();
+  interface Held {
+    item: LocalItem;
+    addition: boolean;
+    /** The reserving parties of the corrections' additions. */
+    added: string[];
+  }
+  const paragraphs = new Map<string, Held>();
   const warnings: MergedWarning[] = [];
   for (const { id, result } of ordered) {
     for (const item of result.items) {
-      const held = items.get(item.paragraph);
+      const addition = !!result.correction && addsOnly(item);
+      const added = addition ? item.reservations : [];
+      const held = paragraphs.get(item.paragraph);
       if (!held) {
-        items.set(item.paragraph, item);
+        paragraphs.set(item.paragraph, { item, addition, added });
         continue;
       }
-      if (facts(held) !== facts(item)) {
+      if (facts(held.item) !== facts(item)) {
         warnings.push({ document: id, paragraph: item.paragraph, code: 'split_items_differ' });
       }
-      if (read(item) > read(held)) items.set(item.paragraph, item);
+      held.added = [...held.added, ...added];
+      // An addition never replaces a decision, however many parties it names.
+      const better =
+        held.addition === addition ? read(item) > read(held.item) : held.addition && !addition;
+      if (better) Object.assign(held, { item, addition });
     }
+  }
+  const items = new Map<string, LocalItem>();
+  for (const [paragraph, { item, added }] of paragraphs) {
+    // In place: the model pass finds an item's text by the item itself.
+    if (added.length) item.reservations = [...new Set([...item.reservations, ...added])].sort();
+    items.set(paragraph, item);
   }
   for (const { id, result } of parses) {
     for (const warning of result.warnings) {

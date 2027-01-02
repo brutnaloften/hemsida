@@ -45,6 +45,8 @@ export interface UnreadItem {
 
 export interface ParseResult {
   items: LocalItem[];
+  /** The document holds a correction (the profile's `correctionHeading`). */
+  correction?: boolean;
   unread?: UnreadItem[];
   warnings: ParseWarning[];
   counts: { items: number; outcomeOther: number; outcomeNotStated: number; votes: number };
