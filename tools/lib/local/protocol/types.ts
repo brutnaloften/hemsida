@@ -31,8 +31,21 @@ export interface ParseWarning {
     | 'item_invalid';
 }
 
+/**
+ * A decision or motion answer whose outcome the code did not read, for the model pass
+ * (`../model-pass.ts`). Names are masked; never stored or logged.
+ */
+export interface UnreadItem {
+  paragraph: string;
+  /** The whole item. */
+  text: string;
+  /** What stands under "Beslut"; empty without such a heading. */
+  decision: string;
+}
+
 export interface ParseResult {
   items: LocalItem[];
+  unread?: UnreadItem[];
   warnings: ParseWarning[];
   counts: { items: number; outcomeOther: number; outcomeNotStated: number; votes: number };
 }

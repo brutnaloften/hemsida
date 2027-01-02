@@ -34,6 +34,8 @@ export function runPdfExtractScript(
   return execFileSync(python, args, {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
+    // It reads fetched files, and needs no model credential.
+    env: { ...process.env, ANTHROPIC_API_KEY: undefined, ANTHROPIC_AUTH_TOKEN: undefined },
   });
 }
 

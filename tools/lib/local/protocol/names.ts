@@ -56,7 +56,7 @@ const hasWord = (text: string, word: string) =>
  * Capitalised words any title may keep. Listed words only: no pattern or ending, since a surname
  * could fit it. Add a word only if it cannot be a person's name.
  */
-const ALLOWED = new Set(
+export const ALLOWED = new Set(
   (
     'Region Regionen Kommun Sverige Europa Norra Södra Östra Västra Hovrätten EU AB HPV OPF KR IT LSS VA En Ett ' +
     // Nouns that start a title, or the part after a dash.

@@ -71,6 +71,7 @@ const heading = placeHeading(place, has);
   period={{ kind: 'start', term }}
   noindex={!hasData || notice !== undefined}
   localSections={has.decisions ? ['beslut'] : []}
+  aiReading={[...decisions, ...motions].some((row) => row.modelRead === true)}
 >
   <PlaceBar place={place} />
   <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">

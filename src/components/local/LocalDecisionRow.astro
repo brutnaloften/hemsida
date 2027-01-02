@@ -8,6 +8,7 @@
  */
 import LocalVote from '@/components/local/LocalVote.astro';
 import PartyCodes from '@/components/local/PartyCodes.astro';
+import { AiTag } from '@/components/ui/ai-tag';
 import { ResultBadge } from '@/components/ui/result-badge';
 import { longDate } from '@/lib/decision-text';
 import { itemAnchor, type DecisionView, type LocalParty } from '@/lib/place-page';
@@ -42,7 +43,14 @@ const { decision, parties, governing, anchor = false } = Astro.props;
     </p>
   </div>
   <div class="grid min-w-0 gap-2.5">
-    {decision.result && <ResultBadge tone={decision.tone} label={decision.result} />}
+    {
+      decision.result && (
+        <div class="flex items-center gap-2">
+          <ResultBadge tone={decision.tone} label={decision.result} />
+          {decision.modelRead && <AiTag kind="reading" />}
+        </div>
+      )
+    }
     {decision.method && <p class="text-sm text-muted-foreground">{decision.method}</p>}
     {
       decision.votes.length > 0 && (

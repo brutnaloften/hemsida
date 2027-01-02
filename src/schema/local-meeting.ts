@@ -1,7 +1,7 @@
 /**
  * What a regional or municipal council decided: one file per meeting and one motion list per place,
  * under `src/data/<term>/local/<level>/<slug>/` (docs/data-model.md, "Local data"). Facts read from
- * the place's own documents by code. Party level only: every object is strict and none has a field
+ * the place's own documents by code, except an outcome marked `outcomeSource: 'model'`. Party level only: every object is strict and none has a field
  * for a member, a mover or a private person.
  *
  * Imported by tooling via tools/lib/schema.ts; keep it free of Astro and browser imports so plain
@@ -105,6 +105,8 @@ export const localItemSchema = z
     diarienummer: diarienummerSchema.optional(),
     kind: z.enum(LOCAL_ITEM_KINDS),
     outcome: z.enum(LOCAL_OUTCOMES),
+    /** Present when a model read the outcome that the code could not (the site tags it "AI"). */
+    outcomeSource: z.literal('model').optional(),
     method: z.enum(LOCAL_METHODS),
     /** Empty with `method: vote` when a vote was held but its figures could not be read. */
     votes: z.array(localVoteSchema),
@@ -114,6 +116,9 @@ export const localItemSchema = z
   .superRefine((item, ctx) => {
     if (item.votes.length > 0 && item.method !== 'vote') {
       ctx.addIssue({ code: 'custom', path: ['method'], message: 'a vote requires method vote' });
+    }
+    if (item.outcomeSource && item.outcome === 'not_stated') {
+      ctx.addIssue({ code: 'custom', path: ['outcomeSource'], message: 'no outcome was read' });
     }
   });
 export type LocalItem = z.infer<typeof localItemSchema>;

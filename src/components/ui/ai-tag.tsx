@@ -20,12 +20,20 @@ export const AI_TEXT_WARNING_ID = 'ai-warning-text';
 /** Id of the element holding the reasoning warning, rendered like the text warning. */
 export const AI_REASONING_WARNING_ID = 'ai-warning-reasoning';
 
-export type AiTagKind = 'verdict' | 'text' | 'reasoning';
+/** For an outcome a model read out of council minutes that the code could not read. */
+export const AI_READING_WARNING =
+  'Utfallet är avläst ur protokollet av en AI-modell (Claude) och har inte granskats av en människa. Det kan vara fel. Läs protokollet.';
+
+/** Id of the element holding the reading warning, rendered like the text warning. */
+export const AI_READING_WARNING_ID = 'ai-warning-reading';
+
+export type AiTagKind = 'verdict' | 'text' | 'reasoning' | 'reading';
 
 const TAGS: Record<AiTagKind, { label: string; warningId: string }> = {
   verdict: { label: 'AI-bedömning', warningId: AI_WARNING_ID },
   text: { label: 'AI-text', warningId: AI_TEXT_WARNING_ID },
   reasoning: { label: 'AI-skriven motivering', warningId: AI_REASONING_WARNING_ID },
+  reading: { label: 'AI-avläst utfall', warningId: AI_READING_WARNING_ID },
 };
 
 interface Props {

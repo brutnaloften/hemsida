@@ -1,10 +1,15 @@
 /**
  * Council meetings of regions and kommuner into `src/data/<term>/local/` (docs/local-ingest.md,
- * "Ingest"). No model; never deletes a file.
+ * "Ingest"). Never deletes a file.
  *
  *   node --experimental-strip-types tools/ingest-local.ts (--place <level>/<slug>... | --all)
  *     [--term T] [--scheduled] [--offline] [--recheck] [--allow-removal] [--dry-run]
  *     [--root <dir>] [--report <file.json>] [--python path]
+ *     [--judge claude|api|fake] [--ci-api-billing] [--max-cost <usd>]
+ *
+ * Without `--judge` no model is called. With it, Claude Haiku reads the outcomes the code left unread
+ * (docs/local-ingest.md, "The model pass"): `claude` on the local subscription login, `api` billed, in
+ * CI only; `--max-cost` caps the run. `--dry-run` calls nothing.
  *
  * `--all` takes what a cron run would: the hand-checked places whose hosts are all `allowed`; any
  * other must be named. `--scheduled` (a cron run) takes only those, named or not. Reading the PDFs needs
@@ -18,6 +23,8 @@ import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
 import { createFetchSession } from './lib/local/fetch.ts';
 import { ingestPlace, termOfDate, type PlaceResult } from './lib/local/ingest.ts';
+import { createModelPass } from './lib/local/model-pass.ts';
+import { apiAsk, claudeAsk, type Ask } from './lib/match/model.ts';
 import { parseMinutesPdf } from './lib/local/protocol/pdf.ts';
 import { NOTABLE } from './lib/local/run-summary.ts';
 import {
@@ -41,6 +48,9 @@ const { values: args } = parseArgs({
     root: { type: 'string', default: resolve(import.meta.dirname, '..') },
     report: { type: 'string' },
     python: { type: 'string', default: 'python3' },
+    judge: { type: 'string' },
+    'ci-api-billing': { type: 'boolean', default: false },
+    'max-cost': { type: 'string', default: '0.35' },
   },
 });
 
@@ -60,6 +70,36 @@ const { selected, skipped } = selectPlaces(configs, {
   mode: args.all ? 'scheduled' : mode,
   names: args.place,
 });
+
+const maxCost = Number(args['max-cost']);
+if (!Number.isFinite(maxCost) || maxCost < 0) {
+  console.error('--max-cost must be a number of USD.');
+  process.exit(2);
+}
+if (args.judge !== undefined && !['claude', 'api', 'fake'].includes(args.judge)) {
+  console.error('--judge must be claude, api or fake.');
+  process.exit(2);
+}
+/** Reads nothing; for a run without any model. */
+const fakeAsk: Ask = async () => ({
+  output: { outcome: 'not_stated', quote: '' },
+  tokens: 0,
+  cost_usd: 0,
+});
+const model =
+  args.judge === undefined
+    ? undefined
+    : createModelPass({
+        ask:
+          args.judge === 'api'
+            ? apiAsk({ flag: args['ci-api-billing'] })
+            : args.judge === 'claude'
+              ? claudeAsk()
+              : fakeAsk,
+        maxCostUsd: maxCost,
+        // A fake answer must never stand for a real one later.
+        cacheDir: args.judge === 'fake' ? undefined : resolve(root, 'tools/out/local-model-cache'),
+      });
 
 const session = createFetchSession({
   mode,
@@ -84,6 +124,7 @@ try {
         recheck: args.recheck,
         allowRemoval: args['allow-removal'],
         dryRun: args['dry-run'],
+        model,
         parsePdf: (bytes, profile) => {
           const file = join(scratch, 'minutes.pdf');
           writeFileSync(file, bytes);
@@ -112,6 +153,14 @@ for (const p of places) {
       `${p.counts.decisionsNotRead} decisions without a read outcome; ${p.requests} requests, ` +
       `${(p.downloadedBytes / 1e6).toFixed(1)} MB; ${p.warnings.length} warnings`,
   );
+  if (p.model) {
+    const m = p.model;
+    console.log(
+      `  model: ${m.filled} outcomes read, ${m.asked} calls (${m.failed} failed), ` +
+        `${m.cached} from cache, ${m.refused} answers not used, ${m.notAsked} not asked, ` +
+        `about ${m.costUsd.toFixed(4)} USD`,
+    );
+  }
   if (p.leftOut) console.log(`  LEFT OUT, nothing written: ${p.leftOut}`);
   if (p.stopped) console.log(`  STOPPED (${p.stopped.reason}): ${p.stopped.url}`);
   for (const f of p.failures) console.log(`  failed: ${f.detail}: ${f.url}`);

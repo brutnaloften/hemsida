@@ -1,6 +1,6 @@
 /**
  * The local ingest of one place: meeting list, meeting pages, minutes, one file per meeting
- * (docs/local-ingest.md, "Ingest"). No model. It writes and never deletes, stores only URLs as the
+ * (docs/local-ingest.md, "Ingest"). A model only with `model` (`model-pass.ts`). It writes and never deletes, stores only URLs as the
  * pages link them (never the URL after a redirect) and no person's name: a link whose words are
  * not all known (`slugs.ts`) is neither stored nor logged. Stored items are not lost to a worse
  * parse.
@@ -25,6 +25,7 @@ import { regionStockholm } from './adapters/region-stockholm.ts';
 import { sitevision } from './adapters/sitevision.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
+import type { ModelCounts, ModelPass } from './model-pass.ts';
 import { mergeMinutes, readsLess, type DocumentParse, type MergedWarning } from './merge.ts';
 import { minutesProfile, type MinutesProfile } from './protocol/profile.ts';
 import type { ParseResult } from './protocol/types.ts';
@@ -64,6 +65,8 @@ export interface IngestOptions {
   /** Write a meeting although the new reading lacks something stored. */
   allowRemoval?: boolean;
   dryRun?: boolean;
+  /** Reads the outcomes the code could not; without it they stay `not_stated`. */
+  model?: ModelPass;
 }
 
 export interface MeetingWarning extends Omit<MergedWarning, 'document' | 'code'> {
@@ -113,6 +116,8 @@ export interface PlaceResult {
   failures: { url: string; detail: string; kind: 'fetch' | 'parse' | 'invalid' }[];
   warnings: MeetingWarning[];
   counts: { meetings: number; items: number; decisionsNotRead: number; votes: number };
+  /** Only when a model was configured. */
+  model?: ModelCounts;
 }
 
 const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
@@ -276,6 +281,25 @@ export async function ingestPlace(
       }
     }
     const merged = mergeMinutes(parses);
+    const sameFiles = before && sameDocuments(before.documents, documents);
+    for (const [i, item] of merged.items.entries()) {
+      if (item.outcome !== 'not_stated') continue;
+      // The text of the part the item was taken from.
+      const source = parses
+        .find((p) => p.result.items.includes(item))
+        ?.result.unread?.find((u) => u.paragraph === item.paragraph);
+      if (!source) continue;
+      const answered = await options.model?.read(item, source, dryRun);
+      if (answered) {
+        merged.items[i] = answered;
+        continue;
+      }
+      // Not asked: what a model read from the same files stays.
+      const held = sameFiles && before.items.find((h) => h.paragraph === item.paragraph);
+      if (held && held.outcomeSource) {
+        merged.items[i] = { ...item, outcome: held.outcome, outcomeSource: held.outcomeSource };
+      }
+    }
     if (before && before.items.length > 0 && merged.items.length === 0) {
       const detail = 'no items read; the stored file is kept';
       result.failures.push({ url: ref.url, detail, kind: 'parse' });
@@ -411,6 +435,7 @@ export async function ingestPlace(
     }
   }
 
+  if (options.model) result.model = options.model.take();
   const report = fetcher.report();
   result.requests = report.requests;
   if (report.stopped) {

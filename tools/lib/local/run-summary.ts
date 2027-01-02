@@ -76,6 +76,18 @@ export function renderSummary(report: RunReport, newFiles: ReadonlySet<string>):
     ...rows.map((r) => `| ${r.place} | ${cell(r.outcome)} | ${r.requests} | ${r.time} |`),
   ];
 
+  const models = report.places.map((p) => p.model).filter((m) => m !== undefined);
+  const total = (key: 'filled' | 'asked' | 'failed' | 'notAsked' | 'costUsd') =>
+    models.reduce((sum, m) => sum + m[key], 0);
+  if (total('asked') + total('filled') + total('notAsked') > 0) {
+    lines.push(
+      '',
+      `Model pass: ${plural(total('filled'), 'outcome')} read by the model (marked \`outcomeSource\`), ` +
+        `${plural(total('asked'), 'call')} (${total('failed')} failed), ${total('notAsked')} not asked, ` +
+        `about ${total('costUsd').toFixed(3)} USD.`,
+    );
+  }
+
   const details = report.places.flatMap((p) => [
     ...(p.stopped ? [`- ${p.place}: stopped at ${p.stopped.url}`] : []),
     ...p.failures.map((f) => `- ${p.place}: ${f.detail}: ${f.url}`),
