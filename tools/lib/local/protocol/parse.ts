@@ -22,6 +22,7 @@ import {
 } from './text.ts';
 import type { MinutesText, ParseResult, ParseWarning, UnreadItem } from './types.ts';
 import {
+  appendedLists,
   attachedLists,
   groupedLists,
   headedResultLists,
@@ -238,6 +239,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
     }
   }
+  if (profile.voteLists.includes('appended')) lists.push(...appendedLists(lines));
   if (profile.voteLists.includes('seated')) {
     // Appended after the items; each item cites its appendix's number.
     for (const { number, ...list } of seatedLists(lines)) {
@@ -362,8 +364,14 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     }
   }
 
+  const { correctionHeading } = profile;
+  const correction =
+    !!correctionHeading &&
+    text.pages.some((page) => page.split('\n').some((line) => squash(line) === correctionHeading));
+
   return {
     items,
+    correction,
     unread: unreadItems,
     warnings,
     counts: {

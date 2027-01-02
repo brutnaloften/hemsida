@@ -476,6 +476,48 @@ export function seatedLists(lines: readonly string[]): (VoteList & { number: str
   });
 }
 
+/** "Bilaga § 100 Votering.", "Bilaga 1 § 230 Votering." or "Bilaga § 205:2 Votering." */
+const APPENDED_HEADING = /^\s*Bilaga(?:\s+\d+)?\s*§\s*(\d+)(?::\d+)?\s+Votering\./u;
+const APPENDED_FIGURE = /^\s*(Ja|Nej|Avstår|Frånvarande):?\s+(\d+)\s*$/u;
+/** A seat number, a name, the party and the answer. */
+const APPENDED_ROW =
+  /^\s*\d{1,3}\s+\D+?\(([^()]{1,30})\)\s+(Ja|Nej|Avstår|Frånvarande|Ej röstat)\s*$/u;
+
+/**
+ * Appendices headed by their paragraph: "Ja: 55" figures and one "seat name (P) Ja" row per member.
+ * A member who did not vote has no answer and is in no figure. Where a figure for the absent has no
+ * rows, the list states none. A heading without figures for yes and no (the list of appendices) is
+ * none.
+ */
+export function appendedLists(lines: readonly string[]): VoteList[] {
+  const blocks: { paragraph?: string; line: number; lines: string[] }[] = [];
+  lines.forEach((line, i) => {
+    // Any other appendix ends the list before it.
+    if (/^\s*Bilaga(?!\p{L})/u.test(line)) {
+      blocks.push({ paragraph: APPENDED_HEADING.exec(line)?.[1], line: i, lines: [] });
+    } else blocks.at(-1)?.lines.push(line);
+  });
+  return blocks.flatMap(({ paragraph, line, lines: own }) => {
+    if (paragraph === undefined) return [];
+    const figures: Record<string, number> = {};
+    const rows: VoteList['rows'] = [];
+    for (const l of own) {
+      const figure = APPENDED_FIGURE.exec(l);
+      if (figure) figures[figure[1]!] = Number(figure[2]);
+      const row = APPENDED_ROW.exec(l);
+      if (row && row[2] !== 'Ej röstat') {
+        rows.push({ party: row[1]!, answer: ANSWERS[row[2]!.toLowerCase()]! });
+      }
+    }
+    const { Ja: yes, Nej: no, Avstår: abstain, Frånvarande: absent } = figures;
+    if (yes === undefined || no === undefined) return [];
+    // Older minutes state the absent and list none of them.
+    const listed = rows.some((r) => r.answer === ANSWERS.frånvarande);
+    const stated: Figures = [yes, no, abstain ?? null, listed ? (absent ?? null) : null];
+    return [{ paragraph, line, rows, stated }];
+  });
+}
+
 export interface Statement {
   totals: Figures;
   /** The number of the appendix with this vote's list, where the next sentence cites it. */
