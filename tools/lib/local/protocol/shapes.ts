@@ -340,6 +340,9 @@ export const FIGURES: readonly RegExp[] = [
   whole(
     String.raw`(?:Omröstningsresultat )?Omröstning \d+, med (\d+) ja-röster (?:mot|och) (\d+) nej-röster beslutar kommunfullmäktige enligt .+?`,
   ),
+  whole(
+    String.raw`Med (\d+) ja-röster mot (\d+) nej-röster(?: och (\d+) som avstår)? finner ordförand(?:en|e) att kommunfullmäktige (?:beslutat att bifalla|bifaller) kommunstyrelsens? förslag(?: att besvara (?:motionen|de tre första att-satserna i motionen)(?: med föredragningen i ärendet)?)?`,
+  ),
   whole(String.raw`Vid omröstning lämnas (\d+) JA-röster och (\d+) NEJ-röster`),
   whole(
     String.raw`Efter avslutad omröstning konstaterar ordförande att (\d+) ledamöter röstat JA och (\d+) ledamöter röstat NEJ`,
@@ -354,6 +357,9 @@ export const ABSTAINED_ABSENT = whole(
 
 /** What a yes and a no stand for. */
 export const WORDING_BOTH: readonly RegExp[] = [
+  whole(
+    String.raw`Kommunfullmäktige godkänner följande omröstningsproposition: Rösta (?:JA|Ja) för att (?<yes>(?:(?! för ).)+?), (?:rösta )?(?:NEJ|Nej) för (?:att )?(?<no>(?:(?! röst).)+)`,
+  ),
   whole(
     String.raw`De ledamöter som vill (?<yes>(?:(?! röstar ).)+) röstar ja, de ledamöter som vill (?<no>(?:(?! röstar ).)+) röstar nej`,
   ),
@@ -377,6 +383,7 @@ export const NUMBERED_FIGURES = /^(?:Omröstningsresultat )?Omröstning (\d+),/u
 export const BEFORE_FIGURES: readonly RegExp[] = [
   whole('Vinner nej har (?:kommunfullmäktige|regionfullmäktige?) beslutat .+'),
   whole('Fullmäktige godkänner ordningen'),
+  whole('Omröstning begärs och genomförs'),
 ];
 
 // ---- Reservations
@@ -431,3 +438,62 @@ export const NOT_A_RESERVATION: readonly RegExp[] = [
   whole(String.raw`${NAME} anmäler (?:ett )?särskilt yttrande`),
   whole(String.raw`Ledamöter från ${PARTIES} lämnar protokollsanteckning enligt bilaga`),
 ];
+
+// ---- Uppsala: a decision is "Kommunfullmäktige beslutar" and "att …" points
+
+/** What may not follow a referral's motivation: it could hide a second decision. */
+const NOTHING_MORE = String.raw`(?:(?! (?:inte|samtidigt|samt|och|${ALSO_DECIDES}) ).)+`;
+
+export const ATT_OUTCOMES: readonly [LocalOutcome, RegExp][] = [
+  ['rejected', whole('att avslå motionen')],
+  // The subject is worded otherwise than in the title; the whole motion of the one who moved it.
+  [
+    'rejected',
+    whole(String.raw`att avslå motion om (?:(?! (?:och att|samt att|i den del) ).)+ från ${NAME}`),
+  ],
+  // Two points that say different things of one motion: the outcome is `other`.
+  [
+    'other',
+    whole(
+      'att besvara de (?:två|tre|fyra) första att-satserna i förslaget med föredragningen i ärendet',
+    ),
+  ],
+  ['other', whole('att bifalla den sista att-satsen genom att (?:(?! (?:samt att|avslå)).)+')],
+  ['approved', whole('att bifalla motionen')],
+  ['answered', whole('att besvara motionen med föredragning(?:en)? i ärendet')],
+  ['referred', whole(String.raw`att återremittera ärendet med motiveringen:? ${NOTHING_MORE}`)],
+  ['referred', whole('att inlämnade? motion(?:er)? överlämnas till kommunstyrelsen för beredning')],
+  ['approved', whole(String.raw`att för år \d{4} betala ut partistöd till (?:[^:;]+)`)],
+];
+
+export const ATT_APPROVALS: readonly RegExp[] = [
+  whole(String.raw`att (?:anta|godkänna|fastställa|revidera|arvodera) (?<object>${THING})`),
+  whole(String.raw`att inträdesordningen ersätter (?<object>${THING})`),
+  whole(
+    String.raw`att inträdesordningen (?<object>gäller från och med ${DATE} till och med ${DATE})(?: eller till dess att Uppsala kommunfullmäktige fattar beslut om en ny inträdesordning)?`,
+  ),
+  whole(String.raw`att kommunfullmäktige år \d{4} sammanträder följande datum: (?<object>.+?)`),
+  whole(String.raw`att lägga (?<object>sammanträdesplaneringen ${THING}) till handlingarna`),
+];
+
+export const ATT_FOR_THE_PROPOSAL: readonly RegExp[] = [
+  whole(
+    'Ordföranden finner att kommunfullmäktige bifaller (?:kommunstyrelsens|föreliggande) förslag(?: att besvara motionen)?',
+  ),
+  whole('Ordföranden finner att kommunfullmäktige beslutar att bifalla kommunstyrelsens förslag'),
+];
+
+export const ATT_HANDLING: readonly RegExp[] = [
+  whole(
+    String.raw`Ordföranden finner att det finns två förslag till beslut och ställer bifall till kommunstyrelsens förslag mot ${NAME} yrkande`,
+  ),
+];
+
+const AGAINST = String.raw`Närvarande ledamöter (?<marks>${MARK}(?:(?:, | och )${MARK})*) reserverar sig mot beslutet(?: om Mål och budget)?`;
+const IN_FAVOUR = String.raw` till förmån för (?:eget yrkande|bifall till motionen|att bifalla motionen|att lägga till (?:(?! med följande ).)+)`;
+
+/** A reservation without a text of its own, and one that the party's grounds follow. */
+export const MEMBERS_RESERVE = whole(`${AGAINST}${IN_FAVOUR}`);
+export const MEMBERS_RESERVE_WITH_TEXT = whole(
+  `${AGAINST}(?:${IN_FAVOUR})? med följande motivering:.*`,
+);

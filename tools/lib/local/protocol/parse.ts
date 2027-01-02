@@ -82,7 +82,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   for (const block of blocks) {
     const { paragraph } = block;
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
-    const raw = itemTitle(block, profile.diarienummer);
+    const raw = itemTitle(block, profile.diarienummer, profile.titleUntilBreak);
     if (!raw) warn('title_not_read');
     const parts = sections(block.lines);
     const kind = justFiled(parts)

@@ -99,6 +99,12 @@ const MOVERS_INSIDE = new RegExp(
   'gu',
 );
 
+/** "… om X från A (M) och B (S) m.fl." where a place names the movers after the subject. */
+const TRAILING_MOVERS = new RegExp(
+  String.raw` (?:från|av) (?:${NAME})(?: m\.fl\.)?\s*${PARTY_MARK}(?:(?:,| och) (?:${NAME})\s*${PARTY_MARK})*(?: m\.fl\.)?$`,
+  'u',
+);
+
 const GENERIC: Record<LocalItemKind, string> = {
   decision: 'Ärende',
   motion_answer: 'Motion',
@@ -186,7 +192,9 @@ export function safeTitle(
   names: KnownNames,
   profile: MinutesProfile,
 ): SafeTitle {
-  const title = cutMover(squash(raw)).replace(MOVERS_INSIDE, '');
+  const full = squash(raw);
+  const own = profile.moversLast ? full.replace(TRAILING_MOVERS, '') : full;
+  const title = cutMover(own).replace(MOVERS_INSIDE, '');
   const generic = { title: GENERIC[kind], shortened: title !== GENERIC[kind] };
   const masked = maskKnown(title, names, profile);
   const words = [...masked.matchAll(/[\p{L}\p{N}'’]+/gu)];

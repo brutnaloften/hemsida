@@ -27,6 +27,13 @@ export interface MinutesProfile {
    * clears URLs). A word, or a whole name of several words where one of them could be a person's.
    */
   titleNames: readonly string[];
+  /**
+   * The title is every line up to the case number, a heading or a blank, however short the lines:
+   * without it a short line that does not end mid-phrase ends the title.
+   */
+  titleUntilBreak?: boolean;
+  /** A title names the movers after the subject ("… om X från A (M)"): they are taken off. */
+  moversLast?: boolean;
 }
 
 const DEFAULT: MinutesProfile = {
@@ -74,6 +81,26 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Mobilt Akutpsykiatriskt team',
       'Västmanlands Teater',
     ],
+  },
+  'kommun/uppsala': {
+    diarienummer: /\b[A-Z]{2,4}-\d{4}-\d{5}\b/,
+    voteLists: ['grouped'],
+    parties: { UP: 'UPDEM' },
+    titleWords: ['Uppsala'],
+    titleNames: [
+      ...['Delårsuppföljning', 'Godkännande', 'Inlämnade', 'Inträdesordning', 'IOP'],
+      ...['Funktionsrätt', 'Jälla', 'Jällagymnasiet', 'Justitieombudsmannens', 'Kulturlyftet'],
+      ...['Löten', 'Storvreta', 'Tantjour', 'UKK'],
+      'Gunsta Busshållplats',
+      'IK Sirius',
+      'Ko på rot',
+      'Stadsskogens naturreservat',
+      'Svenska Kommun Försäkrings AB',
+      'Uppsala konsert & kongress',
+      'Uppsala konsert och kongress',
+    ],
+    titleUntilBreak: true,
+    moversLast: true,
   },
   'region/halland': {
     diarienummer: /\bRS\d{6}\b/,

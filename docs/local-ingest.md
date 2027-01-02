@@ -507,6 +507,38 @@ Traps: `/api/v2.0/meetings/<id>/download/Protocol` packs the minutes with every 
 up to about 200 MB at Västmanland) and is never used; some links are relative `/welcome-sv/` ones; Stockholm
 redirects a date without a meeting to `/404`, so meeting URLs are only taken from the list.
 
+## Link lists
+
+`tools/lib/local/adapters/link-list.ts`, adapter `linklist`: plain HTML pages that link the minutes as PDFs. One
+entry per host says which links are meetings and which file names are the council's minutes. The date of a
+meeting is read from its page's path. Uppsala links one page per meeting under `.../moten/<year>/<day>/`; a
+paragraph adjusted at once is a PDF of its own there, and the two are merged. The list shows the current year.
+
+Uppsala's minutes write a decision as "Kommunfullmäktige beslutar" and "att …" points (the `ATT_` shapes),
+reservations as "Närvarande ledamöter (X) reserverar sig …", votes in "Omröstningsdetaljer", titles over short
+lines up to the case number (`titleUntilBreak`) and movers after the subject (`moversLast`).
+
+### Uppsala (hemsida-iemu.18, 2027-01-02)
+
+All three meetings from 2026-10-15 with minutes, 127 items. Hand check of every item of 2026-11-09 and of every
+vote and reservation in all three, by the model that wrote the profile, not a person; votes and reservations
+were also counted by a separate script over the PDF text. The shapes were written from these same minutes, so
+later minutes will read worse.
+
+| Check                                                   | Result                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| Paragraphs                                              | all in the PDFs; the minutes of 2026-12-14 have no 126 |
+| Recorded votes (yes, no, abstain, absent and per party) | 3 of 3 exact                                           |
+| Reserving parties in 15 items                           | 34 of 34, none wrong                                   |
+| `not_stated` among 28 decisions and motion answers      | 2 (7 %): the budget and one motion with two answers    |
+| Titles cut with "…"                                     | 0                                                      |
+
+| Place   | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ------- | -------------- | -------------------------------- | --------------------- |
+| Uppsala | 9              | 2.1                              | about 15              |
+
+No model is used. Region Jönköpings län and Region Kalmar län are not done (`hemsida-iemu.18` follow-ups).
+
 ## Reachability
 
 A run on 2027-01-01 (table on epic `hemsida-iemu`) got an answer from every host except Malmö's two
