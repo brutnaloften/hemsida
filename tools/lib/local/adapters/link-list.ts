@@ -21,12 +21,20 @@ interface Listed {
   /** The file name of the council's own minutes. */
   minutes: RegExp;
   /** A further list page, with its year as the group; without it, the start page. */
-  year: RegExp;
+  year?: RegExp;
 }
 
 type Site = Paged | Listed;
 
 const SITES: Record<string, Site> = {
+  // One list page for all years. Other bodies have folders of their own.
+  'regionkalmar.se': {
+    folder:
+      /^\/globalassets\/dokument\/politik-och-paverkan\/demokrati-och-insyn\/protokoll\/regionfullmaktige\//,
+    // Both word orders. Paragraphs adjusted at once have a file of their own.
+    minutes:
+      /^20\d\d-\d\d-\d\d(?:-\d\d)?-+(?:protokoll-regionfullmaktige|regionfullmaktige-protokoll)[a-z0-9-]*\.pdf$/,
+  },
   'www.rjl.se': {
     folder: /^\/globalassets\/rjl\/demokrati\/regionfullmaktige\/20\d\d\//,
     // "protokoll-rf-…" in some years. Not "beslut-rf-…", a single decision printed on its own.
@@ -99,7 +107,7 @@ function listMeetings(html: string, listUrl: string): MeetingRef[] {
   const meetings = new Map<string, MeetingRef>();
   // A meeting is named by the start page and its date, also once its year has a page of its own.
   const own = SITES[new URL(listUrl).host];
-  const root = own && 'year' in own ? listUrl.replace(own.year, '') : listUrl;
+  const root = own && 'year' in own && own.year ? listUrl.replace(own.year, '') : listUrl;
   for (const { url, date } of listedFiles(html, listUrl).minutes) {
     const id = fileName(url);
     const ref = meetings.get(date) ?? { url: `${root}#${date}`, date, documents: [] };
@@ -131,7 +139,7 @@ function minutes(html: string, meetingUrl: string): DocumentRef[] {
 function moreLists(html: string, listUrl: string, term: string): string[] {
   const from = Number(term.slice(0, 4));
   const found = links(html, listUrl).flatMap(({ url, site }) => {
-    const year = 'year' in site ? Number(site.year.exec(url.pathname)?.[1]) : NaN;
+    const year = 'year' in site && site.year ? Number(site.year.exec(url.pathname)?.[1]) : NaN;
     return year >= from && year <= from + 4 ? [url.href] : [];
   });
   return [...new Set(found)];

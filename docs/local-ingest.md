@@ -538,7 +538,7 @@ later minutes will read worse.
 | ------- | -------------- | -------------------------------- | --------------------- |
 | Uppsala | 9              | 2.1                              | about 15              |
 
-No model is used. Region Kalmar län is not done (a `hemsida-iemu.18` follow-up).
+No model is used.
 
 ### Region Jönköpings län (hemsida-iemu.48, 2027-01-02)
 
@@ -582,6 +582,58 @@ Limits: an election's outcome is not read. A vote of an item that is the last of
 list, and a lead-in that begins a page is taken for the page header (the decision is then `not_stated`). A list
 headed "Bilaga 2, voteringslista 1" is not read, and the vote has totals only. Absent members are in no list,
 so their number is not stored. The secret ballot of 2026-11-10 § 147 gives `vote_figures_not_read`.
+
+### Region Kalmar län (hemsida-iemu.49, 2027-01-02)
+
+One list page links every body's PDFs for all years; only the `regionfullmaktige` folder is read. A meeting
+is the files of one date, so the paragraphs adjusted at once (a file of their own, with numbers far apart)
+are merged with the rest. A paragraph heading is told by what follows its number, "Ärendenummer"
+(`headingHead`), so a "§ 117" wrapped in a list of documents is never one. Handling is printed after a rule
+inside "Bakgrund" or "Överläggning" and has no heading (`sectionStarts`). A vote's list is an appendix,
+"Protokollsbilaga 58", with two members a row and the answer spelled out (`attached`), and each vote is tied
+to the appendix the sentence after its figures cites, since dozens of votes have the same figures. "Deltar
+inte." is no answer. A member printed without a party is given the one written after the same name
+elsewhere in the document. Nominations and extended appointments are elections (`titleKinds`).
+
+Both meetings from 2026-10-15 with minutes, 88 items. Hand check of every item of 2026-10-19 and of the
+decision and motion items, the votes and the reservations of 2026-11-25, by the model that wrote the
+profile, not a person; the votes were also counted by a separate script over the PDF text. The shapes were
+written from these same minutes.
+
+| Check                                               | Result                                  |
+| --------------------------------------------------- | --------------------------------------- |
+| Paragraphs                                          | 114-201, all accounted for              |
+| Recorded votes (yes, no, abstain and per party)     | 61 of 63 per party, 2 totals only       |
+| Reserving parties                                   | 3 of 3, none wrong                      |
+| `not_stated` among 21 decisions and motion answers  | 2 (10 %): the budget and one regulation |
+| Titles generic ("Valärende", a person's foundation) | 5, all elections                        |
+
+The minutes of 2026-11-25 contradict their own appendices for two budget votes (bilaga 43 and 44); those
+keep the totals of the text, with `vote_sum_mismatch`. One figures sentence there reads "34 jam 20 nej", and
+one names another proposal's number than the wording above it.
+
+**Older minutes, not fitted to:** the share of `not_stated` is far over the bar, so `handChecked` is not set
+and the weekly run does not take the place. Measured before any change was made for them.
+
+| Minutes    | `not_stated` among decisions and motion answers |
+| ---------- | ----------------------------------------------- |
+| 2025-05-22 | 24 of 27                                        |
+| 2025-09-25 | 12 of 14                                        |
+| 2025-11-26 | 4 of 14                                         |
+| 2026-03-05 | 8 of 18                                         |
+| 2026-05-28 | 20 of 31                                        |
+| 2026-09-24 | 5 of 6                                          |
+| All        | 73 of 110 (66 %)                                |
+
+All their paragraphs are read (checked against the list on each front page). Most of their votes are lost:
+the figures are in sentences no shape knows (method `not_stated`), and in 2025-11-26 the chair's row wraps
+in every list, so its 73 votes keep totals only.
+
+| Place         | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ------------- | -------------- | -------------------------------- | --------------------- |
+| Region Kalmar | 4              | 15                               | about 30              |
+
+No model is used.
 
 ## Sitevision
 

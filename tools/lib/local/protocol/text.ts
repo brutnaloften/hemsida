@@ -170,6 +170,8 @@ export function splitItems(
     decisionLead,
     reservationSection = false,
     contents = false,
+    headingHead,
+    appendixStart,
   }: {
     /** Take numbers outside the run too: minutes of paragraphs adjusted apart skip numbers. */
     gaps?: boolean;
@@ -179,6 +181,10 @@ export function splitItems(
     reservationSection?: boolean;
     /** The items are the paragraphs of the table of contents; without one there are none. */
     contents?: boolean;
+    /** What must follow the number on a heading line. */
+    headingHead?: RegExp;
+    /** A line where the appendices begin. */
+    appendixStart?: RegExp;
   } = {},
 ): {
   items: ItemBlock[];
@@ -189,7 +195,7 @@ export function splitItems(
   const found: Heading[] = [];
   lines.forEach((line, start) => {
     const match = HEADING.exec(line);
-    if (!match) return;
+    if (!match || (headingHead && !headingHead.test(match[3] ?? ''))) return;
     const n = Number(match[1]);
     found.push({
       key: `${n}${match[2] ?? ''}`,
@@ -218,7 +224,9 @@ export function splitItems(
   let run: number[] = [];
   for (const n of numbers) {
     // One or two headings that could not be read do not end the agenda.
-    run = run.length && n - run.at(-1)! <= 3 ? [...run, n] : [n];
+    // Where a heading is told by what follows its number, every one of them is an item, also in a
+    // file of the paragraphs adjusted at once, whose numbers are far apart.
+    run = headingHead || (run.length && n - run.at(-1)! <= 3) ? [...run, n] : [n];
     if (run.length > best.length) best = run;
   }
   const apart = gaps
@@ -252,7 +260,8 @@ export function splitItems(
       let stop = lines.findIndex(
         (l, at) =>
           at > c.start &&
-          ((APPENDIX.test(l) && !(reservationSection && /^\s*Reservation(er)?\s*$/.test(l))) ||
+          (appendixStart?.test(l) ||
+            (APPENDIX.test(l) && !(reservationSection && /^\s*Reservation(er)?\s*$/.test(l))) ||
             found.some((f) => f.start === at && f.n <= c.n)),
       );
       if (stop >= 0) {

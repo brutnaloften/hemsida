@@ -21,6 +21,7 @@ import {
 } from './text.ts';
 import type { MinutesText, ParseResult, ParseWarning } from './types.ts';
 import {
+  attachedLists,
   groupedLists,
   itemStatements,
   itemVotes,
@@ -112,6 +113,31 @@ function joinReferences(lines: readonly string[]): string[] {
   return out;
 }
 
+/** The lines with the profile's marks taken off, and a heading before each unheaded section. */
+function markSections(
+  lines: readonly string[],
+  { lineMarks = [], sectionStarts = [] }: MinutesProfile,
+): string[] {
+  if (!lineMarks.length && !sectionStarts.length) return [...lines];
+  let heading = '';
+  let previous = '';
+  return lines.flatMap((raw) => {
+    const line = lineMarks.reduce((l, mark) => l.replace(mark, ''), raw);
+    const text = squash(line);
+    const ended = previous === '' || /[.:”]$|^-{3}$/u.test(previous) || isHeading(previous);
+    if (squash(raw)) previous = squash(raw);
+    if (!text) return [line];
+    if (isHeading(text)) heading = text;
+    if (/^§/u.test(text)) heading = '';
+    const start = sectionStarts.find(
+      (s) => s.pattern.test(line) && (!s.afterSentence || (ended && heading !== 'Beslut')),
+    );
+    if (!start || heading === start.heading) return [line];
+    heading = start.heading;
+    return [start.heading, line];
+  });
+}
+
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
   const { pageFurniture } = profile;
   const pages = text.pages.map((page) =>
@@ -120,7 +146,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   // Where the profile names every header line, nothing else is dropped for being repeated.
   const keep = profile.furnitureOnly ? /(?:)/u : profile.diarienummer;
   const own = documentLines(pages, keep);
-  const lines = profile.wrappedReferences ? joinReferences(own) : own;
+  const lines = markSections(profile.wrappedReferences ? joinReferences(own) : own, profile);
   const {
     items: found,
     missing,
@@ -130,6 +156,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     decisionLead: profile.decisionLead,
     reservationSection: profile.reservationSection,
     contents: profile.contentsList,
+    headingHead: profile.headingHead,
+    appendixStart: profile.appendixStart,
   });
   // After the split, which looks for the lead-in.
   const blocks = found.map((b) => {
@@ -173,6 +201,15 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
     }
   }
+  if (profile.voteLists.includes('attached')) {
+    // Appended after the items; each item cites its appendix's number.
+    for (const list of attachedLists(lines, text.pages.join('\n'))) {
+      const { number } = list;
+      const cites = new RegExp(`protokollsbilaga ${number}(?!\\d)`, 'iu');
+      const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
+      lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
+    }
+  }
   if (profile.voteLists.includes('columns') && text.layoutPages) {
     lists.push(
       ...resultLists(
@@ -191,14 +228,25 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   for (const block of blocks) {
     const { paragraph } = block;
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
-    const raw = itemTitle(block, profile.diarienummer, profile.titleUntilBreak, profile.titleStop);
+    const whole = itemTitle(
+      profile.headingHead ? { ...block, head: '' } : block,
+      profile.diarienummer,
+      profile.titleUntilBreak,
+      profile.titleStop,
+    );
+    const raw = profile.titleTail ? whole.replace(profile.titleTail, '') : whole;
     if (!raw) warn('title_not_read');
     const parts = sections(block.lines);
-    const kind = justFiled(parts)
+    const common = justFiled(parts)
       ? 'motions_filed'
       : struck(parts)
         ? 'procedural'
         : itemKind(raw, parts);
+    const placeKind =
+      common === 'decision'
+        ? profile.shapes?.titleKinds?.find(([, title]) => title.test(raw))?.[0]
+        : undefined;
+    const kind = placeKind ?? common;
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');
     const diarienummer = profile.diarienummer.exec(head)?.[0];
 
@@ -217,7 +265,12 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     if (unread || read.unread) warn('vote_figures_not_read');
     const reservations = itemReservations(parts, profile);
     if (reservations.unclear || reservations.missed) warn('reservation_unclear');
-    const outcome = itemOutcome(parts, kind, raw, profile.shapes);
+    const said = profile.quotedWordings
+      ? parts.map((p) =>
+          p.heading === 'Beslut' ? { ...p, text: p.text.replace(/”[^”]*”/gu, '') } : p,
+        )
+      : parts;
+    const outcome = itemOutcome(said, kind, raw, profile.shapes);
     const decided = parts.some((p) => p.heading === 'Beslut' && p.text.trim());
     if (outcome === 'not_stated' && decided) warn('outcome_not_recognised');
     const named = raw ? safeTitle(raw, kind, names, profile) : undefined;

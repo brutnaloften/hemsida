@@ -4,7 +4,7 @@
  * (`other`, `not_stated`, totals only, no reservations) with a warning. Add a shape only for a
  * sentence seen in real minutes, and never one that matches a part of a sentence.
  */
-import type { LocalOutcome } from './types.ts';
+import type { LocalItemKind, LocalOutcome } from './types.ts';
 
 /** The whole sentence; its full stop may be missing at the end of a section. */
 const whole = (source: string, flags = 'u') => new RegExp(`^(?:${source})\\.?$`, flags);
@@ -646,6 +646,8 @@ export interface PlaceShapes {
    * motion or a proposal from the public.
    */
   standalone?: readonly RegExp[];
+  /** Titles of this place that name another kind than an ordinary decision. */
+  titleKinds?: readonly [LocalItemKind, RegExp][];
   /** Figures of a vote in this place's own words: yes, no and abstentions. */
   figures?: readonly RegExp[];
   /**
@@ -936,4 +938,118 @@ export const JONKOPING_SHAPES: PlaceShapes = {
   pairAbstained: whole(RJL_ABSTAINED),
   // The absent are counted in no list, so their number is not stored.
   besideVote: [whole(`${RJL_MEMBERS} (?:avstår från att rösta|är frånvarande)`)],
+};
+
+// ---- Region Kalmar län: "Beslut / Regionfullmäktige godkänner …"
+
+const RK_PARTY = String.raw`(?:${PARTY})`;
+const RK_PARTIES = `${RK_PARTY}(?:(?:, | och | samt )${RK_PARTY})*`;
+/** Free text with no word that would make it a second decision. */
+const RK_TEXT = String.raw`(?:(?! (?:men|samt uppdrar|och uppdrar|samtidigt) ).)+`;
+// "jam" for "ja," is a typing error in the minutes of 2026-11-25.
+const RK_FIGURES_END = String.raw`(?<!\p{L})med resultatet (\d+) ja(?: och |, |m )(\d+) nej(?: och (\d+) som avstår)?`;
+
+const RK_OUTCOMES: readonly [LocalOutcome, RegExp][] = [
+  ['rejected', whole(`Regionfullmäktige avslår medborgarförslaget om ${RK_TEXT}`)],
+  [
+    'referred',
+    whole(
+      `Regionfullmäktige överlämnar medborgarförslaget om ${RK_TEXT} till regionstyrelsen för beslut`,
+    ),
+  ],
+  [
+    'referred',
+    whole(
+      String.raw`Regionfullmäktige återremitterar ärendet genom minoritetsåterremiss med motiveringen att [^.]+`,
+    ),
+  ],
+  ['other', whole('Regionfullmäktige noterar informationen(?: till protokollet)?')],
+  // "motioner" and "medborgarförslag" would keep the approval of an account from being read as one.
+  [
+    'approved',
+    whole(
+      'Regionfullmäktige godkänner redovisningen (?:gällande ej färdigbehandlade motioner och medborgarförslag|av medborgarförslag som överlämnats till nämnd för beslut)',
+    ),
+  ],
+];
+
+const RK_NEUTRAL: readonly RegExp[] = [
+  whole('Beslutet är enhälligt'),
+  whole(
+    String.raw`Uppdrag(?:et|en) gäller (?:för perioden |för |från och med )(?:den )?(?:\d{1,2} \p{Ll}+(?: \d{4})?|bolagsstämman \d{4}) till och med (?:(?:den )?\d{1,2} \p{Ll}+ \d{4}|(?:års|bolags)stämman \d{4}|bolagsstämman \d{4})`,
+  ),
+  whole('Ekonomiska konsekvenser hanteras inom budgetram'),
+  whole('De ekonomiska konsekvenserna hanteras inom ordinarie budget- och planeringsprocess'),
+];
+
+const RK_APPROVALS: readonly RegExp[] = [
+  whole(String.raw`Regionfullmäktige nominerar (?<object>${RK_TEXT})`),
+  // After the quoted wording of the addition is taken off.
+  whole(
+    String.raw`Regionfullmäktige antar följande tillägg i (?<object>[^:]+): Tillägg under stycket [^:]+: Ekonomiska konsekvenser hanteras inom budgetram`,
+  ),
+  whole(
+    String.raw`Regionfullmäktige beslutar att följande ekonomiskt partistöd, utbildningsstöd samt stöd till ungdomspolitisk verksamhet betalas ut till (?<object>[^:]+):(?: [\p{L} ]+ – [\d ]+ kronor)+ [^.:]+ tilldelas [\d ]+ kronor i utbildningsstöd för perioden [^.:]+`,
+  ),
+  whole(String.raw`Regionfullmäktige förlänger uppdragstiden för (?<object>${RK_TEXT})`),
+  whole(
+    String.raw`Regionfullmäktige ger regiondirektören i uppdrag att fortsätta processen med (?<object>${RK_TEXT})`,
+  ),
+];
+
+const RK_CHAIR = '(?:Ordföranden?|Ålderspresidenten|Han|Hon)';
+const RK_PUT = String.raw`enligt (?:det redovisade förslaget|redovisat förslag|de redovisade förslagen|regionstyrelsens förslag|valberedningens förslag|arbetsutskottets förslag)`;
+
+const RK_FOR_THE_PROPOSAL: readonly RegExp[] = [
+  whole(
+    String.raw`Efter avslutad överläggning beslutar regionfullmäktige enligt (?:regionstyrelsens|valberedningens) förslag`,
+  ),
+  whole(
+    String.raw`(?:Efter avslutad överläggning )?(?:frågar ${RK_CHAIR}|${RK_CHAIR} frågar)(?: i tur och ordning)? om regionfullmäktige beslutar ${RK_PUT},? och(?: ${RK_CHAIR.toLowerCase()})? finner att så är fallet`,
+  ),
+  whole(`${RK_CHAIR} finner att så är fallet`),
+];
+
+const RK_HANDLING: readonly RegExp[] = [
+  whole(
+    String.raw`${RK_CHAIR} frågar(?: i tur och ordning)? om regionfullmäktige beslutar ${RK_PUT}`,
+  ),
+];
+
+const RK_RESERVATIONS: readonly RegExp[] = [
+  whole(
+    String.raw`(?:Samtliga ledamöter (?:från|för) )?(?<all>${RK_PARTIES}) reserverar sig mot beslutet till förmån för (?:respektive egna förslag|sina respektive egna förslag|sitt eget förslag|eget förslag|egna förslag)`,
+  ),
+];
+
+/** A lead-in that ends in a colon may stand before the wording, in the same sentence. */
+const RK_LEAD = String.raw`(?:(?:(?!röstar|Ledamot som).)*: )?`;
+
+export const KALMAR_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: RK_OUTCOMES,
+  neutral: RK_NEUTRAL,
+  approvals: RK_APPROVALS,
+  standalone: [],
+  titleKinds: [
+    ['election', /^(?:nominering av|förlängning av uppdrag)(?!\p{L})/iu],
+    ['procedural', /^information från(?!\p{L})/iu],
+  ],
+  forTheProposal: RK_FOR_THE_PROPOSAL,
+  handling: RK_HANDLING,
+  reservations: RK_RESERVATIONS,
+  figures: [
+    whole(
+      String.raw`Omröstningen får resultatet (\d+) ledamöter som röstar ja(?: respektive|,) (\d+) ledamöter som röstar nej(?: och (\d+) (?:ledamöter )?som avstår)?`,
+    ),
+    whole(
+      String.raw`Regionfullmäktige (?:avslår|bifaller|beslutar enligt) (?:(?! med resultatet ).)+ ${RK_FIGURES_END}`,
+    ),
+  ],
+  wordingYes: [whole(String.raw`${RK_LEAD}Ledamot som (?<yes>(?:(?! röstar ).)+) röstar ja`)],
+  wordingNo: [whole(String.raw`${RK_LEAD}Ledamot som (?<no>(?:(?! röstar ).)+) röstar nej`)],
+  besideVote: [
+    whole(String.raw`Hur varje ledamot röstar redovisas i protokollsbilaga \d+`),
+    whole('Omröstning begärs och genomförs enligt följande:?'),
+  ],
 };
