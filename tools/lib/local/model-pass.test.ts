@@ -69,6 +69,61 @@ describe('refusal', () => {
     expect(check('approved', QUOTE, 'motion_answer')).toBe('motion not granted');
   });
 
+  it('refuses where negation, a part, noting or an amendment makes the reading doubtful', () => {
+    const doubtful: [LocalItem['outcome'], string, LocalItem['kind'], string?][] = [
+      ['approved', 'Fullmäktige beslutar att förslaget inte ska antas.', 'decision'],
+      ['approved', 'Fullmäktige beviljar inte ansvarsfrihet för nämnden.', 'decision'],
+      ['approved', 'Fullmäktige beslutar att delvis bifalla motionen.', 'motion_answer'],
+      ['approved', 'Fullmäktige bifaller motionens första att-sats.', 'motion_answer'],
+      ['approved', 'Fullmäktige bifaller kommunstyrelsens förslag.', 'motion_answer'],
+      [
+        'approved',
+        'Fullmäktige beslutar enligt presidiets förslag.',
+        'decision',
+        'Fullmäktige noterar rapporten.',
+      ],
+      ['rejected', 'Fullmäktige avslår ändringsyrkandet.', 'decision'],
+      ['rejected', 'Fullmäktige avslår Moderaternas förslag.', 'decision'],
+      ['rejected', 'Fullmäktige avslår motionen.', 'motion_answer', 'Taxan godkänns.'],
+      ['rejected', 'Fullmäktige beslutar att inte avslå motionen.', 'motion_answer'],
+      [
+        'answered',
+        'Fullmäktige anser motionen besvarad.',
+        'motion_answer',
+        'Fullmäktige bifaller motionen.',
+      ],
+      ['referred', 'Fullmäktige beslutar att inte återremittera ärendet.', 'decision'],
+      ['referred', 'Beslutet överlämnas till kommunstyrelsen för verkställighet.', 'decision'],
+      ['tabled', 'Fullmäktige beslutar att inte bordlägga ärendet.', 'decision'],
+      ['withdrawn', 'Fullmäktige beslutar att dra tillbaka tillståndet.', 'decision'],
+    ];
+    for (const [outcome, quote, kind, beside = ''] of doubtful) {
+      const decision = `${beside} ${quote}`.trim();
+      const said = { paragraph: '3', text: decision, decision };
+      expect(check(outcome, quote, kind, said), quote).toBeDefined();
+    }
+  });
+
+  it('checks a quote against the decision, and a motion against the board, without a heading', () => {
+    const quote = 'Ordföranden finner att fullmäktige bifaller kommunstyrelsens förslag.';
+    const board = 'Kommunstyrelsen föreslår att motionen avslås.';
+    const said = { paragraph: '3', text: `${board} ${quote}`, decision: '' };
+    expect(check('approved', quote, 'decision', said)).toBe('unknown proposal');
+    const outside = { paragraph: '3', text: `${quote} Taxan noteras.`, decision: 'Taxan noteras.' };
+    expect(check('approved', quote, 'decision', outside)).toBe('quote not about the decision');
+  });
+
+  it('takes a motion that is granted or rejected by name', () => {
+    for (const [outcome, quote] of [
+      ['approved', 'Fullmäktige bifaller motionen.'],
+      ['rejected', 'Fullmäktige avslår motionen.'],
+      ['answered', 'Fullmäktige anser motionen besvarad.'],
+    ] as const) {
+      const said = { paragraph: '3', text: quote, decision: quote };
+      expect(check(outcome, quote, 'motion_answer', said), quote).toBeUndefined();
+    }
+  });
+
   it("refuses another body's decision", () => {
     const quote = 'Regionstyrelsen beslutar att godkänna taxan.';
     const said = { paragraph: '3', text: quote, decision: quote };
@@ -113,6 +168,14 @@ describe('createModelPass', () => {
     }
   });
 
+  it('keeps nothing without a cache directory', async () => {
+    const fake = answering(good);
+    const pass = createModelPass({ ask: fake.ask, maxCostUsd: 1 });
+    await pass.read(item, source);
+    await pass.read(item, source);
+    expect(fake.calls()).toBe(2);
+  });
+
   it('asks nothing over the cap, on a dry run or after three failures', async () => {
     const fake = answering(good);
     const capped = createModelPass({ ask: fake.ask, maxCostUsd: 0.000001, cacheDir });
@@ -144,12 +207,15 @@ describe('the text a model gets', () => {
       'Det får vila hos Anna Andersson (S).',
       'Ärendet',
       'Enligt Berit Bengtsson, anna.andersson@example.se, är taxan dyr. Bussen går.',
+      'tel 019-602 63 00 eller 0701234567. Dnr 2025/1234, 2026-05-28, 12 500 000 kronor.',
     ].join('\n');
     const { unread } = parseMinutes({ pages: [page] }, minutesProfile('region/halland'));
     expect(unread).toHaveLength(1);
     const { text, decision } = unread![0]!;
     expect(text).not.toMatch(/Anna|Andersson|Berit|Bengtsson|example/);
     expect(text).toContain('är taxan dyr');
+    expect(text).toContain('tel X eller X.');
+    expect(text).toContain('2025/1234, 2026-05-28, 12 500 000 kronor');
     expect(decision).toContain('Det får vila hos X X (S).');
   });
 });

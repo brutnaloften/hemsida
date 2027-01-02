@@ -682,7 +682,7 @@ The invariant `motion-yrkanden-unmatched` reports a riksmöte where under 95 % o
 
 ## Local data
 
-Council decisions, votes and motions for regions and kommuner (epic `hemsida-iemu`). The schemas are `src/schema/place.ts` and `src/schema/local-meeting.ts`; the site loads them as the `places`, `localMeetings` and `localMotions` collections, keyed by file path. The files are written by code from the places' own documents, with no model.
+Council decisions, votes and motions for regions and kommuner (epic `hemsida-iemu`). The schemas are `src/schema/place.ts` and `src/schema/local-meeting.ts`; the site loads them as the `places`, `localMeetings` and `localMotions` collections, keyed by file path. The files are written by code from the places' own documents; a model reads only the outcomes the code could not (`local-ingest.md`, "The model pass").
 
 ```text
 src/data/

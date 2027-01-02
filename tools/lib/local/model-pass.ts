@@ -67,25 +67,56 @@ const PROPOSED = /(?<!\p{L})(föreslår|föreslog|föreslagit|föreslås|försla
 /** Another body's decision. */
 const OTHER_BODY = /(styrelsen|nämnden|utskottet|beredningen|presidiet) (beslut|föreslå)/iu;
 
+/*
+ * Doubt is enough to leave an item unread: an unread outcome costs little, a wrong one much. The
+ * checks read `said`, what the item says the council decided, not only the quoted sentence.
+ */
+/** A no anywhere, whatever it is a no to. */
+const NEGATION = /(?<!\p{L})(inte|ej|icke|nej|ingen|inget|inga|utan att)(?!\p{L})/iu;
+/** A part of the matter only. */
+const PARTIAL = /delvis|att[- ]?sats|i övrigt|(?<!\p{L})(första|andra|tredje) (punkt|led|del)/iu;
+/** A counter-proposal, which can be what was voted down or through. */
+const AMENDMENT =
+  /ändrings|tilläggs|(?<!\p{L})tillägg|yrka|motförslag|med (följande |vissa )?(ändring|justering)/iu;
+const NOTING = /(?<!\p{L})noter|till handlingarna|till protokollet/iu;
+const GRANTS = /bifall|godkän|fastställ|bevilja|(?<!\p{L})(anta|antas|antar|antog)(?!\p{L})/iu;
 /** Outcomes that a decision cannot hold beside another one and still be only that other one. */
 const EXCLUSIVE: Partial<Record<LocalItem['outcome'], RegExp>> = {
-  rejected: /(?<!\p{L})(avslå|avslag)/iu,
+  rejected: /(?<!\p{L})(avslå|avslag|avslog)/iu,
   answered: /besvara/iu,
   referred: /återremi|remitter/iu,
   tabled: /bordl/iu,
 };
+/** Outcomes that leave no room for granting anything. */
+const NO_GRANT = new Set<LocalItem['outcome']>(['rejected', 'answered', 'referred', 'tabled']);
 /** Words that approve something by themselves, without "as the board proposed". */
 const APPROVES =
   /godkänn|fastställ|(?<!\p{L})anta|bevilja|bifall|utse|(?<!\p{L})ge[rs]?(?!\p{L})|uppdra/iu;
 /** Whose proposal is known to be what "beslutar enligt …" adopts, in a matter nobody moved to reject. */
 const FOLLOWED =
   /enligt (detta|(region|kommun)styrelsens|presidiets|beredningens|valberedningens|föreliggande)(?!\p{L})/iu;
-
-/** "beslutar att inte …", "att ej bifalla": a no written as a decision. */
-const NEGATED =
-  /(beslutar|godkänner|bifaller|antar) (att )?(inte|ej)(?!\p{L})|(?<!\p{L})(inte|ej) (att )?(bifall|godkän|anta|bevilj|fastställ)/iu;
+/** The mover's own matter, by name: rejecting "förslaget" may be rejecting a counter-proposal. */
+const MATTER = '(motionen|motion (av|om|från)|medborgarförslaget|ansökan|begäran)';
+const MATTER_REJECTED = new RegExp(
+  `(avslår|avslå|avslog) ${MATTER}(?!\\p{L})|(?<!\\p{L})${MATTER} (ska )?(avslås|avslogs)`,
+  'iu',
+);
+const MOTION_GRANTED = new RegExp(
+  `bifall\\p{L}* (till )?${MATTER}(?!\\p{L})|(?<!\\p{L})${MATTER} (ska )?bifall`,
+  'iu',
+);
+const WITHDRAWN_MATTER = /motion|medborgarförslag|interpellation|ärendet|ansökan/iu;
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+/** The decision and the quote; without a "Beslut" heading, every sentence on the council or chair. */
+const saidIn = (source: UnreadItem, quote: string) =>
+  [
+    quote,
+    ...(source.decision
+      ? [source.decision]
+      : source.text.split(/(?<=[.!?])\s+/u).filter((s) => /fullmäktige|ordförande/iu.test(s))),
+  ].join(' ');
 
 /** Why an answer is not used, or undefined when it is. */
 export function refusal(reply: Reply, item: LocalItem, source: UnreadItem): string | undefined {
@@ -95,10 +126,17 @@ export function refusal(reply: Reply, item: LocalItem, source: UnreadItem): stri
   const quote = squash(reply.quote).replace(/^Beslut (?=\P{Ll}|att )/u, '');
   if (quote.length < 15) return 'no quote';
   if (!source.text.includes(quote)) return 'quote not in the item';
-  // Outside "Beslut", only a sentence about what the council or its chair decided.
+  // Outside "Beslut", only a sentence about what the council or its chair decided, and with a
+  // "Beslut" heading only where what stands under it says the same.
+  const under = source.decision.includes(quote);
   if (
-    !source.decision.includes(quote) &&
-    !(/fullmäktige|ordförande/iu.test(quote) && /beslut|finner|bifall|avsl|godkänn/iu.test(quote))
+    !under &&
+    !(
+      /fullmäktige|ordförande/iu.test(quote) &&
+      /beslut|finner|bifall|avsl|godkänn/iu.test(quote) &&
+      (!source.decision ||
+        (outcome === 'approved' ? APPROVES : SAYS[outcome]).test(source.decision))
+    )
   ) {
     return 'quote not about the decision';
   }
@@ -108,26 +146,33 @@ export function refusal(reply: Reply, item: LocalItem, source: UnreadItem): stri
     outcome === 'other' &&
     [SAYS.rejected, SAYS.answered, /bifall/iu].filter((w) => w.test(quote)).length > 1;
   if (!SAYS[outcome].test(quote) && !mixed) return 'quote does not say the outcome';
+
+  const said = under ? source.decision : saidIn(source, quote);
+  if (NEGATION.test(said)) return 'negation';
+  if (PARTIAL.test(said)) return 'partial';
+  if (AMENDMENT.test(said)) return 'amendment';
+  if (outcome === 'other') return undefined;
+  if (NOTING.test(said)) return 'noting';
   // One sentence of a decision in several parts does not give the outcome of the item.
   const beside = Object.entries(EXCLUSIVE).some(
-    ([other, words]) => other !== outcome && words.test(source.decision),
+    ([other, words]) => other !== outcome && words.test(said),
   );
-  if (outcome !== 'other' && beside) return 'the decision says more';
+  if (beside || (NO_GRANT.has(outcome) && GRANTS.test(said))) return 'the decision says more';
+  if (outcome === 'rejected' && !MATTER_REJECTED.test(quote)) return 'what is rejected is unclear';
+  if (outcome === 'referred' && /verkställ|kännedom/iu.test(quote)) return 'not a referral';
+  if (outcome === 'withdrawn' && !WITHDRAWN_MATTER.test(quote))
+    return 'what is withdrawn is unclear';
   if (outcome === 'approved') {
-    if (SAYS.rejected.test(quote) || SAYS.tabled.test(quote)) return 'quote says more';
-    if (NEGATED.test(quote)) return 'quote says more';
+    if (/avskriv|avskrev/iu.test(said)) return 'the decision says more';
+    const doubted = /avsl[aåo]|återremi/iu.test(source.text);
     // "Beslutar enligt … förslag" is a yes only if the proposal was not to reject or send back.
-    if (
-      !APPROVES.test(quote) &&
-      /enligt/iu.test(quote) &&
-      (!FOLLOWED.test(quote) ||
-        /avsl[aå]|återremi/iu.test(source.text) ||
-        /medborgar|motion/iu.test(item.title))
-    ) {
+    if (/förslag/iu.test(quote) && doubted) return 'unknown proposal';
+    if (!APPROVES.test(quote) && /enligt/iu.test(quote) && !FOLLOWED.test(quote)) {
       return 'unknown proposal';
     }
     // A motion is approved only where it is granted, not where an answer to it is adopted.
-    if (item.kind === 'motion_answer' && !/bifall/iu.test(quote)) return 'motion not granted';
+    const motion = item.kind === 'motion_answer' || /medborgar|motion/iu.test(item.title);
+    if (motion && !MOTION_GRANTED.test(quote)) return 'motion not granted';
   }
   return undefined;
 }
@@ -176,7 +221,8 @@ export function createModelPass(options: {
   ask: Ask;
   /** Of the whole run. A call is made only while its worst case fits. */
   maxCostUsd: number;
-  cacheDir: string;
+  /** Without it nothing is read from or written to a cache, as for made-up answers. */
+  cacheDir?: string;
   model?: string;
 }): ModelPass {
   const { ask, maxCostUsd, cacheDir, model = MODEL } = options;
@@ -185,8 +231,8 @@ export function createModelPass(options: {
   let counts = noModelCounts();
 
   async function answer(request: Request, dryRun: boolean): Promise<unknown> {
-    const file = resolve(cacheDir, `${cacheKey(request)}.json`);
-    if (existsSync(file)) {
+    const file = cacheDir && resolve(cacheDir, `${cacheKey(request)}.json`);
+    if (file && existsSync(file)) {
       counts.cached++;
       return (JSON.parse(readFileSync(file, 'utf8')) as { output: unknown }).output;
     }
@@ -212,8 +258,8 @@ export function createModelPass(options: {
     spent += reply.cost_usd;
     counts.costUsd += reply.cost_usd;
     // A reply without an answer is not cached, so that it is asked again.
-    if (reply.output !== null && reply.output !== undefined) {
-      mkdirSync(cacheDir, { recursive: true });
+    if (file && reply.output !== null && reply.output !== undefined) {
+      mkdirSync(cacheDir!, { recursive: true });
       writeJsonAtomic(file, { output: reply.output });
     }
     return reply.output ?? null;

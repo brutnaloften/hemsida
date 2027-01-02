@@ -22,6 +22,10 @@ const STARTERS = new Set(
   ).split(' '),
 );
 
+/** Swedish phone numbers, written with a space or hyphen after the area code, or mobile ones. */
+const PHONE =
+  /(?<![\p{L}\d/-])(?:(?:\+46[\s-]?|0)\d{1,3}[\s-]\d{2,3}(?:\s?\d{2}){1,3}|07\d{8})(?![\d/-])/gu;
+
 export function nameMask(
   document: string,
   names: KnownNames,
@@ -46,5 +50,6 @@ export function nameMask(
     squash(text)
       .replace(/\S+@\S+/gu, 'X')
       .replace(/\d{6,8}[-+]\d{4}/gu, 'X')
+      .replace(PHONE, 'X')
       .replace(WORD, (w) => (!/\p{Lu}/u.test(w) || keeps(w) ? w : 'X'));
 }

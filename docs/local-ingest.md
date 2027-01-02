@@ -456,13 +456,20 @@ node --experimental-strip-types tools/ingest-local.ts --place region/halland --r
 - `--max-cost` (USD, default 0.35) caps a run. A call is made only while its worst case still fits. CI uses
   0.35, so that five runs in a month stay under 2 USD.
 - Names are replaced by "X" before the call (`protocol/mask.ts`): a word with a capital is kept only if it is
-  a party's, a listed word, or one the document also writes in lower case and never beside a party.
+  a party's, a listed word, or one the document also writes in lower case and never beside a party. E-mail
+  addresses, personal identity numbers and phone numbers are masked too.
 - The answer is an outcome and one quoted sentence. It is used only when the sentence is in the item word for
-  word, stands under "Beslut" or is about what the council or its chair decided, is neither a proposal nor
-  another body's, and says the outcome (`refusal()`). An adopted answer to a motion is not `approved`.
-  Anything else leaves `not_stated`.
+  word, is neither a proposal nor another body's, and says the outcome (`refusal()`). With a "Beslut" heading
+  the sentence stands under it, or is about what the council or its chair decided and what stands under the
+  heading says the same.
+- The checks refuse on doubt, reading what the item says was decided (under "Beslut", else every sentence on
+  the council or its chair) and the quote: any negation, part ("delvis", "att-sats"), counter-proposal or
+  amendment; for all but `other`, noting, or words of another outcome. `rejected` must name the motion or
+  request, a granted motion must too, and "as proposed" is not used where the item has avslag or
+  återremiss. An adopted answer to a motion is not `approved`. Anything else leaves `not_stated`.
 - A filled item has `outcomeSource: "model"` and the site puts the small "AI" tag beside its result.
-- Answers are cached by their whole request in `tools/out/local-model-cache` (kept between CI runs). A run
+- Answers are cached by their whole request in `tools/out/local-model-cache` (kept between CI runs);
+  `--judge fake` neither reads nor writes it. A run
   without `--judge` keeps what a model read, as long as the meeting's files are the same.
 - A meeting that is not read again (unchanged files, or older than 60 days) is not asked about: a failed or
   capped call stays unread until a run with `--recheck`.
@@ -472,24 +479,23 @@ there costs more than a missing one.
 
 ### Backfill and older minutes (hemsida-iemu.59, 2027-01-02)
 
-The stored meetings of 2026-2030 were backfilled on the local login: 14 of 30 `not_stated` decisions and
-motion answers were read, all 14 answers checked against the item by the model that wrote the pass, none
-wrong. The older minutes that keep four places out of the weekly run were read again with the same code:
+The stored meetings of 2026-2030 were backfilled on the local login: 8 of 30 `not_stated` decisions and
+motion answers are read. An earlier version of the checks used 14 answers, all right when compared with the
+item; the other 6 are now refused on a negation or an amendment in the decision. The older minutes that keep
+four places out of the weekly run were read again with the same code:
 
 | Older minutes (2022-2026)    | Items | `not_stated` by code | after the pass |
 | ---------------------------- | ----- | -------------------- | -------------- |
-| Halland, 3 meetings          | 48    | 38 (79 %)            | 11 (23 %)      |
-| Örebro län, 3 meetings       | 38    | 29 (76 %)            | 12 (32 %)      |
-| Region Kalmar, 6 meetings    | 111   | 74 (67 %)            | 8 (7 %)        |
-| Region Jönköping, 6 meetings | 99    | 53 (54 %)            | 22 (22 %)      |
+| Halland, 3 meetings          | 48    | 38 (79 %)            | 15 (31 %)      |
+| Örebro län, 3 meetings       | 38    | 29 (76 %)            | 19 (50 %)      |
+| Region Kalmar, 6 meetings    | 111   | 74 (67 %)            | 14 (13 %)      |
+| Region Jönköping, 6 meetings | 99    | 53 (54 %)            | 32 (32 %)      |
 
-All accepted quotes of an earlier, looser version of the checks were read, and 36 of them with the item's
-decision beside them; the doubtful ones (a member's own proposal, "as proposed" where someone moved to
-reject) led to the checks that now refuse them. Newly filed motions that the code takes for motion answers
-(Jönköping) are read as `other` ("noted"), which is what the minutes say.
+The checks cost fills on purpose: many refused answers were right. Newly filed motions that the code takes
+for motion answers (Jönköping) are read as `other` ("noted"), which is what the minutes say.
 
-No place is `handChecked` by this: Halland, Örebro län and Jönköping stay above 10 %, and Region Kalmar,
-under it for outcomes, still loses most older votes, which the pass does not read (`hemsida-1o2u`).
+No place is `handChecked` by this: all four stay above 10 %, and Region Kalmar also loses most older votes,
+which the pass does not read (`hemsida-1o2u`).
 
 ### Measurement before the pass (hemsida-iemu.36, 2027-01-01)
 

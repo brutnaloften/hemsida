@@ -97,7 +97,8 @@ const model =
               ? claudeAsk()
               : fakeAsk,
         maxCostUsd: maxCost,
-        cacheDir: resolve(root, 'tools/out/local-model-cache'),
+        // A fake answer must never stand for a real one later.
+        cacheDir: args.judge === 'fake' ? undefined : resolve(root, 'tools/out/local-model-cache'),
       });
 
 const session = createFetchSession({

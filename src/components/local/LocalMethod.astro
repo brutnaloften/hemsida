@@ -22,10 +22,11 @@ const link = 'underline underline-offset-4 hover:text-foreground';
   <p>
     Vi visar beslut som region- och kommunfullmäktige fattar. Val finns bara med på mötets egen
     sida, och bara när fullmäktige röstade om dem eller någon reserverade sig. Interpellationer
-    visar vi inte. Ett program läser besluten ur fullmäktiges egna protokoll, utan någon
-    AI-modell. Ett möte kommer med först när protokollet är publicerat. Programmet förstår inte
-    alla formuleringar, och då kan resultatet, omröstningen eller en reservation saknas. Vi följer
-    ännu inte löften i regioner och kommuner.
+    visar vi inte. Ett program läser besluten ur fullmäktiges egna protokoll. Ett möte kommer med
+    först när protokollet är publicerat. Programmet förstår inte alla formuleringar. När det missar
+    resultatet försöker en AI-modell (Claude) läsa det, och de resultaten är märkta AI. Ibland
+    saknas ändå resultatet, omröstningen eller en reservation. Vi följer ännu inte löften i
+    regioner och kommuner.
   </p>
   {
     covered.length > 0 && (
