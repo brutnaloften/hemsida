@@ -641,6 +641,18 @@ export interface PlaceShapes {
   reservations: readonly RegExp[];
   neutral: readonly RegExp[];
   withdrawn: readonly RegExp[];
+  /**
+   * A yes that says so by itself, without a finding for the board's proposal. Never read for a
+   * motion or a proposal from the public.
+   */
+  standalone?: readonly RegExp[];
+  /** Figures of a vote in this place's own words: yes, no and abstentions. */
+  figures?: readonly RegExp[];
+  /** What a yes and what a no stand for, each a sentence of its own, right before the figures. */
+  wordingYes?: readonly RegExp[];
+  wordingNo?: readonly RegExp[];
+  /** Says something about a vote that is neither figures nor wording. */
+  besideVote?: readonly RegExp[];
 }
 
 export const NO_PLACE_SHAPES: PlaceShapes = {
@@ -663,4 +675,152 @@ export const OREBRO_SHAPES: PlaceShapes = {
   reservations: OREBRO_RESERVATIONS,
   neutral: OREBRO_NEUTRAL,
   withdrawn: OREBRO_WITHDRAWN,
+};
+
+// ---- Region Stockholm: "Regionfullmäktige beslutar följande." and numbered points
+
+const RS_CASE = String.raw`(?: \((?:RS|LS) \d{4}[-–]\d{4}\))?`;
+/** Words that limit a yes, or a verb that decides something else beside it. */
+const RS_LIMITS = String.raw`utom|förutom|delvis|utgår|upphävs|avskaffas|avskrivs|avvecklas|entledigas|upphör|bordläggs|avslutas`;
+/** Free text of a yes: no word of a second decision, and no "att" clause. */
+const RS_TEXT = without(String.raw`${SECOND}|(?<!\p{L})(?:att|${RS_LIMITS})(?!\p{L})`);
+/** What is asked of someone who is given an assignment: an "att" clause is its own. */
+const RS_TASK = without(String.raw`${SECOND}|(?<!\p{L})(?:${RS_LIMITS})(?!\p{L})`);
+
+export const STOCKHOLM_STANDALONE: readonly RegExp[] = [
+  whole(String.raw`${RS_TEXT} fastställs till \d+,\d+ öre per skattekrona`),
+  whole(String.raw`${RS_TEXT},? (?:godkänns|antas|fastställs)(?:,? bilaga \d+)?`),
+  whole(String.raw`${RS_TEXT} fastställs i enlighet med bilaga till ${RS_TEXT}`),
+  whole(
+    String.raw`${RS_TEXT} godkänns i enlighet med bilaga \d+ och de eventuella smärre justeringar som Bolagsverket kan komma att påkalla`,
+  ),
+  whole(
+    String.raw`${RS_TEXT}, bilaga \d+, fastställs att gälla från och med den ${DATE} och nu gällande ${RS_TEXT} upphör därmed att gälla`,
+  ),
+  whole(
+    String.raw`${RS_TEXT} antas gälla från och med den ${DATE} och ersätter därmed ${RS_TEXT}${RS_CASE}${RS_CASE}`,
+  ),
+  whole(String.raw`${RS_TEXT}, fastställs och skickas till ${RS_TEXT} senast den ${DATE}`),
+  whole(
+    String.raw`Styrelsen(?:s ledamöter)? (?:för|i) ${RS_TEXT} beviljas ansvarsfrihet(?: för (?:verksamhetsåret|år))? \d{4}${RS_CASE}`,
+  ),
+  whole(String.raw`${RS_TEXT} tillförs ett utökat eget kapital om ${RS_TEXT}`),
+  whole(
+    String.raw`Beslut i Budget \d{4} om ${RS_TEXT} genomförs i form av ${RS_TEXT} för månadsavlönade medarbetare`,
+  ),
+  whole(
+    String.raw`(?:Regionstyrelsen|Stämmoombud) uppdras att (?:stödja|införa|vidta|ta fram|på bolagsstämma) ${RS_TASK}`,
+  ),
+  whole(String.raw`\p{Lu}[\p{Ll}]+ AB ges i uppdrag att(?:,)? ${RS_TASK}`),
+  whole(String.raw`Trygghetskommissionen avskaffas`),
+  whole(
+    String.raw`Trafiknämnden medges rätt att(?:, under förutsättning av ${RS_TEXT},)? fortsätta genomförandefasen avseende ${RS_TEXT}`,
+  ),
+  whole(
+    String.raw`Föredragningsskyldigheten som idag åvilar ${RS_TEXT} delas upp i två delar under perioden från och med den ${DATE} till och med den ${DATE}`,
+  ),
+];
+
+const RS_NEUTRAL: readonly RegExp[] = [
+  whole('Paragrafen justeras omedelbart'),
+  whole('Regionstyrelsen är pensionsmyndighet inom Region Stockholm'),
+  whole(String.raw`Kvarstår hos ${NAME} gör ${RS_TEXT}`),
+  whole(
+    String.raw`Föredragandeansvaret för ${RS_TEXT} tillfaller vikarierande regionrådet ${NAME}`,
+  ),
+  // Notes with the case number after it.
+  whole(String.raw`${RS_TEXT} läggs till handlingarna \((?:RS|LS) \d{4}-\d{4}\)`),
+  // The motions that are still being prepared.
+  whole(
+    'De motioner som inte avskrivs och som vid utgången av \\d{4} haft en beredningstid på mer än ett år och ännu inte beretts slutligt ska fortsätta beredas och redovisas i regionfullmäktige senast december \\d{4}',
+  ),
+];
+
+const RS_CASES = String.raw`(?:RS|LS) \d{4}-\d{4}`;
+const RS_OUTCOMES: readonly [LocalOutcome, RegExp][] = [
+  // The report on the motions still open; "inte" names which they are.
+  [
+    'other',
+    whole(
+      'Redovisning över beredningen av motioner som väckts i regionfullmäktige och som inte slutligt handlagts av regionfullmäktige läggs till handlingarna',
+    ),
+  ],
+  // Several motions written off at once, by their case numbers.
+  [
+    'lapsed',
+    whole(
+      String.raw`Motionerna, ${RS_CASES}(?:(?:, | och )${RS_CASES})* avskrivs från vidare handläggning`,
+    ),
+  ],
+];
+
+const RS_FOUND = String.raw`(?:finner|konstaterar|fann|konstaterade) att (?:regionfullmäktige|fullmäktige)`;
+const RS_CHAIR = '(?:Ordföranden?|Interimsordföranden)';
+
+export const STOCKHOLM_FOR_THE_PROPOSAL: readonly RegExp[] = [
+  whole(
+    String.raw`Ordföranden frågar på (?:regionstyrelsens )?förslag till beslut och konstaterar att regionfullmäktige (?:beslutar|beslutade) att bifalla detta`,
+  ),
+  whole(
+    String.raw`Ordföranden frågade på beslut enligt utsänt förslag och konstaterade att regionfullmäktige beslutade att bifalla detta`,
+  ),
+  whole(
+    String.raw`Ordföranden ställer (?:inledningsvis )?de (?:två|tre|fyra) förslagen till beslut mot varandra och finner att regionfullmäktige beslutar i enlighet med regionstyrelsens förslag till beslut`,
+  ),
+  whole(
+    String.raw`${RS_CHAIR} konstaterade att det fanns ett förslag ${without(String.raw`${RS_FOUND}|(?<!\p{L})(?:avsl|bifall)`)}, ställde därefter proposition på förslaget och fann att regionfullmäktige biföll det`,
+  ),
+];
+
+export const STOCKHOLM_HANDLING: readonly RegExp[] = [
+  whole(
+    'Ordföranden frågar därefter om beslutet kan justeras omedelbart och konstaterar att regionfullmäktige beslutar om omedelbar justering',
+  ),
+  whole(
+    'Interimsordföranden frågade om paragrafen kan justeras omedelbart och fann att regionfullmäktige biföll det',
+  ),
+  whole(
+    'Ordföranden frågade om paragrafen kan justeras omedelbart och fann att regionfullmäktige biföll det',
+  ),
+  // A side motion that fell.
+  whole(
+    String.raw`Ordföranden ställer sedan avslag mot bifall på \p{Lu}\p{Ll}+s förslag till tilläggsbeslut och konstaterar att fullmäktige avslår detta`,
+  ),
+];
+
+export const STOCKHOLM_RESERVATIONS: readonly RegExp[] = [
+  whole(
+    String.raw`(?<all>${PARTY})s ledamöter reserverar sig till förmån för eget förslag till (?:tilläggs)?beslut(?: avseende säryrkanden samt beslut om budget i övrigt)?`,
+  ),
+];
+
+// Present tense in the term's minutes, past tense in the earlier ones.
+const STOCKHOLM_FIGURES: readonly RegExp[] = [
+  whole(
+    String.raw`Efter omröstning(?:en)? konstatera(?:r|de) (?:(?:förste |andre )?vice )?ordföranden att sammanräkningstablån visa(?:r|de) (\d+) ja-röster och (\d+) nej-röster, samt (?:att )?(\d+) (?:som )?avst(?:år|od)`,
+  ),
+];
+const STOCKHOLM_WORDING_YES: readonly RegExp[] = [
+  whole(String.raw`Den som önska(?:r|de) (?<yes>(?:(?! röst(?:ar|ade) ).)+) röst(?:ar|ade) ja`),
+];
+const STOCKHOLM_WORDING_NO: readonly RegExp[] = [
+  whole(String.raw`Den som önska(?:r|de) (?<no>(?:(?! röst(?:ar|ade) ).)+) röst(?:ar|ade) nej`),
+];
+
+const STOCKHOLM_BESIDE_VOTE: readonly RegExp[] = [
+  whole(String.raw`Hur ledamöterna röst(?:ar|ade) framgår av (?:voterings|under)bilaga(?: \w+)?`),
+];
+
+export const STOCKHOLM_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: RS_OUTCOMES,
+  forTheProposal: STOCKHOLM_FOR_THE_PROPOSAL,
+  handling: STOCKHOLM_HANDLING,
+  reservations: STOCKHOLM_RESERVATIONS,
+  neutral: RS_NEUTRAL,
+  standalone: STOCKHOLM_STANDALONE,
+  figures: STOCKHOLM_FIGURES,
+  wordingYes: STOCKHOLM_WORDING_YES,
+  wordingNo: STOCKHOLM_WORDING_NO,
+  besideVote: STOCKHOLM_BESIDE_VOTE,
 };

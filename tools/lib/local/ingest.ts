@@ -20,6 +20,7 @@ import {
 } from '../schema.ts';
 import { linklist } from './adapters/link-list.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
+import { regionStockholm } from './adapters/region-stockholm.ts';
 import { sitevision } from './adapters/sitevision.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
@@ -29,7 +30,12 @@ import type { ParseResult } from './protocol/types.ts';
 import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
-export const ADAPTERS: Readonly<Record<string, Adapter>> = { linklist, meetingplus, sitevision };
+export const ADAPTERS: Readonly<Record<string, Adapter>> = {
+  linklist,
+  meetingplus,
+  'region-stockholm': regionStockholm,
+  sitevision,
+};
 
 /**
  * A meeting older than this whose minutes are stored is not asked for again, unless `recheck`: a
@@ -196,10 +202,16 @@ export async function ingestPlace(
     }
 
     let refs: DocumentRef[];
+    let source = ref.url;
     try {
-      refs = ref.documents ?? adapter!.minutes((await get(ref.url)).text(), ref.url);
+      if (ref.documents) refs = ref.documents;
+      else if (adapter!.minutesPage) {
+        const inner = adapter!.minutesPage((await get(source)).text(), source);
+        if (inner) source = inner;
+        refs = inner ? adapter!.minutes((await get(source)).text(), source) : [];
+      } else refs = adapter!.minutes((await get(source)).text(), source);
     } catch (err) {
-      return failed(ref.url, err);
+      return failed(source, err, ref.url);
     }
     if (refs.length === 0) {
       if (known && known.documents.length > 0) {
@@ -345,11 +357,15 @@ export async function ingestPlace(
 
   try {
     const meetings = new Map<string, MeetingRef>();
-    for (const start of config.start) {
+    const lists = [...config.start];
+    // Grows while it is read: a list may point to further ones.
+    for (const start of lists) {
       let found: MeetingRef[];
+      let more: string[];
       try {
         const html = (await get(start)).text();
         found = adapter.listMeetings(html, start);
+        more = adapter.moreLists?.(html, start, term) ?? [];
         for (const date of adapter.unread?.(html, start) ?? []) {
           if (date <= today && termOfDate(date) === term) {
             result.warnings.push({ meeting: start, date, code: 'file_not_understood' });
@@ -359,8 +375,9 @@ export async function ingestPlace(
         failed(start, err);
         continue;
       }
+      lists.push(...more.filter((url) => !lists.includes(url)));
       // A list with no meetings at all means the page is not the one the adapter knows.
-      if (found.length === 0) {
+      if (found.length === 0 && more.length === 0) {
         result.failures.push({ url: start, detail: 'no meetings in the list', kind: 'invalid' });
       }
       for (const m of found) meetings.set(m.url, m);

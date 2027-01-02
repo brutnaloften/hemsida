@@ -48,7 +48,8 @@ export function itemKind(title: string, parts: readonly Section[] = []): LocalIt
 }
 
 function titleKind(title: string): LocalItemKind {
-  const t = title.toLowerCase();
+  // A matter tabled or sent back earlier keeps its kind.
+  const t = title.toLowerCase().replace(/^(?:(?:bordlagd|återremitterad) )+/, '');
   if (
     /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|välkomsthälsning|föredragningspromemoria)(?!\p{L})/u.test(
       t,
@@ -57,6 +58,14 @@ function titleKind(title: string): LocalItemKind {
     return 'procedural';
   }
   if (/^(bordlagda motioner)/.test(t)) return 'procedural';
+  // The formalities a meeting opens with.
+  if (
+    /^(inledning och justering|bekräftande av fullmäktiges beslutsförhet|tillkännagivande av fullmäktiges sammanträde)(?!\p{L})/u.test(
+      t,
+    )
+  ) {
+    return 'procedural';
+  }
   if (/^(anmälan av |inkomna |nyväckta |nya )(inkomna |nya )?motion/.test(t)) {
     return 'motions_filed';
   }
@@ -75,6 +84,7 @@ function titleKind(title: string): LocalItemKind {
     /(?<!\p{L})(val|valärenden?|valförslag|fyllnadsval|avsägelser?)(?!\p{L})|entlediga|^val av|rösträkning och mandatfördelning/u.test(
       t,
     ) ||
+    /^(befrielse från uppdrag|valberedningens förslag$)/u.test(t) ||
     // A replacement, also as the county administrative board reports it.
     /^(beslut från länsstyrelsen.* om )?(ny|nya) (ledamot|ledamöter|ersättare)(?!\p{L})/u.test(t)
   ) {
@@ -209,6 +219,13 @@ function sentenceOutcome(
   }
   // Adopting something says nothing about a motion.
   if (kind === 'motion_answer' || PUBLIC_PROPOSAL.test(joined(title))) return undefined;
+  const own = joined(sentence);
+  if (place.standalone?.some((shape) => shape.test(own))) {
+    // Held to the same words as every other yes: a limit leaves it unread, and an assignment to
+    // look into something is no yes by itself.
+    if (QUALIFIER.test(own)) return undefined;
+    return LOOKS_INTO.test(own) ? 'none' : 'approved';
+  }
   for (const shape of APPROVALS) {
     const match = shape.exec(sentence);
     if (!match) continue;

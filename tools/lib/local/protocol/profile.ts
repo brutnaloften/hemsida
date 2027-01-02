@@ -7,11 +7,13 @@
  * How a vote appendix lists the members:
  * - `named`: "Name (P), Ledamot Ja", running text or one per line;
  * - `columns`: a table where the column of an X is the vote (needs the layout text);
- * - `grouped`: a heading per answer ("Röstat JA") followed by the names.
+ * - `grouped`: a heading per answer ("Röstat JA") followed by the names;
+ * - `sheets`: a printed sheet per vote from the voting system, with its figures and the names under
+ *   "Följande personer har röstat: …".
  */
-import { OREBRO_SHAPES, type PlaceShapes } from './shapes.ts';
+import { OREBRO_SHAPES, STOCKHOLM_SHAPES, type PlaceShapes } from './shapes.ts';
 
-export type VoteListFormat = 'named' | 'columns' | 'grouped';
+export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -47,6 +49,17 @@ export interface MinutesProfile {
    * without it a short line that does not end mid-phrase ends the title.
    */
   titleUntilBreak?: boolean;
+  /** The minutes open with a list of their paragraphs: those are the items, and no others. */
+  contentsList?: boolean;
+  /** Lines at the top or bottom of a page that are its header or footer, however few repeat them. */
+  pageFurniture?: RegExp;
+  /** A line that ends the title of an item without a case number. */
+  titleStop?: RegExp;
+  /**
+   * An item ends at its list of recipients: what is printed after it is an appendix, of which only
+   * the vote lists are read.
+   */
+  endsAtRecipients?: boolean;
   /** A title names the movers after the subject ("… om X från A (M)"): they are taken off. */
   moversLast?: boolean;
 }
@@ -143,6 +156,46 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Kilsmo',
       'Ej',
       'Enkel',
+    ],
+  },
+  'region/stockholm': {
+    // Not the protocol's own number, which every page header carries.
+    diarienummer: /(?<!PROTOKOLL {1,3})\bRS \d{4}-\d{4}\b(?! {0,3}PROTOKOLL)/u,
+    voteLists: ['sheets'],
+    headings: {
+      'I ärendet yttrar sig': 'Yttranden',
+      'I ärendet yttrade sig': 'Yttranden',
+      'Särskilda uttalanden': 'Särskilda yttranden',
+      'Skickas till': 'Expedieras till',
+    },
+    decisionLead:
+      /^\s*(?:Regionfullmäktige|Fullmäktige) beslut(?:ar|ade)(?: även)? följande[.:]\s*$/u,
+    contentsList: true,
+    reservationSection: true,
+    pageFurniture:
+      /^\s*(?:Regionfullmäktige|(?:RS \d{4}-\d{4} )?PROTOKOLL(?: RS \d{4}-\d{4})?|\d{4}-\d\d-\d\d(?: ?[–-] ?\d{4}-\d\d-\d\d)?|Ordförande Justerare Exp\. datum Sign\.|\d{1,3} \(\d{1,3}\))\s*$/u,
+    titleStop: /^Inled(?:s|des) kl\./u,
+    endsAtRecipients: true,
+    shapes: STOCKHOLM_SHAPES,
+    titleUntilBreak: true,
+    titleWords: ['Stockholm', 'Stockholms', 'Region'],
+    titleNames: [
+      ...['Arvodesreglemente', 'Befrielse', 'Bekräftande', 'Bordlagd', 'Delårsrapport'],
+      ...['Entledigande', 'Folktandvården', 'Förnyat', 'Genomförandeavtal', 'Hagabron'],
+      ...['Hagastaden', 'Hemställan', 'Inledning', 'Kommunalförbundet', 'Landstingshuset'],
+      ...['Locum', 'LOCUM', 'Länsplan', 'Partiöverenskommelse', 'Reglemente', 'Reglementen'],
+      ...['Reviderade', 'Roslagsbanans', 'Räntmästartrappan', 'Saltsjöbanan', 'SKR', 'SL'],
+      ...['Slutregleringsavtal', 'Stiftelsernas', 'Södertörn', 'Tillkännagivande'],
+      ...['Tvärförbindelse', 'Valberedningens', 'Årsredovisning', 'Årsredovisningar'],
+      'AB Storstockholms Lokaltrafik',
+      'För anmälan',
+      'kvarter 15, Sapienza',
+      'Mälartorgets busshållplats',
+      'Program Saltsjöbanan',
+      'Roslagsbanans Fordon',
+      'SL Nya Tunnelbanan AB',
+      'Svenskt Ambulansflyg',
+      'Waxholms Ångfartygs AB',
     ],
   },
   'region/halland': {

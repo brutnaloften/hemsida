@@ -36,7 +36,27 @@ const SITEVISION_ID = /^\/download\/18\.[0-9a-f]{10,30}\/1\d{12}\//;
 /** A host's id of a file: 32 hexadecimal digits, which name nobody. */
 const HOST_ID = /^[0-9a-f]{32}$/;
 
+/**
+ * The two URL shapes of Netpublicator that are stored: a document and a meeting in the reader. Apart
+ * from the account they hold only hexadecimal ids, which name nobody.
+ */
+const NETPUBLICATOR = (() => {
+  const account = String.raw`(?:r\d+|kronoberg)`;
+  const id = '[0-9a-f]{10,}';
+  const path = `${id}(?:-${id})*`;
+  const uuid = '[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  return [
+    `https://docs\\.netpublicator\\.com/api/public/${account}/document/[0-9a-f]{20}-${uuid}\\?hash=${path}`,
+    `https://www\\.netpublicator\\.com/reader/${account}#--chn-${path}`,
+  ].map((source) => new RegExp(`^${source}$`));
+})();
+
+/** A meeting's folder in Region Stockholm's archive: the fixed page and hexadecimal ids. */
+const STOCKHOLM_FOLDER =
+  /^https:\/\/www\.regionstockholm\.se\/demokrati-politik\/protokoll-och-handlingar\/hitta-politiska-sammantradeshandlingar\/arkiv---leta-bland-aldre-handlingar\/regionfullmaktiges-arkiv-for-moteshandlingar\/\?path=[0-9a-f]{10,}(?:-[0-9a-f]{10,})*$/;
+
 export function isClearUrl(url: string, placeWords: readonly string[] = []): boolean {
+  if (NETPUBLICATOR.some((shape) => shape.test(url)) || STOCKHOLM_FOLDER.test(url)) return true;
   if (!URL.canParse(url)) return false;
   const { pathname, search, hash, username, password } = new URL(url);
   if (username || password || hash) return false;
