@@ -43,3 +43,39 @@ describe('linklist, Uppsala', () => {
     ).toEqual([]);
   });
 });
+
+describe('linklist, Region Jönköpings län', () => {
+  const ROOT = 'https://www.rjl.se/Demokrati/handlingar-och-protokoll/regionfullmaktige2/';
+  const FILES = '/globalassets/rjl/demokrati/regionfullmaktige/2026';
+  const NOV = `${FILES}/rf-2026-11-10/protokoll-regionfullmaktige-2026-11-10-sign.pdf`;
+  const DEC = `${FILES}/rf-2026-12-01_02/protokoll-regionfullmaktige-2026-12-01_02-sign.pdf`;
+  const html = `
+    <a href="${NOV}">Protokoll (pdf-fil, 3618 kB)</a>
+    <a href="${FILES}/rf-2026-11-10/kallelse-regionfullmaktige-2026-11-10.pdf">Kallelse</a>
+    <a href="${FILES}/rf-2026-11-10/beslut-rf-2026-11-10-biljetter.pdf">§ 9 Beslut</a>
+    <a href="${DEC}"><span>Protokoll</span></a>
+    <a href="${FILES}/rf-2027-02-02/justerade-paragrafer-2027-02-02.pdf">Protokoll § 3</a>
+    <a href="${ROOT}regionfullmaktige2025/">2025</a>
+    <a href="${ROOT}regionfullmaktige-2026/">2026</a>`;
+
+  it('takes a meeting per date from the minutes it links, the first day of a two-day one', () => {
+    const found = linklist.listMeetings(html, ROOT);
+    expect(found.map((m) => [m.url, m.date, m.documents!.map((d) => d.url)])).toEqual([
+      [`${ROOT}#2026-11-10`, '2026-11-10', [`https://www.rjl.se${NOV}`]],
+      [`${ROOT}#2026-12-01`, '2026-12-01', [`https://www.rjl.se${DEC}`]],
+    ]);
+    for (const m of found) for (const d of m.documents!) expect(isClearUrl(d.url)).toBe(true);
+  });
+
+  it('names a meeting by the start page also from a year’s own page', () => {
+    const found = linklist.listMeetings(html, `${ROOT}regionfullmaktige-2026/`);
+    expect(found[0]!.url).toBe(`${ROOT}#2026-11-10`);
+  });
+
+  it('follows the year pages of the term and reports minutes it does not understand', () => {
+    expect(linklist.moreLists!(html, ROOT, '2026-2030')).toEqual([
+      `${ROOT}regionfullmaktige-2026/`,
+    ]);
+    expect(linklist.unread!(html, ROOT)).toEqual(['2027-02-02']);
+  });
+});

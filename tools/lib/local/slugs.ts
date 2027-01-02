@@ -8,13 +8,15 @@ const WORDS = [
   'agenda committees namnder protocol styrelsen styrelser sv welcome',
   // The fixed parts of Uppsala's paths.
   'contentassets kommun politik organisation ledning moten',
+  // The fixed parts of Region Jönköpings län's paths.
+  'demokrati globalassets rjl',
   // The bodies and their meetings, as slugs write them ("fulllmaktiges" is Stockholm's own).
   'fullmaktige fullmaktiges kf kommunfullmaktige kommunfullmaktiges kommunfulllmaktiges',
   'regionfullmaktige regionfullmaktiges rf',
   'budget budgetmote extra extrainsatt mote motet sammantrade sammantradet sammantradesprotokoll',
   // Minutes.
   'anslag bilaga bilagor debatt del den direktjusterad direktjustering for fran justerad justerat',
-  'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer',
+  'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer sign',
   'protokoll protokollet protokollsutdrag reservationer s signerad signerat ss utan',
   'januari februari mars april maj juni juli augusti september oktober november december',
 ]

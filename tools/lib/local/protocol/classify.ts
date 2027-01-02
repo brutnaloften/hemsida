@@ -51,7 +51,7 @@ function titleKind(title: string): LocalItemKind {
   // A matter tabled or sent back earlier keeps its kind.
   const t = title.toLowerCase().replace(/^(?:(?:bordlagd|återremitterad) )+/, '');
   if (
-    /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|välkomsthälsning|föredragningspromemoria)(?!\p{L})/u.test(
+    /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|välkomsthälsning|föredragningspromemoria|överlämnande$)(?!\p{L})/u.test(
       t,
     )
   ) {

@@ -272,6 +272,40 @@ export function sheetLists(lines: readonly string[]): VoteList[] {
   return lists;
 }
 
+const NUMBERED_HEADING = /^\s*Voteringslista (\d+), [Bb]ilaga \d+\s*$/u;
+const NUMBERED_FIGURE =
+  /^\s*(?:\d{1,2}:\d\d\s+)?(Ja|Nej|Avstår|Frånvarande)(?:\s*-\s*|\s+)(\d+)\s*$/u;
+
+/**
+ * Lists headed "Voteringslista 2, bilaga 3" (the heading repeated on later pages): "Ja - 67" figures,
+ * then "Name (P) Ja" rows. A list without figures for yes and no, such as a secret ballot's, is
+ * none. The paragraph is that of the item that cites the list's number.
+ */
+export function numberedLists(lines: readonly string[]): (VoteList & { number: string })[] {
+  const blocks = new Map<string, { line: number; lines: string[] }>();
+  let current: string | undefined;
+  lines.forEach((line, i) => {
+    const heading = NUMBERED_HEADING.exec(line);
+    if (heading) {
+      current = heading[1]!;
+      if (!blocks.has(current)) blocks.set(current, { line: i, lines: [] });
+    } else if (current !== undefined) blocks.get(current)!.lines.push(line);
+  });
+  return [...blocks].flatMap(([number, block]) => {
+    const figures: Record<string, number> = {};
+    const rows: string[] = [];
+    for (const line of block.lines) {
+      const figure = NUMBERED_FIGURE.exec(line);
+      if (figure) figures[figure[1]!] = Number(figure[2]);
+      else rows.push(line);
+    }
+    const { Ja: yes, Nej: no, Avstår: abstain, Frånvarande: absent } = figures;
+    if (yes === undefined || no === undefined) return [];
+    const stated: Figures = [yes, no, abstain ?? null, absent ?? null];
+    return [{ number, line: block.line, rows: namedRows(rows.join('\n')), stated }];
+  });
+}
+
 export interface Statement {
   totals: Figures;
   meaning: LocalVote['meaning'];
@@ -330,6 +364,20 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     const meaning = n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile);
     return [{ totals, meaning, numbered: n !== undefined && meaning !== undefined }];
   });
+  if (place.figurePair) {
+    const [forYes, forNo] = place.figurePair;
+    said.forEach((sentence, i) => {
+      const yes = forYes.exec(sentence)?.groups;
+      const no = yes && forNo.exec(said[i + 1] ?? '')?.groups;
+      if (!yes || !no) return;
+      const meaning = { yes: safeMeaning(yes.yes!, profile), no: safeMeaning(no.no!, profile) };
+      // Each vote has its own wording, so it counts as tied like a numbered one.
+      const abstained =
+        no.abstained ?? place.pairAbstained?.exec(said[i + 2] ?? '')?.groups?.abstained;
+      const abstain = abstained === undefined ? null : abstained === 'En' ? 1 : Number(abstained);
+      votes.push({ totals: [Number(yes.n), Number(no.n), abstain, null], meaning, numbered: true });
+    });
+  }
   // With several votes every one needs its own wording, and none may be left over.
   const wordings = said.filter((s) =>
     matches([...WORDING_BOTH, WORDING_NO, ...(place.wordingNo ?? [])], s),
@@ -388,6 +436,8 @@ export function itemStatements(
         NUMBERED_YES,
         NUMBERED_NO,
         ...BEFORE_FIGURES,
+        ...(place.figurePair ?? []),
+        ...(place.pairAbstained ? [place.pairAbstained] : []),
         ABSTAINED,
         ABSTAINED_ABSENT,
       ],

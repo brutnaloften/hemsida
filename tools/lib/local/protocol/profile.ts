@@ -9,11 +9,13 @@
  * - `columns`: a table where the column of an X is the vote (needs the layout text);
  * - `grouped`: a heading per answer ("Röstat JA") followed by the names;
  * - `sheets`: a printed sheet per vote from the voting system, with its figures and the names under
- *   "Följande personer har röstat: …".
+ *   "Följande personer har röstat: …";
+ * - `numbered`: a list per vote headed "Voteringslista 2, bilaga 3", with "Ja - 67" figures and
+ *   "Name (P) Ja" rows; the item cites the list's number.
  */
-import { OREBRO_SHAPES, STOCKHOLM_SHAPES, type PlaceShapes } from './shapes.ts';
+import { JONKOPING_SHAPES, OREBRO_SHAPES, STOCKHOLM_SHAPES, type PlaceShapes } from './shapes.ts';
 
-export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets';
+export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets' | 'numbered';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -26,6 +28,8 @@ export interface MinutesProfile {
    * the dashes that mark its points.
    */
   decisionLead?: RegExp;
+  /** The points under the lead-in may be marked with bullets, not only dashes. */
+  bulletPoints?: boolean;
   /** Sentence shapes of this place alone (shapes.ts). */
   shapes?: PlaceShapes;
   /** Paragraphs adjusted apart are printed on their own, with numbers that are not consecutive. */
@@ -53,6 +57,13 @@ export interface MinutesProfile {
   contentsList?: boolean;
   /** Lines at the top or bottom of a page that are its header or footer, however few repeat them. */
   pageFurniture?: RegExp;
+  /**
+   * `pageFurniture` names every header and footer line, so no line is dropped for being repeated:
+   * the lead-in of a decision would be, where it stands near the top of many pages.
+   */
+  furnitureOnly?: boolean;
+  /** Lists of documents wrap a "§ 117" onto a line of its own, which is no paragraph heading. */
+  wrappedReferences?: boolean;
   /** A line that ends the title of an item without a case number. */
   titleStop?: RegExp;
   /**
@@ -196,6 +207,60 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'SL Nya Tunnelbanan AB',
       'Svenskt Ambulansflyg',
       'Waxholms Ångfartygs AB',
+    ],
+  },
+  'region/jonkopings-lan': {
+    diarienummer: /(?<=Diarienummer:\s{0,3})RJL \d{4}\/\d+\b/u,
+    voteLists: ['numbered'],
+    headings: { Omröstningsresultat: 'Omröstning' },
+    decisionLead: /^\s*Regionfullmäktige\s*$/u,
+    bulletPoints: true,
+    furnitureOnly: true,
+    wrappedReferences: true,
+    pageFurniture:
+      /^\s*(?:PROTOKOLL|Regionfullmäktige|Sammanträdesdatum|\d{4}-\d\d-\d\d|Protokollsutdrag, bestyrkande|Sida \d+ av \d+|Signature reference: [\w-]+)\s*$/u,
+    reservationSection: true,
+    titleUntilBreak: true,
+    shapes: JONKOPING_SHAPES,
+    parties: { VD: 'VD', Vårddemokraterna: 'VD' },
+    titleWords: ['Jönköping', 'Jönköpings', 'Region'],
+    titleNames: [
+      ...['AER', 'AI', 'Airport', 'ALMI', 'Almi', 'Anmälningsärenden', 'Assemblyn', 'Avslutning'],
+      ...[
+        'Delårsrapport',
+        'Demokratiberedningen',
+        'European',
+        'Frågor',
+        'Inkallelseordning',
+        'Intern',
+      ],
+      ...['Inrättande', 'Interpellationer', 'Invest', 'Kommunalförbundet'],
+      ...['Krösatågen', 'Kungörelse', 'Nämnd', 'Småland'],
+      ...['Patientnämnden', 'Regionens', 'Regionråd', 'Regionrevisionen', 'Regionrevisionens'],
+      ...[
+        'Regions',
+        'Regionstyrelsen',
+        'Skattesats',
+        'Stärk',
+        'Säkrad',
+        'Öppnande',
+        'Överlämnande',
+      ],
+      ...['Viltförvaltningsdelegationen', 'Övervakningsnämnden'],
+      'Bostadsbyggen i Jönköping AB',
+      'Finnvedens Samordningsförbund',
+      'Höglandets Samordningsförbund',
+      'Jönköping Airport AB',
+      'Kommunalt forum',
+      'Parlamentariska nämnden',
+      'RJL Tågdepån Nässjö AB',
+      'RJL Älghunden 4 AB',
+      'Samordningsförbundet Södra Vätterbygden',
+      'Samverkansnämnden för sydöstra sjukvårdsregionen',
+      'TvNo Textilservice AB',
+      'Regionsamverkan Sydsverige',
+      'Svenskt ambulansflyg',
+      'Länsstyrelsen',
     ],
   },
   'region/halland': {

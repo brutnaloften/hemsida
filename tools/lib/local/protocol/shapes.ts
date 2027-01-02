@@ -648,6 +648,13 @@ export interface PlaceShapes {
   standalone?: readonly RegExp[];
   /** Figures of a vote in this place's own words: yes, no and abstentions. */
   figures?: readonly RegExp[];
+  /**
+   * Figures given as two sentences in a row, one for yes and one for no, each saying what it stands
+   * for: groups `n` and `yes`, then `n` and `no`.
+   */
+  figurePair?: readonly [RegExp, RegExp];
+  /** The abstentions after a figure pair, in a sentence of their own: group `n`, "En" for one. */
+  pairAbstained?: RegExp;
   /** What a yes and what a no stand for, each a sentence of its own, right before the figures. */
   wordingYes?: readonly RegExp[];
   wordingNo?: readonly RegExp[];
@@ -823,4 +830,110 @@ export const STOCKHOLM_SHAPES: PlaceShapes = {
   wordingYes: STOCKHOLM_WORDING_YES,
   wordingNo: STOCKHOLM_WORDING_NO,
   besideVote: STOCKHOLM_BESIDE_VOTE,
+};
+
+// ---- Region Jönköpings län: "Beslut / Regionfullmäktige / • Godkänner …"
+
+const RJL_PARTY = `(?:${PARTY}|Vårddemokraterna)`;
+const RJL_PARTIES = `${RJL_PARTY}(?:(?:, | och )${RJL_PARTY})*`;
+/** Free text of a yes or of a finding: no word of a second decision or finding. */
+const RJL_TEXT = without(
+  String.raw`${SECOND}|(?<!\p{L})(?:att|utom|förutom|delvis|utgår|finner)(?!\p{L})`,
+);
+const ATT_SATS = String.raw`${ORDINAL}(?:(?:, | och )${ORDINAL})* att-sats(?:er)?`;
+const RJL_CHAIR_ASKS = 'På ordförandens fråga';
+
+const RJL_STANDALONE: readonly RegExp[] = [
+  whole(String.raw`(?:Godkänner|Fastställer|Antar) ${RJL_TEXT}`),
+];
+
+const RJL_NEUTRAL: readonly RegExp[] = [
+  whole(`Paragrafen förklaras omedelbart justerat`),
+  whole(`Paragrafen förklaras omedelbart justerad`),
+  whole(`Det nya reglementet gäller från(?: och med)? ${DATE}`),
+  whole(`Informationen anmäls och läggs till handlingarna`),
+];
+
+const RJL_OUTCOMES: readonly [LocalOutcome, RegExp][] = [
+  // "motioner" in the title would keep the approval from being read as one.
+  ['approved', whole(`Godkänner redovisning över icke slutbehandlade motioner`)],
+  [
+    'other',
+    whole(
+      `Noterar redovisade anmälningsärenden och granskningar som anmäls och läggs till handlingarna`,
+    ),
+  ],
+  [
+    'other',
+    whole(
+      `Noterar att inga frågor eller interpellationer finns att behandla vid dagens sammanträde`,
+    ),
+  ],
+];
+
+const RJL_MOTION_POINTS: readonly [LocalOutcome, RegExp][] = [
+  ['rejected', whole(`Avslår (?:motionen|motionens ${ATT_SATS})`)],
+  ['approved', whole(`Bifaller (?:motionen|motionens ${ATT_SATS})`)],
+  ['answered', whole(`Anser (?:motionen|motionens ${ATT_SATS}) (?:vara )?besvarade?`)],
+];
+
+const RJL_FINDS = 'Ordföranden finner att';
+
+export const RJL_FOR_THE_PROPOSAL: readonly RegExp[] = [
+  whole(
+    String.raw`${RJL_CHAIR_ASKS} (?:godkänner|fastställer|bifaller) regionfullmäktige ${without(String.raw`${SECOND}|(?<!\p{L})(?:finner|utom|förutom|delvis)(?!\p{L})`)}`,
+  ),
+  whole(String.raw`${RJL_CHAIR_ASKS} beslutar regionfullmäktige godkänna ${RJL_TEXT}`),
+  whole(
+    String.raw`${RJL_FINDS} regionfullmäktige antar nytt reglemente för \p{Ll}+,? att gälla från ${DATE}`,
+  ),
+  whole(
+    'Ordföranden redogör för redovisning över icke slutbehandlade motioner och finner att regionfullmäktige godkänner redovisningen',
+  ),
+  whole(
+    'Ordföranden ställer förslagen mot varandra, avslag mot bifall till motionen, och finner att regionfullmäktige beslutar i enlighet med regionstyrelsens förslag att motionen avslås',
+  ),
+  whole(`${RJL_FINDS} motionens ${ATT_SATS} är besvarade`),
+  whole(
+    String.raw`Därefter ställer ordföranden motionens ${ATT_SATS} under proposition, avslag mot bifall, och finner att motionens ${ATT_SATS} avslås`,
+  ),
+  whole(
+    String.raw`Ordföranden ställer samtliga budgetförslag mot varandra, och finner att regionfullmäktige bifaller ${RJL_TEXT}`,
+  ),
+];
+
+export const RJL_HANDLING: readonly RegExp[] = [
+  whole('Ordföranden sammanfattar och redovisar de budgetförslag som lagts under debatten'),
+];
+
+export const RJL_RESERVATIONS: readonly RegExp[] = [
+  whole(
+    String.raw`(?:Samtliga (?:tjänstgörande ledamöter(?: och ersättare)?|ledamöter och tjänstgörande ersättare) för )?(?<all>${RJL_PARTIES}) reserverar sig (?:mot beslutet )?till förmån för (?:eget yrkande|motionen|egna budgetförslag)`,
+  ),
+];
+
+/** "En ledamot", "Tre ledamöter", "1 ledamot". */
+const RJL_MEMBERS = String.raw`(?:\d+|En|Två|Tre|Fyra|Fem|Sex|Sju|Åtta|Nio|Tio) ledam(?:ot|öter)`;
+const RJL_ABSTAINED = String.raw`(?<abstained>\d+|En) ledam(?:ot|öter) avstår från att rösta`;
+
+export const JONKOPING_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: RJL_OUTCOMES,
+  motionPoints: RJL_MOTION_POINTS,
+  forTheProposal: RJL_FOR_THE_PROPOSAL,
+  handling: RJL_HANDLING,
+  reservations: RJL_RESERVATIONS,
+  neutral: RJL_NEUTRAL,
+  standalone: RJL_STANDALONE,
+  figurePair: [
+    /^JA - för (?<yes>(?:(?! röstar ).)+) röstar (?<n>\d+) ledamöter\.?$/u,
+    // "1 ledamot …" after it is not split off as a sentence of its own.
+    new RegExp(
+      String.raw`^NEJ - för (?<no>(?:(?! röstar ).)+) röstar (?<n>\d+) ledamöter(?:\. ${RJL_ABSTAINED})?(?:\. 1 ledamot är frånvarande)?\.?$`,
+      'u',
+    ),
+  ],
+  pairAbstained: whole(RJL_ABSTAINED),
+  // The absent are counted in no list, so their number is not stored.
+  besideVote: [whole(`${RJL_MEMBERS} (?:avstår från att rösta|är frånvarande)`)],
 };

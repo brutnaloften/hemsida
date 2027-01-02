@@ -510,7 +510,8 @@ redirects a date without a meeting to `/404`, so meeting URLs are only taken fro
 ## Link lists
 
 `tools/lib/local/adapters/link-list.ts`, adapter `linklist`: plain HTML pages that link the minutes as PDFs. One
-entry per host says which links are meetings and which file names are the council's minutes. The date of a
+entry per host says which links are meetings, or which files a list links itself, and which file names are the
+council's minutes. The date of a
 meeting is read from its page's path. Uppsala links one page per meeting under `.../moten/<year>/<day>/`; a
 paragraph adjusted at once is a PDF of its own there, and the two are merged. The list shows the current year.
 
@@ -537,7 +538,50 @@ later minutes will read worse.
 | ------- | -------------- | -------------------------------- | --------------------- |
 | Uppsala | 9              | 2.1                              | about 15              |
 
-No model is used. Region Jönköpings län and Region Kalmar län are not done (`hemsida-iemu.18` follow-ups).
+No model is used. Region Kalmar län is not done (a `hemsida-iemu.18` follow-up).
+
+### Region Jönköpings län (hemsida-iemu.48, 2027-01-02)
+
+The year page links the PDFs and there is no page per meeting, so a meeting is the "protokoll-…" files of one
+date (the date in their path, the first day of a two-day meeting) and its `url` is the start page's with the
+date as fragment, also once the year has a page of its own. Year pages of the term are followed. A file that
+says "protokoll", has a date in its path and another name gives `file_not_understood`; a "beslut-rf-…" file, a single decision
+printed on its own, is not read.
+
+Decisions are verb-first points under "Regionfullmäktige" ("• Fastställer …"), a vote is two sentences
+("JA - för att … röstar 67 ledamöter.", "NEJ - …") and its list is appended as "Voteringslista 2, bilaga 3",
+tied to the one item that cites that number. A secret ballot's list has no yes and no, and is not a vote.
+The profile names every header line, so no line is dropped for being repeated (`furnitureOnly`); the shapes
+are `RJL_*` in `shapes.ts` and are tried here only. A bare "§ 117" after a date and before a bullet is a
+wrapped reference, not a paragraph (`wrappedReferences`), and a case number is read only after
+"Diarienummer:".
+
+Both meetings from 2026-10-15 with minutes, 67 items. Hand check of every item of 2026-11-10 and of the
+decision and motion items, the vote and the reservations of both, by the model that wrote the profile, not a
+person; the vote's list was also counted by party with a separate script over the PDF text. The shapes were
+written from these same minutes, so later minutes will read worse.
+
+| Check                                                   | Result       |
+| ------------------------------------------------------- | ------------ |
+| Paragraphs                                              | 143-209, all |
+| Recorded votes (yes, no, abstain, absent and per party) | 1 of 1 exact |
+| Reserving parties in 4 items                            | 6 of 6       |
+| `not_stated` among 15 decisions and motion answers      | 0            |
+| Titles cut with "…"                                     | 0            |
+
+| Place     | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| --------- | -------------- | -------------------------------- | --------------------- |
+| Jönköping | 4              | 8.9                              | about 7               |
+
+**Not in the weekly run.** On minutes the shapes were not written from, six earlier meetings of the same
+council (2024-11-05 to 2026-10-06), 53 of 99 decisions and motion answers are `not_stated` (54 %, bar 10 %),
+so `handChecked` is not set (`hemsida-iemu.54`). All their paragraphs are read except §§ 140-142 of
+2026-10-06, which are printed out of order and reported as `missing_paragraph`.
+
+Limits: an election's outcome is not read. A vote of an item that is the last of its minutes is not tied to its
+list, and a lead-in that begins a page is taken for the page header (the decision is then `not_stated`). A list
+headed "Bilaga 2, voteringslista 1" is not read, and the vote has totals only. Absent members are in no list,
+so their number is not stored. The secret ballot of 2026-11-10 § 147 gives `vote_figures_not_read`.
 
 ## Sitevision
 

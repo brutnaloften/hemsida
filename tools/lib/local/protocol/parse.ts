@@ -24,6 +24,7 @@ import {
   groupedLists,
   itemStatements,
   itemVotes,
+  numberedLists,
   resultLists,
   sheetLists,
   type VoteList,
@@ -65,8 +66,12 @@ const renameHeadings = (page: string, profile: MinutesProfile) =>
     .join('\n');
 
 /** The lines without the decision's lead-in and the dashes that mark the points under it. */
-function withoutDecisionLead(lines: readonly string[], lead: RegExp | undefined): string[] {
+function withoutDecisionLead(
+  lines: readonly string[],
+  { decisionLead: lead, bulletPoints }: MinutesProfile,
+): string[] {
   if (!lead) return [...lines];
+  const mark = bulletPoints ? /^\s*[-–•]\s+/u : /^\s*[-–]\s+/u;
   // Whether a dash here opens a point: right after the lead-in, or after a finished sentence.
   let inside = false;
   let open = false;
@@ -78,10 +83,33 @@ function withoutDecisionLead(lines: readonly string[], lead: RegExp | undefined)
     if (inside && isHeading(line)) inside = false;
     const text = squash(line);
     if (!inside || !text) return [line];
-    const point = open ? line.replace(/^\s*[-–]\s+/u, '') : line;
+    const point = open ? line.replace(mark, '') : line;
     open = /\.$/.test(text);
     return [point];
   });
+}
+
+/** What follows a reference on a line of its own, and never a paragraph heading. */
+const AFTER_REFERENCE = /^(?:•|Beslutet skickas till$|Beslutsunderlag$|§ ?\d+$)/u;
+
+/**
+ * The lines with a wrapped reference ("… presidium 2025-09-30" / "§ 117", in a list of documents)
+ * joined to the line it came from, so that it is not read as a paragraph heading. A heading is
+ * followed by its title.
+ */
+function joinReferences(lines: readonly string[]): string[] {
+  const out = [...lines];
+  const filled = out.flatMap((line, i) => (squash(line) ? [i] : []));
+  // From the end, so that a run of references is joined whole.
+  for (let at = filled.length - 2; at > 0; at--) {
+    const i = filled[at]!;
+    if (!/^§ ?\d+$/u.test(squash(out[i]!))) continue;
+    if (!AFTER_REFERENCE.test(squash(out[filled[at + 1]!]!))) continue;
+    if (!/\d{4}-\d\d-\d\d$/u.test(squash(out[filled[at - 1]!]!))) continue;
+    out[filled[at - 1]!] += ` ${squash(out[i]!)}`;
+    out[i] = '';
+  }
+  return out;
 }
 
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
@@ -89,7 +117,10 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   const pages = text.pages.map((page) =>
     renameHeadings(pageFurniture ? stripFurniture(page, pageFurniture) : page, profile),
   );
-  const lines = documentLines(pages, profile.diarienummer);
+  // Where the profile names every header line, nothing else is dropped for being repeated.
+  const keep = profile.furnitureOnly ? /(?:)/u : profile.diarienummer;
+  const own = documentLines(pages, keep);
+  const lines = profile.wrappedReferences ? joinReferences(own) : own;
   const {
     items: found,
     missing,
@@ -102,7 +133,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   });
   // After the split, which looks for the lead-in.
   const blocks = found.map((b) => {
-    const own = withoutDecisionLead(b.lines, profile.decisionLead);
+    const own = withoutDecisionLead(b.lines, profile);
     const end = profile.endsAtRecipients
       ? own.findIndex((l) => squash(l) === 'Expedieras till')
       : -1;
@@ -132,6 +163,14 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     for (const list of sheetLists(lines)) {
       const block = blocks.filter((b) => b.start < list.line).at(-1);
       lists.push({ ...list, paragraph: block?.listsVotes ? block.paragraph : undefined });
+    }
+  }
+  if (profile.voteLists.includes('numbered')) {
+    // Appended after the items; each item cites its list's number.
+    for (const { number, ...list } of numberedLists(lines)) {
+      const cites = new RegExp(`voteringslista ${number}(?!\\d)`, 'u');
+      const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
+      lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
     }
   }
   if (profile.voteLists.includes('columns') && text.layoutPages) {
