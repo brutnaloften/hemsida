@@ -70,4 +70,36 @@ describe('Region Örebro län', () => {
     ).items[0]!;
     expect(read.title).toBe('Sammanträdets öppnande');
   });
+
+  it.each([
+    ['Sammanträdets öppnande', 'Regionfullmäktiges ålderspresident, Testa Testsson (S), öppnar'],
+    ['Aktuell regioninformation', 'Ordföranden meddelar att det inte finns någon information vid'],
+    ['Avslutning', 'Ordföranden avslutade sammanträdet klockan 11.45.'],
+    [
+      'Utdelning av kulturpris och kulturstipendier 2026',
+      'Region Örebro län har beslutat att utse Testa Testsson till mottagare av kulturpriset',
+    ],
+  ])('ends "%s" before its text', (title, body) => {
+    const read = parse(`§ 1 ${title}`, body, 'Paragrafen är justerad').items[0]!;
+    expect(read.title).toBe(title);
+  });
+
+  it('keeps a title with a job title abbreviated in a parenthesis', () => {
+    const read = parse(
+      '§ 1 Anmälan av medborgarförslag om att inrätta en oberoende',
+      'Chief Compliance Officer (CCO) för att förebygga och',
+      'upptäcka oegentligheter',
+      'Diarienummer: 26RS1',
+    ).items[0]!;
+    expect(read.title).toBe(
+      'Anmälan av medborgarförslag om att inrätta en oberoende Chief Compliance Officer (CCO) för att förebygga och upptäcka oegentligheter',
+    );
+  });
+
+  it('still leaves out a name before that abbreviation or before a party', () => {
+    for (const mark of ['(CCO)', '(M)']) {
+      const read = decided(`Svar om Testa Testsson ${mark} och bänkar`, 'att   godkänna svaret.');
+      expect(read.title).not.toContain('Test');
+    }
+  });
 });

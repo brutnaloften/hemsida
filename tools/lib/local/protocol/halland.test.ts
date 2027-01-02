@@ -83,4 +83,35 @@ describe('Region Halland', () => {
       expect(parse('§1', title, '', 'Ärendet', 'Något.').items[0]!.kind).toBe('procedural');
     }
   });
+
+  const noMeaning = (proposal: string) =>
+    item(
+      'Beslut om vårdval',
+      '1. Regionfullmäktige fastställer underlaget.',
+      'Omröstning',
+      'Ordförande ställer följande omröstningsproposition och får den godkänd. Den röstar',
+      `ja som vill bifalla regionstyrelsens förslag. Den röstar nej som vill bifalla ${proposal}`,
+      'Halland.',
+      'Vid omröstning lämnas 45 JA-röster och 26 NEJ-röster.',
+    ).votes[0]!.meaning?.no;
+
+  it('keeps the name of a care choice in what a no stood for', () => {
+    expect(
+      noMeaning(
+        'Testas Testssons (S) med fleras förslag att avveckla Vårdval Specialiserad öppenvård',
+      ),
+    ).toBe('bifalla S med fleras förslag att avveckla Vårdval Specialiserad öppenvård Halland');
+  });
+
+  it('gives no wording where a name without a party stands beside it', () => {
+    expect(
+      noMeaning('Testa Testssons förslag att avveckla Vårdval Specialiserad öppenvård'),
+    ).toBeNull();
+  });
+
+  it('keeps the title of a nomination that names nobody', () => {
+    const title =
+      'Valärende: Nominering av ledamöter till Viltförvaltningsdelegationen för perioden 2027-2030';
+    expect(parse('§1', title, 'RS260001').items[0]!.title).toBe(title);
+  });
 });

@@ -514,21 +514,26 @@ challenged a request, and no minutes came as a ZIP. The shapes were written from
 check by the model that wrote the profiles, not a person; the counts of Halland's vote table were also made
 by a separate script over the layout text.
 
-| Check                                           | Halland                           | Örebro län           |
-| ----------------------------------------------- | --------------------------------- | -------------------- |
-| Paragraphs                                      | all accounted for                 | all accounted for    |
-| Recorded votes                                  | 2: one per party, one totals only | none recorded        |
-| Reserving parties                               | 6 of 6, none wrong                | 35 of 35, none wrong |
-| `not_stated` among decisions and motion answers | 0 of 16                           | 1 of 10 (10 %)       |
-| Decision titles cut with "…"                    | 0                                 | 0                    |
+| Check                                            | Halland                           | Örebro län           |
+| ------------------------------------------------ | --------------------------------- | -------------------- |
+| Paragraphs                                       | all accounted for                 | all accounted for    |
+| Recorded votes                                   | 2: one per party, one totals only | none recorded        |
+| Reserving parties                                | 6 of 6, none wrong                | 35 of 35, none wrong |
+| `not_stated` among decisions and motion answers  | 0 of 16                           | 1 of 10 (10 %)       |
+| Decision titles cut with "…"                     | 0                                 | 0                    |
+| Generic titles ("Ärende", "Motion" and the like) | 4 of 64                           | 7 of 40              |
 
 Halland's § 137 (2026-11-18) keeps totals only because the minutes contradict themselves: 45-26 in the text,
 46-25 in the appendix. Örebro län's one unread decision prints the board's proposal where the decision
 should be.
 
+No generic title here replaces a printed title that was free of names. Halland: three are "Anmälan av
+motioner" as printed, and one election item prints a name. Örebro län: one is the printed "Valärenden", and
+six motions filed or interpellations and questions answered print names, so their subjects are lost too.
+
 **Neither place is `handChecked`.** On three older minutes each, from the previous council and not used for
 the shapes, decisions and motion answers are mostly unread, so the weekly run does not take the places
-(hemsida-iemu.16 follow-up). All paragraphs of the six are read.
+(hemsida-iemu.58). All paragraphs of the six are read.
 
 | Older minutes                                 | `not_stated`                                            |
 | --------------------------------------------- | ------------------------------------------------------- |

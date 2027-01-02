@@ -64,6 +64,10 @@ export interface MinutesProfile {
    */
   titleNames: readonly string[];
   /**
+   * Whole phrases with capitals that are no person's name and that the wording of a vote may keep.
+   */
+  meaningNames?: readonly string[];
+  /**
    * The title is every line up to the case number, a heading or a blank, however short the lines:
    * without it a short line that does not end mid-phrase ends the title.
    */
@@ -382,12 +386,14 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     shapes: HALLAND_SHAPES,
     titleWords: ['Halland', 'Hallands', 'Vårdval', 'Region'],
     titleNames: [
-      ...['Information', 'Nutritionsöverenskommelsens', 'Presentation', 'Regionpensionärsrådets'],
+      ...['Information', 'Nominering', 'Nutritionsöverenskommelsens', 'Presentation'],
+      'Regionpensionärsrådets',
       ...['Uppföljande', 'Viltförvaltningsdelegationen'],
       'Stiftelsen Hallands Länsmuseer',
       'Teater Halland AB',
       'Omvärlds- och framtidsanalys',
     ],
+    meaningNames: ['Vårdval Specialiserad öppenvård Halland'],
   },
   'region/orebro-lan': {
     diarienummer: /(?<=Diarienummer:\s{0,3})\d{2}RS\d+\b/u,
@@ -396,13 +402,23 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     decisionLead: /^\s*Regionfullmäktige beslutar\s*$/u,
     attPoints: true,
     titleUntilBreak: true,
-    titleStop: /^(?:Regionfullmäktiges ordförande|Företas upprop)(?!\p{L})/u,
+    titleStop:
+      /^(?:Regionfullmäktiges (?:ordförande|ålderspresident)|Ordföranden (?:meddelar|avslutade)|Region Örebro län har beslutat|Företas upprop)(?!\p{L})/u,
     reservationSection: true,
     shapes: OREBRO_LAN_SHAPES,
     parties: { ÖrP: 'ÖrP', Örp: 'ÖrP' },
     titleWords: ['Örebro', 'Region'],
     titleNames: [
-      ...['Allmän', 'Besvarande', 'Protokollsjustering', 'Resurser', 'Sammanträdets', 'Skrivelser'],
+      'Chief Compliance Officer',
+      ...[
+        'Aktuell',
+        'Allmän',
+        'Besvarande',
+        'Protokollsjustering',
+        'Resurser',
+        'Sammanträdets',
+        'Skrivelser',
+      ],
       ...['Fellingsbro', 'Tobiasregistret', 'Upprop', 'Utdelning', 'Årsredovisningar'],
     ],
   },
