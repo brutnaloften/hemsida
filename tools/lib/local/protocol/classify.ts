@@ -11,6 +11,7 @@ import {
   ATT_OUTCOMES,
   BESIDE,
   ELECTION_HELD,
+  EXCEPTED,
   FOR_THE_PROPOSAL,
   HANDLING,
   LOOKS_INTO,
@@ -190,6 +191,8 @@ function sentenceOutcome(
   if (NOTING.some((shape) => shape.test(sentence)) && !MORE_THAN_NOTING.test(sentence)) {
     return 'other';
   }
+  // A decision that leaves a part out is none of the plain outcomes, whatever shape it has.
+  if (EXCEPTED.test(joined(sentence))) return undefined;
   if (kind === 'motion_answer') {
     const point = [...MOTION_POINTS, ...place.motionPoints].find(([, shape]) =>
       shape.test(sentence),
