@@ -598,12 +598,21 @@ lists every member under their answer; the names are counted by party mark and n
 whose counts differ from its own totals is kept as totals with `vote_sum_mismatch`. Its sentence shapes
 are tried for Region Stockholm only.
 
+**What a vote was on.** Each sheet is tied to the wording in the item ("Den som önskar … röstar ja. Den som
+önskar … röstar nej.", in the past tense in earlier minutes) by its figures. A vote is often on a
+counter-proposal or an amendment only, so it says nothing about the decision without that wording.
+
+**Limit:** the 40 votes of the budget (§ 323, 2026-12-08) are worded only in the table of Bilaga A, which is
+not read. They are stored without wording, and the page says under each that we could not read what it was
+about. The same line is shown for any vote of any place without wording.
+
 ### Hand check (hemsida-iemu.20, 2027-01-02)
 
 The three meetings since 2026-10-15 with minutes (2026-11-03, 2026-11-17 and 2026-12-08, six PDFs, 59
 items): every item of 2026-11-17, and every recorded vote and reservation of all three, against the PDFs,
 with a second count of the vote sheets by a separate script. The figures of the 41 sheets of 2026-12-08 also
-agree with those the minutes give in running text.
+agree with those the minutes give in running text. The wording of yes and no of the four votes worded in the
+items (three in § 305, one in § 330) was checked against the text; the other 40 are the budget's.
 
 | Check                                              | Result                                                                             |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------- |

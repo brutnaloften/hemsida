@@ -167,6 +167,11 @@ function voteView(vote: LocalVote): VoteView {
   const notes: string[] = [];
   if (vote.meaning.yes) notes.push(`Ja: ${vote.meaning.yes}`);
   if (vote.meaning.no) notes.push(`Nej: ${vote.meaning.no}`);
+  // A vote can be on a part or an amendment only, so one without wording must not pass for a vote
+  // on the decision it is listed under.
+  if (!vote.meaning.yes && !vote.meaning.no) {
+    notes.push('Vi har inte kunnat läsa vad omröstningen gällde.');
+  }
   // Without this an unknown figure would look like 0. An unknown figure or party split may be in
   // the minutes and only unread by us, so the notes do not say that the minutes lack it.
   const noAbstain = vote.totals[2] === null;

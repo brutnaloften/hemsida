@@ -114,7 +114,7 @@ const GENERIC: Record<LocalItemKind, string> = {
   procedural: 'Ärende',
 };
 
-const TYPES = String.raw`([Ss]var på |[Bb]ordlagd )?([Mm]otion|[Ii]nterpellation|[Ee]nkel fråga|[Ff]råga|[Mm]edborgarförslag|[Mm]edborgarinitiativ|[Ii]nitiativärende)(en)?`;
+const TYPES = String.raw`([Ss]var på |(?:(?:[Bb]ordlagd|[Åå]terremitterad) )+)?([Mm]otion|[Ii]nterpellation|[Ee]nkel fråga|[Ff]råga|[Mm]edborgarförslag|[Mm]edborgarinitiativ|[Ii]nitiativärende)(en)?`;
 const CONNECTOR = String.raw`(om|angående|gällande|rörande|beträffande|kring|-|–|:)`;
 
 /** "Motion Anna Andersson (V) om X" and "Interpellation från A (M) till B (S) om X" lose the movers. */
@@ -131,7 +131,10 @@ function cutMover(title: string): string {
   return `${head[0]}${subject.startsWith(':') ? '' : ' '}${subject}`;
 }
 
-const MOTION_SUBJECT = new RegExp(String.raw`^(?:Svar på )?[Mm]otion ?${CONNECTOR} `, 'u');
+const MOTION_SUBJECT = new RegExp(
+  String.raw`^(?:Svar på |(?:(?:[Bb]ordlagd|[Åå]terremitterad) )+)?[Mm]otion ?${CONNECTOR} `,
+  'u',
+);
 
 /** Whether a word with a capital in it is known not to be a person's name. */
 function explained(word: string, names: KnownNames, profile: MinutesProfile): boolean {

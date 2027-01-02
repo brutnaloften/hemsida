@@ -48,7 +48,8 @@ export function itemKind(title: string, parts: readonly Section[] = []): LocalIt
 }
 
 function titleKind(title: string): LocalItemKind {
-  const t = title.toLowerCase();
+  // A matter tabled or sent back earlier keeps its kind.
+  const t = title.toLowerCase().replace(/^(?:(?:bordlagd|återremitterad) )+/, '');
   if (
     /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|välkomsthälsning|föredragningspromemoria)(?!\p{L})/u.test(
       t,
@@ -218,7 +219,13 @@ function sentenceOutcome(
   }
   // Adopting something says nothing about a motion.
   if (kind === 'motion_answer' || PUBLIC_PROPOSAL.test(joined(title))) return undefined;
-  if (place.standalone?.some((shape) => shape.test(joined(sentence)))) return 'approved';
+  const own = joined(sentence);
+  if (place.standalone?.some((shape) => shape.test(own))) {
+    // Held to the same words as every other yes: a limit leaves it unread, and an assignment to
+    // look into something is no yes by itself.
+    if (QUALIFIER.test(own)) return undefined;
+    return LOOKS_INTO.test(own) ? 'none' : 'approved';
+  }
   for (const shape of APPROVALS) {
     const match = shape.exec(sentence);
     if (!match) continue;

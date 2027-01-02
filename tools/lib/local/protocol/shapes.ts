@@ -646,6 +646,13 @@ export interface PlaceShapes {
    * motion or a proposal from the public.
    */
   standalone?: readonly RegExp[];
+  /** Figures of a vote in this place's own words: yes, no and abstentions. */
+  figures?: readonly RegExp[];
+  /** What a yes and what a no stand for, each a sentence of its own, right before the figures. */
+  wordingYes?: readonly RegExp[];
+  wordingNo?: readonly RegExp[];
+  /** Says something about a vote that is neither figures nor wording. */
+  besideVote?: readonly RegExp[];
 }
 
 export const NO_PLACE_SHAPES: PlaceShapes = {
@@ -787,6 +794,23 @@ export const STOCKHOLM_RESERVATIONS: readonly RegExp[] = [
   ),
 ];
 
+// Present tense in the term's minutes, past tense in the earlier ones.
+const STOCKHOLM_FIGURES: readonly RegExp[] = [
+  whole(
+    String.raw`Efter omröstning(?:en)? konstatera(?:r|de) (?:(?:förste |andre )?vice )?ordföranden att sammanräkningstablån visa(?:r|de) (\d+) ja-röster och (\d+) nej-röster, samt (?:att )?(\d+) (?:som )?avst(?:år|od)`,
+  ),
+];
+const STOCKHOLM_WORDING_YES: readonly RegExp[] = [
+  whole(String.raw`Den som önska(?:r|de) (?<yes>(?:(?! röst(?:ar|ade) ).)+) röst(?:ar|ade) ja`),
+];
+const STOCKHOLM_WORDING_NO: readonly RegExp[] = [
+  whole(String.raw`Den som önska(?:r|de) (?<no>(?:(?! röst(?:ar|ade) ).)+) röst(?:ar|ade) nej`),
+];
+
+const STOCKHOLM_BESIDE_VOTE: readonly RegExp[] = [
+  whole(String.raw`Hur ledamöterna röst(?:ar|ade) framgår av (?:voterings|under)bilaga(?: \w+)?`),
+];
+
 export const STOCKHOLM_SHAPES: PlaceShapes = {
   ...NO_PLACE_SHAPES,
   outcomes: RS_OUTCOMES,
@@ -795,4 +819,8 @@ export const STOCKHOLM_SHAPES: PlaceShapes = {
   reservations: STOCKHOLM_RESERVATIONS,
   neutral: RS_NEUTRAL,
   standalone: STOCKHOLM_STANDALONE,
+  figures: STOCKHOLM_FIGURES,
+  wordingYes: STOCKHOLM_WORDING_YES,
+  wordingNo: STOCKHOLM_WORDING_NO,
+  besideVote: STOCKHOLM_BESIDE_VOTE,
 };

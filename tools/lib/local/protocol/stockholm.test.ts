@@ -205,4 +205,96 @@ describe('Region Stockholm', () => {
       'Bordlagd interpellation om bänkar',
     );
   });
+
+  const counted = (yes: number, no: number, abstain: number, past = false) =>
+    `Efter omröstning${past ? 'en' : ''} konstatera${past ? 'de andre vice' : 'r'} ordföranden att ` +
+    `sammanräkningstablån visa${past ? 'de' : 'r'} ${yes} ja-röster och ${no} nej-röster, samt ` +
+    `${past ? 'att ' : ''}${abstain} som avstår. `;
+  const worded = (yes: string, no: string, past = false) => [
+    `Den som ${past ? 'önskade' : 'önskar'} ${yes} ${past ? 'röstade' : 'röstar'} ja. `,
+    `Den som ${past ? 'önskade' : 'önskar'} ${no} ${past ? 'röstade' : 'röstar'} nej. `,
+  ];
+  const how = (n: number, past = false) =>
+    `Hur ledamöterna ${past ? 'röstade' : 'röstar'} framgår av voteringsbilaga ${n}. `;
+  const meanings = (past: boolean) => {
+    const counter = (a: string, b: string) =>
+      `att ${a} förslag till beslut ${past ? 'skulle' : 'ska'} vara motförslag till ${b} förslag till beslut`;
+    return [
+      [counter('Vänsterpartiets', 'Moderaternas'), counter('Sverigedemokraternas', 'Moderaternas')],
+      [counter('Moderaternas', 'regionstyrelsens'), counter('Vänsterpartiets', 'regionstyrelsens')],
+      ['bifalla regionstyrelsens förslag till beslut', 'bifalla Moderaternas förslag till beslut'],
+    ] as [string, string][];
+  };
+
+  it.each([false, true])('ties each wording to its own vote (past tense: %s)', (past) => {
+    const figures = [
+      [18, 15, 116],
+      [36, 18, 95],
+      [80, 36, 33],
+    ] as const;
+    const result = one(
+      'Skattesats',
+      'Beslutsgång ',
+      'Votering begärs. ',
+      ...meanings(past).flatMap(([yes, no], i) => [
+        ...worded(yes, no, past),
+        counted(figures[i]![0], figures[i]![1], figures[i]![2], past),
+        how(i + 1, past),
+      ]),
+      ...decided('Skattesatsen fastställs till 12,28 öre per skattekrona. '),
+    );
+    expect(result.votes.map((v) => [v.totals.slice(0, 3), v.meaning])).toEqual(
+      meanings(past).map(([yes, no], i) => [[...figures[i]!], { yes, no }]),
+    );
+  });
+
+  it('says that a vote on an additional proposal was on that, not on the decision', () => {
+    const result = one(
+      'Förnyat genomförandebeslut',
+      'Beslutsgång ',
+      'Ordföranden frågar på förslag till beslut och konstaterar att regionfullmäktige beslutar att bifalla detta. ',
+      ...worded(
+        'avslå Moderaternas förslag till tilläggsbeslut',
+        'bifalla Moderaternas förslag till tilläggsbeslut',
+      ),
+      counted(80, 36, 32),
+      'Hur ledamöterna har röstat framgår av voteringsbilaga. ',
+      ...decided('Planen godkänns, bilaga 1. '),
+    );
+    expect(result.votes).toHaveLength(1);
+    expect(result.votes[0]!.meaning).toEqual({
+      yes: 'avslå Moderaternas förslag till tilläggsbeslut',
+      no: 'bifalla Moderaternas förslag till tilläggsbeslut',
+    });
+  });
+
+  it.each([
+    ['Bordlagd motion 2026:1 av Testa Testsson (C) om bänkar', 'motion_answer'],
+    ['Bordlagd återremitterad Motion 2026:2 av Testa Testsson (C) om bänkar', 'motion_answer'],
+    ['Återremitterad motion 2026:3 av Testa Testsson (C) om bänkar', 'motion_answer'],
+    ['Bordlagd interpellation 2026:4 av Testa Testsson (C) om bänkar', 'interpellation'],
+  ])('keeps the kind of %s, without the mover', (title, kind) => {
+    const result = one(title);
+    expect(result.kind).toBe(kind);
+    expect(result.title).not.toContain('Testsson');
+  });
+
+  it.each([
+    'Regionstyrelsen uppdras att ta fram en utredning om ett nytt sjukhus. ',
+    'Regionstyrelsen uppdras att ta fram underlag och återkomma till fullmäktige. ',
+    'Ingen av planerna godkänns. ',
+  ])('gives no yes to %s', (sentence) => {
+    expect(one('Nytt sjukhus', ...decided(sentence)).outcome).toBe('not_stated');
+  });
+
+  it('reads a yes beside an assignment to look into something', () => {
+    const result = one(
+      'Planen',
+      ...decided(
+        '1. Planen godkänns, bilaga 1. ',
+        '2. Regionstyrelsen uppdras att ta fram en utredning om ett nytt sjukhus. ',
+      ),
+    );
+    expect(result.outcome).toBe('approved');
+  });
 });

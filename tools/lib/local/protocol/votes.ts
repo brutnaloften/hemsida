@@ -14,6 +14,8 @@ import {
   WORDING_BOTH,
   WORDING_NO,
   WORDING_YES,
+  NO_PLACE_SHAPES,
+  type PlaceShapes,
 } from './shapes.ts';
 import { sentences, type Section } from './text.ts';
 import type { ParseWarning } from './types.ts';
@@ -281,11 +283,14 @@ const count = (word: string) => (/^inga$/i.test(word) ? 0 : Number(word));
 
 /** The wording in the sentences right before figures, if it is complete and nothing intervenes. */
 function wordingBefore(said: readonly string[], at: number, profile: MinutesProfile) {
+  const place = profile.shapes ?? NO_PLACE_SHAPES;
   let i = at - 1;
   while (i >= 0 && matches(BEFORE_FIGURES, said[i]!)) i--;
   const both = i >= 0 ? WORDING_BOTH.map((shape) => shape.exec(said[i]!)).find(Boolean) : undefined;
-  const no = i >= 0 ? WORDING_NO.exec(said[i]!) : null;
-  const yes = no && i > 0 ? WORDING_YES.exec(said[i - 1]!) : null;
+  const first = (shapes: readonly RegExp[], s: string) =>
+    shapes.map((shape) => shape.exec(s)).find(Boolean) ?? null;
+  const no = i >= 0 ? first([WORDING_NO, ...(place.wordingNo ?? [])], said[i]!) : null;
+  const yes = no && i > 0 ? first([WORDING_YES, ...(place.wordingYes ?? [])], said[i - 1]!) : null;
   const found = both?.groups ?? (yes && no ? { ...yes.groups, ...no.groups } : undefined);
   if (!found) return undefined;
   return { yes: safeMeaning(found.yes!, profile), no: safeMeaning(found.no!, profile) };
@@ -300,14 +305,16 @@ function wordingNumbered(said: readonly string[], n: string, profile: MinutesPro
   return { yes: safeMeaning(yes, profile), no: safeMeaning(no, profile) };
 }
 
-const figuresOf = (sentence: string) =>
-  FIGURES.map((shape) => shape.exec(sentence)).find(Boolean) ?? undefined;
+const figuresOf = (sentence: string, place: PlaceShapes) =>
+  [...FIGURES, ...(place.figures ?? [])].map((shape) => shape.exec(sentence)).find(Boolean) ??
+  undefined;
 
 /** The votes one section reports in known sentences. */
 export function statements(text: string, profile: MinutesProfile): Statement[] {
   const said = sentences(text);
+  const place = profile.shapes ?? NO_PLACE_SHAPES;
   const votes = said.flatMap((sentence, i) => {
-    const m = figuresOf(sentence);
+    const m = figuresOf(sentence, place);
     if (!m) return [];
     const next = said[i + 1] ?? '';
     const abstained = ABSTAINED.exec(next);
@@ -324,7 +331,9 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     return [{ totals, meaning, numbered: n !== undefined && meaning !== undefined }];
   });
   // With several votes every one needs its own wording, and none may be left over.
-  const wordings = said.filter((s) => matches([...WORDING_BOTH, WORDING_NO], s)).length;
+  const wordings = said.filter((s) =>
+    matches([...WORDING_BOTH, WORDING_NO, ...(place.wordingNo ?? [])], s),
+  ).length;
   const tied =
     votes.length < 2 ||
     votes.every((v) => v.numbered) ||
@@ -365,13 +374,17 @@ export function itemStatements(
     votes.push(s);
     from.push(heading);
   }
+  const place = profile.shapes ?? NO_PLACE_SHAPES;
   const known = (s: string) =>
-    figuresOf(s) !== undefined ||
+    figuresOf(s, place) !== undefined ||
     matches(
       [
         ...WORDING_BOTH,
         WORDING_YES,
         WORDING_NO,
+        ...(place.wordingYes ?? []),
+        ...(place.wordingNo ?? []),
+        ...(place.besideVote ?? []),
         NUMBERED_YES,
         NUMBERED_NO,
         ...BEFORE_FIGURES,

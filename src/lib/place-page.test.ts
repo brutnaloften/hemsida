@@ -228,7 +228,10 @@ describe('members without a party', () => {
       place('kommun', 'malmo'),
       '2026-2030',
     );
-    expect(decision!.votes[0]!.notes).toEqual(['Siffrorna omfattar även ledamöter utan parti.']);
+    expect(decision!.votes[0]!.notes).toEqual([
+      'Vi har inte kunnat läsa vad omröstningen gällde.',
+      'Siffrorna omfattar även ledamöter utan parti.',
+    ]);
   });
 });
 
@@ -247,10 +250,20 @@ describe('vote notes', () => {
       '2026-2030',
     )[0]!.votes[0]!.notes;
   const parties = { S: [30, 0, 0, 0], M: [0, 20, 0, 0] };
+  const unread = 'Vi har inte kunnat läsa vad omröstningen gällde.';
+
+  it('says that a vote without wording may be about something else', () => {
+    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties })).toEqual([unread]);
+    const meaning = { yes: 'avslå tillägget', no: 'bifalla tillägget' };
+    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties, meaning })).toEqual([
+      'Ja: avslå tillägget',
+      'Nej: bifalla tillägget',
+    ]);
+  });
 
   it('says nothing about abstentions when there were none', () => {
-    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties })).toEqual([]);
     expect(notes({ detail: 'totals', totals: [30, 20, 0, 0] })).toEqual([
+      unread,
       'Vi har ingen uppgift om hur partierna röstade.',
     ]);
   });
@@ -258,11 +271,12 @@ describe('vote notes', () => {
   it('says nothing about members without a party who were only absent', () => {
     expect(
       notes({ detail: 'per_party', totals: [30, 20, 0, 1], parties, other: [0, 0, 0, 1] }),
-    ).toEqual([]);
+    ).toEqual([unread]);
   });
 
   it('puts an unknown party split and abstain count in one sentence', () => {
     expect(notes({ detail: 'totals', totals: [30, 20, null, null] })).toEqual([
+      unread,
       'Vi har ingen uppgift om hur partierna röstade eller hur många som avstod.',
     ]);
   });

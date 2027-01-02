@@ -204,8 +204,8 @@
         {
           "detail": "per_party",
           "meaning": {
-            "yes": null,
-            "no": null
+            "yes": "att Vänsterpartiets förslag till beslut ska vara motförslag till Moderaternas förslag till beslut",
+            "no": "att Sverigedemokraternas förslag till beslut ska vara motförslag till Moderaternas förslag till beslut"
           },
           "totals": [18, 15, 116, null],
           "parties": {
@@ -222,8 +222,8 @@
         {
           "detail": "per_party",
           "meaning": {
-            "yes": null,
-            "no": null
+            "yes": "att Moderaternas förslag till beslut ska vara motförslag till regionstyrelsens förslag till beslut",
+            "no": "att Vänsterpartiets förslag till beslut ska vara motförslag till regionstyrelsens förslag till beslut till beslut"
           },
           "totals": [36, 18, 95, null],
           "parties": {
@@ -240,8 +240,8 @@
         {
           "detail": "per_party",
           "meaning": {
-            "yes": null,
-            "no": null
+            "yes": "bifalla regionstyrelsens förslag till beslut",
+            "no": "bifalla Moderaternas förslag till beslut"
           },
           "totals": [80, 36, 33, null],
           "parties": {
