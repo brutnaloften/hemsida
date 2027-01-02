@@ -19,7 +19,7 @@ const WORDS = [
   // Minutes.
   'anslag bilaga bilagor debatt del den direktjusterad direktjustering for fran justerad justerat',
   'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer sign',
-  'protokoll protokollet protokollsutdrag reservationer s signerad signerat ss utan',
+  'ojp protokoll protokollet protokollsutdrag reservationer reviderad s signerad signerat ss utan',
   'januari februari mars april maj juni juli augusti september oktober november december',
 ]
   .join(' ')

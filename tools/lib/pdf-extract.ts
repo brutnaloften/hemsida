@@ -27,9 +27,10 @@ export const EXTRACT_PDF_PAGES_SCRIPT = resolve(here, '../extract-pdf-pages.py')
 export function runPdfExtractScript(
   pdfPath: string,
   python = 'python3',
-  { layout = false }: { layout?: boolean } = {},
+  { layout = false, grid = false }: { layout?: boolean; grid?: boolean } = {},
 ): string {
-  const args = ['-I', EXTRACT_PDF_PAGES_SCRIPT, resolve(pdfPath), ...(layout ? ['--layout'] : [])];
+  const mode = grid ? ['--grid'] : layout ? ['--layout'] : [];
+  const args = ['-I', EXTRACT_PDF_PAGES_SCRIPT, resolve(pdfPath), ...mode];
   return execFileSync(python, args, {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
@@ -43,7 +44,7 @@ export function runPdfExtractScript(
 export function extractPdfPages(
   pdfPath: string,
   python = 'python3',
-  options: { layout?: boolean } = {},
+  options: { layout?: boolean; grid?: boolean } = {},
 ): string[] {
   return JSON.parse(runPdfExtractScript(pdfPath, python, options)) as string[];
 }

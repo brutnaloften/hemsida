@@ -14,7 +14,7 @@ const PARTY_MARK = partyMarks().source;
 
 /** Words that can stand before "(P)" without being a surname. */
 const NOT_A_SURNAME =
-  /^(Region|Regionen|Kommun|Kommunen|Kommunfullmäktige|Regionfullmäktige|Stad|Staden|Län|Länet|Ledamot|Ersättare)$/;
+  /^(Region|Regionen|Kommun|Kommunen|Kommunfullmäktige|Regionfullmäktige|Stad|Staden|Län|Länet|Ledamot|Ersättare|Motion|Fråga|Interpellation|Gävleborg)$/;
 
 /**
  * Abbreviations of job titles that look like a party mark, as in "… Officer (CCO)". The words before
@@ -236,16 +236,23 @@ export function safeTitle(
     : { title: `${kept} …`, shortened: true };
 }
 
+/** "Name (P)" in a wording. */
+const MEANING_MOVER = new RegExp(String.raw`(?:${NAME})\s*\(([^()]{1,45})\)`, 'gu');
+/** What makes the name before it a genitive. */
+const OWNED = /^ (?:\p{Ll}*yrkanden?|förslag)(?!\p{L})/u;
+
 /**
  * What a yes or a no stood for, or null. Strict: after "Name (P)" has become the party, the only
  * capitalised words allowed are parties and the place's `meaningNames`, each only as the whole
- * phrase, so no other name can pass.
+ * phrase, so no other name can pass. A name right before "yrkande" or "förslag" is in the
+ * genitive, which the party code then takes too: "C:s yrkande".
  */
 export function safeMeaning(raw: string, profile: MinutesProfile): string | null {
   const text = squash(raw)
-    .replace(new RegExp(String.raw`(?:${NAME})\s*\(([^()]{1,45})\)`, 'gu'), (_, party: string) => {
+    .replace(MEANING_MOVER, (found: string, party: string, at: number, all: string) => {
       const code = partyCode(party, profile, true);
-      return code && code !== 'other' ? code : '\u0000';
+      if (!code || code === 'other') return '\u0000';
+      return OWNED.test(all.slice(at + found.length)) ? `${code}:s` : code;
     })
     .replace(/[.,;:]+$/, '');
   if (!text || text.includes('\u0000') || text.length > 200) return null;
