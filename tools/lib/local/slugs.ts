@@ -21,6 +21,8 @@ const WORDS = [
   'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer sign',
   'ojp protokoll protokollet protokollsutdrag reservationer reviderad s signerad signerat ss utan',
   'januari februari mars april maj juni juli augusti september oktober november december',
+  // Göteborg's file names, one of which is misspelt.
+  'potokoll pub',
 ]
   .join(' ')
   .split(' ');
@@ -59,8 +61,21 @@ const NETPUBLICATOR = (() => {
 const STOCKHOLM_FOLDER =
   /^https:\/\/www\.regionstockholm\.se\/demokrati-politik\/protokoll-och-handlingar\/hitta-politiska-sammantradeshandlingar\/arkiv---leta-bland-aldre-handlingar\/regionfullmaktiges-arkiv-for-moteshandlingar\/\?path=[0-9a-f]{10,}(?:-[0-9a-f]{10,})*$/;
 
+/**
+ * Göteborg's Domino database: a document page (two hexadecimal ids, which name nobody) and a file
+ * on it, whose name must hold known words only.
+ */
+const GOTEBORG = String.raw`https://www4\.goteborg\.se/prod/Intraservice/Namndhandlingar/SamrumPortal\.nsf/`;
+const GOTEBORG_PAGE = new RegExp(`^${GOTEBORG}[0-9a-f]{32}/[0-9a-f]{32}!OpenDocument$`);
+const GOTEBORG_FILE = new RegExp(
+  String.raw`^${GOTEBORG}[0-9A-F]{32}/\$File/([^/?#]+\.pdf)\?OpenElement$`,
+);
+
 export function isClearUrl(url: string, placeWords: readonly string[] = []): boolean {
   if (NETPUBLICATOR.some((shape) => shape.test(url)) || STOCKHOLM_FOLDER.test(url)) return true;
+  if (GOTEBORG_PAGE.test(url)) return true;
+  const file = GOTEBORG_FILE.exec(url)?.[1];
+  if (file !== undefined) return isClearPath(file, placeWords);
   if (!URL.canParse(url)) return false;
   const { pathname, search, hash, username, password } = new URL(url);
   if (username || password || hash) return false;
@@ -71,7 +86,16 @@ export function isClearUrl(url: string, placeWords: readonly string[] = []): boo
   } catch {
     return false;
   }
-  path = path.replace(SITEVISION_ID, '/');
+  return isClearPath(path.replace(SITEVISION_ID, '/'), placeWords);
+}
+
+function isClearPath(encoded: string, placeWords: readonly string[]): boolean {
+  let path: string;
+  try {
+    path = decodeURIComponent(encoded);
+  } catch {
+    return false;
+  }
   // An identity number written with a hyphen.
   if (/\d{6}[-_ ]\d{4}(?!\d)/.test(path)) return false;
   const known = new Set([...WORDS, ...placeWords.map(plain)]);

@@ -173,6 +173,7 @@ export function splitItems(
     contents = false,
     headingHead,
     appendixStart,
+    appendixStartOnly = false,
   }: {
     /** Take numbers outside the run too: minutes of paragraphs adjusted apart skip numbers. */
     gaps?: boolean;
@@ -186,6 +187,8 @@ export function splitItems(
     headingHead?: RegExp;
     /** A line where the appendices begin. */
     appendixStart?: RegExp;
+    /** Only `appendixStart` begins them: the text of an item names appendices of its own. */
+    appendixStartOnly?: boolean;
   } = {},
 ): {
   items: ItemBlock[];
@@ -262,7 +265,9 @@ export function splitItems(
         (l, at) =>
           at > c.start &&
           (appendixStart?.test(l) ||
-            (APPENDIX.test(l) && !(reservationSection && /^\s*Reservation(er)?\s*$/.test(l))) ||
+            (!appendixStartOnly &&
+              APPENDIX.test(l) &&
+              !(reservationSection && /^\s*Reservation(er)?\s*$/.test(l))) ||
             found.some((f) => f.start === at && f.n <= c.n)),
       );
       if (stop >= 0) {

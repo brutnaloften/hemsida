@@ -18,6 +18,7 @@ import {
   type LocalMeeting,
   type Place,
 } from '../schema.ts';
+import { goteborg } from './adapters/goteborg.ts';
 import { linklist } from './adapters/link-list.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
 import { netpublicator } from './adapters/netpublicator.ts';
@@ -33,6 +34,7 @@ import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
 export const ADAPTERS: Readonly<Record<string, Adapter>> = {
+  goteborg,
   linklist,
   meetingplus,
   netpublicator,
@@ -218,6 +220,11 @@ export async function ingestPlace(
         if (inner) source = inner;
         refs = inner ? adapter!.minutes((await get(source)).text(), source) : [];
       } else refs = adapter!.minutes((await get(source)).text(), source);
+      // Without the minutes themselves the further pages are not read.
+      for (const page of refs.length > 0 ? (ref.also ?? []) : []) {
+        source = page;
+        refs = [...refs, ...adapter!.minutes((await get(page)).text(), page)];
+      }
     } catch (err) {
       return failed(source, err, ref.url);
     }

@@ -530,3 +530,45 @@ describe('a list that links the minutes itself', () => {
     expect(result.written).toHaveLength(1);
   });
 });
+
+describe('a meeting with minutes on two pages', () => {
+  const ORIGIN = 'https://www4.goteborg.se';
+  const DB = '/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf';
+  const [VIEW, NOW, FULL] = ['a', 'b', 'c'].map((c) => c.repeat(32));
+  const LIST = `${ORIGIN}${DB}/${VIEW}?OpenView`;
+  const town: SourceConfig = {
+    ...config,
+    adapter: 'goteborg',
+    hosts: [{ host: 'www4.goteborg.se', schedule: 'allowed', reason: 'x', robotsRead: null }],
+    start: [LIST],
+  };
+  const category = (v: string) => `<tr><td><img alt="Show details for ${v}"></td></tr>`;
+  const page = (id: string) => `${DB}/${VIEW}/${id}!OpenDocument`;
+  const row = (id: string, title: string) => `<tr><td><a href="${page(id)}">${title}</a></td></tr>`;
+  const file = (id: string) => `${DB}/${id.toUpperCase()}/$File/protokoll.pdf`;
+  const link = (id: string) => `<a href="${file(id)}?OpenElement">x</a>`;
+
+  it('reads the further page into the same meeting, but not without the minutes', async () => {
+    site = {
+      [`${DB}/${VIEW}`]: [
+        category('2026-11-25'),
+        category('Protokoll'),
+        row(NOW!, 'omedelbar justering'),
+        row(FULL!, 'protokoll'),
+      ].join(''),
+      [page(NOW!)]: link(NOW!),
+      [page(FULL!)]: link(FULL!),
+      [file(NOW!)]: pdf('§ 1 approved'),
+      [file(FULL!)]: pdf('§ 2 approved'),
+    };
+    const result = await run({}, mkdtempSync(join(root, 'cache-')), town);
+    expect(result.failures).toEqual([]);
+    expect(stored('2026-11-25').items.map((i: { paragraph: string }) => i.paragraph)).toEqual([
+      '1',
+      '2',
+    ]);
+    site[page(FULL!)] = '';
+    await run({}, mkdtempSync(join(root, 'cache-')), town);
+    expect(asked).not.toContain(page(NOW!));
+  });
+});

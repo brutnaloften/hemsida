@@ -25,3 +25,14 @@ describe('a URL that may be stored or logged', () => {
     expect(isClearUrl(url, ['Malmö'])).toBe(true);
   });
 });
+
+describe('Göteborg’s document database', () => {
+  const base = 'https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf';
+  const id = '0123456789ABCDEF0123456789ABCDEF';
+
+  it('allows a document and its minutes, and no file named with other words', () => {
+    expect(isClearUrl(`${base}/${id.toLowerCase()}/${id.toLowerCase()}!OpenDocument`)).toBe(true);
+    expect(isClearUrl(`${base}/${id}/$File/KF_protokoll_20261126.pdf?OpenElement`)).toBe(true);
+    expect(isClearUrl(`${base}/${id}/$File/Motion_Testsson.pdf?OpenElement`)).toBe(false);
+  });
+});

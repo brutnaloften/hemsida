@@ -27,6 +27,7 @@ import {
   itemStatements,
   itemVotes,
   numberedLists,
+  seatedLists,
   resultLists,
   summedLists,
   sheetLists,
@@ -164,6 +165,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     contents: profile.contentsList,
     headingHead: profile.headingHead,
     appendixStart: profile.appendixStart,
+    appendixStartOnly: profile.appendixStartOnly,
   });
   // After the split, which looks for the lead-in.
   const blocks = found.map((b) => {
@@ -216,6 +218,14 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
     }
   }
+  if (profile.voteLists.includes('seated')) {
+    // Appended after the items; each item cites its appendix's number.
+    for (const { number, ...list } of seatedLists(lines)) {
+      const cites = new RegExp(`röstar framgår av bilaga ${number}(?!\\d)`, 'iu');
+      const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
+      lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
+    }
+  }
   if (profile.voteLists.includes('summed') && text.layoutPages) {
     const grid = text.layoutPages.flatMap((p) => p.split('\n'));
     for (const { number, nth, ...list } of summedLists(grid)) {
@@ -262,9 +272,11 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       : struck(parts)
         ? 'procedural'
         : itemKind(raw, parts);
+    const titled = profile.shapes?.titleKinds?.find(([, title]) => title.test(raw))?.[0];
+    // A place may also call a matter a decision although a word of its title reads as procedure.
     const placeKind =
-      common === 'decision'
-        ? profile.shapes?.titleKinds?.find(([, title]) => title.test(raw))?.[0]
+      common === 'decision' || (common === 'procedural' && titled === 'decision' && !struck(parts))
+        ? titled
         : undefined;
     const kind = placeKind ?? common;
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');

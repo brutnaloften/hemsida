@@ -442,6 +442,40 @@ export function attachedLists(
   return lists;
 }
 
+const SEATED_HEADING = /^\s*bilaga (\d+)\s*$/iu;
+const SEATED_FIGURE = /^\s*Antal (Ja|Nej|Avstår|Frånvarande|Frånv)(?: \([^)]*\))?:\s*(\d+)\s*$/u;
+const SEATED_ROW =
+  /(?<!\p{L})(\p{Lu}{1,3}) \d{1,3} (?:Ordförande|\d:e v(?:ice)? [Oo]rd(?:f|förande)|Ledamot|Ersättare) (Ja|Nej|Avstår|Frånvarande)(?!\p{L})/gu;
+
+/**
+ * Appendices headed "Bilaga 2": "Antal Ja: 42" figures, then a table of "Name Party Seat Function
+ * Answer". Only the party and the answer are taken, and a name may wrap. An appendix without
+ * figures for yes and no (the attendance list) is none.
+ */
+export function seatedLists(lines: readonly string[]): (VoteList & { number: string })[] {
+  const blocks: { number: string; line: number; lines: string[] }[] = [];
+  lines.forEach((line, i) => {
+    const heading = SEATED_HEADING.exec(line);
+    if (heading) blocks.push({ number: heading[1]!, line: i, lines: [] });
+    else blocks.at(-1)?.lines.push(line);
+  });
+  return blocks.flatMap(({ number, line, lines: own }) => {
+    const figures: Record<string, number> = {};
+    for (const l of own) {
+      const figure = SEATED_FIGURE.exec(l);
+      if (figure) figures[figure[1] === 'Frånv' ? 'Frånvarande' : figure[1]!] = Number(figure[2]);
+    }
+    const { Ja: yes, Nej: no, Avstår: abstain, Frånvarande: absent } = figures;
+    if (yes === undefined || no === undefined) return [];
+    const rows = [...squash(own.join('\n')).matchAll(SEATED_ROW)].map(([, party, answer]) => ({
+      party: party!,
+      answer: ANSWERS[answer!.toLowerCase()]!,
+    }));
+    const stated: Figures = [yes, no, abstain ?? null, absent ?? null];
+    return [{ number, line, rows, stated }];
+  });
+}
+
 export interface Statement {
   totals: Figures;
   /** The number of the appendix with this vote's list, where the next sentence cites it. */
@@ -488,10 +522,31 @@ const figuresOf = (sentence: string, place: PlaceShapes) =>
 
 const CITES_APPENDIX = /(?<!\p{L})redovisas i protokollsbilaga (\d+)/u;
 
+const splitAgain = (said: string[], { resplit }: PlaceShapes) =>
+  resplit ? said.flatMap((s) => s.split(resplit)) : said;
+
+/** What the sentences after the figures at `at` say, where a place words it in several. */
+function figureTail(said: readonly string[], at: number, { figureTail: shapes }: PlaceShapes) {
+  let abstained: number | undefined;
+  let absent: number | undefined;
+  let list: string | undefined;
+  for (let i = at + 1; shapes && i < said.length; i++) {
+    const s = said[i]!;
+    const a = shapes.abstained.exec(s)?.groups?.n;
+    const b = shapes.absent.exec(s)?.groups?.n;
+    const c = shapes.list.exec(s)?.groups?.list;
+    if (a !== undefined) abstained = Number(a);
+    else if (b !== undefined) absent = Number(b);
+    else if (c !== undefined) list = c;
+    else break;
+  }
+  return { abstained, absent, list };
+}
+
 /** The votes one section reports in known sentences. */
 export function statements(text: string, profile: MinutesProfile): Statement[] {
-  const said = sentences(text);
   const place = profile.shapes ?? NO_PLACE_SHAPES;
+  const said = splitAgain(sentences(text), place);
   const votes = said.flatMap((sentence, i) => {
     const m = figuresOf(sentence, place);
     if (!m) return [];
@@ -501,12 +556,19 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     // A sentence that words the vote and gives its figures names them.
     const { yes, no, for: ayes, against: noes } = m.groups ?? {};
     const third = ayes === undefined ? m[3] : undefined;
+    const tail = figureTail(said, i, place);
     const totals: Figures = [
       Number(ayes ?? m[1]),
       Number(noes ?? m[2]),
       // Some places give the abstentions in the sentence of the figures.
-      third ? Number(third) : abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
-      both ? count(both[2]!) : null,
+      third
+        ? Number(third)
+        : abstained
+          ? Number(abstained[1])
+          : both
+            ? count(both[1]!)
+            : (tail.abstained ?? null),
+      both ? count(both[2]!) : (tail.absent ?? null),
     ];
     const n = NUMBERED_FIGURES.exec(sentence)?.[1];
     const own =
@@ -515,7 +577,7 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
         : undefined;
     const meaning =
       own ?? (n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile));
-    const list = CITES_APPENDIX.exec(next)?.[1];
+    const list = tail.list ?? CITES_APPENDIX.exec(next)?.[1];
     return [
       {
         totals,
@@ -604,13 +666,14 @@ export function itemStatements(
         ...BEFORE_FIGURES,
         ...(place.figurePair ?? []),
         ...(place.pairAbstained ? [place.pairAbstained] : []),
+        ...Object.values(place.figureTail ?? {}),
         ABSTAINED,
         ABSTAINED_ABSENT,
       ],
       s,
     );
   const unread = parts
-    .flatMap((p) => sentences(p.text))
+    .flatMap((p) => splitAgain(sentences(p.text), place))
     .some((s) => SPEAKS_OF_FIGURES.test(s) && !known(s));
   if (unread) for (const v of votes) v.meaning = noMeaning();
   return { votes, repeated, unread };

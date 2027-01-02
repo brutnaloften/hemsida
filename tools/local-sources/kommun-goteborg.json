@@ -4,19 +4,13 @@
   "adapter": "goteborg",
   "hosts": [
     {
-      "host": "goteborg.se",
-      "schedule": "allowed",
-      "reason": "robots.txt permits it",
-      "robotsRead": "2027-01-01"
-    },
-    {
       "host": "www4.goteborg.se",
       "schedule": "allowed",
       "reason": "robots.txt permits it",
-      "robotsRead": "2027-01-01"
+      "robotsRead": "2027-01-02"
     }
   ],
   "start": [
-    "https://goteborg.se/wps/portal/start/kommun-och-politik/handlingar-och-protokoll/namndhandlingar/valj-namnd-och-ar"
+    "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf/93ec9160f537fa30c12572aa004b6c1a?OpenView&RestrictToCategory=Kommunfullm%C3%A4ktige&Count=4000&ExpandView"
   ]
 }
