@@ -312,7 +312,12 @@ function followedProposal(
     return true;
   }
   const proposals = parts.filter((p) => p.heading === 'Förslag till beslut');
-  return proposals.length === 1 && squash(proposals[0]!.text) === squash(decision.join('\n'));
+  if (proposals.length !== 1) return false;
+  const proposed = squash(proposals[0]!.text);
+  return (
+    (place.proposalLead ? proposed.replace(place.proposalLead, '') : proposed) ===
+    squash(decision.join('\n'))
+  );
 }
 
 /**
@@ -416,13 +421,16 @@ export function itemReservations(
   let missed = false;
   for (const sentence of parts
     .filter((p) => HEADED.test(p.heading))
-    .flatMap((p) => sentences(p.text))) {
+    // A misprint, "Name, (P) Next Name (P)": the mark goes back to its name.
+    .flatMap((p) =>
+      sentences(p.text.replace(/(\p{Ll}), (\((?:\p{Lu}{1,3}|Ör[Pp])\))(?= )/gu, '$1 $2,')),
+    )) {
     if (NOT_A_RESERVATION.some((shape) => shape.test(sentence))) continue;
     const withText =
       RESERVATION_WITH_TEXT.exec(sentence) ?? MEMBERS_RESERVE_WITH_TEXT.exec(sentence);
     const match =
       withText ??
-      [MEMBERS_RESERVE, ...RESERVATIONS, ...(profile.shapes?.reservations ?? [])]
+      [...(profile.shapes?.reservations ?? []), MEMBERS_RESERVE, ...RESERVATIONS]
         .map((shape) => shape.exec(sentence))
         .find(Boolean);
     if (!match) {

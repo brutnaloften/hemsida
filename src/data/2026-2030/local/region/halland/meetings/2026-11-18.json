@@ -1,0 +1,228 @@
+{
+  "level": "region",
+  "place": "halland",
+  "term": "2026-2030",
+  "date": "2026-11-18",
+  "url": "https://politik.regionhalland.se/committees/regionfullmaktige/mote-2026-11-18",
+  "documents": [
+    {
+      "url": "https://politik.regionhalland.se/committees/regionfullmaktige/mote-2026-11-18/protocol/protokoll-fullmaktige-18-november-2026pdf?downloadMode=open",
+      "id": "protokoll-fullmaktige-18-november-2026pdf",
+      "sha256": "b1fdf2599dff98783d2d8dac49c8d1eaaf0975de7ee1cfb0d374e5c632173b96"
+    }
+  ],
+  "items": [
+    {
+      "paragraph": "122",
+      "title": "Mötets öppnande",
+      "kind": "procedural",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "123",
+      "title": "Val av protokollsjusterare samt justeringsdatum",
+      "kind": "election",
+      "outcome": "approved",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "124",
+      "title": "Fastställande av föredragningslista",
+      "kind": "procedural",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "125",
+      "title": "Anmälan av inkomna revisionsrapporter",
+      "kind": "procedural",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "126",
+      "title": "Anmälan av inkomna/utgående skrivelser/protokoll",
+      "diarienummer": "RS260019",
+      "kind": "procedural",
+      "outcome": "other",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "127",
+      "title": "Anmälan av motioner",
+      "diarienummer": "RS260021",
+      "kind": "motions_filed",
+      "outcome": "referred",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "128",
+      "title": "Anmälan av interpellationer och frågor",
+      "diarienummer": "RS260022",
+      "kind": "interpellation",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "129",
+      "title": "Valärende: Entledigande och val av nämndemän i Hovrätten för Västra Sverige",
+      "diarienummer": "RS260664",
+      "kind": "election",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "130",
+      "title": "Avsägelse från uppdrag som ledamot eller ersättare i regionfullmäktige",
+      "diarienummer": "RS260664",
+      "kind": "election",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "131",
+      "title": "Övriga valärenden",
+      "diarienummer": "RS220689",
+      "kind": "election",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "132",
+      "title": "Gemensam budgetdebatt",
+      "diarienummer": "RS260396",
+      "kind": "procedural",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "133",
+      "title": "Fastställande av skattesats för 2027",
+      "diarienummer": "RS260396",
+      "kind": "decision",
+      "outcome": "approved",
+      "method": "no_vote",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "134",
+      "title": "Beslut om budget för revisorernas verksamhet 2027",
+      "diarienummer": "RS260396",
+      "kind": "decision",
+      "outcome": "approved",
+      "method": "no_vote",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "135",
+      "title": "Beslut om mål och budget 2027 med planperiod 2028-2031",
+      "diarienummer": "RS260396",
+      "kind": "decision",
+      "outcome": "approved",
+      "method": "vote",
+      "votes": [
+        {
+          "detail": "per_party",
+          "meaning": {
+            "yes": "bifalla regionstyrelsens förslag",
+            "no": "bifalla Socialdemokraternas förslag"
+          },
+          "totals": [40, 23, 8, null],
+          "parties": {
+            "S": [0, 19, 0, null],
+            "M": [18, 0, 0, null],
+            "SD": [12, 0, 0, null],
+            "KD": [7, 0, 0, null],
+            "C": [0, 0, 5, null],
+            "V": [0, 4, 0, null],
+            "MP": [0, 0, 3, null],
+            "L": [3, 0, 0, null]
+          }
+        }
+      ],
+      "reservations": ["C", "S", "V"]
+    },
+    {
+      "paragraph": "136",
+      "title": "Beslut om uppdragsbeskrivning och förfrågningsunderlag för Vårdval Halland i närsjukvård 2027",
+      "diarienummer": "RS260108",
+      "kind": "decision",
+      "outcome": "approved",
+      "method": "no_vote",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "137",
+      "title": "Beslut om uppdragsbeskrivning och förfrågningsunderlag Vårdval Halland specialiserad öppenvård 2027",
+      "diarienummer": "RS260105",
+      "kind": "decision",
+      "outcome": "approved",
+      "method": "vote",
+      "votes": [
+        {
+          "detail": "totals",
+          "meaning": {
+            "yes": "bifalla regionstyrelsens förslag",
+            "no": null
+          },
+          "totals": [45, 26, null, null]
+        }
+      ],
+      "reservations": ["MP", "S", "V"]
+    },
+    {
+      "paragraph": "138",
+      "title": "Beslut om Nutritionsöverenskommelsens nya format",
+      "diarienummer": "RS261308",
+      "kind": "decision",
+      "outcome": "approved",
+      "method": "no_vote",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "139",
+      "title": "Svar på interpellationer och frågor",
+      "kind": "interpellation",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "140",
+      "title": "Avslutning",
+      "kind": "procedural",
+      "outcome": "not_stated",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    }
+  ]
+}

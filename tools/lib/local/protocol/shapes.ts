@@ -14,6 +14,8 @@ const COUNCIL = String.raw`(?:Kommunful+mäktige|Regionfullmäktige|Fullmäktige
 /** A first and a last name, possibly with a party mark. */
 const NAME = String.raw`\p{Lu}[\p{L}'’\-]*(?: (?:(?:af|von|van|de) )*\p{Lu}[\p{L}'’\-]*){1,4}(?: \((?:\p{Lu}{1,3}|[-–])\)s?)?`;
 const NAMES = `${NAME}(?:(?:, | och )${NAME})*`;
+/** Names of which some are printed without a party mark. */
+const NAMES_ANY = String.raw`\p{Lu}[\p{L}'’\-]*(?: \p{Lu}[\p{L}'’\-]*){1,4}(?: \(\p{Lu}{1,3}\))?(?:(?:, | och )\p{Lu}[\p{L}'’\-]*(?: \p{Lu}[\p{L}'’\-]*){1,4}(?: \(\p{Lu}{1,3}\))?)*`;
 
 const PARTY = String.raw`(?:Malmölistan|Socialdemokraterna|Moderaterna|Sverigedemokraterna|Vänsterpartiet|Centerpartiet|Kristdemokraterna|Liberalerna|Miljöpartiet de gröna|Miljöpartiet De Gröna|Miljöpartiet)`;
 const PARTIES = `${PARTY}(?:(?:, | och )${PARTY})*`;
@@ -646,6 +648,8 @@ export interface PlaceShapes {
    * motion or a proposal from the public.
    */
   standalone?: readonly RegExp[];
+  /** The sentence that leads into the board's proposal, which the decision does not repeat. */
+  proposalLead?: RegExp;
   /** Titles of this place that name another kind than an ordinary decision. */
   titleKinds?: readonly [LocalItemKind, RegExp][];
   /** Figures of a vote in this place's own words: yes, no and abstentions. */
@@ -1051,5 +1055,143 @@ export const KALMAR_SHAPES: PlaceShapes = {
   besideVote: [
     whole(String.raw`Hur varje ledamot röstar redovisas i protokollsbilaga \d+`),
     whole('Omröstning begärs och genomförs enligt följande:?'),
+  ],
+};
+
+// ---- Region Halland: numbered "Regionfullmäktige …" points under "Beslut"
+
+/** Assembly of a region, as its numbered points name it. */
+const RF = 'Regionfullmäktige';
+const NOT_SECOND = String.raw`(?:(?! (?:inte|samtidigt|men|avslå|${ALSO_DECIDES}) ).)+?`;
+
+const HALLAND_YES: readonly RegExp[] = [
+  whole(
+    String.raw`${RF} medger Driftnämnd(?:en)? ${NOT_SECOND} en genomsnittlig taxeförändring för ${NOT_SECOND} på [\d,]+ procent`,
+  ),
+  whole(String.raw`${RF} beslutar att Region Halland ska ingå avtal med (?<object>${NOT_SECOND})`),
+];
+
+export const HALLAND_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: [
+    [
+      'other',
+      whole(`${RF} lägger redovisningen av uppdrag och bifallna motioner till handlingarna`),
+    ],
+    ['other', whole(`${RF} antecknar (?:revisionsrapporterna|skrivelserna) till protokollet`)],
+  ],
+  approvals: HALLAND_YES,
+  standalone: HALLAND_YES,
+  forTheProposal: [
+    whole(`Ordförande ställer proposition och finner att regionfullmäktige beslutar enligt detta`),
+  ],
+  handling: [
+    whole(
+      'Då överläggningarna avslutats finner ordförande att endast (?:regionstyrelsens|regionfullmäktiges presidiums) förslag till beslut föreligger',
+    ),
+  ],
+  reservations: [
+    // The party of the proposal, and the party of each member who is printed with one.
+    whole(
+      String.raw`Till förmån för (?<all>${PARTY})s förslag reserverar sig (?<marks>${NAMES_ANY})`,
+    ),
+  ],
+  neutral: [
+    whole('Paragrafen är justerad'),
+    whole(
+      String.raw`${RF} uppmanar driftnämnder(?:na)? (?:med|för) ${NOT_SECOND} att fortsätta arbetet (?:med|för) ${NOT_SECOND}`,
+    ),
+    whole(
+      'Åtgärdsplanen ska vara beslutad av driftnämnden och effekter ska följas upp i samband med nämndens ordinarie uppföljning',
+    ),
+    whole('Beslutet gäller under förutsättning att respektive kommun i Halland godkänner avtalet'),
+    whole(
+      `${RF} anger att Överenskommelsen gäller under förutsättning att den godkänns av samtliga parter`,
+    ),
+    whole(
+      String.raw`${RF} fastställer att Överenskommelsen träder i kraft den [\d\- ]+ och gäller till och med [\d\- ]+ och förlängs automatiskt med ett år i taget`,
+    ),
+    whole(
+      String.raw`${RF} antecknar att styrdokument gällande ${NOT_SECOND} behandlas under tidig vår \d{4}`,
+    ),
+  ],
+  titleKinds: [
+    [
+      'procedural',
+      /^(?:Presentation|Information|Gemensam budgetdebatt|Region Hallands utdelningsceremoni)(?!\p{L})/u,
+    ],
+  ],
+  proposalLead:
+    /^Regionstyrelsen (?:att )?föreslår [Rr]egionfullmäktige (?:att )?beslutar? följande: /u,
+};
+
+// ---- Region Örebro län: "Regionfullmäktige beslutar" and "att …" points
+
+/** An adoption that is the council's own decision; no second verb, no condition. */
+const OREBRO_LAN_YES: readonly RegExp[] = [
+  whole(String.raw`att (?:anta|godkänna|fastställa|revidera) (?<object>${NOT_SECOND})`),
+  whole(
+    'att organisationsstrukturen i enlighet med vad som framgår av bilaga till detta ärende fastställs',
+  ),
+  whole(String.raw`att partistöd för \d{4} ska betalas ut`),
+  whole(
+    String.raw`att i enlighet med revisorernas tillstyrkan bevilja styrelsen för ${NOT_SECOND} ansvarsfrihet för verksamhetsåret \d{4}`,
+  ),
+];
+
+const BOARD_FINDING =
+  'och finner att regionfullmäktige beslutar (?:i )?enligt(?:het med)? regionstyrelsens förslag';
+
+export const OREBRO_LAN_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  outcomes: [
+    ['tabled', whole('att ärendet bordläggs')],
+    // A report: read also where its title names the proposals from the public it reports on.
+    ['approved', whole('att godkänna redovisningen')],
+    [
+      'referred',
+      whole(
+        String.raw`att motionen ska återremitteras till \p{Ll}+ med stöd av reglerna om minoritetsåterremiss \(2017:725\) 5 kap\. ?50 ?§ i kommunallagen`,
+      ),
+    ],
+    [
+      'referred',
+      whole(
+        String.raw`att remittera motionen till [\p{Ll}\- ]+?(?:nämnden|styrelsen) för beredning`,
+      ),
+    ],
+    [
+      'referred',
+      whole(String.raw`att överlåta till \p{Ll}+(?:nämnden|styrelsen) att besluta i ärendet`),
+    ],
+  ],
+  approvals: OREBRO_LAN_YES,
+  standalone: OREBRO_LAN_YES,
+  forTheProposal: [
+    whole(
+      String.raw`(?:Efter att ha fått den ordningen godkänd ställer ordföranden|Ordföranden ställer|Sedan ställer (?:han|hon)) (?:(?! finner ).)+ ${BOARD_FINDING}`,
+    ),
+  ],
+  handling: [
+    whole(
+      'Efter att ha fått den ordningen godkänd ställer ordföranden först frågan om ärendet ska avgöras idag och finner att regionfullmäktige beslutar att ärendet ska avgöras idag',
+    ),
+  ],
+  reservations: [
+    whole(
+      String.raw`(?<who>${MEMBER_LIST}) reserverar sig mot regionfullmäktiges beslut till förmån för (?:sina respektive partiers yrkanden|(?:(?! reserver).)+? yrkanden?(?: om att (?:(?! reserver).)+)?)`,
+    ),
+  ],
+  neutral: [
+    whole('Paragrafen är justerad'),
+    whole('att ta anmälan till protokollet'),
+    whole(
+      String.raw`att förklara att de politiska partierna i regionfullmäktige inkommit med redovisningar av hur partistödet för \d{4} har använts`,
+    ),
+    whole('att (?:interpellationen|frågan|interpellationen och frågan) får ställas'),
+  ],
+  titleKinds: [
+    ['procedural', /^(?:Aktuell regioninformation|Utdelning av kulturpris)(?!\p{L})/u],
+    ['election', /^Skrivelser till regionfullmäktige$/u],
   ],
 };

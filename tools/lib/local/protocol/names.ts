@@ -132,7 +132,7 @@ function cutMover(title: string): string {
 }
 
 const MOTION_SUBJECT = new RegExp(
-  String.raw`^(?:Svar på |(?:(?:[Bb]ordlagd|[Åå]terremitterad) )+)?[Mm]otion ?${CONNECTOR} `,
+  String.raw`^(?:Svar på |Besvarande av |(?:(?:[Bb]ordlagd|[Åå]terremitterad) )+)?[Mm]otion ?${CONNECTOR} `,
   'u',
 );
 
