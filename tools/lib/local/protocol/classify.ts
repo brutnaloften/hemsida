@@ -5,11 +5,17 @@ import {
   ACCLAMATION,
   AFFIRMATIVE,
   APPROVALS,
+  ATT_APPROVALS,
+  ATT_FOR_THE_PROPOSAL,
+  ATT_HANDLING,
+  ATT_OUTCOMES,
   BESIDE,
   ELECTION_HELD,
   FOR_THE_PROPOSAL,
   HANDLING,
   LOOKS_INTO,
+  MEMBERS_RESERVE,
+  MEMBERS_RESERVE_WITH_TEXT,
   MORE_THAN_NOTING,
   MOTION_POINTS,
   NOTING,
@@ -21,6 +27,7 @@ import {
   OUTCOME_SHAPES,
   PROCEDURE,
   QUALIFIER,
+  REJECTED_MOTION_OF,
   RESERVATIONS,
   WITHDRAWN_ACCOUNT,
 } from './shapes.ts';
@@ -51,6 +58,8 @@ function titleKind(title: string): LocalItemKind {
   if (/^(anmälan av |inkomna |nyväckta |nya )(inkomna |nya )?motion/.test(t)) {
     return 'motions_filed';
   }
+  if (/^inlämnade motion/.test(t)) return 'motions_filed';
+  if (/^inlämnade (frågor|interpellationer)/.test(t)) return 'interpellation';
   if (/^(avskrivning|återrapport|redovisning)/.test(t)) return 'decision';
   if (/^(svar på |besvarande av )?motion/.test(t)) return 'motion_answer';
   if (
@@ -70,7 +79,7 @@ function titleKind(title: string): LocalItemKind {
     return 'election';
   }
   if (
-    /öppna|avslut|^mötet|^sammanträdet|^närvaro|justera|justering|^upprop|föredragningslista|^anmäl|prisceremoni/.test(
+    /öppna|avslut|^mötet|^sammanträdet|^närvaro|justera(?![td])|justering|^upprop|föredragningslista|^anmäl|prisceremoni/.test(
       t,
     )
   ) {
@@ -83,9 +92,13 @@ function titleKind(title: string): LocalItemKind {
 function decisionSentences(text: string): string[] {
   const flat = squash(text);
   // Also after the board's lead-in, "… föreslår kommunfullmäktige besluta".
-  const numbered = /^(?:.{0,60}?beslutar? )?1\. /u.test(flat);
-  const points = numbered ? flat.split(/(?:^|\s)\d{1,2}\. (?=\p{Lu})/u) : [flat];
-  return points.flatMap((point) => sentences(point.trim())).filter(Boolean);
+  const numbered = /^(?:.{0,60}?beslutar? (?:[Rr]egionfullmäktige:? )?)?1\. /u.test(flat);
+  // A point starts with a capital letter, or is an "att …" that may end ", samt".
+  const points = numbered ? flat.split(/(?:^|\s)\d{1,2}\. (?=\p{Lu}|att )/u) : [flat];
+  return points
+    .map((point) => point.trim().replace(/^([Aa]tt .*?),?(?: samt| och)?$/u, '$1'))
+    .flatMap((point) => sentences(point))
+    .filter(Boolean);
 }
 
 /** A word hyphenated over a line break, joined, so that "mo- tion" is still seen. */
@@ -96,6 +109,20 @@ const plain = (text: string) => squash(text).replace(/["”“]/g, '').replace(/
 /** Whether the sentence's subject of a motion is the whole subject the item's title gives. */
 const isSubjectOf = (title: string, object: string) =>
   plain(title).endsWith(` om ${plain(object)}`);
+
+/**
+ * Whether the words are the whole subject of a motion's title, none added and none left out. A mover
+ * the title ends with must be the one the words are `from`. The one exception: a budget motion "om
+ * Mål och budget …" is also called "om budget …".
+ */
+function isWholeSubject(title: string, object: string, from: string): boolean {
+  const unmarked = (s: string) => plain(s.replace(/ \((?:\p{Lu}{1,3}|[-–])\)/gu, ''));
+  const mover = ` från ${unmarked(from)}`;
+  let subject = /^(?:svar på )?motion om (.+)$/u.exec(unmarked(title))?.[1];
+  if (subject?.endsWith(mover)) subject = subject.slice(0, -mover.length);
+  const said = unmarked(object);
+  return subject === said || (said.startsWith('budget ') && subject === `mål och ${said}`);
+}
 
 const movers = (text: string) =>
   [...text.matchAll(/(\p{Lu}[\p{L}'’-]*(?: [\p{L}'’-]+){1,4}?) \((?:\p{Lu}{1,3}|[-–])\)/gu)].map(
@@ -152,7 +179,14 @@ function sentenceOutcome(
     const point = MOTION_POINTS.find(([, shape]) => shape.test(sentence));
     if (point) return point[0];
   }
-  for (const [outcome, shape] of [...ON_THE_MOTION, ...OUTCOME_SHAPES]) {
+  const rejected = REJECTED_MOTION_OF.exec(sentence)?.groups;
+  if (rejected) {
+    const { object = '', mover = '' } = rejected;
+    return kind === 'motion_answer' && isWholeSubject(title, object, mover)
+      ? 'rejected'
+      : undefined;
+  }
+  for (const [outcome, shape] of [...ON_THE_MOTION, ...OUTCOME_SHAPES, ...ATT_OUTCOMES]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     // A subject that says more than the title does may limit the decision to a part.
@@ -192,7 +226,7 @@ const DELEGATION_END =
  */
 function affirmed(sentence: string): 'yes' | 'neutral' | undefined {
   if ([...NEUTRAL, ...BESIDE].some((shape) => shape.test(sentence))) return 'neutral';
-  for (const shape of [...APPROVALS, ...AFFIRMATIVE]) {
+  for (const shape of [...APPROVALS, ...AFFIRMATIVE, ...ATT_APPROVALS]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     const object = match.groups?.object ?? '';
@@ -227,10 +261,20 @@ function followedProposal(
     .flatMap((p) => sentences(p.text));
   let found = false;
   for (const sentence of handling) {
-    if (FOR_THE_PROPOSAL.some((shape) => shape.test(sentence))) found = true;
-    else if (!HANDLING.some((shape) => shape.test(sentence))) return false;
+    if ([...FOR_THE_PROPOSAL, ...ATT_FOR_THE_PROPOSAL].some((shape) => shape.test(sentence)))
+      found = true;
+    else if (![...HANDLING, ...ATT_HANDLING].some((shape) => shape.test(sentence))) return false;
   }
   if (found) return true;
+  // Also written under "Yrkanden", as the only thing there.
+  const claims = parts.filter((p) => p.heading === 'Yrkanden').flatMap((p) => sentences(p.text));
+  if (
+    handling.length === 0 &&
+    claims.length === 1 &&
+    ATT_FOR_THE_PROPOSAL.some((shape) => shape.test(claims[0]!))
+  ) {
+    return true;
+  }
   const proposals = parts.filter((p) => p.heading === 'Förslag till beslut');
   return proposals.length === 1 && squash(proposals[0]!.text) === squash(decision.join('\n'));
 }
@@ -294,9 +338,9 @@ export function itemMethod(
     return { method: 'not_stated', unread: true };
   }
   const handling = council.filter((p) => p.heading !== 'Beslut').flatMap((p) => sentences(p.text));
-  const known = (s: string) => [...ACCLAMATION, ...PROCEDURE].some((shape) => shape.test(s));
-  const acclaimed =
-    handling.every(known) && handling.some((s) => ACCLAMATION.some((shape) => shape.test(s)));
+  const yes = [...ACCLAMATION, ...ATT_FOR_THE_PROPOSAL];
+  const known = (s: string) => [...yes, ...PROCEDURE].some((shape) => shape.test(s));
+  const acclaimed = handling.every(known) && handling.some((s) => yes.some((r) => r.test(s)));
   return { method: acclaimed ? 'no_vote' : 'not_stated', unread: false };
 }
 
@@ -321,8 +365,11 @@ export function itemReservations(
     .filter((p) => HEADED.test(p.heading))
     .flatMap((p) => sentences(p.text))) {
     if (NOT_A_RESERVATION.some((shape) => shape.test(sentence))) continue;
-    const withText = RESERVATION_WITH_TEXT.exec(sentence);
-    const match = withText ?? RESERVATIONS.map((shape) => shape.exec(sentence)).find(Boolean);
+    const withText =
+      RESERVATION_WITH_TEXT.exec(sentence) ?? MEMBERS_RESERVE_WITH_TEXT.exec(sentence);
+    const match =
+      withText ??
+      [MEMBERS_RESERVE, ...RESERVATIONS].map((shape) => shape.exec(sentence)).find(Boolean);
     if (!match) {
       // What a party wrote as the grounds of its reservation.
       if (!ownText) unclear = true;

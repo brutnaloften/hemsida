@@ -18,6 +18,7 @@ import {
   type LocalMeeting,
   type Place,
 } from '../schema.ts';
+import { linklist } from './adapters/link-list.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
@@ -27,7 +28,7 @@ import type { ParseResult } from './protocol/types.ts';
 import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
-export const ADAPTERS: Readonly<Record<string, Adapter>> = { meetingplus };
+export const ADAPTERS: Readonly<Record<string, Adapter>> = { linklist, meetingplus };
 
 /**
  * A meeting older than this whose minutes are stored is not asked for again, unless `recheck`: a

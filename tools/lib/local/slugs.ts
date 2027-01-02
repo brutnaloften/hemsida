@@ -6,6 +6,8 @@
 const WORDS = [
   // The fixed parts of MeetingPlus paths.
   'agenda committees namnder protocol styrelsen styrelser sv welcome',
+  // The fixed parts of Uppsala's paths.
+  'contentassets kommun politik organisation ledning moten',
   // The bodies and their meetings, as slugs write them ("fulllmaktiges" is Stockholm's own).
   'fullmaktige fullmaktiges kf kommunfullmaktige kommunfullmaktiges kommunfulllmaktiges',
   'regionfullmaktige regionfullmaktiges rf',
@@ -25,6 +27,9 @@ const plain = (word: string) =>
 /** Numbers of dates, paragraphs and the host's ids; not long enough for an identity number. */
 const NUMBER = /^(\d{0,6}|20\d{6})$/;
 
+/** A host's id of a file: 32 hexadecimal digits, which name nobody. */
+const HOST_ID = /^[0-9a-f]{32}$/;
+
 export function isClearUrl(url: string, placeWords: readonly string[] = []): boolean {
   if (!URL.canParse(url)) return false;
   const { pathname, search, hash, username, password } = new URL(url);
@@ -42,5 +47,8 @@ export function isClearUrl(url: string, placeWords: readonly string[] = []): boo
   return path
     .split(/[^\p{L}\p{M}\p{N}]+/u)
     .map(plain)
-    .every((word) => NUMBER.test(word) || known.has(word) || /^ss?\d{1,4}$/.test(word));
+    .every(
+      (word) =>
+        NUMBER.test(word) || known.has(word) || HOST_ID.test(word) || /^ss?\d{1,4}$/.test(word),
+    );
 }

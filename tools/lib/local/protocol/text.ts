@@ -23,6 +23,8 @@ export const SECTION_HEADINGS = [
   'Anteckning',
   'Protokollsanteckning',
   'Särskilt yttrande',
+  'Särskilda yttranden',
+  'Omröstningsdetaljer',
   'Jäv',
   'Deltar inte i beslutet',
   'Beslutet skickas till',
@@ -204,7 +206,7 @@ const NEW_LINE =
 const TITLE_LINES = 10;
 
 /** The title: the heading line and what follows, up to the case number, a heading or a blank. */
-export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
+export function itemTitle(block: ItemBlock, diarienummer: RegExp, untilBreak = false): string {
   const parts: string[] = block.head ? [block.head.trim()] : [];
   let cut = false;
   for (const line of block.lines) {
@@ -214,7 +216,7 @@ export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
       continue;
     }
     if (isHeading(text) || diarienummer.test(text) || /^[•§]/.test(text)) break;
-    if (parts.length && (!wraps(parts.at(-1)!) || NEW_LINE.test(text))) break;
+    if (parts.length && ((!untilBreak && !wraps(parts.at(-1)!)) || NEW_LINE.test(text))) break;
     if (parts.length === TITLE_LINES) {
       cut = true;
       break;

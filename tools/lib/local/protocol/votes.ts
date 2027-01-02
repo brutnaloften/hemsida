@@ -155,7 +155,8 @@ export function resultLists(lines: readonly string[], format: 'named' | 'columns
   return lists;
 }
 
-const GROUP = /^\s*(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))\s*$/i;
+const GROUP =
+  /^\s*(?:(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))|(Ja|Nej)-röst(?:er)? avger:|(Avstår) gör:)\s*$/i;
 /** Stockholm's appendix names the agenda item and the vote. */
 const NUMBERED_LIST = /Voteringsbeskrivning:\s*Ärende (\d+) votering \d+/;
 /** Paired members, who neither vote nor count as absent; the stored figures have no column. */
@@ -170,7 +171,7 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
   const lists: VoteList[] = [];
   let i = 0;
   while (i < lines.length) {
-    if (!/^\s*Voteringsbilaga\s*$/.test(lines[i]!)) {
+    if (!/^\s*(?:Voteringsbilaga|Omröstningsdetaljer)\s*$/.test(lines[i]!)) {
       i++;
       continue;
     }
@@ -185,7 +186,7 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
       if (PAIRED.test(lines[i]!)) paired = true;
       else if (group) {
         paired = false;
-        current = ANSWERS[(group[1] ?? group[2])!.toLowerCase()];
+        current = ANSWERS[(group[1] ?? group[2] ?? group[3] ?? group[4])!.toLowerCase()];
       } else if (paired) pairedMembers ||= hasPartyMark(lines[i]!);
       else if (current === undefined) preamble += ` ${lines[i]}`;
       else groups[current] = `${groups[current] ?? ''} ${lines[i]}`;
@@ -262,7 +263,8 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     const totals: Figures = [
       Number(m[1]),
       Number(m[2]),
-      abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
+      // Some places give the abstentions in the sentence of the figures.
+      m[3] ? Number(m[3]) : abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
       both ? count(both[2]!) : null,
     ];
     const n = NUMBERED_FIGURES.exec(sentence)?.[1];
