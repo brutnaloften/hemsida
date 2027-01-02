@@ -681,6 +681,12 @@ export interface PlaceShapes {
   /** What a yes and what a no stand for, each a sentence of its own, right before the figures. */
   wordingYes?: readonly RegExp[];
   wordingNo?: readonly RegExp[];
+  /**
+   * A wording that does not name the proposal. The nearest sentence before the figures that matches
+   * `put` names it where it also matches `heading` (a heading runs into the sentence under it); the
+   * vote is completed with that `subject`, and has no wording otherwise.
+   */
+  unnamedProposal?: { yes: string; no: string; put: RegExp; heading: RegExp };
   /** What a yes and a no stand for, both in one sentence: groups `yes` and `no`. */
   wordingBoth?: readonly RegExp[];
   /** Says something about a vote that is neither figures nor wording. */
@@ -1553,9 +1559,16 @@ export const JONKOPING_KOMMUN_SHAPES: PlaceShapes = {
     ),
   ],
   wordingYes: [
-    /^(?:Omröstning begärs och följande propositionsordning godkänns: )?Ja-röst för (?<yes>.+?)\.?$/u,
+    /^(?:(?:(?:Omröstning begärs och följande|Följande) propositionsordning godkänns(?: gällande (?:motförslag|omröstningen|huvudomröstningen))?|Härefter godkänner kommunfullmäktige följande propositionsordning för huvudomröstningen): )?Ja-röst för (?<yes>.+?)\.?$/u,
   ],
   wordingNo: [/^Nej-röst för (?<no>.+?)\.?$/u],
+  // The budget's fees are voted one by one, each under a heading that names it.
+  unnamedProposal: {
+    yes: 'bifall till förslaget',
+    no: 'avslag på förslaget',
+    put: /Ordföranden ställer proposition(?!\p{L})/u,
+    heading: /^(?<subject>Taxa för .+?) Ordföranden ställer proposition(?!\p{L})/u,
+  },
   besideVote: [
     whole('Kommunfullmäktige har därmed beslutat enligt kommunstyrelsens förslag'),
     whole('Omröstning begärs och följande propositionsordning godkänns:?'),

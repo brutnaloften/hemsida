@@ -111,4 +111,69 @@ describe('Jönköpings kommun minutes', () => {
       },
     ]);
   });
+
+  const votes = (before: string) =>
+    read(
+      item(
+        1,
+        'Budget',
+        [
+          'Kommunfullmäktiges behandling 2026-11-17 ',
+          'Omröstning ',
+          before,
+          'Upprop förrättas och därvid avges 2 ja-röster mot 1 nej-röster på sätt som framgår av omröstningslista nr 1. ',
+          decision('– Budgeten godkänns.'),
+        ].join('\n'),
+      ),
+    ).items[0]!.votes.map((v) => v.meaning);
+
+  it.each([
+    'Omröstning begärs och följande propositionsordning godkänns: ',
+    'Omröstning begärs och följande propositionsordning godkänns gällande \nmotförslag: ',
+    'Följande propositionsordning godkänns gällande omröstningen: ',
+    'Följande propositionsordning godkänns gällande huvudomröstningen: ',
+    'Härefter godkänner kommunfullmäktige följande propositionsord-\nning för huvudomröstningen: ',
+  ])('reads yes and no after "%s", without the title of who moved', (lead) => {
+    expect(
+      votes(
+        `${lead}\nJa-röst för bifall till kommunalrådet Mall Mallssons (S) förslag. \nNej-röst för bifall till oppositionsrådet Prov Provsson (M) förslag. `,
+      ),
+    ).toEqual([{ yes: 'bifall till S:s förslag', no: 'bifall till M:s förslag' }]);
+  });
+
+  const unnamed = [
+    'Ordföranden ställer proposition på kommunstyrelsens förslag och finner ',
+    'att kommunfullmäktige bifallit förslaget. ',
+    'Omröstning begärs och följande propositionsordning godkänns: ',
+    'Ja-röst för bifall till förslaget. ',
+    'Nej-röst för avslag på förslaget. ',
+  ].join('\n');
+
+  it('names the fee a vote was on from the heading above it', () => {
+    expect(votes(`Taxa för boende med LSS \n${unnamed}`)).toEqual([
+      {
+        yes: 'bifall till förslaget om taxa för boende med LSS',
+        no: 'avslag på förslaget om taxa för boende med LSS',
+      },
+    ]);
+  });
+
+  it('gives no wording to a vote on a proposal that nothing names', () => {
+    expect(votes(unnamed)).toEqual([{ yes: null, no: null }]);
+  });
+
+  it('names each of several fee votes in a row by its own heading', () => {
+    const figures =
+      'Upprop förrättas och därvid avges 2 ja-röster mot 1 nej-röster på sätt som framgår av omröstningslista nr 2. \n';
+    expect(
+      votes(
+        [
+          `Taxa för lokaler \n${unnamed.split('Omröstning')[0]}`,
+          `Taxa för larm \n${unnamed}`,
+          figures,
+          `Taxa för mat \n${unnamed}`,
+        ].join('\n'),
+      ).map((m) => m.yes),
+    ).toEqual(['bifall till förslaget om taxa för larm', 'bifall till förslaget om taxa för mat']);
+  });
 });

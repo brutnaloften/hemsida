@@ -611,7 +611,9 @@ own vote table and reservations, and is not read (`otherBodies`). A paragraph he
 line, since the last item is followed by tariffs with paragraphs of their own (`bareHeadings`). A word split
 over two lines is joined (`joinWraps`). A vote's list is headed "Voteringsresultat" (`resulted`), and the
 number of its "Omröstningslista" ties it to the sentence of figures that cites it. Approval of the agenda,
-the opening and the handing out of stipends are procedure.
+the opening and the handing out of stipends are procedure. The budget's fees are voted one by one as "bifall
+till förslaget", so the vote is stored with the heading above it ("… förslaget om taxa för trygghetslarm"),
+and with no wording where there is none (`unnamedProposal`).
 
 All four meetings from 2026-10-15 with minutes, 89 items. Hand check of every item of 2026-12-16 and of the
 votes and reservations of all four, by the model that wrote the profile, not a person; votes and reserving
@@ -622,6 +624,7 @@ minutes, so later minutes will read worse.
 | ------------------------------------------------------------- | --------------------------------- |
 | Paragraphs                                                    | 236-324, all                      |
 | Recorded votes (yes, no, abstain, absent and per party)       | 25 of 25 exact                    |
+| Votes with the wording of yes and no                          | 25 of 25                          |
 | Reserving parties                                             | all found, none wrong (12 items)  |
 | `not_stated` among 50 decisions and motion answers            | 5 (10 %): 14 (28 %) by code alone |
 | Titles cut with "…" or generic for another reason than a name | 0                                 |

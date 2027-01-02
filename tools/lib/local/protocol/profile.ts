@@ -535,6 +535,8 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     endsAtRecipients: true,
     shapes: JONKOPING_KOMMUN_SHAPES,
     titleWords: ['Jönköping', 'Jönköpings'],
+    // In the heading of a fee that is voted on.
+    meaningNames: ['LSS'],
     titleNames: [
       ...['Avsiktsförklaring', 'Bostadsbyggandet', 'Driftstöd', 'Fiskevårdsplan', 'Förteckning'],
       ...['Godkännande', 'Inledning', 'Jönköpingsförslag', 'Koncernbidrag', 'Kulturplan'],

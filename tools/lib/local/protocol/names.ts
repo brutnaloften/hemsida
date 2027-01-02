@@ -236,8 +236,11 @@ export function safeTitle(
     : { title: `${kept} …`, shortened: true };
 }
 
-/** "Name (P)" in a wording. */
-const MEANING_MOVER = new RegExp(String.raw`(?:${NAME})\s*\(([^()]{1,45})\)`, 'gu');
+/** "Name (P)" in a wording, with the title that would be left in front of the party. */
+const MEANING_MOVER = new RegExp(
+  String.raw`(?:(?<!\p{L})(?:[Kk]ommunalrådet|[Oo]ppositionsrådet)\s+)?(?:${NAME})\s*\(([^()]{1,45})\)`,
+  'gu',
+);
 /** What makes the name before it a genitive. */
 const OWNED = /^ (?:\p{Ll}*yrkanden?|förslag)(?!\p{L})/u;
 
