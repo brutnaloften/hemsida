@@ -20,6 +20,7 @@ import {
 } from '../schema.ts';
 import { linklist } from './adapters/link-list.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
+import { sitevision } from './adapters/sitevision.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
 import { mergeMinutes, readsLess, type DocumentParse, type MergedWarning } from './merge.ts';
@@ -28,7 +29,7 @@ import type { ParseResult } from './protocol/types.ts';
 import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
-export const ADAPTERS: Readonly<Record<string, Adapter>> = { linklist, meetingplus };
+export const ADAPTERS: Readonly<Record<string, Adapter>> = { linklist, meetingplus, sitevision };
 
 /**
  * A meeting older than this whose minutes are stored is not asked for again, unless `recheck`: a
@@ -178,7 +179,9 @@ export async function ingestPlace(
   };
 
   async function meeting(ref: MeetingRef) {
-    if (!isClear(ref.url)) {
+    // A meeting without a page of its own is named by the list it is on and its date.
+    const onList = ref.documents && config.start.some((s) => ref.url === `${s}#${ref.date}`);
+    if (!onList && !isClear(ref.url)) {
       result.warnings.push({ meeting: config.start[0]!, date: ref.date, code: 'meeting_withheld' });
       return;
     }
@@ -192,7 +195,7 @@ export async function ingestPlace(
 
     let refs: DocumentRef[];
     try {
-      refs = adapter!.minutes((await get(ref.url)).text(), ref.url);
+      refs = ref.documents ?? adapter!.minutes((await get(ref.url)).text(), ref.url);
     } catch (err) {
       return failed(ref.url, err);
     }

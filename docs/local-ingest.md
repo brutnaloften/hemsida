@@ -412,13 +412,13 @@ Stockholm, Malmö and Region Västmanland: every meeting from 2026-10-15 with mi
 worse; run the hand check again on the first new meetings. The `not_stated` share is just inside the
 bar of 10 % (14 of 147 at most), and it includes the budgets of Stockholm and Region Västmanland.
 
-| Check                                                   | Result                 |
-| ------------------------------------------------------- | ---------------------- |
-| Paragraphs                                              | all accounted for      |
-| Recorded votes (yes, no, abstain, absent and per party) | 8 of 8 exact           |
-| Reserving parties in 56 items                           | 139 of 139, none wrong |
-| `not_stated` among 147 decisions and motion answers     | 14 (10 %)              |
-| Titles cut with "…" or generic among those              | 32 and 14              |
+| Check                                                   | Result                                                                              |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Paragraphs                                              | all accounted for                                                                   |
+| Recorded votes (yes, no, abstain, absent and per party) | 8 of 8 exact                                                                        |
+| Reserving parties in 56 items                           | 139 of 139, none wrong                                                              |
+| `not_stated` among 147 decisions and motion answers     | 14 (10 %)                                                                           |
+| Titles cut with "…" or generic                          | 2 cut (a motion naming two private persons), 4 questions and most elections generic |
 
 After `hemsida-iemu.35` 1 of those titles is cut (a law named after a person) and none is generic. The
 words and names that made the difference were listed from these same minutes, so later minutes will
@@ -538,6 +538,45 @@ later minutes will read worse.
 | Uppsala | 9              | 2.1                              | about 15              |
 
 No model is used. Region Jönköpings län and Region Kalmar län are not done (`hemsida-iemu.18` follow-ups).
+
+## Sitevision
+
+`tools/lib/local/adapters/sitevision.ts`, adapter `sitevision`: file lists held as JSON in the page
+(`AppRegistry.registerInitialState`). There is no page per meeting, so a meeting is the files that begin with
+its date ("2026-10-21 Kommunfullmäktige.pdf", "… § 296, 332.pdf" for paragraphs adjusted apart) and its `url`
+is the list's with the date as fragment. A download path starts with the CMS's node id and a timestamp, which
+`slugs.ts` passes over.
+
+Örebro's minutes lead into a decision with "Kommunfullmäktige beslutar:" and dashed or numbered points, write
+the chair's finding by name, head reservations "Reservation" in every item (the last one too) and print
+paragraphs adjusted apart with numbers that are not consecutive. The profile says all this
+(`headings`, `decisionLead`, `paragraphGaps`, `reservationSection`); the shapes are `OREBRO_*` in `shapes.ts`.
+
+### Örebro (hemsida-iemu.19, 2027-01-02)
+
+All three meetings from 2026-10-15 with minutes, 160 items. Hand check of every item of 2026-10-21 against the
+PDF text and of the decision and motion items of the two other meetings, by the model that wrote the profile,
+not a person; reserving parties were also counted by a separate script over the PDF text. The shapes were
+written from these same minutes, so later minutes will read worse.
+
+| Check                                               | Result                                                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Paragraphs                                          | 285-444, all accounted for                                                          |
+| Recorded votes                                      | none in the three meetings                                                          |
+| Reserving parties                                   | 82 of 86, none wrong                                                                |
+| `not_stated` among 110 decisions and motion answers | 7 (6 %), the budget among them                                                      |
+| Titles cut with "…" or generic                      | 2 cut (a motion naming two private persons), 4 questions and most elections generic |
+
+The four missed parties: § 405, where two reservations run into one sentence in the minutes, and § 332, where
+an appendix follows the last reservation without a heading. No votes were recorded, so the reading of Örebro's
+votes ("Ja-röst lämnas av …" in earlier terms) is not written.
+
+| Place  | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ------ | -------------- | -------------------------------- | --------------------- |
+| Örebro | 6              | 3.9                              | about 20              |
+
+Västerås uses the same CMS with server-rendered links and is not ingested yet: three of its four meetings
+have image-only minutes.
 
 ## Reachability
 

@@ -24,6 +24,14 @@ import {
   NOT_A_RESERVATION,
   NOTED,
   ON_THE_MOTION,
+  OREBRO_APPROVALS,
+  OREBRO_FOR_THE_PROPOSAL,
+  OREBRO_HANDLING,
+  OREBRO_MOTION_POINTS,
+  OREBRO_NEUTRAL,
+  OREBRO_OUTCOMES,
+  OREBRO_RESERVATIONS,
+  OREBRO_WITHDRAWN,
   OUTCOME_SHAPES,
   PROCEDURE,
   QUALIFIER,
@@ -48,7 +56,7 @@ export function itemKind(title: string, parts: readonly Section[] = []): LocalIt
 function titleKind(title: string): LocalItemKind {
   const t = title.toLowerCase();
   if (
-    /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|föredragningspromemoria)(?!\p{L})/u.test(
+    /^(budgetdebatt|skifte av ordförande|ajournering|inledningsanförande|anförande av|särskild ordförande|välkomsthälsning|föredragningspromemoria)(?!\p{L})/u.test(
       t,
     )
   ) {
@@ -63,7 +71,7 @@ function titleKind(title: string): LocalItemKind {
   if (/^(avskrivning|återrapport|redovisning)/.test(t)) return 'decision';
   if (/^(svar på |besvarande av )?motion/.test(t)) return 'motion_answer';
   if (
-    /interpellation|frågestund|^(svar på |besvarande av |inkomna |enkla? )?fråg(a|or)(?!\p{L})/u.test(
+    /interpellation|frågestund|^(svar på |besvarande av |inkomna |enkel |enkla? )?fråg(a|or)(?!\p{L})/u.test(
       t,
     )
   ) {
@@ -171,12 +179,14 @@ function sentenceOutcome(
   kind: LocalItemKind | undefined,
   title: string,
 ): LocalOutcome | 'none' | undefined {
-  if (NEUTRAL.some((shape) => shape.test(sentence))) return 'none';
+  if ([...NEUTRAL, ...OREBRO_NEUTRAL].some((shape) => shape.test(sentence))) return 'none';
   if (NOTING.some((shape) => shape.test(sentence)) && !MORE_THAN_NOTING.test(sentence)) {
     return 'other';
   }
   if (kind === 'motion_answer') {
-    const point = MOTION_POINTS.find(([, shape]) => shape.test(sentence));
+    const point = [...MOTION_POINTS, ...OREBRO_MOTION_POINTS].find(([, shape]) =>
+      shape.test(sentence),
+    );
     if (point) return point[0];
   }
   const rejected = REJECTED_MOTION_OF.exec(sentence)?.groups;
@@ -186,7 +196,12 @@ function sentenceOutcome(
       ? 'rejected'
       : undefined;
   }
-  for (const [outcome, shape] of [...ON_THE_MOTION, ...OUTCOME_SHAPES, ...ATT_OUTCOMES]) {
+  for (const [outcome, shape] of [
+    ...ON_THE_MOTION,
+    ...OUTCOME_SHAPES,
+    ...ATT_OUTCOMES,
+    ...OREBRO_OUTCOMES,
+  ]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     // A subject that says more than the title does may limit the decision to a part.
@@ -225,8 +240,9 @@ const DELEGATION_END =
  * into something is neutral: a yes to it alone is not a yes to the matter.
  */
 function affirmed(sentence: string): 'yes' | 'neutral' | undefined {
-  if ([...NEUTRAL, ...BESIDE].some((shape) => shape.test(sentence))) return 'neutral';
-  for (const shape of [...APPROVALS, ...AFFIRMATIVE, ...ATT_APPROVALS]) {
+  if ([...NEUTRAL, ...BESIDE, ...OREBRO_NEUTRAL].some((shape) => shape.test(sentence)))
+    return 'neutral';
+  for (const shape of [...APPROVALS, ...AFFIRMATIVE, ...ATT_APPROVALS, ...OREBRO_APPROVALS]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     const object = match.groups?.object ?? '';
@@ -261,9 +277,16 @@ function followedProposal(
     .flatMap((p) => sentences(p.text));
   let found = false;
   for (const sentence of handling) {
-    if ([...FOR_THE_PROPOSAL, ...ATT_FOR_THE_PROPOSAL].some((shape) => shape.test(sentence)))
+    if (
+      [...FOR_THE_PROPOSAL, ...ATT_FOR_THE_PROPOSAL, ...OREBRO_FOR_THE_PROPOSAL].some((s) =>
+        s.test(sentence),
+      )
+    )
       found = true;
-    else if (![...HANDLING, ...ATT_HANDLING].some((shape) => shape.test(sentence))) return false;
+    else if (
+      ![...HANDLING, ...ATT_HANDLING, ...OREBRO_HANDLING].some((shape) => shape.test(sentence))
+    )
+      return false;
   }
   if (found) return true;
   // Also written under "Yrkanden", as the only thing there.
@@ -293,6 +316,16 @@ export function itemOutcome(
   const body = parts.map((p) => p.text).join('\n');
   // Without a "Beslut" heading, only a known sentence that tables something counts.
   if (decision.length === 0) {
+    // What the council did with the item, printed under the board's proposal: the one sentence there.
+    const handled = /^\s*Kommunfullmäktiges behandling\s*$([^]*)/mu.exec(body)?.[1];
+    const account = handled ? sentences(handled) : [];
+    if (
+      kind === 'motion_answer' &&
+      account.length === 1 &&
+      OREBRO_WITHDRAWN.some((shape) => shape.test(account[0]!))
+    ) {
+      return 'withdrawn';
+    }
     const own = /^\s*Kommunfullmäktige bordlägger(?!\p{L})[^]*/mu.exec(body)?.[0] ?? '';
     const first = sentences(own)[0];
     return first && sentenceOutcome(first, kind, title) === 'tabled' ? 'tabled' : 'not_stated';
@@ -338,8 +371,9 @@ export function itemMethod(
     return { method: 'not_stated', unread: true };
   }
   const handling = council.filter((p) => p.heading !== 'Beslut').flatMap((p) => sentences(p.text));
-  const yes = [...ACCLAMATION, ...ATT_FOR_THE_PROPOSAL];
-  const known = (s: string) => [...yes, ...PROCEDURE].some((shape) => shape.test(s));
+  const yes = [...ACCLAMATION, ...ATT_FOR_THE_PROPOSAL, ...OREBRO_FOR_THE_PROPOSAL];
+  const known = (s: string) =>
+    [...yes, ...PROCEDURE, ...OREBRO_HANDLING].some((shape) => shape.test(s));
   const acclaimed = handling.every(known) && handling.some((s) => yes.some((r) => r.test(s)));
   return { method: acclaimed ? 'no_vote' : 'not_stated', unread: false };
 }
@@ -369,7 +403,9 @@ export function itemReservations(
       RESERVATION_WITH_TEXT.exec(sentence) ?? MEMBERS_RESERVE_WITH_TEXT.exec(sentence);
     const match =
       withText ??
-      [MEMBERS_RESERVE, ...RESERVATIONS].map((shape) => shape.exec(sentence)).find(Boolean);
+      [MEMBERS_RESERVE, ...RESERVATIONS, ...OREBRO_RESERVATIONS]
+        .map((shape) => shape.exec(sentence))
+        .find(Boolean);
     if (!match) {
       // What a party wrote as the grounds of its reservation.
       if (!ownText) unclear = true;

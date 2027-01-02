@@ -27,6 +27,12 @@ const plain = (word: string) =>
 /** Numbers of dates, paragraphs and the host's ids; not long enough for an identity number. */
 const NUMBER = /^(\d{0,6}|20\d{6})$/;
 
+/**
+ * The start of a Sitevision download path: the CMS's node id and a time in milliseconds, which
+ * name nobody. Only at the very start, so that no other long number passes.
+ */
+const SITEVISION_ID = /^\/download\/18\.[0-9a-f]{10,30}\/1\d{12}\//;
+
 /** A host's id of a file: 32 hexadecimal digits, which name nobody. */
 const HOST_ID = /^[0-9a-f]{32}$/;
 
@@ -41,6 +47,7 @@ export function isClearUrl(url: string, placeWords: readonly string[] = []): boo
   } catch {
     return false;
   }
+  path = path.replace(SITEVISION_ID, '/');
   // An identity number written with a hyphen.
   if (/\d{6}[-_ ]\d{4}(?!\d)/.test(path)) return false;
   const known = new Set([...WORDS, ...placeWords.map(plain)]);

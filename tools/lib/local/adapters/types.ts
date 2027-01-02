@@ -9,6 +9,11 @@ export interface MeetingRef {
   date: string;
   /** Start time `HH:MM`, used to order two meetings on one day. */
   time?: string;
+  /**
+   * The minutes, where the list itself links them and a meeting has no page of its own. `url` is
+   * then the list's with the date as its fragment, and no meeting page is fetched.
+   */
+  documents?: DocumentRef[];
 }
 
 export interface DocumentRef {

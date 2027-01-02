@@ -33,7 +33,8 @@ export const SECTION_HEADINGS = [
   'Handlingar i ärendet',
 ] as const;
 
-const isHeading = (line: string) => (SECTION_HEADINGS as readonly string[]).includes(squash(line));
+export const isHeading = (line: string) =>
+  (SECTION_HEADINGS as readonly string[]).includes(squash(line));
 
 /** Non-blank lines at the top and the bottom of a page that can be a header or a footer. */
 const HEADER_LINES = 15;
@@ -96,7 +97,7 @@ const SUBSTANCE = [
 
 /** A heading line where a document's appendices begin; running text ends in a full stop. */
 const APPENDIX =
-  /^\s*(Bilaga|Reservation|Reservationslista|Voteringsbilaga|Voteringslista|Närvarolista)(?![\p{L}])(.{0,70}[^.\s])?\s*$/u;
+  /^\s*(Bilaga|BILAGA|Reservation|Reservationslista|Voteringsbilaga|Voteringslista|Närvarolista)(?![\p{L}])(.{0,70}[^.\s])?\s*$/u;
 
 interface Heading {
   key: string;
@@ -129,7 +130,18 @@ function chainFrom(found: readonly Heading[], keys: readonly string[], first: He
  * with the most headings that are followed by sections, and the last one ends where an appendix or
  * a repeated number begins.
  */
-export function splitItems(lines: readonly string[]): {
+export function splitItems(
+  lines: readonly string[],
+  {
+    gaps = false,
+    reservationSection = false,
+  }: {
+    /** Take numbers outside the run too: minutes of paragraphs adjusted apart skip numbers. */
+    gaps?: boolean;
+    /** "Reservation" heads a section of every item here, so it begins no appendix. */
+    reservationSection?: boolean;
+  } = {},
+): {
   items: ItemBlock[];
   missing: string[];
   /** Text after the last item that was left out mentions a reservation. */
@@ -160,7 +172,14 @@ export function splitItems(lines: readonly string[]): {
     run = run.length && n - run.at(-1)! <= 3 ? [...run, n] : [n];
     if (run.length > best.length) best = run;
   }
-  const keys = best.flatMap((n) => [...new Set(found.filter((f) => f.n === n).map((f) => f.key))]);
+  const apart = gaps
+    ? numbers.filter(
+        (n) => n > (best.at(-1) ?? 0) && found.some((f) => f.n === n && f.head && f.substance),
+      )
+    : [];
+  const keys = [...best, ...apart].flatMap((n) => [
+    ...new Set(found.filter((f) => f.n === n).map((f) => f.key)),
+  ]);
   const score = (chain: Heading[]) => chain.filter((f) => f.substance).length * 1000 + chain.length;
   let chosen: Heading[] = [];
   for (const first of found.filter((f) => f.key === keys[0])) {
@@ -173,12 +192,16 @@ export function splitItems(lines: readonly string[]): {
   const items = chosen.map((c, i) => {
     let end = chosen[i + 1]?.start ?? lines.length;
     if (i === chosen.length - 1) {
-      const stop = lines.findIndex(
+      let stop = lines.findIndex(
         (l, at) =>
-          at > c.start && (APPENDIX.test(l) || found.some((f) => f.start === at && f.n <= c.n)),
+          at > c.start &&
+          ((APPENDIX.test(l) && !(reservationSection && /^\s*Reservation(er)?\s*$/.test(l))) ||
+            found.some((f) => f.start === at && f.n <= c.n)),
       );
       if (stop >= 0) {
         appendix = lines.slice(stop).some((l) => /reserv|röst/i.test(l));
+        // The date printed at the top of the appendix's page is not the item's.
+        while (stop > c.start + 1 && /^\s*(20\d\d-\d\d-\d\d)?\s*$/.test(lines[stop - 1]!)) stop--;
         end = stop;
       }
     }

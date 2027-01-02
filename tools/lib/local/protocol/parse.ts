@@ -6,9 +6,11 @@
 import { localItemSchema, type LocalItem } from '../../schema.ts';
 import { itemKind, itemMethod, itemOutcome, itemReservations } from './classify.ts';
 import { namesIn, safeTitle } from './names.ts';
+import { squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 import {
   documentLines,
+  isHeading,
   itemTitle,
   sections,
   splitItems,
@@ -44,9 +46,50 @@ const struck = (parts: readonly Section[]) =>
   parts.every((p) => p.heading !== 'Beslut') &&
   parts.some((p) => /^\s*Ärendet utgår från dagens sammanträde\.\s*$/u.test(p.text));
 
+/**
+ * A page with the place's headings renamed. Before the page headers are looked for, so that a
+ * heading printed at the top of many pages is not taken for one.
+ */
+const renameHeadings = (page: string, profile: MinutesProfile) =>
+  page
+    .split('\n')
+    .map((line) => profile.headings[squash(line)] ?? line)
+    .join('\n');
+
+/** The lines without the decision's lead-in and the dashes that mark the points under it. */
+function withoutDecisionLead(lines: readonly string[], lead: RegExp | undefined): string[] {
+  if (!lead) return [...lines];
+  // Whether a dash here opens a point: right after the lead-in, or after a finished sentence.
+  let inside = false;
+  let open = false;
+  return lines.flatMap((line) => {
+    if (lead.test(line)) {
+      inside = open = true;
+      return [];
+    }
+    if (inside && isHeading(line)) inside = false;
+    const text = squash(line);
+    if (!inside || !text) return [line];
+    const point = open ? line.replace(/^\s*[-–]\s+/u, '') : line;
+    open = /\.$/.test(text);
+    return [point];
+  });
+}
+
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
-  const lines = documentLines(text.pages, profile.diarienummer);
-  const { items: blocks, missing, appendix } = splitItems(lines);
+  const pages = text.pages.map((page) => renameHeadings(page, profile));
+  const lines = withoutDecisionLead(
+    documentLines(pages, profile.diarienummer),
+    profile.decisionLead,
+  );
+  const {
+    items: blocks,
+    missing,
+    appendix,
+  } = splitItems(lines, {
+    gaps: profile.paragraphGaps,
+    reservationSection: profile.reservationSection,
+  });
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,
     code: 'missing_paragraph',
