@@ -446,6 +446,7 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
         'Samordningsförbund',
       ],
       ...['Stärkta', 'Föräldraskapsstöd', 'Instifta', 'Främja', 'En', 'Förbättrad'],
+      ...['Är', 'Vill', 'Vet', 'Varför', 'Från', 'I'],
       'Din Hälsocentral',
       'Stiftelsen Folkteatern',
       'Folktandvården',

@@ -215,10 +215,10 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   }
   if (profile.voteLists.includes('summed') && text.layoutPages) {
     const grid = text.layoutPages.flatMap((p) => p.split('\n'));
-    for (const { number, ...list } of summedLists(grid)) {
+    for (const { number, nth, ...list } of summedLists(grid)) {
       // Printed at the end of its item, under the same heading in both readings.
       const heading = new RegExp(`Voteringslista nr\\. ${number}\\s*$`, 'u');
-      const at = lines.findIndex((line) => heading.test(line));
+      const at = lines.flatMap((line, i) => (heading.test(line) ? [i] : []))[nth] ?? -1;
       const block = at < 0 ? undefined : blocks.filter((b) => b.start < at).at(-1);
       lists.push({ ...list, paragraph: block?.paragraph });
     }

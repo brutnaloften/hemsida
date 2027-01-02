@@ -1245,6 +1245,9 @@ export const GAVLEBORG_SHAPES: PlaceShapes = {
   ],
   approvals: RG_YES,
   standalone: RG_YES,
+  // Where the money comes from, beside the decision to invest.
+  neutral: [whole(String.raw`Investeringen finansieras inom ramen för ${NOT_SECOND}`)],
+  titleKinds: [['procedural', /^Välkommen(?!\p{L})/u]],
   reservations: [
     whole(
       String.raw`(?:Ledamöter tillhörande )?(?<all>${RG_PARTIES}) reserverar sig(?: mot beslutet)? till förmån för (?:egna yrkanden|eget (?:yrkande|förslag(?: till beslut)?)|regionstyrelsens förslag till beslut)`,

@@ -186,13 +186,19 @@ function joinWrappedMarks(lines: readonly string[]): string[] {
  * the grid layout. A list with paired members, who have no column in the stored figures, keeps
  * totals only; a table without its sums is no list.
  */
-export function summedLists(lines: readonly string[]): (VoteList & { number: string })[] {
-  const lists: (VoteList & { number: string })[] = [];
-  let open: { number: string; line: number; lines: string[] } | undefined;
+export function summedLists(
+  lines: readonly string[],
+): (VoteList & { number: string; nth: number })[] {
+  const lists: (VoteList & { number: string; nth: number })[] = [];
+  // The second day of a meeting numbers its lists from 1 again.
+  const seen = new Map<string, number>();
+  let open: { number: string; nth: number; line: number; lines: string[] } | undefined;
   lines.forEach((line, i) => {
     const heading = SUMMED_HEADING.exec(line);
     if (heading) {
-      open = { number: heading[1]!, line: i, lines: [] };
+      const nth = seen.get(heading[1]!) ?? 0;
+      seen.set(heading[1]!, nth + 1);
+      open = { number: heading[1]!, nth, line: i, lines: [] };
       return;
     }
     if (!open) return;
@@ -208,6 +214,7 @@ export function summedLists(lines: readonly string[]): (VoteList & { number: str
     );
     lists.push({
       number: open.number,
+      nth: open.nth,
       line: open.line,
       ...table,
       stated: [yes!, no!, abstain!, absent!],
