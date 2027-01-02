@@ -27,6 +27,7 @@ import {
   itemVotes,
   numberedLists,
   resultLists,
+  summedLists,
   sheetLists,
   type VoteList,
 } from './votes.ts';
@@ -212,6 +213,16 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
     }
   }
+  if (profile.voteLists.includes('summed') && text.layoutPages) {
+    const grid = text.layoutPages.flatMap((p) => p.split('\n'));
+    for (const { number, nth, ...list } of summedLists(grid)) {
+      // Printed at the end of its item, under the same heading in both readings.
+      const heading = new RegExp(`Voteringslista nr\\. ${number}\\s*$`, 'u');
+      const at = lines.flatMap((line, i) => (heading.test(line) ? [i] : []))[nth] ?? -1;
+      const block = at < 0 ? undefined : blocks.filter((b) => b.start < at).at(-1);
+      lists.push({ ...list, paragraph: block?.paragraph });
+    }
+  }
   if (profile.voteLists.includes('columns') && text.layoutPages) {
     lists.push(
       ...resultLists(
@@ -232,7 +243,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
     const whole = itemTitle(
       profile.headingHead ? { ...block, head: '' } : block,
-      profile.diarienummer,
+      // Printed in the title itself, where it is not what ends the title.
+      profile.caseNumberInTitle ? /(?!)/u : profile.diarienummer,
       profile.titleUntilBreak,
       profile.titleStop,
       profile.titleRunsToCaseNumber,
@@ -251,7 +263,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
         : undefined;
     const kind = placeKind ?? common;
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');
-    const diarienummer = profile.diarienummer.exec(head)?.[0];
+    // Where the title prints it, one in the text below is another matter's.
+    const diarienummer = profile.diarienummer.exec(profile.caseNumberInTitle ? whole : head)?.[0];
 
     // An appendix printed inside the item is not part of what the item says.
     const council = votingSections(sections(withoutVoteLists(block.lines)));

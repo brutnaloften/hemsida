@@ -679,6 +679,49 @@ in every list, so its 73 votes keep totals only.
 
 No model is used.
 
+### Region Gävleborg (hemsida-iemu.55, 2027-01-02)
+
+Vote tables are printed inside the item, "Voteringslista nr. 2" with an X per member and "SUMMA:" (the
+`summed` format). pypdf's layout text does not keep their columns, so they are read from a grid built from
+each text's x coordinate (`extract-pdf-pages.py --grid`). The numbering starts over on the second day of a
+meeting. The case number is printed in the title (`caseNumberInTitle`), and the party in "Anmälan av motion
+för fortsatt beredning (V)" is taken off so that the title is kept.
+
+All three meetings from 2026-10-15 with minutes, 89 items. Hand check of every item of 2026-11-25 against the
+PDF text, of the decision and motion items of the two others, and of every vote and reservation, by the model
+that wrote the profile, not a person; the votes were also counted per party by a separate script over the x
+coordinates. The shapes were written from these same minutes.
+
+| Check                                              | Result                                        |
+| -------------------------------------------------- | --------------------------------------------- |
+| Paragraphs                                         | 297-340 and 342-386; § 341 is in no document  |
+| Recorded votes (yes, no, abstain, absent, parties) | 4 of 4 exact                                  |
+| Reserving parties                                  | 18 of 18, none wrong                          |
+| `not_stated` among 37 decisions and motion answers | 2 (5 %): the budget and the fee handbook      |
+| Generic titles                                     | none where the printed title is free of names |
+
+**Older minutes, not fitted to:** far over the bar, so `handChecked` is not set and the weekly run does not
+take the place. Six meetings of the previous council:
+
+| Minutes    | `not_stated` among decisions and motion answers |
+| ---------- | ----------------------------------------------- |
+| 2025-03-25 | 4 of 17                                         |
+| 2025-06-03 | 3 of 24                                         |
+| 2025-09-24 | 3 of 20                                         |
+| 2025-11-26 | 8 of 24                                         |
+| 2026-02-19 | 3 of 17                                         |
+| 2026-05-27 | 7 of 15                                         |
+| All        | 28 of 117 (24 %)                                |
+
+All their paragraphs are read. Many of their titles are generic or cut (18 to 30 of 37 to 69 items a
+meeting), since only the words of the newer minutes are listed, and several votes have no wording.
+
+| Place     | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| --------- | -------------- | -------------------------------- | --------------------- |
+| Gävleborg | 10             | 15.3                             | about 11              |
+
+No model is used.
+
 ## Sitevision
 
 `tools/lib/local/adapters/sitevision.ts`, adapter `sitevision`: file lists held as JSON in the page

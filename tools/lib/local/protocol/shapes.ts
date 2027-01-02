@@ -670,6 +670,8 @@ export interface PlaceShapes {
   /** What a yes and what a no stand for, each a sentence of its own, right before the figures. */
   wordingYes?: readonly RegExp[];
   wordingNo?: readonly RegExp[];
+  /** What a yes and a no stand for, both in one sentence: groups `yes` and `no`. */
+  wordingBoth?: readonly RegExp[];
   /** Says something about a vote that is neither figures nor wording. */
   besideVote?: readonly RegExp[];
 }
@@ -1251,4 +1253,65 @@ export const OSTERGOTLAND_SHAPES: PlaceShapes = {
       String.raw`att (?:i )?(?:enlighet med Regionledningskontorets kommentarer )?beakta revisionsrapporten (?:och Regionledningskontorets kommentarer )?i det fortsatta arbetet`,
     ),
   ],
+};
+
+// ---- Region Gävleborg
+
+const RG_PARTY = `(?:${PARTY}|Sjukvårdspartiet Gävleborg)`;
+const RG_PARTIES = `${RG_PARTY}(?:(?:, | och )${RG_PARTY})*`;
+
+/** What a yes and a no stand for, as two points; the full stops are not always printed. */
+const RG_WORDING = String.raw`Regionfullmäktige godkänner följande propositionsordning: • Ja-röst för (?<yes>[^•]+?)\.? • Nej-röst för (?<no>(?:(?!•| Omröstningen ).)+?)`;
+const RG_FIGURES = String.raw`Omröstningen utfaller(?: sig)? så att (?<for>\d+) ledamöter röstar ja och (?<against>\d+) ledamöter röstar nej`;
+
+const RG_SUM = String.raw`[\d ]+(?:,\d+)? (?:kronor|kr|tkr|mnkr|miljoner kronor)`;
+
+/** Adoptions that are read also where the decision is not the board's proposal word for word. */
+const RG_YES: readonly RegExp[] = [
+  whole(String.raw`Skattesatsen för år \d{4} fastställs till ${RG_SUM}`),
+  whole(
+    String.raw`Godkänna underskott \d{4} på maximalt ${RG_SUM} för ${NOT_SECOND}(?:, vilket täcks av överskott inom Regionstyrelsen)?`,
+  ),
+  whole(String.raw`Lokalinvestering på ${RG_SUM} för ${NOT_SECOND} beslutas`),
+  whole(String.raw`Regionstyrelsen ges rätt att under \d{4} nyupplåna med maximalt ${RG_SUM}`),
+  whole(String.raw`Regionstyrelsen ges rätt att omsätta lån, det vill säga ${NOT_SECOND}`),
+];
+
+export const GAVLEBORG_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  // Written off at the movers' own request.
+  motionPoints: [['withdrawn', whole('Motionen avskrivs på motionär(?:ens|ernas) begäran')]],
+  outcomes: [
+    ['tabled', whole('Ärendet bordläggs')],
+    [
+      'referred',
+      whole(
+        String.raw`Medborgarförslag(?:et)? överlämnas till (?:regionstyrelsen|\p{L}+nämnden) för beslut`,
+      ),
+    ],
+    ['approved', whole('Redovisningen av (?:motioner|medborgarförslag) under beredning godkänns')],
+    // One point rejects the board's proposal and the next extends the old plan: `other`.
+    [
+      'rejected',
+      whole(String.raw`Regionfullmäktige avslår regionstyrelsens förslag till ${NOT_SECOND}`),
+    ],
+    [
+      'approved',
+      whole(String.raw`Regionfullmäktige beslutar att prolongera ${NOT_SECOND} som gällande plan`),
+    ],
+  ],
+  approvals: RG_YES,
+  standalone: RG_YES,
+  // Where the money comes from, beside the decision to invest.
+  neutral: [whole(String.raw`Investeringen finansieras inom ramen för ${NOT_SECOND}`)],
+  titleKinds: [['procedural', /^Välkommen(?!\p{L})/u]],
+  reservations: [
+    whole(
+      String.raw`(?:Ledamöter tillhörande )?(?<all>${RG_PARTIES}) reserverar sig(?: mot beslutet)? till förmån för (?:egna yrkanden|eget (?:yrkande|förslag(?: till beslut)?)|regionstyrelsens förslag till beslut)`,
+    ),
+  ],
+  proposalLead:
+    /^Regionstyrelsen föreslår regionfullmäktige (?:att )?(?:besluta|beslutar) följande:? /u,
+  figures: [whole(`(?:${RG_WORDING} )?${RG_FIGURES}`)],
+  wordingBoth: [whole(RG_WORDING)],
 };
