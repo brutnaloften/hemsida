@@ -444,13 +444,16 @@ export const NOT_A_RESERVATION: readonly RegExp[] = [
 /** What may not follow a referral's motivation: it could hide a second decision. */
 const NOTHING_MORE = String.raw`(?:(?! (?:inte|samtidigt|samt|och|${ALSO_DECIDES}) ).)+`;
 
+/**
+ * A no to "motion om … från X". It says nothing unless `object` is the whole subject of the item's
+ * title: other words may name a part of the motion, or another motion.
+ */
+export const REJECTED_MOTION_OF = whole(
+  String.raw`att avslå motion om (?<object>.+?) från (?<mover>${NAME})`,
+);
+
 export const ATT_OUTCOMES: readonly [LocalOutcome, RegExp][] = [
   ['rejected', whole('att avslå motionen')],
-  // The subject is worded otherwise than in the title; the whole motion of the one who moved it.
-  [
-    'rejected',
-    whole(String.raw`att avslå motion om (?:(?! (?:och att|samt att|i den del) ).)+ från ${NAME}`),
-  ],
   // Two points that say different things of one motion: the outcome is `other`.
   [
     'other',

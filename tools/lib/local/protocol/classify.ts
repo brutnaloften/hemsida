@@ -27,6 +27,7 @@ import {
   OUTCOME_SHAPES,
   PROCEDURE,
   QUALIFIER,
+  REJECTED_MOTION_OF,
   RESERVATIONS,
   WITHDRAWN_ACCOUNT,
 } from './shapes.ts';
@@ -109,6 +110,20 @@ const plain = (text: string) => squash(text).replace(/["”“]/g, '').replace(/
 const isSubjectOf = (title: string, object: string) =>
   plain(title).endsWith(` om ${plain(object)}`);
 
+/**
+ * Whether the words are the whole subject of a motion's title, none added and none left out. A mover
+ * the title ends with must be the one the words are `from`. The one exception: a budget motion "om
+ * Mål och budget …" is also called "om budget …".
+ */
+function isWholeSubject(title: string, object: string, from: string): boolean {
+  const unmarked = (s: string) => plain(s.replace(/ \((?:\p{Lu}{1,3}|[-–])\)/gu, ''));
+  const mover = ` från ${unmarked(from)}`;
+  let subject = /^(?:svar på )?motion om (.+)$/u.exec(unmarked(title))?.[1];
+  if (subject?.endsWith(mover)) subject = subject.slice(0, -mover.length);
+  const said = unmarked(object);
+  return subject === said || (said.startsWith('budget ') && subject === `mål och ${said}`);
+}
+
 const movers = (text: string) =>
   [...text.matchAll(/(\p{Lu}[\p{L}'’-]*(?: [\p{L}'’-]+){1,4}?) \((?:\p{Lu}{1,3}|[-–])\)/gu)].map(
     (m) => m[1]!.toLowerCase(),
@@ -163,6 +178,13 @@ function sentenceOutcome(
   if (kind === 'motion_answer') {
     const point = MOTION_POINTS.find(([, shape]) => shape.test(sentence));
     if (point) return point[0];
+  }
+  const rejected = REJECTED_MOTION_OF.exec(sentence)?.groups;
+  if (rejected) {
+    const { object = '', mover = '' } = rejected;
+    return kind === 'motion_answer' && isWholeSubject(title, object, mover)
+      ? 'rejected'
+      : undefined;
   }
   for (const [outcome, shape] of [...ON_THE_MOTION, ...OUTCOME_SHAPES, ...ATT_OUTCOMES]) {
     const match = shape.exec(sentence);

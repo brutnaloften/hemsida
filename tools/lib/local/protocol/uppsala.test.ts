@@ -78,6 +78,40 @@ describe('Uppsala', () => {
     }
   });
 
+  it('rejects "motion om … från X" only when it names the whole subject', () => {
+    const answer = (title: string, object: string) =>
+      parse(
+        '§ 1',
+        title,
+        'KSN-2026-00001',
+        'Beslut',
+        'Kommunfullmäktige beslutar',
+        `1. att avslå motion om ${object} från Testa Testsson (C).`,
+      ).items[0]!;
+    const schools = 'Svar på motion om bättre skolor från Testa Testsson (C)';
+    const budget =
+      'Svar på motion om Mål och budget 2028 med plan för 2029 från Testa Testsson (C)';
+
+    expect(answer(schools, 'bättre skolor').outcome).toBe('rejected');
+    expect(answer(budget, 'budget 2028 med plan för 2029').outcome).toBe('rejected');
+    for (const [title, object] of [
+      [schools, 'bättre skolor, första att-satsen,'],
+      [schools, 'bättre skolor vad gäller punkt 2'],
+      [schools, 'bättre skolor såvitt avser förskolan'],
+      [schools, 'skolor'],
+      [schools, 'något helt annat'],
+      [budget, 'budget'],
+      [budget, 'plan för 2029'],
+      [schools.replace('Testa', 'Prova'), 'bättre skolor'],
+    ] as const) {
+      expect(answer(title, object).outcome, object).toBe('not_stated');
+    }
+
+    const item = answer('Mål och budget 2028', 'budget');
+    expect(item.kind).toBe('decision');
+    expect(item.outcome).toBe('not_stated');
+  });
+
   it('approves the board’s proposal, also where the finding stands under "Yrkanden"', () => {
     const item = parse(
       '§ 1',
