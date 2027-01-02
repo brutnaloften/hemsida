@@ -20,9 +20,18 @@ const NAMES_ANY = String.raw`\p{Lu}[\p{L}'’\-]*(?: \p{Lu}[\p{L}'’\-]*){1,4}(
 const PARTY = String.raw`(?:Malmölistan|Socialdemokraterna|Moderaterna|Sverigedemokraterna|Vänsterpartiet|Centerpartiet|Kristdemokraterna|Liberalerna|Miljöpartiet de gröna|Miljöpartiet De Gröna|Miljöpartiet)`;
 const PARTIES = `${PARTY}(?:(?:, | och )${PARTY})*`;
 
+/**
+ * A part of the matter is left out, which makes a yes to it no plain yes. "Undantag från" is what is
+ * applied for, not what is left out.
+ */
+export const EXCEPTED =
+  /med (?:\p{L}+ )?undantag|(?<!\p{L})undantaget(?! från)(?!\p{L})|(?<!\p{L})(?:undantas|undantages|undantagna|exklusive|exkl\.|frånsett|bortsett från)|(?<!\p{L})i (?:den|de) del(?:en|ar|arna)? (?:som )?(?:avser|gäller|rör)(?!\p{L})/iu;
+
 /** Words that turn a decision around, limit it or point at something other than the item. */
-export const QUALIFIER =
-  /(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig|delvis|utom|förutom|dock|men|utgår)(?!\p{L})|skjut(?:s|as) upp|avslå|avslag|bifall|yrkande|återremi|remitt|bordl|avskri|upphäv|besvar|att-sats|motion|vilande|(?:utred|bered)\p{L}*(?: [^.]*?)??(?<! tills) vidare(?!\p{L})|vidare (?:utred|bered)/iu;
+export const QUALIFIER = new RegExp(
+  String.raw`(?<!\p{L})(inte|ej|icke|ingen|inga|inget|varken|aldrig|delvis|utom|förutom|dock|men|utgår)(?!\p{L})|skjut(?:s|as) upp|avslå|avslag|bifall|yrkande|återremi|remitt|bordl|avskri|upphäv|besvar|att-sats|motion|vilande|(?:utred|bered)\p{L}*(?: [^.]*?)??(?<! tills) vidare(?!\p{L})|vidare (?:utred|bered)|${EXCEPTED.source}`,
+  'iu',
+);
 
 /** An assignment to look into something: beside a yes it changes nothing, alone it is no yes. */
 export const LOOKS_INTO =

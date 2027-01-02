@@ -74,6 +74,8 @@ describe('refusal', () => {
       ['approved', 'Fullmäktige beslutar att förslaget inte ska antas.', 'decision'],
       ['approved', 'Fullmäktige beviljar inte ansvarsfrihet för nämnden.', 'decision'],
       ['approved', 'Fullmäktige beslutar att delvis bifalla motionen.', 'motion_answer'],
+      ['approved', 'Fullmäktige beslutar att anta taxan med undantag för punkt 3.', 'decision'],
+      ['approved', 'Fullmäktige beslutar att anta taxan förutom bilaga 2.', 'decision'],
       ['approved', 'Fullmäktige bifaller motionens första att-sats.', 'motion_answer'],
       ['approved', 'Fullmäktige bifaller kommunstyrelsens förslag.', 'motion_answer'],
       [

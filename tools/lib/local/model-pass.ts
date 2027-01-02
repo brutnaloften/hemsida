@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { writeJsonAtomic } from '../json.ts';
 import { estimateCostUsd, type Ask, type Request } from '../match/model.ts';
 import { LOCAL_OUTCOMES, type LocalItem } from '../schema.ts';
+import { EXCEPTED } from './protocol/shapes.ts';
 import type { UnreadItem } from './protocol/types.ts';
 
 export const MODEL = 'claude-haiku-5-5';
@@ -74,7 +75,8 @@ const OTHER_BODY = /(styrelsen|nämnden|utskottet|beredningen|presidiet) (beslut
 /** A no anywhere, whatever it is a no to. */
 const NEGATION = /(?<!\p{L})(inte|ej|icke|nej|ingen|inget|inga|utan att)(?!\p{L})/iu;
 /** A part of the matter only. */
-const PARTIAL = /delvis|att[- ]?sats|i övrigt|(?<!\p{L})(första|andra|tredje) (punkt|led|del)/iu;
+const PARTIAL =
+  /delvis|att[- ]?sats|i övrigt|(?<!\p{L})(?:för)?utom(?!\p{L})|(?<!\p{L})(första|andra|tredje) (punkt|led|del)/iu;
 /** A counter-proposal, which can be what was voted down or through. */
 const AMENDMENT =
   /ändrings|tilläggs|(?<!\p{L})tillägg|yrka|motförslag|med (följande |vissa )?(ändring|justering)/iu;
@@ -149,7 +151,7 @@ export function refusal(reply: Reply, item: LocalItem, source: UnreadItem): stri
 
   const said = under ? source.decision : saidIn(source, quote);
   if (NEGATION.test(said)) return 'negation';
-  if (PARTIAL.test(said)) return 'partial';
+  if (PARTIAL.test(said) || EXCEPTED.test(said)) return 'partial';
   if (AMENDMENT.test(said)) return 'amendment';
   if (outcome === 'other') return undefined;
   if (NOTING.test(said)) return 'noting';
