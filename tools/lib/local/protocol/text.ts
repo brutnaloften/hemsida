@@ -172,6 +172,7 @@ export function splitItems(
     reservationSection = false,
     contents = false,
     headingHead,
+    bareHeadings = false,
     appendixStart,
     appendixStartOnly = false,
   }: {
@@ -185,6 +186,8 @@ export function splitItems(
     contents?: boolean;
     /** What must follow the number on a heading line. */
     headingHead?: RegExp;
+    /** Nothing may follow it. */
+    bareHeadings?: boolean;
     /** A line where the appendices begin. */
     appendixStart?: RegExp;
     /** Only `appendixStart` begins them: the text of an item names appendices of its own. */
@@ -200,6 +203,7 @@ export function splitItems(
   lines.forEach((line, start) => {
     const match = HEADING.exec(line);
     if (!match || (headingHead && !headingHead.test(match[3] ?? ''))) return;
+    if (bareHeadings && match[3]) return;
     const n = Number(match[1]);
     found.push({
       key: `${n}${match[2] ?? ''}`,

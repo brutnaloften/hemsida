@@ -18,6 +18,8 @@
  *   and "SUMMA:" with the figures (needs the grid layout);
  * - `seated`: an appendix per vote headed "Bilaga 2", "Antal Ja: 42" figures and a "Namn Parti Plats
  *   Funktion Resultat" table; the item cites the appendix's number;
+ * - `resulted`: pages headed "Voteringsresultat" with the item's "§" number, "Antal Ja: 43" figures
+ *   and "2 (M) Name Ledamot Ja" rows;
  * - `appended`: an appendix per vote headed "Bilaga § 100 Votering.", "Ja: 55" figures and one
  *   "seat name (P) Ja" row per member.
  */
@@ -29,6 +31,7 @@ import {
   KALMAR_SHAPES,
   OREBRO_LAN_SHAPES,
   JONKOPING_SHAPES,
+  JONKOPING_KOMMUN_SHAPES,
   OREBRO_SHAPES,
   OSTERGOTLAND_SHAPES,
   STOCKHOLM_SHAPES,
@@ -44,6 +47,7 @@ export type VoteListFormat =
   | 'attached'
   | 'summed'
   | 'seated'
+  | 'resulted'
   | 'appended';
 
 export interface MinutesProfile {
@@ -52,6 +56,13 @@ export interface MinutesProfile {
   voteLists: readonly VoteListFormat[];
   /** The place's own headings inside an item, to the ones in `SECTION_HEADINGS` (text.ts). */
   headings: Readonly<Record<string, string>>;
+  /** A word split over two lines with a hyphen or a soft hyphen is joined. */
+  joinWraps?: boolean;
+  /**
+   * Another body's handling retold inside an item: the lines from `from` up to `to` are not read, so
+   * that its votes and reservations are not taken for the council's.
+   */
+  otherBodies?: { from: RegExp; to: RegExp };
   /**
    * A title may wrap early and runs to the case number line under it, however short its lines are.
    * Without one, the lengths of the lines decide.
@@ -128,6 +139,11 @@ export interface MinutesProfile {
    * heading, and it is no part of the title.
    */
   headingHead?: RegExp;
+  /**
+   * A paragraph heading is its number alone on a line: "§ 3 Avgiftstyper" is a clause of an
+   * appended regulation or tariff.
+   */
+  bareHeadings?: boolean;
   /** The end of a title that names who moved the matter: taken off. */
   titleTail?: RegExp;
   /** A passage in quotation marks in a decision is the adopted wording, not a decision of its own. */
@@ -481,6 +497,68 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Regionsamverkan Sydsverige',
       'Svenskt ambulansflyg',
       'Länsstyrelsen',
+    ],
+  },
+  'kommun/jonkoping': {
+    diarienummer: /\bKs\/\d{4}:\d+\b/u,
+    voteLists: ['resulted'],
+    headings: {
+      'Kommunfullmäktiges beslut': 'Beslut',
+      'Kommunstyrelsens förslag till kommunfullmäktiges beslut': 'Förslag till beslut',
+      'Beslutet expedieras till:': 'Expedieras till',
+      'Anmäls vid sammanträdet': 'Anteckning',
+    },
+    joinWraps: true,
+    otherBodies: {
+      from: /^\s*(?!Kommunfullmäktiges )\p{Lu}[\p{L} -]+s behandling \d{4}-\d\d-\d\d\s*$/u,
+      to: /^\s*(?:Kommunfullmäktiges behandling \d{4}-\d\d-\d\d|Beslut)\s*$/u,
+    },
+    decisionLead:
+      /^\s*På förslag av (?:ålderspresidenten|ordföranden) beslutar kommunfullmäktige följande:\s*$/u,
+    bulletPoints: true,
+    // Points are marked with symbol-font dashes, bullets and "o".
+    lineMarks: [/^\s*[\uF02D\u25AA\u2212]\s*/u, /^\s*[•–-]\s+(?=\p{Lu})/u, /^\s*o\s+(?=\p{Lu})/u],
+    // The list of notifications that is printed after the decision to file it.
+    // The council's own handling, which follows another body's reservations.
+    // The budget's parts have no headings, and each follows the reservations of the one before.
+    sectionStarts: [
+      { pattern: /^\s*Sidan\s+\d+\s+av\s+\d+\s*$/u, heading: 'Handlingar i ärendet' },
+      { pattern: /^\s*Kommunfullmäktiges behandling \d{4}-\d\d-\d\d\s*$/u, heading: 'Anteckning' },
+      {
+        pattern:
+          /^\s*(?:Taxa för |Säryrkande|Huvudförslagen(?: |$)|Det noteras att |Kommunfullmäktige har (?:därmed )?beslutat|Reservationer finns redovisade|För utseende av motförslag|(?:Härefter|Ordföranden) (?:ställer|fastställer|godkänner)|\p{Lu}[\p{L}-]+(?: \p{Lu}[\p{L}-]+)+s \((?:\p{Lu}{1,2})\) (?:avslags)?yrkande)/u,
+        heading: 'Beslutsgång',
+        afterSentence: true,
+      },
+    ],
+    furnitureOnly: true,
+    pageFurniture:
+      /^\s*(?:Sida \d+ av \d+|Justerandes sign(?:\s+Utdragsbestyrkande)?|Utdragsbestyrkande|Sammanträdesprotokoll|Kommunfullmäktige(?: \d{4}-\d\d-\d\d)?|\d{4}-\d\d-\d\d)\s*$/u,
+    reservationSection: true,
+    titleUntilBreak: true,
+    bareHeadings: true,
+    // The last item is followed by the documents it adopts, tariffs with paragraphs among them.
+    endsAtRecipients: true,
+    shapes: JONKOPING_KOMMUN_SHAPES,
+    titleWords: ['Jönköping', 'Jönköpings'],
+    // In the heading of a fee that is voted on.
+    meaningNames: ['LSS'],
+    titleNames: [
+      ...['Avsiktsförklaring', 'Bostadsbyggandet', 'Driftstöd', 'Fiskevårdsplan', 'Förteckning'],
+      ...['Godkännande', 'Inledning', 'Jönköpingsförslag', 'Koncernbidrag', 'Kulturplan'],
+      ...['Lokalprogram', 'Meddelanden', 'Nominering', 'Redaktionella', 'Samverkansforum'],
+      ...['Sammanträdesplan', 'Seniorernas', 'SMR', 'Tjänstgöringsordning', 'Upphävande'],
+      ...['Uppdaterade', 'Utdelning', 'Utökning', 'Yttrande', 'Våtmarksplan', 'Översyn'],
+      // Places, and the bodies named after them.
+      ...['Axamos', 'Bankeryds', 'Dunkehallaravinen', 'Gislaveds', 'Habo', 'Kortebovägen'],
+      ...['Lekeryd', 'Lovsjö', 'Mullsjö', 'Månsarpsskolan', 'Stallkvarn', 'Svarttorp', 'Torsvik'],
+      ...['Åsasjön', 'Åsastigen'],
+      'Bostads AB Vätterhem',
+      'Jönköping Airport',
+      'Jönköpings Rådhus AB',
+      'Näringslivets hus i Jönköping AB',
+      'Samordningsförbundet Södra Vätterbygden',
+      'Trafikplats Torsvik',
     ],
   },
   'region/kalmar-lan': {

@@ -25,6 +25,7 @@ import {
   appendedLists,
   attachedLists,
   groupedLists,
+  headedResultLists,
   itemStatements,
   itemVotes,
   numberedLists,
@@ -62,12 +63,30 @@ const struck = (parts: readonly Section[]) =>
   parts.every((p) => p.heading !== 'Beslut') &&
   parts.some((p) => /^\s*Ärendet utgår från dagens sammanträde\.\s*$/u.test(p.text));
 
+/** "om be-\nlysning" and a word split by a soft hyphen, joined. "social-\noch" keeps its hyphen. */
+const joinWrappedWords = (page: string) =>
+  page
+    .replace(/\u00AD[^\S\n]*\n[^\S\n]*/gu, '')
+    .replace(/\u00AD/gu, '')
+    .replace(/(\p{Ll})-[^\S\n]*\n[^\S\n]*(?!(?:och|eller|samt|respektive) )(?=\p{Ll})/gu, '$1');
+
+/** The lines without another body's handling (`otherBodies`). */
+function withoutOtherBodies(lines: readonly string[], { otherBodies }: MinutesProfile): string[] {
+  if (!otherBodies) return [...lines];
+  let inside = false;
+  return lines.filter((line) => {
+    if (otherBodies.from.test(line)) inside = true;
+    else if (inside && otherBodies.to.test(line)) inside = false;
+    return !inside;
+  });
+}
+
 /**
  * A page with the place's headings renamed. Before the page headers are looked for, so that a
  * heading printed at the top of many pages is not taken for one.
  */
 const renameHeadings = (page: string, profile: MinutesProfile) =>
-  page
+  (profile.joinWraps ? joinWrappedWords(page) : page)
     .split('\n')
     .map((line) => profile.headings[squash(line)] ?? line)
     .join('\n');
@@ -165,12 +184,13 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     reservationSection: profile.reservationSection,
     contents: profile.contentsList,
     headingHead: profile.headingHead,
+    bareHeadings: profile.bareHeadings,
     appendixStart: profile.appendixStart,
     appendixStartOnly: profile.appendixStartOnly,
   });
   // After the split, which looks for the lead-in.
   const blocks = found.map((b) => {
-    const own = withoutDecisionLead(b.lines, profile);
+    const own = withoutDecisionLead(withoutOtherBodies(b.lines, profile), profile);
     const end = profile.endsAtRecipients
       ? own.findIndex((l) => squash(l) === 'Expedieras till')
       : -1;
@@ -226,6 +246,17 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
       const cites = new RegExp(`röstar framgår av bilaga ${number}(?!\\d)`, 'iu');
       const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
       lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
+    }
+  }
+  if (profile.voteLists.includes('resulted')) {
+    for (const list of headedResultLists(lines)) {
+      // A list without its item's number is the one whose number the item's text cites.
+      const cites = new RegExp(`omröstningslista (?:nr\\.? )?${list.number}(?!\\d)`, 'u');
+      const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
+      lists.push({
+        ...list,
+        paragraph: list.paragraph ?? (citing.length === 1 ? citing[0]!.paragraph : undefined),
+      });
     }
   }
   if (profile.voteLists.includes('summed') && text.layoutPages) {
