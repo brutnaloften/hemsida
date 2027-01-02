@@ -1,7 +1,7 @@
 /** Vote appendices (who voted what, summed by party) and the totals the items state. */
 import type { LocalVote, LocalVoteRow } from '../../schema.ts';
 import { safeMeaning } from './names.ts';
-import { hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
+import { escapeRegExp, hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 import {
   ABSTAINED,
@@ -25,6 +25,8 @@ type Answer = 0 | 1 | 2 | 3;
 export interface VoteList {
   /** From the list's own heading; else the item it is printed in. */
   paragraph?: string;
+  /** The appendix's number, where the text cites it for each vote. */
+  number?: string;
   /** Line number where it was found, plain or layout text. */
   line: number;
   /** One entry per member: the party as written, and the answer. Names are not kept. */
@@ -306,8 +308,78 @@ export function numberedLists(lines: readonly string[]): (VoteList & { number: s
   });
 }
 
+const ATTACHED_HEADING = /^\s*Protokollsbilaga (\d+)\s*$/u;
+const ATTACHED_COLUMNS = /^\s*Ledamot\s+Ja\s+Nej\s+Avstår/u;
+const ATTACHED_RESULT = /(?:^|\s)Resultat((?:\s+\d+){2,3})\s*$/u;
+const ATTACHED_CELL = /\s*(\p{Lu}[^\d]*?)\s+(Ja|Nej|Avstår|Frånvarande|Deltar inte\.?)(?=\s|$)/gu;
+
+/** The party the document writes after a name, when it writes only one. */
+function partyElsewhere(document: string, name: string): string {
+  const pattern = new RegExp(`(?<![\\p{L}-])${escapeRegExp(name)} ${partyMarks().source}`, 'gu');
+  const found = new Set([...document.matchAll(pattern)].map((m) => m[1]!));
+  return found.size === 1 ? [...found][0]! : '';
+}
+
+/**
+ * Lists headed "Protokollsbilaga 58": after the column header, rows of "Name (P) Ja", two to a
+ * line, and "Resultat 34 31". A line with anything else makes the list unclear. A member printed
+ * without a party is given the one the document writes after the same name elsewhere. The longer of
+ * the two columns is read on below the result. The same appendix printed again is passed over.
+ */
+export function attachedLists(
+  lines: readonly string[],
+  document: string,
+): (VoteList & { number: string })[] {
+  const text = squash(document);
+  const lists: (VoteList & { number: string })[] = [];
+  let heading: { number: string; line: number } | undefined;
+  let open: (VoteList & { number: string }) | undefined;
+  // A table without a result is none.
+  function close() {
+    if (open?.stated && !lists.some((l) => l.number === open!.number)) lists.push(open);
+    open = undefined;
+  }
+  lines.forEach((line, i) => {
+    const found = ATTACHED_HEADING.exec(line);
+    if (found) {
+      close();
+      heading = { number: found[1]!, line: i };
+      return;
+    }
+    if (heading && ATTACHED_COLUMNS.test(line)) {
+      open = { ...heading, rows: [] };
+      heading = undefined;
+      return;
+    }
+    if (!open) return;
+    const result = ATTACHED_RESULT.exec(line);
+    let rest = squash(result ? line.slice(0, result.index) : line);
+    const cells = [...rest.matchAll(ATTACHED_CELL)];
+    for (const [cell] of cells) rest = rest.replace(cell.trim(), '');
+    // The longer column goes on below the result; anything else there ends the table.
+    if (open.stated && squash(rest)) return close();
+    for (const [, who, answer] of cells) {
+      // Taking no part is no answer, and the result does not count it.
+      if (answer!.startsWith('Deltar')) continue;
+      const mark = [...who!.matchAll(partyMarks())].at(-1)?.[1];
+      open.rows.push({
+        party: mark ?? partyElsewhere(text, who!),
+        answer: ANSWERS[answer!.toLowerCase()]!,
+      });
+    }
+    if (squash(rest)) open.unclear = true;
+    if (!result) return;
+    const [yes, no, abstain] = result[1]!.trim().split(/\s+/).map(Number);
+    open.stated = [yes!, no!, abstain ?? null, null];
+  });
+  close();
+  return lists;
+}
+
 export interface Statement {
   totals: Figures;
+  /** The number of the appendix with this vote's list, where the next sentence cites it. */
+  list?: string;
   meaning: LocalVote['meaning'];
 }
 
@@ -343,6 +415,8 @@ const figuresOf = (sentence: string, place: PlaceShapes) =>
   [...FIGURES, ...(place.figures ?? [])].map((shape) => shape.exec(sentence)).find(Boolean) ??
   undefined;
 
+const CITES_APPENDIX = /(?<!\p{L})redovisas i protokollsbilaga (\d+)/u;
+
 /** The votes one section reports in known sentences. */
 export function statements(text: string, profile: MinutesProfile): Statement[] {
   const said = sentences(text);
@@ -362,7 +436,15 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     ];
     const n = NUMBERED_FIGURES.exec(sentence)?.[1];
     const meaning = n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile);
-    return [{ totals, meaning, numbered: n !== undefined && meaning !== undefined }];
+    const list = CITES_APPENDIX.exec(next)?.[1];
+    return [
+      {
+        totals,
+        meaning,
+        numbered: n !== undefined && meaning !== undefined,
+        ...(list ? { list } : {}),
+      },
+    ];
   });
   if (place.figurePair) {
     const [forYes, forNo] = place.figurePair;
@@ -387,6 +469,7 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     votes.every((v) => v.numbered) ||
     (wordings === votes.length && votes.every((v) => v.meaning !== undefined));
   return votes.map((v) => ({
+    ...('list' in v ? { list: v.list } : {}),
     totals: v.totals,
     meaning: (tied ? v.meaning : undefined) ?? noMeaning(),
   }));
@@ -502,11 +585,21 @@ export function itemVotes(
   const warnings: ParseWarning['code'][] = [];
   const rest = [...lists];
   const take = (index: number) => (index < 0 ? undefined : rest.splice(index, 1)[0]);
+  // A vote that cites its list takes that one and no other: several often have the same figures.
+  const cited = (s: Statement) => s.list !== undefined && lists.some((l) => l.number === s.list);
   const paired: (VoteList | undefined)[] = stated.map((s) =>
-    take(rest.findIndex((l) => l.stated?.[0] === s.totals[0] && l.stated[1] === s.totals[1])),
+    cited(s) ? take(rest.findIndex((l) => l.number === s.list)) : undefined,
   );
+  stated.forEach((s, i) => {
+    if (cited(s)) return;
+    paired[i] = take(
+      rest.findIndex((l) => l.stated?.[0] === s.totals[0] && l.stated[1] === s.totals[1]),
+    );
+  });
   // What is left is paired in order, and then shows up as a mismatch below.
-  for (let i = 0; i < paired.length; i++) paired[i] ??= take(rest.length ? 0 : -1);
+  stated.forEach((s, i) => {
+    if (!cited(s)) paired[i] ??= take(rest.length ? 0 : -1);
+  });
 
   const build = (
     list: VoteList | undefined,

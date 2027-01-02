@@ -11,11 +11,19 @@
  * - `sheets`: a printed sheet per vote from the voting system, with its figures and the names under
  *   "Följande personer har röstat: …";
  * - `numbered`: a list per vote headed "Voteringslista 2, bilaga 3", with "Ja - 67" figures and
- *   "Name (P) Ja" rows; the item cites the list's number.
+ *   "Name (P) Ja" rows; the item cites the list's number;
+ * - `attached`: a "Protokollsbilaga 58" per vote, a table of two members a row with the answer
+ *   spelled out, closed by "Resultat 34 31"; the item cites the appendix's number.
  */
-import { JONKOPING_SHAPES, OREBRO_SHAPES, STOCKHOLM_SHAPES, type PlaceShapes } from './shapes.ts';
+import {
+  KALMAR_SHAPES,
+  JONKOPING_SHAPES,
+  OREBRO_SHAPES,
+  STOCKHOLM_SHAPES,
+  type PlaceShapes,
+} from './shapes.ts';
 
-export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets' | 'numbered';
+export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets' | 'numbered' | 'attached';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -73,6 +81,24 @@ export interface MinutesProfile {
   endsAtRecipients?: boolean;
   /** A title names the movers after the subject ("… om X från A (M)"): they are taken off. */
   moversLast?: boolean;
+  /**
+   * What follows the number on a paragraph heading, the case number: no other line with a "§" is a
+   * heading, and it is no part of the title.
+   */
+  headingHead?: RegExp;
+  /** The end of a title that names who moved the matter: taken off. */
+  titleTail?: RegExp;
+  /** A passage in quotation marks in a decision is the adopted wording, not a decision of its own. */
+  quotedWordings?: boolean;
+  /** A line where the appendices begin: the last item ends there. */
+  appendixStart?: RegExp;
+  /** Taken off each line before it is read: rules between parts, bullets before a wording. */
+  lineMarks?: readonly RegExp[];
+  /**
+   * Lines that begin a section that has no heading of its own. `afterSentence`: only where the line
+   * before ends a sentence, and not inside the decision.
+   */
+  sectionStarts?: readonly { pattern: RegExp; heading: string; afterSentence?: boolean }[];
 }
 
 const DEFAULT: MinutesProfile = {
@@ -261,6 +287,83 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Regionsamverkan Sydsverige',
       'Svenskt ambulansflyg',
       'Länsstyrelsen',
+    ],
+  },
+  'region/kalmar-lan': {
+    diarienummer: /\bRS \d{4}\/\d+\b/u,
+    voteLists: ['attached'],
+    headings: {
+      Bakgrund: 'Ärendet',
+      Yttrande: 'Yttranden',
+      Överläggning: 'Yrkanden',
+      Förslag: 'Beslutsgång',
+      Handling: 'Handlingar i ärendet',
+      Handlingar: 'Handlingar i ärendet',
+    },
+    headingHead: /^Ärendenummer(?!\p{L})/u,
+    quotedWordings: true,
+    titleTail: /,? ställd av [^]*$/u,
+    titleStop: /^Revisorerna informerar(?!\p{L})/u,
+    appendixStart: /^\s*(?:UNDERSKRIFTSSIDA|Protokollsbilaga \d+)\s*$/u,
+    lineMarks: [
+      // The signature stamp can run into the first line of an appendix.
+      /^\s*Comfact Signature Referensnummer: \d+SE(?=Protokollsbilaga)/u,
+      /^\s*-{3}\s*$/u,
+      /^\s*•\s+(?=\p{Lu})/u,
+      /^\s*[-–]\s+(?=Ledamot som )/u,
+    ],
+    sectionStarts: [
+      { pattern: /^\s*Expedier(?:at till|ad):/u, heading: 'Expedieras till' },
+      {
+        pattern:
+          /^\s*(?:Efter (?:avslutad|att) |(?:Ordföranden?|Ålderspresidenten|Han|Hon) (?:frågar|finner)|Omröstning(?:en)? (?:begärs|genomförs)|Under behandlingen av )/u,
+        heading: 'Beslutsgång',
+        afterSentence: true,
+      },
+    ],
+    pageFurniture:
+      /^\s*(?:SAMMANTRÄDESPROTOKOLL|Regionfullmäktige|Sammanträdesdatum|Datum|Sida|\d{4}-\d\d-\d\d|Sida \d+ av \d+|(?:Sida )?\d{1,3} \(\d{1,3}\)|Region Kalmar län|Comfact Signature Referensnummer: \w+?(?:Region Kalmar län)?)\s*$/u,
+    furnitureOnly: true,
+    reservationSection: true,
+    titleUntilBreak: true,
+    shapes: KALMAR_SHAPES,
+    titleWords: ['Kalmar', 'Region'],
+    titleNames: [
+      ...[
+        'AI',
+        'Anmälningsärenden',
+        'Besluts',
+        'Ekonomiskt',
+        'Energieffektiviseringsplan',
+        'Nationell',
+      ],
+      ...['Förlängning', 'Godkännande', 'Information', 'Inkallelseordning', 'Inriktnings'],
+      ...['Inriktningsbeslut', 'Länsstyrelsen', 'Nominering', 'Ombyggnad', 'Regional'],
+      ...['Regionplan', 'Samordnare', 'Tillägg', 'Växande', 'Återredovisning', 'Överlämning'],
+      ...['CT', 'MR', 'NATO', 'TBE', 'EGTC', 'Regler', 'Regionsamverkan', 'Länssjukhuset'],
+      'Borglanda flygplats',
+      'Kalmar Öland Airport AB',
+      'Kalmar Läns Pensionskapitalförvaltning AB',
+      'Kalmar Läns Trafik AB',
+      'Almi Småland och öarna AB',
+      'Samordningsförbundet i Kalmar län',
+      'Sydöstra sjukvårdsregionen',
+      'Öresundståg AB',
+      'Krösatågen AB',
+      'Regionsamverkan Sydsverige',
+      'Svenskt Ambulansflyg',
+      'EGTC Euroregion Baltic Youth Council',
+      'EGTC Euroregion Baltic',
+      'Strategiskt partnerskap Småland och Öarna',
+      'Förvaltningsrätten i Linköping',
+      'förvaltningsrätten i Linköping',
+      'förvaltningsrätten i Växjö',
+      'Göta hovrätt',
+      'AB Transitio',
+      'E22 AB',
+      'Kommuninvest ekonomisk förening',
+      'Västerviks sjukhus',
+      'Löf - regionernas ömsesidiga försäkringsbolag',
     ],
   },
   'region/halland': {

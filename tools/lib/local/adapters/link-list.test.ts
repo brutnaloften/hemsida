@@ -79,3 +79,33 @@ describe('linklist, Region Jönköpings län', () => {
     expect(linklist.unread!(html, ROOT)).toEqual(['2027-02-02']);
   });
 });
+
+describe('linklist, Region Kalmar län', () => {
+  const START = 'https://regionkalmar.se/politik-och-demokrati/moten-och-handlingar/protokoll/';
+  const FOLDER =
+    '/globalassets/dokument/politik-och-paverkan/demokrati-och-insyn/protokoll/regionfullmaktige';
+  const link = (name: string, folder = FOLDER) =>
+    `<a class="folder-list__item__content pdf" href="${folder}/${name}" download>${name}</a>`;
+
+  it('takes a meeting per date, with the paragraphs adjusted at once, and no other body', () => {
+    const html = [
+      link('2026-11-25-26---regionfullmaktige-protokoll-signed.pdf'),
+      link('2026-05-28-protokoll-regionfullmaktige-signed.pdf'),
+      link('2026-05-28-regionfullmaktige-protokoll-63-75-omedelbart-justerade--signed.pdf'),
+      link(
+        '2026-12-01-protokoll-beredningen-signed.pdf',
+        FOLDER.replace('regionfullmaktige', 'beredning-e-halsa'),
+      ),
+    ].join('\n');
+    const meetings = linklist.listMeetings(html, START);
+    expect(meetings.map((m) => [m.date, m.url, m.documents!.length])).toEqual([
+      ['2026-11-25', `${START}#2026-11-25`, 1],
+      ['2026-05-28', `${START}#2026-05-28`, 2],
+    ]);
+    for (const meeting of meetings) {
+      for (const { url } of meeting.documents!) expect(isClearUrl(url, ['Kalmar'])).toBe(true);
+    }
+    expect(linklist.moreLists!(html, START, '2026-2030')).toEqual([]);
+    expect(linklist.unread!(html, START)).toEqual([]);
+  });
+});

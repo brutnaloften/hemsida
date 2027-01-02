@@ -10,6 +10,8 @@ const WORDS = [
   'contentassets kommun politik organisation ledning moten',
   // The fixed parts of Region Jönköpings län's paths.
   'demokrati globalassets rjl',
+  // The fixed parts of Region Kalmar län's paths, and its signed files.
+  'dokument insyn justerade paverkan m signed',
   // The bodies and their meetings, as slugs write them ("fulllmaktiges" is Stockholm's own).
   'fullmaktige fullmaktiges kf kommunfullmaktige kommunfullmaktiges kommunfulllmaktiges',
   'regionfullmaktige regionfullmaktiges rf',
