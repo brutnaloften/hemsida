@@ -55,10 +55,13 @@ export const APPROVALS: readonly RegExp[] = [
     String.raw`att med omedelbar justering tillstyrka regionfullmäktige besluta godkänna ${OBJECT}`,
   ),
   whole(String.raw`att i enlighet med fullmäktiges presidiums förslag fastställa ${OBJECT}`),
-  whole(String.raw`att uppdra till ${OBJECT} att revidera beslutade .+`),
-  whole(String.raw`att ge ${OBJECT} i uppdrag att under \d{4} besluta om mindre förändringar .+`),
+  // The ending is part of the object, so that "… men avslå förslaget i övrigt" is not a yes.
+  whole(String.raw`att uppdra till (?<object>.+? att revidera beslutade .+)`),
   whole(
-    String.raw`att (?<object>presidiet i avgående regionstyrelsen) behåller sina nuvarande arvoden .+`,
+    String.raw`att ge (?<object>.+? i uppdrag att under \d{4} besluta om mindre förändringar .+)`,
+  ),
+  whole(
+    String.raw`att (?<object>presidiet i avgående regionstyrelsen behåller sina nuvarande arvoden .+)`,
   ),
 ];
 

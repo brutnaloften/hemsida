@@ -45,19 +45,19 @@ const struck = (parts: readonly Section[]) =>
   parts.every((p) => p.heading !== 'Beslut') &&
   parts.some((p) => /^\s*Ärendet utgår från dagens sammanträde\.\s*$/u.test(p.text));
 
-/** The lines with the place's headings renamed, and a decision that has none given one. */
-function withOwnHeadings(lines: readonly string[], profile: MinutesProfile): string[] {
-  const renamed = lines.map((line) => profile.headings[squash(line)] ?? line);
-  if (!profile.decisionUnderCaseNumber) return renamed;
-  return renamed.flatMap((line, i) => {
-    if (!profile.diarienummer.test(line)) return [line];
-    const next = renamed.slice(i + 1, i + 6).find((l) => l.trim());
-    return next && /^\s*1\. att /u.test(next) ? [line, 'Beslut'] : [line];
-  });
-}
+/**
+ * A page with the place's headings renamed. Before the page headers are taken out: a heading printed
+ * on most pages is only kept once it has its name in `SECTION_HEADINGS`.
+ */
+const withOwnHeadings = (page: string, profile: MinutesProfile): string =>
+  page
+    .split('\n')
+    .map((line) => profile.headings[squash(line)] ?? line)
+    .join('\n');
 
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
-  const lines = withOwnHeadings(documentLines(text.pages, profile.diarienummer), profile);
+  const pages = text.pages.map((page) => withOwnHeadings(page, profile));
+  const lines = documentLines(pages, profile.diarienummer);
   const { items: blocks, missing, appendix } = splitItems(lines);
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,
@@ -94,7 +94,7 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   for (const block of blocks) {
     const { paragraph } = block;
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
-    const raw = itemTitle(block, profile.diarienummer);
+    const raw = itemTitle(block, profile);
     if (!raw) warn('title_not_read');
     const parts = sections(block.lines);
     const kind = justFiled(parts) ? 'motions_filed' : struck(parts) ? 'procedural' : itemKind(raw);

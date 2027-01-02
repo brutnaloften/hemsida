@@ -17,8 +17,11 @@ export interface MinutesProfile {
   voteLists: readonly VoteListFormat[];
   /** The place's own headings inside an item, to the ones in `SECTION_HEADINGS` (text.ts). */
   headings: Readonly<Record<string, string>>;
-  /** An item may list its decision right under the case number, with no heading. */
-  decisionUnderCaseNumber: boolean;
+  /**
+   * A title may wrap early and runs to the case number line under it, however short its lines are.
+   * Without one, the lengths of the lines decide.
+   */
+  titleRunsToCaseNumber: boolean;
   /** Local parties and other spellings, as the minutes write them, to party codes. */
   parties: Readonly<Record<string, string>>;
   /**
@@ -37,7 +40,7 @@ const DEFAULT: MinutesProfile = {
   diarienummer: /\b[A-ZÅÄÖ]{1,6}[- ]?\d{4}[-/]\d{1,5}\b/,
   voteLists: ['named'],
   headings: {},
-  decisionUnderCaseNumber: false,
+  titleRunsToCaseNumber: false,
   parties: {},
   titleWords: [],
   titleNames: [],
@@ -91,13 +94,30 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Förslag till beslut på sammanträdet': 'Yrkanden',
       'Beskrivning av ärendet': 'Ärendet',
       Inlägg: 'Anteckning',
+      // Over the account of a debated interpellation, right after the decision.
+      Sammanträdet: 'Anteckning',
     },
-    decisionUnderCaseNumber: true,
+    titleRunsToCaseNumber: true,
     titleWords: ['Östergötland', 'Östergötlands', 'Region'],
     titleNames: [
       ...['Arvodesbestämmelser', 'Avgiftsbestämmelser', 'Bas', 'Bedömning', 'Folktandvården'],
-      ...['Folktandvårdens', 'Föredragningslistan', 'Granskning', 'IT', 'Meddelanden'],
-      ...['Nulägesanalys', 'Ordning', 'Patientnämnden', 'Reglering', 'Skänninge', 'Sydöstra'],
+      ...[
+        'Folktandvårdens',
+        'Föredragningslistan',
+        'Förvaltningsberättelse',
+        'Granskning',
+        'IT',
+        'Meddelanden',
+      ],
+      ...[
+        'Nulägesanalys',
+        'Ordning',
+        'Patientnämnden',
+        'Reglering',
+        'Samverkansnämnden',
+        'Skänninge',
+        'Sydöstra',
+      ],
       ...['Treårsbudget', 'Utse', 'Återtagande'],
       'Hur skyddas förvaring',
     ],

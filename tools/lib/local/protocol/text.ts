@@ -1,5 +1,6 @@
 /** Page furniture, paragraph headings and the headed sections inside an item. */
 import { squash } from './parties.ts';
+import type { MinutesProfile } from './profile.ts';
 
 export const SECTION_HEADINGS = [
   'Ärendet',
@@ -203,8 +204,24 @@ const NEW_LINE =
 /** More lines than a title takes; one that still runs on here is marked as cut. */
 const TITLE_LINES = 10;
 
+/** Whether a case number line ends the text that starts at the first line, with no gap between. */
+function endsAtCaseNumber(lines: readonly string[], diarienummer: RegExp): boolean {
+  const first = lines.findIndex((l) => l.trim());
+  for (const line of lines.slice(first, first + TITLE_LINES + 1)) {
+    const text = squash(line);
+    if (diarienummer.test(text)) return true;
+    if (!text || isHeading(text) || /^[•§]/.test(text)) return false;
+  }
+  return false;
+}
+
 /** The title: the heading line and what follows, up to the case number, a heading or a blank. */
-export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
+export function itemTitle(
+  block: ItemBlock,
+  { diarienummer, titleRunsToCaseNumber }: MinutesProfile,
+): string {
+  // Where the case number closes the title, every line before it is part of it.
+  const closed = titleRunsToCaseNumber && endsAtCaseNumber(block.lines, diarienummer);
   const parts: string[] = block.head ? [block.head.trim()] : [];
   let cut = false;
   for (const line of block.lines) {
@@ -214,7 +231,7 @@ export function itemTitle(block: ItemBlock, diarienummer: RegExp): string {
       continue;
     }
     if (isHeading(text) || diarienummer.test(text) || /^[•§]/.test(text)) break;
-    if (parts.length && (!wraps(parts.at(-1)!) || NEW_LINE.test(text))) break;
+    if (!closed && parts.length && (!wraps(parts.at(-1)!) || NEW_LINE.test(text))) break;
     if (parts.length === TITLE_LINES) {
       cut = true;
       break;

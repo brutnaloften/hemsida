@@ -174,8 +174,9 @@ says how a member voted.
   last item ends where an appendix or a repeated number begins, so what is appended after it is not
   read as that item's (`appendix_not_read` when it mentions a reservation).
 - What differs between places is a profile (`profile.ts`): the case number's shape, the vote appendix
-  format (`named`, `columns`, `grouped`), local party names and `titleWords`. The core has no branch
-  per place.
+  format (`named`, `columns`, `grouped`), local party names, `titleWords`, the place's own headings
+  (`headings`, renamed before page headers are dropped) and whether a title runs to the case number
+  line under it (`titleRunsToCaseNumber`). The core has no branch per place.
 - Outcomes, acclamation, vote figures, the wording of yes and no, and reservations are read only
   from the sentences listed in `shapes.ts`, each matched against a whole sentence as these places
   write it. A paraphrase or an added clause is not understood: the outcome is `not_stated`, the
@@ -515,15 +516,16 @@ Of the five places, only Region Östergötland has a profile and data. Not done:
 
 Both meetings from 2026-10-15 with minutes, 45 items. Hand check of every item of 2026-11-26 and of every
 reservation in both, by the model that wrote the profile, not a person. The shapes were written from these same
-minutes, so later minutes will read worse.
+minutes, so later minutes will read worse. Numbers after the review's fixes: a decision heading printed on most
+pages was dropped as a page header, six titles were cut without a mark and the interpellation read as `not_stated`.
 
 | Check                                        | Result                           |
 | -------------------------------------------- | -------------------------------- |
 | Paragraphs                                   | all accounted for (13 and 32)    |
 | Recorded votes                               | none in the minutes, none stored |
 | Reserving parties in 2 items                 | 8 of 8, none wrong               |
-| `not_stated` among decisions, motion answers | 2 of 22 (9 %)                    |
-| Titles cut with "…"                          | 1                                |
+| `not_stated` among decisions, motion answers | 1 of 22 (5 %)                    |
+| Titles cut with "…", titles cut otherwise    | 0 and 0 of 45                    |
 
 | Place        | Requests a run | MB downloaded a run | Committed, KB a month |
 | ------------ | -------------- | ------------------- | --------------------- |
