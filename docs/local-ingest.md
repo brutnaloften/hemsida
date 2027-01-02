@@ -603,8 +603,9 @@ are tried for Region Stockholm only.
 counter-proposal or an amendment only, so it says nothing about the decision without that wording.
 
 **Limit:** the 40 votes of the budget (§ 323, 2026-12-08) are worded only in the table of Bilaga A, which is
-not read. They are stored without wording, and the page says under each that we could not read what it was
-about. The same line is shown for any vote of any place without wording.
+not read. They are stored without wording, and the page says once above them that we could not read what
+they were about. This holds for any item with several votes of which none has wording; a single vote, or an
+unread vote beside read ones, has the line under itself.
 
 ### Hand check (hemsida-iemu.20, 2027-01-02)
 
