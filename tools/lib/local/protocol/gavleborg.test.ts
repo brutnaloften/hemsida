@@ -1,8 +1,10 @@
 /** Region Gävleborg's shapes and vote tables, with invented names. */
 import { describe, expect, it } from 'vitest';
 import { isClearUrl } from '../slugs.ts';
+import { safeMeaning } from './names.ts';
 import { parseMinutes } from './parse.ts';
 import { minutesProfile } from './profile.ts';
+import { itemTitle } from './text.ts';
 
 const profile = minutesProfile('region/gavleborg');
 
@@ -100,7 +102,7 @@ describe('Region Gävleborg', () => {
       {
         detail: 'per_party',
         meaning: {
-          yes: 'bifall till S yrkande',
+          yes: 'bifall till S:s yrkande',
           no: 'bifall till regionstyrelsens förslag till beslut',
         },
         totals: [1, 1, 0, 0],
@@ -111,6 +113,21 @@ describe('Region Gävleborg', () => {
       detail: 'per_party',
       parties: { S: [1, 0, 0, 0], SJPG: [0, 1, 0, 0] },
     });
+  });
+
+  it('keeps the genitive of a mover replaced by the party', () => {
+    expect(safeMeaning('avslag till Prov Provssons (C) ändringsyrkande fem (5)', profile)).toBe(
+      'avslag till C:s ändringsyrkande fem (5)',
+    );
+    expect(safeMeaning('Testa Testssons (M) förslag', profile)).toBe('M:s förslag');
+    expect(safeMeaning('yrkandet från Testa Testsson (S)', profile)).toBe('yrkandet från S');
+  });
+
+  it('joins a title broken after a dash', () => {
+    const block = { head: 'Bassängträning i Hudiksvall–', lines: ['Nordanstig'] };
+    expect(itemTitle({ paragraph: '1', start: 0, ...block }, profile.diarienummer, true)).toBe(
+      'Bassängträning i Hudiksvall–Nordanstig',
+    );
   });
 
   it('clears the names of paragraphs adjusted at once', () => {

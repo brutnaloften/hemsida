@@ -325,8 +325,8 @@ export function itemTitle(
   }
   const title = squash(
     parts.reduce((title, part) => {
-      // "Hyppinge-\nRisinge" joins; "social- och" keeps its space.
-      if (/\p{L}-$/u.test(title) && /^\p{Lu}/u.test(part)) return title + part;
+      // "Hyppinge-\nRisinge" and "Hudiksvall–\nNordanstig" join; "social- och" keeps its space.
+      if (/(?:\p{L}-|\p{Ll}–)$/u.test(title) && /^\p{Lu}/u.test(part)) return title + part;
       return title ? `${title} ${part}` : part;
     }, ''),
   );
