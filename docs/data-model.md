@@ -696,7 +696,7 @@ src/data/
 Rules:
 
 - **Party level only.** No file holds the name of a member, a mover or a private person. Every object is strict, so a field for one cannot be added by accident; the writer must also keep names out of the free text (`title`, vote `meaning`).
-- **Nothing is guessed.** What the minutes do not say, or code cannot read, is `not_stated` (method, outcome), null (vote `meaning`) or left out.
+- **Nothing is guessed.** What the minutes do not say, or code cannot read (or, for an outcome, the model pass), is `not_stated` (method, outcome), null (vote `meaning`) or left out.
 - **A reservation is not a no vote**, and a party that did not reserve itself is not shown as in favour.
 - Files are never deleted by a tool. PDFs and extracted text stay out of git.
 - A hidden term's meetings and motion lists are not loaded ("Unpublished terms"). Place records are not term data: read their `terms` only for published ones.
@@ -736,16 +736,17 @@ A meeting's date lies in its term, which starts when the councils take office (1
 
 `level`, `place` (slug), `term`, `date`, `sequence?`, `url` (the meeting's page), `documents` (`{ url, id, sha256 }`, empty until there are minutes) and `items`. An item is:
 
-| Field          | Values                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| `paragraph`    | `"182"`, unique in the meeting (its anchor)                                                            |
-| `title`        | from the minutes                                                                                       |
-| `diarienummer` | optional                                                                                               |
-| `kind`         | `decision`, `motion_answer`, `motions_filed`, `interpellation`, `election`, `procedural`               |
-| `outcome`      | `approved`, `rejected`, `answered`, `referred`, `tabled`, `withdrawn`, `lapsed`, `other`, `not_stated` |
-| `method`       | `vote`, `no_vote` (the minutes say there was none), `not_stated`                                       |
-| `votes`        | any number, only with `method: vote`; empty there when the figures could not be read                   |
-| `reservations` | party codes                                                                                            |
+| Field           | Values                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------ |
+| `paragraph`     | `"182"`, unique in the meeting (its anchor)                                                            |
+| `title`         | from the minutes                                                                                       |
+| `diarienummer`  | optional                                                                                               |
+| `kind`          | `decision`, `motion_answer`, `motions_filed`, `interpellation`, `election`, `procedural`               |
+| `outcome`       | `approved`, `rejected`, `answered`, `referred`, `tabled`, `withdrawn`, `lapsed`, `other`, `not_stated` |
+| `method`        | `vote`, `no_vote` (the minutes say there was none), `not_stated`                                       |
+| `outcomeSource` | `model` where a model read the outcome; else absent (`local-ingest.md`, "The model pass")              |
+| `votes`         | any number, only with `method: vote`; empty there when the figures could not be read                   |
+| `reservations`  | party codes                                                                                            |
 
 A vote has `meaning` (`yes`, `no`), `totals` as `[yes, no, abstain, absent]` (the order of Riksdag votes) and `detail`. `abstain` and `absent` are null when the minutes do not give them, never 0; such a column is null in the totals and in every row. `per_party` adds `parties` (a row per party code) and `other` (members without a party), which must sum to the totals. `totals` has no party figures.
 

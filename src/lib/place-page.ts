@@ -268,6 +268,8 @@ export interface DecisionView {
   date: string;
   result: string | undefined;
   tone: ResultTone;
+  /** A model read the result: the row tags it "AI". */
+  modelRead?: boolean;
   /** "Utan omröstning", or that a vote's figures could not be read. */
   method: string | undefined;
   /** Said above the votes, when there are several and none of them has wording. */
@@ -285,6 +287,7 @@ export function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionVi
     date: meeting.date,
     result: outcomeLabel(item.outcome),
     tone: outcomeTone(item.outcome),
+    ...(item.outcomeSource && { modelRead: true }),
     method:
       item.method === 'no_vote'
         ? 'Utan omröstning'
@@ -336,6 +339,8 @@ export interface MotionView {
   filed: string | undefined;
   status: string | undefined;
   tone: ResultTone;
+  /** A model read the answer `status` gives. */
+  modelRead?: boolean;
   parties: string[];
 }
 
@@ -374,6 +379,7 @@ export function latestMotions(
         filed: motion.filed,
         status,
         tone,
+        ...(motion.status === 'answered' && item?.outcomeSource && { modelRead: true }),
         parties: motion.parties,
       };
     });

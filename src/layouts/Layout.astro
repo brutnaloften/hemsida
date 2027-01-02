@@ -6,6 +6,8 @@ import {
   AI_TAG_WARNING,
   AI_REASONING_WARNING,
   AI_REASONING_WARNING_ID,
+  AI_READING_WARNING,
+  AI_READING_WARNING_ID,
   AI_TEXT_WARNING,
   AI_TEXT_WARNING_ID,
   AI_WARNING_ID,
@@ -48,6 +50,8 @@ interface Props {
   aiText?: boolean;
   /** Renders the popup for AI tags on swept verdicts (`<AiTag kind="reasoning" />`). */
   aiReasoning?: boolean;
+  /** Renders the popup for AI tags on outcomes a model read (`<AiTag kind="reading" />`). */
+  aiReading?: boolean;
   /** Renders the popup for the Analys tag (`<AnalysisTag />`). */
   analysisTag?: boolean;
 }
@@ -55,6 +59,7 @@ interface Props {
 const {
   aiText = false,
   aiReasoning = false,
+  aiReading = false,
   analysisTag = false,
   canonical = new URL(Astro.url.pathname, Astro.site).href,
   feed,
@@ -178,6 +183,18 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
           class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] rounded border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
         >
           {AI_TEXT_WARNING}
+        </div>
+      )
+    }
+    {
+      aiReading && (
+        <div
+          id={AI_READING_WARNING_ID}
+          role="tooltip"
+          hidden
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] rounded border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+        >
+          {AI_READING_WARNING}
         </div>
       )
     }

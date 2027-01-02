@@ -62,10 +62,14 @@ describe('local-ingest.yml', () => {
     expect(yaml).not.toMatch(/gh pr merge|--admin|automerge/i);
   });
 
-  it('passes no model credential, and the proxy secrets to the fetch step only', () => {
-    expect(yaml).not.toMatch(/ANTHROPIC|CLAUDE|JEV_TOKEN|BILLING/);
+  it('passes the secrets to the fetch step only', () => {
+    expect(yaml).not.toMatch(/JEV_TOKEN|CLAUDE_CODE|OAUTH/);
     const secrets = [...yaml.matchAll(/secrets\.(\w+)/g)].map((m) => m[1]);
-    expect(secrets).toEqual(['LOCAL_PROXY_URL', 'LOCAL_PROXY_KEY']);
+    expect(secrets).toEqual(['LOCAL_PROXY_URL', 'LOCAL_PROXY_KEY', 'ANTHROPIC_API_KEY']);
+    expect(workflow.jobs.ingest.environment).toBe('pipeline');
+    expect(
+      steps.filter((s) => s.env?.['ANTHROPIC_API_KEY'] || s.env?.['BRUTNA_CI_API_BILLING']),
+    ).toEqual([step('Fetch minutes')]);
     expect(workflow.env).toBeUndefined();
     expect(workflow.jobs.ingest.env).toBeUndefined();
     const withSecrets = steps.filter((s) => s.env?.['LOCAL_PROXY_URL']);
@@ -79,8 +83,13 @@ describe('local-ingest.yml', () => {
     );
     const result = runStep('Fetch minutes', { GITHUB_EVENT_NAME: event, PLACES: places });
     const args = result.status === 0 ? readFileSync(join(dir, 'args'), 'utf8') : '';
-    return { ...result, args: args.split('ingest-local.ts ')[1]?.split(' --report')[0] };
+    return { ...result, args: args.split('ingest-local.ts ')[1]?.split(' --judge')[0] };
   }
+
+  it('caps the billed model pass so that five runs a month stay under 2 USD', () => {
+    const cap = /--judge api --ci-api-billing --max-cost ([\d.]+)/.exec(step('Fetch minutes').run!);
+    expect(Number(cap![1]) * 5).toBeLessThan(2);
+  });
 
   it('takes a scheduled run over all places on the cron, whatever else is set', () => {
     expect(fetchArgs('schedule', 'region/dalarna').args).toBe('--all --scheduled');
@@ -121,7 +130,8 @@ describe('local-ingest.yml', () => {
     expect(step('Check for an already-open PR').run).toContain('.name == "local-ingest"');
 
     const after = steps.slice(steps.indexOf(step('Check for an already-open PR')) + 1);
-    for (const s of after.filter((s) => s.name !== 'Fail on unread documents')) {
+    const own = ['Fail on unread documents', 'Save model answers'];
+    for (const s of after.filter((s) => !own.includes(s.name))) {
       // The later steps hang on an output that only exists when the fetch ran.
       expect(s.if, s.name).toMatch(
         /steps\.existing_pr\.outputs\.count == '0'|steps\.summary\.outputs\.changed == 'true'/,

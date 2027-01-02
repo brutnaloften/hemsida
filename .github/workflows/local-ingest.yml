@@ -1,7 +1,8 @@
 name: Local ingest
 
 # Weekly ingest of council minutes (tools/ingest-local.ts, docs/local-ingest.md, "Weekly run in
-# CI"). No model and no API key. Changes go into one PR labelled local-ingest; nothing here merges.
+# CI"). Code reads the minutes; claude-haiku-5-5 reads only the outcomes the code left unread
+# (docs/local-ingest.md, "The model pass"), billed, capped by --max-cost per run. Changes go into one PR labelled local-ingest; nothing here merges.
 #
 # The cron run, and a dispatch without places, take only the hand-checked places whose hosts are all
 # allowed. A dispatch with places takes the named ones, unchecked and ask-first ones included.
@@ -27,6 +28,8 @@ jobs:
   # One job, so that all places share one fetch session and hosts are paced together.
   ingest:
     runs-on: ubuntu-latest
+    # ANTHROPIC_API_KEY is set on this environment, not as a repo-level secret.
+    environment: pipeline
     timeout-minutes: 120
     steps:
       - name: Checkout
@@ -76,6 +79,15 @@ jobs:
           "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
           echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
 
+      # Answers of the model pass, so that the same item is not paid for twice.
+      - name: Restore model answers
+        if: steps.existing_pr.outputs.count == '0'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/out/local-model-cache
+          key: local-model-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: local-model-cache-
+
       # The tool exits 1 when a document could not be read or a meeting was invalid. The other
       # places' changes still go into the PR, and the job fails at the end. No report means the
       # run itself broke.
@@ -87,6 +99,9 @@ jobs:
           # Unset secrets leave the proxy off (docs/local-ingest.md, "Proxy for Malmö").
           LOCAL_PROXY_URL: ${{ secrets.LOCAL_PROXY_URL }}
           LOCAL_PROXY_KEY: ${{ secrets.LOCAL_PROXY_KEY }}
+          # The model pass. Five runs a month stay under 2 USD at this cap.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             ARGS=(--all --scheduled)
@@ -104,12 +119,20 @@ jobs:
           fi
           code=0
           node --experimental-strip-types tools/ingest-local.ts "${ARGS[@]}" \
+            --judge api --ci-api-billing --max-cost 0.35 \
             --report "$RUNNER_TEMP/local-report.json" || code=$?
           if [ ! -f "$RUNNER_TEMP/local-report.json" ]; then
             echo "::error::The ingest wrote no report (exit $code)."
             exit 1
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Save model answers
+        if: "!cancelled() && steps.fetch.outputs.code != '' && hashFiles('tools/out/local-model-cache/*.json') != ''"
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/out/local-model-cache
+          key: local-model-cache-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Summarise
         id: summary

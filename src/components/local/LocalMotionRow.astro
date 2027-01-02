@@ -1,6 +1,7 @@
 ---
 /** One local motion in a list, laid out as LocalDecisionRow. */
 import PartyCodes from '@/components/local/PartyCodes.astro';
+import { AiTag } from '@/components/ui/ai-tag';
 import { ResultBadge } from '@/components/ui/result-badge';
 import { longDate } from '@/lib/decision-text';
 import type { LocalParty, MotionView } from '@/lib/place-page';
@@ -31,7 +32,14 @@ const { motion, parties, governing } = Astro.props;
     {motion.filed && <p class="text-sm text-muted-foreground">Inlämnad {longDate(motion.filed)}</p>}
   </div>
   <div class="grid min-w-0 gap-2.5">
-    {motion.status && <ResultBadge tone={motion.tone} label={motion.status} />}
+    {
+      motion.status && (
+        <div class="flex items-center gap-2">
+          <ResultBadge tone={motion.tone} label={motion.status} />
+          {motion.modelRead && <AiTag kind="reading" />}
+        </div>
+      )
+    }
     {
       motion.parties.length > 0 && (
         <div class="grid gap-1.5">

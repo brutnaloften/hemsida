@@ -35,6 +35,7 @@ const documents = meeting.documents;
   description={meetingDescription(place, meeting)}
   period={{ kind: 'start', term: meeting.term }}
   localSections={hasList ? ['beslut'] : []}
+  aiReading={decisions.some((d) => d.modelRead === true)}
 >
   <PlaceBar place={place} />
   <div class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">

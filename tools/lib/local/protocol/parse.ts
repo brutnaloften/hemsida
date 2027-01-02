@@ -5,6 +5,7 @@
  */
 import { localItemSchema, type LocalItem } from '../../schema.ts';
 import { itemKind, itemMethod, itemOutcome, itemReservations } from './classify.ts';
+import { nameMask } from './mask.ts';
 import { namesIn, safeTitle } from './names.ts';
 import { squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
@@ -19,7 +20,7 @@ import {
   withoutVoteLists,
   type Section,
 } from './text.ts';
-import type { MinutesText, ParseResult, ParseWarning } from './types.ts';
+import type { MinutesText, ParseResult, ParseWarning, UnreadItem } from './types.ts';
 import {
   attachedLists,
   groupedLists,
@@ -33,6 +34,8 @@ import {
 } from './votes.ts';
 
 export type { MinutesText, ParseResult, ParseWarning } from './types.ts';
+
+const READ_BY_MODEL = new Set<LocalItem['kind']>(['decision', 'motion_answer']);
 
 /**
  * A motion that has only been taken in and sent out for an opinion: the council notes it, and it is
@@ -238,6 +241,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   }
 
   const items: LocalItem[] = [];
+  const unreadItems: UnreadItem[] = [];
+  const mask = nameMask(text.pages.join('\n'), names, profile);
   for (const block of blocks) {
     const { paragraph } = block;
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
@@ -304,10 +309,19 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     });
     if (parsed.success) items.push(parsed.data);
     else warn('item_invalid');
+    if (parsed.success && outcome === 'not_stated' && READ_BY_MODEL.has(kind)) {
+      const said = parts.filter((p) => p.heading === 'Beslut').map((p) => p.text);
+      unreadItems.push({
+        paragraph,
+        text: mask(block.lines.join('\n')),
+        decision: mask(said.join('\n')),
+      });
+    }
   }
 
   return {
     items,
+    unread: unreadItems,
     warnings,
     counts: {
       items: items.length,

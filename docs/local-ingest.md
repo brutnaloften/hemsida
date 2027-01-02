@@ -333,7 +333,7 @@ reported only.
 
 ## Weekly run in CI
 
-`.github/workflows/local-ingest.yml` runs the ingest on GitHub, with no model and no API key.
+`.github/workflows/local-ingest.yml` runs the ingest on GitHub, with the model pass below on the API.
 
 | Trigger                   | Command                                       |
 | ------------------------- | --------------------------------------------- |
@@ -364,8 +364,8 @@ minutes, so a meeting is polled until its protocol is there.
   nothing and warn. The PR is opened with the workflow's own token, so CI does not run on it again.
 - A document that could not be read, or a meeting that did not pass the schema, fails the job after the PR is
   opened.
-- The fetch step gets the `LOCAL_PROXY_URL` and `LOCAL_PROXY_KEY` secrets ("Proxy for Malmö"); no other step
-  does.
+- The fetch step gets the `LOCAL_PROXY_URL` and `LOCAL_PROXY_KEY` secrets ("Proxy for Malmö") and
+  `ANTHROPIC_API_KEY` from the `pipeline` environment; no other step does.
 
 ## Checks
 
@@ -441,9 +441,57 @@ setup once a run. A meeting file is 2 to 14 KB, 7 KB on average: 1,040 meetings 
 7 MB of data. The pages that show them do not exist yet, so the 200 MB budget for local pages is not
 measured.
 
-## A model pass for unread outcomes (hemsida-iemu.36, 2027-01-01)
+## The model pass
 
-A measurement only: nothing in the pipeline calls a model. The owner decides whether to add a step.
+Code reads the minutes first. With `--judge`, Claude Haiku 5.5 then reads the outcome of each `decision`
+and `motion_answer` the code left `not_stated` (`tools/lib/local/model-pass.ts`). It never overrides a code
+reading, and gives no method, votes or reservations.
+
+```bash
+node --experimental-strip-types tools/ingest-local.ts --place region/halland --recheck --judge claude
+```
+
+- `--judge claude` runs on the local subscription login (backfill); `api --ci-api-billing` bills the API and
+  runs in CI only. Without `--judge` nothing is called; `--dry-run` calls nothing either.
+- `--max-cost` (USD, default 0.35) caps a run. A call is made only while its worst case still fits. CI uses
+  0.35, so that five runs in a month stay under 2 USD.
+- Names are replaced by "X" before the call (`protocol/mask.ts`): a word with a capital is kept only if it is
+  a party's, a listed word, or one the document also writes in lower case and never beside a party.
+- The answer is an outcome and one quoted sentence. It is used only when the sentence is in the item word for
+  word, stands under "Beslut" or is about what the council or its chair decided, is neither a proposal nor
+  another body's, and says the outcome (`refusal()`). An adopted answer to a motion is not `approved`.
+  Anything else leaves `not_stated`.
+- A filled item has `outcomeSource: "model"` and the site puts the small "AI" tag beside its result.
+- Answers are cached by their whole request in `tools/out/local-model-cache` (kept between CI runs). A run
+  without `--judge` keeps what a model read, as long as the meeting's files are the same.
+- A meeting that is not read again (unchanged files, or older than 60 days) is not asked about: a failed or
+  capped call stays unread until a run with `--recheck`.
+
+Reservations are left to code: the code finds nearly all of them on a profiled place, and a wrong party
+there costs more than a missing one.
+
+### Backfill and older minutes (hemsida-iemu.59, 2027-01-02)
+
+The stored meetings of 2026-2030 were backfilled on the local login: 14 of 30 `not_stated` decisions and
+motion answers were read, all 14 answers checked against the item by the model that wrote the pass, none
+wrong. The older minutes that keep four places out of the weekly run were read again with the same code:
+
+| Older minutes (2022-2026)    | Items | `not_stated` by code | after the pass |
+| ---------------------------- | ----- | -------------------- | -------------- |
+| Halland, 3 meetings          | 48    | 38 (79 %)            | 11 (23 %)      |
+| Örebro län, 3 meetings       | 38    | 29 (76 %)            | 12 (32 %)      |
+| Region Kalmar, 6 meetings    | 111   | 74 (67 %)            | 8 (7 %)        |
+| Region Jönköping, 6 meetings | 99    | 53 (54 %)            | 22 (22 %)      |
+
+All accepted quotes of an earlier, looser version of the checks were read, and 36 of them with the item's
+decision beside them; the doubtful ones (a member's own proposal, "as proposed" where someone moved to
+reject) led to the checks that now refuse them. Newly filed motions that the code takes for motion answers
+(Jönköping) are read as `other` ("noted"), which is what the minutes say.
+
+No place is `handChecked` by this: Halland, Örebro län and Jönköping stay above 10 %, and Region Kalmar,
+under it for outcomes, still loses most older votes, which the pass does not read (`hemsida-1o2u`).
+
+### Measurement before the pass (hemsida-iemu.36, 2027-01-01)
 
 **Method.** Every `decision` and `motion_answer` item of the 12 pilot meetings, and of 3 meetings the
 parser had not been fitted to, one call each with the item's text and no code reading. Claude Haiku 5.5
@@ -492,9 +540,8 @@ motion answers a meeting in all:
 | Unread outcomes only | 0.01             | 0.26             | 0.15              | 3.80              |
 | All of both kinds    | 0.02             | 0.44             | 0.25              | 6.50              |
 
-A pipeline step would need, at the least: names stripped before the call (with the place's local
-parties kept), an answer accepted only with a verbatim quote, figures and parties checked against the
-text, and no method taken from the model alone.
+The pass (above) strips names, takes an answer only with a verbatim quote, and takes no method, figure or
+party from the model.
 
 ## MeetingPlus
 
