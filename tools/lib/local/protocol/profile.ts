@@ -62,6 +62,8 @@ export interface MinutesProfile {
    * the lead-in of a decision would be, where it stands near the top of many pages.
    */
   furnitureOnly?: boolean;
+  /** Lists of documents wrap a "§ 117" onto a line of its own, which is no paragraph heading. */
+  wrappedReferences?: boolean;
   /** A line that ends the title of an item without a case number. */
   titleStop?: RegExp;
   /**
@@ -208,12 +210,13 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     ],
   },
   'region/jonkopings-lan': {
-    diarienummer: /\bRJL \d{4}\/\d+\b/u,
+    diarienummer: /(?<=Diarienummer:\s{0,3})RJL \d{4}\/\d+\b/u,
     voteLists: ['numbered'],
     headings: { Omröstningsresultat: 'Omröstning' },
     decisionLead: /^\s*Regionfullmäktige\s*$/u,
     bulletPoints: true,
     furnitureOnly: true,
+    wrappedReferences: true,
     pageFurniture:
       /^\s*(?:PROTOKOLL|Regionfullmäktige|Sammanträdesdatum|\d{4}-\d\d-\d\d|Protokollsutdrag, bestyrkande|Sida \d+ av \d+|Signature reference: [\w-]+)\s*$/u,
     reservationSection: true,
@@ -223,7 +226,14 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     titleWords: ['Jönköping', 'Jönköpings', 'Region'],
     titleNames: [
       ...['AER', 'AI', 'Airport', 'ALMI', 'Almi', 'Anmälningsärenden', 'Assemblyn', 'Avslutning'],
-      ...['Delårsrapport', 'Demokratiberedningen', 'European', 'Inkallelseordning', 'Intern'],
+      ...[
+        'Delårsrapport',
+        'Demokratiberedningen',
+        'European',
+        'Frågor',
+        'Inkallelseordning',
+        'Intern',
+      ],
       ...['Inrättande', 'Interpellationer', 'Invest', 'Kommunalförbundet'],
       ...['Krösatågen', 'Kungörelse', 'Nämnd', 'Småland'],
       ...['Patientnämnden', 'Regionens', 'Regionråd', 'Regionrevisionen', 'Regionrevisionens'],

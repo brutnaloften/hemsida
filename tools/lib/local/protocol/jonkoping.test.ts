@@ -112,4 +112,76 @@ describe('Region Jönköpings län minutes', () => {
     expect(items[0]!.votes).toEqual([]);
     expect(items[0]!.method).toBe('not_stated');
   });
+
+  it('does not take a wrapped reference in a list of documents for a paragraph', () => {
+    const underlag = (rest: string) =>
+      `Beslutsunderlag \n• Beslut Nämnd – presidium 2025-09-30 \n§ 117 \n${rest}`;
+    const { items, warnings } = read(
+      item(120, 'Taxor', `${decision('• Godkänner taxan.')}${underlag('• Missiv 2025-09-25')}`),
+      item(121, 'Taxor', `${decision('• Godkänner taxan.')}${underlag('Beslutet skickas till')}`),
+      item(122, 'Taxor', decision('• Godkänner taxan.')),
+    );
+    expect(items.map((i) => i.paragraph)).toEqual(['120', '121', '122']);
+    expect(warnings.filter((w) => w.code === 'missing_paragraph')).toEqual([]);
+  });
+
+  it('takes a diary number from its own line only, not from a list of documents', () => {
+    const { items } = read(
+      '§ 1 \n\nAnmälningsärenden \nBeslut \nRegionfullmäktige \n• Noterar. \nBeslutsunderlag \n• RJL 2026/1694 Granskning \n',
+      item(2, 'Taxor', decision('• Godkänner taxan.')),
+    );
+    expect(items.map((i) => i.diarienummer)).toEqual([undefined, 'RJL 2026/2']);
+  });
+
+  const withFigures = (after: string, figures = 'Ja - 2 \n Nej - 1 \n Avstår - 0') => {
+    const text = `Beslutsgång \nOmröstningsresultat \nJA - för att avslå motionen röstar 2 ledamöter. \nNEJ - för bifall till motionen röstar 1 ledamöter. ${after} \nBilaga 3, voteringslista 2 \n`;
+    return read(
+      motion(1, '• Avslår motionen.', text),
+      item(2, 'Avslutning', ''),
+      `  Voteringslista 2, bilaga 3 \n${figures} \n Test Testsson (S) Ja \n Prov Provsson (M) Ja \n Mall Mallsson (SD) Nej `,
+    );
+  };
+
+  it('keeps what a vote was about when someone was absent or abstained', () => {
+    for (const after of [
+      '1 ledamot är frånvarande.',
+      'Tre ledamöter är frånvarande.',
+      '1 ledamot avstår från att rösta. 1 ledamot är frånvarande.',
+      'En ledamot avstår från att rösta. Tre ledamöter är frånvarande.',
+    ]) {
+      const abstain = after.includes('avstår') ? 1 : 0;
+      const figures = `Ja - 2 \n Nej - 1 \n Avstår - ${abstain}`;
+      const rows = abstain ? ' \n Test Exempelsson (C) Avstår' : '';
+      const { items } = withFigures(after, figures + rows);
+      expect(items[0]!.votes, after).toMatchObject([
+        {
+          detail: 'per_party',
+          totals: [2, 1, abstain, null],
+          meaning: { yes: 'att avslå motionen', no: 'bifall till motionen' },
+        },
+      ]);
+    }
+  });
+
+  it('reads list figures printed without a dash', () => {
+    const { items } = withFigures('', 'Ja 2 \n Nej 1 \n Avstår 0');
+    expect(items[0]!.votes).toMatchObject([{ detail: 'per_party', totals: [2, 1, 0, null] }]);
+  });
+
+  it('reads the shorter reservation wordings', () => {
+    const reserved = (sentence: string) =>
+      read(motion(1, '• Avslår motionen.', `Reservation \n${sentence} \nSammanfattning \nText.`))
+        .items[0]!.reservations;
+    expect(
+      reserved(
+        'Samtliga tjänstgörande ledamöter för Sverigedemokraterna reserverar sig mot beslutet till förmån för motionen.',
+      ),
+    ).toEqual(['SD']);
+    expect(reserved('Sverigedemokraterna reserverar sig till förmån för eget yrkande.')).toEqual([
+      'SD',
+    ]);
+    expect(
+      reserved('Vänsterpartiet reserverar sig mot beslutet till förmån för eget yrkande.'),
+    ).toEqual(['V']);
+  });
 });

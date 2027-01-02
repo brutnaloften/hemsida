@@ -89,6 +89,29 @@ function withoutDecisionLead(
   });
 }
 
+/** What follows a reference on a line of its own, and never a paragraph heading. */
+const AFTER_REFERENCE = /^(?:•|Beslutet skickas till$|Beslutsunderlag$|§ ?\d+$)/u;
+
+/**
+ * The lines with a wrapped reference ("… presidium 2025-09-30" / "§ 117", in a list of documents)
+ * joined to the line it came from, so that it is not read as a paragraph heading. A heading is
+ * followed by its title.
+ */
+function joinReferences(lines: readonly string[]): string[] {
+  const out = [...lines];
+  const filled = out.flatMap((line, i) => (squash(line) ? [i] : []));
+  // From the end, so that a run of references is joined whole.
+  for (let at = filled.length - 2; at > 0; at--) {
+    const i = filled[at]!;
+    if (!/^§ ?\d+$/u.test(squash(out[i]!))) continue;
+    if (!AFTER_REFERENCE.test(squash(out[filled[at + 1]!]!))) continue;
+    if (!/\d{4}-\d\d-\d\d$/u.test(squash(out[filled[at - 1]!]!))) continue;
+    out[filled[at - 1]!] += ` ${squash(out[i]!)}`;
+    out[i] = '';
+  }
+  return out;
+}
+
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
   const { pageFurniture } = profile;
   const pages = text.pages.map((page) =>
@@ -96,7 +119,8 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   );
   // Where the profile names every header line, nothing else is dropped for being repeated.
   const keep = profile.furnitureOnly ? /(?:)/u : profile.diarienummer;
-  const lines = documentLines(pages, keep);
+  const own = documentLines(pages, keep);
+  const lines = profile.wrappedReferences ? joinReferences(own) : own;
   const {
     items: found,
     missing,

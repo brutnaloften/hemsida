@@ -653,6 +653,8 @@ export interface PlaceShapes {
    * for: groups `n` and `yes`, then `n` and `no`.
    */
   figurePair?: readonly [RegExp, RegExp];
+  /** The abstentions after a figure pair, in a sentence of their own: group `n`, "En" for one. */
+  pairAbstained?: RegExp;
   /** What a yes and what a no stand for, each a sentence of its own, right before the figures. */
   wordingYes?: readonly RegExp[];
   wordingNo?: readonly RegExp[];
@@ -906,9 +908,13 @@ export const RJL_HANDLING: readonly RegExp[] = [
 
 export const RJL_RESERVATIONS: readonly RegExp[] = [
   whole(
-    String.raw`Samtliga (?:tjänstgörande ledamöter och ersättare|ledamöter och tjänstgörande ersättare) för (?<all>${RJL_PARTIES}) reserverar sig (?:mot beslutet )?till förmån för (?:eget yrkande|motionen|egna budgetförslag)`,
+    String.raw`(?:Samtliga (?:tjänstgörande ledamöter(?: och ersättare)?|ledamöter och tjänstgörande ersättare) för )?(?<all>${RJL_PARTIES}) reserverar sig (?:mot beslutet )?till förmån för (?:eget yrkande|motionen|egna budgetförslag)`,
   ),
 ];
+
+/** "En ledamot", "Tre ledamöter", "1 ledamot". */
+const RJL_MEMBERS = String.raw`(?:\d+|En|Två|Tre|Fyra|Fem|Sex|Sju|Åtta|Nio|Tio) ledam(?:ot|öter)`;
+const RJL_ABSTAINED = String.raw`(?<abstained>\d+|En) ledam(?:ot|öter) avstår från att rösta`;
 
 export const JONKOPING_SHAPES: PlaceShapes = {
   ...NO_PLACE_SHAPES,
@@ -921,6 +927,13 @@ export const JONKOPING_SHAPES: PlaceShapes = {
   standalone: RJL_STANDALONE,
   figurePair: [
     /^JA - för (?<yes>(?:(?! röstar ).)+) röstar (?<n>\d+) ledamöter\.?$/u,
-    /^NEJ - för (?<no>(?:(?! röstar ).)+) röstar (?<n>\d+) ledamöter\.?$/u,
+    // "1 ledamot …" after it is not split off as a sentence of its own.
+    new RegExp(
+      String.raw`^NEJ - för (?<no>(?:(?! röstar ).)+) röstar (?<n>\d+) ledamöter(?:\. ${RJL_ABSTAINED})?(?:\. 1 ledamot är frånvarande)?\.?$`,
+      'u',
+    ),
   ],
+  pairAbstained: whole(RJL_ABSTAINED),
+  // The absent are counted in no list, so their number is not stored.
+  besideVote: [whole(`${RJL_MEMBERS} (?:avstår från att rösta|är frånvarande)`)],
 };

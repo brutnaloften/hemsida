@@ -273,7 +273,8 @@ export function sheetLists(lines: readonly string[]): VoteList[] {
 }
 
 const NUMBERED_HEADING = /^\s*Voteringslista (\d+), [Bb]ilaga \d+\s*$/u;
-const NUMBERED_FIGURE = /^\s*(?:\d{1,2}:\d\d\s+)?(Ja|Nej|Avstår|Frånvarande) - (\d+)\s*$/u;
+const NUMBERED_FIGURE =
+  /^\s*(?:\d{1,2}:\d\d\s+)?(Ja|Nej|Avstår|Frånvarande)(?:\s*-\s*|\s+)(\d+)\s*$/u;
 
 /**
  * Lists headed "Voteringslista 2, bilaga 3" (the heading repeated on later pages): "Ja - 67" figures,
@@ -371,7 +372,10 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
       if (!yes || !no) return;
       const meaning = { yes: safeMeaning(yes.yes!, profile), no: safeMeaning(no.no!, profile) };
       // Each vote has its own wording, so it counts as tied like a numbered one.
-      votes.push({ totals: [Number(yes.n), Number(no.n), null, null], meaning, numbered: true });
+      const abstained =
+        no.abstained ?? place.pairAbstained?.exec(said[i + 2] ?? '')?.groups?.abstained;
+      const abstain = abstained === undefined ? null : abstained === 'En' ? 1 : Number(abstained);
+      votes.push({ totals: [Number(yes.n), Number(no.n), abstain, null], meaning, numbered: true });
     });
   }
   // With several votes every one needs its own wording, and none may be left over.
@@ -433,6 +437,7 @@ export function itemStatements(
         NUMBERED_NO,
         ...BEFORE_FIGURES,
         ...(place.figurePair ?? []),
+        ...(place.pairAbstained ? [place.pairAbstained] : []),
         ABSTAINED,
         ABSTAINED_ABSENT,
       ],

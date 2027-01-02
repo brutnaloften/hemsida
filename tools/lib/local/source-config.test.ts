@@ -25,11 +25,10 @@ describe('tools/local-sources', () => {
       'kommun/orebro',
       'kommun/stockholm',
       'kommun/uppsala',
-      'region/jonkopings-lan',
       'region/stockholm',
       'region/vastmanland',
     ]);
-    expect(skipped).toHaveLength(19);
+    expect(skipped).toHaveLength(20);
     expect(skipped).toContainEqual({ place: 'region/halland', reason: 'not hand-checked' });
   });
 
