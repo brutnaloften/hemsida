@@ -9,12 +9,27 @@
  * - `columns`: a table where the column of an X is the vote (needs the layout text);
  * - `grouped`: a heading per answer ("Röstat JA") followed by the names.
  */
+import { OREBRO_SHAPES, type PlaceShapes } from './shapes.ts';
+
 export type VoteListFormat = 'named' | 'columns' | 'grouped';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
   diarienummer: RegExp;
   voteLists: readonly VoteListFormat[];
+  /** The place's own headings inside an item, to the ones in `SECTION_HEADINGS` (text.ts). */
+  headings: Readonly<Record<string, string>>;
+  /**
+   * The line that leads into a decision ("Kommunfullmäktige beslutar:"): it is dropped, and so are
+   * the dashes that mark its points.
+   */
+  decisionLead?: RegExp;
+  /** Sentence shapes of this place alone (shapes.ts). */
+  shapes?: PlaceShapes;
+  /** Paragraphs adjusted apart are printed on their own, with numbers that are not consecutive. */
+  paragraphGaps?: boolean;
+  /** Each item prints its reservations under "Reservation", the last one too. */
+  reservationSection?: boolean;
   /** Local parties and other spellings, as the minutes write them, to party codes. */
   parties: Readonly<Record<string, string>>;
   /**
@@ -39,6 +54,7 @@ export interface MinutesProfile {
 const DEFAULT: MinutesProfile = {
   diarienummer: /\b[A-ZÅÄÖ]{1,6}[- ]?\d{4}[-/]\d{1,5}\b/,
   voteLists: ['named'],
+  headings: {},
   parties: {},
   titleWords: [],
   titleNames: [],
@@ -101,6 +117,33 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
     ],
     titleUntilBreak: true,
     moversLast: true,
+  },
+  'kommun/orebro': {
+    diarienummer: /\bKs \d{1,5}\/20\d\d\b/,
+    voteLists: [],
+    headings: {
+      Ärendebeskrivning: 'Ärendet',
+      Yrkande: 'Yrkanden',
+      Proposition: 'Propositionsordning',
+    },
+    decisionLead: /^\s*Kommunfullmäktige beslutar:\s*$/u,
+    shapes: OREBRO_SHAPES,
+    parties: { ÖrP: 'ÖrP' },
+    titleUntilBreak: true,
+    paragraphGaps: true,
+    reservationSection: true,
+    titleWords: ['Örebro', 'Örebros'],
+    titleNames: [
+      ...['AI', 'Aktieöverlåtelse', 'Drottninggatan', 'FINSAM', 'Fullmäktiges', 'Kommunstyrelse'],
+      ...['Kumbro', 'Lekeberg', 'Meetings', 'Ordning', 'QR', 'Resecentrum', 'Reviderade'],
+      ...['Revisionskollegiet', 'Riktlinjer', 'Sammanträdestider', 'Skattesats', 'Stadsrevisionen'],
+      ...['Södercity', 'Upprättande', 'Välkomsthälsning', 'Årsredovisning', 'Ölmbrotorp'],
+      ...['Örebroporten', 'Övergripande', 'ÖSB'],
+      'Närkes Kil',
+      'Kilsmo',
+      'Ej',
+      'Enkel',
+    ],
   },
   'region/halland': {
     diarienummer: /\bRS\d{6}\b/,

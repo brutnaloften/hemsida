@@ -500,3 +500,167 @@ export const MEMBERS_RESERVE = whole(`${AGAINST}${IN_FAVOUR}`);
 export const MEMBERS_RESERVE_WITH_TEXT = whole(
   `${AGAINST}(?:${IN_FAVOUR})? med följande motivering:.*`,
 );
+
+// ---- Örebro: "Kommunfullmäktige beslutar:" and dashed points; the chair by name
+
+const ORDINAL = '(?:första|andra|tredje|fjärde|femte|sjätte)';
+
+/**
+ * Words that may stand for a second decision, passives and infinitives included: a sentence with one
+ * in its free text is not read.
+ */
+const SECOND = String.raw`\p{L}*(?:avsl(?:å|ag|og)|bifall|biföll|återremi|bordl[aä])\p{L}*|(?<!\p{L})(?:inte|men|dock|medan|däremot|samtidigt|motion\p{L}*)(?!\p{L})`;
+/** For free text that names what is asked for: also words that point at another part of the matter. */
+const ANOTHER_PART = String.raw`${SECOND}|(?<!\p{L})(?:i övrigt|övriga|anses|besvar\p{L}*|remitte\p{L}*|yrkande\p{L}*|förslag\p{L}*|ärende\p{L}*|(?:och|samt),? att|(?:${ALSO_DECIDES}))(?!\p{L})`;
+/** Any free text of `words` that has none of them. */
+const without = (words: string) => String.raw`(?:(?!${words}).)+`;
+
+export const OREBRO_OUTCOMES: readonly [LocalOutcome, RegExp][] = [
+  ['tabled', whole('(?:Bordlägga ärendet|Ärendet bordläggs)')],
+  ['referred', whole('Motionerna remitteras till Kommunstyrelsen')],
+  [
+    'referred',
+    whole(
+      // "och" alone may join a second point; "samt" also joins two things to look into.
+      String.raw`Motionen återremitteras för att utreda ${without(String.raw`${ANOTHER_PART}|(?<!\p{L})och(?!\p{L})`)}`,
+    ),
+  ],
+  // A question taken off the agenda after it was asked and answered in the debate.
+  ['other', whole('Frångå ärendet,? som därmed är färdigbehandlat')],
+];
+
+/** One point of a decision on a motion, numbered in words. Only for a motion answer. */
+export const OREBRO_MOTION_POINTS: readonly [LocalOutcome, RegExp][] = [
+  ['rejected', whole(`Motionens ${ORDINAL} förslag avslås`)],
+  [
+    'answered',
+    whole(`Motionens ${ORDINAL} förslag (?:anses besvarat|är besvarad|är tillgodosett)`),
+  ],
+  ['approved', whole(`Motionens ${ORDINAL} förslag bifalls`)],
+  ['answered', whole('Motionen är tillgodosedd')],
+  ['answered', whole(String.raw`Yrkandet om att ${without(ANOTHER_PART)} anses besvarat`)],
+  ['rejected', whole(String.raw`Yrkandet om att ${without(ANOTHER_PART)} avslås`)],
+];
+
+export const OREBRO_APPROVALS: readonly RegExp[] = [
+  whole(String.raw`Anta (?<object>${THING})`),
+  whole(String.raw`Till Länsstyrelsen inlämna (?<object>ansökan om ${THING})`),
+  whole(String.raw`(?<object>${THING}) fastställs till \d+,\d+ per skattekrona`),
+  whole(String.raw`(?<object>${THING}) beviljas ansvarsfrihet för verksamhet år \d{4}`),
+  whole(String.raw`(?<object>${THING}) får i uppdrag att ${without(SECOND)}`),
+  whole(
+    String.raw`Det godkänns att (?<object>${THING}) avvecklas genom likvidation eller försäljning`,
+  ),
+  whole(
+    String.raw`(?<object>${THING}) beslutas i enlighet med förslaget(?: vilket innebär att ${without(SECOND)})?`,
+  ),
+  whole(String.raw`Kommunalt partistöd för år \d{4} utbetalas till (?<object>.+?)`),
+  whole(
+    String.raw`Redovisning av kommunalt partistöd för år \d{4} ska ske i enlighet med (?<object>.+?)`,
+  ),
+  whole(String.raw`(?<object>Redovisning av ${THING}) läggs till handlingarna`),
+  whole(
+    String.raw`(?<object>Ordinarie sammanträden med Kommunfullmäktige) ska under år \d{4} hållas klockan .+`,
+  ),
+];
+
+const CHAIR = `(?:Ordföranden?|Ålderspresident(?:en)?)(?: ${NAME})?`;
+
+export const OREBRO_FOR_THE_PROPOSAL: readonly RegExp[] = [
+  whole(
+    String.raw`Först ställer ordföranden (?:(?! finner ).)+ och finner att Kommunfullmäktige beslutar enligt Kommunstyrelsens förslag`,
+  ),
+  whole(
+    `${CHAIR} (?:ställer(?: därefter)? (?:förslagen|dessa) mot varandra och )?finner att Kommunfullmäktige beslutar enligt Kommunstyrelsens förslag`,
+  ),
+  whole(
+    `${CHAIR} finner att det (?:endast )?finns ett förslag till beslut, det vill säga(?: bifall till)? Kommunstyrelsens förslag(?: från ${NAME}(?: med flera| m\\.fl\\.)?)?,? och att Kommunfullmäktige beslutar enligt detta`,
+  ),
+];
+
+export const OREBRO_HANDLING: readonly RegExp[] = [
+  // The list of what was proposed; no finding may be joined to it.
+  whole(
+    `${CHAIR} finner att det finns (?:två|tre|fyra|fem|sex|sju) förslag till beslut, det vill säga (?:(?! (?:finner|beslutar) ).)+`,
+  ),
+  whole(
+    String.raw`Ordföranden? föreslår en propositionsordning där (?:de (?:två|tre) )?förslagen ställs mot varandra`,
+  ),
+  whole(
+    '(?:Propositionsordningen godkänns av Kommunfullmäktige|Kommunfullmäktige godkänner propositionsordningen)',
+  ),
+  whole(
+    String.raw`Ordföranden? föreslår en propositionsordning där först (?:(?! (?:finner|beslutar) ).)+`,
+  ),
+  // A side question, not the matter: a special statement, or an addition that fell.
+  whole(
+    String.raw`(?:Slutligen|Därefter) ställer ordföranden? (?:proposition på )?(?:(?! finner ).)+ särskilt yttrande (?:(?! finner ).)+ och finner att Kommunfullmäktige (?:godkänner detta|beslutar enligt detta)`,
+  ),
+  whole(
+    String.raw`(?:Slutligen|Därefter) ställer ordföranden? (?:proposition på )?(?:(?! finner ).)+ och finner att Kommunfullmäktige avslår tilläggsyrkandet`,
+  ),
+];
+
+/** A member with a party mark, "(ÖrP)" included. */
+const MEMBER = String.raw`\p{Lu}[\p{L}'’\-]*(?: (?:(?:af|von|van|de) )*\p{Lu}[\p{L}'’\-]*){1,4}(?: \((?:\p{Lu}{1,3}|Ör[Pp]|[-–])\))?`;
+
+/** What the reservation is in favour of says no more about who reserved. */
+export const OREBRO_RESERVATIONS: readonly RegExp[] = [
+  whole(
+    String.raw`(?<who>${MEMBER}(?:(?:, | och )${MEMBER})*) reserverar sig(?: skriftligt)? mot (?:beslutet(?: avseende motionens ${ORDINAL}(?: och ${ORDINAL})? att-sats)?|kommunfullmäktiges beslut om att avslå ${MEMBER}s? yrkande om (?:(?!reserver).)+)(?: till förmån för (?:(?!reserver|avstå|deltar|instäm|anslut|biträd|likaså|(?<!\p{L})(?:inte|även|också)(?!\p{L})).)+)?`,
+  ),
+];
+
+const MEMBER_LIST = `${MEMBER}(?:(?:, | och )${MEMBER})*`;
+
+/** Sentences of a decision that say nothing about its outcome. */
+export const OREBRO_NEUTRAL: readonly RegExp[] = [
+  whole(String.raw`Programmet gäller från den ${DATE}`),
+  whole('Ordningen gäller för respektive organs mandatperiod'),
+  whole(
+    String.raw`${MEMBER_LIST} (?:deltar inte i (?:beslutet|beslutspunkt \d+)(?: i sin helhet)?|avstår från att delta i beslutet)`,
+  ),
+  whole(String.raw`${MEMBER} får lämna ett särskilt yttrande till protokollet`),
+  whole(String.raw`Utredningen ska särskilt beakta ${without(SECOND)}`),
+  whole(String.raw`Tid för eventuella extra sammanträden reserveras till .+`),
+];
+
+/** The chair's account of a withdrawn motion, under "Kommunfullmäktiges behandling". */
+export const OREBRO_WITHDRAWN: readonly RegExp[] = [
+  whole('Motionen har dragits tillbaka'),
+  whole(String.raw`${CHAIR} meddelar att (?:${PARTY})s har dragit tillbaka motionen`),
+];
+
+/** Shapes of one place's minutes: they are tried only where its profile names them. */
+export interface PlaceShapes {
+  outcomes: readonly [LocalOutcome, RegExp][];
+  motionPoints: readonly [LocalOutcome, RegExp][];
+  approvals: readonly RegExp[];
+  forTheProposal: readonly RegExp[];
+  handling: readonly RegExp[];
+  reservations: readonly RegExp[];
+  neutral: readonly RegExp[];
+  withdrawn: readonly RegExp[];
+}
+
+export const NO_PLACE_SHAPES: PlaceShapes = {
+  outcomes: [],
+  motionPoints: [],
+  approvals: [],
+  forTheProposal: [],
+  handling: [],
+  reservations: [],
+  neutral: [],
+  withdrawn: [],
+};
+
+export const OREBRO_SHAPES: PlaceShapes = {
+  outcomes: OREBRO_OUTCOMES,
+  motionPoints: OREBRO_MOTION_POINTS,
+  approvals: OREBRO_APPROVALS,
+  forTheProposal: OREBRO_FOR_THE_PROPOSAL,
+  handling: OREBRO_HANDLING,
+  reservations: OREBRO_RESERVATIONS,
+  neutral: OREBRO_NEUTRAL,
+  withdrawn: OREBRO_WITHDRAWN,
+};

@@ -492,3 +492,41 @@ it('writes a changed reading that is as full as the stored one', async () => {
   expect(result.written).toHaveLength(1);
   expect(stored('2026-11-25').items[0].outcome).toBe('rejected');
 });
+
+describe('a list that links the minutes itself', () => {
+  const LIST = `${HOST}/kf.html`;
+  const listed: SourceConfig = { ...config, adapter: 'sitevision', start: [LIST] };
+  const name = '2026-11-25 Kommunfullmäktige.pdf';
+  const path = `/download/18.0123456789abcdef/1793354007065/${encodeURIComponent(name)}`;
+
+  it('stores the meeting under the list and its date, and fetches no meeting page', async () => {
+    const files = [{ name, url: `${HOST}${path}` }];
+    site = {
+      '/kf.html': `<script>AppRegistry.registerInitialState('12.1',${JSON.stringify({ files })});</script>`,
+      [path]: pdf('§ 1 approved'),
+    };
+    const cache = mkdtempSync(join(root, 'cache-'));
+    const result = await run({}, cache, listed);
+    expect(result.failures).toEqual([]);
+    expect(result.warnings).toEqual([]);
+    expect(asked).toEqual(['/kf.html', path]);
+    expect(stored('2026-11-25').url).toBe(`${LIST}#2026-11-25`);
+    expect((await run({}, cache, listed)).unchanged).toBe(1);
+  });
+
+  it('reports a file of the council that it does not understand, by its date alone', async () => {
+    const files = [
+      { name, url: `${HOST}${path}` },
+      { name: '2026-11-25 Kommunfullmäktige extra.pdf', url: `${HOST}${path}x` },
+    ];
+    site = {
+      '/kf.html': `<script>AppRegistry.registerInitialState('12.1',${JSON.stringify({ files })});</script>`,
+      [path]: pdf('§ 1 approved'),
+    };
+    const result = await run({}, mkdtempSync(join(root, 'cache-')), listed);
+    expect(result.warnings).toEqual([
+      { meeting: LIST, date: '2026-11-25', code: 'file_not_understood' },
+    ]);
+    expect(result.written).toHaveLength(1);
+  });
+});
