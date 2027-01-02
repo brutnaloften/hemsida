@@ -12,7 +12,7 @@ import {
   type LocalVote,
 } from '../schema/local-meeting';
 import type { Place, PlaceLevel, PlaceTerm } from '../schema/place';
-import { joinNames, longDate } from './decision-text';
+import { countWord, joinNames, longDate } from './decision-text';
 
 /** How many decisions and motions the overview lists. */
 export const OVERVIEW_ROWS = 5;
@@ -163,13 +163,16 @@ export interface VoteView {
   notes: string[];
 }
 
-function voteView(vote: LocalVote): VoteView {
+const hasWording = (vote: LocalVote) => Boolean(vote.meaning.yes || vote.meaning.no);
+
+/** `unreadAbove`: the row says once for all its votes that we could not read them. */
+function voteView(vote: LocalVote, unreadAbove: boolean): VoteView {
   const notes: string[] = [];
   if (vote.meaning.yes) notes.push(`Ja: ${vote.meaning.yes}`);
   if (vote.meaning.no) notes.push(`Nej: ${vote.meaning.no}`);
   // A vote can be on a part or an amendment only, so one without wording must not pass for a vote
   // on the decision it is listed under.
-  if (!vote.meaning.yes && !vote.meaning.no) {
+  if (!hasWording(vote) && !unreadAbove) {
     notes.push('Vi har inte kunnat läsa vad omröstningen gällde.');
   }
   // Without this an unknown figure would look like 0. An unknown figure or party split may be in
@@ -267,11 +270,14 @@ export interface DecisionView {
   tone: ResultTone;
   /** "Utan omröstning", or that a vote's figures could not be read. */
   method: string | undefined;
+  /** Said above the votes, when there are several and none of them has wording. */
+  votesNote: string | undefined;
   votes: VoteView[];
   reservations: string[];
 }
 
 export function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionView {
+  const allUnread = item.votes.length > 1 && !item.votes.some(hasWording);
   return {
     paragraph: item.paragraph,
     path: itemPath(meeting, item.paragraph),
@@ -285,7 +291,10 @@ export function decisionView(meeting: LocalMeeting, item: LocalItem): DecisionVi
         : item.method === 'vote' && item.votes.length === 0
           ? 'Fullmäktige röstar, men vi har inte kunnat läsa röstsiffrorna.'
           : undefined,
-    votes: item.votes.map(voteView),
+    votesNote: allUnread
+      ? `Vi har inte kunnat läsa vad de ${countWord(item.votes.length)} omröstningarna gällde.`
+      : undefined,
+    votes: item.votes.map((vote) => voteView(vote, allUnread)),
     reservations: item.reservations,
   };
 }

@@ -47,6 +47,9 @@ const { decision, parties, governing, anchor = false } = Astro.props;
     {
       decision.votes.length > 0 && (
         <div class="grid min-w-0 gap-6">
+          {decision.votesNote && (
+            <p class="max-w-[60ch] text-sm text-muted-foreground">{decision.votesNote}</p>
+          )}
           {decision.votes.map((vote) => (
             <LocalVote vote={vote} parties={parties} governing={governing} />
           ))}
