@@ -9,6 +9,8 @@
  * - `columns`: a table where the column of an X is the vote (needs the layout text);
  * - `grouped`: a heading per answer ("Röstat JA") followed by the names.
  */
+import { OREBRO_SHAPES, type PlaceShapes } from './shapes.ts';
+
 export type VoteListFormat = 'named' | 'columns' | 'grouped';
 
 export interface MinutesProfile {
@@ -22,6 +24,8 @@ export interface MinutesProfile {
    * the dashes that mark its points.
    */
   decisionLead?: RegExp;
+  /** Sentence shapes of this place alone (shapes.ts). */
+  shapes?: PlaceShapes;
   /** Paragraphs adjusted apart are printed on their own, with numbers that are not consecutive. */
   paragraphGaps?: boolean;
   /** Each item prints its reservations under "Reservation", the last one too. */
@@ -123,6 +127,7 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       Proposition: 'Propositionsordning',
     },
     decisionLead: /^\s*Kommunfullmäktige beslutar:\s*$/u,
+    shapes: OREBRO_SHAPES,
     parties: { ÖrP: 'ÖrP' },
     titleUntilBreak: true,
     paragraphGaps: true,

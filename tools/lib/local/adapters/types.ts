@@ -27,6 +27,8 @@ export interface DocumentRef {
 
 export interface Adapter {
   listMeetings(html: string, listUrl: string): MeetingRef[];
+  /** Dates of files on the list that look like minutes and are not understood. */
+  unread?(html: string, listUrl: string): string[];
   /** The minutes of the meeting; empty while there are none. */
   minutes(html: string, meetingUrl: string): DocumentRef[];
 }

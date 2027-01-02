@@ -51,6 +51,68 @@ describe('Örebro', () => {
     );
   });
 
+  // A sentence that would be read as one outcome must not hide, or turn around, another.
+  it.each([
+    'Yrkandet om att avslå motionen avslås.',
+    'Yrkandet om att avslå motionen anses besvarat.',
+    'Yrkandet om att återremittera ärendet med krav på mer underlag avslås.',
+    'Yrkandet om att bordlägga ärendet avslås.',
+    'Yrkandet om att bygga en park anses besvarat och att i övrigt avslå avslås.',
+    'Motionen återremitteras för att utreda parker och motionens andra förslag avslås.',
+    'Motionen återremitteras för att utreda parker och att avslå motionen i övrigt.',
+    'Motionen återremitteras för att utreda parker, medan första förslaget bifalls.',
+    'Motionen återremitteras för att utreda parker, samt att resten anses besvarad.',
+    'Motionen återremitteras för att utreda parker och bänkarna tas bort.',
+  ])('does not read "%s"', (sentence) => {
+    expect(motion([`- ${sentence}`]).outcome).toBe('not_stated');
+  });
+
+  it('still reads a point and a referral that say one thing', () => {
+    const yrkande = '- Yrkandet om att se över bänkar för att behålla dem avslås.';
+    expect(motion([yrkande]).outcome).toBe('rejected');
+    const referral =
+      '- Motionen återremitteras för att utreda hur bänkar sköts, med länet samt andra kommuner som förebild.';
+    expect(
+      motion([referral, 'Utredningen ska särskilt beakta kostnader och säkerhet.']).outcome,
+    ).toBe('referred');
+  });
+
+  it('keeps its shapes to itself', () => {
+    const other = parseMinutes(
+      { pages: ['§ 1 Svar på motion om fler bänkar\nBeslut\nÄrendet bordläggs.'] },
+      minutesProfile('kommun/annanstans'),
+    );
+    expect(other.items[0]!.outcome).toBe('not_stated');
+  });
+
+  it.each([
+    'Först ställer ordföranden förslagen mot varandra och finner att Kommunfullmäktige beslutar enligt Kommunstyrelsens förslag.',
+    'Därefter ställer ordföranden proposition på Testssons (C) yrkande om att få lämna ett särskilt yttrande till protokollet och finner att Kommunfullmäktige godkänner detta.',
+  ])('counts no vote after "%s"', (sentence) => {
+    const first = FOUND;
+    const item = decided('Skattesats', ['- Ärendet bordläggs.'], 'Proposition', first, sentence);
+    expect(item.method).toBe('no_vote');
+  });
+
+  it('does not take a referral that won for a side question', () => {
+    const won =
+      'Därefter ställer ordföranden proposition på återremissyrkandet och finner att Kommunfullmäktige beslutar enligt detta.';
+    const item = decided('Skattesats', ['- Ärendet bordläggs.'], 'Proposition', FOUND, won);
+    expect(item.method).toBe('not_stated');
+  });
+
+  it.each(['och Mall Mallsson (S) instämmer', 'och det gör även Mall Mallsson (S)'])(
+    'gives no parties where someone joins a reservation: "%s"',
+    (tail) => {
+      const item = motion(
+        ['- Motionen avslås.'],
+        'Reservation',
+        `Testa Testsson (C) reserverar sig mot beslutet till förmån för eget yrkande ${tail}.`,
+      );
+      expect(item.reservations).toEqual([]);
+    },
+  );
+
   it('reads a withdrawal the chair reports, and only as the one thing reported', () => {
     const withdrawn = (...said: string[]) =>
       parse(
@@ -110,6 +172,53 @@ describe('Örebro', () => {
       ['10', 'tabled', ['C']],
       ['40', 'tabled', ['C']],
     ]);
+  });
+
+  const heading = (n: number) => `§ ${n} Val ${n}`;
+  const council = (n: number) => [
+    heading(n),
+    'Beslut',
+    'Kommunfullmäktige beslutar:',
+    '- Ärendet bordläggs.',
+  ];
+  const extract = (n: number) => [heading(n), 'Beslut', 'Motionen bifalls.'];
+  const read = (...lines: string[]) => {
+    const { items, warnings } = parse(...lines);
+    return {
+      items: items.map((i) => [i.paragraph, i.outcome]),
+      missing: warnings.filter((w) => w.code === 'missing_paragraph').map((w) => w.paragraph),
+    };
+  };
+  const tabled = (...numbers: number[]) => numbers.map((n) => [String(n), 'tabled']);
+
+  it('takes paragraphs on both sides of the longest run', () => {
+    expect(read(...[5, 20, 21, 22].flatMap(council))).toEqual({
+      items: tabled(5, 20, 21, 22),
+      missing: [],
+    });
+    expect(read(...[20, 30, 31].flatMap(council)).items).toEqual(tabled(20, 30, 31));
+    expect(read(...[296, 332, 333, 334].flatMap(council)).items).toEqual(
+      tabled(296, 332, 333, 334),
+    );
+  });
+
+  it('reports a heading with sections that it does not take, and ends the item before it', () => {
+    for (const lines of [
+      [...council(20), ...council(21), ...extract(300)],
+      [...extract(5), ...council(20), ...council(21)],
+    ]) {
+      const result = read(...lines);
+      expect(result.items).toEqual(tabled(20, 21));
+      expect(result.missing).toHaveLength(1);
+    }
+  });
+
+  it('takes no item from an appendix, however long its run of numbers', () => {
+    const appended = [300, 301, 302, 303].flatMap(council);
+    expect(read(...council(20), ...council(21), 'BILAGA 1', ...appended)).toEqual({
+      items: tabled(20, 21),
+      missing: ['300', '301', '302', '303'],
+    });
   });
 
   it('counts a question to a member as an interpellation', () => {

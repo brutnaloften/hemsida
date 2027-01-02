@@ -106,7 +106,13 @@ interface Heading {
   start: number;
   /** A section of the item follows before the next paragraph heading. */
   substance: boolean;
+  /** The line that leads into a decision follows before the next paragraph heading. */
+  led: boolean;
 }
+
+/** A line that only says that an appendix begins; a list of appendices names what each one is. */
+const APPENDIX_ALONE =
+  /^\s*(Bilaga|BILAGA|Voteringsbilaga|Voteringslista|Närvarolista)(\s+\d{1,3})?\s*$/u;
 
 /** From one occurrence of the first number, each next item's heading in document order. */
 function chainFrom(found: readonly Heading[], keys: readonly string[], first: Heading): Heading[] {
@@ -129,15 +135,22 @@ function chainFrom(found: readonly Heading[], keys: readonly string[], first: He
  * the longest such run. A table of contents and appendices repeat numbers: the items are the chain
  * with the most headings that are followed by sections, and the last one ends where an appendix or
  * a repeated number begins.
+ *
+ * With `gaps`, a number outside the run is an item only where its heading has a title, the decision's
+ * lead-in follows and no appendix has begun: an appended extract of another body has numbers of its
+ * own. A heading with sections that is left out is reported in `missing`, and no item runs into it.
  */
 export function splitItems(
   lines: readonly string[],
   {
     gaps = false,
+    decisionLead,
     reservationSection = false,
   }: {
     /** Take numbers outside the run too: minutes of paragraphs adjusted apart skip numbers. */
     gaps?: boolean;
+    /** The line that a decision begins with; without it no number outside the run is taken. */
+    decisionLead?: RegExp;
     /** "Reservation" heads a section of every item here, so it begins no appendix. */
     reservationSection?: boolean;
   } = {},
@@ -158,13 +171,22 @@ export function splitItems(
       head: match[3] ?? '',
       start,
       substance: false,
+      led: false,
     });
   });
   found.forEach((f, i) => {
     const end = found[i + 1]?.start ?? lines.length;
-    f.substance = lines.slice(f.start + 1, end).some((l) => SUBSTANCE.includes(squash(l)));
+    const own = lines.slice(f.start + 1, end);
+    f.substance = own.some((l) => SUBSTANCE.includes(squash(l)));
+    f.led = decisionLead !== undefined && own.some((l) => decisionLead.test(l));
   });
-  const numbers = [...new Set(found.map((f) => f.n))].sort((a, b) => a - b);
+  // No item comes after the appendices, so nothing there counts towards the run either.
+  const first = gaps ? found.find((f) => f.led) : undefined;
+  const appended = first
+    ? lines.findIndex((l, at) => at > first.start && APPENDIX_ALONE.test(l))
+    : -1;
+  const before = appended < 0 ? found : found.filter((f) => f.start < appended);
+  const numbers = [...new Set(before.map((f) => f.n))].sort((a, b) => a - b);
   let best: number[] = [];
   let run: number[] = [];
   for (const n of numbers) {
@@ -174,20 +196,23 @@ export function splitItems(
   }
   const apart = gaps
     ? numbers.filter(
-        (n) => n > (best.at(-1) ?? 0) && found.some((f) => f.n === n && f.head && f.substance),
+        (n) => !best.includes(n) && before.some((f) => f.n === n && f.head && f.substance && f.led),
       )
     : [];
-  const keys = [...best, ...apart].flatMap((n) => [
-    ...new Set(found.filter((f) => f.n === n).map((f) => f.key)),
-  ]);
+  const keys = [...best, ...apart]
+    .sort((a, b) => a - b)
+    .flatMap((n) => [...new Set(before.filter((f) => f.n === n).map((f) => f.key))]);
   const score = (chain: Heading[]) => chain.filter((f) => f.substance).length * 1000 + chain.length;
   let chosen: Heading[] = [];
-  for (const first of found.filter((f) => f.key === keys[0])) {
-    const chain = chainFrom(found, keys, first);
+  for (const first of before.filter((f) => f.key === keys[0])) {
+    const chain = chainFrom(before, keys, first);
     // On a tie the later one: a table of contents comes first.
     if (score(chain) >= score(chosen)) chosen = chain;
   }
 
+  const leftOut = gaps
+    ? found.filter((f) => f.head && f.substance && !chosen.some((c) => c.n === f.n))
+    : [];
   let appendix = false;
   const items = chosen.map((c, i) => {
     let end = chosen[i + 1]?.start ?? lines.length;
@@ -205,11 +230,16 @@ export function splitItems(
         end = stop;
       }
     }
+    // A heading that was left out ends the item before it.
+    end = Math.min(end, leftOut.find((f) => f.start > c.start)?.start ?? end);
     return { paragraph: c.key, head: c.head, start: c.start, lines: lines.slice(c.start + 1, end) };
   });
   const missing: string[] = [];
   for (let n = best[0] ?? 0; n <= (best.at(-1) ?? -1); n++) {
     if (!chosen.some((c) => c.n === n)) missing.push(String(n));
+  }
+  for (const { n } of leftOut) {
+    if (!missing.includes(String(n))) missing.push(String(n));
   }
   return { items, missing, appendix };
 }

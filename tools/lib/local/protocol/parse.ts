@@ -78,18 +78,21 @@ function withoutDecisionLead(lines: readonly string[], lead: RegExp | undefined)
 
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
   const pages = text.pages.map((page) => renameHeadings(page, profile));
-  const lines = withoutDecisionLead(
-    documentLines(pages, profile.diarienummer),
-    profile.decisionLead,
-  );
+  const lines = documentLines(pages, profile.diarienummer);
   const {
-    items: blocks,
+    items: found,
     missing,
     appendix,
   } = splitItems(lines, {
     gaps: profile.paragraphGaps,
+    decisionLead: profile.decisionLead,
     reservationSection: profile.reservationSection,
   });
+  // After the split, which looks for the lead-in.
+  const blocks = found.map((b) => ({
+    ...b,
+    lines: withoutDecisionLead(b.lines, profile.decisionLead),
+  }));
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,
     code: 'missing_paragraph',
@@ -146,11 +149,12 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const { method, unread } = itemMethod(
       sections(withoutVoteLists(block.lines)),
       voted.votes.length,
+      profile.shapes,
     );
     if (unread || read.unread) warn('vote_figures_not_read');
     const reservations = itemReservations(parts, profile);
     if (reservations.unclear || reservations.missed) warn('reservation_unclear');
-    const outcome = itemOutcome(parts, kind, raw);
+    const outcome = itemOutcome(parts, kind, raw, profile.shapes);
     const decided = parts.some((p) => p.heading === 'Beslut' && p.text.trim());
     if (outcome === 'not_stated' && decided) warn('outcome_not_recognised');
     const named = raw ? safeTitle(raw, kind, names, profile) : undefined;

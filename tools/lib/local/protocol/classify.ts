@@ -24,20 +24,14 @@ import {
   NOT_A_RESERVATION,
   NOTED,
   ON_THE_MOTION,
-  OREBRO_APPROVALS,
-  OREBRO_FOR_THE_PROPOSAL,
-  OREBRO_HANDLING,
-  OREBRO_MOTION_POINTS,
-  OREBRO_NEUTRAL,
-  OREBRO_OUTCOMES,
-  OREBRO_RESERVATIONS,
-  OREBRO_WITHDRAWN,
+  NO_PLACE_SHAPES,
   OUTCOME_SHAPES,
   PROCEDURE,
   QUALIFIER,
   REJECTED_MOTION_OF,
   RESERVATIONS,
   WITHDRAWN_ACCOUNT,
+  type PlaceShapes,
 } from './shapes.ts';
 import { sentences, votingSections, type Section } from './text.ts';
 import type { LocalItemKind, LocalOutcome } from './types.ts';
@@ -178,13 +172,14 @@ function sentenceOutcome(
   sentence: string,
   kind: LocalItemKind | undefined,
   title: string,
+  place: PlaceShapes,
 ): LocalOutcome | 'none' | undefined {
-  if ([...NEUTRAL, ...OREBRO_NEUTRAL].some((shape) => shape.test(sentence))) return 'none';
+  if ([...NEUTRAL, ...place.neutral].some((shape) => shape.test(sentence))) return 'none';
   if (NOTING.some((shape) => shape.test(sentence)) && !MORE_THAN_NOTING.test(sentence)) {
     return 'other';
   }
   if (kind === 'motion_answer') {
-    const point = [...MOTION_POINTS, ...OREBRO_MOTION_POINTS].find(([, shape]) =>
+    const point = [...MOTION_POINTS, ...place.motionPoints].find(([, shape]) =>
       shape.test(sentence),
     );
     if (point) return point[0];
@@ -200,7 +195,7 @@ function sentenceOutcome(
     ...ON_THE_MOTION,
     ...OUTCOME_SHAPES,
     ...ATT_OUTCOMES,
-    ...OREBRO_OUTCOMES,
+    ...place.outcomes,
   ]) {
     const match = shape.exec(sentence);
     if (!match) continue;
@@ -239,10 +234,10 @@ const DELEGATION_END =
  * The whole of a yes is held to the same words as the object of an approval. An assignment to look
  * into something is neutral: a yes to it alone is not a yes to the matter.
  */
-function affirmed(sentence: string): 'yes' | 'neutral' | undefined {
-  if ([...NEUTRAL, ...BESIDE, ...OREBRO_NEUTRAL].some((shape) => shape.test(sentence)))
+function affirmed(sentence: string, place: PlaceShapes): 'yes' | 'neutral' | undefined {
+  if ([...NEUTRAL, ...BESIDE, ...place.neutral].some((shape) => shape.test(sentence)))
     return 'neutral';
-  for (const shape of [...APPROVALS, ...AFFIRMATIVE, ...ATT_APPROVALS, ...OREBRO_APPROVALS]) {
+  for (const shape of [...APPROVALS, ...AFFIRMATIVE, ...ATT_APPROVALS, ...place.approvals]) {
     const match = shape.exec(sentence);
     if (!match) continue;
     const object = match.groups?.object ?? '';
@@ -266,11 +261,12 @@ function followedProposal(
   title: string,
   decision: readonly string[],
   said: readonly string[],
+  place: PlaceShapes,
 ): boolean {
   if (kind !== 'decision') return false;
   if ([title, ...said].some((s) => PUBLIC_PROPOSAL.test(joined(s)))) return false;
   if (parts.some((p) => VOTE_WORDS.test(withoutAcclamation(p.text)))) return false;
-  const answers = said.map(affirmed);
+  const answers = said.map((s) => affirmed(s, place));
   if (answers.includes(undefined) || !answers.includes('yes')) return false;
   const handling = votingSections(parts)
     .filter((p) => p.heading !== 'Beslut')
@@ -278,13 +274,13 @@ function followedProposal(
   let found = false;
   for (const sentence of handling) {
     if (
-      [...FOR_THE_PROPOSAL, ...ATT_FOR_THE_PROPOSAL, ...OREBRO_FOR_THE_PROPOSAL].some((s) =>
+      [...FOR_THE_PROPOSAL, ...ATT_FOR_THE_PROPOSAL, ...place.forTheProposal].some((s) =>
         s.test(sentence),
       )
     )
       found = true;
     else if (
-      ![...HANDLING, ...ATT_HANDLING, ...OREBRO_HANDLING].some((shape) => shape.test(sentence))
+      ![...HANDLING, ...ATT_HANDLING, ...place.handling].some((shape) => shape.test(sentence))
     )
       return false;
   }
@@ -311,6 +307,7 @@ export function itemOutcome(
   parts: readonly Section[],
   kind?: LocalItemKind,
   title = '',
+  place: PlaceShapes = NO_PLACE_SHAPES,
 ): LocalOutcome {
   const decision = parts.filter((p) => p.heading === 'Beslut').map((p) => p.text);
   const body = parts.map((p) => p.text).join('\n');
@@ -322,13 +319,15 @@ export function itemOutcome(
     if (
       kind === 'motion_answer' &&
       account.length === 1 &&
-      OREBRO_WITHDRAWN.some((shape) => shape.test(account[0]!))
+      place.withdrawn.some((shape) => shape.test(account[0]!))
     ) {
       return 'withdrawn';
     }
     const own = /^\s*Kommunfullmäktige bordlägger(?!\p{L})[^]*/mu.exec(body)?.[0] ?? '';
     const first = sentences(own)[0];
-    return first && sentenceOutcome(first, kind, title) === 'tabled' ? 'tabled' : 'not_stated';
+    return first && sentenceOutcome(first, kind, title, place) === 'tabled'
+      ? 'tabled'
+      : 'not_stated';
   }
   const said = decision.flatMap(decisionSentences);
   if (said.length === 0) return 'not_stated';
@@ -341,9 +340,11 @@ export function itemOutcome(
   }
   const stated = new Set<LocalOutcome>();
   for (const sentence of said) {
-    const outcome = sentenceOutcome(sentence, kind, title);
+    const outcome = sentenceOutcome(sentence, kind, title, place);
     if (outcome === undefined) {
-      return followedProposal(parts, kind, title, decision, said) ? 'approved' : 'not_stated';
+      return followedProposal(parts, kind, title, decision, said, place)
+        ? 'approved'
+        : 'not_stated';
     }
     if (outcome !== 'none') stated.add(outcome);
   }
@@ -364,6 +365,7 @@ const VOTE_WORDS =
 export function itemMethod(
   parts: readonly Section[],
   figures: number,
+  place: PlaceShapes = NO_PLACE_SHAPES,
 ): { method: 'vote' | 'no_vote' | 'not_stated'; unread: boolean } {
   if (figures > 0) return { method: 'vote', unread: false };
   const council = votingSections(parts);
@@ -371,9 +373,9 @@ export function itemMethod(
     return { method: 'not_stated', unread: true };
   }
   const handling = council.filter((p) => p.heading !== 'Beslut').flatMap((p) => sentences(p.text));
-  const yes = [...ACCLAMATION, ...ATT_FOR_THE_PROPOSAL, ...OREBRO_FOR_THE_PROPOSAL];
+  const yes = [...ACCLAMATION, ...ATT_FOR_THE_PROPOSAL, ...place.forTheProposal];
   const known = (s: string) =>
-    [...yes, ...PROCEDURE, ...OREBRO_HANDLING].some((shape) => shape.test(s));
+    [...yes, ...PROCEDURE, ...place.handling].some((shape) => shape.test(s));
   const acclaimed = handling.every(known) && handling.some((s) => yes.some((r) => r.test(s)));
   return { method: acclaimed ? 'no_vote' : 'not_stated', unread: false };
 }
@@ -403,7 +405,7 @@ export function itemReservations(
       RESERVATION_WITH_TEXT.exec(sentence) ?? MEMBERS_RESERVE_WITH_TEXT.exec(sentence);
     const match =
       withText ??
-      [MEMBERS_RESERVE, ...RESERVATIONS, ...OREBRO_RESERVATIONS]
+      [MEMBERS_RESERVE, ...RESERVATIONS, ...(profile.shapes?.reservations ?? [])]
         .map((shape) => shape.exec(sentence))
         .find(Boolean);
     if (!match) {

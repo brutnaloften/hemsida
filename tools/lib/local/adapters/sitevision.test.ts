@@ -40,6 +40,27 @@ describe('sitevision', () => {
     }
   });
 
+  it('takes two days joined by a dash, and a paragraph adjusted at once', () => {
+    const html = page([
+      '2024-06-10 - 2024-06-11 Kommunfullmäktige.pdf',
+      '2024-05-14 Kommunfullmäktige omedelbart justerat § 124.pdf',
+    ]);
+    expect(sitevision.listMeetings(html, LIST).map((m) => m.date)).toEqual([
+      '2024-06-10',
+      '2024-05-14',
+    ]);
+    expect(sitevision.unread!(html, LIST)).toEqual([]);
+  });
+
+  it('gives the date of a file of the council that it does not understand', () => {
+    const html = page([
+      '2026-10-21 Kommunfullmäktige extra Testa Testsson.pdf',
+      '2026-10-21 Kommunfullmäktiges valberedning.pdf',
+      '2026-11-17 Kommunfullmäktige.pdf',
+    ]);
+    expect(sitevision.unread!(html, LIST)).toEqual(['2026-10-21']);
+  });
+
   it('takes the council’s minutes only', () => {
     const html = page([
       '2026-10-21 Kommunfullmäktige kallelse.pdf',

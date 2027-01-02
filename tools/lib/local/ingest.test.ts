@@ -513,4 +513,20 @@ describe('a list that links the minutes itself', () => {
     expect(stored('2026-11-25').url).toBe(`${LIST}#2026-11-25`);
     expect((await run({}, cache, listed)).unchanged).toBe(1);
   });
+
+  it('reports a file of the council that it does not understand, by its date alone', async () => {
+    const files = [
+      { name, url: `${HOST}${path}` },
+      { name: '2026-11-25 Kommunfullmäktige extra.pdf', url: `${HOST}${path}x` },
+    ];
+    site = {
+      '/kf.html': `<script>AppRegistry.registerInitialState('12.1',${JSON.stringify({ files })});</script>`,
+      [path]: pdf('§ 1 approved'),
+    };
+    const result = await run({}, mkdtempSync(join(root, 'cache-')), listed);
+    expect(result.warnings).toEqual([
+      { meeting: LIST, date: '2026-11-25', code: 'file_not_understood' },
+    ]);
+    expect(result.written).toHaveLength(1);
+  });
 });

@@ -80,7 +80,9 @@ export interface MeetingWarning extends Omit<MergedWarning, 'document' | 'code'>
     /** Stored under a neutral id and the meeting's URL: its link may name a person. */
     | 'name_withheld'
     /** Nothing written: the meeting page's own link may name a person. */
-    | 'meeting_withheld';
+    | 'meeting_withheld'
+    /** A dated file on the list looks like minutes and is not understood: it is not read. */
+    | 'file_not_understood';
 }
 
 export interface PlaceResult {
@@ -346,7 +348,13 @@ export async function ingestPlace(
     for (const start of config.start) {
       let found: MeetingRef[];
       try {
-        found = adapter.listMeetings((await get(start)).text(), start);
+        const html = (await get(start)).text();
+        found = adapter.listMeetings(html, start);
+        for (const date of adapter.unread?.(html, start) ?? []) {
+          if (date <= today && termOfDate(date) === term) {
+            result.warnings.push({ meeting: start, date, code: 'file_not_understood' });
+          }
+        }
       } catch (err) {
         failed(start, err);
         continue;

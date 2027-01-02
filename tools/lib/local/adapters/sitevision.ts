@@ -44,17 +44,33 @@ function files(html: string): { name: string; url: string }[] {
 }
 
 /**
- * The council's own minutes: "2026-10-21 Kommunfullmäktige.pdf", "… § 296, 332.pdf" for paragraphs
- * adjusted apart, and "2026-12-08 och 2026-12-09 Kommunfullmäktige.pdf" for a meeting of two days,
- * dated by the first.
+ * The council's own minutes: "2026-10-21 Kommunfullmäktige.pdf", "… § 296, 332.pdf" or "… omedelbart
+ * justerat § 124.pdf" for paragraphs adjusted apart, and "2026-12-08 och 2026-12-09 …" or
+ * "2024-06-10 - 2024-06-11 …" for a meeting of two days, dated by the first.
  */
 const MINUTES =
-  /^(20\d\d-\d\d-\d\d)(?: och 20\d\d-\d\d-\d\d)? Kommunfullmäktige(?: §§? ?\d[\d ,och§\-–]*)?\.pdf$/u;
+  /^(20\d\d-\d\d-\d\d)(?: (?:och|-|–) 20\d\d-\d\d-\d\d)? Kommunfullmäktige(?: omedelbart justerat)?(?: §§? ?\d[\d ,och§\-–]*)?\.pdf$/u;
+
+/** A dated PDF of the council itself, understood or not. */
+const OF_THE_COUNCIL = /^(20\d\d-\d\d-\d\d)(?!\d).*(?<!\p{L})Kommunfullmäktige(?!\p{L}).*\.pdf$/iu;
+
+const plain = (name: string) => name.normalize('NFC').replace(/\s+/g, ' ').trim();
+
+/** Dates only: a file's name may name a person. */
+const unread = (html: string): string[] => [
+  ...new Set(
+    files(html).flatMap((file) => {
+      const name = plain(file.name);
+      const date = OF_THE_COUNCIL.exec(name)?.[1];
+      return date && !MINUTES.test(name) ? [date] : [];
+    }),
+  ),
+];
 
 function listMeetings(html: string, listUrl: string): MeetingRef[] {
   const meetings = new Map<string, Map<string, DocumentRef>>();
   for (const file of files(html)) {
-    const name = file.name.normalize('NFC').replace(/\s+/g, ' ').trim();
+    const name = plain(file.name);
     const date = MINUTES.exec(name)?.[1];
     if (!date || !URL.canParse(file.url, listUrl)) continue;
     const url = new URL(file.url, listUrl);
@@ -74,4 +90,4 @@ function listMeetings(html: string, listUrl: string): MeetingRef[] {
 /** Never asked: every meeting of the list comes with its documents. */
 const minutes = (): DocumentRef[] => [];
 
-export const sitevision: Adapter = { listMeetings, minutes };
+export const sitevision: Adapter = { listMeetings, minutes, unread };

@@ -23,6 +23,7 @@ export const NOTABLE: ReadonlySet<string> = new Set([
   'document_replaced',
   'meeting_withheld',
   'unknown_party',
+  'file_not_understood',
 ]);
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
