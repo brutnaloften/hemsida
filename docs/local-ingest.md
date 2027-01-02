@@ -291,7 +291,9 @@ its minutes, and one file per meeting that has minutes.
   60 days); this includes a parser fix that withdraws something it had read wrongly. A stored document that
   is no longer listed gives `document_replaced`.
 - Minutes split over several PDFs give one item per paragraph, the most fully read one
-  (`split_items_differ` when the parts disagree), with the reserving parties of all of them.
+  (`split_items_differ` when the parts disagree). A part of a correction (the profile's
+  `correctionHeading`) with no outcome, method or votes only adds its reserving parties to that item and
+  never replaces it. Parties are otherwise not combined, so one that a revised document removed is gone.
 - A document that is not a PDF, or cannot be fetched, leaves the meeting's file as it was.
 - A second meeting on a day is `<date>-2`. A stored meeting keeps its name, also when its page is renamed.
 - URLs are stored as the pages link them, never as a redirect ended up.
@@ -607,7 +609,7 @@ No model is used.
 Every meeting from 2026-10-15 with minutes: 3 meetings, 82 items, and one correction printed on its own.
 Headings are "RF § 219 …" with decisions under "Regionfullmäktiges beslut". The profile and the shapes were
 written from these same minutes. A correction ("Rättelse") adds reservations, so the merge of a meeting's
-documents keeps the reserving parties of every part. Each vote's appendix lists the members who took part
+documents adds its parties to the decision of the minutes. Each vote's appendix lists the members who took part
 (`appended`). Code left 5 of 41 decisions and motion answers unread and the model pass read 1 of them. Hand
 check by the model that wrote the profile, not a person; the votes were also counted by a separate script.
 

@@ -333,8 +333,14 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     }
   }
 
+  const { correctionHeading } = profile;
+  const correction =
+    !!correctionHeading &&
+    text.pages.some((page) => page.split('\n').some((line) => squash(line) === correctionHeading));
+
   return {
     items,
+    correction,
     unread: unreadItems,
     warnings,
     counts: {

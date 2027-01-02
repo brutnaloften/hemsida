@@ -114,6 +114,58 @@ describe('Region Gotland', () => {
     expect(merged.items[0]!.reservations).toEqual(['KD', 'MP']);
   });
 
+  it('drops a party that a revised document removed', () => {
+    const reserved = (party: string) =>
+      `${party} gruppen, genom Testa Testsson (${party}), reserverar sig mot beslutet till förmån för eget yrkande, med följande reservationstext: Nej.`;
+    const original = parse('RF § 1 Val av regionråd', 'Reservation', reserved('KD'), reserved('L'));
+    const revised = parse(
+      'RF § 1 Val av regionråd',
+      'Regionfullmäktiges beslut',
+      '· Testtaxan fastställs.',
+      'Ärendets behandling under mötet',
+      `${FOUND}`,
+      'bifalls.',
+      'Reservation',
+      reserved('KD'),
+    );
+    expect(original.items[0]!.reservations).toEqual(['KD', 'L']);
+    const merged = mergeMinutes([
+      { id: 'a', result: original },
+      { id: 'b', result: revised },
+    ]);
+    expect(merged.items[0]).toMatchObject({ outcome: 'approved', reservations: ['KD'] });
+  });
+
+  it('keeps the decision of the minutes when a correction names more parties', () => {
+    const minutes = parse(
+      'RF § 1 Taxa för sotning',
+      'Regionfullmäktiges beslut',
+      '· Taxan fastställs.',
+      'Ärendets behandling under mötet',
+      `${FOUND}`,
+      'bifalls.',
+    );
+    const correction = parse(
+      'RF § 1 Taxa för sotning',
+      'Rättelse',
+      'Följande ledamöter från Kristdemokraterna, Liberalerna och Miljöpartiet reserverade sig mot beslutet i § 1. De läggs härmed till:',
+      '· Prova Provsson, registrerad kl. 11.13.52',
+    );
+    for (const parts of [
+      [minutes, correction],
+      [correction, minutes],
+    ]) {
+      const merged = mergeMinutes(
+        parts.map((result, i) => ({ id: String(i), result: structuredClone(result) })),
+      );
+      expect(merged.items[0]).toMatchObject({
+        outcome: 'approved',
+        method: 'no_vote',
+        reservations: ['KD', 'L', 'MP'],
+      });
+    }
+  });
+
   it('reads the votes of the appendices, each paired by its figures', () => {
     const figures = (yes: number, no: number) =>
       `Omröstningen ger ${yes} ja-röster och ${no} nej-röster.`;

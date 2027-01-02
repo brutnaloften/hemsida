@@ -75,6 +75,8 @@ export interface MinutesProfile {
   paragraphGaps?: boolean;
   /** Each item prints its reservations under "Reservation", the last one too. */
   reservationSection?: boolean;
+  /** Heads a correction that adds reservations; merged as an addition (`../merge.ts`). */
+  correctionHeading?: string;
   /** Local parties and other spellings, as the minutes write them, to party codes. */
   parties: Readonly<Record<string, string>>;
   /**
@@ -657,6 +659,7 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       // A correction printed on its own, which adds the reservations left out of the minutes.
       Rättelse: 'Reservation',
     },
+    correctionHeading: 'Rättelse',
     // "RF § 219 Val av justerare", and the bullets before the points of a decision.
     lineMarks: [/^\s*RF (?=§ ?\d{1,4} \p{Lu})/u, /^\s*[·•]\s+/u],
     furnitureOnly: true,
