@@ -16,6 +16,8 @@ export interface MeetingRef {
    * then the list's with the date as its fragment, and no meeting page is fetched.
    */
   documents?: DocumentRef[];
+  /** Further pages with minutes of the same meeting, such as paragraphs adjusted at once. */
+  also?: string[];
 }
 
 export interface DocumentRef {

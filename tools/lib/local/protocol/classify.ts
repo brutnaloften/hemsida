@@ -448,11 +448,13 @@ export function itemReservations(
       continue;
     }
     if (withText) ownText = true;
-    const { who = '', all = '', marks = '', list = '' } = match.groups ?? {};
+    const { who = '', all = '', marks = '', list = '', codes = '' } = match.groups ?? {};
     const stated = partiesNamed(all, profile);
     const abbreviated = [
       ...[...marks.matchAll(partyMarks())].map((m) => m[1]!),
       ...[...list.matchAll(/ för (\p{Lu}{1,3}) till förmån/gu)].map((m) => m[1]!),
+      // Written without parentheses: "Ledamöterna från M och D".
+      ...(codes ? codes.split(/, | och /) : []),
     ];
     for (const mark of abbreviated) {
       const code = partyCode(mark, profile);

@@ -1,0 +1,66 @@
+{
+  "level": "kommun",
+  "place": "goteborg",
+  "term": "2026-2030",
+  "date": "2026-11-12",
+  "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf/93ec9160f537fa30c12572aa004b6c1a/75afceb7d402cb87c1258ebb0054c9b2!OpenDocument",
+  "documents": [
+    {
+      "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf/75AFCEB7D402CB87C1258EBB0054C9B2/$File/KF_protokoll_261112_signerad.pub.pdf?OpenElement",
+      "id": "KF_protokoll_261112_signerad.pub.pdf",
+      "sha256": "cbd6a43d3e7de1603a325a2689945ab5c9b901abcc7c1f789d455e6ccf4e413f"
+    }
+  ],
+  "items": [
+    {
+      "paragraph": "393",
+      "title": "Bestämmande av tid för justering",
+      "diarienummer": "SLK-2026-00015",
+      "kind": "procedural",
+      "outcome": "other",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "394",
+      "title": "Anmälan av länsstyrelsens beslut om efterträdarval av ledamöter och ersättare",
+      "diarienummer": "SLK-2026-00001",
+      "kind": "procedural",
+      "outcome": "other",
+      "method": "not_stated",
+      "votes": [],
+      "reservations": []
+    },
+    {
+      "paragraph": "395",
+      "title": "Förslag till budget 2027 och flerårsplaner 2028–2029 samt fastställande av skattesats för 2027",
+      "diarienummer": "SLK-2026-01049",
+      "kind": "decision",
+      "outcome": "not_stated",
+      "method": "vote",
+      "votes": [
+        {
+          "detail": "per_party",
+          "meaning": {
+            "yes": null,
+            "no": "bifall till förslaget från M, D, L, KD och SD"
+          },
+          "totals": [43, 34, 4, 0],
+          "parties": {
+            "S": [23, 0, 0, 0],
+            "V": [13, 0, 0, 0],
+            "M": [0, 15, 0, 0],
+            "DEM": [0, 6, 0, 0],
+            "L": [0, 3, 0, 0],
+            "SD": [0, 7, 0, 0],
+            "KD": [0, 3, 0, 0],
+            "C": [0, 0, 4, 0],
+            "MP": [7, 0, 0, 0]
+          }
+        }
+      ],
+      "reservations": ["C", "DEM", "KD", "L", "M", "SD"]
+    }
+  ]
+}

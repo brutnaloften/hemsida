@@ -818,6 +818,44 @@ votes ("Ja-röst lämnas av …" in earlier terms) is not written.
 Västerås uses the same CMS with server-rendered links and is not ingested yet: three of its four meetings
 have image-only minutes.
 
+## Göteborg (hemsida-iemu.22, 2027-01-02)
+
+The council's documents are in a Domino database, `SamrumPortal` on `www4.goteborg.se`, which robots.txt
+permits. One view restricted to the council lists every document as date, type and title and holds about 18
+months, so no browser is needed. The adapter (`goteborg`) takes the documents of the type "Protokoll" (not
+"Snabbprotokoll" or "Yttrandeprotokoll"). Paragraphs adjusted at once are a page of their own on the same
+date and are read into the meeting, but only once the minutes themselves are there. The portal at
+`goteborg.se` is not used.
+
+The profile (`kommun/goteborg`) reads votes from the appendices, one per vote, with a row per seat
+("S 1 Ordförande Ja"). An item cites its appendix by number.
+
+All four meetings from 2026-10-15 with minutes, 124 items. Checked by the model that wrote the profile, not
+a person: every item of 2026-12-10 against the PDF text, and with a separate script over the PDF text every
+vote against its appendix, every reserving party and every surname that stands before a party in the minutes
+against the data.
+
+| Check                                              | Result                                                    |
+| -------------------------------------------------- | --------------------------------------------------------- |
+| Paragraphs                                         | 345-468, all accounted for; case numbers as in the text   |
+| Recorded votes                                     | 31 of 31 by party, equal to the appendices                |
+| Reserving parties                                  | 46 of 46, none wrong                                      |
+| `not_stated` among 82 decisions and motion answers | 7 (9 %); the model read 3 that code did not               |
+| Members' names                                     | none of 156 surnames found in the data                    |
+| Titles                                             | elections and resignations generic; some motions "Motion" |
+
+**Older minutes are over the bar**, so `handChecked` is not set and the weekly run does not take the place
+(`hemsida-n2u7`). Shares of `not_stated` among decisions and motion answers, with the model pass:
+
+| Minutes                                                     | `not_stated`     |
+| ----------------------------------------------------------- | ---------------- |
+| 2026-03-26 to 10-08 (also used in the profile work)         | 25 of 221 (11 %) |
+| 2025-09-11, 11-27, 12-11, 2026-01-29, 02-26 (not fitted to) | 26 of 150 (17 %) |
+
+| Place    | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| -------- | -------------- | -------------------------------- | --------------------- |
+| Göteborg | 14             | 9.9                              | about 20              |
+
 ## Region Stockholm
 
 `www.regionstockholm.se` keeps the minutes in a server-rendered folder tree (`?path=<ids>`): the archive

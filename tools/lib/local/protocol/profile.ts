@@ -15,10 +15,13 @@
  * - `attached`: a "Protokollsbilaga 58" per vote, a table of two members a row with the answer
  *   spelled out, closed by "Resultat 34 31"; the item cites the appendix's number;
  * - `summed`: a table per vote headed "Voteringslista nr. 2" at the end of its item, an X per member
- *   and "SUMMA:" with the figures (needs the grid layout).
+ *   and "SUMMA:" with the figures (needs the grid layout);
+ * - `seated`: an appendix per vote headed "Bilaga 2", "Antal Ja: 42" figures and a "Namn Parti Plats
+ *   Funktion Resultat" table; the item cites the appendix's number.
  */
 import {
   GAVLEBORG_SHAPES,
+  GOTEBORG_SHAPES,
   HALLAND_SHAPES,
   KALMAR_SHAPES,
   OREBRO_LAN_SHAPES,
@@ -36,7 +39,8 @@ export type VoteListFormat =
   | 'sheets'
   | 'numbered'
   | 'attached'
-  | 'summed';
+  | 'summed'
+  | 'seated';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -124,6 +128,8 @@ export interface MinutesProfile {
   quotedWordings?: boolean;
   /** A line where the appendices begin: the last item ends there. */
   appendixStart?: RegExp;
+  /** No other line begins them: an item's own text names appendices ("Bilaga 2 Ekonomiska …"). */
+  appendixStartOnly?: boolean;
   /** Taken off each line before it is read: rules between parts, bullets before a wording. */
   lineMarks?: readonly RegExp[];
   /**
@@ -143,6 +149,117 @@ const DEFAULT: MinutesProfile = {
 };
 
 const PROFILES: Record<string, Partial<MinutesProfile>> = {
+  'kommun/goteborg': {
+    diarienummer: /\bSLK-\d{4}-\d{5}\b/u,
+    voteLists: ['seated'],
+    headings: {
+      'Protokollsutdrag skickas till': 'Expedieras till',
+      // Over "Protokollet under denna paragraf förklaras omedelbart justerat".
+      Justering: 'Anteckning',
+      'Tidigare behandling': 'Ärendet',
+      Handling: 'Handlingar i ärendet',
+      Handlingar: 'Handlingar i ärendet',
+      'Omröstning - Huvudvotering': 'Omröstning',
+    },
+    headingHead: /^Ärendenummer(?!\p{L})/u,
+    // The board's or a claim's proposal, in whose words the decision then stands.
+    decisionLead:
+      /^\s*Enligt (?:(?:kommunstyrelsens|(?:kommun)?fullmäktiges presidiums|arvodesberedningens|valberedningens) förslag|(?:återremiss)?yrkande(?:t)? från [\p{Lu}, ]+(?: och \p{Lu}{1,3})?):\s*$/u,
+    bulletPoints: true,
+    appendixStart: /^\s*(?:BILAGA|Bilaga) 1\s*$/u,
+    appendixStartOnly: true,
+    // A file of paragraphs adjusted at once skips numbers.
+    paragraphGaps: true,
+    furnitureOnly: true,
+    pageFurniture:
+      /^\s*(?:Protokoll nr \d+|Sammanträdesdatum: \d{4}-\d\d-\d\d|Kommunfullmäktige|Göteborgs Stad [Kk]ommunfullmäktige,? protokoll(?: \d+ \(\d+\))?|\d+ \(\d+\))\s*$/u,
+    reservationSection: true,
+    endsAtRecipients: true,
+    titleUntilBreak: true,
+    shapes: GOTEBORG_SHAPES,
+    parties: { D: 'DEM' },
+    titleWords: ['Göteborg', 'Göteborgs'],
+    // What follows a heading without a blank line, and may name people.
+    titleStop:
+      /^(?:Fråga 1(?!\d)|Kommunfullmäktiges tidigare|Med anledning av|Länsstyrelsen har)(?!\p{L})/u,
+    titleNames: [
+      ...[
+        'AI',
+        'Angered',
+        'Anmälan',
+        'Anteckning',
+        'Antagande',
+        'Arendal',
+        'Arbetet',
+        'Implementering',
+        'Bergums',
+        'Avsägelse',
+        'Avsägelser',
+        'Bemyndigande',
+        'Communityskolan',
+        'E6',
+        'Förteckning',
+        'Frågestund',
+        'Gårdsten',
+        'Göteborgsregionens',
+        'Halvtidsuppföljning',
+        'Hemställan',
+        'IM',
+        'Information',
+        'Kompletterande',
+        'LOV',
+        'Länsstyrelsens',
+        'Lokala',
+        'Nämndernas',
+        'Ny',
+        'Ordningsfråga',
+        'Parentation',
+        'Redovisning',
+        'Revidering',
+        'Ringön',
+        'Räddningstjänsten',
+        'Räddningstjänstförbundet',
+        'Rävebergsvägen',
+        'Stad',
+        'Stads',
+        'Stadsrevisionens',
+        'Storgöteborg',
+        'Tolkförmedling',
+        'Uppdrag',
+        'Utbetalning',
+        'Val',
+        'Valberedningens',
+        'Västs',
+        'Änggårdsbergen',
+        'Ändringar',
+        'Översyn',
+        'Kommunfullmäktiges',
+        'Kommunalförbundet',
+        'Packhuskajen',
+        'Lindholmen',
+        'Älvsborg',
+      ],
+      ...[
+        'Förvaltnings AB Framtiden',
+        'Göteborgs Hamn AB',
+        'Norra Älvstranden Utveckling AB',
+        'Öxnäs',
+        'Tumlehed',
+        'Bergums-Högen',
+        'Stora Hamnkanalen',
+        'Stora Tullhuset',
+        'Härlanda tjärn',
+        'Långedrags båtvarv',
+        'Fiskebäcks hamn',
+        'Lilla hjärtat',
+        'Broströmska stiftelsen',
+        'Stiftelsen Dalheimers donation',
+        'Stiftelsen Göteborgs Ungdomsbostäder',
+        'Stiftelsen Wilhelm och Martina Lundgrens Vetenskapsfond',
+        'Wilhelm och Martina Lundgrens Understödsfond',
+      ],
+    ],
+  },
   'kommun/malmo': {
     diarienummer: /\bSTK-\d{4}-\d+\b/,
     parties: { Malmölistan: 'Mal', ML: 'Mal' },

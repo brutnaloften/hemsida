@@ -674,6 +674,13 @@ export interface PlaceShapes {
   wordingBoth?: readonly RegExp[];
   /** Says something about a vote that is neither figures nor wording. */
   besideVote?: readonly RegExp[];
+  /** Where a sentence ends although `sentences` does not split there. */
+  resplit?: RegExp;
+  /**
+   * What follows the figures in sentences of their own, in any number: the abstentions and the
+   * absent (group `n`), and the number of the appendix with this vote's list (group `list`).
+   */
+  figureTail?: { abstained: RegExp; absent: RegExp; list: RegExp };
 }
 
 export const NO_PLACE_SHAPES: PlaceShapes = {
@@ -1314,4 +1321,130 @@ export const GAVLEBORG_SHAPES: PlaceShapes = {
     /^Regionstyrelsen föreslår regionfullmäktige (?:att )?(?:besluta|beslutar) följande:? /u,
   figures: [whole(`(?:${RG_WORDING} )?${RG_FIGURES}`)],
   wordingBoth: [whole(RG_WORDING)],
+};
+
+const GBG_ABSTAINED = String.raw`(?<n>\d+) ledam(?:ot|öter) avstår från att rösta`;
+const GBG_ABSENT = String.raw`(?<n>\d+) ledam(?:ot|öter) är frånvarande`;
+
+const GBG_MOTION = String.raw`Den av (?:(?! motionen ).)+? väckta motionen`;
+const GBG_REASON = String.raw`(?: med hänvisning till .+)?`;
+/** What the board, or the motion answered, gives a committee or a company to do. */
+const GBG_ASSIGNMENT = String.raw`.+? (?:får (?:gemensamt |fortsatt )?i uppdrag att|bemyndigas att|har rätt att),? .+`;
+
+export const GOTEBORG_SHAPES: PlaceShapes = {
+  ...NO_PLACE_SHAPES,
+  titleKinds: [
+    [
+      'procedural',
+      /^(?:Parentation|Anförande|Förteckning över anmälningsärenden|Ordningsfråga|Anteckning om)(?!\p{L})/u,
+    ],
+    // "… samt justering av reglementet" is no adjustment of minutes.
+    ['decision', /^Hemställan(?!\p{L})/u],
+  ],
+  outcomes: [
+    [
+      'tabled',
+      whole(String.raw`Ärendet bordläggs(?: till sammanträdet den \d{1,2} \p{Ll}+ \d{4})?`),
+    ],
+    [
+      'tabled',
+      whole(String.raw`(?:Ärendena|Motionerna) under paragraferna \d+\s?[-–]\s?\d+ bordläggs`),
+    ],
+    ['tabled', whole(String.raw`På förslag av [^:]+: Ärendet bordläggs till sammanträdet .+`)],
+    ['other', whole('Antecknas')],
+    ['other', whole('Det antecknas till protokollet att .+')],
+    ['other', whole('.+ (?:antecknas till protokollet|förklaras fullgjor[dt])')],
+    // The minutes' own adjustment: who checks them and when.
+    ['other', whole('.+ justerar (?:tillsammans med .+? )?dagens protokoll .+')],
+    ['tabled', whole('Interpellationen bordläggs till sammanträdet .+')],
+    // Two decisions the council words the same each time, with words `QUALIFIER` would stop. A number
+    // that ends a sentence is cut off as the next point's.
+    [
+      'approved',
+      whole(
+        String.raw`Antalet (?:ledamöter|ersättare) i kommunstyrelsen ska vara (?:\d+|\p{Ll}+)|Antalet kommunalråd ska vara(?: \d+)?|Samtliga ledamöter och ersättare i kommunstyrelsen ska vara kommunalråd`,
+      ),
+    ],
+    [
+      'approved',
+      whole(
+        String.raw`Partistöd för år \d{4} utbetalas till de i kommunfullmäktige representerade partierna i enlighet med tabellen i yrkandet från [\p{Lu}, ]+ och \p{Lu}{1,3}`,
+      ),
+    ],
+    [
+      'other',
+      whole(String.raw`Ärende(?:na|t)? under paragraf(?:erna)? \d+(?:\s?[-–]\s?\d+)? antecknas`),
+    ],
+    ['other', whole(String.raw`.+? antecknas(?: och förklaras fullgjor[dt])?`)],
+    ['referred', whole('Ärendet återremitteras till .+')],
+    ['rejected', whole('(?:(?! att ).)+? avslås')],
+    ['referred', whole('(?:(?! att ).)+? hänskjuts till .+')],
+    ['answered', whole('Hemställan (?:(?! att ).)+? besvaras i enlighet med .+')],
+  ],
+  motionPoints: [
+    ['rejected', whole(`${GBG_MOTION} avslås${GBG_REASON}`)],
+    ['approved', whole(`${GBG_MOTION} (?:bifalles|bifalls)${GBG_REASON}`)],
+    ['answered', whole(`${GBG_MOTION} anses besvarad${GBG_REASON}`)],
+    ['approved', whole(GBG_ASSIGNMENT)],
+  ],
+  soleApprovals: [
+    whole(
+      String.raw`(?<object>(?:(?! att ).)+?),? (?:godkänns|antas|fastställs|revideras|beviljas|tillstyrks|ändras)(?:,? (?:i enlighet med|enligt) .+?)?(?:,? (?:att gälla )?från och med .+|,? och (?:träder i kraft|gäller|överlämnas) .+)?`,
+    ),
+  ],
+  standalone: [
+    whole(GBG_ASSIGNMENT),
+    whole(
+      String.raw`(?:(?:På förslag av [^:]+|Enligt upprättat förslag): )?(?:Till .+? utses .+|.+? utses till .+)`,
+    ),
+    whole('De av valberedningen .+? framlagda förslagen till val(?: .+?)? bifalles'),
+    whole('(?:(?! att ).)+? (?:utökas|minskas) med .+'),
+    whole('(?:(?! att ).)+? tilldelas .+? i (?:utökat )?kommunbidrag .+'),
+    whole('(?:(?! att ).)+? kompletteras (?:med|i enlighet med) .+'),
+    whole('(?:(?! att ).)+? fastställs i sin helhet .+'),
+    whole(
+      String.raw`(?:(?! att ).)+? fastställs till [\d ]+ kronor(?: per månad(?: och .+? till [\d ]+ kronor per månad)?)?`,
+    ),
+    whole('Göteborgs Stad hemställer (?:till .+? )?om att .+'),
+    whole('Göteborgs Stad ingår .+?avtal.*'),
+    whole('Kommunfullmäktige riktar anmärkning mot .+'),
+    whole(String.raw`(?:(?! att ).)+? (?:upphör att gälla|upphävs)(?: den \d{1,2} \p{Ll}+ \d{4})?`),
+    whole('(?:(?! att ).)+? fördelas enligt .+? förslag'),
+    whole('(?:(?! att ).)+? beviljas ansvarsfrihet'),
+    whole('Göteborgs Stad har inget att erinra mot .+'),
+  ],
+  neutral: [
+    /^Efter kommunfullmäktiges sammanträde .+ inkommit .*$/u,
+    /^Beslutet anmäls omedelbart till .+$/u,
+    // What an assignment or a plan is to cover: the outcome stands in another sentence.
+    /^(?:I uppdraget|Uppdraget|Analysen|Utvärderingen|Den nya planen|Ett särskilt fokus|Fokus) ska .+$/u,
+    /^Arbetet (?:kan|ska) ske i samverkan .+$/u,
+    /^De ledamöter .+ undantas från kritiken.*$/u,
+    /^Övriga (?:inkomna )?motioner föranleder inte någon åtgärd .*$/u,
+    /^När .+ träder i kraft upphör tidigare .+$/u,
+    /^Interpellationen under paragraf \d+ behandlas .+$/u,
+    // The list of what has come in, under "Antecknas".
+    /^(?:Motion(?:er)?|Skrivelser?) 20\d\d-\d\d-\d\d .+$/u,
+    /^Föreskrifterna ska kungöras .+$/u,
+    /^.+ tjänstgör som ordförande intill .+$/u,
+  ],
+  figures: [/^Omröstningen utfaller med (\d+) Ja mot (\d+) Nej\.$/u],
+  wordingYes: [/^(?:Huvudvotering )?Godkänd voteringsproposition: [”"]Ja för (?<yes>.+)\.$/u],
+  wordingNo: [/^Nej för (?<no>.+?)[.”"]*$/u],
+  wordingBoth: [
+    /^(?:Huvudvotering )?Godkänd voteringsproposition: [”"]Ja för (?<yes>(?:(?! Nej för ).)+?)(?: och|\.) Nej för (?<no>.+?)[.”"]*$/u,
+  ],
+  // A quoted "m.fl." ends no sentence, and neither does a full stop before "1 ledamot".
+  resplit: /(?<=[.”"]) (?=Omröstningen utfaller |1 ledamot )/u,
+  besideVote: [/^Det krävs därför att .+ röstar för en återremiss.*$/u],
+  figureTail: {
+    abstained: whole(GBG_ABSTAINED),
+    absent: whole(GBG_ABSENT),
+    list: /^Hur var och en röstar framgår av [Bb]ilaga (?<list>\d+)\.$/u,
+  },
+  reservations: [
+    whole(
+      String.raw`Ledamöterna från (?<codes>\p{Lu}{1,3}(?:(?:, | och )\p{Lu}{1,3})*) reserverar sig mot beslutet(?: till förmån för (?:det egna yrkandet|eget yrkande))?`,
+    ),
+  ],
 };
