@@ -446,8 +446,22 @@ describe('third review', () => {
     'Kommunfullmäktige godkänner förslaget bortsett från punkt 3.',
     'Kommunfullmäktige godkänner förslaget i den del som avser punkt 1.',
     'Taxan antas med undantag för punkt 3.',
+    'Kommunfullmäktige antar taxan såvitt avser punkt 1.',
+    'Kommunfullmäktige antar taxan vad avser punkt 1.',
+    'Kommunfullmäktige antar taxan exkl bilaga 2.',
+    'Kommunfullmäktige antar taxan exkl. bilaga 2.',
+    'Kommunfullmäktige antar taxan så när som på punkt 3.',
+    'Kommunfullmäktige antar taxan till vissa delar.',
   ])('does not read a partial approval as approved: %s', (decision) => {
     expect(itemOutcome(sections(['Beslut', decision]))).toBe('not_stated');
+  });
+
+  it.each([
+    'Kommunfullmäktige godkänner investeringen om 10 mkr exklusive moms.',
+    'Kommunfullmäktige godkänner en investeringsram på 10 miljoner kronor exkl. moms.',
+    'Kommunfullmäktige godkänner en ram på 10 miljoner kronor exkl moms.',
+  ])('still reads an approved amount: %s', (decision) => {
+    expect(itemOutcome(sections(['Beslut', decision]))).toBe('approved');
   });
 
   it('still reads an approved exemption', () => {

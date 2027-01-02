@@ -21,11 +21,13 @@ const PARTY = String.raw`(?:Malmölistan|Socialdemokraterna|Moderaterna|Sveriged
 const PARTIES = `${PARTY}(?:(?:, | och )${PARTY})*`;
 
 /**
- * A part of the matter is left out, which makes a yes to it no plain yes. "Undantag från" is what is
- * applied for, not what is left out.
+ * A part of the matter is left out or singled out, which makes a yes to it no plain yes. An
+ * exemption stays readable only as the object itself ("godkänner undantag från taxan"), and an
+ * amount "exklusive moms" leaves nothing out. "Upphör … vad avser" says what of an earlier
+ * decision ends.
  */
 export const EXCEPTED =
-  /med (?:\p{L}+ )?undantag|(?<!\p{L})undantaget(?! från)(?!\p{L})|(?<!\p{L})(?:undantas|undantages|undantagna|exklusive|exkl\.|frånsett|bortsett från)|(?<!\p{L})i (?:den|de) del(?:en|ar|arna)? (?:som )?(?:avser|gäller|rör)(?!\p{L})/iu;
+  /med (?:\p{L}+ )?undantag|(?<!\p{L})undantaget(?! från)(?!\p{L})|(?<!\p{L})(?:undantas|undantages|undantagna|frånsett|bortsett från|så när som på|till vissa delar)|(?<!\p{L})(?:exklusive|exkl)(?!\p{L})(?!\.? (?:moms|mervärdesskatt))|(?<!upphör [^.]*)(?<!\p{L})(?:såvitt|vad) (?:avser|gäller)(?!\p{L})|(?<!\p{L})i (?:den|de) del(?:en|ar|arna)? (?:som )?(?:avser|gäller|rör)(?!\p{L})/iu;
 
 /** Words that turn a decision around, limit it or point at something other than the item. */
 export const QUALIFIER = new RegExp(

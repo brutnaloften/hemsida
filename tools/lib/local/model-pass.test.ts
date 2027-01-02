@@ -76,6 +76,7 @@ describe('refusal', () => {
       ['approved', 'Fullmäktige beslutar att delvis bifalla motionen.', 'motion_answer'],
       ['approved', 'Fullmäktige beslutar att anta taxan med undantag för punkt 3.', 'decision'],
       ['approved', 'Fullmäktige beslutar att anta taxan förutom bilaga 2.', 'decision'],
+      ['approved', 'Fullmäktige beslutar att anta taxan såvitt avser punkt 1.', 'decision'],
       ['approved', 'Fullmäktige bifaller motionens första att-sats.', 'motion_answer'],
       ['approved', 'Fullmäktige bifaller kommunstyrelsens förslag.', 'motion_answer'],
       [
@@ -104,6 +105,13 @@ describe('refusal', () => {
       const said = { paragraph: '3', text: decision, decision };
       expect(check(outcome, quote, kind, said), quote).toBeDefined();
     }
+  });
+
+  it('does not take what ends of an earlier decision for a part left out', () => {
+    const quote = 'Fullmäktige beslutar att anta organisationen för kommunalråd.';
+    const decision = `${quote} Därmed upphör tidigare antagen organisation vad avser kommunalråd.`;
+    const said = { paragraph: '3', text: decision, decision };
+    expect(check('approved', quote, 'decision', said)).toBeUndefined();
   });
 
   it('checks a quote against the decision, and a motion against the board, without a heading', () => {
