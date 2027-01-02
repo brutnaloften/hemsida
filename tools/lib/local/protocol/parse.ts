@@ -10,15 +10,26 @@ import { squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 import {
   documentLines,
+  isHeading,
   itemTitle,
   sections,
   splitItems,
+  stripFurniture,
   votingSections,
   withoutVoteLists,
   type Section,
 } from './text.ts';
 import type { MinutesText, ParseResult, ParseWarning } from './types.ts';
-import { groupedLists, itemStatements, itemVotes, resultLists, type VoteList } from './votes.ts';
+import {
+  attachedLists,
+  groupedLists,
+  itemStatements,
+  itemVotes,
+  numberedLists,
+  resultLists,
+  sheetLists,
+  type VoteList,
+} from './votes.ts';
 
 export type { MinutesText, ParseResult, ParseWarning } from './types.ts';
 
@@ -46,19 +57,120 @@ const struck = (parts: readonly Section[]) =>
   parts.some((p) => /^\s*Ärendet utgår från dagens sammanträde\.\s*$/u.test(p.text));
 
 /**
- * A page with the place's headings renamed. Before the page headers are taken out: a heading printed
- * on most pages is only kept once it has its name in `SECTION_HEADINGS`.
+ * A page with the place's headings renamed. Before the page headers are looked for, so that a
+ * heading printed at the top of many pages is not taken for one.
  */
-const withOwnHeadings = (page: string, profile: MinutesProfile): string =>
+const renameHeadings = (page: string, profile: MinutesProfile) =>
   page
     .split('\n')
     .map((line) => profile.headings[squash(line)] ?? line)
     .join('\n');
 
+/** The lines without the decision's lead-in and the dashes that mark the points under it. */
+function withoutDecisionLead(
+  lines: readonly string[],
+  { decisionLead: lead, bulletPoints, attPoints }: MinutesProfile,
+): string[] {
+  if (!lead) return [...lines];
+  const mark = bulletPoints ? /^\s*[-–•]\s+/u : /^\s*[-–]\s+/u;
+  // Whether a dash here opens a point: right after the lead-in, or after a finished sentence.
+  let inside = false;
+  let open = false;
+  return lines.flatMap((line) => {
+    if (lead.test(line)) {
+      inside = open = true;
+      return [];
+    }
+    if (inside && isHeading(line)) inside = false;
+    const text = squash(line);
+    if (!inside || !text) return [line];
+    // Numbered, so that each point is read on its own (classify.ts, `decisionSentences`).
+    if (attPoints && /^\s*att\s{2,}/u.test(line)) return [line.replace(/^\s*att\s+/u, '1. att ')];
+    const point = open ? line.replace(mark, '') : line;
+    open = /\.$/.test(text);
+    return [point];
+  });
+}
+
+/** What follows a reference on a line of its own, and never a paragraph heading. */
+const AFTER_REFERENCE = /^(?:•|Beslutet skickas till$|Beslutsunderlag$|§ ?\d+$)/u;
+
+/**
+ * The lines with a wrapped reference ("… presidium 2025-09-30" / "§ 117", in a list of documents)
+ * joined to the line it came from, so that it is not read as a paragraph heading. A heading is
+ * followed by its title.
+ */
+function joinReferences(lines: readonly string[]): string[] {
+  const out = [...lines];
+  const filled = out.flatMap((line, i) => (squash(line) ? [i] : []));
+  // From the end, so that a run of references is joined whole.
+  for (let at = filled.length - 2; at > 0; at--) {
+    const i = filled[at]!;
+    if (!/^§ ?\d+$/u.test(squash(out[i]!))) continue;
+    if (!AFTER_REFERENCE.test(squash(out[filled[at + 1]!]!))) continue;
+    if (!/\d{4}-\d\d-\d\d$/u.test(squash(out[filled[at - 1]!]!))) continue;
+    out[filled[at - 1]!] += ` ${squash(out[i]!)}`;
+    out[i] = '';
+  }
+  return out;
+}
+
+/** The lines with the profile's marks taken off, and a heading before each unheaded section. */
+function markSections(
+  lines: readonly string[],
+  { lineMarks = [], sectionStarts = [] }: MinutesProfile,
+): string[] {
+  if (!lineMarks.length && !sectionStarts.length) return [...lines];
+  let heading = '';
+  let previous = '';
+  return lines.flatMap((raw) => {
+    const line = lineMarks.reduce((l, mark) => l.replace(mark, ''), raw);
+    const text = squash(line);
+    const ended = previous === '' || /[.:”]$|^-{3}$/u.test(previous) || isHeading(previous);
+    if (squash(raw)) previous = squash(raw);
+    if (!text) return [line];
+    if (isHeading(text)) heading = text;
+    if (/^§/u.test(text)) heading = '';
+    const start = sectionStarts.find(
+      (s) => s.pattern.test(line) && (!s.afterSentence || (ended && heading !== 'Beslut')),
+    );
+    if (!start || heading === start.heading) return [line];
+    heading = start.heading;
+    return [start.heading, line];
+  });
+}
+
 export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseResult {
-  const pages = text.pages.map((page) => withOwnHeadings(page, profile));
-  const lines = documentLines(pages, profile.diarienummer);
-  const { items: blocks, missing, appendix } = splitItems(lines);
+  const { pageFurniture } = profile;
+  const pages = text.pages.map((page) =>
+    renameHeadings(pageFurniture ? stripFurniture(page, pageFurniture) : page, profile),
+  );
+  // Where the profile names every header line, nothing else is dropped for being repeated.
+  const keep = profile.furnitureOnly ? /(?:)/u : profile.diarienummer;
+  const own = documentLines(pages, keep);
+  const lines = markSections(profile.wrappedReferences ? joinReferences(own) : own, profile);
+  const {
+    items: found,
+    missing,
+    appendix,
+  } = splitItems(lines, {
+    gaps: profile.paragraphGaps,
+    decisionLead: profile.decisionLead,
+    reservationSection: profile.reservationSection,
+    contents: profile.contentsList,
+    headingHead: profile.headingHead,
+    appendixStart: profile.appendixStart,
+  });
+  // After the split, which looks for the lead-in.
+  const blocks = found.map((b) => {
+    const own = withoutDecisionLead(b.lines, profile);
+    const end = profile.endsAtRecipients
+      ? own.findIndex((l) => squash(l) === 'Expedieras till')
+      : -1;
+    // Whether the item says that a list of its votes is appended. The list's own label does not.
+    const listsVotes = /framgår av (?:voterings|under)bilaga/iu.test(squash(own.join('\n')));
+    return { ...b, listsVotes, lines: end < 0 ? own : own.slice(0, end) };
+  });
   const warnings: ParseWarning[] = missing.map((paragraph) => ({
     paragraph,
     code: 'missing_paragraph',
@@ -74,6 +186,30 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     for (const list of groupedLists(lines)) {
       const block = blocks.filter((b) => b.start < list.line).at(-1);
       lists.push({ ...list, paragraph: list.paragraph ?? block?.paragraph });
+    }
+  }
+  if (profile.voteLists.includes('sheets')) {
+    // Printed after the item it belongs to, which says so.
+    for (const list of sheetLists(lines)) {
+      const block = blocks.filter((b) => b.start < list.line).at(-1);
+      lists.push({ ...list, paragraph: block?.listsVotes ? block.paragraph : undefined });
+    }
+  }
+  if (profile.voteLists.includes('numbered')) {
+    // Appended after the items; each item cites its list's number.
+    for (const { number, ...list } of numberedLists(lines)) {
+      const cites = new RegExp(`voteringslista ${number}(?!\\d)`, 'u');
+      const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
+      lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
+    }
+  }
+  if (profile.voteLists.includes('attached')) {
+    // Appended after the items; each item cites its appendix's number.
+    for (const list of attachedLists(lines, text.pages.join('\n'))) {
+      const { number } = list;
+      const cites = new RegExp(`protokollsbilaga ${number}(?!\\d)`, 'iu');
+      const citing = blocks.filter((b) => cites.test(squash(b.lines.join('\n'))));
+      lists.push({ ...list, paragraph: citing.length === 1 ? citing[0]!.paragraph : undefined });
     }
   }
   if (profile.voteLists.includes('columns') && text.layoutPages) {
@@ -94,10 +230,26 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
   for (const block of blocks) {
     const { paragraph } = block;
     const warn = (code: ParseWarning['code']) => warnings.push({ paragraph, code });
-    const raw = itemTitle(block, profile);
+    const whole = itemTitle(
+      profile.headingHead ? { ...block, head: '' } : block,
+      profile.diarienummer,
+      profile.titleUntilBreak,
+      profile.titleStop,
+      profile.titleRunsToCaseNumber,
+    );
+    const raw = profile.titleTail ? whole.replace(profile.titleTail, '') : whole;
     if (!raw) warn('title_not_read');
     const parts = sections(block.lines);
-    const kind = justFiled(parts) ? 'motions_filed' : struck(parts) ? 'procedural' : itemKind(raw);
+    const common = justFiled(parts)
+      ? 'motions_filed'
+      : struck(parts)
+        ? 'procedural'
+        : itemKind(raw, parts);
+    const placeKind =
+      common === 'decision'
+        ? profile.shapes?.titleKinds?.find(([, title]) => title.test(raw))?.[0]
+        : undefined;
+    const kind = placeKind ?? common;
     const head = [block.head, ...block.lines.slice(0, 12)].join('\n');
     const diarienummer = profile.diarienummer.exec(head)?.[0];
 
@@ -111,11 +263,17 @@ export function parseMinutes(text: MinutesText, profile: MinutesProfile): ParseR
     const { method, unread } = itemMethod(
       sections(withoutVoteLists(block.lines)),
       voted.votes.length,
+      profile.shapes,
     );
     if (unread || read.unread) warn('vote_figures_not_read');
     const reservations = itemReservations(parts, profile);
     if (reservations.unclear || reservations.missed) warn('reservation_unclear');
-    const outcome = itemOutcome(parts, kind, raw);
+    const said = profile.quotedWordings
+      ? parts.map((p) =>
+          p.heading === 'Beslut' ? { ...p, text: p.text.replace(/”[^”]*”/gu, '') } : p,
+        )
+      : parts;
+    const outcome = itemOutcome(said, kind, raw, profile.shapes);
     const decided = parts.some((p) => p.heading === 'Beslut' && p.text.trim());
     if (outcome === 'not_stated' && decided) warn('outcome_not_recognised');
     const named = raw ? safeTitle(raw, kind, names, profile) : undefined;

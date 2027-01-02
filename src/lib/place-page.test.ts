@@ -228,7 +228,10 @@ describe('members without a party', () => {
       place('kommun', 'malmo'),
       '2026-2030',
     );
-    expect(decision!.votes[0]!.notes).toEqual(['Siffrorna omfattar även ledamöter utan parti.']);
+    expect(decision!.votes[0]!.notes).toEqual([
+      'Vi har inte kunnat läsa vad omröstningen gällde.',
+      'Siffrorna omfattar även ledamöter utan parti.',
+    ]);
   });
 });
 
@@ -247,10 +250,49 @@ describe('vote notes', () => {
       '2026-2030',
     )[0]!.votes[0]!.notes;
   const parties = { S: [30, 0, 0, 0], M: [0, 20, 0, 0] };
+  const unread = 'Vi har inte kunnat läsa vad omröstningen gällde.';
+
+  it('says that a vote without wording may be about something else', () => {
+    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties })).toEqual([unread]);
+    const meaning = { yes: 'avslå tillägget', no: 'bifalla tillägget' };
+    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties, meaning })).toEqual([
+      'Ja: avslå tillägget',
+      'Nej: bifalla tillägget',
+    ]);
+  });
+
+  it('says once for a whole item that none of its votes has wording', () => {
+    const vote = (meaning: { yes: string | null; no: string | null }) => ({
+      detail: 'per_party',
+      meaning,
+      totals: [30, 20, 0, 0],
+      parties,
+    });
+    const row = (...votes: object[]) =>
+      latestDecisions(
+        [meeting('2026-12-03', [item('1', { method: 'vote', votes })])],
+        place('kommun', 'malmo'),
+        '2026-2030',
+      )[0]!;
+    const none = vote({ yes: null, no: null });
+    const some = vote({ yes: 'bifalla tillägget', no: null });
+
+    const two = row(none, none);
+    expect(two.votesNote).toBe('Vi har inte kunnat läsa vad de två omröstningarna gällde.');
+    expect(two.votes.map((v) => v.notes)).toEqual([[], []]);
+    expect(row(...Array<object>(40).fill(none)).votesNote).toBe(
+      'Vi har inte kunnat läsa vad de 40 omröstningarna gällde.',
+    );
+
+    expect(row(none).votesNote).toBeUndefined();
+    const mixed = row(some, none);
+    expect(mixed.votesNote).toBeUndefined();
+    expect(mixed.votes.map((v) => v.notes)).toEqual([['Ja: bifalla tillägget'], [unread]]);
+  });
 
   it('says nothing about abstentions when there were none', () => {
-    expect(notes({ detail: 'per_party', totals: [30, 20, 0, 0], parties })).toEqual([]);
     expect(notes({ detail: 'totals', totals: [30, 20, 0, 0] })).toEqual([
+      unread,
       'Vi har ingen uppgift om hur partierna röstade.',
     ]);
   });
@@ -258,11 +300,12 @@ describe('vote notes', () => {
   it('says nothing about members without a party who were only absent', () => {
     expect(
       notes({ detail: 'per_party', totals: [30, 20, 0, 1], parties, other: [0, 0, 0, 1] }),
-    ).toEqual([]);
+    ).toEqual([unread]);
   });
 
   it('puts an unknown party split and abstain count in one sentence', () => {
     expect(notes({ detail: 'totals', totals: [30, 20, null, null] })).toEqual([
+      unread,
       'Vi har ingen uppgift om hur partierna röstade eller hur många som avstod.',
     ]);
   });

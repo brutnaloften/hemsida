@@ -1,7 +1,7 @@
 /** Sentences and layouts of the pilot's minutes, with invented names. */
 import { describe, expect, it } from 'vitest';
 import type { LocalItem } from '../../schema.ts';
-import { itemOutcome, itemReservations } from './classify.ts';
+import { itemKind, itemOutcome, itemReservations } from './classify.ts';
 import { parseMinutes } from './parse.ts';
 import { minutesProfile } from './profile.ts';
 import { sections } from './text.ts';
@@ -363,5 +363,34 @@ describe("Stockholm's numbered votes and appendix", () => {
         parties: { S: [1, 1, 0, 0], SD: [1, 0, 0, 0] },
       },
     ]);
+  });
+});
+
+describe('appointments and replacements', () => {
+  it.each([
+    'Ny ersättare för ledamot i regionfullmäktige',
+    'Ny ledamot och ersättare för ledamot i regionfullmäktige',
+    'Beslut från Länsstyrelsen Skåne om nya ledamöter och ersättare i kommunfullmäktige 2026',
+    'Protokoll Slutgiltig rösträkning och mandatfördelning',
+  ])('are elections by title: %s', (title) => {
+    expect(itemKind(title)).toBe('election');
+  });
+
+  it('are elections where the title names only the body and the decision holds the election', () => {
+    const parts = sections([
+      'Beslut',
+      'Fullmäktige förrättar valen enligt valberedningens förslag.',
+    ]);
+    expect(itemKind('Regionstyrelse 2026-10-15 - 2030-10-14', parts)).toBe('election');
+    expect(itemKind('Motion om val av utförare', parts)).toBe('motion_answer');
+  });
+
+  it.each([
+    'Ändring av antalet ledamöter och ersättare i kulturnämnden',
+    'Arvoden till nya förtroendevalda',
+    'Organisation för kommunalråd och politiska sekreterare',
+  ])('are not taken from a decision about the posts: %s', (title) => {
+    const parts = sections(['Beslut', 'Kommunfullmäktige ändrar antalet ledamöter till 13.']);
+    expect(itemKind(title, parts)).toBe('decision');
   });
 });

@@ -89,10 +89,7 @@ describe('a title over many lines', () => {
   const number = /\bKS \d{4}\/\d+\b/;
   const line = 'och överenskommelse om upplåtelse av mark inom området och';
   const read = (lines: string[]) =>
-    itemTitle(
-      { paragraph: '1', head: '', start: 0, lines },
-      { ...minutesProfile(''), diarienummer: number },
-    );
+    itemTitle({ paragraph: '1', head: '', start: 0, lines }, number);
 
   it('is read whole past five lines', () => {
     const long = [`Beslut om mark ${line}`, line, line, line, `${line} fastigheterna Vipan`];

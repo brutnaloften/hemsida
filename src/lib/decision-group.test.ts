@@ -303,11 +303,45 @@ describe('motionCard', () => {
     }
   });
 
-  it('says how many yrkanden there are when their answers differ', () => {
-    const mixed = card('2024-25-3109');
-    expect(mixed.countNote).toMatch(/^Motionen har .+ yrkanden\.$/);
-    expect(mixed.votes).toBeUndefined();
-    expect(card('2024-25-2151')).toMatchObject({ countNote: undefined });
+  it('says that the badge covers the whole motion when the answers differ', () => {
+    // The promise's own yrkande 4 is rejected, another yrkande of the motion is adopted.
+    const mixed = card('2022-23-2112');
+    expect(mixed).toMatchObject({
+      scope: 'Hela motionen, elva yrkanden',
+      answer: 'Riksdagen avslår tio yrkanden och bifaller ett yrkande',
+      tone: 'mixed',
+      rest: undefined,
+      countNote: undefined,
+      votes: undefined,
+    });
+    expect(card('2024-25-2151')).toMatchObject({ scope: undefined, countNote: undefined });
+  });
+
+  it('keeps one sentence in the badge and the open yrkanden below it', () => {
+    const base = motions.find((m) => m.yrkanden.length > 1)!;
+    const of = (chambers: (string | null)[]) => {
+      const motion: Motion = {
+        ...base,
+        term: '2026-2030',
+        yrkanden: chambers.map((chamber, i) => ({
+          number: String(i + 1),
+          text: 'x',
+          committee: null,
+          chamber,
+          report: null,
+        })),
+      };
+      const index = buildMotionIndex([motion], []);
+      return motionCard(entry('mot', motion.dok_id), index, '2027-01-01')!;
+    };
+    expect(of(['Avslag', null])).toMatchObject({
+      scope: 'Hela motionen, två yrkanden',
+      answer: 'Riksdagen avslår ett yrkande',
+      rest: 'Ett yrkande är inte avgjort.',
+      tone: 'neutral',
+    });
+    expect(of(['Avslag', 'Avslag'])).toMatchObject({ tone: 'no', rest: undefined });
+    expect(of(['Bifall', 'Bifall'])).toMatchObject({ tone: 'yes', rest: undefined });
   });
 
   it('says how many yrkanden there are when the answer to all of them is not in', () => {

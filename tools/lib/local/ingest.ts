@@ -18,8 +18,11 @@ import {
   type LocalMeeting,
   type Place,
 } from '../schema.ts';
+import { linklist } from './adapters/link-list.ts';
 import { meetingplus } from './adapters/meetingplus.ts';
 import { netpublicator } from './adapters/netpublicator.ts';
+import { regionStockholm } from './adapters/region-stockholm.ts';
+import { sitevision } from './adapters/sitevision.ts';
 import type { Adapter, DocumentRef, MeetingRef } from './adapters/types.ts';
 import { FetchFailed, PlaceStopped, PolicyError, type createFetchSession } from './fetch.ts';
 import { mergeMinutes, readsLess, type DocumentParse, type MergedWarning } from './merge.ts';
@@ -28,7 +31,13 @@ import type { ParseResult } from './protocol/types.ts';
 import { isClearUrl } from './slugs.ts';
 import { placeKey, type SourceConfig } from './source-config.ts';
 
-export const ADAPTERS: Readonly<Record<string, Adapter>> = { meetingplus, netpublicator };
+export const ADAPTERS: Readonly<Record<string, Adapter>> = {
+  linklist,
+  meetingplus,
+  netpublicator,
+  'region-stockholm': regionStockholm,
+  sitevision,
+};
 
 /**
  * A meeting older than this whose minutes are stored is not asked for again, unless `recheck`: a
@@ -79,7 +88,9 @@ export interface MeetingWarning extends Omit<MergedWarning, 'document' | 'code'>
     /** Stored under a neutral id and the meeting's URL: its link may name a person. */
     | 'name_withheld'
     /** Nothing written: the meeting page's own link may name a person. */
-    | 'meeting_withheld';
+    | 'meeting_withheld'
+    /** A dated file on the list looks like minutes and is not understood: it is not read. */
+    | 'file_not_understood';
 }
 
 export interface PlaceResult {
@@ -155,6 +166,8 @@ export async function ingestPlace(
   const listed = new Set<string>();
   /** Written when the whole place has been read, so that a bad meeting can hold back all of it. */
   const pending: { path: string; code: string }[] = [];
+  /** Party codes in the meetings that the place record lacks. */
+  const unknownCodes = new Set<string>();
 
   const get = async (url: string) => {
     const doc = await fetcher.get(url);
@@ -176,7 +189,9 @@ export async function ingestPlace(
   };
 
   async function meeting(ref: MeetingRef) {
-    if (!isClear(ref.url)) {
+    // A meeting without a page of its own is named by the list it is on and its date.
+    const onList = ref.documents && config.start.some((s) => ref.url === `${s}#${ref.date}`);
+    if (!onList && !isClear(ref.url)) {
       result.warnings.push({ meeting: config.start[0]!, date: ref.date, code: 'meeting_withheld' });
       return;
     }
@@ -189,10 +204,15 @@ export async function ingestPlace(
       return;
     }
 
-    const source = ref.source ?? ref.url;
     let refs: DocumentRef[];
+    let source = ref.source ?? ref.url;
     try {
-      refs = adapter!.minutes((await get(source)).text(), source);
+      if (ref.documents) refs = ref.documents;
+      else if (adapter!.minutesPage) {
+        const inner = adapter!.minutesPage((await get(source)).text(), source);
+        if (inner) source = inner;
+        refs = inner ? adapter!.minutes((await get(source)).text(), source) : [];
+      } else refs = adapter!.minutes((await get(source)).text(), source);
     } catch (err) {
       return failed(source, err, ref.url);
     }
@@ -309,7 +329,9 @@ export async function ingestPlace(
         result.warnings.push({ meeting: ref.url, document: id, code: 'document_replaced' });
       }
     }
-    if (unknownMeetingParties(data, record).length > 0) {
+    const unknown = unknownMeetingParties(data, record);
+    if (unknown.length > 0) {
+      for (const code of unknown) unknownCodes.add(code);
       result.warnings.push({ meeting: ref.url, code: 'unknown_party' });
     }
 
@@ -347,6 +369,11 @@ export async function ingestPlace(
         const body = (await get(start)).text();
         found = adapter.listMeetings(body, start);
         more = adapter.moreLists?.(body, start, term) ?? [];
+        for (const date of adapter.unread?.(body, start) ?? []) {
+          if (date <= today && termOfDate(date) === term) {
+            result.warnings.push({ meeting: start, date, code: 'file_not_understood' });
+          }
+        }
       } catch (err) {
         // A configured start URL may be named; one a list gave only when its words are clear.
         failed(start, err);
@@ -372,8 +399,9 @@ export async function ingestPlace(
   }
 
   // A party the place record lacks fails src/data/local.test.ts, and with it a whole CI run.
-  if (result.warnings.some((w) => w.code === 'unknown_party')) {
-    result.leftOut = 'a meeting names a party the place record does not have';
+  if (unknownCodes.size > 0) {
+    const codes = [...unknownCodes].sort().join(', ');
+    result.leftOut = `a meeting names a party the place record does not have: ${codes}`;
     result.written = [];
     result.bytesWritten = 0;
   } else if (!dryRun) {

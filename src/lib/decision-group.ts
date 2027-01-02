@@ -15,7 +15,7 @@ import {
 import { countWord, PROPOSAL_KIND_LABELS } from '@/lib/decision-text';
 import {
   answerOf,
-  answerSentence,
+  answerSentences,
   byReport,
   commonAnswer,
   motionResult,
@@ -306,8 +306,12 @@ export function buildMotionIndex(
 export interface MotionCardData {
   motion: Motion;
   heading: ReturnType<typeof motionHeading>;
-  /** What the Riksdag does with the yrkanden, without the full stop. */
+  /** Said above the badge when the answers differ: the badge is about the whole motion. */
+  scope: string | undefined;
+  /** The badge: what the Riksdag does with the yrkanden, one sentence without the full stop. */
   answer: string;
+  /** The rest of the answer, on the yrkanden still open or without data. */
+  rest: string | undefined;
   tone: ResultTone;
   /** How many yrkanden there are, when the answer does not say it. */
   countNote: string | undefined;
@@ -330,11 +334,14 @@ export function motionCard(
   const n = motion.yrkanden.length;
   const common = commonAnswer(motion, index.reports, today);
   // Only the sentences about one given answer for all name the count ("alla fem yrkanden").
-  const uncounted = common === null || common === 'pending' || common === 'missing';
+  const uncounted = common === 'pending' || common === 'missing';
+  const [answer, ...rest] = answerSentences(motion, index.reports, today);
   return {
     motion,
     heading: motionHeading(motion),
-    answer: answerSentence(motion, index.reports, today),
+    scope: common === null ? `Hela motionen, ${countWord(n, true)} yrkanden` : undefined,
+    answer: answer!,
+    rest: rest.length > 0 ? `${rest.join('. ')}.` : undefined,
     tone: MOTION_RESULT_TONES[
       motionResult(
         n === 0

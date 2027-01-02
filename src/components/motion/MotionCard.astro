@@ -43,7 +43,11 @@ const { motion: m, heading } = card;
     {heading.formal && <p class="text-sm text-muted-foreground [overflow-wrap:anywhere]">{heading.formal}</p>}
   </div>
   <div class="grid min-w-0 gap-2.5">
-    <ResultBadge tone={card.tone} label={card.answer} />
+    <div class="grid min-w-0 gap-1">
+      {card.scope && <p class="text-sm text-muted-foreground">{card.scope}</p>}
+      <ResultBadge tone={card.tone} label={card.answer} />
+    </div>
+    {card.rest && <p class="text-sm">{card.rest}</p>}
     {card.countNote && <p class="text-sm text-muted-foreground">{card.countNote}</p>}
     {card.votes && (
       <YrkandeVotes

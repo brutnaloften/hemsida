@@ -78,7 +78,7 @@ const own = text.motionParties(m);
 const startRole = own.length === 1 && term ? partyRole(term, own[0]!) : undefined;
 const role = startRole && (roleHistoryText(term!, own[0]!) ?? ROLE_LABELS[startRole]);
 const heading = text.motionHeading(m);
-const answer = text.commonAnswer(m, reports);
+const badge = text.answerBadge(m, reports);
 const sentence = text.answerSentence(m, reports);
 // The sentence names the decision when one decision answers every yrkande.
 const single =
@@ -147,7 +147,7 @@ const sourceLinks = decisions.map((d) => ({
 
         <section class="mt-8 rounded border-2 border-foreground p-5" aria-labelledby="svar">
           <h2 id="svar" class="mb-3 text-sm font-semibold uppercase tracking-wider">{text.SECTION_TITLES.answer}</h2>
-          {answer && <p class="mb-3"><ResultBadge {...text.ANSWERS[answer]} size="box" /></p>}
+          <p class="mb-3"><ResultBadge {...badge} size="box" /></p>
           <p class="[overflow-wrap:anywhere]">
             {sentence}{single ? (
               <>

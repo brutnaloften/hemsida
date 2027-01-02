@@ -19,6 +19,7 @@ import { writeJsonAtomic } from './lib/json.ts';
 import { createFetchSession } from './lib/local/fetch.ts';
 import { ingestPlace, termOfDate, type PlaceResult } from './lib/local/ingest.ts';
 import { parseMinutesPdf } from './lib/local/protocol/pdf.ts';
+import { NOTABLE } from './lib/local/run-summary.ts';
 import {
   defaultSourcesDir,
   loadSourceConfigs,
@@ -98,17 +99,6 @@ try {
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }
-
-/** Warnings that a person should act on, printed one by one. */
-const NOTABLE = new Set([
-  'documents_gone',
-  'paragraph_lost_kept',
-  'paragraph_removed',
-  'paragraph_weaker_kept',
-  'paragraph_weakened',
-  'document_replaced',
-  'meeting_withheld',
-]);
 
 for (const p of places) {
   if (p.skipped) {

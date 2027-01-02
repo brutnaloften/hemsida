@@ -13,8 +13,8 @@ export interface RunReport {
   errors: { place: string; error: string }[];
 }
 
-/** Warnings about stored data that a person should look at in the PR. */
-const NOTABLE: ReadonlySet<string> = new Set([
+/** Warnings about stored data that a person should look at: in the PR and in a local run. */
+export const NOTABLE: ReadonlySet<string> = new Set([
   'documents_gone',
   'paragraph_lost_kept',
   'paragraph_removed',
@@ -23,6 +23,7 @@ const NOTABLE: ReadonlySet<string> = new Set([
   'document_replaced',
   'meeting_withheld',
   'unknown_party',
+  'file_not_understood',
 ]);
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;

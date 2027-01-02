@@ -1,7 +1,7 @@
 /** Vote appendices (who voted what, summed by party) and the totals the items state. */
 import type { LocalVote, LocalVoteRow } from '../../schema.ts';
 import { safeMeaning } from './names.ts';
-import { hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
+import { escapeRegExp, hasPartyMark, partyCode, partyMarks, squash } from './parties.ts';
 import type { MinutesProfile } from './profile.ts';
 import {
   ABSTAINED,
@@ -14,6 +14,8 @@ import {
   WORDING_BOTH,
   WORDING_NO,
   WORDING_YES,
+  NO_PLACE_SHAPES,
+  type PlaceShapes,
 } from './shapes.ts';
 import { sentences, type Section } from './text.ts';
 import type { ParseWarning } from './types.ts';
@@ -23,6 +25,8 @@ type Answer = 0 | 1 | 2 | 3;
 export interface VoteList {
   /** From the list's own heading; else the item it is printed in. */
   paragraph?: string;
+  /** The appendix's number, where the text cites it for each vote. */
+  number?: string;
   /** Line number where it was found, plain or layout text. */
   line: number;
   /** One entry per member: the party as written, and the answer. Names are not kept. */
@@ -155,7 +159,8 @@ export function resultLists(lines: readonly string[], format: 'named' | 'columns
   return lists;
 }
 
-const GROUP = /^\s*(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))\s*$/i;
+const GROUP =
+  /^\s*(?:(?:Röstat\s+(JA|NEJ|Avstår)|(Frånvarande))|(Ja|Nej)-röst(?:er)? avger:|(Avstår) gör:)\s*$/i;
 /** Stockholm's appendix names the agenda item and the vote. */
 const NUMBERED_LIST = /Voteringsbeskrivning:\s*Ärende (\d+) votering \d+/;
 /** Paired members, who neither vote nor count as absent; the stored figures have no column. */
@@ -170,7 +175,7 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
   const lists: VoteList[] = [];
   let i = 0;
   while (i < lines.length) {
-    if (!/^\s*Voteringsbilaga\s*$/.test(lines[i]!)) {
+    if (!/^\s*(?:Voteringsbilaga|Omröstningsdetaljer)\s*$/.test(lines[i]!)) {
       i++;
       continue;
     }
@@ -185,7 +190,7 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
       if (PAIRED.test(lines[i]!)) paired = true;
       else if (group) {
         paired = false;
-        current = ANSWERS[(group[1] ?? group[2])!.toLowerCase()];
+        current = ANSWERS[(group[1] ?? group[2] ?? group[3] ?? group[4])!.toLowerCase()];
       } else if (paired) pairedMembers ||= hasPartyMark(lines[i]!);
       else if (current === undefined) preamble += ` ${lines[i]}`;
       else groups[current] = `${groups[current] ?? ''} ${lines[i]}`;
@@ -217,8 +222,164 @@ export function groupedLists(lines: readonly string[]): VoteList[] {
   return lists;
 }
 
+const SHEET_CHAIR = /^\s*Ordförande:\s/;
+const SHEET_FIGURE = /^\s*(Ja|Nej|Avstår|Frånvarande|Totalt)(?: - [\p{L} ]{1,20}?)? (\d+)\s*$/u;
+const SHEET_GROUP = /^\s*Följande personer har röstat: (Ja|Nej|Avstår|Frånvarande)(?![\p{L}])/u;
+// The attendance table ("Namn Titel …") names members with their parties too.
+const SHEET_END =
+  /^\s*(?:§\s*\d|Ordförande:|Namn\s+Titel\s|(?:Underbilaga|Voteringsbilaga)(?![\p{L}]))/u;
+
+/**
+ * A sheet per vote: "Ordförande: …", "Starttid …", the figures and the names per answer. A sheet
+ * whose figures do not add up to its own total keeps totals only.
+ */
+export function sheetLists(lines: readonly string[]): VoteList[] {
+  const lists: VoteList[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const next = lines.slice(i + 1, i + 4).find((l) => l.trim());
+    if (!SHEET_CHAIR.test(lines[i]!) || !/^\s*Starttid\s/.test(next ?? '')) continue;
+    const start = i;
+    const figures: Record<string, number> = {};
+    const groups: Record<number, string> = {};
+    let current: Answer | undefined;
+    for (i++; i < lines.length && !SHEET_END.test(lines[i]!); i++) {
+      const group = SHEET_GROUP.exec(lines[i]!);
+      const figure = current === undefined ? SHEET_FIGURE.exec(lines[i]!) : null;
+      if (group) current = ANSWERS[group[1]!.toLowerCase()];
+      else if (figure) figures[figure[1]!] = Number(figure[2]);
+      else if (current !== undefined) groups[current] = `${groups[current] ?? ''} ${lines[i]}`;
+    }
+    // The line that ended the sheet may start the next one.
+    i--;
+    const rows = Object.entries(groups).flatMap(([answer, text]) =>
+      [...squash(text).matchAll(partyMarks())].map((m) => ({
+        party: m[1]!,
+        answer: Number(answer) as Answer,
+      })),
+    );
+    const { Ja: yes, Nej: no, Avstår: abstain, Frånvarande: absent, Totalt: total } = figures;
+    if (yes === undefined || no === undefined) {
+      lists.push({ line: start, rows, unclear: true });
+      continue;
+    }
+    const stated: Figures = [yes, no, abstain ?? null, absent ?? null];
+    const sum = yes + no + (abstain ?? 0) + (absent ?? 0);
+    lists.push({
+      line: start,
+      rows,
+      stated,
+      ...(total !== undefined && total !== sum ? { unclear: true } : {}),
+    });
+  }
+  return lists;
+}
+
+const NUMBERED_HEADING = /^\s*Voteringslista (\d+), [Bb]ilaga \d+\s*$/u;
+const NUMBERED_FIGURE =
+  /^\s*(?:\d{1,2}:\d\d\s+)?(Ja|Nej|Avstår|Frånvarande)(?:\s*-\s*|\s+)(\d+)\s*$/u;
+
+/**
+ * Lists headed "Voteringslista 2, bilaga 3" (the heading repeated on later pages): "Ja - 67" figures,
+ * then "Name (P) Ja" rows. A list without figures for yes and no, such as a secret ballot's, is
+ * none. The paragraph is that of the item that cites the list's number.
+ */
+export function numberedLists(lines: readonly string[]): (VoteList & { number: string })[] {
+  const blocks = new Map<string, { line: number; lines: string[] }>();
+  let current: string | undefined;
+  lines.forEach((line, i) => {
+    const heading = NUMBERED_HEADING.exec(line);
+    if (heading) {
+      current = heading[1]!;
+      if (!blocks.has(current)) blocks.set(current, { line: i, lines: [] });
+    } else if (current !== undefined) blocks.get(current)!.lines.push(line);
+  });
+  return [...blocks].flatMap(([number, block]) => {
+    const figures: Record<string, number> = {};
+    const rows: string[] = [];
+    for (const line of block.lines) {
+      const figure = NUMBERED_FIGURE.exec(line);
+      if (figure) figures[figure[1]!] = Number(figure[2]);
+      else rows.push(line);
+    }
+    const { Ja: yes, Nej: no, Avstår: abstain, Frånvarande: absent } = figures;
+    if (yes === undefined || no === undefined) return [];
+    const stated: Figures = [yes, no, abstain ?? null, absent ?? null];
+    return [{ number, line: block.line, rows: namedRows(rows.join('\n')), stated }];
+  });
+}
+
+const ATTACHED_HEADING = /^\s*Protokollsbilaga (\d+)\s*$/u;
+const ATTACHED_COLUMNS = /^\s*Ledamot\s+Ja\s+Nej\s+Avstår/u;
+const ATTACHED_RESULT = /(?:^|\s)Resultat((?:\s+\d+){2,3})\s*$/u;
+const ATTACHED_CELL = /\s*(\p{Lu}[^\d]*?)\s+(Ja|Nej|Avstår|Frånvarande|Deltar inte\.?)(?=\s|$)/gu;
+
+/** The party the document writes after a name, when it writes only one. */
+function partyElsewhere(document: string, name: string): string {
+  const pattern = new RegExp(`(?<![\\p{L}-])${escapeRegExp(name)} ${partyMarks().source}`, 'gu');
+  const found = new Set([...document.matchAll(pattern)].map((m) => m[1]!));
+  return found.size === 1 ? [...found][0]! : '';
+}
+
+/**
+ * Lists headed "Protokollsbilaga 58": after the column header, rows of "Name (P) Ja", two to a
+ * line, and "Resultat 34 31". A line with anything else makes the list unclear. A member printed
+ * without a party is given the one the document writes after the same name elsewhere. The longer of
+ * the two columns is read on below the result. The same appendix printed again is passed over.
+ */
+export function attachedLists(
+  lines: readonly string[],
+  document: string,
+): (VoteList & { number: string })[] {
+  const text = squash(document);
+  const lists: (VoteList & { number: string })[] = [];
+  let heading: { number: string; line: number } | undefined;
+  let open: (VoteList & { number: string }) | undefined;
+  // A table without a result is none.
+  function close() {
+    if (open?.stated && !lists.some((l) => l.number === open!.number)) lists.push(open);
+    open = undefined;
+  }
+  lines.forEach((line, i) => {
+    const found = ATTACHED_HEADING.exec(line);
+    if (found) {
+      close();
+      heading = { number: found[1]!, line: i };
+      return;
+    }
+    if (heading && ATTACHED_COLUMNS.test(line)) {
+      open = { ...heading, rows: [] };
+      heading = undefined;
+      return;
+    }
+    if (!open) return;
+    const result = ATTACHED_RESULT.exec(line);
+    let rest = squash(result ? line.slice(0, result.index) : line);
+    const cells = [...rest.matchAll(ATTACHED_CELL)];
+    for (const [cell] of cells) rest = rest.replace(cell.trim(), '');
+    // The longer column goes on below the result; anything else there ends the table.
+    if (open.stated && squash(rest)) return close();
+    for (const [, who, answer] of cells) {
+      // Taking no part is no answer, and the result does not count it.
+      if (answer!.startsWith('Deltar')) continue;
+      const mark = [...who!.matchAll(partyMarks())].at(-1)?.[1];
+      open.rows.push({
+        party: mark ?? partyElsewhere(text, who!),
+        answer: ANSWERS[answer!.toLowerCase()]!,
+      });
+    }
+    if (squash(rest)) open.unclear = true;
+    if (!result) return;
+    const [yes, no, abstain] = result[1]!.trim().split(/\s+/).map(Number);
+    open.stated = [yes!, no!, abstain ?? null, null];
+  });
+  close();
+  return lists;
+}
+
 export interface Statement {
   totals: Figures;
+  /** The number of the appendix with this vote's list, where the next sentence cites it. */
+  list?: string;
   meaning: LocalVote['meaning'];
 }
 
@@ -228,11 +389,14 @@ const count = (word: string) => (/^inga$/i.test(word) ? 0 : Number(word));
 
 /** The wording in the sentences right before figures, if it is complete and nothing intervenes. */
 function wordingBefore(said: readonly string[], at: number, profile: MinutesProfile) {
+  const place = profile.shapes ?? NO_PLACE_SHAPES;
   let i = at - 1;
   while (i >= 0 && matches(BEFORE_FIGURES, said[i]!)) i--;
   const both = i >= 0 ? WORDING_BOTH.map((shape) => shape.exec(said[i]!)).find(Boolean) : undefined;
-  const no = i >= 0 ? WORDING_NO.exec(said[i]!) : null;
-  const yes = no && i > 0 ? WORDING_YES.exec(said[i - 1]!) : null;
+  const first = (shapes: readonly RegExp[], s: string) =>
+    shapes.map((shape) => shape.exec(s)).find(Boolean) ?? null;
+  const no = i >= 0 ? first([WORDING_NO, ...(place.wordingNo ?? [])], said[i]!) : null;
+  const yes = no && i > 0 ? first([WORDING_YES, ...(place.wordingYes ?? [])], said[i - 1]!) : null;
   const found = both?.groups ?? (yes && no ? { ...yes.groups, ...no.groups } : undefined);
   if (!found) return undefined;
   return { yes: safeMeaning(found.yes!, profile), no: safeMeaning(found.no!, profile) };
@@ -247,14 +411,18 @@ function wordingNumbered(said: readonly string[], n: string, profile: MinutesPro
   return { yes: safeMeaning(yes, profile), no: safeMeaning(no, profile) };
 }
 
-const figuresOf = (sentence: string) =>
-  FIGURES.map((shape) => shape.exec(sentence)).find(Boolean) ?? undefined;
+const figuresOf = (sentence: string, place: PlaceShapes) =>
+  [...FIGURES, ...(place.figures ?? [])].map((shape) => shape.exec(sentence)).find(Boolean) ??
+  undefined;
+
+const CITES_APPENDIX = /(?<!\p{L})redovisas i protokollsbilaga (\d+)/u;
 
 /** The votes one section reports in known sentences. */
 export function statements(text: string, profile: MinutesProfile): Statement[] {
   const said = sentences(text);
+  const place = profile.shapes ?? NO_PLACE_SHAPES;
   const votes = said.flatMap((sentence, i) => {
-    const m = figuresOf(sentence);
+    const m = figuresOf(sentence, place);
     if (!m) return [];
     const next = said[i + 1] ?? '';
     const abstained = ABSTAINED.exec(next);
@@ -262,20 +430,46 @@ export function statements(text: string, profile: MinutesProfile): Statement[] {
     const totals: Figures = [
       Number(m[1]),
       Number(m[2]),
-      abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
+      // Some places give the abstentions in the sentence of the figures.
+      m[3] ? Number(m[3]) : abstained ? Number(abstained[1]) : both ? count(both[1]!) : null,
       both ? count(both[2]!) : null,
     ];
     const n = NUMBERED_FIGURES.exec(sentence)?.[1];
     const meaning = n ? wordingNumbered(said, n, profile) : wordingBefore(said, i, profile);
-    return [{ totals, meaning, numbered: n !== undefined && meaning !== undefined }];
+    const list = CITES_APPENDIX.exec(next)?.[1];
+    return [
+      {
+        totals,
+        meaning,
+        numbered: n !== undefined && meaning !== undefined,
+        ...(list ? { list } : {}),
+      },
+    ];
   });
+  if (place.figurePair) {
+    const [forYes, forNo] = place.figurePair;
+    said.forEach((sentence, i) => {
+      const yes = forYes.exec(sentence)?.groups;
+      const no = yes && forNo.exec(said[i + 1] ?? '')?.groups;
+      if (!yes || !no) return;
+      const meaning = { yes: safeMeaning(yes.yes!, profile), no: safeMeaning(no.no!, profile) };
+      // Each vote has its own wording, so it counts as tied like a numbered one.
+      const abstained =
+        no.abstained ?? place.pairAbstained?.exec(said[i + 2] ?? '')?.groups?.abstained;
+      const abstain = abstained === undefined ? null : abstained === 'En' ? 1 : Number(abstained);
+      votes.push({ totals: [Number(yes.n), Number(no.n), abstain, null], meaning, numbered: true });
+    });
+  }
   // With several votes every one needs its own wording, and none may be left over.
-  const wordings = said.filter((s) => matches([...WORDING_BOTH, WORDING_NO], s)).length;
+  const wordings = said.filter((s) =>
+    matches([...WORDING_BOTH, WORDING_NO, ...(place.wordingNo ?? [])], s),
+  ).length;
   const tied =
     votes.length < 2 ||
     votes.every((v) => v.numbered) ||
     (wordings === votes.length && votes.every((v) => v.meaning !== undefined));
   return votes.map((v) => ({
+    ...('list' in v ? { list: v.list } : {}),
     totals: v.totals,
     meaning: (tied ? v.meaning : undefined) ?? noMeaning(),
   }));
@@ -311,16 +505,22 @@ export function itemStatements(
     votes.push(s);
     from.push(heading);
   }
+  const place = profile.shapes ?? NO_PLACE_SHAPES;
   const known = (s: string) =>
-    figuresOf(s) !== undefined ||
+    figuresOf(s, place) !== undefined ||
     matches(
       [
         ...WORDING_BOTH,
         WORDING_YES,
         WORDING_NO,
+        ...(place.wordingYes ?? []),
+        ...(place.wordingNo ?? []),
+        ...(place.besideVote ?? []),
         NUMBERED_YES,
         NUMBERED_NO,
         ...BEFORE_FIGURES,
+        ...(place.figurePair ?? []),
+        ...(place.pairAbstained ? [place.pairAbstained] : []),
         ABSTAINED,
         ABSTAINED_ABSENT,
       ],
@@ -385,11 +585,21 @@ export function itemVotes(
   const warnings: ParseWarning['code'][] = [];
   const rest = [...lists];
   const take = (index: number) => (index < 0 ? undefined : rest.splice(index, 1)[0]);
+  // A vote that cites its list takes that one and no other: several often have the same figures.
+  const cited = (s: Statement) => s.list !== undefined && lists.some((l) => l.number === s.list);
   const paired: (VoteList | undefined)[] = stated.map((s) =>
-    take(rest.findIndex((l) => l.stated?.[0] === s.totals[0] && l.stated[1] === s.totals[1])),
+    cited(s) ? take(rest.findIndex((l) => l.number === s.list)) : undefined,
   );
+  stated.forEach((s, i) => {
+    if (cited(s)) return;
+    paired[i] = take(
+      rest.findIndex((l) => l.stated?.[0] === s.totals[0] && l.stated[1] === s.totals[1]),
+    );
+  });
   // What is left is paired in order, and then shows up as a mismatch below.
-  for (let i = 0; i < paired.length; i++) paired[i] ??= take(rest.length ? 0 : -1);
+  stated.forEach((s, i) => {
+    if (!cited(s)) paired[i] ??= take(rest.length ? 0 : -1);
+  });
 
   const build = (
     list: VoteList | undefined,

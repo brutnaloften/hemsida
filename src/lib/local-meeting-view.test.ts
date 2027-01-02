@@ -108,7 +108,7 @@ describe('meetingView', () => {
   it('gives a totals-only vote no party on any side and says so', () => {
     const [totals] = view.decisions.at(-1)!.votes;
     expect(totals!.sides).toEqual([[], [], []]);
-    expect(totals!.notes[0]).toContain('hur partierna röstade');
+    expect(totals!.notes.join(' ')).toContain('hur partierna röstade');
   });
 
   it('builds no page for a meeting with nothing to list', () => {

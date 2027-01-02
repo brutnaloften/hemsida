@@ -6,13 +6,19 @@
 const WORDS = [
   // The fixed parts of MeetingPlus paths.
   'agenda committees namnder protocol styrelsen styrelser sv welcome',
+  // The fixed parts of Uppsala's paths.
+  'contentassets kommun politik organisation ledning moten',
+  // The fixed parts of Region Jönköpings län's paths.
+  'demokrati globalassets rjl',
+  // The fixed parts of Region Kalmar län's paths, and its signed files.
+  'dokument insyn justerade paverkan m signed',
   // The bodies and their meetings, as slugs write them ("fulllmaktiges" is Stockholm's own).
   'fullmaktige fullmaktiges kf kommunfullmaktige kommunfullmaktiges kommunfulllmaktiges',
   'regionfullmaktige regionfullmaktiges rf',
   'budget budgetmote extra extrainsatt mote motet sammantrade sammantradet sammantradesprotokoll',
   // Minutes.
   'anslag bilaga bilagor debatt del den direktjusterad direktjustering for fran justerad justerat',
-  'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer',
+  'justering komplett med och offentlig offentligt omedelbar omedelbart par paragraf paragrafer sign',
   'protokoll protokollet protokollsutdrag reservationer s signerad signerat ss utan',
   'januari februari mars april maj juni juli augusti september oktober november december',
 ]
@@ -24,6 +30,15 @@ const plain = (word: string) =>
 
 /** Numbers of dates, paragraphs and the host's ids; not long enough for an identity number. */
 const NUMBER = /^(\d{0,6}|20\d{6})$/;
+
+/**
+ * The start of a Sitevision download path: the CMS's node id and a time in milliseconds, which
+ * name nobody. Only at the very start, so that no other long number passes.
+ */
+const SITEVISION_ID = /^\/download\/18\.[0-9a-f]{10,30}\/1\d{12}\//;
+
+/** A host's id of a file: 32 hexadecimal digits, which name nobody. */
+const HOST_ID = /^[0-9a-f]{32}$/;
 
 /**
  * The two URL shapes of Netpublicator that are stored: a document and a meeting in the reader. Apart
@@ -40,8 +55,12 @@ const NETPUBLICATOR = (() => {
   ].map((source) => new RegExp(`^${source}$`));
 })();
 
+/** A meeting's folder in Region Stockholm's archive: the fixed page and hexadecimal ids. */
+const STOCKHOLM_FOLDER =
+  /^https:\/\/www\.regionstockholm\.se\/demokrati-politik\/protokoll-och-handlingar\/hitta-politiska-sammantradeshandlingar\/arkiv---leta-bland-aldre-handlingar\/regionfullmaktiges-arkiv-for-moteshandlingar\/\?path=[0-9a-f]{10,}(?:-[0-9a-f]{10,})*$/;
+
 export function isClearUrl(url: string, placeWords: readonly string[] = []): boolean {
-  if (NETPUBLICATOR.some((shape) => shape.test(url))) return true;
+  if (NETPUBLICATOR.some((shape) => shape.test(url)) || STOCKHOLM_FOLDER.test(url)) return true;
   if (!URL.canParse(url)) return false;
   const { pathname, search, hash, username, password } = new URL(url);
   if (username || password || hash) return false;
@@ -52,11 +71,15 @@ export function isClearUrl(url: string, placeWords: readonly string[] = []): boo
   } catch {
     return false;
   }
+  path = path.replace(SITEVISION_ID, '/');
   // An identity number written with a hyphen.
   if (/\d{6}[-_ ]\d{4}(?!\d)/.test(path)) return false;
   const known = new Set([...WORDS, ...placeWords.map(plain)]);
   return path
     .split(/[^\p{L}\p{M}\p{N}]+/u)
     .map(plain)
-    .every((word) => NUMBER.test(word) || known.has(word) || /^ss?\d{1,4}$/.test(word));
+    .every(
+      (word) =>
+        NUMBER.test(word) || known.has(word) || HOST_ID.test(word) || /^ss?\d{1,4}$/.test(word),
+    );
 }

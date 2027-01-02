@@ -252,7 +252,10 @@ Limits, to look for in a hand check:
   any other number that wraps onto its own line can be lost from a title or a sentence.
 - The object of a known yes is free text: a second decision joined to it with "och" is not seen,
   unless it holds a word an approval may not (`QUALIFIER`).
-- An election's outcome is often `not_stated`; elections are not counted as decisions.
+- An election's outcome is often `not_stated`; elections are not counted as decisions. Appointments and
+  replacements are elections too: by the title ("Ny ersättare …", "Slutgiltig rösträkning och
+  mandatfördelning"), or where the decision begins "Fullmäktige förrättar valen". Another wording stays a
+  `decision`. Decisions on the pay (arvode) of named members are decisions.
 - Paragraph headings written "RF § 219 …" with decisions under "Regionfullmäktiges beslut" (Region
   Gotland) are not read: the meeting gives `no_items`.
 - Where the figures in the text are an unknown sentence ("Med 26 ja-röster och 29 nej-röster finner
@@ -363,6 +366,23 @@ minutes, so a meeting is polled until its protocol is there.
   opened.
 - The fetch step gets the `LOCAL_PROXY_URL` and `LOCAL_PROXY_KEY` secrets ("Proxy for Malmö"); no other step
   does.
+
+## Checks
+
+`tools/check-invariants.ts` (report only, in the CI job summary and `invariants.yml`) checks the committed
+local data:
+
+| Rule                       | Finding                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------- |
+| `local-votes-over-seats`   | A party has more votes (absent included) than seats.                                            |
+| `local-votes-over-council` | A vote's totals are above the council size.                                                     |
+| `local-meeting-unread`     | Minutes gave no items, or more than half of at least 3 decisions and motion answers are unread. |
+| `local-protocol-late`      | A stored meeting is older than 45 days and has no document.                                     |
+| `local-place-quiet`        | A place's newest meeting is more than 90 days old, June to August not counted.                  |
+| `local-motion-still-open`  | A motion is `open` in the list and a motion answer with its diarienummer settled it.            |
+
+The ingest writes a meeting only when it has minutes, so `local-protocol-late` does not see a meeting that
+never got a file.
 
 ## Adding a place
 
@@ -487,6 +507,267 @@ taken as the minutes: a meeting that lists only these has none yet.
 Traps: `/api/v2.0/meetings/<id>/download/Protocol` packs the minutes with every attachment (a ZIP at Halland,
 up to about 200 MB at Västmanland) and is never used; some links are relative `/welcome-sv/` ones; Stockholm
 redirects a date without a meeting to `/404`, so meeting URLs are only taken from the list.
+
+### Region Halland and Region Örebro län (hemsida-iemu.16, 2027-01-02)
+
+Every meeting from 2026-10-15 with minutes: 3 and 2 meetings, 64 and 40 items. Neither place's host
+challenged a request, and no minutes came as a ZIP. The shapes were written from these same minutes. Hand
+check by the model that wrote the profiles, not a person; the counts of Halland's vote table were also made
+by a separate script over the layout text.
+
+| Check                                            | Halland                           | Örebro län           |
+| ------------------------------------------------ | --------------------------------- | -------------------- |
+| Paragraphs                                       | all accounted for                 | all accounted for    |
+| Recorded votes                                   | 2: one per party, one totals only | none recorded        |
+| Reserving parties                                | 6 of 6, none wrong                | 35 of 35, none wrong |
+| `not_stated` among decisions and motion answers  | 0 of 16                           | 1 of 10 (10 %)       |
+| Decision titles cut with "…"                     | 0                                 | 0                    |
+| Generic titles ("Ärende", "Motion" and the like) | 4 of 64                           | 7 of 40              |
+
+Halland's § 137 (2026-11-18) keeps totals only because the minutes contradict themselves: 45-26 in the text,
+46-25 in the appendix. Örebro län's one unread decision prints the board's proposal where the decision
+should be.
+
+No generic title here replaces a printed title that was free of names. Halland: three are "Anmälan av
+motioner" as printed, and one election item prints a name. Örebro län: one is the printed "Valärenden", and
+six motions filed or interpellations and questions answered print names, so their subjects are lost too.
+
+**Neither place is `handChecked`.** On three older minutes each, from the previous council and not used for
+the shapes, decisions and motion answers are mostly unread, so the weekly run does not take the places
+(hemsida-iemu.58). All paragraphs of the six are read.
+
+| Older minutes                                 | `not_stated`                                            |
+| --------------------------------------------- | ------------------------------------------------------- |
+| Halland 2025-04-23, 2025-12-03, 2026-06-17    | 38 of 48 (79 %): 21 of 21, 12 of 12, 5 of 15            |
+| Örebro län 2025-12-12, 2026-04-08, 2026-06-15 | 33 of 38 (87 %); 29 of 38 after two of the shapes above |
+
+Örebro län prints vote totals only, never per party, and no vote of its older minutes is read
+(`vote_figures_not_read`).
+
+| Place      | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ---------- | -------------- | -------------------------------- | --------------------- |
+| Halland    | 9              | 7.9                              | about 9               |
+| Örebro län | 6              | 14.2                             | about 6               |
+
+No model is used.
+
+## Link lists
+
+`tools/lib/local/adapters/link-list.ts`, adapter `linklist`: plain HTML pages that link the minutes as PDFs. One
+entry per host says which links are meetings, or which files a list links itself, and which file names are the
+council's minutes. The date of a
+meeting is read from its page's path. Uppsala links one page per meeting under `.../moten/<year>/<day>/`; a
+paragraph adjusted at once is a PDF of its own there, and the two are merged. The list shows the current year.
+
+Uppsala's minutes write a decision as "Kommunfullmäktige beslutar" and "att …" points (the `ATT_` shapes),
+reservations as "Närvarande ledamöter (X) reserverar sig …", votes in "Omröstningsdetaljer", titles over short
+lines up to the case number (`titleUntilBreak`) and movers after the subject (`moversLast`).
+
+### Uppsala (hemsida-iemu.18, 2027-01-02)
+
+All three meetings from 2026-10-15 with minutes, 127 items. Hand check of every item of 2026-11-09 and of every
+vote and reservation in all three, by the model that wrote the profile, not a person; votes and reservations
+were also counted by a separate script over the PDF text. The shapes were written from these same minutes, so
+later minutes will read worse.
+
+| Check                                                   | Result                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| Paragraphs                                              | all in the PDFs; the minutes of 2026-12-14 have no 126 |
+| Recorded votes (yes, no, abstain, absent and per party) | 3 of 3 exact                                           |
+| Reserving parties in 15 items                           | 34 of 34, none wrong                                   |
+| `not_stated` among 28 decisions and motion answers      | 2 (7 %): the budget and one motion with two answers    |
+| Titles cut with "…"                                     | 0                                                      |
+
+| Place   | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ------- | -------------- | -------------------------------- | --------------------- |
+| Uppsala | 9              | 2.1                              | about 15              |
+
+No model is used.
+
+### Region Jönköpings län (hemsida-iemu.48, 2027-01-02)
+
+The year page links the PDFs and there is no page per meeting, so a meeting is the "protokoll-…" files of one
+date (the date in their path, the first day of a two-day meeting) and its `url` is the start page's with the
+date as fragment, also once the year has a page of its own. Year pages of the term are followed. A file that
+says "protokoll", has a date in its path and another name gives `file_not_understood`; a "beslut-rf-…" file, a single decision
+printed on its own, is not read.
+
+Decisions are verb-first points under "Regionfullmäktige" ("• Fastställer …"), a vote is two sentences
+("JA - för att … röstar 67 ledamöter.", "NEJ - …") and its list is appended as "Voteringslista 2, bilaga 3",
+tied to the one item that cites that number. A secret ballot's list has no yes and no, and is not a vote.
+The profile names every header line, so no line is dropped for being repeated (`furnitureOnly`); the shapes
+are `RJL_*` in `shapes.ts` and are tried here only. A bare "§ 117" after a date and before a bullet is a
+wrapped reference, not a paragraph (`wrappedReferences`), and a case number is read only after
+"Diarienummer:".
+
+Both meetings from 2026-10-15 with minutes, 67 items. Hand check of every item of 2026-11-10 and of the
+decision and motion items, the vote and the reservations of both, by the model that wrote the profile, not a
+person; the vote's list was also counted by party with a separate script over the PDF text. The shapes were
+written from these same minutes, so later minutes will read worse.
+
+| Check                                                   | Result       |
+| ------------------------------------------------------- | ------------ |
+| Paragraphs                                              | 143-209, all |
+| Recorded votes (yes, no, abstain, absent and per party) | 1 of 1 exact |
+| Reserving parties in 4 items                            | 6 of 6       |
+| `not_stated` among 15 decisions and motion answers      | 0            |
+| Titles cut with "…"                                     | 0            |
+
+| Place     | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| --------- | -------------- | -------------------------------- | --------------------- |
+| Jönköping | 4              | 8.9                              | about 7               |
+
+**Not in the weekly run.** On minutes the shapes were not written from, six earlier meetings of the same
+council (2024-11-05 to 2026-10-06), 53 of 99 decisions and motion answers are `not_stated` (54 %, bar 10 %),
+so `handChecked` is not set (`hemsida-iemu.54`). All their paragraphs are read except §§ 140-142 of
+2026-10-06, which are printed out of order and reported as `missing_paragraph`.
+
+Limits: an election's outcome is not read. A vote of an item that is the last of its minutes is not tied to its
+list, and a lead-in that begins a page is taken for the page header (the decision is then `not_stated`). A list
+headed "Bilaga 2, voteringslista 1" is not read, and the vote has totals only. Absent members are in no list,
+so their number is not stored. The secret ballot of 2026-11-10 § 147 gives `vote_figures_not_read`.
+
+### Region Kalmar län (hemsida-iemu.49, 2027-01-02)
+
+One list page links every body's PDFs for all years; only the `regionfullmaktige` folder is read. A meeting
+is the files of one date, so the paragraphs adjusted at once (a file of their own, with numbers far apart)
+are merged with the rest. A paragraph heading is told by what follows its number, "Ärendenummer"
+(`headingHead`), so a "§ 117" wrapped in a list of documents is never one. Handling is printed after a rule
+inside "Bakgrund" or "Överläggning" and has no heading (`sectionStarts`). A vote's list is an appendix,
+"Protokollsbilaga 58", with two members a row and the answer spelled out (`attached`), and each vote is tied
+to the appendix the sentence after its figures cites, since dozens of votes have the same figures. "Deltar
+inte." is no answer. A member printed without a party is given the one written after the same name
+elsewhere in the document. Nominations and extended appointments are elections (`titleKinds`).
+
+Both meetings from 2026-10-15 with minutes, 88 items. Hand check of every item of 2026-10-19 and of the
+decision and motion items, the votes and the reservations of 2026-11-25, by the model that wrote the
+profile, not a person; the votes were also counted by a separate script over the PDF text. The shapes were
+written from these same minutes.
+
+| Check                                               | Result                                  |
+| --------------------------------------------------- | --------------------------------------- |
+| Paragraphs                                          | 114-201, all accounted for              |
+| Recorded votes (yes, no, abstain and per party)     | 61 of 63 per party, 2 totals only       |
+| Reserving parties                                   | 3 of 3, none wrong                      |
+| `not_stated` among 21 decisions and motion answers  | 2 (10 %): the budget and one regulation |
+| Titles generic ("Valärende", a person's foundation) | 5, all elections                        |
+
+The minutes of 2026-11-25 contradict their own appendices for two budget votes (bilaga 43 and 44); those
+keep the totals of the text, with `vote_sum_mismatch`. One figures sentence there reads "34 jam 20 nej", and
+one names another proposal's number than the wording above it.
+
+**Older minutes, not fitted to:** the share of `not_stated` is far over the bar, so `handChecked` is not set
+and the weekly run does not take the place. Measured before any change was made for them.
+
+| Minutes    | `not_stated` among decisions and motion answers |
+| ---------- | ----------------------------------------------- |
+| 2025-05-22 | 24 of 27                                        |
+| 2025-09-25 | 12 of 14                                        |
+| 2025-11-26 | 4 of 14                                         |
+| 2026-03-05 | 8 of 18                                         |
+| 2026-05-28 | 20 of 31                                        |
+| 2026-09-24 | 5 of 6                                          |
+| All        | 73 of 110 (66 %)                                |
+
+All their paragraphs are read (checked against the list on each front page). Most of their votes are lost:
+the figures are in sentences no shape knows (method `not_stated`), and in 2025-11-26 the chair's row wraps
+in every list, so its 73 votes keep totals only.
+
+| Place         | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ------------- | -------------- | -------------------------------- | --------------------- |
+| Region Kalmar | 4              | 15                               | about 30              |
+
+No model is used.
+
+## Sitevision
+
+`tools/lib/local/adapters/sitevision.ts`, adapter `sitevision`: file lists held as JSON in the page
+(`AppRegistry.registerInitialState`). There is no page per meeting, so a meeting is the files that begin with
+its date ("2026-10-21 Kommunfullmäktige.pdf", "… § 296, 332.pdf" for paragraphs adjusted apart) and its `url`
+is the list's with the date as fragment. A download path starts with the CMS's node id and a timestamp, which
+`slugs.ts` passes over.
+
+Örebro's minutes lead into a decision with "Kommunfullmäktige beslutar:" and dashed or numbered points, write
+the chair's finding by name, head reservations "Reservation" in every item (the last one too) and print
+paragraphs adjusted apart with numbers that are not consecutive. The profile says all this
+(`headings`, `decisionLead`, `paragraphGaps`, `reservationSection`, `shapes`); the shapes are `OREBRO_*` in
+`shapes.ts` and are tried for Örebro only. A paragraph number outside the longest run is an item only where
+"Kommunfullmäktige beslutar:" follows its heading and no appendix has begun; any other heading with sections
+is reported as `missing_paragraph`. A dated "Kommunfullmäktige" PDF whose name is not understood is reported
+as `file_not_understood`.
+
+### Örebro (hemsida-iemu.19, 2027-01-02)
+
+All three meetings from 2026-10-15 with minutes, 160 items. Hand check of every item of 2026-10-21 against the
+PDF text and of the decision and motion items of the two other meetings, by the model that wrote the profile,
+not a person; reserving parties were also counted by a separate script over the PDF text. The shapes were
+written from these same minutes, so later minutes will read worse.
+
+| Check                                               | Result                                                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Paragraphs                                          | 285-444, all accounted for                                                          |
+| Recorded votes                                      | none in the three meetings                                                          |
+| Reserving parties                                   | 82 of 87, none wrong                                                                |
+| `not_stated` among 110 decisions and motion answers | 7 (6 %), the budget among them                                                      |
+| Titles cut with "…" or generic                      | 2 cut (a motion naming two private persons), 4 questions and most elections generic |
+
+The five missed parties: SD, ÖrP, KD and L in § 405, where two reservations run into one sentence in the
+minutes, and ÖrP in § 332, where an appendix follows the last reservation without a heading. No votes were recorded, so the reading of Örebro's
+votes ("Ja-röst lämnas av …" in earlier terms) is not written.
+
+| Place  | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ------ | -------------- | -------------------------------- | --------------------- |
+| Örebro | 6              | 3.9                              | about 20              |
+
+Västerås uses the same CMS with server-rendered links and is not ingested yet: three of its four meetings
+have image-only minutes.
+
+## Region Stockholm
+
+`www.regionstockholm.se` keeps the minutes in a server-rendered folder tree (`?path=<ids>`): the archive
+holds a folder per year, a year one per meeting named by its date, a meeting a folder "Protokoll", and
+that links the PDFs at `docs.netpublicator.com`. The adapter (`region-stockholm`) goes down the term's
+years, follows "Nästa Sida", and takes only documents labelled as the council's minutes. Paragraphs
+adjusted at once are PDFs of their own and join the meeting's file. The agenda entries beside "Protokoll"
+name members and are neither followed nor stored.
+
+The profile (`region/stockholm`) takes the paragraphs of the table of contents and no others, removes the
+running header before a sentence is read, and reads nothing after "Skickas till" (appendices and extracts
+of other bodies) except the vote sheets of an item that says its votes are in a "voteringsbilaga". A sheet
+lists every member under their answer; the names are counted by party mark and never kept, and a sheet
+whose counts differ from its own totals is kept as totals with `vote_sum_mismatch`. Its sentence shapes
+are tried for Region Stockholm only.
+
+**What a vote was on.** Each sheet is tied to the wording in the item ("Den som önskar … röstar ja. Den som
+önskar … röstar nej.", in the past tense in earlier minutes) by its figures. A vote is often on a
+counter-proposal or an amendment only, so it says nothing about the decision without that wording.
+
+**Limit:** the 40 votes of the budget (§ 323, 2026-12-08) are worded only in the table of Bilaga A, which is
+not read. They are stored without wording, and the page says once above them that we could not read what
+they were about. This holds for any item with several votes of which none has wording; a single vote, or an
+unread vote beside read ones, has the line under itself.
+
+### Hand check (hemsida-iemu.20, 2027-01-02)
+
+The three meetings since 2026-10-15 with minutes (2026-11-03, 2026-11-17 and 2026-12-08, six PDFs, 59
+items): every item of 2026-11-17, and every recorded vote and reservation of all three, against the PDFs,
+with a second count of the vote sheets by a separate script. The figures of the 41 sheets of 2026-12-08 also
+agree with those the minutes give in running text. The wording of yes and no of the four votes worded in the
+items (three in § 305, one in § 330) was checked against the text; the other 40 are the budget's.
+
+| Check                                              | Result                                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Paragraphs                                         | 276-334, all accounted for                                                         |
+| Recorded votes (yes, no, abstain and per party)    | 44 of 44 exact                                                                     |
+| Reserving parties                                  | 9 of 9, none wrong                                                                 |
+| `not_stated` among 19 decisions and motion answers | 1 (5 %): the budget                                                                |
+| Titles cut with "…" or generic                     | interpellations that name a person, and titles with an unknown name or parenthesis |
+
+| Place            | Requests a run | MB downloaded a run, empty cache | Committed, KB a month |
+| ---------------- | -------------- | -------------------------------- | --------------------- |
+| Region Stockholm | 17             | 12.9                             | about 20              |
+
+No model is used.
 
 ## Netpublicator
 

@@ -7,9 +7,26 @@
  * How a vote appendix lists the members:
  * - `named`: "Name (P), Ledamot Ja", running text or one per line;
  * - `columns`: a table where the column of an X is the vote (needs the layout text);
- * - `grouped`: a heading per answer ("Röstat JA") followed by the names.
+ * - `grouped`: a heading per answer ("Röstat JA") followed by the names;
+ * - `sheets`: a printed sheet per vote from the voting system, with its figures and the names under
+ *   "Följande personer har röstat: …";
+ * - `numbered`: a list per vote headed "Voteringslista 2, bilaga 3", with "Ja - 67" figures and
+ *   "Name (P) Ja" rows; the item cites the list's number;
+ * - `attached`: a "Protokollsbilaga 58" per vote, a table of two members a row with the answer
+ *   spelled out, closed by "Resultat 34 31"; the item cites the appendix's number.
  */
-export type VoteListFormat = 'named' | 'columns' | 'grouped';
+import {
+  HALLAND_SHAPES,
+  KALMAR_SHAPES,
+  OREBRO_LAN_SHAPES,
+  JONKOPING_SHAPES,
+  OREBRO_SHAPES,
+  OSTERGOTLAND_SHAPES,
+  STOCKHOLM_SHAPES,
+  type PlaceShapes,
+} from './shapes.ts';
+
+export type VoteListFormat = 'named' | 'columns' | 'grouped' | 'sheets' | 'numbered' | 'attached';
 
 export interface MinutesProfile {
   /** Matches the case number in the head of an item. */
@@ -21,7 +38,25 @@ export interface MinutesProfile {
    * A title may wrap early and runs to the case number line under it, however short its lines are.
    * Without one, the lengths of the lines decide.
    */
-  titleRunsToCaseNumber: boolean;
+  titleRunsToCaseNumber?: boolean;
+  /**
+   * The line that leads into a decision ("Kommunfullmäktige beslutar:"): it is dropped, and so are
+   * the dashes that mark its points.
+   */
+  decisionLead?: RegExp;
+  /**
+   * The points under the lead-in are each opened by "att" and a wide space, with no number or dash
+   * to tell them apart.
+   */
+  attPoints?: boolean;
+  /** The points under the lead-in may be marked with bullets, not only dashes. */
+  bulletPoints?: boolean;
+  /** Sentence shapes of this place alone (shapes.ts). */
+  shapes?: PlaceShapes;
+  /** Paragraphs adjusted apart are printed on their own, with numbers that are not consecutive. */
+  paragraphGaps?: boolean;
+  /** Each item prints its reservations under "Reservation", the last one too. */
+  reservationSection?: boolean;
   /** Local parties and other spellings, as the minutes write them, to party codes. */
   parties: Readonly<Record<string, string>>;
   /**
@@ -34,13 +69,59 @@ export interface MinutesProfile {
    * clears URLs). A word, or a whole name of several words where one of them could be a person's.
    */
   titleNames: readonly string[];
+  /**
+   * Whole phrases with capitals that are no person's name and that the wording of a vote may keep.
+   */
+  meaningNames?: readonly string[];
+  /**
+   * The title is every line up to the case number, a heading or a blank, however short the lines:
+   * without it a short line that does not end mid-phrase ends the title.
+   */
+  titleUntilBreak?: boolean;
+  /** The minutes open with a list of their paragraphs: those are the items, and no others. */
+  contentsList?: boolean;
+  /** Lines at the top or bottom of a page that are its header or footer, however few repeat them. */
+  pageFurniture?: RegExp;
+  /**
+   * `pageFurniture` names every header and footer line, so no line is dropped for being repeated:
+   * the lead-in of a decision would be, where it stands near the top of many pages.
+   */
+  furnitureOnly?: boolean;
+  /** Lists of documents wrap a "§ 117" onto a line of its own, which is no paragraph heading. */
+  wrappedReferences?: boolean;
+  /** A line that ends the title of an item without a case number. */
+  titleStop?: RegExp;
+  /**
+   * An item ends at its list of recipients: what is printed after it is an appendix, of which only
+   * the vote lists are read.
+   */
+  endsAtRecipients?: boolean;
+  /** A title names the movers after the subject ("… om X från A (M)"): they are taken off. */
+  moversLast?: boolean;
+  /**
+   * What follows the number on a paragraph heading, the case number: no other line with a "§" is a
+   * heading, and it is no part of the title.
+   */
+  headingHead?: RegExp;
+  /** The end of a title that names who moved the matter: taken off. */
+  titleTail?: RegExp;
+  /** A passage in quotation marks in a decision is the adopted wording, not a decision of its own. */
+  quotedWordings?: boolean;
+  /** A line where the appendices begin: the last item ends there. */
+  appendixStart?: RegExp;
+  /** Taken off each line before it is read: rules between parts, bullets before a wording. */
+  lineMarks?: readonly RegExp[];
+  /**
+   * Lines that begin a section that has no heading of its own. `afterSentence`: only where the line
+   * before ends a sentence, and not inside the decision.
+   */
+  sectionStarts?: readonly { pattern: RegExp; heading: string; afterSentence?: boolean }[];
 }
 
 const DEFAULT: MinutesProfile = {
   diarienummer: /\b[A-ZÅÄÖ]{1,6}[- ]?\d{4}[-/]\d{1,5}\b/,
   voteLists: ['named'],
   headings: {},
-  titleRunsToCaseNumber: false,
   parties: {},
   titleWords: [],
   titleNames: [],
@@ -98,6 +179,7 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       Sammanträdet: 'Anteckning',
     },
     titleRunsToCaseNumber: true,
+    shapes: OSTERGOTLAND_SHAPES,
     titleWords: ['Östergötland', 'Östergötlands', 'Region'],
     titleNames: [
       ...['Arvodesbestämmelser', 'Avgiftsbestämmelser', 'Bas', 'Bedömning', 'Folktandvården'],
@@ -122,10 +204,268 @@ const PROFILES: Record<string, Partial<MinutesProfile>> = {
       'Hur skyddas förvaring',
     ],
   },
+  'kommun/uppsala': {
+    diarienummer: /\b[A-Z]{2,4}-\d{4}-\d{5}\b/,
+    voteLists: ['grouped'],
+    parties: { UP: 'UPDEM' },
+    titleWords: ['Uppsala'],
+    titleNames: [
+      ...['Delårsuppföljning', 'Godkännande', 'Inlämnade', 'Inträdesordning', 'IOP'],
+      ...['Funktionsrätt', 'Jälla', 'Jällagymnasiet', 'Justitieombudsmannens', 'Kulturlyftet'],
+      ...['Löten', 'Storvreta', 'Tantjour', 'UKK'],
+      'Gunsta Busshållplats',
+      'IK Sirius',
+      'Ko på rot',
+      'Stadsskogens naturreservat',
+      'Svenska Kommun Försäkrings AB',
+      'Uppsala konsert & kongress',
+      'Uppsala konsert och kongress',
+    ],
+    titleUntilBreak: true,
+    moversLast: true,
+  },
+  'kommun/orebro': {
+    diarienummer: /\bKs \d{1,5}\/20\d\d\b/,
+    voteLists: [],
+    headings: {
+      Ärendebeskrivning: 'Ärendet',
+      Yrkande: 'Yrkanden',
+      Proposition: 'Propositionsordning',
+    },
+    decisionLead: /^\s*Kommunfullmäktige beslutar:\s*$/u,
+    shapes: OREBRO_SHAPES,
+    parties: { ÖrP: 'ÖrP' },
+    titleUntilBreak: true,
+    paragraphGaps: true,
+    reservationSection: true,
+    titleWords: ['Örebro', 'Örebros'],
+    titleNames: [
+      ...['AI', 'Aktieöverlåtelse', 'Drottninggatan', 'FINSAM', 'Fullmäktiges', 'Kommunstyrelse'],
+      ...['Kumbro', 'Lekeberg', 'Meetings', 'Ordning', 'QR', 'Resecentrum', 'Reviderade'],
+      ...['Revisionskollegiet', 'Riktlinjer', 'Sammanträdestider', 'Skattesats', 'Stadsrevisionen'],
+      ...['Södercity', 'Upprättande', 'Välkomsthälsning', 'Årsredovisning', 'Ölmbrotorp'],
+      ...['Örebroporten', 'Övergripande', 'ÖSB'],
+      'Närkes Kil',
+      'Kilsmo',
+      'Ej',
+      'Enkel',
+    ],
+  },
+  'region/stockholm': {
+    // Not the protocol's own number, which every page header carries.
+    diarienummer: /(?<!PROTOKOLL {1,3})\bRS \d{4}-\d{4}\b(?! {0,3}PROTOKOLL)/u,
+    voteLists: ['sheets'],
+    headings: {
+      'I ärendet yttrar sig': 'Yttranden',
+      'I ärendet yttrade sig': 'Yttranden',
+      'Särskilda uttalanden': 'Särskilda yttranden',
+      'Skickas till': 'Expedieras till',
+    },
+    decisionLead:
+      /^\s*(?:Regionfullmäktige|Fullmäktige) beslut(?:ar|ade)(?: även)? följande[.:]\s*$/u,
+    contentsList: true,
+    reservationSection: true,
+    pageFurniture:
+      /^\s*(?:Regionfullmäktige|(?:RS \d{4}-\d{4} )?PROTOKOLL(?: RS \d{4}-\d{4})?|\d{4}-\d\d-\d\d(?: ?[–-] ?\d{4}-\d\d-\d\d)?|Ordförande Justerare Exp\. datum Sign\.|\d{1,3} \(\d{1,3}\))\s*$/u,
+    titleStop: /^Inled(?:s|des) kl\./u,
+    endsAtRecipients: true,
+    shapes: STOCKHOLM_SHAPES,
+    titleUntilBreak: true,
+    titleWords: ['Stockholm', 'Stockholms', 'Region'],
+    titleNames: [
+      ...['Arvodesreglemente', 'Befrielse', 'Bekräftande', 'Bordlagd', 'Delårsrapport'],
+      ...['Entledigande', 'Folktandvården', 'Förnyat', 'Genomförandeavtal', 'Hagabron'],
+      ...['Hagastaden', 'Hemställan', 'Inledning', 'Kommunalförbundet', 'Landstingshuset'],
+      ...['Locum', 'LOCUM', 'Länsplan', 'Partiöverenskommelse', 'Reglemente', 'Reglementen'],
+      ...['Reviderade', 'Roslagsbanans', 'Räntmästartrappan', 'Saltsjöbanan', 'SKR', 'SL'],
+      ...['Slutregleringsavtal', 'Stiftelsernas', 'Södertörn', 'Tillkännagivande'],
+      ...['Tvärförbindelse', 'Valberedningens', 'Årsredovisning', 'Årsredovisningar'],
+      'AB Storstockholms Lokaltrafik',
+      'För anmälan',
+      'kvarter 15, Sapienza',
+      'Mälartorgets busshållplats',
+      'Program Saltsjöbanan',
+      'Roslagsbanans Fordon',
+      'SL Nya Tunnelbanan AB',
+      'Svenskt Ambulansflyg',
+      'Waxholms Ångfartygs AB',
+    ],
+  },
+  'region/jonkopings-lan': {
+    diarienummer: /(?<=Diarienummer:\s{0,3})RJL \d{4}\/\d+\b/u,
+    voteLists: ['numbered'],
+    headings: { Omröstningsresultat: 'Omröstning' },
+    decisionLead: /^\s*Regionfullmäktige\s*$/u,
+    bulletPoints: true,
+    furnitureOnly: true,
+    wrappedReferences: true,
+    pageFurniture:
+      /^\s*(?:PROTOKOLL|Regionfullmäktige|Sammanträdesdatum|\d{4}-\d\d-\d\d|Protokollsutdrag, bestyrkande|Sida \d+ av \d+|Signature reference: [\w-]+)\s*$/u,
+    reservationSection: true,
+    titleUntilBreak: true,
+    shapes: JONKOPING_SHAPES,
+    parties: { VD: 'VD', Vårddemokraterna: 'VD' },
+    titleWords: ['Jönköping', 'Jönköpings', 'Region'],
+    titleNames: [
+      ...['AER', 'AI', 'Airport', 'ALMI', 'Almi', 'Anmälningsärenden', 'Assemblyn', 'Avslutning'],
+      ...[
+        'Delårsrapport',
+        'Demokratiberedningen',
+        'European',
+        'Frågor',
+        'Inkallelseordning',
+        'Intern',
+      ],
+      ...['Inrättande', 'Interpellationer', 'Invest', 'Kommunalförbundet'],
+      ...['Krösatågen', 'Kungörelse', 'Nämnd', 'Småland'],
+      ...['Patientnämnden', 'Regionens', 'Regionråd', 'Regionrevisionen', 'Regionrevisionens'],
+      ...[
+        'Regions',
+        'Regionstyrelsen',
+        'Skattesats',
+        'Stärk',
+        'Säkrad',
+        'Öppnande',
+        'Överlämnande',
+      ],
+      ...['Viltförvaltningsdelegationen', 'Övervakningsnämnden'],
+      'Bostadsbyggen i Jönköping AB',
+      'Finnvedens Samordningsförbund',
+      'Höglandets Samordningsförbund',
+      'Jönköping Airport AB',
+      'Kommunalt forum',
+      'Parlamentariska nämnden',
+      'RJL Tågdepån Nässjö AB',
+      'RJL Älghunden 4 AB',
+      'Samordningsförbundet Södra Vätterbygden',
+      'Samverkansnämnden för sydöstra sjukvårdsregionen',
+      'TvNo Textilservice AB',
+      'Regionsamverkan Sydsverige',
+      'Svenskt ambulansflyg',
+      'Länsstyrelsen',
+    ],
+  },
+  'region/kalmar-lan': {
+    diarienummer: /\bRS \d{4}\/\d+\b/u,
+    voteLists: ['attached'],
+    headings: {
+      Bakgrund: 'Ärendet',
+      Yttrande: 'Yttranden',
+      Överläggning: 'Yrkanden',
+      Förslag: 'Beslutsgång',
+      Handling: 'Handlingar i ärendet',
+      Handlingar: 'Handlingar i ärendet',
+    },
+    headingHead: /^Ärendenummer(?!\p{L})/u,
+    quotedWordings: true,
+    titleTail: /,? ställd av [^]*$/u,
+    titleStop: /^Revisorerna informerar(?!\p{L})/u,
+    appendixStart: /^\s*(?:UNDERSKRIFTSSIDA|Protokollsbilaga \d+)\s*$/u,
+    lineMarks: [
+      // The signature stamp can run into the first line of an appendix.
+      /^\s*Comfact Signature Referensnummer: \d+SE(?=Protokollsbilaga)/u,
+      /^\s*-{3}\s*$/u,
+      /^\s*•\s+(?=\p{Lu})/u,
+      /^\s*[-–]\s+(?=Ledamot som )/u,
+    ],
+    sectionStarts: [
+      { pattern: /^\s*Expedier(?:at till|ad):/u, heading: 'Expedieras till' },
+      {
+        pattern:
+          /^\s*(?:Efter (?:avslutad|att) |(?:Ordföranden?|Ålderspresidenten|Han|Hon) (?:frågar|finner)|Omröstning(?:en)? (?:begärs|genomförs)|Under behandlingen av )/u,
+        heading: 'Beslutsgång',
+        afterSentence: true,
+      },
+    ],
+    pageFurniture:
+      /^\s*(?:SAMMANTRÄDESPROTOKOLL|Regionfullmäktige|Sammanträdesdatum|Datum|Sida|\d{4}-\d\d-\d\d|Sida \d+ av \d+|(?:Sida )?\d{1,3} \(\d{1,3}\)|Region Kalmar län|Comfact Signature Referensnummer: \w+?(?:Region Kalmar län)?)\s*$/u,
+    furnitureOnly: true,
+    reservationSection: true,
+    titleUntilBreak: true,
+    shapes: KALMAR_SHAPES,
+    titleWords: ['Kalmar', 'Region'],
+    titleNames: [
+      ...[
+        'AI',
+        'Anmälningsärenden',
+        'Besluts',
+        'Ekonomiskt',
+        'Energieffektiviseringsplan',
+        'Nationell',
+      ],
+      ...['Förlängning', 'Godkännande', 'Information', 'Inkallelseordning', 'Inriktnings'],
+      ...['Inriktningsbeslut', 'Länsstyrelsen', 'Nominering', 'Ombyggnad', 'Regional'],
+      ...['Regionplan', 'Samordnare', 'Tillägg', 'Växande', 'Återredovisning', 'Överlämning'],
+      ...['CT', 'MR', 'NATO', 'TBE', 'EGTC', 'Regler', 'Regionsamverkan', 'Länssjukhuset'],
+      'Borglanda flygplats',
+      'Kalmar Öland Airport AB',
+      'Kalmar Läns Pensionskapitalförvaltning AB',
+      'Kalmar Läns Trafik AB',
+      'Almi Småland och öarna AB',
+      'Samordningsförbundet i Kalmar län',
+      'Sydöstra sjukvårdsregionen',
+      'Öresundståg AB',
+      'Krösatågen AB',
+      'Regionsamverkan Sydsverige',
+      'Svenskt Ambulansflyg',
+      'EGTC Euroregion Baltic Youth Council',
+      'EGTC Euroregion Baltic',
+      'Strategiskt partnerskap Småland och Öarna',
+      'Förvaltningsrätten i Linköping',
+      'förvaltningsrätten i Linköping',
+      'förvaltningsrätten i Växjö',
+      'Göta hovrätt',
+      'AB Transitio',
+      'E22 AB',
+      'Kommuninvest ekonomisk förening',
+      'Västerviks sjukhus',
+      'Löf - regionernas ömsesidiga försäkringsbolag',
+    ],
+  },
   'region/halland': {
-    diarienummer: /\bRS\d{6}\b/,
+    // On a line of its own; one in running text is another matter's.
+    diarienummer: /(?<=^[^\S\n]*)RS\d{6}(?=[^\S\n]*$)/mu,
     voteLists: ['columns'],
-    titleWords: ['Halland', 'Vårdval'],
+    headings: { 'Regionfullmäktiges handläggning av ärendet': 'Beslutsgång' },
+    titleUntilBreak: true,
+    shapes: HALLAND_SHAPES,
+    titleWords: ['Halland', 'Hallands', 'Vårdval', 'Region'],
+    titleNames: [
+      ...['Information', 'Nominering', 'Nutritionsöverenskommelsens', 'Presentation'],
+      'Regionpensionärsrådets',
+      ...['Uppföljande', 'Viltförvaltningsdelegationen'],
+      'Stiftelsen Hallands Länsmuseer',
+      'Teater Halland AB',
+      'Omvärlds- och framtidsanalys',
+    ],
+    meaningNames: ['Vårdval Specialiserad öppenvård Halland'],
+  },
+  'region/orebro-lan': {
+    diarienummer: /(?<=Diarienummer:\s{0,3})\d{2}RS\d+\b/u,
+    voteLists: [],
+    headings: { 'Skickas till': 'Expedieras till', 'Fortsättning yrkanden': 'Yrkanden' },
+    decisionLead: /^\s*Regionfullmäktige beslutar\s*$/u,
+    attPoints: true,
+    titleUntilBreak: true,
+    titleStop:
+      /^(?:Regionfullmäktiges (?:ordförande|ålderspresident)|Ordföranden (?:meddelar|avslutade)|Region Örebro län har beslutat|Företas upprop)(?!\p{L})/u,
+    reservationSection: true,
+    shapes: OREBRO_LAN_SHAPES,
+    parties: { ÖrP: 'ÖrP', Örp: 'ÖrP' },
+    titleWords: ['Örebro', 'Region'],
+    titleNames: [
+      'Chief Compliance Officer',
+      ...[
+        'Aktuell',
+        'Allmän',
+        'Besvarande',
+        'Protokollsjustering',
+        'Resurser',
+        'Sammanträdets',
+        'Skrivelser',
+      ],
+      ...['Fellingsbro', 'Tobiasregistret', 'Upprop', 'Utdelning', 'Årsredovisningar'],
+    ],
   },
 };
 

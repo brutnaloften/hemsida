@@ -93,7 +93,8 @@ describe('region/ostergotland', () => {
 });
 
 describe('an approval with an ending', () => {
-  const outcome = (sentence: string) => itemOutcome(sections(['Beslut', sentence]), 'decision');
+  const outcome = (sentence: string, place = 'region/ostergotland') =>
+    itemOutcome(sections(['Beslut', sentence]), 'decision', '', minutesProfile(place).shapes);
 
   it.each([
     'att uppdra till regionstyrelsen att revidera beslutade planer',
@@ -103,5 +104,9 @@ describe('an approval with an ending', () => {
     expect(outcome(`${sentence}.`)).toBe('approved');
     expect(outcome(`${sentence}, men avslå förslaget i övrigt.`)).toBe('not_stated');
     expect(outcome(`${sentence} och avslå förslaget i övrigt.`)).toBe('not_stated');
+  });
+
+  it('is read for this place only', () => {
+    expect(outcome('att fastställa föredragningslistan.', 'kommun/uppsala')).toBe('not_stated');
   });
 });
